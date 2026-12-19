@@ -6,11 +6,13 @@
     docs/index.html      영어·일본어 통합 (기존)
     docs/en/index.html   영어 전용  (+ docs/en/manifest.json)
     docs/jp/index.html   일본어 전용 (+ docs/jp/manifest.json)
+    docs/kr/index.html   태국인용 한국어 학습 Hanmal (+ docs/kr/manifest.json)
   전용 페이지는 한 단계 하위 경로(/Apuri/en/, /Apuri/jp/)에서 열리므로
   오디오(audio/ → ../audio/), 아이콘(icons/ → ../icons/),
   manifest(./manifest.json), 서비스워커(../sw.js) 경로를 전용 경로에 맞추고,
   다른 언어 데이터(DATA.xx)는 스크립트에서 제거하고 복습함도 한 언어만 보여 준다.
-- audio/*.mp3 를 docs/audio/ 로 복사한다.
+- docs/kr/index.html 은 hanmal_template.html 에 hanmal_levels.json(레벨 데이터·audioClips)을 주입해 만든다.
+- audio/*.mp3 (및 kotoba_audio/, hanmal_audio/) 를 docs/audio/ 로 복사한다.
 - docs/source.sha256 에 원본 지문을 저장해, 변경 여부를 빠르게 비교할 수 있게 한다.
 - --push 를 주면 git add/commit/push 까지 수행한다.
 
@@ -39,6 +41,10 @@ DOCS_AUDIO = os.path.join(DOCS, "audio")
 HASH_FILE = os.path.join(DOCS, "source.sha256")
 KOTOBA_JSON = os.path.join(ROOT, "kotoba_levels.json")
 KOTOBA_AUDIO_SRC = os.path.join(ROOT, "kotoba_audio")
+HANMAL_TEMPLATE = os.path.join(ROOT, "hanmal_template.html")
+HANMAL_JSON = os.path.join(ROOT, "hanmal_levels.json")
+HANMAL_AUDIO_SRC = os.path.join(ROOT, "hanmal_audio")
+HANMAL_LEVEL_ORDER = ["beg", "mid", "adv"]
 
 # 전용 앱이 배포되는 GitHub Pages 경로 (manifest 의 start_url/scope 기준)
 SITE_BASE = "/Apuri"
@@ -110,6 +116,16 @@ VARIANTS = {
     },
 }
 
+# 태국인용 한국어 학습 앱 Hanmal (/kr/) — 템플릿(hanmal_template.html) + hanmal_levels.json
+KR_CFG = {
+    "lang": "kr",
+    "title": "ฮันมัล · Hanmal — เรียนภาษาเกาหลี",
+    "short_name": "Hanmal",
+    "manifest_name": "ฮันมัล · Hanmal",
+    "manifest_desc": "แอปเรียนภาษาเกาหลีสำหรับคนไทย บทละ 10 คำ ไวยากรณ์ 3 ข้อ ประโยค 6 ประโยค และแบบทดสอบ 8 ข้อ",
+    "theme_color": "#0D9488",
+}
+
 INJECT_RE = re.compile(r"<!-- PWA-INJECT-START -->.*?<!-- PWA-INJECT-END -->\n?", re.S)
 
 
@@ -139,7 +155,23 @@ def source_hash():
                 h.update(name.encode("utf-8"))
                 h.update(b":")
                 h.update(hashlib.sha256(f.read()).digest())
-    return h.hexdigest(), names, knames
+    h.update(b"\0hanmal\0")
+    if os.path.isfile(HANMAL_TEMPLATE):
+        with open(HANMAL_TEMPLATE, "rb") as f:
+            h.update(f.read())
+    if os.path.isfile(HANMAL_JSON):
+        with open(HANMAL_JSON, "rb") as f:
+            h.update(f.read())
+    hnames = []
+    if os.path.isdir(HANMAL_AUDIO_SRC):
+        hnames = sorted(n for n in os.listdir(HANMAL_AUDIO_SRC) if n.lower().endswith(".mp3"))
+        for name in hnames:
+            p = os.path.join(HANMAL_AUDIO_SRC, name)
+            with open(p, "rb") as f:
+                h.update(name.encode("utf-8"))
+                h.update(b":")
+                h.update(hashlib.sha256(f.read()).digest())
+    return h.hexdigest(), names, knames, hnames
 
 
 def build_docs_html(source_text):
@@ -412,6 +444,57 @@ def build_variant_manifest(cfg):
     return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
 
 
+def build_kr_html(template_text, hanmal):
+    """Hanmal 템플릿에 레벨 데이터·오디오 클립을 주입하고 PWA/GA 태그를 붙인다."""
+    levels = hanmal.get("levels") or {}
+    clips = hanmal.get("audioClips") or {}
+    if list(levels.keys()) != HANMAL_LEVEL_ORDER:
+        raise RuntimeError("hanmal_levels.json 급수 구성이 올바르지 않습니다: %s" % list(levels.keys()))
+    if len(clips) != 3 * 5 * (10 + 6):
+        raise RuntimeError("hanmal_levels.json audioClips 개수가 올바르지 않습니다: %d" % len(clips))
+    lines = []
+    for key, v in clips.items():
+        if not (isinstance(v, list) and len(v) == 3 and isinstance(v[0], str) and v[0].startswith("audio/")):
+            raise RuntimeError("hanmal audioClip 형식 오류: %s" % key)
+        path, a, b = v[0], float(v[1]), float(v[2])
+        if not (0 <= a < b):
+            raise RuntimeError("hanmal audioClip 구간 오류: %s" % key)
+        lines.append("  %s: ['../%s', %.3f, %.3f]" % (key, path, a, b))
+    clips_js = "const AUDIO_CLIPS = {\n" + ",\n".join(lines) + "\n};"
+    data_js = ("const HANMAL_LEVELS = "
+               + json.dumps(levels, ensure_ascii=False, separators=(",", ":"))
+               + ";\nconst DATA = { beg: HANMAL_LEVELS.beg, mid: HANMAL_LEVELS.mid, adv: HANMAL_LEVELS.adv };")
+    if "/*__HANMAL_CLIPS__*/" not in template_text or "/*__HANMAL_DATA__*/" not in template_text:
+        raise RuntimeError("hanmal_template.html 에 자리표시자(CLIPS/DATA)가 없습니다")
+    s = template_text.replace("/*__HANMAL_CLIPS__*/", clips_js, 1).replace("/*__HANMAL_DATA__*/", data_js, 1)
+    if "/*__HANMAL_" in s:
+        raise RuntimeError("hanmal_template.html 에 치환되지 않은 자리표시자가 있습니다")
+    if "</head>" not in s:
+        raise RuntimeError("hanmal_template.html 에 </head> 태그가 없습니다")
+    return s.replace("</head>", variant_pwa_block(KR_CFG) + "</head>", 1)
+
+
+def build_kr_manifest(cfg):
+    manifest = {
+        "name": cfg["manifest_name"],
+        "short_name": cfg["short_name"],
+        "description": cfg["manifest_desc"],
+        "lang": "th",
+        "dir": "ltr",
+        "start_url": "%s/%s/" % (SITE_BASE, cfg["lang"]),
+        "scope": "%s/%s/" % (SITE_BASE, cfg["lang"]),
+        "display": "standalone",
+        "orientation": "portrait",
+        "background_color": "#F6F4EE",
+        "theme_color": cfg["theme_color"],
+        "icons": [
+            {"src": "../icons/" + name, "sizes": sizes, "type": "image/png", "purpose": purpose}
+            for name, sizes, purpose in ICON_SPECS
+        ],
+    }
+    return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+
+
 def write_if_changed(path, text):
     old = None
     if os.path.isfile(path):
@@ -440,8 +523,11 @@ def main():
     if not os.path.isfile(KOTOBA_JSON) or not os.path.isdir(KOTOBA_AUDIO_SRC):
         sys.stderr.write("Kotoba 급수 데이터(kotoba_levels.json / kotoba_audio/)를 찾을 수 없습니다\n")
         return 2
+    if not os.path.isfile(HANMAL_TEMPLATE) or not os.path.isfile(HANMAL_JSON) or not os.path.isdir(HANMAL_AUDIO_SRC):
+        sys.stderr.write("Hanmal 데이터(hanmal_template.html / hanmal_levels.json / hanmal_audio/)를 찾을 수 없습니다\n")
+        return 2
 
-    cur_hash, audio_names, kotoba_audio_names = source_hash()
+    cur_hash, audio_names, kotoba_audio_names, hanmal_audio_names = source_hash()
     prev_hash = ""
     if os.path.isfile(HASH_FILE):
         with open(HASH_FILE, "r", encoding="utf-8") as f:
@@ -461,14 +547,22 @@ def main():
         source_text = f.read()
     with open(KOTOBA_JSON, "r", encoding="utf-8") as f:
         kotoba = json.load(f)
+    with open(HANMAL_TEMPLATE, "r", encoding="utf-8") as f:
+        hanmal_template = f.read()
+    with open(HANMAL_JSON, "r", encoding="utf-8") as f:
+        hanmal = json.load(f)
 
-    # 통합본 + 영어 전용 + 일본어 전용을 같은 원본에서 한 번에 만든다.
+    # 통합본 + 영어 전용 + 일본어 전용 + 태국인용 한국어(Hanmal)를 한 번에 만든다.
     outputs = [(DOCS_HTML, build_docs_html(source_text), "index.html")]
     for lang, cfg in VARIANTS.items():
         outputs.append((os.path.join(DOCS, lang, "index.html"),
                         build_variant_html(source_text, cfg, kotoba), lang + "/index.html"))
         outputs.append((os.path.join(DOCS, lang, "manifest.json"),
                         build_variant_manifest(cfg), lang + "/manifest.json"))
+    outputs.append((os.path.join(DOCS, "kr", "index.html"),
+                    build_kr_html(hanmal_template, hanmal), "kr/index.html"))
+    outputs.append((os.path.join(DOCS, "kr", "manifest.json"),
+                    build_kr_manifest(KR_CFG), "kr/manifest.json"))
     for path, content, label in outputs:
         try:
             wrote = write_if_changed(path, content)
@@ -480,8 +574,10 @@ def main():
             changed = True
 
     os.makedirs(DOCS_AUDIO, exist_ok=True)
-    want = set(audio_names) | set(kotoba_audio_names)
-    audio_jobs = [(SRC_AUDIO, name) for name in audio_names] + [(KOTOBA_AUDIO_SRC, name) for name in kotoba_audio_names]
+    want = set(audio_names) | set(kotoba_audio_names) | set(hanmal_audio_names)
+    audio_jobs = ([(SRC_AUDIO, name) for name in audio_names]
+                  + [(KOTOBA_AUDIO_SRC, name) for name in kotoba_audio_names]
+                  + [(HANMAL_AUDIO_SRC, name) for name in hanmal_audio_names])
     for src_dir, name in audio_jobs:
         src = os.path.join(src_dir, name)
         dst = os.path.join(DOCS_AUDIO, name)
