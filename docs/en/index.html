@@ -424,6 +424,23 @@
   .word-detail-pane { min-width: 0; }
   .word-detail-pane .card { margin-bottom: 8px; }
   .hidden { display: none !important; }
+
+  /* 복습 먼저 배너 (다시 보기 단어가 있으면 Day 화면 상단에 표시) */
+  .review-first {
+    width: 100%; display: flex; align-items: center; gap: 10px;
+    background: var(--warn-soft); border: 1.5px solid var(--warn);
+    border-radius: 14px; padding: 10px 13px; margin-bottom: 12px;
+    font-family: inherit; text-align: left; cursor: pointer; color: var(--ink);
+    min-height: 44px; box-shadow: var(--shadow);
+  }
+  .review-first:active { filter: brightness(0.97); }
+  .review-first:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .jp-mode .review-first:focus-visible { box-shadow: 0 0 0 3px var(--jp-soft); }
+  .review-first .rf-icon { flex: 0 0 auto; font-size: 18px; line-height: 1; }
+  .review-first .rf-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+  .review-first .rf-title { font-size: 14px; font-weight: 800; }
+  .review-first .rf-sub { font-size: 12.5px; font-weight: 600; color: var(--ink); opacity: 0.86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .review-first .rf-go { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
 </style>
 <!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
@@ -490,6 +507,15 @@
     <button class="tab-btn" data-tab="record">🔁 복습함</button>
     <button class="tab-btn" data-tab="index">📑 전체목록</button>
   </div>
+
+    <button type="button" class="review-first hidden" id="reviewFirstBanner" aria-label="복습 먼저: 다시 볼 단어 카드로 이동">
+      <span class="rf-icon" aria-hidden="true">🔁</span>
+      <span class="rf-text">
+        <span class="rf-title" id="reviewFirstTitle">복습 먼저</span>
+        <span class="rf-sub" id="reviewFirstSub"></span>
+      </span>
+      <span class="rf-go">바로 복습 →</span>
+    </button>
 
   <!-- TAB 1: DAILY 10 WORDS -->
   <section id="tab-words" class="hidden">
@@ -853,7 +879,58 @@ const AUDIO_CLIPS = {
   es30_gb: ['../audio/en_gb_sents_d3.mp3', 17.992, 19.730],
   js28: ['../audio/jp_sents_d1.mp3', 29.252, 33.600],
   js29: ['../audio/jp_sents_d2.mp3', 33.203, 39.890],
-  js30: ['../audio/jp_sents_d3.mp3', 30.720, 37.280]
+  js30: ['../audio/jp_sents_d3.mp3', 30.720, 37.280],
+  ew151: ['../audio/en_words_d6.mp3', 0.000, 1.183],
+  ew152: ['../audio/en_words_d6.mp3', 2.326, 3.136],
+  ew153: ['../audio/en_words_d6.mp3', 4.246, 5.427],
+  ew154: ['../audio/en_words_d6.mp3', 6.468, 7.572],
+  ew155: ['../audio/en_words_d6.mp3', 8.509, 9.755],
+  ew156: ['../audio/en_words_d6.mp3', 10.663, 11.798],
+  ew157: ['../audio/en_words_d6.mp3', 12.766, 13.673],
+  ew158: ['../audio/en_words_d6.mp3', 14.506, 15.368],
+  ew159: ['../audio/en_words_d6.mp3', 16.251, 17.215],
+  ew160: ['../audio/en_words_d6.mp3', 18.107, 19.220],
+  ew151_gb: ['../audio/en_gb_words_d6.mp3', 0.000, 1.312],
+  ew152_gb: ['../audio/en_gb_words_d6.mp3', 2.208, 3.318],
+  ew153_gb: ['../audio/en_gb_words_d6.mp3', 4.021, 5.569],
+  ew154_gb: ['../audio/en_gb_words_d6.mp3', 6.508, 7.596],
+  ew155_gb: ['../audio/en_gb_words_d6.mp3', 8.499, 9.869],
+  ew156_gb: ['../audio/en_gb_words_d6.mp3', 10.688, 11.911],
+  ew157_gb: ['../audio/en_gb_words_d6.mp3', 12.651, 13.637],
+  ew158_gb: ['../audio/en_gb_words_d6.mp3', 14.452, 15.575],
+  ew159_gb: ['../audio/en_gb_words_d6.mp3', 16.203, 17.262],
+  ew160_gb: ['../audio/en_gb_words_d6.mp3', 18.132, 19.140],
+  es31: ['../audio/en_sents_d6.mp3', 0.000, 3.802],
+  es32: ['../audio/en_sents_d6.mp3', 4.236, 7.380],
+  es33: ['../audio/en_sents_d6.mp3', 8.053, 11.936],
+  es34: ['../audio/en_sents_d6.mp3', 12.667, 15.804],
+  es35: ['../audio/en_sents_d6.mp3', 16.500, 20.313],
+  es36: ['../audio/en_sents_d6.mp3', 20.984, 24.325],
+  es37: ['../audio/en_sents_d6.mp3', 25.266, 28.410],
+  es31_gb: ['../audio/en_gb_sents_d6.mp3', 0.000, 5.032],
+  es32_gb: ['../audio/en_gb_sents_d6.mp3', 5.831, 9.914],
+  es33_gb: ['../audio/en_gb_sents_d6.mp3', 11.007, 15.853],
+  es34_gb: ['../audio/en_gb_sents_d6.mp3', 17.029, 20.850],
+  es35_gb: ['../audio/en_gb_sents_d6.mp3', 21.844, 25.962],
+  es36_gb: ['../audio/en_gb_sents_d6.mp3', 26.992, 30.958],
+  es37_gb: ['../audio/en_gb_sents_d6.mp3', 31.956, 36.010],
+  jw51: ['../audio/jp_words_d6.mp3', 0.000, 0.988],
+  jw52: ['../audio/jp_words_d6.mp3', 1.581, 2.467],
+  jw53: ['../audio/jp_words_d6.mp3', 3.125, 3.927],
+  jw54: ['../audio/jp_words_d6.mp3', 4.562, 5.426],
+  jw55: ['../audio/jp_words_d6.mp3', 6.005, 6.869],
+  jw56: ['../audio/jp_words_d6.mp3', 7.439, 8.461],
+  jw57: ['../audio/jp_words_d6.mp3', 9.062, 10.071],
+  jw58: ['../audio/jp_words_d6.mp3', 10.696, 11.434],
+  jw59: ['../audio/jp_words_d6.mp3', 11.999, 12.922],
+  jw60: ['../audio/jp_words_d6.mp3', 13.506, 14.360],
+  js31: ['../audio/jp_sents_d6.mp3', 0.000, 4.454],
+  js32: ['../audio/jp_sents_d6.mp3', 5.432, 9.544],
+  js33: ['../audio/jp_sents_d6.mp3', 10.712, 14.651],
+  js34: ['../audio/jp_sents_d6.mp3', 15.875, 19.843],
+  js35: ['../audio/jp_sents_d6.mp3', 21.189, 25.478],
+  js36: ['../audio/jp_sents_d6.mp3', 26.907, 31.614],
+  js37: ['../audio/jp_sents_d6.mp3', 33.289, 41.550]
 };
 
 const DATA = {
@@ -1154,6 +1231,75 @@ const DATA = {
           { id: 'es27', g: 2, ko: '그 기계는 너무 낡아서 품질을 유지할 수 없었어.', t: 'The machine was so old that we could not maintain its quality.', r: '' }
         ]
       },
+      6: {
+        grammars: [
+          {
+            grammar: "although + 주어 + 동사",
+            desc: "\"비록 ~이지만\" (일반적인 양보 접속사)",
+            detail: [
+              "<strong>형태</strong>: although + 주어 + 동사 (문장 맨 앞이나 중간에 와요: Although it rained, we went out. / We went out although it rained.)",
+              "<strong>뜻</strong>: 앞뒤 내용이 서로 반대일 때 \"비록 ~이지만\"이라고 양보해요. though보다 격식 있는 느낌이고 뜻은 거의 같아요.",
+              "<strong>주의</strong>: although 뒤에는 반드시 주어 + 동사(절)가 와요. 명사만 덩그러니 올 수 없어요. (× Although the rain, ... → O Although it rained, ...)",
+              "<strong>헷갈리는 포인트</strong>: although + 절(일반 양보) / even though + 절(사실을 더 강하게 강조) / despite + 명사·-ing(절 불가) / nevertheless(문장 연결 부사) — although 뒤에는 절, despite 뒤에는 명사·-ing예요.",
+              "<strong>기본 예문</strong>: Although the figures showed a discrepancy, we approved the provisional budget. (수치에 불일치가 있었지만, 우리는 잠정 예산을 승인했다.) / Although he escalated the issue, no contingency plan was ready. (그는 문제를 상급자에게 올렸지만, 준비된 비상 계획은 없었다.)"
+            ]
+          },
+          {
+            grammar: "even though + 주어 + 동사",
+            desc: "\"비록 ~일지라도\" (사실을 강조하는 양보 접속사)",
+            detail: [
+              "<strong>형태</strong>: even though + 주어 + 동사",
+              "<strong>뜻</strong>: although보다 \"그 일이 실제로 있었음\"을 더 강하게 인정하면서 \"그런데도 ~이다\"라고 말해요.",
+              "<strong>even if와 비교</strong>: even though는 실제로 일어난 사실, even if는 \"설령 ~일지라도\"라는 가정이에요. (Even though it rained, we went out. = 비가 실제로 왔음 / Even if it rains, we will go out. = 비가 올지 모르는 가정)",
+              "<strong>헷갈리는 포인트</strong>: even though(사실 강조, 뒤에 절) / even if(가정, 뒤에 절) / despite(뒤에 명사·-ing) — even though와 despite는 뜻이 비슷해도 뒤에 오는 형태가 달라요.",
+              "<strong>기본 예문</strong>: Even though the plan was feasible, the overhead was too high. (계획이 실현 가능했지만, 간접비가 너무 높았다.) / Even though the agreement is provisional, it is a useful milestone. (그 합의는 잠정적이지만, 유용한 이정표이다.)"
+            ]
+          },
+          {
+            grammar: "despite + 명사 / -ing",
+            desc: "\"~에도 불구하고\" (뒤에 명사·-ing가 오는 전치사)",
+            detail: [
+              "<strong>형태</strong>: despite + 명사 / 동명사(-ing) / despite the fact that + 절",
+              "<strong>뜻</strong>: \"~에도 불구하고\"라는 뜻이에요. despite는 전치사라서 뒤에 절(주어 + 동사)이 바로 오지 못해요.",
+              "<strong>in spite of</strong>: despite와 같은 뜻이고 뒤에 명사·-ing가 와요. (in spite of the rain = despite the rain)",
+              "<strong>헷갈리는 포인트</strong>: despite + 명사·-ing / although·even though + 절 — despite 뒤에 동사가 오면 반드시 -ing로 바꿔야 해요. (× Despite it rained → O Despite the rain / Despite raining)",
+              "<strong>기본 예문</strong>: Despite the ambiguous instructions, the team reached the milestone on time. (모호한 지시에도 불구하고, 팀은 제시간에 이정표를 세웠다.) / Despite working overtime, we could not streamline the process. (초과근무를 했음에도 불구하고, 우리는 그 과정을 간소화할 수 없었다.)"
+            ]
+          },
+          {
+            grammar: "nevertheless (문장 연결 부사)",
+            desc: "\"그럼에도 불구하고\" (앞 문장 전체를 받아 반대 방향으로 이어 주는 부사)",
+            detail: [
+              "<strong>형태</strong>: 문장 + ; nevertheless, + 문장 (또는 Nevertheless, + 문장)",
+              "<strong>뜻</strong>: 앞 문장의 내용을 인정하면서 그와 반대되는 내용을 이어 줄 때 써요. 문장과 문장을 이어 주는 부사라 뒤에는 절이 아니라 완전한 문장이 와요.",
+              "<strong>비슷한 표현</strong>: however(그러나), nonetheless(그럼에도 불구하고)와 뜻이 비슷하고, 격식 있는 글·업무 문서·발표에서 자주 써요.",
+              "<strong>헷갈리는 포인트</strong>: nevertheless는 부사라서 although처럼 두 절을 한 문장으로 묶지 못해요. (× Nevertheless it was raining, we went out. → O It was raining; nevertheless, we went out.)",
+              "<strong>기본 예문</strong>: The costs kept rising; nevertheless, we reached a consensus. (비용은 계속 올랐다; 그럼에도 불구하고 우리는 합의에 도달했다.) / I was exhausted; nevertheless, I finished the report. (나는 완전히 지쳤다; 그럼에도 불구하고 보고서를 끝냈다.)"
+            ]
+          }
+        ],
+        words: [
+          { id: "ew151", w: "discrepancy", sub: "명사", m: "불일치, 차이", ex: "We found a discrepancy between the two reports." },
+          { id: "ew152", w: "feasible", sub: "형용사", m: "실현 가능한", ex: "Is this schedule feasible with our current staff?" },
+          { id: "ew153", w: "contingency", sub: "명사", m: "만일의 사태, 비상 계획", ex: "We need a contingency plan in case the shipment is delayed." },
+          { id: "ew154", w: "streamline", sub: "동사", m: "간소화하다, 효율화하다", ex: "We streamlined the approval process." },
+          { id: "ew155", w: "ambiguous", sub: "형용사", m: "모호한, 애매한", ex: "His reply was ambiguous, so I asked again." },
+          { id: "ew156", w: "milestone", sub: "명사", m: "이정표, 주요 단계", ex: "We reached a major milestone this week." },
+          { id: "ew157", w: "overhead", sub: "명사", m: "간접비, 운영 경비", ex: "Cutting overhead helped us stay profitable." },
+          { id: "ew158", w: "escalate", sub: "동사", m: "(문제를) 상급자에게 올리다, 확대되다", ex: "If it happens again, escalate it to your manager." },
+          { id: "ew159", w: "provisional", sub: "형용사", m: "잠정적인, 임시의", ex: "This is only a provisional agreement." },
+          { id: "ew160", w: "consensus", sub: "명사", m: "합의, 의견 일치", ex: "We finally reached a consensus on the budget." }
+        ],
+        sents: [
+          { id: "es31", g: 0, ko: "수치에 불일치가 있었지만, 우리는 잠정 예산을 승인했다.", t: "Although the figures showed a discrepancy, we approved the provisional budget.", r: "" },
+          { id: "es32", g: 1, ko: "계획이 실현 가능했지만, 간접비가 너무 높았다.", t: "Even though the plan was feasible, the overhead was too high.", r: "" },
+          { id: "es33", g: 2, ko: "모호한 지시에도 불구하고, 팀은 제시간에 이정표를 세웠다.", t: "Despite the ambiguous instructions, the team reached the milestone on time.", r: "" },
+          { id: "es34", g: 2, ko: "초과근무를 했음에도 불구하고, 우리는 그 과정을 간소화할 수 없었다.", t: "Despite working overtime, we could not streamline the process.", r: "" },
+          { id: "es35", g: 3, ko: "비용은 계속 올랐다; 그럼에도 불구하고 우리는 합의에 도달했다.", t: "The costs kept rising; nevertheless, we reached a consensus.", r: "" },
+          { id: "es36", g: 0, ko: "그는 문제를 상급자에게 올렸지만, 준비된 비상 계획은 없었다.", t: "Although he escalated the issue, no contingency plan was ready.", r: "" },
+          { id: "es37", g: 1, ko: "그 합의는 잠정적이지만, 유용한 이정표이다.", t: "Even though the agreement is provisional, it is a useful milestone.", r: "" }
+        ]
+      },
     }
   },
   jp: {
@@ -1443,6 +1589,71 @@ const DATA = {
           { id: 'js26', g: 2, ko: '확인을 철저히 했지만, 작업을 방해하는 요인은 남아 있습니다.', t: '確認を徹底したものの、作業を妨げる要因は残っています。', r: 'かくにんをてっていしたものの、さぎょうをさまたげるよういんはのこっています。' },
           { id: 'js27', g: 2, ko: '대책을 세웠지만, 품질에 악영향을 미칠 우려는 아직 있습니다.', t: '対策を取ったものの、品質に悪影響を及ぼすおそれがあります。', r: 'たいさくをとったものの、ひんしつにあくえいきょうをおよぼすおそれがあります。' }
         ]
+      },
+      6: {
+        grammars: [
+          {
+            grammar: "〜に伴って (N1)",
+            desc: "\"~에 수반되어 / ~함에 따라\" (한쪽 변화에 따라 다른 것도 함께 변함, 공식적·문어적)",
+            detail: [
+              "<strong>접속</strong>: 명사 + に伴って / 동사 사전형 + のに伴って (예: 業務を引き継ぐのに伴って, 工事に伴って)",
+              "<strong>뜻</strong>: 한쪽의 변화에 수반해서 다른 쪽도 함께 변한다는 뜻이에요. 뉴스·보고서·공식 문서 같은 문어체에서 자주 써요.",
+              "<strong>헷갈리는 포인트</strong>: 〜に伴って(공식적·문어적 변화 동반, 명사 + に伴って / 동사 사전형 + のに伴って) / 〜につれて(점진적·자연스러운 변화) / 〜にしたがって(변화 동반 + 지시·규칙 준수) / 〜とともに(\"~와 함께\"와 변화 동반 둘 다 가능) — 동사에 바로 に伴って를 붙이지 않고 のに伴って로 접속해요.",
+              "<strong>기본 예문</strong>: 業務を引き継ぐのに伴って、手続きが滞ることがある。(업무를 인계받음에 따라 수속이 밀리는 일이 있다.) / 工事に伴って、騒音が発生しています。(공사에 수반되어 소음이 발생하고 있습니다.)"
+            ]
+          },
+          {
+            grammar: "〜につれて (N1)",
+            desc: "\"~함에 따라\" (점진적인 변화에 따라 자연스럽게 변함)",
+            detail: [
+              "<strong>접속</strong>: 동사 사전형 + につれて / 명사 + につれて (예: 経験を積むにつれて, 年を取るにつれて)",
+              "<strong>뜻</strong>: A가 변하면 B도 점점 변해 간다는 자연스러운 흐름을 나타내요. 보통 한 방향으로 점진적으로 변하는 상황에 써요.",
+              "<strong>헷갈리는 포인트</strong>: 〜につれて(점진적·자연스러운 변화) / 〜に伴って(공식적·문어적, 명사에도 붙음) / 〜にしたがって(변화 동반 또는 지시·규칙 준수) / 〜とともに(동반자 \"~와 함께\"도 가능) — 年を取るにつれて처럼 시간이 지나며 서서히 변하는 흐름에 につれて가 가장 자연스러워요.",
+              "<strong>기본 예문</strong>: 経験を積むにつれて、小さなミスを侮らなくなった。(경험을 쌓음에 따라 작은 실수를 얕보지 않게 되었다.) / 新しいデータが出るにつれて、前提が覆されつつある。(새 데이터가 나옴에 따라 전제가 뒤집혀 가고 있다.)"
+            ]
+          },
+          {
+            grammar: "〜にしたがって (N1)",
+            desc: "\"~에 따라\" (변화 동반 / 지시·규칙을 따름)",
+            detail: [
+              "<strong>접속</strong>: 동사 사전형 + にしたがって / 명사 + にしたがって (예: 時代の変化にしたがって, 指示にしたがって)",
+              "<strong>뜻</strong>: ① 변화에 따라 단계적으로 변함, ② 지시·규칙·방침에 따름 — 두 가지 뜻이 있어요.",
+              "<strong>헷갈리는 포인트</strong>: 指示・規則にしたがって(\"지시·규칙에 따라\")는 につれて·に伴って로 바꿀 수 없어요. 변화의 뜻일 때는 につれて와 비슷하지만, にしたがって는 지시·규칙 준수의 뜻으로도 넓게 쓰여요.",
+              "<strong>기본 예문</strong>: 時代の変化にしたがって、働き方も変わってきた。(시대의 변화에 따라 일하는 방식도 변해 왔다.) / 指示にしたがって、金額から手数料を差し引いた。(지시에 따라 금액에서 수수료를 뺐다.)"
+            ]
+          },
+          {
+            grammar: "〜とともに (N1)",
+            desc: "\"~와 함께 / ~함과 동시에\" (동반자·변화 동반 둘 다 가능)",
+            detail: [
+              "<strong>접속</strong>: 명사 + とともに / 동사 사전형 + とともに (예: 家族とともに, 信頼が揺らぐとともに)",
+              "<strong>뜻</strong>: ① \"~와 함께\"(사람·사물과 동반), ② \"~함과 동시에\"(변화가 함께 일어남) — 두 뜻을 모두 가져 범위가 가장 넓어요.",
+              "<strong>헷갈리는 포인트</strong>: 〜とともに(\"~와 함께\"라는 동반자 뜻이 가능) / 〜に伴って·〜にしたがって·〜につれて(모두 변화 동반만 가능) — 사람이나 사물을 \"함께\" 이끄는 문장에는 とともに만 쓸 수 있어요.",
+              "<strong>기본 예문</strong>: 信頼が揺らぐとともに、取引先との兼ね合いも難しくなった。(신뢰가 흔들림과 동시에 거래처와의 균형도 어려워졌다.) / 取り計らいに感謝するとともに、確認を徹底したい。(주선에 감사함과 동시에 확인을 철저히 하고 싶다.)"
+            ]
+          }
+        ],
+        words: [
+          { id: "jw51", w: "滞る", sub: "とどこおる", m: "정체되다, 밀리다", ex: "手続きが滞っている。（수속이 밀리고 있다.）" },
+          { id: "jw52", w: "兼ね合い", sub: "かねあい", m: "균형, 조화", ex: "品質とコストの兼ね合いが難しい。（품질과 비용의 균형이 어렵다.）" },
+          { id: "jw53", w: "侮る", sub: "あなどる", m: "얕보다, 경시하다", ex: "小さなミスを侮ってはいけない。（작은 실수를 얕보면 안 된다.）" },
+          { id: "jw54", w: "割り切る", sub: "わりきる", m: "단념하고 받아들이다, 딱 잘라 생각하다", ex: "割り切って考えるしかない。（단념하고 생각할 수밖에 없다.）" },
+          { id: "jw55", w: "引き継ぐ", sub: "ひきつぐ", m: "인계받다, 이어받다", ex: "業務を引き継ぐ。（업무를 인계받다.）" },
+          { id: "jw56", w: "差し引く", sub: "さしひく", m: "공제하다, 빼다", ex: "手数料を差し引いた金額です。（수수료를 뺀 금액입니다.）" },
+          { id: "jw57", w: "覆す", sub: "くつがえす", m: "뒤집다, 번복하다", ex: "前提を覆す結果が出た。（전제를 뒤집는 결과가 나왔다.）" },
+          { id: "jw58", w: "揺らぐ", sub: "ゆらぐ", m: "흔들리다, 동요하다", ex: "信頼が揺らいでいる。（신뢰가 흔들리고 있다.）" },
+          { id: "jw59", w: "見落とす", sub: "みおとす", m: "간과하다, 못 보고 지나치다", ex: "重要な条件を見落としていた。（중요한 조건을 못 보고 지나쳤다.）" },
+          { id: "jw60", w: "取り計らう", sub: "とりはからう", m: "주선하다, 조치하다", ex: "便宜を取り計らっていただきありがとうございます。（편의를 봐 주셔서 감사합니다.）" }
+        ],
+        sents: [
+          { id: "js31", g: 0, ko: "업무를 인계받음에 따라, 수속이 밀리는 일이 있다.", t: "業務を引き継ぐのに伴って、手続きが滞ることがある。", r: "ぎょうむをひきつぐのにともなって、てつづきがとどこおることがある。" },
+          { id: "js32", g: 1, ko: "경험을 쌓음에 따라, 작은 실수를 얕보지 않게 되었다.", t: "経験を積むにつれて、小さなミスを侮らなくなった。", r: "けいけんをつむにつれて、ちいさなミスをあなどらなくなった。" },
+          { id: "js33", g: 2, ko: "시대의 변화에 따라, 일하는 방식도 변해 왔다.", t: "時代の変化にしたがって、働き方も変わってきた。", r: "じだいのへんかにしたがって、はたらきかたもかわってきた。" },
+          { id: "js34", g: 2, ko: "지시에 따라, 금액에서 수수료를 뺐다.", t: "指示にしたがって、金額から手数料を差し引いた。", r: "しじにしたがって、きんがくからてすうりょうをさしひいた。" },
+          { id: "js35", g: 1, ko: "새 데이터가 나옴에 따라, 전제가 뒤집혀 가고 있다.", t: "新しいデータが出るにつれて、前提が覆されつつある。", r: "あたらしいデータがでるにつれて、ぜんていがくつがえされつつある。" },
+          { id: "js36", g: 3, ko: "신뢰가 흔들림과 동시에, 거래처와의 균형도 어려워졌다.", t: "信頼が揺らぐとともに、取引先との兼ね合いも難しくなった。", r: "しんらいがゆらぐとともに、とりひきさきとのかねあいもむずかしくなった。" },
+          { id: "js37", g: 3, ko: "조건을 못 보고 지나치면, 나중에 납득이 안 되는 기분이 남는다. 주선해 주신 데 감사함과 동시에, 확인을 철저히 하고 싶다.", t: "条件を見落とすと、後で割り切れない気持ちが残る。取り計らいに感謝するとともに、確認を徹底したい。", r: "じょうけんをみおとすと、あとでわりきれないきもちがのこる。とりはからいにかんしゃするとともに、かくにんをてっていしたい。" }
+        ]
       }
     }
   }
@@ -1469,7 +1680,12 @@ DATA.en.quizPool = [
   { id: 'enq17', q: 'Speak slowly ___ everyone can hear you.', choices: ['so that', 'so', 'that', 'such that'], ans: 0, exp: '목적(~할 수 있도록) → so that + 주어 + can/could. so + 형용사/부사 + that은 결과.' },
   { id: 'enq18', q: "The box was ___ heavy that I couldn't lift it.", choices: ['so', 'such', 'so that', 'enough'], ans: 0, exp: 'so + 형용사 + that = 너무 ~해서 ...하다. so that은 목적절.' },
   { id: 'enq19', q: "You'd better ___ your boss about it — he's already upset.", choices: ['not tell', "don't tell", 'not to tell', 'to not tell'], ans: 0, exp: 'had better not + 동사원형. had better don\'t(~)는 틀려요.' },
-  { id: 'enq20', q: "You're ___ park here — it's a fire lane.", choices: ['not supposed to', 'supposed not to', 'not about to', 'used not to'], ans: 0, exp: '규칙상 금지 → be not supposed to + 동사원형. not은 be동사 뒤에 와요.' }
+  { id: 'enq20', q: "You're ___ park here — it's a fire lane.", choices: ['not supposed to', 'supposed not to', 'not about to', 'used not to'], ans: 0, exp: '규칙상 금지 → be not supposed to + 동사원형. not은 be동사 뒤에 와요.' },
+  { id: "enq21", q: "___ the rain, the event continued.", choices: ["Although", "Despite", "Even though", "Nevertheless"], ans: 1, exp: "despite + 명사(the rain). although·even though 뒤에는 주어 + 동사 절이 와야 해요." },
+  { id: "enq22", q: "___ he was tired, he finished the report.", choices: ["Despite", "In spite of", "Although", "Nevertheless"], ans: 2, exp: "뒤에 절(he was tired)이 오므로 although. despite·in spite of 뒤에는 명사·-ing." },
+  { id: "enq23", q: "The instructions were ambiguous; ___, everyone understood the goal.", choices: ["despite", "although", "nevertheless", "even though"], ans: 2, exp: "앞 문장 전체를 받아 반대 방향으로 이어 주는 문장 연결 부사 → nevertheless." },
+  { id: "enq24", q: "\"Even though\"와 \"although\"의 차이로 맞는 것은?", choices: ["even though 뒤에는 명사만 온다", "even though가 사실을 더 강하게 강조한다", "although는 과거에만 쓴다", "둘 다 부사다"], ans: 1, exp: "even though는 although보다 실제로 일어난 사실을 더 강하게 강조해요. 둘 다 접속사라 뒤에 절이 와요." },
+  { id: "enq25", q: "Despite ___ hard, she missed the deadline.", choices: ["work", "worked", "working", "works"], ans: 2, exp: "despite + -ing. despite 뒤에 동사가 오면 반드시 동명사(-ing)로 써요." }
 ];
 
 DATA.jp.quizPool = [
@@ -1492,8 +1708,39 @@ DATA.jp.quizPool = [
   { id: 'jpq17', q: '「確認を徹底した___、作業を妨げる要因は残っています。」 (앞 사실 인정 + 반전)', choices: ['ものの', 'つつある', 'に過ぎない', 'に越したことはない'], ans: 0, exp: '보통형 + ものの = ~이기는 하지만(앞 사실을 인정한 뒤 기대와 다른 결과).' },
   { id: 'jpq18', q: '「便利___ものの、コストが高い」의 빈칸에 맞는 접속은?', choices: ['な', 'だ', 'である', 'の'], ans: 2, exp: 'ものの·一方で 앞에 な형용사·명사는 である로 접속.' },
   { id: 'jpq19', q: '「取り急ぎのメールだけで済ませる___。」 (도리상 그렇게 할 수는 없다)', choices: ['わけにはいきません', 'わけがありません', 'わけではありません', 'に過ぎません'], ans: 0, exp: '동사 사전형 + わけにはいかない = 도리상 ~할 수는 없다.' },
-  { id: 'jpq20', q: '「今のデータは予備調査___。」 (~에 불과하다)', choices: ['に過ぎません', 'に違いありません', 'に越したことはありません', 'わけがありません'], ans: 0, exp: '명사 + に過ぎない = ~에 불과하다. に違いない는 “틀림없다”.' }
+  { id: 'jpq20', q: '「今のデータは予備調査___。」 (~에 불과하다)', choices: ['に過ぎません', 'に違いありません', 'に越したことはありません', 'わけがありません'], ans: 0, exp: '명사 + に過ぎない = ~에 불과하다. に違いない는 “틀림없다”.' },
+  { id: "jpq21", q: "売上が伸びる（　）、人手不足が深刻になった。", choices: ["につれて", "に伴って", "とともに", "すべて可"], ans: 3, exp: "셋 다 변화 동반 표현. 売上が伸びるにつれて·に伴って·とともに 모두 자연스러워요." },
+  { id: "jpq22", q: "上司の指示（　）処理しました。", choices: ["につれて", "にしたがって", "に伴って", "とともに"], ans: 1, exp: "지시·규칙에 따름은 にしたがって만. につれて·に伴って는 지시 준수에 쓰지 않아요." },
+  { id: "jpq23", q: "「〜とともに」만 가지고 있는 의미는?", choices: ["변화 동반", "~와 함께(동반자)", "원인", "양보"], ans: 1, exp: "とともに는 \"~와 함께\"라는 동반자 뜻이 있어요. につれて·に伴って·にしたがって는 변화 동반에만 써요." },
+  { id: "jpq24", q: "年を取る（　）、体力が落ちてきた。 가장 자연스러운 것은?", choices: ["につれて", "に伴って", "にしたがって", "どれも同じ"], ans: 0, exp: "시간이 지나며 점진적으로 변하는 흐름 → につれて가 가장 자연스러워요." },
+  { id: "jpq25", q: "工事（　）、騒音が発生しています。", choices: ["につれて", "に伴って", "とともに", "にしたがって"], ans: 1, exp: "명사 + に伴って = ~에 수반되어(공식적·문어적). 공사에 수반된 소음은 に伴って가 가장 자연스러워요." }
 ];
+
+/* ---- 복습 먼저 배너 (review 상태 단어가 있으면 Day 화면 상단에 요약 표시) ---- */
+function updateReviewFirstBanner() {
+  const el = document.getElementById('reviewFirstBanner');
+  if (!el) return;
+  const words = getReviewWordList(curLang);
+  const tab = activeTabName();
+  const show = words.length > 0 && (tab === 'words' || tab === 'study');
+  el.classList.toggle('hidden', !show);
+  if (!show) return;
+  const title = document.getElementById('reviewFirstTitle');
+  const sub = document.getElementById('reviewFirstSub');
+  if (title) title.textContent = `복습 먼저 · 다시 볼 단어 ${words.length}개`;
+  if (sub) {
+    const names = words.slice(0, 3).map(w => w.w).join(' · ');
+    sub.textContent = names + (words.length > 3 ? ` 외 ${words.length - 3}개` : '') + ' — 탭해서 바로 복습';
+  }
+}
+document.getElementById('reviewFirstBanner').onclick = () => {
+  const list = getWordList();
+  if (!list.length) return;
+  wordFilter = 'detail';
+  wordIdx = 0;
+  switchTab('words');
+  renderWord();
+};
 
 /* 영어 전용 앱: 다른 언어(jp) 데이터는 쓰지 않는다 */
 if (DATA.jp) delete DATA.jp;
@@ -1937,6 +2184,7 @@ function updateDayProgress() {
   document.getElementById('dayProgLabel').textContent = `Day ${curDay} 진도 (${pct}%)`;
   document.getElementById('dayProgCount').textContent = `단어 ${wDone}/${d.words.length} · 문장 ${sDone}/${d.sents.length}`;
   document.getElementById('dayProgFill').style.width = pct + '%';
+  updateReviewFirstBanner();
 }
 function todayStr() {
   const d = new Date();
@@ -2713,6 +2961,7 @@ function switchTab(t) {
   if (t === 'words') renderWord();
   if (t === 'quiz') renderQuiz();
   if (t === 'index') renderIndex();
+  updateReviewFirstBanner();
 }
 
 document.getElementById('langEnBtn').onclick = () => {
