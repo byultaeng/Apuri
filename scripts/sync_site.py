@@ -37,6 +37,8 @@ DOCS = os.path.join(ROOT, "docs")
 DOCS_HTML = os.path.join(DOCS, "index.html")
 DOCS_AUDIO = os.path.join(DOCS, "audio")
 HASH_FILE = os.path.join(DOCS, "source.sha256")
+KOTOBA_JSON = os.path.join(ROOT, "kotoba_levels.json")
+KOTOBA_AUDIO_SRC = os.path.join(ROOT, "kotoba_audio")
 
 # 전용 앱이 배포되는 GitHub Pages 경로 (manifest 의 start_url/scope 기준)
 SITE_BASE = "/Apuri"
@@ -98,7 +100,7 @@ INJECT_RE = re.compile(r"<!-- PWA-INJECT-START -->.*?<!-- PWA-INJECT-END -->\n?"
 
 
 def source_hash():
-    """원본 mini-app 콘텐츠(HTML + 오디오 목록/크기/해시)의 지문."""
+    """원본 mini-app 콘텐츠(HTML + 오디오)와 Kotoba 급수 데이터·오디오의 지문."""
     h = hashlib.sha256()
     with open(SRC_HTML, "rb") as f:
         h.update(f.read())
@@ -110,7 +112,20 @@ def source_hash():
             h.update(name.encode("utf-8"))
             h.update(b":")
             h.update(hashlib.sha256(f.read()).digest())
-    return h.hexdigest(), names
+    h.update(b"\0kotoba\0")
+    if os.path.isfile(KOTOBA_JSON):
+        with open(KOTOBA_JSON, "rb") as f:
+            h.update(f.read())
+    knames = []
+    if os.path.isdir(KOTOBA_AUDIO_SRC):
+        knames = sorted(n for n in os.listdir(KOTOBA_AUDIO_SRC) if n.lower().endswith(".mp3"))
+        for name in knames:
+            p = os.path.join(KOTOBA_AUDIO_SRC, name)
+            with open(p, "rb") as f:
+                h.update(name.encode("utf-8"))
+                h.update(b":")
+                h.update(hashlib.sha256(f.read()).digest())
+    return h.hexdigest(), names, knames
 
 
 def build_docs_html(source_text):
@@ -152,7 +167,156 @@ def variant_pwa_block(cfg):
 """ % {"short": cfg["short_name"]}
 
 
-def build_variant_html(source_text, cfg):
+KOTOBA_CSS = """  /* Kotoba 급수 선택 바 (N5·N4·N3·N2·N1 한 줄, 44px 터치 영역) */
+  .level-switch {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px;
+  }
+  .level-btn {
+    min-width: 0; min-height: 44px; padding: 0 2px; border-radius: 13px;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-muted);
+    font-family: inherit; font-size: clamp(13px, 3.6vw, 15px); font-weight: 800; letter-spacing: 0.2px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .level-btn:active { background: var(--surface-sub); }
+  .level-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); box-shadow: var(--shadow); }
+  .level-btn:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+"""
+
+KOTOBA_LEVEL_BAR_HTML = """  <div class="level-switch" id="levelSwitch" role="tablist" aria-label="급수 선택">
+    <button type="button" class="level-btn" data-level="N5" role="tab" aria-selected="false">N5</button>
+    <button type="button" class="level-btn" data-level="N4" role="tab" aria-selected="false">N4</button>
+    <button type="button" class="level-btn" data-level="N3" role="tab" aria-selected="false">N3</button>
+    <button type="button" class="level-btn" data-level="N2" role="tab" aria-selected="false">N2</button>
+    <button type="button" class="level-btn" data-level="N1" role="tab" aria-selected="false">N1</button>
+  </div>
+"""
+
+KOTOBA_END_JS = """/* ---- Kotoba 급수 선택 (N5~N1) ---- */
+function kotobaLevelOfLang(lang) { return KOTOBA_LANG_TO_LEVEL[lang] || 'N5'; }
+function kotobaSavedLevel() {
+  let lv = 'N5';
+  try { lv = localStorage.getItem('kotoba_level') || 'N5'; } catch (e) {}
+  return KOTOBA_LEVEL_TO_LANG[lv] ? lv : 'N5';
+}
+function updateLevelBar() {
+  const cur = kotobaLevelOfLang(curLang);
+  document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
+    const on = b.dataset.level === cur;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function selectKotobaLevel(level) {
+  if (!KOTOBA_LEVEL_TO_LANG[level]) return;
+  const keepTab = activeTabName();
+  stopAudio(); stopListenAll();
+  curLang = KOTOBA_LEVEL_TO_LANG[level];
+  curDay = getLastDay(curLang);
+  wordIdx = 0; sentIdx = 0;
+  try { localStorage.setItem('kotoba_level', level); } catch (e) {}
+  updateLevelBar();
+  renderDays(); renderWord(); renderSent(); updateDayProgress();
+  switchTab(keepTab);
+}
+document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
+  b.onclick = () => selectKotobaLevel(b.dataset.level);
+});
+(function initKotobaLevel() {
+  const lv = kotobaSavedLevel();
+  curLang = KOTOBA_LEVEL_TO_LANG[lv];
+  curDay = getLastDay(curLang);
+  wordIdx = 0; sentIdx = 0;
+  updateLevelBar();
+})();
+
+renderDays();
+renderWord();
+renderSent();
+updateDayProgress();
+"""
+
+KOTOBA_LEVEL_ORDER = ["N5", "N4", "N3", "N2"]
+
+
+def apply_kotoba_levels(s, kotoba):
+    """Kotoba(docs/jp/index.html)에 N5~N2 급수 탭·데이터·상태 키 분리를 주입한다."""
+    levels = kotoba.get("levels") or {}
+    clips = kotoba.get("audioClips") or {}
+    if list(levels.keys()) != KOTOBA_LEVEL_ORDER:
+        raise RuntimeError("kotoba_levels.json 급수 구성이 올바르지 않습니다: %s" % list(levels.keys()))
+    if not clips:
+        raise RuntimeError("kotoba_levels.json audioClips 가 비어 있습니다")
+
+    # 1) CSS
+    s = _sub_once(r"</style>", lambda m: KOTOBA_CSS + "</style>", s, "Kotoba CSS")
+
+    # 2) 급수 선택 바 HTML
+    s = _sub_once(r'\n  <div class="day-nav" id="dayRow">\n',
+                  lambda m: "\n" + KOTOBA_LEVEL_BAR_HTML + m.group(0), s, "Kotoba 급수 바")
+
+    # 3) AUDIO_CLIPS 에 kotoba 클립 병합 (audio/ 경로는 뒤에서 ../audio/ 로 바뀐다)
+    lines = []
+    for key, v in clips.items():
+        if not (isinstance(v, list) and len(v) == 3 and isinstance(v[0], str) and v[0].startswith("audio/")):
+            raise RuntimeError("kotoba audioClip 형식 오류: %s" % key)
+        path, a, b = v[0], float(v[1]), float(v[2])
+        if not (0 <= a < b):
+            raise RuntimeError("kotoba audioClip 구간 오류: %s" % key)
+        lines.append("  %s: ['%s', %.3f, %.3f]" % (key, path, a, b))
+    m = re.search(r"const AUDIO_CLIPS = \{\n(.*?)\n\};", s, re.S)
+    if not m:
+        raise RuntimeError("Kotoba 변환 실패: AUDIO_CLIPS 블록을 찾지 못했습니다")
+    for key in clips:
+        if re.search(r"^\s{2}%s\s*:" % re.escape(key), m.group(1), re.M):
+            raise RuntimeError("Kotoba audioClip 키 충돌: %s" % key)
+    new_block = "const AUDIO_CLIPS = {\n" + m.group(1) + ",\n" + ",\n".join(lines) + "\n};"
+    s = s[:m.start()] + new_block + s[m.end():]
+
+    # 4) 급수별 데이터 블록 (N5~N2) + N1(DATA.jp) 매핑
+    data_js = json.dumps(levels, ensure_ascii=False, separators=(",", ":"))
+    data_block = (
+        "\n/* ---- Kotoba 급수별 데이터 (N5~N2). N1은 미니앱 DATA.jp 를 그대로 쓴다 ---- */\n"
+        "const KOTOBA_LEVELS = " + data_js + ";\n"
+        "const KOTOBA_LEVEL_TO_LANG = { N5: 'n5', N4: 'n4', N3: 'n3', N2: 'n2', N1: 'jp' };\n"
+        "const KOTOBA_LANG_TO_LEVEL = { n5: 'N5', n4: 'N4', n3: 'N3', n2: 'N2', jp: 'N1' };\n"
+        "['n5', 'n4', 'n3', 'n2'].forEach(function (k) { DATA[k] = KOTOBA_LEVELS[KOTOBA_LANG_TO_LEVEL[k]]; });\n"
+    )
+    s = _sub_once(r"\nfunction latestDay\(lang\) \{", lambda m: data_block + m.group(0), s, "Kotoba 데이터 블록")
+
+    # 5) 급수별 localStorage 키 분리 (N1=jp 는 기존 'lang_' 키 유지)
+    s = _sub_once(
+        r"function getState\(id\) \{ return localStorage\.getItem\('lang_' \+ id\) \|\| ''; \}\n"
+        r"function setState\(id, val\) \{\n"
+        r"  if \(val\) localStorage\.setItem\('lang_' \+ id, val\);\n"
+        r"  else localStorage\.removeItem\('lang_' \+ id\);\n",
+        lambda m: (
+            "function kotobaStateKey(id) { return curLang === KOTOBA_LANG_TO_LEVEL.N1 ? 'lang_' + id : 'lang_' + curLang + '_' + id; }\n"
+            "function getState(id) { return localStorage.getItem(kotobaStateKey(id)) || ''; }\n"
+            "function setState(id, val) {\n"
+            "  const kotobaKey = kotobaStateKey(id);\n"
+            "  if (val) localStorage.setItem(kotobaKey, val);\n"
+            "  else localStorage.removeItem(kotobaKey);\n"
+        ), s, "Kotoba 상태 키")
+
+    # 6) 복습함은 현재 급수만
+    s = _sub_once(r"\['jp'\]\.forEach\(lang => \{", lambda m: "[curLang].forEach(lang => {", s, "Kotoba 복습함")
+    s = _sub_once(r"lang === 'jp' \? \(w\.sub \|\| w\.w\) : w\.w",
+                  lambda m: "lang !== 'en' ? (w.sub || w.w) : w.w", s, "Kotoba 복습함 발음")
+
+    # 7) 급수도 일본어 모드로 판정
+    if "curLang === 'jp'" not in s:
+        raise RuntimeError("Kotoba 변환 실패: curLang === 'jp' 패턴을 찾지 못했습니다")
+    s = s.replace("curLang === 'jp'", "curLang !== 'en'")
+
+    # 8) 초기 급수 복원 + 탭 연결 + 첫 렌더
+    s = _sub_once(
+        r"\nrenderDays\(\);\nrenderWord\(\);\nrenderSent\(\);\nupdateDayProgress\(\);\n",
+        lambda m: "\n" + KOTOBA_END_JS, s, "Kotoba 초기화")
+    return s
+
+
+def build_variant_html(source_text, cfg, kotoba=None):
     """원본 복사본을 한 언어 전용 앱으로 바꾼다. (원본 파일은 건드리지 않는다)"""
     lang = cfg["lang"]
     other = "jp" if lang == "en" else "en"
@@ -198,6 +362,9 @@ def build_variant_html(source_text, cfg):
         s = _sub_once(r"<body>", lambda m: '<body class="jp-mode">', s, "<body>")
         s = _sub_once(r'<div class="wrap" id="appRoot">',
                       lambda m: '<div class="wrap jp-mode" id="appRoot">', s, "appRoot")
+        if not kotoba:
+            raise RuntimeError("Kotoba 급수 데이터(kotoba_levels.json)가 필요합니다")
+        s = apply_kotoba_levels(s, kotoba)
 
     # 7) 오디오 경로: 한 단계 위 ../audio/ 로
     s = re.sub(r"(['\"`])audio/", lambda m: m.group(1) + "../audio/", s)
@@ -256,8 +423,11 @@ def main():
     if not os.path.isfile(SRC_HTML) or not os.path.isdir(SRC_AUDIO):
         sys.stderr.write("원본 mini-app 파일을 찾을 수 없습니다: %s\n" % SRC_DIR)
         return 2
+    if not os.path.isfile(KOTOBA_JSON) or not os.path.isdir(KOTOBA_AUDIO_SRC):
+        sys.stderr.write("Kotoba 급수 데이터(kotoba_levels.json / kotoba_audio/)를 찾을 수 없습니다\n")
+        return 2
 
-    cur_hash, audio_names = source_hash()
+    cur_hash, audio_names, kotoba_audio_names = source_hash()
     prev_hash = ""
     if os.path.isfile(HASH_FILE):
         with open(HASH_FILE, "r", encoding="utf-8") as f:
@@ -275,12 +445,14 @@ def main():
 
     with open(SRC_HTML, "r", encoding="utf-8") as f:
         source_text = f.read()
+    with open(KOTOBA_JSON, "r", encoding="utf-8") as f:
+        kotoba = json.load(f)
 
     # 통합본 + 영어 전용 + 일본어 전용을 같은 원본에서 한 번에 만든다.
     outputs = [(DOCS_HTML, build_docs_html(source_text), "index.html")]
     for lang, cfg in VARIANTS.items():
         outputs.append((os.path.join(DOCS, lang, "index.html"),
-                        build_variant_html(source_text, cfg), lang + "/index.html"))
+                        build_variant_html(source_text, cfg, kotoba), lang + "/index.html"))
         outputs.append((os.path.join(DOCS, lang, "manifest.json"),
                         build_variant_manifest(cfg), lang + "/manifest.json"))
     for path, content, label in outputs:
@@ -294,9 +466,10 @@ def main():
             changed = True
 
     os.makedirs(DOCS_AUDIO, exist_ok=True)
-    want = set(audio_names)
-    for name in audio_names:
-        src = os.path.join(SRC_AUDIO, name)
+    want = set(audio_names) | set(kotoba_audio_names)
+    audio_jobs = [(SRC_AUDIO, name) for name in audio_names] + [(KOTOBA_AUDIO_SRC, name) for name in kotoba_audio_names]
+    for src_dir, name in audio_jobs:
+        src = os.path.join(src_dir, name)
         dst = os.path.join(DOCS_AUDIO, name)
         ssize = os.path.getsize(src)
         if not os.path.isfile(dst) or os.path.getsize(dst) != ssize or _sha256(src) != _sha256(dst):
