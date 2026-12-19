@@ -89,15 +89,19 @@
   .jp-mode .chip.active { background: var(--jp); border-color: var(--jp); color: #fff; }
 
   .tabs {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
     background: var(--surface-sub); padding: 4px; border-radius: 14px; margin-bottom: 14px;
   }
   .tab-btn {
     border: 0; background: transparent; color: var(--ink-muted);
-    padding: 9px 2px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
-    line-height: 1.3;
+    padding: 6px 0; border-radius: 10px; font-size: clamp(10px, 2.8vw, 12px); font-weight: 700; cursor: pointer;
+    line-height: 1.3; min-height: 44px; white-space: nowrap; letter-spacing: -0.3px;
+    display: flex; align-items: center; justify-content: center;
   }
   .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  @media (max-width: 350px) {
+    .tab-btn { font-size: 9.4px; letter-spacing: -0.5px; }
+  }
 
   .card {
     background: var(--surface); border: 1px solid var(--line);
@@ -284,6 +288,63 @@
   }
   .quiz-exp.ok { border-left: 3px solid var(--ok); }
   .quiz-exp.bad { border-left: 3px solid var(--bad); }
+
+  /* 📑 전체목록 (목차 · 즉시 설명) */
+  .idx-tools { margin-bottom: 10px; }
+  .idx-tools .filter-row { margin-bottom: 8px; }
+  .idx-search {
+    width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px;
+    background: var(--surface); color: var(--ink); padding: 10px 13px; font-size: 16px;
+    font-family: inherit; outline: none; -webkit-appearance: none; appearance: none;
+  }
+  .idx-search::placeholder { color: var(--ink-muted); opacity: 0.85; }
+  .idx-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .jp-mode .idx-search:focus { border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+  .idx-summary { font-size: 12.5px; color: var(--ink-muted); margin: 0 2px 8px; }
+  .idx-day { padding: 14px; }
+  .idx-day-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+  }
+  .idx-day-head > div { min-width: 0; }
+  .idx-day-title { margin: 0; font-size: 16px; font-weight: 800; }
+  .idx-day-meta { margin: 0; font-size: 12px; color: var(--ink-muted); }
+  .idx-open-day { padding: 8px 11px; font-size: 12.5px; min-height: 40px; white-space: nowrap; flex-shrink: 0; }
+  .idx-group-label {
+    margin: 10px 0 6px; font-size: 12px; font-weight: 800; color: var(--accent-ink);
+  }
+  .jp-mode .idx-group-label { color: var(--jp); }
+  .idx-item {
+    border: 1px solid var(--line); border-radius: 12px; margin-bottom: 6px; background: var(--bg);
+    overflow: hidden;
+  }
+  .idx-item:last-child { margin-bottom: 0; }
+  .idx-row {
+    width: 100%; border: 0; background: transparent; color: var(--ink); text-align: left;
+    display: flex; align-items: flex-start; gap: 8px; padding: 10px 11px; min-height: 44px;
+    cursor: pointer; font-family: inherit; font-size: 14px;
+  }
+  .idx-row:active { background: var(--surface-sub); }
+  .idx-caret { flex: 0 0 auto; width: 12px; font-size: 11px; line-height: 1.7; color: var(--ink-muted); }
+  .idx-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .idx-title { font-weight: 800; font-size: 14.5px; line-height: 1.4; word-break: break-word; }
+  .idx-pos { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); margin-left: 5px; }
+  .idx-sub { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; word-break: break-word; }
+  .idx-detail {
+    border-top: 1px solid var(--line); padding: 10px 12px 12px; background: var(--surface);
+    font-size: 13.5px; line-height: 1.6;
+  }
+  .idx-detail ul { margin: 0 0 8px; padding-left: 18px; }
+  .idx-detail li { margin-bottom: 4px; }
+  .idx-examples { border-top: 1px dashed var(--line); padding-top: 8px; }
+  .idx-examples:first-child { border-top: 0; padding-top: 0; }
+  .idx-ex-label { margin: 0 0 4px; font-size: 12px; font-weight: 800; color: var(--accent-ink); }
+  .jp-mode .idx-ex-label { color: var(--jp); }
+  .idx-ex-line { margin: 0 0 4px; font-size: 13.5px; font-weight: 600; word-break: break-word; }
+  .idx-word-mean { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
+  .jp-mode .idx-word-mean { color: var(--jp); }
+  .idx-word-ex { margin: 0 0 10px; font-size: 13px; color: var(--ink-muted); }
+  .idx-tts-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .idx-tts-row .btn { padding: 8px 12px; font-size: 12.5px; min-height: 40px; }
   .hidden { display: none !important; }
 </style>
 <!-- PWA-INJECT-START -->
@@ -332,6 +393,7 @@
     <button class="tab-btn active" data-tab="study">📘 문법·문장</button>
     <button class="tab-btn" data-tab="quiz">🧩 퀴즈</button>
     <button class="tab-btn" data-tab="record">🔁 복습함</button>
+    <button class="tab-btn" data-tab="index">📑 전체목록</button>
   </div>
 
   <!-- TAB 1: DAILY 10 WORDS -->
@@ -429,6 +491,20 @@
       <div class="card-meta"><span class="tag">🔁 복습함 (영어 + 일본어)</span></div>
       <div id="reviewList"></div>
     </div>
+  </section>
+
+  <!-- TAB 5: ALL INDEX (목차 · 즉시 설명) -->
+  <section id="tab-index" class="hidden">
+    <div class="idx-tools">
+      <div class="filter-row" id="indexFilterRow">
+        <button class="filter-btn active" type="button" data-ifilter="all">전체</button>
+        <button class="filter-btn" type="button" data-ifilter="grammar">문법만</button>
+        <button class="filter-btn" type="button" data-ifilter="words">단어만</button>
+      </div>
+      <input class="idx-search" id="indexSearch" type="search" placeholder="단어·문법·뜻 검색..." autocomplete="off" aria-label="단어·문법·뜻 검색">
+    </div>
+    <p class="idx-summary" id="indexSummary"></p>
+    <div id="indexList"></div>
   </section>
 </div>
 
@@ -1962,6 +2038,293 @@ function renderRecord() {
   }
 }
 
+/* ---- 📑 전체목록 (Day별 문법·단어 목차, 누르면 즉시 설명 펼침) ---- */
+let indexFilter = 'all';
+let indexQuery = '';
+const indexOpen = {};
+
+function indexKey(type, day, id) { return type + '-' + day + '-' + id; }
+
+function indexPlain(s) {
+  return String(s == null ? '' : s).replace(/<[^>]+>/g, ' ');
+}
+
+function indexGrammarParts(g) {
+  const explain = [];
+  const examples = [];
+  if (Array.isArray(g.explain)) explain.push(...g.explain);
+  else if (typeof g.explain === 'string' && g.explain) explain.push(g.explain);
+  (g.detail || []).forEach(x => {
+    const s = String(x);
+    if (/기본\s*예문/.test(indexPlain(s))) {
+      examples.push(s.replace(/^\s*<strong>[^<]*<\/strong>\s*[:：]?\s*/, ''));
+    } else {
+      explain.push(s);
+    }
+  });
+  if (Array.isArray(g.examples)) {
+    g.examples.forEach(e => {
+      examples.push(typeof e === 'string' ? e : (e && (e.t || e.jp || e.en || e.text)) || '');
+    });
+  } else if (typeof g.examples === 'string' && g.examples) {
+    examples.push(g.examples);
+  }
+  return { explain, examples };
+}
+
+function indexGrammarMatches(g, q) {
+  if (!q) return true;
+  const parts = indexGrammarParts(g);
+  const hay = [g.grammar, g.desc].concat(parts.explain, parts.examples).map(indexPlain).join(' ').toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+
+function indexWordMatches(w, q) {
+  if (!q) return true;
+  return [w.w, w.sub, w.m, w.ex].join(' ').toLowerCase().indexOf(q) >= 0;
+}
+
+function renderIndex() {
+  const listEl = document.getElementById('indexList');
+  const sumEl = document.getElementById('indexSummary');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  const q = indexQuery.trim().toLowerCase();
+  const days = DATA[curLang].days;
+  const dayKeys = Object.keys(days).map(Number).sort((a, b) => a - b);
+  let shownItems = 0;
+  let totalGrammar = 0;
+  let totalWords = 0;
+  dayKeys.forEach(dk => {
+    const day = days[dk];
+    const grammars = day.grammars || [];
+    const words = day.words || [];
+    totalGrammar += grammars.length;
+    totalWords += words.length;
+    const showG = indexFilter !== 'words';
+    const showW = indexFilter !== 'grammar';
+    const dayGrammars = showG
+      ? grammars.map((g, i) => ({ g, i })).filter(o => indexGrammarMatches(o.g, q))
+      : [];
+    const dayWords = showW ? words.filter(w => indexWordMatches(w, q)) : [];
+    if (!dayGrammars.length && !dayWords.length) return;
+    shownItems += dayGrammars.length + dayWords.length;
+
+    const dayEl = document.createElement('section');
+    dayEl.className = 'card idx-day';
+
+    const head = document.createElement('div');
+    head.className = 'idx-day-head';
+    const headText = document.createElement('div');
+    const h3 = document.createElement('h3');
+    h3.className = 'idx-day-title';
+    h3.textContent = 'Day ' + dk;
+    const meta = document.createElement('p');
+    meta.className = 'idx-day-meta';
+    meta.textContent = `문법 ${grammars.length} · 단어 ${words.length}`;
+    headText.appendChild(h3);
+    headText.appendChild(meta);
+    const openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'btn idx-open-day';
+    openBtn.textContent = '이 Day 열기 →';
+    openBtn.onclick = () => {
+      curDay = dk;
+      saveLastDay(curLang, curDay);
+      wordIdx = 0; sentIdx = 0;
+      renderDays(); renderWord(); renderSent();
+      switchTab('study');
+    };
+    head.appendChild(headText);
+    head.appendChild(openBtn);
+    dayEl.appendChild(head);
+
+    if (dayGrammars.length) {
+      const gl = document.createElement('div');
+      gl.className = 'idx-group-label';
+      gl.textContent = `📘 문법 ${dayGrammars.length}개`;
+      dayEl.appendChild(gl);
+      dayGrammars.forEach(({ g, i }) => {
+        const key = indexKey('g', dk, i);
+        const item = document.createElement('div');
+        item.className = 'idx-item';
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'idx-row';
+        row.setAttribute('aria-expanded', indexOpen[key] ? 'true' : 'false');
+        const caret = document.createElement('span');
+        caret.className = 'idx-caret';
+        caret.textContent = indexOpen[key] ? '▼' : '▶';
+        const main = document.createElement('span');
+        main.className = 'idx-main';
+        const title = document.createElement('span');
+        title.className = 'idx-title';
+        title.textContent = g.grammar;
+        main.appendChild(title);
+        if (g.desc) {
+          const sub = document.createElement('span');
+          sub.className = 'idx-sub';
+          sub.textContent = g.desc;
+          main.appendChild(sub);
+        }
+        row.appendChild(caret);
+        row.appendChild(main);
+
+        const detail = document.createElement('div');
+        detail.className = 'idx-detail' + (indexOpen[key] ? '' : ' hidden');
+        const parts = indexGrammarParts(g);
+        if (parts.explain.length) {
+          const ul = document.createElement('ul');
+          parts.explain.forEach(x => {
+            const li = document.createElement('li');
+            li.innerHTML = x;
+            ul.appendChild(li);
+          });
+          detail.appendChild(ul);
+        }
+        if (parts.examples.length) {
+          const box = document.createElement('div');
+          box.className = 'idx-examples';
+          const lab = document.createElement('p');
+          lab.className = 'idx-ex-label';
+          lab.textContent = '기본 예문';
+          box.appendChild(lab);
+          const lines = [];
+          parts.examples.forEach(x => {
+            String(x).split(/\s+\/\s+/).forEach(p => { if (p.trim()) lines.push(p.trim()); });
+          });
+          lines.forEach(line => {
+            const p = document.createElement('p');
+            p.className = 'idx-ex-line';
+            p.textContent = line;
+            box.appendChild(p);
+          });
+          detail.appendChild(box);
+        }
+        row.onclick = () => {
+          if (indexOpen[key]) delete indexOpen[key];
+          else indexOpen[key] = true;
+          const open = !!indexOpen[key];
+          detail.classList.toggle('hidden', !open);
+          caret.textContent = open ? '▼' : '▶';
+          row.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        item.appendChild(row);
+        item.appendChild(detail);
+        dayEl.appendChild(item);
+      });
+    }
+
+    if (dayWords.length) {
+      const wl = document.createElement('div');
+      wl.className = 'idx-group-label';
+      wl.textContent = `🔤 단어 ${dayWords.length}개`;
+      dayEl.appendChild(wl);
+      dayWords.forEach(w => {
+        const key = indexKey('w', dk, w.id);
+        const item = document.createElement('div');
+        item.className = 'idx-item';
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'idx-row';
+        row.setAttribute('aria-expanded', indexOpen[key] ? 'true' : 'false');
+        const caret = document.createElement('span');
+        caret.className = 'idx-caret';
+        caret.textContent = indexOpen[key] ? '▼' : '▶';
+        const main = document.createElement('span');
+        main.className = 'idx-main';
+        const title = document.createElement('span');
+        title.className = 'idx-title';
+        title.textContent = w.w;
+        if (w.sub) {
+          const pos = document.createElement('span');
+          pos.className = 'idx-pos';
+          pos.textContent = w.sub;
+          title.appendChild(pos);
+        }
+        main.appendChild(title);
+        if (w.m) {
+          const sub = document.createElement('span');
+          sub.className = 'idx-sub';
+          sub.textContent = w.m;
+          main.appendChild(sub);
+        }
+        row.appendChild(caret);
+        row.appendChild(main);
+
+        const detail = document.createElement('div');
+        detail.className = 'idx-detail' + (indexOpen[key] ? '' : ' hidden');
+        const mean = document.createElement('p');
+        mean.className = 'idx-word-mean';
+        mean.textContent = curLang === 'jp' ? (w.sub ? `${w.sub} — ${w.m}` : w.m) : w.m;
+        detail.appendChild(mean);
+        if (w.ex) {
+          const ex = document.createElement('p');
+          ex.className = 'idx-word-ex';
+          ex.textContent = w.ex;
+          detail.appendChild(ex);
+        }
+        const btns = document.createElement('div');
+        btns.className = 'idx-tts-row';
+        if (curLang === 'en') {
+          const us = document.createElement('button');
+          us.type = 'button';
+          us.className = 'btn';
+          us.textContent = '🇺🇸 미국식';
+          us.onclick = () => playItemAudio(w.id, w.w, 'en-US', us, '🇺🇸 미국식');
+          const gb = document.createElement('button');
+          gb.type = 'button';
+          gb.className = 'btn';
+          gb.textContent = '🇬🇧 영국식';
+          gb.onclick = () => playItemAudio(w.id + '_gb', w.w, 'en-GB', gb, '🇬🇧 영국식');
+          btns.appendChild(us);
+          btns.appendChild(gb);
+        } else {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn';
+          b.textContent = '🔊 발음';
+          b.onclick = () => playItemAudio(w.id, w.sub || w.w, DATA[curLang].ttsLang, b, '🔊 발음');
+          btns.appendChild(b);
+        }
+        detail.appendChild(btns);
+        row.onclick = () => {
+          if (indexOpen[key]) delete indexOpen[key];
+          else indexOpen[key] = true;
+          const open = !!indexOpen[key];
+          detail.classList.toggle('hidden', !open);
+          caret.textContent = open ? '▼' : '▶';
+          row.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        item.appendChild(row);
+        item.appendChild(detail);
+        dayEl.appendChild(item);
+      });
+    }
+    listEl.appendChild(dayEl);
+  });
+
+  const total = totalGrammar + totalWords;
+  if (sumEl) {
+    if (!dayKeys.length) {
+      sumEl.textContent = '';
+    } else if (!q && indexFilter === 'all') {
+      sumEl.textContent = `Day ${dayKeys[0]}~${dayKeys[dayKeys.length - 1]} · 문법 ${totalGrammar}개 · 단어 ${totalWords}개`;
+    } else {
+      sumEl.textContent = `표시 ${shownItems}개 / 전체 ${total}개 (문법 ${totalGrammar} · 단어 ${totalWords})`;
+    }
+  }
+  if (!shownItems) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-box';
+    const strong = document.createElement('strong');
+    strong.textContent = '찾는 항목이 없어요';
+    empty.appendChild(strong);
+    empty.appendChild(document.createTextNode('다른 단어·문법·뜻으로 검색하거나 필터를 바꿔 보세요.'));
+    listEl.appendChild(empty);
+  }
+}
+
 /* ---- 오늘의 퀴즈 (문제은행 랜덤 5문제) ---- */
 function quizDayKey() {
   const now = new Date();
@@ -2092,6 +2455,7 @@ function activeTabName() {
   if (!document.getElementById('tab-study').classList.contains('hidden')) return 'study';
   if (!document.getElementById('tab-quiz').classList.contains('hidden')) return 'quiz';
   if (!document.getElementById('tab-record').classList.contains('hidden')) return 'record';
+  if (!document.getElementById('tab-index').classList.contains('hidden')) return 'index';
   return 'study';
 }
 
@@ -2101,14 +2465,16 @@ function switchTab(t) {
   document.getElementById('tab-words').classList.toggle('hidden', t !== 'words');
   document.getElementById('tab-study').classList.toggle('hidden', t !== 'study');
   document.getElementById('tab-record').classList.toggle('hidden', t !== 'record');
+  document.getElementById('tab-index').classList.toggle('hidden', t !== 'index');
   const tabQuiz = document.getElementById('tab-quiz');
   if (tabQuiz) tabQuiz.classList.toggle('hidden', t !== 'quiz');
-  const hideDay = t === 'quiz';
+  const hideDay = t === 'quiz' || t === 'index';
   document.getElementById('dayRow').classList.toggle('hidden', hideDay);
   document.getElementById('dayProgressBox').classList.toggle('hidden', hideDay);
   if (t === 'record') renderRecord();
   if (t === 'words') renderWord();
   if (t === 'quiz') renderQuiz();
+  if (t === 'index') renderIndex();
 }
 
 document.getElementById('langEnBtn').onclick = () => {
@@ -2209,6 +2575,18 @@ document.getElementById('nextSentBtn').onclick = () => {
 };
 
 document.getElementById('quizResetBtn').onclick = () => { newQuizSet(curLang); renderQuiz(); };
+
+document.querySelectorAll('#indexFilterRow .filter-btn').forEach(btn => {
+  btn.onclick = () => {
+    indexFilter = btn.dataset.ifilter || 'all';
+    document.querySelectorAll('#indexFilterRow .filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderIndex();
+  };
+});
+document.getElementById('indexSearch').addEventListener('input', e => {
+  indexQuery = e.target.value || '';
+  renderIndex();
+});
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = () => switchTab(btn.dataset.tab);
