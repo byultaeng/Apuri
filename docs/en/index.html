@@ -408,11 +408,11 @@
   .idx-tts-row .btn { padding: 8px 12px; font-size: 12.5px; min-height: 40px; }
   /* 단어 탭: 전체(단어만 목록) · 상세(카드) */
   .word-layout { display: block; }
-  .word-list-pane { display: flex; flex-direction: column; gap: 6px; }
+  .word-list-pane { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .word-list-btn {
-    width: 100%; min-height: 48px; padding: 11px 14px; text-align: left;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
-    color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800;
+    width: 100%; min-height: 44px; padding: 9px 10px; text-align: center;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 800;
     cursor: pointer; word-break: break-word;
   }
   .word-list-btn:active { background: var(--surface-sub); }
