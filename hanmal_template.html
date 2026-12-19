@@ -407,6 +407,30 @@
   .idx-word-ex { margin: 0 0 10px; font-size: 13px; color: var(--ink-muted); }
   .idx-tts-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .idx-tts-row .btn { padding: 8px 12px; font-size: 12.5px; min-height: 40px; }
+  .idx-word-layout {
+    display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+    gap: 8px; align-items: start;
+  }
+  .idx-word-list { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .idx-word-btn {
+    width: 100%; min-height: 44px; padding: 9px 11px; text-align: left;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+    color: var(--ink); font-family: inherit; font-size: 14.5px; font-weight: 800;
+    cursor: pointer; word-break: break-word;
+  }
+  .idx-word-btn:active { background: var(--surface-sub); }
+  .idx-word-btn.active {
+    border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink);
+  }
+  .jp-mode .idx-word-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); }
+  .kr-mode .idx-word-btn.active { border-color: var(--kr); background: var(--kr-soft); color: var(--kr); }
+  .idx-word-pane {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+    padding: 12px; min-width: 0; position: sticky; top: 8px;
+    font-size: 13.5px; line-height: 1.6;
+  }
+  .idx-word-pane-title { margin: 0 0 2px; font-size: 17px; font-weight: 900; word-break: break-word; }
+  .idx-word-pane-sub { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
   .hidden { display: none !important; }
 
   /* Hanmal ระดับ 선택 바 (ระดับต้น · ระดับกลาง · ระดับสูง 3열) */
@@ -517,6 +541,7 @@
     </div>
     <div class="listen-bar">
       <button class="btn primary" id="listenAllBtn">🔊 ฟังทั้งหมด</button>
+      <button class="btn" id="listenCurrentBtn">🔊 ฟังประโยคนี้</button>
       <span class="listen-status" id="listenStatus"></span>
     </div>
     <div class="card" id="sentCard">
@@ -1402,70 +1427,77 @@ function renderIndex() {
       wl.className = 'idx-group-label';
       wl.textContent = `🔤 คำศัพท์ ${dayWords.length} คำ`;
       body.appendChild(wl);
-      dayWords.forEach(w => {
-        const key = indexKey('w', dk, w.id);
-        const item = document.createElement('div');
-        item.className = 'idx-item';
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'idx-row';
-        row.setAttribute('aria-expanded', indexOpen[key] ? 'true' : 'false');
-        const caret = document.createElement('span');
-        caret.className = 'idx-caret';
-        caret.textContent = indexOpen[key] ? '▼' : '▶';
-        const main = document.createElement('span');
-        main.className = 'idx-main';
-        const title = document.createElement('span');
-        title.className = 'idx-title';
+      const layout = document.createElement('div');
+      layout.className = 'idx-word-layout';
+      const wordList = document.createElement('div');
+      wordList.className = 'idx-word-list';
+      const pane = document.createElement('div');
+      pane.className = 'idx-word-pane';
+      layout.appendChild(wordList);
+      layout.appendChild(pane);
+      body.appendChild(layout);
+      const wordBtns = [];
+      const showWord = (w, btn) => {
+        wordBtns.forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        pane.innerHTML = '';
+        const title = document.createElement('p');
+        title.className = 'idx-word-pane-title';
         title.textContent = w.w;
+        pane.appendChild(title);
         if (w.sub) {
-          const pos = document.createElement('span');
-          pos.className = 'idx-pos';
-          pos.textContent = w.sub;
-          title.appendChild(pos);
+          const sub = document.createElement('p');
+          sub.className = 'idx-word-pane-sub';
+          sub.textContent = w.sub;
+          pane.appendChild(sub);
         }
-        main.appendChild(title);
-        if (w.m) {
-          const sub = document.createElement('span');
-          sub.className = 'idx-sub';
-          sub.textContent = w.m;
-          main.appendChild(sub);
-        }
-        row.appendChild(caret);
-        row.appendChild(main);
-
-        const detail = document.createElement('div');
-        detail.className = 'idx-detail' + (indexOpen[key] ? '' : ' hidden');
         const mean = document.createElement('p');
         mean.className = 'idx-word-mean';
         mean.textContent = w.sub ? `${w.sub} — ${w.m}` : w.m;
-        detail.appendChild(mean);
+        pane.appendChild(mean);
         if (w.ex) {
           const ex = document.createElement('p');
           ex.className = 'idx-word-ex';
           ex.textContent = w.ex;
-          detail.appendChild(ex);
+          pane.appendChild(ex);
         }
         const btns = document.createElement('div');
         btns.className = 'idx-tts-row';
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'btn';
-        b.textContent = '🔊 ฟังเสียง';
-        b.onclick = () => playItemAudio(w.id, w.w, DATA[curLang].ttsLang, b, '🔊 ฟังเสียง');
-        btns.appendChild(b);
-        detail.appendChild(btns);
-        row.onclick = () => {
-          if (indexOpen[key]) delete indexOpen[key];
-          else indexOpen[key] = true;
-          const open = !!indexOpen[key];
-          detail.classList.toggle('hidden', !open);
-          caret.textContent = open ? '▼' : '▶';
-          row.setAttribute('aria-expanded', open ? 'true' : 'false');
-        };
-        item.appendChild(row);
-        item.appendChild(detail);
-        body.appendChild(item);
+        if (curLang === 'en') {
+          const us = document.createElement('button');
+          us.type = 'button';
+          us.className = 'btn';
+          us.textContent = '🇺🇸 미국식';
+          us.onclick = () => playItemAudio(w.id, w.w, 'en-US', us, '🇺🇸 미국식');
+          const gb = document.createElement('button');
+          gb.type = 'button';
+          gb.className = 'btn';
+          gb.textContent = '🇬🇧 영국식';
+          gb.onclick = () => playItemAudio(w.id + '_gb', w.w, 'en-GB', gb, '🇬🇧 영국식');
+          btns.appendChild(us);
+          btns.appendChild(gb);
+        } else {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn';
+          b.textContent = '🔊 ฟังเสียง';
+          b.onclick = () => playItemAudio(w.id, w.w, DATA[curLang].ttsLang, b, '🔊 ฟังเสียง');
+          btns.appendChild(b);
+        }
+        pane.appendChild(btns);
+      };
+      dayWords.forEach((w, wi) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'idx-word-btn';
+        btn.textContent = w.w;
+        btn.setAttribute('aria-pressed', wi === 0 ? 'true' : 'false');
+        btn.onclick = () => showWord(w, btn);
+        wordBtns.push(btn);
+        wordList.appendChild(btn);
+        if (wi === 0) showWord(w, btn);
       });
     }
     listEl.appendChild(dayEl);
@@ -1706,6 +1738,10 @@ document.getElementById('wordFilterReview').onclick = () => {
 };
 
 document.getElementById('listenAllBtn').onclick = toggleListenAll;
+document.getElementById('listenCurrentBtn').onclick = () => {
+  const s = DATA[curLang].days[curDay].sents[sentIdx];
+  playItemAudio(s.id, s.t, DATA[curLang].ttsLang, document.getElementById('listenCurrentBtn'), '🔊 ฟังประโยคนี้');
+};
 
 document.getElementById('grammarToggleBtn').onclick = () => {
   const det = document.getElementById('grammarDetail');
@@ -1713,7 +1749,13 @@ document.getElementById('grammarToggleBtn').onclick = () => {
   document.getElementById('grammarToggleBtn').textContent = hidden ? '📖 ดูคำอธิบายไวยากรณ์ ▾' : '📖 ซ่อนคำอธิบายไวยากรณ์ ▴';
 };
 
-document.getElementById('revealSentBtn').onclick = () => document.getElementById('sentAnsBox').classList.remove('hidden');
+document.getElementById('revealSentBtn').onclick = () => {
+  const box = document.getElementById('sentAnsBox');
+  const open = box.classList.toggle('hidden') === false;
+  const btn = document.getElementById('revealSentBtn');
+  btn.textContent = open ? '🙈 ซ่อนคำอ่าน · คำแปล' : '👀 ดูคำอ่าน · คำแปล';
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+};
 document.getElementById('sentTtsBtn').onclick = () => {
   const s = DATA[curLang].days[curDay].sents[sentIdx];
   playItemAudio(s.id, s.t, DATA[curLang].ttsLang, document.getElementById('sentTtsBtn'), '🔊 ฟังเสียง');
