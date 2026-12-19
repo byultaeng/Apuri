@@ -99,7 +99,7 @@ VARIANTS = {
         "h1": "📚 Fluentia EN",
         "short_name": "Fluentia EN",
         "manifest_name": "Fluentia EN",
-        "manifest_desc": "매일 오전 6시에 새 Day가 추가되는 영어 전용 공부 앱. Day별 단어 10개, 문법, 문장 6개와 복습함을 제공합니다.",
+        "manifest_desc": "매일 오전 6시에 새 Day가 추가되는 영어 전용 공부 앱. Day별 단어 10개, 문법 3~4개, 문장 6~7개, 퀴즈 5문제와 복습함을 제공합니다.",
         "theme_color": "#2563EB",
         "review_tag": "복습함 (영어)",
     },
@@ -110,7 +110,7 @@ VARIANTS = {
         "h1": "📚 Fluentia JP",
         "short_name": "Fluentia JP",
         "manifest_name": "Fluentia JP",
-        "manifest_desc": "매일 오전 6시에 새 Day가 추가되는 일본어 전용 공부 앱. Day별 단어 10개, 문법, 문장 6개와 복습함을 제공합니다.",
+        "manifest_desc": "매일 오전 6시에 새 Day가 추가되는 일본어 전용 공부 앱. Day별 단어 10개, 문법 3~4개, 문장 6~7개, 퀴즈 5문제와 복습함을 제공합니다.",
         "theme_color": "#E11D48",
         "review_tag": "복습함 (일본어)",
     },
@@ -239,11 +239,11 @@ KOTOBA_LEVEL_BAR_HTML = """  <div class="level-switch" id="levelSwitch" role="ta
 """
 
 KOTOBA_END_JS = """/* ---- Kotoba 급수 선택 (N5~N1) ---- */
-function kotobaLevelOfLang(lang) { return KOTOBA_LANG_TO_LEVEL[lang] || 'N5'; }
+function kotobaLevelOfLang(lang) { return KOTOBA_LANG_TO_LEVEL[lang] || 'N1'; }
 function kotobaSavedLevel() {
-  let lv = 'N5';
-  try { lv = localStorage.getItem('kotoba_level') || 'N5'; } catch (e) {}
-  return KOTOBA_LEVEL_TO_LANG[lv] ? lv : 'N5';
+  let lv = 'N1';
+  try { lv = localStorage.getItem('kotoba_level') || 'N1'; } catch (e) {}
+  return KOTOBA_LEVEL_TO_LANG[lv] ? lv : 'N1';
 }
 function updateLevelBar() {
   const cur = kotobaLevelOfLang(curLang);

@@ -1,7 +1,7 @@
 {
   "name": "Fluentia EN",
   "short_name": "Fluentia EN",
-  "description": "매일 오전 6시에 새 Day가 추가되는 영어 전용 공부 앱. Day별 단어 10개, 문법, 문장 6개와 복습함을 제공합니다.",
+  "description": "매일 오전 6시에 새 Day가 추가되는 영어 전용 공부 앱. Day별 단어 10개, 문법 3~4개, 문장 6~7개, 퀴즈 5문제와 복습함을 제공합니다.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/Apuri/en/",

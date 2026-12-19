@@ -63,6 +63,7 @@
   }
   .brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
   .brand p { margin: 0; font-size: 12px; color: var(--ink-muted); }
+  .brand .brand-names { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1px; opacity: 0.95; }
 
   /* Language Switcher */
   .lang-switch {
@@ -321,6 +322,21 @@
   }
   .quiz-exp.ok { border-left: 3px solid var(--ok); }
   .quiz-exp.bad { border-left: 3px solid var(--bad); }
+  /* 틀린 퀴즈 다시 풀기 안내 바 · 복습함 연결 */
+  .quiz-retry-bar, .quiz-wrong-review {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--warn-soft); border: 1.5px solid var(--warn); border-radius: 14px;
+    padding: 10px 13px; margin-bottom: 12px;
+  }
+  .quiz-wrong-review { border-radius: 12px; margin-bottom: 10px; }
+  .quiz-retry-bar .qr-text, .quiz-wrong-review .qwr-text { font-size: 13px; font-weight: 700; line-height: 1.4; min-width: 0; }
+  .quiz-retry-bar .qr-btn, .quiz-wrong-review .qr-btn {
+    flex: 0 0 auto; min-height: 44px; padding: 0 12px; border-radius: 12px;
+    border: 1.5px solid var(--warn); background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .quiz-retry-bar .qr-btn:active, .quiz-wrong-review .qr-btn:active { filter: brightness(0.97); }
+  .quiz-retry-bar .qr-btn:focus-visible, .quiz-wrong-review .qr-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
 
   /* 📑 전체목록 (목차 · 즉시 설명) */
   .idx-tools { margin-bottom: 10px; }
@@ -487,12 +503,13 @@
   <div class="top-bar">
     <div class="brand">
       <h1>📚 Fluentia JP</h1>
-      <p>하루 10단어 + 문법 3개 + 짧은 문장 6개</p>
+      <p class="brand-names">Fluentia · Fluentia EN · Fluentia JP</p>
+      <p id="brandSub">Day 6 · 단어 10개 · 문법 4개 · 문장 7개</p>
     </div>
   </div>
 
   <div class="lang-switch hidden" aria-hidden="true">
-    <button class="lang-btn" id="langEnBtn" disabled tabindex="-1">🇺🇸 영어 (초중급)</button>
+    <button class="lang-btn" id="langEnBtn" disabled tabindex="-1">🇺🇸 영어 (B2~C1)</button>
     <button class="lang-btn active-jp" id="langJpBtn" disabled tabindex="-1">🇯🇵 일본어 (N1·N2)</button>
   </div>
 
@@ -625,7 +642,11 @@
   <section id="tab-quiz" class="hidden">
     <div class="quiz-banner">
       <p class="qb-title">🧩 오늘의 퀴즈</p>
-      <p class="qb-sub">매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 문법·뉘앙스·문장 구조</p>
+      <p class="qb-sub" id="quizBannerSub">매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 문법·뉘앙스·문장 구조</p>
+    </div>
+    <div class="quiz-retry-bar hidden" id="quizRetryBar">
+      <span class="qr-text">❌ 틀린 문제 <strong id="quizWrongCount">0</strong>개 — 다음 퀴즈 맨 앞에 다시 출제돼요</span>
+      <button type="button" class="qr-btn" id="quizRetryBtn">틀린 문제 다시 풀기</button>
     </div>
     <div class="quiz-head">
       <span class="quiz-score" id="quizScore">맞힌 개수 0 / 5</span>
@@ -1850,7 +1871,7 @@ const DATA = {
             ]
           },
           {
-            grammar: '〜ざるを得ない (N1)',
+            grammar: '〜ざるを得ない (N2)',
             desc: '"어쩔 수 없이 ~해야 한다" (본심과 달리 상황상 ~할 수밖에 없음)',
             detail: [
               '<strong>접속</strong>: 동사 ない형 어간 + ざるを得ない (단, する → <u>せ</u>ざるを得ない, 来る → こざるを得ない!)',
@@ -1999,7 +2020,7 @@ const DATA = {
       6: {
         grammars: [
           {
-            grammar: "〜に伴って (N1)",
+            grammar: "〜に伴って (N1·N2)",
             desc: "\"~에 수반되어 / ~함에 따라\" (한쪽 변화에 따라 다른 것도 함께 변함, 공식적·문어적)",
             detail: [
               "<strong>접속</strong>: 명사 + に伴って / 동사 사전형 + のに伴って (예: 業務を引き継ぐのに伴って, 工事に伴って)",
@@ -2009,7 +2030,7 @@ const DATA = {
             ]
           },
           {
-            grammar: "〜につれて (N1)",
+            grammar: "〜につれて (N2)",
             desc: "\"~함에 따라\" (점진적인 변화에 따라 자연스럽게 변함)",
             detail: [
               "<strong>접속</strong>: 동사 사전형 + につれて / 명사 + につれて (예: 経験を積むにつれて, 年を取るにつれて)",
@@ -2019,7 +2040,7 @@ const DATA = {
             ]
           },
           {
-            grammar: "〜にしたがって (N1)",
+            grammar: "〜にしたがって (N2)",
             desc: "\"~에 따라\" (변화 동반 / 지시·규칙을 따름)",
             detail: [
               "<strong>접속</strong>: 동사 사전형 + にしたがって / 명사 + にしたがって (예: 時代の変化にしたがって, 指示にしたがって)",
@@ -2029,7 +2050,7 @@ const DATA = {
             ]
           },
           {
-            grammar: "〜とともに (N1)",
+            grammar: "〜とともに (N2)",
             desc: "\"~와 함께 / ~함과 동시에\" (동반자·변화 동반 둘 다 가능)",
             detail: [
               "<strong>접속</strong>: 명사 + とともに / 동사 사전형 + とともに (예: 家族とともに, 信頼が揺らぐとともに)",
@@ -2067,26 +2088,26 @@ const DATA = {
 
 /* ---- 오늘의 퀴즈 문제은행 (문법·뉘앙스·문장 구조 비교 전용) ---- */
 DATA.en.quizPool = [
-  { id: 'enq1', q: 'The train ___ arrive — it is already at the platform.', choices: ['is supposed to', 'is about to', 'used to', 'would rather'], ans: 1, exp: '눈앞에 기차가 보이는 임박 상황 → be about to. be supposed to는 정해진 약속·규칙.' },
+  { id: 'enq1', q: 'The train ___ arrive — it is already right at the platform.', choices: ['is used to', 'is about to', 'used to', 'would rather'], ans: 1, exp: '눈앞에 기차가 보이는 임박 상황 → be about to + 동사원형. be used to(+ -ing·명사)는 “~에 익숙하다”, used to는 “예전엔 ~하곤 했다”.' },
   { id: 'enq2', q: 'You ___ bring your ID card — it is the office rule.', choices: ['are about to', 'are supposed to', 'would rather', 'used to'], ans: 1, exp: '규칙·정해진 약속 → be supposed to + 동사원형.' },
-  { id: 'enq3', q: 'We ___ move to a new office next month — we already signed the contract.', choices: ['are about to', 'will', 'are going to', 'are supposed to'], ans: 2, exp: '이미 정해 둔 계획 → be going to. will은 말하는 순간의 즉흥 결정.' },
+  { id: 'enq3', q: 'We ___ move to a new office next month — we decided on it last month.', choices: ['are about to', 'would', 'are going to', 'used to'], ans: 2, exp: '이미 정해 둔 계획 → be going to. are about to는 눈앞의 임박, would는 과거의 반복·가정, used to는 과거의 습관·상태.' },
   { id: 'enq4', q: 'He ___ smoke, but he quit last year.', choices: ['used to', 'is used to', 'was used to', 'be used to'], ans: 0, exp: '지금은 안 하는 옛날 습관, be 없이 → used to + 동사원형.' },
   { id: 'enq5', q: "I'm used to ___ every weekend.", choices: ['work', 'working', 'used to work', 'worked'], ans: 1, exp: 'be used to + -ing = ~에 익숙하다. 뒤에 동사가 오면 반드시 -ing.' },
   { id: 'enq6', q: 'This checklist is used to ___ what we often forget.', choices: ['remember', 'remembering', 'remembered', 'be remembered'], ans: 0, exp: '물건 주어 + be used to + 동사원형 = ~하는 데 사용되다(수동태).' },
   { id: 'enq7', q: 'A key is used to ___ the door.', choices: ['open', 'opening', 'opened', 'be opened'], ans: 0, exp: 'be used to + 동사원형 = ~하는 데 쓰이다. -ing가 오면 “~에 익숙하다”가 돼요.' },
-  { id: 'enq8', q: "You ___ pay right now — we'll bill you later.", choices: ['must not', "don't have to", 'have to', 'had better not'], ans: 1, exp: '~할 필요 없다 → don\'t have to. must not은 금지(~하면 안 된다).' },
+  { id: 'enq8', q: "You ___ pay right now — we'll bill you later.", choices: ['must not', "don't have to", 'have to', "didn't have to"], ans: 1, exp: '~할 필요 없다 → don\'t have to. must not은 금지(~하면 안 된다), didn\'t have to는 과거에 ~할 필요가 없었다.' },
   { id: 'enq9', q: 'You ___ touch this button — it stops the whole line.', choices: ["don't have to", 'must not', "don't need to", 'should'], ans: 1, exp: '~하면 절대 안 된다(금지) → must not. don\'t have to는 ~할 필요 없다.' },
   { id: 'enq10', q: "You'd better ___ — or you'll miss the bus.", choices: ['to hurry', 'hurrying', 'hurry', 'hurried'], ans: 2, exp: 'had better + 동사원형 (to부정사 X). 안 그러면 큰일 난다는 경고성 충고.' },
-  { id: 'enq11', q: 'You ___ get some rest — it is just friendly advice, not a warning.', choices: ['had better', 'should', 'must not', 'used to'], ans: 1, exp: '부드러운 일반 조언 → should. had better는 “안 그러면 큰일” 경고성 강한 충고.' },
+  { id: 'enq11', q: 'You ___ get some rest — you have worked all day. (가장 자연스러운 일반 조언)', choices: ['should', 'had better to', 'must not', 'used to'], ans: 0, exp: '부드러운 일반 조언 → should + 동사원형. had better 뒤에는 to 없이 동사원형(had better get), must not은 금지.' },
   { id: 'enq12', q: "He ___ busy right now, so don't call him.", choices: ['maybe', 'may be', 'may', 'might'], ans: 1, exp: '조동사 may + be동사는 띄어 쓴 may be. 문장 맨 앞 부사는 maybe.' },
   { id: 'enq13', q: "He ___ the 8 o'clock train yesterday — he wasn't at the meeting.", choices: ['might miss', 'might have missed', 'might have to miss', 'may miss'], ans: 1, exp: '지난 일(과거 사실)에 대한 추측 → might have + p.p. might + 동사원형은 현재·미래 추측.' },
-  { id: 'enq14', q: "We ___ go home — there's nothing else we can do.", choices: ['might as well', 'might', 'would rather', 'have to'], ans: 0, exp: '어차피 다른 방법이 없으니 ~하는 편이 낫다 → may/might as well + 동사원형.' },
+  { id: 'enq14', q: "We ___ go home — there's nothing else we can do.", choices: ['might as well', 'might not', 'would rather not', 'must not'], ans: 0, exp: '어차피 다른 방법이 없으니 ~하는 편이 낫다 → may/might as well + 동사원형. might not·would rather not·must not은 “집에 가지 않는다”가 돼 문맥과 맞지 않아요.' },
   { id: 'enq15', q: 'I would rather ___ him than complain.', choices: ['to persuade', 'persuade', 'persuading', 'persuaded'], ans: 1, exp: 'would rather + 동사원형 (than + 동사원형). to부정사는 쓰지 않아요.' },
   { id: 'enq16', q: 'would + 동사원형과 used to + 동사원형의 차이로 알맞은 것은?', choices: ['would는 과거의 상태에도 쓸 수 있다', 'would는 과거의 반복 행동에만 쓴다', 'used to는 과거의 반복 행동에만 쓴다', '둘 다 현재의 습관을 나타낸다'], ans: 1, exp: 'would + 동사원형은 과거의 반복 행동 전용. used to는 과거 습관·상태 모두 가능.' },
-  { id: 'enq17', q: 'Speak slowly ___ everyone can hear you.', choices: ['so that', 'so', 'that', 'such that'], ans: 0, exp: '목적(~할 수 있도록) → so that + 주어 + can/could. so + 형용사/부사 + that은 결과.' },
+  { id: 'enq17', q: 'Speak slowly ___ everyone can hear you.', choices: ['so that', 'so as to', 'in order to', 'such as'], ans: 0, exp: '목적(~할 수 있도록) → so that + 주어 + can/could. so as to·in order to 뒤에는 동사원형이 와요. such as는 “예를 들어”.' },
   { id: 'enq18', q: "The box was ___ heavy that I couldn't lift it.", choices: ['so', 'such', 'so that', 'enough'], ans: 0, exp: 'so + 형용사 + that = 너무 ~해서 ...하다. so that은 목적절.' },
   { id: 'enq19', q: "You'd better ___ your boss about it — he's already upset.", choices: ['not tell', "don't tell", 'not to tell', 'to not tell'], ans: 0, exp: 'had better not + 동사원형. had better don\'t(~)는 틀려요.' },
-  { id: 'enq20', q: "You're ___ park here — it's a fire lane.", choices: ['not supposed to', 'supposed not to', 'not about to', 'used not to'], ans: 0, exp: '규칙상 금지 → be not supposed to + 동사원형. not은 be동사 뒤에 와요.' },
+  { id: 'enq20', q: "You're ___ park here — it's a fire lane.", choices: ['not supposed to', 'supposed not to', 'about not to', 'used not to'], ans: 0, exp: '규칙상 금지 → be not supposed to + 동사원형. not은 be동사 뒤에 와요.' },
   { id: "enq21", q: "___ the rain, the event continued.", choices: ["Although", "Despite", "Even though", "Nevertheless"], ans: 1, exp: "despite + 명사(the rain). although·even though 뒤에는 주어 + 동사 절이 와야 해요." },
   { id: "enq22", q: "___ he was tired, he finished the report.", choices: ["Despite", "In spite of", "Although", "Nevertheless"], ans: 2, exp: "뒤에 절(he was tired)이 오므로 although. despite·in spite of 뒤에는 명사·-ing." },
   { id: "enq23", q: "The instructions were ambiguous; ___, everyone understood the goal.", choices: ["despite", "although", "nevertheless", "even though"], ans: 2, exp: "앞 문장 전체를 받아 반대 방향으로 이어 주는 문장 연결 부사 → nevertheless." },
@@ -2100,7 +2121,7 @@ DATA.jp.quizPool = [
   { id: 'jpq3', q: '「あいにく今は時間がありませんが、検討をやめる___。」 (도리상 그만둘 수는 없다)', choices: ['わけがない', 'わけではない', 'わけにはいかない', 'ことはない'], ans: 2, exp: '상황·의무 때문에 “아무리 그래도 ~할 수는 없다” → わけにはいかない.' },
   { id: 'jpq4', q: '「便利___わけではない」의 빈칸에 맞는 접속은?', choices: ['だ', 'な', 'の', 'である'], ans: 1, exp: 'な형용사 + な + わけではない. 명사라면 の(인) + わけではない.' },
   { id: 'jpq5', q: '「直ちにお答えし___ます。」 (정중하게 “바로 대답하기 어렵습니다”)', choices: ['かね', 'かねない', 'ようが', 'わけでは'], ans: 0, exp: 'ます형 어간 + かねます = 완곡한 불가·거절. かねない는 “~할 우려가 있다”.' },
-  { id: 'jpq6', q: '「品質向上を兼ねる改訂を急ぐと、ばらつきを招き___。」 (좋지 않은 결과 우려)', choices: ['かねます', 'かねない', 'かねる', 'ようがない'], ans: 1, exp: 'ます형 어간 + かねない = ~할지도 모른다(좋지 않은 결과 우려).' },
+  { id: 'jpq6', q: '「品質向上を兼ねた改訂を急ぐと、ばらつきを招き___。」 (좋지 않은 결과 우려)', choices: ['かねます', 'かねない', 'かねる', 'ようがない'], ans: 1, exp: 'ます형 어간 + かねない = ~할지도 모른다(좋지 않은 결과 우려).' },
   { id: 'jpq7', q: '「データがなければ、この改訂の効果は裏付け___。」 (방법이 전혀 없다)', choices: ['ようがない', 'かねない', 'わけにはいかない', 'に違いない'], ans: 0, exp: 'ます형 어간 + ようがない = ~할 방법·수단이 없다.' },
   { id: 'jpq8', q: '「結果を踏まえ___、次の手は打てません。」 (필수 전제 조건)', choices: ['ないことには', 'ないことはない', 'ざるを得ない', 'に過ぎない'], ans: 0, exp: 'ない형 + ことには = ~하지 않고서는 (뒤에 부정 결론). ないことはない는 이중 부정.' },
   { id: 'jpq9', q: '「時間をかければ遅れは補え___。」 (이중 부정: ~할 수는 있다)', choices: ['ないことには', 'ないことはない', 'わけにはいかない', 'ざるを得ない'], ans: 1, exp: 'ない형 + ことはない = 이중 부정으로 조심스러운 긍정(~하지 않는 것은 아니다).' },
@@ -2168,7 +2189,8 @@ function isValidDay(lang, d) {
 function getLastDay(lang) {
   let saved = null;
   try { saved = localStorage.getItem(lastDayKey(lang)); } catch (e) {}
-  if (saved !== null && isValidDay(lang, saved)) return Number(saved);
+  // 저장된 Day가 없으면(처음 열 때) Day 1이 아니라 최신 Day(maxDay)로 연다.
+  if (saved !== null && saved !== '' && isValidDay(lang, saved)) return Number(saved);
   return latestDay(lang);
 }
 function saveLastDay(lang, d) {
@@ -2636,7 +2658,19 @@ function selectDay(d) {
   renderDays(); renderWord(); renderSent();
 }
 
+function updateBrandSub() {
+  const el = document.getElementById('brandSub');
+  if (!el) return;
+  const d = DATA[curLang] && DATA[curLang].days[curDay];
+  if (!d) return;
+  const w = d.words.length;
+  const g = (d.grammars || []).length;
+  const s = d.sents.length;
+  el.textContent = `Day ${curDay} · 단어 ${w}개 · 문법 ${g}개 · 문장 ${s}개`;
+}
+
 function renderDays() {
+  updateBrandSub();
   const sel = document.getElementById('daySelect');
   if (!sel) return;
   const keys = dayKeysDesc(curLang);
@@ -2820,10 +2854,29 @@ function renderRecord() {
       });
     });
   });
+  const wrongQuiz = loadWrongQuizIds(curLang);
+  rev.innerHTML = '';
+  if (wrongQuiz.length) {
+    const qrow = document.createElement('div');
+    qrow.className = 'quiz-wrong-review';
+    const qtxt = document.createElement('span');
+    qtxt.className = 'qwr-text';
+    qtxt.textContent = `❌ 틀린 퀴즈 ${wrongQuiz.length}개 — 다시 풀면 맞힐 때까지 맨 앞에 나와요`;
+    const qbtn = document.createElement('button');
+    qbtn.type = 'button';
+    qbtn.className = 'qr-btn';
+    qbtn.textContent = '틀린 문제 다시 풀기';
+    qbtn.onclick = () => { newQuizSet(curLang, { wrongOnly: true }); switchTab('quiz'); };
+    qrow.appendChild(qtxt);
+    qrow.appendChild(qbtn);
+    rev.appendChild(qrow);
+  }
   if (!items.length) {
-    rev.innerHTML = '<p style="font-size:13.5px; color:var(--ink-muted); margin:0;">복습함에 담긴 항목이 없어요.</p>';
+    const p = document.createElement('p');
+    p.style.cssText = 'font-size:13.5px; color:var(--ink-muted); margin:0;';
+    p.textContent = wrongQuiz.length ? '복습함에 담긴 단어·문장은 없어요.' : '복습함에 담긴 항목이 없어요.';
+    rev.appendChild(p);
   } else {
-    rev.innerHTML = '';
     items.forEach(it => {
       const row = document.createElement('div');
       row.className = 'review-item';
@@ -3242,6 +3295,39 @@ function shuffleArr(arr) {
 }
 
 function quizStateKey(lang) { return 'quiz_state_' + lang; }
+function wrongQuizKey(lang) { return 'quiz_wrong_' + lang; }
+
+function quizPoolById(lang) {
+  const byId = {};
+  (DATA[lang].quizPool || []).forEach(q => { byId[q.id] = q; });
+  return byId;
+}
+
+function loadWrongQuizIds(lang) {
+  try {
+    const raw = localStorage.getItem(wrongQuizKey(lang));
+    const arr = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(arr)) return [];
+    const byId = quizPoolById(lang);
+    return arr.filter(id => byId[id]);
+  } catch (e) { return []; }
+}
+
+function saveWrongQuizIds(lang, ids) {
+  try {
+    if (ids && ids.length) localStorage.setItem(wrongQuizKey(lang), JSON.stringify(ids));
+    else localStorage.removeItem(wrongQuizKey(lang));
+  } catch (e) {}
+}
+
+function recordQuizResult(lang, qid, correct) {
+  const ids = loadWrongQuizIds(lang);
+  const i = ids.indexOf(qid);
+  if (!correct) { if (i < 0) ids.push(qid); }
+  else if (i >= 0) ids.splice(i, 1);
+  saveWrongQuizIds(lang, ids);
+  return ids;
+}
 
 function loadQuizState(lang) {
   try {
@@ -3249,8 +3335,7 @@ function loadQuizState(lang) {
     if (!raw) return null;
     const st = JSON.parse(raw);
     if (!st || !Array.isArray(st.ids) || !st.ids.length) return null;
-    const byId = {};
-    (DATA[lang].quizPool || []).forEach(q => { byId[q.id] = q; });
+    const byId = quizPoolById(lang);
     if (!st.ids.every(id => byId[id])) return null;
     if (!Array.isArray(st.orders) || st.orders.length !== st.ids.length) return null;
     for (let i = 0; i < st.ids.length; i++) {
@@ -3267,15 +3352,29 @@ function saveQuizState(lang, st) {
   try { localStorage.setItem(quizStateKey(lang), JSON.stringify(st)); } catch (e) {}
 }
 
-function newQuizSet(lang) {
+function newQuizSet(lang, opts) {
+  opts = opts || {};
   const prev = loadQuizState(lang);
   const oldIds = prev ? prev.ids.slice() : [];
   oldIds.forEach(id => { try { localStorage.removeItem('quiz_' + lang + '_' + id); } catch (e) {} });
   const pool = DATA[lang].quizPool || [];
-  const avoid = new Set(oldIds);
-  let candidates = pool.filter(q => !avoid.has(q.id));
-  if (candidates.length < 5) candidates = pool.slice();
-  const picked = shuffleArr(candidates).slice(0, Math.min(5, candidates.length));
+  const byId = quizPoolById(lang);
+  const wrongIds = shuffleArr(loadWrongQuizIds(lang));
+  let ids = [];
+  if (opts.wrongOnly) {
+    // 틀린 문제만 다시 풀기: 틀린 문제를 앞에서부터 최대 5개
+    ids = wrongIds.slice(0, 5);
+    if (!ids.length) return prev || newQuizSet(lang);
+  } else {
+    // 틀린 문제를 맨 앞에 우선 배치하고, 남은 자리는 새 문제로 채운다
+    ids = wrongIds.slice(0, 5);
+    const avoid = new Set(oldIds.concat(ids));
+    let candidates = pool.filter(q => !avoid.has(q.id));
+    if (candidates.length < 5 - ids.length) candidates = pool.filter(q => ids.indexOf(q.id) < 0);
+    ids = ids.concat(shuffleArr(candidates).slice(0, Math.max(0, 5 - ids.length)));
+  }
+  ids = ids.filter(id => byId[id]);
+  const picked = ids.map(id => byId[id]);
   const st = {
     day: quizDayKey(),
     ids: picked.map(q => q.id),
@@ -3287,12 +3386,26 @@ function newQuizSet(lang) {
   return st;
 }
 
+function updateQuizRetryBar() {
+  const ids = loadWrongQuizIds(curLang);
+  const bar = document.getElementById('quizRetryBar');
+  if (bar) bar.classList.toggle('hidden', ids.length === 0);
+  const cnt = document.getElementById('quizWrongCount');
+  if (cnt) cnt.textContent = String(ids.length);
+  const sub = document.getElementById('quizBannerSub');
+  if (sub) {
+    sub.textContent = ids.length
+      ? `매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 틀린 문제 ${ids.length}개 먼저 재출제`
+      : '매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 문법·뉘앙스·문장 구조';
+  }
+}
+
 function renderQuiz() {
   const lang = curLang;
   let st = loadQuizState(lang);
   if (!st || st.day !== quizDayKey()) st = newQuizSet(lang);
-  const byId = {};
-  (DATA[lang].quizPool || []).forEach(q => { byId[q.id] = q; });
+  const byId = quizPoolById(lang);
+  const wrongSet = new Set(loadWrongQuizIds(lang));
   const listEl = document.getElementById('quizList');
   listEl.innerHTML = '';
   let correct = 0;
@@ -3307,7 +3420,7 @@ function renderQuiz() {
     card.className = 'card quiz-card';
     const num = document.createElement('div');
     num.className = 'quiz-num';
-    num.textContent = `Q${qi + 1}`;
+    num.textContent = wrongSet.has(qid) ? `Q${qi + 1} · 🔁 틀린 문제 다시 풀기` : `Q${qi + 1}`;
     const qText = document.createElement('p');
     qText.className = 'quiz-q';
     qText.textContent = q.q;
@@ -3338,15 +3451,18 @@ function renderQuiz() {
     listEl.appendChild(card);
   });
   document.getElementById('quizScore').textContent = `맞힌 개수 ${correct} / ${st.ids.length}`;
+  updateQuizRetryBar();
 }
 
 function answerQuiz(qid, origIdx) {
   const lang = curLang;
   const st = loadQuizState(lang);
   if (!st || st.ids.indexOf(qid) < 0) return;
+  const q = quizPoolById(lang)[qid];
   st.answers[qid] = origIdx;
   saveQuizState(lang, st);
   try { localStorage.setItem('quiz_' + lang + '_' + qid, String(origIdx)); } catch (e) {}
+  if (q) recordQuizResult(lang, qid, origIdx === q.ans);
   renderQuiz();
 }
 
@@ -3486,6 +3602,7 @@ document.getElementById('nextSentBtn').onclick = () => {
 };
 
 document.getElementById('quizResetBtn').onclick = () => { newQuizSet(curLang); renderQuiz(); };
+document.getElementById('quizRetryBtn').onclick = () => { newQuizSet(curLang, { wrongOnly: true }); renderQuiz(); };
 
 document.querySelectorAll('#indexFilterRow .filter-btn').forEach(btn => {
   btn.onclick = () => {
@@ -3519,11 +3636,11 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 });
 
 /* ---- Kotoba 급수 선택 (N5~N1) ---- */
-function kotobaLevelOfLang(lang) { return KOTOBA_LANG_TO_LEVEL[lang] || 'N5'; }
+function kotobaLevelOfLang(lang) { return KOTOBA_LANG_TO_LEVEL[lang] || 'N1'; }
 function kotobaSavedLevel() {
-  let lv = 'N5';
-  try { lv = localStorage.getItem('kotoba_level') || 'N5'; } catch (e) {}
-  return KOTOBA_LEVEL_TO_LANG[lv] ? lv : 'N5';
+  let lv = 'N1';
+  try { lv = localStorage.getItem('kotoba_level') || 'N1'; } catch (e) {}
+  return KOTOBA_LEVEL_TO_LANG[lv] ? lv : 'N1';
 }
 function updateLevelBar() {
   const cur = kotobaLevelOfLang(curLang);
