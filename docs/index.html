@@ -94,8 +94,8 @@
   }
   .tab-btn {
     border: 0; background: transparent; color: var(--ink-muted);
-    padding: 6px 0; border-radius: 10px; font-size: clamp(10px, 2.8vw, 12px); font-weight: 700; cursor: pointer;
-    line-height: 1.3; min-height: 44px; white-space: nowrap; letter-spacing: -0.3px;
+    padding: 6px 0; border-radius: 10px; font-size: clamp(9.5px, 2.65vw, 12px); font-weight: 700; cursor: pointer;
+    line-height: 1.3; min-height: 44px; white-space: nowrap; letter-spacing: -0.35px;
     display: flex; align-items: center; justify-content: center;
   }
   .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
@@ -2043,7 +2043,7 @@ let indexFilter = 'all';
 let indexQuery = '';
 const indexOpen = {};
 
-function indexKey(type, day, id) { return type + '-' + day + '-' + id; }
+function indexKey(type, day, id) { return curLang + '-' + type + '-' + day + '-' + id; }
 
 function indexPlain(s) {
   return String(s == null ? '' : s).replace(/<[^>]+>/g, ' ');
@@ -2309,7 +2309,7 @@ function renderIndex() {
     if (!dayKeys.length) {
       sumEl.textContent = '';
     } else if (!q && indexFilter === 'all') {
-      sumEl.textContent = `Day ${dayKeys[0]}~${dayKeys[dayKeys.length - 1]} · 문법 ${totalGrammar}개 · 단어 ${totalWords}개`;
+      sumEl.textContent = `Day ${dayKeys[0]}~Day ${dayKeys[dayKeys.length - 1]} · 문법 ${totalGrammar}개 · 단어 ${totalWords}개`;
     } else {
       sumEl.textContent = `표시 ${shownItems}개 / 전체 ${total}개 (문법 ${totalGrammar} · 단어 ${totalWords})`;
     }
