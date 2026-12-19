@@ -645,7 +645,7 @@
       <div class="grammar-tabs hidden" id="grammarTabs"></div>
       <p class="g-head" id="grammarHead"></p>
       <p class="g-sub" id="grammarDesc"></p>
-      <button class="grammar-toggle" id="grammarToggleBtn">📖 문법 설명 펼치기 ▾</button>
+      <button type="button" class="grammar-toggle" id="grammarToggleBtn" aria-expanded="false" aria-controls="grammarDetail">📖 문법 설명 펼치기 ▾</button>
       <div class="grammar-detail hidden" id="grammarDetail"></div>
     </div>
     <div class="listen-bar">
@@ -724,7 +724,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v14-16aebd0e2d45';
+const APP_VERSION = 'lang-study-v15-c322907f9aa8';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -2244,6 +2244,8 @@ let curLang = 'jp';
 let curDay = getLastDay('jp');
 let wordIdx = 0;
 let sentIdx = 0;
+let grammarDetailKey = null;
+let grammarDetailOpen = false;
 let curAudio = null;
 let curAudioBtn = null;
 let curAudioLabel = '';
@@ -2791,6 +2793,16 @@ function renderWord() {
   document.getElementById('flashAnswer').classList.add('hidden');
 }
 
+function applyGrammarDetailUI() {
+  const detEl = document.getElementById('grammarDetail');
+  const btnEl = document.getElementById('grammarToggleBtn');
+  if (detEl) detEl.classList.toggle('hidden', !grammarDetailOpen);
+  if (btnEl) {
+    btnEl.textContent = grammarDetailOpen ? '📖 문법 설명 접기 ▴' : '📖 문법 설명 펼치기 ▾';
+    btnEl.setAttribute('aria-expanded', grammarDetailOpen ? 'true' : 'false');
+  }
+}
+
 function renderSent(opts) {
   opts = opts || {};
   if (!opts.keepAudio) { stopAudio(); stopListenAll(); }
@@ -2822,8 +2834,14 @@ function renderSent(opts) {
   document.getElementById('grammarDesc').textContent = gObj.desc;
   const detEl = document.getElementById('grammarDetail');
   detEl.innerHTML = '<ul>' + (gObj.detail || []).map(x => `<li>${x}</li>`).join('') + '</ul>';
-  detEl.classList.remove('hidden');
-  document.getElementById('grammarToggleBtn').textContent = '📖 문법 설명 접기 ▴';
+  // 문법 설명은 처음 열 때 접힌 상태로 시작한다. 같은 문법을 보는 동안에는 사용자가 펼친 상태를 유지하고,
+  // Day·언어·문법이 바뀌면 다시 접는다.
+  const detailKey = `${curLang}:${curDay}:${gIdx}`;
+  if (detailKey !== grammarDetailKey) {
+    grammarDetailKey = detailKey;
+    grammarDetailOpen = false;
+  }
+  applyGrammarDetailUI();
   document.getElementById('sentTag').textContent = `Day ${curDay} · 문장 ${sentIdx + 1} / ${d.sents.length}`;
   document.getElementById('sentCounter').textContent = `${sentIdx + 1} / ${d.sents.length}`;
   const st = getState(s.id);
@@ -3605,9 +3623,8 @@ document.getElementById('listenCurrentBtn').onclick = () => {
 };
 
 document.getElementById('grammarToggleBtn').onclick = () => {
-  const det = document.getElementById('grammarDetail');
-  const open = det.classList.toggle('hidden');
-  document.getElementById('grammarToggleBtn').textContent = open ? '📖 문법 설명 펼치기 ▾' : '📖 문법 설명 접기 ▴';
+  grammarDetailOpen = !grammarDetailOpen;
+  applyGrammarDetailUI();
 };
 
 document.getElementById('revealSentBtn').onclick = () => {
