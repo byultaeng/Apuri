@@ -407,16 +407,13 @@
   .idx-word-ex { margin: 0 0 10px; font-size: 13px; color: var(--ink-muted); }
   .idx-tts-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .idx-tts-row .btn { padding: 8px 12px; font-size: 12.5px; min-height: 40px; }
-  /* 단어 탭: 왼쪽 단어 목록 · 오른쪽 상세 카드 */
-  .word-layout {
-    display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 62%);
-    gap: 8px; align-items: start;
-  }
-  .word-list-pane { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  /* 단어 탭: 전체(단어만 목록) · 상세(카드) */
+  .word-layout { display: block; }
+  .word-list-pane { display: flex; flex-direction: column; gap: 6px; }
   .word-list-btn {
-    width: 100%; min-height: 44px; padding: 9px 11px; text-align: left;
+    width: 100%; min-height: 48px; padding: 11px 14px; text-align: left;
     border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
-    color: var(--ink); font-family: inherit; font-size: 14.5px; font-weight: 800;
+    color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 800;
     cursor: pointer; word-break: break-word;
   }
   .word-list-btn:active { background: var(--surface-sub); }
@@ -425,7 +422,7 @@
   }
   .jp-mode .word-list-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); }
   .kr-mode .word-list-btn.active { border-color: var(--kr); background: var(--kr-soft); color: var(--kr); }
-  .word-detail-pane { min-width: 0; position: sticky; top: 8px; }
+  .word-detail-pane { min-width: 0; }
   .word-detail-pane .card { margin-bottom: 8px; }
   .hidden { display: none !important; }
 
@@ -519,7 +516,7 @@
   <section id="tab-words" class="hidden">
     <div class="filter-row" id="wordFilterRow">
       <button class="filter-btn active" id="wordFilterAll">ทั้งหมด (10)</button>
-      <button class="filter-btn" id="wordFilterReview">เฉพาะที่ต้องทบทวน (0)</button>
+      <button class="filter-btn" id="wordFilterReview">รายละเอียด</button>
     </div>
     <div class="empty-box hidden" id="wordEmpty">
       <strong>ยังไม่มีคำศัพท์ที่ทำเครื่องหมายว่าต้องทบทวน</strong>
@@ -1200,7 +1197,7 @@ function getReviewWordList(lang) {
 }
 
 function getWordList() {
-  return wordFilter === 'review' ? getReviewWordList(curLang) : getDayWordList();
+  return getDayWordList();
 }
 
 function updateWordFilterUI() {
@@ -1208,9 +1205,9 @@ function updateWordFilterUI() {
   const revBtn = document.getElementById('wordFilterReview');
   if (!allBtn || !revBtn) return;
   allBtn.textContent = `ทั้งหมด (${getDayWordList().length})`;
-  revBtn.textContent = `เฉพาะที่ต้องทบทวน (${getReviewWordList(curLang).length})`;
-  allBtn.classList.toggle('active', wordFilter !== 'review');
-  revBtn.classList.toggle('active', wordFilter === 'review');
+  revBtn.textContent = 'รายละเอียด';
+  allBtn.classList.toggle('active', wordFilter !== 'detail');
+  revBtn.classList.toggle('active', wordFilter === 'detail');
 }
 
 function stateKey(id) { return KR_STORAGE_PREFIX + 'state_' + id; }
@@ -1293,14 +1290,16 @@ function renderWord() {
     empty.classList.remove('hidden');
     return;
   }
-  card.classList.remove('hidden');
-  navRow.classList.remove('hidden');
+  const isDetail = wordFilter === 'detail';
+  card.classList.toggle('hidden', !isDetail);
+  navRow.classList.toggle('hidden', !isDetail);
   if (layout) layout.classList.remove('hidden');
   empty.classList.add('hidden');
   if (wordIdx >= list.length) wordIdx = 0;
   const w = list[wordIdx];
   const listPane = document.getElementById('wordListPane');
   if (listPane) {
+    listPane.classList.toggle('hidden', isDetail);
     listPane.innerHTML = '';
     list.forEach((item, i) => {
       const b = document.createElement('button');
@@ -1308,7 +1307,7 @@ function renderWord() {
       b.className = 'word-list-btn' + (i === wordIdx ? ' active' : '');
       b.textContent = item.w;
       b.setAttribute('aria-pressed', i === wordIdx ? 'true' : 'false');
-      b.onclick = () => { wordIdx = i; renderWord(); };
+      b.onclick = () => { wordIdx = i; wordFilter = 'detail'; renderWord(); };
       listPane.appendChild(b);
     });
   }
@@ -1992,11 +1991,7 @@ document.getElementById('wordDoneBtn').onclick = () => {
   if (!list.length) return;
   setState(list[wordIdx].id, 'done');
   const after = getWordList();
-  if (wordFilter === 'review') {
-    wordIdx = after.length ? Math.min(wordIdx, after.length - 1) : 0;
-  } else {
-    wordIdx = after.length ? (wordIdx + 1) % after.length : 0;
-  }
+  wordIdx = after.length ? (wordIdx + 1) % after.length : 0;
   renderWord();
 };
 document.getElementById('prevWordBtn').onclick = () => {
@@ -2007,11 +2002,11 @@ document.getElementById('nextWordBtn').onclick = () => {
 };
 document.getElementById('wordFilterAll').onclick = () => {
   if (wordFilter === 'all') return;
-  wordFilter = 'all'; wordIdx = 0; renderWord();
+  wordFilter = 'all'; renderWord();
 };
 document.getElementById('wordFilterReview').onclick = () => {
-  if (wordFilter === 'review') return;
-  wordFilter = 'review'; wordIdx = 0; renderWord();
+  if (wordFilter === 'detail') return;
+  wordFilter = 'detail'; renderWord();
 };
 
 document.getElementById('listenAllBtn').onclick = toggleListenAll;
