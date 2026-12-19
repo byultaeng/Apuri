@@ -145,6 +145,15 @@ def main():
     def git(*a):
         return subprocess.run(["git", "-C", ROOT] + list(a), check=True, capture_output=True, text=True)
 
+    # 원격에 새 커밋(예: GitHub 웹에서 직접 올린 커밋)이 있으면 먼저 받아 둔다.
+    pull = subprocess.run(
+        ["git", "-C", ROOT, "pull", "--rebase", "--autostash", "origin", "main"],
+        capture_output=True, text=True,
+    )
+    if pull.returncode != 0:
+        sys.stderr.write("git pull failed: %s\n" % (pull.stderr or pull.stdout))
+        return 1
+
     status = git("status", "--porcelain").stdout.strip()
     if not status:
         print("nothing to commit")
