@@ -702,7 +702,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v15-c322907f9aa8';
+const APP_VERSION = 'lang-study-v16-e9260114fac6';
 const AUDIO_CLIPS = {
   ew101: ['audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['audio/en_words_d1.mp3', 1.326, 2.338],
@@ -2560,7 +2560,7 @@ function indexDayExpanded(day, latest, searching) {
   const k = indexDayStorageKey(day);
   if (searching) return !indexSearchCollapsed[k];
   if (Object.prototype.hasOwnProperty.call(indexDayOpen, k)) return !!indexDayOpen[k];
-  return day === latest;   // 기본: 최신 Day 1개만 펼침
+  return false;   // 기본: 모든 Day 접힘 (사용자가 Day 클릭·모두 펼치기 시 펼침)
 }
 
 function indexLatestKey(days) {
