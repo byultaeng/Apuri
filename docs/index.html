@@ -457,6 +457,26 @@
   .review-first .rf-title { font-size: 14px; font-weight: 800; }
   .review-first .rf-sub { font-size: 12.5px; font-weight: 600; color: var(--ink); opacity: 0.86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .review-first .rf-go { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+
+  /* 새 버전 감지 배너 (헤더 바로 아래 — 웹앱에서 새 버전이 배포되면 표시) */
+  .update-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--accent-soft); border: 1.5px solid var(--accent); color: var(--ink);
+    border-radius: 14px; padding: 9px 12px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .jp-mode .update-banner { background: var(--jp-soft); border-color: var(--jp); }
+  .update-banner .ub-text { font-size: 14px; font-weight: 800; min-width: 0; line-height: 1.35; }
+  .update-banner .ub-btn {
+    flex: 0 0 auto; min-height: 44px; padding: 0 14px; border: none; border-radius: 11px;
+    background: var(--accent); color: #FFFFFF; font-family: inherit; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .jp-mode .update-banner .ub-btn { background: var(--jp); }
+  .update-banner .ub-btn:active { filter: brightness(0.94); }
+  .update-banner .ub-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+  @media (prefers-color-scheme: dark) {
+    .update-banner .ub-btn { color: #0B1220; }
+  }
 </style>
 <!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
@@ -468,11 +488,28 @@
 <meta name="mobile-web-app-capable" content="yes">
 <script>
   if ('serviceWorker' in navigator) {
+    var hadSwController = !!navigator.serviceWorker.controller;
+    var notifySwUpdate = function () {
+      if (typeof window.__fluentiaOnSwUpdate === 'function') window.__fluentiaOnSwUpdate();
+    };
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('./sw.js').then(function (reg) {
+        if (reg.waiting && hadSwController) notifySwUpdate();
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'activated' && hadSwController) notifySwUpdate();
+          });
+        });
+      }).catch(function () {});
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadSwController) notifySwUpdate();
     });
   }
 </script>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFX2BFR69G"></script>
 <script>
@@ -491,6 +528,11 @@
       <p class="brand-names">Fluentia · Fluentia EN · Fluentia JP</p>
       <p id="brandSub">Day 6 · 단어 10개 · 문법 4개 · 문장 7개</p>
     </div>
+  </div>
+
+  <div class="update-banner hidden" id="updateBanner" role="status" aria-live="polite">
+    <span class="ub-text">🔄 새 업데이트가 있어요!</span>
+    <button type="button" class="ub-btn" id="updateBannerBtn">지금 업데이트</button>
   </div>
 
   <div class="lang-switch">
@@ -659,6 +701,8 @@
 </div>
 
 <script>
+/* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
+const APP_VERSION = 'lang-study-v13-d30d7dfce21a';
 const AUDIO_CLIPS = {
   ew101: ['audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['audio/en_words_d1.mp3', 1.326, 2.338],
@@ -3221,6 +3265,108 @@ renderDays();
 renderWord();
 renderSent();
 updateDayProgress();
+
+/* ---- 새 버전 감지 · 업데이트 배너 ----
+ * 웹앱(GitHub Pages)에서만 동작한다. 빌드 시 sync_site.py 가 APP_VERSION 을 실제 버전으로 바꾸고
+ * version.json 경로를 페이지 깊이에 맞춘다. 피클 미니앱 원본에서는 APP_VERSION 이 예약값이라 조용히 넘어간다.
+ */
+const UPDATE_VERSION_URL = './version.json';
+const UPDATE_CHECK_MIN_INTERVAL = 30000;
+let lastUpdateCheckAt = Date.now();
+let swUpdatePending = false;
+
+function isDeployedAppVersion() {
+  return typeof APP_VERSION === 'string' && APP_VERSION.length > 0 && APP_VERSION.indexOf('__APP_VERSION__') === -1;
+}
+function showUpdateBanner() {
+  const bar = document.getElementById('updateBanner');
+  if (bar) bar.classList.remove('hidden');
+}
+function hideUpdateBanner() {
+  const bar = document.getElementById('updateBanner');
+  if (bar) bar.classList.add('hidden');
+}
+function checkForUpdate(force) {
+  if (!isDeployedAppVersion()) return;
+  const now = Date.now();
+  if (!force && now - lastUpdateCheckAt < UPDATE_CHECK_MIN_INTERVAL) return;
+  lastUpdateCheckAt = now;
+  try {
+    if (typeof fetch !== 'function') return;
+    fetch(UPDATE_VERSION_URL + '?t=' + now, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res || !res.ok) return null;
+        return res.json();
+      })
+      .then(function (data) {
+        const serverVersion = data && typeof data.version === 'string' ? data.version : '';
+        if (!serverVersion) {
+          if (swUpdatePending) showUpdateBanner();
+          return;
+        }
+        if (serverVersion !== APP_VERSION) {
+          showUpdateBanner();
+        } else {
+          swUpdatePending = false;
+        }
+      })
+      .catch(function () {
+        // 오프라인이거나 피클 미니앱 내부라서 요청이 막힌 경우: 조용히 무시.
+        // 새 Service Worker 가 활성화된 뒤라면 열린 화면이 구버전일 수 있으니 배너를 띄운다.
+        if (swUpdatePending) showUpdateBanner();
+      });
+  } catch (e) {}
+}
+function applyUpdateNow() {
+  function reloadFresh() {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('v', String(Date.now()));
+      location.replace(u.toString());
+    } catch (e) {
+      location.reload();
+    }
+  }
+  const jobs = [];
+  try {
+    if (window.caches && typeof caches.keys === 'function') {
+      jobs.push(caches.keys().then(function (keys) {
+        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      }).catch(function () {}));
+    }
+  } catch (e) {}
+  try {
+    if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+        return Promise.all(regs.map(function (reg) {
+          return reg.update().catch(function () {});
+        }));
+      }).catch(function () {}));
+    }
+  } catch (e) {}
+  const done = Promise.all(jobs).catch(function () {});
+  const timeout = new Promise(function (resolve) { setTimeout(resolve, 1200); });
+  Promise.race([done, timeout]).then(reloadFresh, reloadFresh);
+}
+function onServiceWorkerUpdate() {
+  // 새 sw.js 가 대기·활성화됨 → version.json 으로 실제 새 버전인지 확인한다(이미 최신 HTML 이면 배너를 띄우지 않음).
+  if (!isDeployedAppVersion()) return;
+  swUpdatePending = true;
+  checkForUpdate(true);
+}
+window.__fluentiaShowUpdateBanner = showUpdateBanner;
+window.__fluentiaOnSwUpdate = onServiceWorkerUpdate;
+window.fluentiaCheckForUpdate = checkForUpdate;
+(function initUpdateWatcher() {
+  const btn = document.getElementById('updateBannerBtn');
+  if (btn) btn.addEventListener('click', applyUpdateNow);
+  if (!isDeployedAppVersion()) return;
+  setTimeout(function () { checkForUpdate(true); }, 2000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') checkForUpdate(false);
+  });
+  window.addEventListener('focus', function () { checkForUpdate(false); });
+})();
 </script>
 </body>
 </html>

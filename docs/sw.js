@@ -3,7 +3,7 @@
  * - 오디오/아이콘 등 정적 파일: 캐시 우선(한 번 받으면 오프라인에서도 재생)
  * 캐시 버전은 배포 시 필요하면 바꿔도 되고, HTML 은 항상 네트워크를 먼저 본다.
  */
-const CACHE_NAME = 'lang-study-v12';
+const CACHE_NAME = 'lang-study-v13';
 const CORE_ASSETS = ['./', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -26,6 +26,19 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // 버전 확인 파일(version.json)은 절대 캐시하지 않고 항상 네트워크에서 새로 받는다.
+  if (url.pathname.endsWith('/version.json')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' }).catch(function () {
+        return new Response('{"version":""}', {
+          status: 503,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      })
+    );
+    return;
+  }
 
   const isHtml = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   if (isHtml) {

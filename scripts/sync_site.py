@@ -13,6 +13,8 @@
   다른 언어 데이터(DATA.xx)는 스크립트에서 제거하고 복습함도 한 언어만 보여 준다.
 - docs/kr/index.html 은 hanmal_template.html 에 hanmal_levels.json(레벨 데이터·audioClips)을 주입해 만든다.
 - audio/*.mp3 (및 kotoba_audio/, hanmal_audio/) 를 docs/audio/ 로 복사한다.
+- docs/version.json 에 배포 버전({"version": "<SW 캐시 이름>-<원본 지문>"})을 기록하고,
+  각 HTML 의 APP_VERSION 상수에 같은 값을 심는다(새 버전 감지 배너가 version.json 과 비교).
 - docs/source.sha256 에 원본 지문을 저장해, 변경 여부를 빠르게 비교할 수 있게 한다.
 - --push 를 주면 git add/commit/push 까지 수행한다.
 
@@ -39,6 +41,9 @@ DOCS = os.path.join(ROOT, "docs")
 DOCS_HTML = os.path.join(DOCS, "index.html")
 DOCS_AUDIO = os.path.join(DOCS, "audio")
 HASH_FILE = os.path.join(DOCS, "source.sha256")
+VERSION_FILE = os.path.join(DOCS, "version.json")
+SW_FILE = os.path.join(DOCS, "sw.js")
+APP_VERSION_MARKER = "const APP_VERSION = '__APP_VERSION__';"
 KOTOBA_JSON = os.path.join(ROOT, "kotoba_levels.json")
 KOTOBA_AUDIO_SRC = os.path.join(ROOT, "kotoba_audio")
 HANMAL_TEMPLATE = os.path.join(ROOT, "hanmal_template.html")
@@ -72,6 +77,34 @@ GA_BLOCK = """<!-- Google tag (gtag.js) -->
 </script>
 """ % {"id": GA_MEASUREMENT_ID}
 
+# 서비스워커 등록 + 새 SW 감지(updatefound / controllerchange) → 페이지의 업데이트 배너 함수 호출.
+# 최초 방문(컨트롤러 없음) 때 clients.claim() 으로 생기는 controllerchange 는 업데이트가 아니므로
+# hadSwController 로 걸러낸다.
+SW_WATCH_JS = """<script>
+  if ('serviceWorker' in navigator) {
+    var hadSwController = !!navigator.serviceWorker.controller;
+    var notifySwUpdate = function () {
+      if (typeof window.__fluentiaOnSwUpdate === 'function') window.__fluentiaOnSwUpdate();
+    };
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('%(sw)s').then(function (reg) {
+        if (reg.waiting && hadSwController) notifySwUpdate();
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'activated' && hadSwController) notifySwUpdate();
+          });
+        });
+      }).catch(function () {});
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadSwController) notifySwUpdate();
+    });
+  }
+</script>
+"""
+
 PWA_BLOCK = """<!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -80,15 +113,9 @@ PWA_BLOCK = """<!-- PWA-INJECT-START -->
 <meta name="application-name" content="%(app)s">
 <meta name="apple-mobile-web-app-title" content="%(app)s">
 <meta name="mobile-web-app-capable" content="yes">
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
-    });
-  }
-</script>
+%(sw_js)s
 %(ga)s<!-- PWA-INJECT-END -->
-""" % {"app": APP_NAME, "ga": GA_BLOCK}
+""" % {"app": APP_NAME, "sw_js": SW_WATCH_JS % {"sw": "./sw.js"}, "ga": GA_BLOCK}
 
 # 전용 앱(docs/en, docs/jp) 설정. 렌더 순서 = docs/index.html → en → jp
 VARIANTS = {
@@ -174,13 +201,41 @@ def source_hash():
     return h.hexdigest(), names, knames, hnames
 
 
-def build_docs_html(source_text):
+def build_docs_html(source_text, version):
     stripped = INJECT_RE.sub("", source_text)
     if "</head>" not in stripped:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
     stripped = _sub_once(r"<title>[^<]*</title>",
                          lambda m: "<title>%s</title>" % APP_NAME, stripped, "<title>")
+    stripped = inject_version(stripped, version, False)
     return stripped.replace("</head>", PWA_BLOCK + "</head>", 1)
+
+
+def sw_cache_name():
+    """docs/sw.js 의 CACHE_NAME (예: lang-study-v13) 을 읽어 버전 문자열 앞부분으로 쓴다."""
+    try:
+        with open(SW_FILE, "r", encoding="utf-8") as f:
+            m = re.search(r"const\s+CACHE_NAME\s*=\s*'([^']+)'", f.read())
+        if m:
+            return m.group(1)
+    except OSError:
+        pass
+    return "lang-study"
+
+
+def site_version(cur_hash):
+    """배포 버전 = SW 캐시 이름 + 원본 지문. 원본·데이터가 바뀌거나 sw.js 캐시 버전을 올리면 새 값이 된다."""
+    return "%s-%s" % (sw_cache_name(), cur_hash[:12])
+
+
+def inject_version(s, version, subdir):
+    """빌드 산출물에 APP_VERSION 상수를 심고, 하위 경로(en/jp/kr)는 version.json 경로를 한 단계 위로 맞춘다."""
+    s = _sub_once(re.escape(APP_VERSION_MARKER),
+                  lambda m: "const APP_VERSION = '%s';" % version, s, "APP_VERSION")
+    if subdir:
+        s = _sub_once(r"const UPDATE_VERSION_URL = '\./version\.json';",
+                      lambda m: "const UPDATE_VERSION_URL = '../version.json';", s, "version.json 경로")
+    return s
 
 
 def _sub_once(pattern, repl, text, what):
@@ -201,16 +256,9 @@ def variant_pwa_block(cfg):
 <meta name="application-name" content="%(short)s">
 <meta name="apple-mobile-web-app-title" content="%(short)s">
 <meta name="mobile-web-app-capable" content="yes">
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      // 루트(/Apuri/sw.js)의 서비스워커가 /Apuri/ 전체를 담당한다.
-      navigator.serviceWorker.register('../sw.js').catch(function () {});
-    });
-  }
-</script>
+%(sw_js)s
 %(ga)s<!-- PWA-INJECT-END -->
-""" % {"short": cfg["short_name"], "ga": GA_BLOCK}
+""" % {"short": cfg["short_name"], "sw_js": SW_WATCH_JS % {"sw": "../sw.js"}, "ga": GA_BLOCK}
 
 
 KOTOBA_CSS = """  /* Kotoba 급수 선택 바 (N5·N4·N3·N2·N1 한 줄, 44px 터치 영역) */
@@ -362,7 +410,7 @@ def apply_kotoba_levels(s, kotoba):
     return s
 
 
-def build_variant_html(source_text, cfg, kotoba=None):
+def build_variant_html(source_text, cfg, kotoba, version):
     """원본 복사본을 한 언어 전용 앱으로 바꾼다. (원본 파일은 건드리지 않는다)"""
     lang = cfg["lang"]
     other = "jp" if lang == "en" else "en"
@@ -417,7 +465,8 @@ def build_variant_html(source_text, cfg, kotoba=None):
     if re.search(r"['\"`]audio/", s):
         raise RuntimeError("전용 앱 변환 실패: ../ 로 바꾸지 못한 audio/ 경로가 있습니다")
 
-    # 8) 전용 PWA 태그 주입
+    # 8) 전용 PWA 태그 주입 (APP_VERSION·version.json 경로는 하위 디렉터리 기준으로)
+    s = inject_version(s, version, True)
     if "</head>" not in s:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
     return s.replace("</head>", variant_pwa_block(cfg) + "</head>", 1)
@@ -444,7 +493,7 @@ def build_variant_manifest(cfg):
     return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
 
 
-def build_kr_html(template_text, hanmal):
+def build_kr_html(template_text, hanmal, version):
     """Hanmal 템플릿에 레벨 데이터·오디오 클립을 주입하고 PWA/GA 태그를 붙인다."""
     levels = hanmal.get("levels") or {}
     clips = hanmal.get("audioClips") or {}
@@ -471,6 +520,7 @@ def build_kr_html(template_text, hanmal):
         raise RuntimeError("hanmal_template.html 에 치환되지 않은 자리표시자가 있습니다")
     if "</head>" not in s:
         raise RuntimeError("hanmal_template.html 에 </head> 태그가 없습니다")
+    s = inject_version(s, version, True)
     return s.replace("</head>", variant_pwa_block(KR_CFG) + "</head>", 1)
 
 
@@ -553,16 +603,19 @@ def main():
         hanmal = json.load(f)
 
     # 통합본 + 영어 전용 + 일본어 전용 + 태국인용 한국어(Hanmal)를 한 번에 만든다.
-    outputs = [(DOCS_HTML, build_docs_html(source_text), "index.html")]
+    version = site_version(cur_hash)
+    outputs = [(DOCS_HTML, build_docs_html(source_text, version), "index.html")]
     for lang, cfg in VARIANTS.items():
         outputs.append((os.path.join(DOCS, lang, "index.html"),
-                        build_variant_html(source_text, cfg, kotoba), lang + "/index.html"))
+                        build_variant_html(source_text, cfg, kotoba, version), lang + "/index.html"))
         outputs.append((os.path.join(DOCS, lang, "manifest.json"),
                         build_variant_manifest(cfg), lang + "/manifest.json"))
     outputs.append((os.path.join(DOCS, "kr", "index.html"),
-                    build_kr_html(hanmal_template, hanmal), "kr/index.html"))
+                    build_kr_html(hanmal_template, hanmal, version), "kr/index.html"))
     outputs.append((os.path.join(DOCS, "kr", "manifest.json"),
                     build_kr_manifest(KR_CFG), "kr/manifest.json"))
+    outputs.append((VERSION_FILE,
+                    json.dumps({"version": version}, ensure_ascii=False) + "\n", "version.json"))
     for path, content, label in outputs:
         try:
             wrote = write_if_changed(path, content)

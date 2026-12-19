@@ -33,6 +33,14 @@
 APK는 앱 안에 학습 데이터를 넣지 않고 GitHub Pages 웹앱을 WebView로 표시합니다.
 새 Day가 생기면 `docs/`만 갱신·푸시하면 되고, 설치된 앱은 재설치 없이 다음 실행 때 자동으로 최신 내용을 보여 줍니다.
 
+### 새 버전 감지·업데이트 배너
+
+- `sync_site.py` 가 빌드할 때마다 `docs/version.json` 에 `{"version": "<sw.js 캐시 이름>-<원본 지문>"}` 을 쓰고, 각 HTML(`docs/index.html`, `docs/en/`, `docs/jp/`, `docs/kr/`)의 `const APP_VERSION` 에 같은 값을 심습니다.
+- 페이지는 로드 2초 후, 그리고 `visibilitychange`·`focus` 시(최소 30초 간격) `version.json` 을 `no-store` 로 확인합니다. 서버 버전이 `APP_VERSION` 과 다르면 헤더 아래에 `🔄 새 업데이트가 있어요! [지금 업데이트]` 배너(Hanmal은 태국어 `🔄 มีอัปเดตใหม่! [อัปเดตเลย]`)가 뜹니다.
+- `sw.js` 의 `updatefound`·`controllerchange` 로 새 서비스워커가 활성화된 것도 감지합니다. `version.json` 요청은 `sw.js` 가 캐시하지 않고 네트워크로만 보냅니다.
+- `[지금 업데이트]` 를 누르면 `caches.keys()` 로 캐시를 비우고 `registration.update()` 후 `?v=` 캐시 버스팅 리로드로 즉시 새 화면을 엽니다.
+- 피클 미니앱 원본(`mini-apps/lang-study/index.html`)은 `APP_VERSION` 이 예약값(`__APP_VERSION__`)이라 이 감지 로직이 조용히 건너뛰어집니다.
+
 ```bash
 # 미니앱 원본을 docs/로 복사하고 커밋·푸시
 python3 scripts/sync_site.py --push
