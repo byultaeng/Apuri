@@ -525,8 +525,6 @@
   <div class="top-bar">
     <div class="brand">
       <h1>📚 Fluentia EN</h1>
-      <p class="brand-names">Fluentia · Fluentia EN · Fluentia JP</p>
-      <p id="brandSub">Day 6 · 단어 10개 · 문법 4개 · 문장 7개</p>
     </div>
   </div>
 
@@ -702,7 +700,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v17-562e80a5b032';
+const APP_VERSION = 'lang-study-v18-402ddc4453af';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -2289,19 +2287,7 @@ function selectDay(d) {
   renderDays(); renderWord(); renderSent();
 }
 
-function updateBrandSub() {
-  const el = document.getElementById('brandSub');
-  if (!el) return;
-  const d = DATA[curLang] && DATA[curLang].days[curDay];
-  if (!d) return;
-  const w = d.words.length;
-  const g = (d.grammars || []).length;
-  const s = d.sents.length;
-  el.textContent = `Day ${curDay} · 단어 ${w}개 · 문법 ${g}개 · 문장 ${s}개`;
-}
-
 function renderDays() {
-  updateBrandSub();
   const sel = document.getElementById('daySelect');
   if (!sel) return;
   const keys = dayKeysDesc(curLang);

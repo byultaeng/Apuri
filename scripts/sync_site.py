@@ -426,9 +426,10 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
     other = "jp" if lang == "en" else "en"
     s = INJECT_RE.sub("", source_text)
 
-    # 1) 제목·헤더
+    # 1) 제목·헤더 (h1에 이미 그 앱 이름이 크게 들어가므로 brand-names 줄은 중복이라 뺀다)
     s = _sub_once(r"<title>[^<]*</title>", lambda m: "<title>%s</title>" % cfg["title"], s, "<title>")
     s = _sub_once(r"<h1>[^<]*</h1>", lambda m: "<h1>%s</h1>" % cfg["h1"], s, "<h1>")
+    s = _sub_once(r'[ \t]*<p class="brand-names">[^<]*</p>\r?\n', lambda m: "", s, "brand-names 줄")
 
     # 2) 언어 전환 UI 숨기고 버튼 비활성화 (요소는 남겨 둬야 기존 스크립트가 오류 없이 돈다)
     s = _sub_once(r'<div class="lang-switch">',
