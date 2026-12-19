@@ -2953,7 +2953,7 @@ function newQuizSet(lang, opts) {
     const avoid = new Set(oldIds.concat(ids));
     let candidates = pool.filter(q => !avoid.has(q.id));
     if (candidates.length < 5 - ids.length) candidates = pool.filter(q => ids.indexOf(q.id) < 0);
-    ids = ids.concat(shuffleArr(candidates).slice(0, Math.max(0, 5 - ids.length)));
+    ids = ids.concat(shuffleArr(candidates).slice(0, Math.max(0, 5 - ids.length)).map(q => q.id));
   }
   ids = ids.filter(id => byId[id]);
   const picked = ids.map(id => byId[id]);
