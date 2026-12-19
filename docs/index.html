@@ -1746,8 +1746,8 @@ function setState(id, val) {
 }
 function updateDayProgress() {
   const d = DATA[curLang].days[curDay];
-  const wDone = d.words.filter(w => getState(w.id) === 'done').length;
-  const sDone = d.sents.filter(s => getState(s.id) === 'done').length;
+  const wDone = d.words.filter(w => { const st = getState(w.id); return st === 'done' || st === 'review'; }).length;
+  const sDone = d.sents.filter(s => { const st = getState(s.id); return st === 'done' || st === 'review'; }).length;
   const total = d.words.length + d.sents.length;
   const pct = total ? Math.round(((wDone + sDone) / total) * 100) : 0;
   document.getElementById('dayProgLabel').textContent = `Day ${curDay} 진도 (${pct}%)`;
