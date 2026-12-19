@@ -52,6 +52,20 @@ ICON_SPECS = [
 # 앱 이름 3종 (docs/index.html · docs/en · docs/jp)
 APP_NAME = "Fluentia"
 
+# Google 애널리틱스(GA4) 측정 ID — GitHub Pages 사이트 3곳에만 주입한다.
+# (피클 미니앱 원본 mini-apps/lang-study/index.html 은 외부 네트워크가 차단돼 있어 건드리지 않는다)
+GA_MEASUREMENT_ID = "G-KFX2BFR69G"
+
+GA_BLOCK = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=%(id)s"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '%(id)s');
+</script>
+""" % {"id": GA_MEASUREMENT_ID}
+
 PWA_BLOCK = """<!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -67,8 +81,8 @@ PWA_BLOCK = """<!-- PWA-INJECT-START -->
     });
   }
 </script>
-<!-- PWA-INJECT-END -->
-""" % {"app": APP_NAME}
+%(ga)s<!-- PWA-INJECT-END -->
+""" % {"app": APP_NAME, "ga": GA_BLOCK}
 
 # 전용 앱(docs/en, docs/jp) 설정. 렌더 순서 = docs/index.html → en → jp
 VARIANTS = {
@@ -163,8 +177,8 @@ def variant_pwa_block(cfg):
     });
   }
 </script>
-<!-- PWA-INJECT-END -->
-""" % {"short": cfg["short_name"]}
+%(ga)s<!-- PWA-INJECT-END -->
+""" % {"short": cfg["short_name"], "ga": GA_BLOCK}
 
 
 KOTOBA_CSS = """  /* Kotoba 급수 선택 바 (N5·N4·N3·N2·N1 한 줄, 44px 터치 영역) */
