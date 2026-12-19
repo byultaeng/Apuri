@@ -3,7 +3,7 @@
  * - 오디오/아이콘 등 정적 파일: 캐시 우선(한 번 받으면 오프라인에서도 재생)
  * 캐시 버전은 배포 시 필요하면 바꿔도 되고, HTML 은 항상 네트워크를 먼저 본다.
  */
-const CACHE_NAME = 'lang-study-v9';
+const CACHE_NAME = 'lang-study-v10';
 const CORE_ASSETS = ['./', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
