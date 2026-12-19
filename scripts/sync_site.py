@@ -47,13 +47,16 @@ ICON_SPECS = [
     ("icon-maskable-512.png", "512x512", "maskable"),
 ]
 
+# 앱 이름 3종 (docs/index.html · docs/en · docs/jp)
+APP_NAME = "Fluentia"
+
 PWA_BLOCK = """<!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-<meta name="application-name" content="영어·일본어 공부">
-<meta name="apple-mobile-web-app-title" content="영어·일본어 공부">
+<meta name="application-name" content="%(app)s">
+<meta name="apple-mobile-web-app-title" content="%(app)s">
 <meta name="mobile-web-app-capable" content="yes">
 <script>
   if ('serviceWorker' in navigator) {
@@ -63,17 +66,17 @@ PWA_BLOCK = """<!-- PWA-INJECT-START -->
   }
 </script>
 <!-- PWA-INJECT-END -->
-"""
+""" % {"app": APP_NAME}
 
 # 전용 앱(docs/en, docs/jp) 설정. 렌더 순서 = docs/index.html → en → jp
 VARIANTS = {
     "en": {
         "lang": "en",
         "label": "영어",
-        "title": "영어 통합 공부",
-        "h1": "📚 영어 통합 공부",
-        "short_name": "영어 공부",
-        "manifest_name": "영어 통합 공부",
+        "title": "Fluentia EN",
+        "h1": "📚 Fluentia EN",
+        "short_name": "Fluentia EN",
+        "manifest_name": "Fluentia EN",
         "manifest_desc": "매일 오전 6시에 새 Day가 추가되는 영어 전용 공부 앱. Day별 단어 10개, 문법, 문장 6개와 복습함을 제공합니다.",
         "theme_color": "#2563EB",
         "review_tag": "복습함 (영어)",
@@ -81,10 +84,10 @@ VARIANTS = {
     "jp": {
         "lang": "jp",
         "label": "일본어",
-        "title": "일본어 통합 공부",
-        "h1": "📚 일본어 통합 공부",
-        "short_name": "일본어 공부",
-        "manifest_name": "일본어 통합 공부",
+        "title": "Kotoba",
+        "h1": "📚 Kotoba",
+        "short_name": "Kotoba",
+        "manifest_name": "Kotoba",
         "manifest_desc": "매일 오전 6시에 새 Day가 추가되는 일본어 전용 공부 앱. Day별 단어 10개, 문법, 문장 6개와 복습함을 제공합니다.",
         "theme_color": "#E11D48",
         "review_tag": "복습함 (일본어)",
@@ -114,6 +117,8 @@ def build_docs_html(source_text):
     stripped = INJECT_RE.sub("", source_text)
     if "</head>" not in stripped:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
+    stripped = _sub_once(r"<title>[^<]*</title>",
+                         lambda m: "<title>%s</title>" % APP_NAME, stripped, "<title>")
     return stripped.replace("</head>", PWA_BLOCK + "</head>", 1)
 
 

@@ -1,6 +1,6 @@
 {
-  "name": "일본어 통합 공부",
-  "short_name": "일본어 공부",
+  "name": "Kotoba",
+  "short_name": "Kotoba",
   "description": "매일 오전 6시에 새 Day가 추가되는 일본어 전용 공부 앱. Day별 단어 10개, 문법, 문장 6개와 복습함을 제공합니다.",
   "lang": "ko",
   "dir": "ltr",
