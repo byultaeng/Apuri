@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
     private String entryUrl;
     private boolean pageLoaded;
     private long splashStartMs;
-    private static final long SPLASH_MIN_MS = 1000;
+    private static final long SPLASH_MIN_MS = 2000;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -102,7 +102,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 pageLoaded = true;
-                // 스플래시는 최소 약 1초 보여 준 뒤 앱으로 넘어간다.
+                // 스플래시는 최소 약 2초 보여 준 뒤 앱으로 넘어간다.
                 long wait = SPLASH_MIN_MS - (System.currentTimeMillis() - splashStartMs);
                 if (wait > 0) {
                     overlay.postDelayed(() -> {
