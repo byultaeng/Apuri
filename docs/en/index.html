@@ -742,7 +742,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v21-e01bad9e1482';
+const APP_VERSION = 'lang-study-v22-371aeec85d06';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -3746,6 +3746,14 @@ function idxNorm(s) {
  */
 const BANK_VOCAB = { en: [], jp: [] };
 const BANK_LEVEL_ORDER = { en: ['A2','B1','B2','C1'], jp: ['N5','N4','N3','N2','N1'] };
+// 영어 급수는 코드만 보이면 난이도를 알기 어려워 한국어 설명을 함께 보여 준다.
+const BANK_LEVEL_LABEL = {
+  en: { A2: 'A2 · 기초', B1: 'B1 · 초중급', B2: 'B2 · 중상급', C1: 'C1 · 고급' },
+};
+function bankLevelLabel(lang, lv) {
+  const m = BANK_LEVEL_LABEL[lang];
+  return (m && m[lv]) ? m[lv] : lv;
+}
 const INLINE_GRAMMAR_BANK = {};   // JSON 병합 전 기존 내장 주제별 그룹(시제·완료, 조건·가정 …) 스냅샷
 function bankLangKey() { return curLang === 'en' ? 'en' : 'jp'; }
 function bankJsonUrl(lang) {
@@ -3758,7 +3766,7 @@ function groupBankByLevel(lang, items) {
   const groups = [];
   order.forEach(lv => {
     const its = items.filter(it => it.level === lv);
-    if (its.length) groups.push({ group: lv + ' 문법', items: its });
+    if (its.length) groups.push({ group: bankLevelLabel(lang, lv) + ' 문법', items: its });
   });
   const rest = items.filter(it => order.indexOf(it.level) < 0);
   if (rest.length) groups.push({ group: '기타 문법', items: rest });
@@ -3769,7 +3777,7 @@ function groupVocabByLevel(lang, items) {
   const groups = [];
   order.forEach(lv => {
     const its = items.filter(it => it.level === lv);
-    if (its.length) groups.push({ group: lv + ' 단어', items: its });
+    if (its.length) groups.push({ group: bankLevelLabel(lang, lv) + ' 단어', items: its });
   });
   const rest = items.filter(it => order.indexOf(it.level) < 0);
   if (rest.length) groups.push({ group: '기타 단어', items: rest });
@@ -3996,7 +4004,7 @@ function renderGrammarBank(q) {
       if (item.level) {
         const lv = document.createElement('span');
         lv.className = 'idx-level';
-        lv.textContent = item.level;
+        lv.textContent = bankLevelLabel(bankLangKey(), item.level);
         tTitle.appendChild(lv);
       }
       main.appendChild(tTitle);
@@ -4173,7 +4181,7 @@ function renderVocabBank(q) {
         if (item.level) {
           const lv = document.createElement('span');
           lv.className = 'idx-level';
-          lv.textContent = item.level;
+          lv.textContent = bankLevelLabel(bankLangKey(), item.level);
           tTitle.appendChild(lv);
         }
         main.appendChild(tTitle);

@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.byultaeng.fluentia'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "io.github.byultaeng.fluentia"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // 4종을 한 폰에 동시에 설치할 수 있도록 applicationId 를 서로 다르게 둔다.
+    flavorDimensions "app"
+    productFlavors {
+        fluentia {
+            dimension "app"
+            applicationId "io.github.byultaeng.fluentia"
+            resValue "string", "app_name", "Fluentia"
+            resValue "string", "entry_path", "index.html"
+        }
+        english {
+            dimension "app"
+            applicationId "io.github.byultaeng.fluentia.en"
+            resValue "string", "app_name", "Fluentia EN"
+            resValue "string", "entry_path", "en/index.html"
+        }
+        japanese {
+            dimension "app"
+            applicationId "io.github.byultaeng.fluentia.jp"
+            resValue "string", "app_name", "Fluentia JP"
+            resValue "string", "entry_path", "jp/index.html"
+        }
+        thai {
+            dimension "app"
+            applicationId "io.github.byultaeng.fluentia.th"
+            resValue "string", "app_name", "Fluentia TH"
+            resValue "string", "entry_path", "kr/index.html"
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}

@@ -1,9 +1,10 @@
-/* 영어·일본어 통합 공부 서비스 워커
+/* Fluentia (EN·JP) 공부 서비스 워커
  * - HTML: 네트워크 우선(매일 오전 6시 새 Day가 바로 반영되도록), 실패 시 캐시 fallback
  * - 오디오/아이콘 등 정적 파일: 캐시 우선(한 번 받으면 오프라인에서도 재생)
+ * - 공개 웹앱은 /Apuri/ 허브와 /Apuri/en/, /Apuri/jp/ 두 앱만 둔다(/kr/ 제거).
  * 캐시 버전은 배포 시 필요하면 바꿔도 되고, HTML 은 항상 네트워크를 먼저 본다.
  */
-const CACHE_NAME = 'lang-study-v21';
+const CACHE_NAME = 'lang-study-v22';
 const CORE_ASSETS = ['./', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {

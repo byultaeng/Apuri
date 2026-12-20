@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+# prepare_apk_assets.py 가 빌드 직전에 만드는 assets (저장소에는 두지 않는다)
+app/src/*/assets/

@@ -2,17 +2,19 @@
 """피클 미니앱(mini-apps/lang-study) → GitHub Pages(docs/) 동기화 스크립트.
 
 - mini-apps/lang-study/index.html 원본은 건드리지 않고 복사본에만 PWA 태그를 주입한다.
-- 한 번의 동기화로 같은 원본에서 3가지 버전을 함께 만든다.
-    docs/index.html      영어·일본어 통합 (기존)
+- 한 번의 동기화로 GitHub Pages 공개 웹앱을 만든다. 공개 웹앱은 두 개뿐이다.
+    docs/index.html      언어 선택 허브 (Fluentia EN · Fluentia JP 바로가기 + APK 안내)
     docs/en/index.html   영어 전용  (+ docs/en/manifest.json)
     docs/jp/index.html   일본어 전용 (+ docs/jp/manifest.json)
-    docs/kr/index.html   태국인용 한국어 학습 Hanmal (+ docs/kr/manifest.json)
   전용 페이지는 한 단계 하위 경로(/Apuri/en/, /Apuri/jp/)에서 열리므로
   오디오(audio/ → ../audio/), 아이콘(icons/ → ../icons/),
   manifest(./manifest.json), 서비스워커(../sw.js) 경로를 전용 경로에 맞추고,
   다른 언어 데이터(DATA.xx)는 스크립트에서 제거하고 복습함도 한 언어만 보여 준다.
-- docs/kr/index.html 은 hanmal_template.html 에 hanmal_levels.json(레벨 데이터·audioClips)을 주입해 만든다.
-- audio/*.mp3 (및 fluentia_jp_audio/, hanmal_audio/) 를 docs/audio/ 로 복사한다.
+- 태국인용 한국어 학습 Fluentia TH(/kr/)는 공개 웹앱에서 뺐다. docs/kr/ 은 지우고
+  다시 만들지 않는다. 대신 안드로이드 APK(Fluentia-TH.apk)에 넣을 HTML 을
+  apk-src/th/index.html 로 만든다(hanmal_template.html + hanmal_levels.json).
+- 통합 Fluentia APK(Fluentia.apk)에 넣을 통합 HTML 도 apk-src/fluentia/index.html 로 만든다.
+- audio/*.mp3 (및 fluentia_jp_audio/) 를 docs/audio/ 로 복사한다(hanmal_audio 는 APK 용으로만 사용).
 - docs/version.json 에 배포 버전({"version": "<SW 캐시 이름>-<원본 지문>"})을 기록하고,
   각 HTML 의 APP_VERSION 상수에 같은 값을 심는다(새 버전 감지 배너가 version.json 과 비교).
 - docs/source.sha256 에 원본 지문을 저장해, 변경 여부를 빠르게 비교할 수 있게 한다.
@@ -50,6 +52,9 @@ HANMAL_TEMPLATE = os.path.join(ROOT, "hanmal_template.html")
 HANMAL_JSON = os.path.join(ROOT, "hanmal_levels.json")
 HANMAL_AUDIO_SRC = os.path.join(ROOT, "hanmal_audio")
 HANMAL_LEVEL_ORDER = ["beg", "mid", "adv"]
+APK_SRC_DIR = os.path.join(ROOT, "apk-src")
+APK_FLUENTIA_HTML = os.path.join(APK_SRC_DIR, "fluentia", "index.html")
+APK_TH_HTML = os.path.join(APK_SRC_DIR, "th", "index.html")
 
 # 전용 앱이 배포되는 GitHub Pages 경로 (manifest 의 start_url/scope 기준)
 SITE_BASE = "/Apuri"
@@ -213,7 +218,185 @@ def source_hash():
     return h.hexdigest(), names, knames, hnames
 
 
-def build_docs_html(source_text, version):
+HUB_TEMPLATE = """<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2563EB">
+<title>Fluentia — 언어 학습</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<meta name="application-name" content="Fluentia">
+<meta name="apple-mobile-web-app-title" content="Fluentia">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="매일 오전 6시에 새 Day가 추가되는 언어 학습 앱 Fluentia. 영어 Fluentia EN과 일본어 Fluentia JP로 바로 시작하세요.">
+__SW_WATCH__
+__GA__
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFFFF;
+    --surface-sub: #EFECE3;
+    --ink: #1B1A17;
+    --ink-muted: #6B675E;
+    --line: #E2DDD2;
+    --en: #2563EB;
+    --en-soft: #DBEAFE;
+    --en-ink: #1E40AF;
+    --jp: #E11D48;
+    --jp-soft: #FFE4E6;
+    --th: #0D9488;
+    --th-soft: #CCFBF1;
+    --shadow: 0 2px 10px rgba(27, 26, 23, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121418;
+      --surface: #1B1E24;
+      --surface-sub: #252932;
+      --ink: #F2F3F5;
+      --ink-muted: #9CA3AF;
+      --line: #2E333E;
+      --en: #60A5FA;
+      --en-soft: #1E3A5F;
+      --en-ink: #BFDBFE;
+      --jp: #FB7185;
+      --jp-soft: #4C0519;
+      --th: #2DD4BF;
+      --th-soft: #134E4A;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.5; overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 760px; margin: 0 auto;
+    padding: 22px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    display: flex; align-items: center; gap: 14px; margin: 6px 2px 20px;
+  }
+  .logo {
+    width: 58px; height: 58px; border-radius: 16px; box-shadow: var(--shadow); flex: 0 0 auto;
+  }
+  .hero h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.3px; }
+  .hero p { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-muted); }
+  .cards {
+    display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 22px;
+  }
+  @media (min-width: 620px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card {
+    display: flex; flex-direction: column; gap: 8px;
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 18px 18px 16px; color: inherit; text-decoration: none; box-shadow: var(--shadow);
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .card:active { transform: scale(0.99); }
+  .card:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--en-soft); }
+  .card-en:hover { border-color: var(--en); }
+  .card-jp:hover { border-color: var(--jp); }
+  .card-en:focus-visible { box-shadow: 0 0 0 3px var(--en-soft); }
+  .card-jp:focus-visible { box-shadow: 0 0 0 3px var(--jp-soft); }
+  .badge {
+    align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
+    padding: 4px 9px; border-radius: 999px;
+  }
+  .card-en .badge { background: var(--en-soft); color: var(--en-ink); }
+  .card-jp .badge { background: var(--jp-soft); color: var(--jp); }
+  .card h2 { margin: 2px 0 0; font-size: 21px; font-weight: 800; }
+  .card .desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+  .feats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .feats li {
+    font-size: 11.5px; font-weight: 700; padding: 4px 8px; border-radius: 9px;
+    background: var(--surface-sub); color: var(--ink-muted);
+  }
+  .cta {
+    margin-top: 8px; font-size: 14.5px; font-weight: 800;
+  }
+  .card-en .cta { color: var(--en); }
+  .card-jp .cta { color: var(--jp); }
+  .apk {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 16px 16px 14px; box-shadow: var(--shadow);
+  }
+  .apk h3 { margin: 0 0 4px; font-size: 16px; font-weight: 800; }
+  .apk > p { margin: 0 0 12px; font-size: 12.5px; color: var(--ink-muted); }
+  .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dl-grid a {
+    display: flex; flex-direction: column; gap: 1px;
+    border: 1.5px solid var(--line); border-radius: 13px; padding: 10px 12px;
+    color: var(--ink); text-decoration: none; background: var(--bg);
+  }
+  .dl-grid a:active { background: var(--surface-sub); }
+  .dl-grid b { font-size: 13.5px; font-weight: 800; }
+  .dl-grid span { font-size: 11.5px; color: var(--ink-muted); }
+  footer { margin-top: 18px; text-align: center; font-size: 11.5px; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <img class="logo" src="./icons/icon-192.png" alt="Fluentia" width="58" height="58">
+    <div>
+      <h1>Fluentia</h1>
+      <p>매일 오전 6시, 새로운 Day가 추가되는 언어 학습 앱</p>
+    </div>
+  </header>
+
+  <section class="cards" aria-label="언어 선택">
+    <a class="card card-en" href="./en/">
+      <span class="badge">ENGLISH</span>
+      <h2>Fluentia EN</h2>
+      <p class="desc">영어 전용 학습 앱. 매일 새 Day가 추가되고 단어·문법·문장·퀴즈로 복습까지 이어집니다.</p>
+      <ul class="feats"><li>단어 10</li><li>문법 3~4</li><li>문장 6~7</li><li>퀴즈 5</li><li>복습함</li></ul>
+      <span class="cta">Fluentia EN 바로가기 →</span>
+    </a>
+    <a class="card card-jp" href="./jp/">
+      <span class="badge">日本語 · JLPT N5~N1</span>
+      <h2>Fluentia JP</h2>
+      <p class="desc">일본어 전용 학습 앱. N5·N4·N3·N2·N1 급수별 Day로 단어·문법·문장·퀴즈를 공부합니다.</p>
+      <ul class="feats"><li>N5~N1 급수</li><li>단어 10</li><li>문법 3~4</li><li>문장 6~7</li><li>퀴즈 5</li></ul>
+      <span class="cta">Fluentia JP 바로가기 →</span>
+    </a>
+  </section>
+
+  <section class="apk" aria-label="안드로이드 앱 다운로드">
+    <h3>📱 안드로이드 앱 (APK)</h3>
+    <p>학습 데이터와 오디오를 앱 안에 담아 오프라인에서도 바로 동작합니다. 내려받아 설치해 보세요.</p>
+    <div class="dl-grid">
+      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia.apk"><b>Fluentia</b><span>영어·일본어 통합</span></a>
+      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-EN.apk"><b>Fluentia EN</b><span>영어 전용</span></a>
+      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-JP.apk"><b>Fluentia JP</b><span>일본어 전용 (N5~N1)</span></a>
+      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-TH.apk"><b>Fluentia TH</b><span>태국인용 한국어 학습</span></a>
+    </div>
+  </section>
+
+  <footer>학습 기록은 이 기기에만 저장됩니다.</footer>
+</main>
+</body>
+</html>
+"""
+
+
+def build_hub_html(version):
+    """docs/index.html — 언어 선택 허브. 통합앱 대신 EN·JP 바로가기와 APK 안내만 둔다."""
+    html = HUB_TEMPLATE
+    html = html.replace("__GA__", GA_BLOCK.rstrip("\n"))
+    html = html.replace("__SW_WATCH__", SW_WATCH_JS % {"sw": "./sw.js"})
+    html = html.replace("__APP_VERSION__", version)
+    return html
+
+
+def build_apk_fluentia_html(source_text, version):
+    """통합 Fluentia APK 에 넣을 HTML. docs/ 에는 두지 않고 apk-src/fluentia/index.html 에만 쓴다."""
     stripped = INJECT_RE.sub("", source_text)
     stripped = BANKS_INLINE_RE.sub("", stripped)
     if "</head>" not in stripped:
@@ -221,7 +404,8 @@ def build_docs_html(source_text, version):
     stripped = _sub_once(r"<title>[^<]*</title>",
                          lambda m: "<title>%s</title>" % APP_NAME, stripped, "<title>")
     stripped = inject_version(stripped, version, False)
-    return stripped.replace("</head>", PWA_BLOCK + "</head>", 1)
+    # 앱은 로컬 assets(https://appassets.androidplatform.net/assets/)에서 열리므로 manifest·SW 등록 없이 GA 만 넣는다.
+    return stripped.replace("</head>", GA_BLOCK + "</head>", 1)
 
 
 def sw_cache_name():
@@ -627,20 +811,28 @@ def main():
     with open(HANMAL_JSON, "r", encoding="utf-8") as f:
         hanmal = json.load(f)
 
-    # 통합본 + 영어 전용 + 일본어 전용 + 태국인용 한국어(Hanmal)를 한 번에 만든다.
+    # 공개 웹앱: 언어 선택 허브(docs/index.html) + 영어 전용 + 일본어 전용.
+    # 태국인용 한국어(TH)는 웹앱에서 빼고 APK 전용 HTML 만 apk-src/th/index.html 로 만든다.
     version = site_version(cur_hash)
-    outputs = [(DOCS_HTML, build_docs_html(source_text, version), "index.html")]
+    outputs = [(DOCS_HTML, build_hub_html(version), "index.html")]
     for lang, cfg in VARIANTS.items():
         outputs.append((os.path.join(DOCS, lang, "index.html"),
                         build_variant_html(source_text, cfg, fluentia_jp, version), lang + "/index.html"))
         outputs.append((os.path.join(DOCS, lang, "manifest.json"),
                         build_variant_manifest(cfg), lang + "/manifest.json"))
-    outputs.append((os.path.join(DOCS, "kr", "index.html"),
-                    build_kr_html(hanmal_template, hanmal, version), "kr/index.html"))
-    outputs.append((os.path.join(DOCS, "kr", "manifest.json"),
-                    build_kr_manifest(KR_CFG), "kr/manifest.json"))
+    outputs.append((APK_FLUENTIA_HTML,
+                    build_apk_fluentia_html(source_text, version), "apk-src/fluentia/index.html"))
+    outputs.append((APK_TH_HTML,
+                    build_kr_html(hanmal_template, hanmal, version), "apk-src/th/index.html"))
     outputs.append((VERSION_FILE,
                     json.dumps({"version": version}, ensure_ascii=False) + "\n", "version.json"))
+
+    # 예전 태국인용 웹앱(/Apuri/kr/)은 더 이상 공개하지 않는다. 남아 있으면 지운다.
+    kr_dir = os.path.join(DOCS, "kr")
+    if os.path.isdir(kr_dir):
+        shutil.rmtree(kr_dir)
+        copied.append("kr/ (removed)")
+        changed = True
     for path, content, label in outputs:
         try:
             wrote = write_if_changed(path, content)
@@ -652,10 +844,10 @@ def main():
             changed = True
 
     os.makedirs(DOCS_AUDIO, exist_ok=True)
-    want = set(audio_names) | set(fluentia_jp_audio_names) | set(hanmal_audio_names)
+    # 공개 웹앱(EN·JP)이 쓰는 오디오만 docs/audio/ 에 둔다. hanmal_* 오디오는 APK 에만 넣는다.
+    want = set(audio_names) | set(fluentia_jp_audio_names)
     audio_jobs = ([(SRC_AUDIO, name) for name in audio_names]
-                  + [(FLUENTIA_JP_AUDIO_SRC, name) for name in fluentia_jp_audio_names]
-                  + [(HANMAL_AUDIO_SRC, name) for name in hanmal_audio_names])
+                  + [(FLUENTIA_JP_AUDIO_SRC, name) for name in fluentia_jp_audio_names])
     for src_dir, name in audio_jobs:
         src = os.path.join(src_dir, name)
         dst = os.path.join(DOCS_AUDIO, name)
