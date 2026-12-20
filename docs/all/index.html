@@ -535,6 +535,21 @@
   .quiz-mode-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
   .jp-mode .quiz-mode-btn:focus-visible { box-shadow: 0 0 0 2px var(--jp-soft); }
 
+
+  /* Fluentia EN 난이도 선택 바 (초보·중급·고급, 44px 터치 영역) */
+  .level-switch {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px;
+  }
+  .level-btn {
+    min-width: 0; min-height: 44px; padding: 0 2px; border-radius: 13px;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-muted);
+    font-family: inherit; font-size: clamp(13px, 3.6vw, 15px); font-weight: 800; letter-spacing: 0.2px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .level-btn:active { background: var(--surface-sub); }
+  .level-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: var(--shadow); }
+  .level-btn:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   /* UI 정리 (진도칸 제거 기준): 여백·탭·카드·버튼 정렬, 첫 화면 동선 */
   .wrap { max-width: 720px; padding: 18px 16px calc(40px + env(safe-area-inset-bottom)); }
   .top-bar { margin-bottom: 10px; }
@@ -640,7 +655,7 @@
   <div class="top-bar">
     <div class="brand">
       <h1>📚 영어 · 일본어 통합 공부</h1>
-      <p class="brand-sub">B2~C1 · N5~N1 단어 · 문법 · 퀴즈</p>
+      <p class="brand-sub">영어 초보~고급 · N5~N1 단어 · 문법 · 퀴즈</p>
     </div>
   </div>
 
@@ -650,8 +665,15 @@
   </div>
 
   <div class="lang-switch">
-    <button class="lang-btn active-en" id="langEnBtn">🇺🇸 영어 (B2~C1)</button>
+    <button class="lang-btn active-en" id="langEnBtn">🇺🇸 영어 (초보~고급)</button>
     <button class="lang-btn" id="langJpBtn">🇯🇵 일본어 (N1·N2)</button>
+  </div>
+
+
+  <div class="level-switch" id="levelSwitch" role="tablist" aria-label="영어 난이도 선택">
+    <button type="button" class="level-btn" data-level="beginner" role="tab" aria-selected="false">🌱 초보</button>
+    <button type="button" class="level-btn" data-level="intermediate" role="tab" aria-selected="false">🌿 중급</button>
+    <button type="button" class="level-btn" data-level="advanced" role="tab" aria-selected="false">🔥 고급</button>
   </div>
 
   <div class="day-nav" id="dayRow">
@@ -823,7 +845,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v30-787df00ae614';
+const APP_VERSION = 'lang-study-v31-en-levels';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -2949,7 +2971,7 @@ function stopAudio() {
 }
 
 function updateTtsButtons() {
-  const en = curLang === 'en';
+  const en = isEnLang(curLang);
   document.getElementById('wordTtsBtn').textContent = en ? '🇺🇸 미국식' : '🔊 발음';
   document.getElementById('sentTtsBtn').textContent = en ? '🇺🇸 미국식' : '🔊 듣기';
   document.getElementById('listenCurrentBtn').textContent = en ? '🇺🇸 지금 문장 듣기' : '🔊 지금 문장 듣기';
@@ -3030,7 +3052,7 @@ function playListenIdx() {
   sentIdx = listenAll.idx;
   renderSent({ keepAudio: true, playing: true });
   const s = sents[listenAll.idx];
-  const isEn = curLang === 'en';
+  const isEn = isEnLang(curLang);
   const useGb = isEn && listenAll.accent === 'gb';
   const clipId = useGb ? s.id + '_gb' : s.id;
   const lang = isEn ? (useGb ? 'en-GB' : 'en-US') : DATA[curLang].ttsLang;
@@ -3269,7 +3291,7 @@ function jaStemPattern(word) {
 function buildHighlightEntries(words) {
   const entries = [];
   [...words].sort((a, b) => b.w.length - a.w.length).forEach(w => {
-    if (curLang === 'en') {
+    if (isEnLang(curLang)) {
       const forms = enWordForms(w.w).sort((a, b) => b.length - a.length);
       entries.push({
         src: `(?:${forms.map(f => '\\b' + escReg(f) + '\\b').join('|')})`,
@@ -3449,7 +3471,7 @@ function renderWord() {
   else stEl.classList.add('hidden');
 
   document.getElementById('flashWord').textContent = w.w;
-  document.getElementById('flashSub').textContent = curLang === 'en' ? `${w.sub} · 탭해서 뜻 보기` : '탭해서 읽기·뜻 보기';
+  document.getElementById('flashSub').textContent = isEnLang(curLang) ? `${w.sub} · 탭해서 뜻 보기` : '탭해서 읽기·뜻 보기';
   document.getElementById('flashMeaning').textContent = curLang === 'jp' ? `${w.sub} — ${w.m}` : w.m;
   document.getElementById('flashEx').textContent = w.ex;
   document.getElementById('flashAnswer').classList.add('hidden');
@@ -3522,7 +3544,7 @@ function renderSent(opts) {
   const entries = buildHighlightEntries(d.words);
   const fillHighlight = (el) => {
     if (entries.length) {
-      const re = new RegExp(entries.map(e => '(' + e.src + ')').join('|'), curLang === 'en' ? 'gi' : 'g');
+      const re = new RegExp(entries.map(e => '(' + e.src + ')').join('|'), isEnLang(curLang) ? 'gi' : 'g');
       el.innerHTML = s.t.replace(re, (...args) => {
         let info = null;
         for (let i = 0; i < entries.length; i++) {
@@ -3565,7 +3587,7 @@ function renderSent(opts) {
 /* ===== 개선: 즐겨찾기 · 도감 페이징/단일 아코디언 · 도감 비교 퀴즈 ===== */
 const BANK_PAGE_SIZE = 20;
 const bankPage = {}; const vocabPage = {};
-function favKey() { return 'fluentia_favs_' + curLang; }
+function favKey() { return 'fluentia_favs_' + (isEnLang(curLang) ? 'en' : curLang); }
 function loadFavs() { try { const a = JSON.parse(localStorage.getItem(favKey()) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function saveFavs(a) { try { localStorage.setItem(favKey(), JSON.stringify(a)); } catch (e) {} }
 function isFav(key) { return loadFavs().some(f => f.key === key); }
@@ -3672,7 +3694,7 @@ document.querySelectorAll('#quizModeSwitch .quiz-mode-btn').forEach(b => {
 function renderRecord() {
   const rev = document.getElementById('reviewList');
   const items = [];
-  ['en', 'jp'].forEach(lang => {
+  ['enb', 'enm', 'en', 'jp'].forEach(lang => {
     Object.values(DATA[lang].days).forEach(d => {
       d.words.forEach(w => {
         if (getState(w.id) === 'review') {
@@ -3954,7 +3976,7 @@ function bankLevelLabel(lang, lv) {
   return (m && m[lv]) ? m[lv] : lv;
 }
 const INLINE_GRAMMAR_BANK = {};   // JSON 병합 전 기존 내장 주제별 그룹(시제·완료, 조건·가정 …) 스냅샷
-function bankLangKey() { return curLang === 'en' ? 'en' : 'jp'; }
+function bankLangKey() { return isEnLang(curLang) ? 'en' : 'jp'; }
 function bankJsonUrl(lang) {
   const p = location.pathname;
   const base = (/\/(en|jp|all)\//.test(p)) ? '../' : './';
@@ -4287,7 +4309,7 @@ function renderGrammarBank(q) {
   if (sumEl) {
     if (!total) sumEl.textContent = '';
     else if (!searching) {
-      const langLabel = curLang === 'en' ? '영어 필수 문법' : '일본어 필수 문법';
+      const langLabel = isEnLang(curLang) ? '영어 필수 문법' : '일본어 필수 문법';
       sumEl.textContent = `${langLabel} ${total}개 · ${allGroups.length}개 주제`;
     } else {
       sumEl.textContent = `표시 ${shown}개 / 전체 ${total}개 (${groups.length}개 주제)`;
@@ -4496,7 +4518,7 @@ function renderVocabBank(q) {
   if (sumEl) {
     if (!total) sumEl.textContent = '';
     else if (!searching) {
-      const langLabel = curLang === 'en' ? '영어 필수 단어' : '일본어 필수 단어';
+      const langLabel = isEnLang(curLang) ? '영어 필수 단어' : '일본어 필수 단어';
       sumEl.textContent = `${langLabel} ${total}개 · ${allGroups.length}개 급수`;
     } else {
       sumEl.textContent = `표시 ${shown}개 / 전체 ${total}개 (${groups.length}개 급수)`;
@@ -4754,7 +4776,7 @@ function renderIndex() {
         }
         const btns = document.createElement('div');
         btns.className = 'idx-tts-row';
-        if (curLang === 'en') {
+        if (isEnLang(curLang)) {
           const us = document.createElement('button');
           us.type = 'button';
           us.className = 'btn';
@@ -4837,6 +4859,15 @@ function shuffleArr(arr) {
   return a;
 }
 
+/* ---- Fluentia EN 난이도별 데이터 (초보 A1~A2 · 중급 B1~B2). 고급은 기존 DATA.en(B2~C1)을 그대로 쓴다 ---- */
+const FLUENTIA_EN_LEVELS = {"beginner": {"ttsLang": "en-US", "days": {"1": {"grammars": [{"grammar": "be동사 현재형 (am / is / are)", "desc": "주어에 맞춰 현재 상태와 신분을 말합니다", "detail": ["<strong>형태</strong>: I am, he/she/it is, you/we/they are + 명사·형용사·장소", "<strong>뜻·쓰임</strong>: 지금의 상태, 직업, 위치를 나타냅니다", "<strong>헷갈리는 포인트</strong>: 주어와 be동사를 맞추고, 일반동사와 함께 쓰지 않습니다", "<strong>기본 예문</strong>: I am in the office now. (저는 지금 사무실에 있습니다.) / They are ready for the meeting. (그들은 회의 준비가 됐습니다.)"]}, {"grammar": "일반동사 현재형과 3인칭 -s (present simple)", "desc": "습관과 반복되는 일상을 말합니다", "detail": ["<strong>형태</strong>: 주어 + 동사원형, he/she/it 뒤에는 동사 + -s/-es", "<strong>뜻·쓰임</strong>: 매일·보통 일어나는 일과 사실을 나타냅니다", "<strong>헷갈리는 포인트</strong>: 3인칭 단수에서 -s를 빠뜨리기 쉽고, 부정·의문에서는 doesn't/don't 뒤 동사원형을 씁니다", "<strong>기본 예문</strong>: She checks her email every morning. (그녀는 매일 아침 이메일을 확인합니다.) / We start work at nine. (우리는 9시에 일을 시작합니다.)"]}, {"grammar": "현재진행형 (am/is/are + -ing)", "desc": "지금 진행 중인 동작을 말합니다", "detail": ["<strong>형태</strong>: am/is/are + 동사-ing", "<strong>뜻·쓰임</strong>: 말하는 순간 또는 요즘 진행 중인 일을 나타냅니다", "<strong>헷갈리는 포인트</strong>: know, like 같은 상태동사는 보통 진행형으로 쓰지 않습니다", "<strong>기본 예문</strong>: I am writing a report now. (저는 지금 보고서를 쓰고 있습니다.) / He is talking to a customer. (그는 고객과 통화하고 있습니다.)"]}], "words": [{"id": "enbw1", "w": "schedule", "sub": "/ˈskedʒuːl/", "m": "일정", "ex": "Please check the schedule for tomorrow."}, {"id": "enbw2", "w": "appointment", "sub": "/əˈpɔɪntmənt/", "m": "약속, 예약", "ex": "I have an appointment at three."}, {"id": "enbw3", "w": "available", "sub": "/əˈveɪləbəl/", "m": "이용 가능한, 시간이 있는", "ex": "Are you available this afternoon?"}, {"id": "enbw4", "w": "busy", "sub": "/ˈbɪzi/", "m": "바쁜", "ex": "She is busy with work today."}, {"id": "enbw5", "w": "meeting", "sub": "/ˈmiːtɪŋ/", "m": "회의", "ex": "The meeting starts at ten."}, {"id": "enbw6", "w": "office", "sub": "/ˈɔːfɪs/", "m": "사무실", "ex": "Our office is near the station."}, {"id": "enbw7", "w": "manager", "sub": "/ˈmænɪdʒər/", "m": "관리자, 매니저", "ex": "The manager approved the plan."}, {"id": "enbw8", "w": "employee", "sub": "/ɪmˈplɔɪiː/", "m": "직원", "ex": "Every employee gets a day off."}, {"id": "enbw9", "w": "customer", "sub": "/ˈkʌstəmər/", "m": "고객", "ex": "The customer asked for a refund."}, {"id": "enbw10", "w": "message", "sub": "/ˈmesɪdʒ/", "m": "메시지", "ex": "I sent you a message yesterday."}], "sents": [{"id": "enbs1", "g": 0, "ko": "저는 지금 사무실에 있습니다.", "t": "I am in the office now.", "r": ""}, {"id": "enbs2", "g": 0, "ko": "그들은 회의 준비가 됐습니다.", "t": "They are ready for the meeting.", "r": ""}, {"id": "enbs3", "g": 1, "ko": "그녀는 매일 아침 이메일을 확인합니다.", "t": "She checks her email every morning.", "r": ""}, {"id": "enbs4", "g": 1, "ko": "우리는 9시에 일을 시작합니다.", "t": "We start work at nine.", "r": ""}, {"id": "enbs5", "g": 2, "ko": "저는 지금 보고서를 쓰고 있습니다.", "t": "I am writing a report now.", "r": ""}, {"id": "enbs6", "g": 2, "ko": "그는 고객과 통화하고 있습니다.", "t": "He is talking to a customer.", "r": ""}]}, "2": {"grammars": [{"grammar": "현재단순 vs 현재진행 (habits vs now)", "desc": "습관과 지금 하는 일을 구분합니다", "detail": ["<strong>형태</strong>: 현재단순은 동사원형/-s, 현재진행은 be + -ing", "<strong>뜻·쓰임</strong>: 습관·사실은 현재단순, 일시적·진행 중 동작은 현재진행으로 말합니다", "<strong>헷갈리는 포인트</strong>: always와 현재진행을 함께 쓰면 짜증의 뉘앙스가 생길 수 있습니다", "<strong>기본 예문</strong>: I usually take the bus. (저는 보통 버스를 탑니다.) / Today I am taking a taxi. (오늘은 택시를 타고 있습니다.)"]}, {"grammar": "be동사 과거형 (was / were)", "desc": "과거의 상태와 위치를 말합니다", "detail": ["<strong>형태</strong>: I/he/she/it was, you/we/they were", "<strong>뜻·쓰임</strong>: 과거 한 시점의 상태·장소를 나타냅니다", "<strong>헷갈리는 포인트</strong>: 부정은 was not/were not, 의문은 Was/Were를 주어 앞에 둡니다", "<strong>기본 예문</strong>: The meeting was long. (회의가 길었습니다.) / They were at home yesterday. (그들은 어제 집에 있었습니다.)"]}, {"grammar": "규칙동사 과거형 (-ed)", "desc": "끝난 과거 동작을 규칙적으로 만듭니다", "detail": ["<strong>형태</strong>: 동사원형 + -ed, 자음+y는 -ied, 단모음+자음은 자음을 겹칩니다", "<strong>뜻·쓰임</strong>: 어제·지난주처럼 끝난 일을 말합니다", "<strong>헷갈리는 포인트</strong>: 발음은 /t/, /d/, /ɪd/로 달라지며 의문·부정에서는 did 뒤 동사원형을 씁니다", "<strong>기본 예문</strong>: We finished the project last Friday. (우리는 지난 금요일에 프로젝트를 끝냈습니다.) / She called me after lunch. (그녀는 점심 뒤에 저에게 전화했습니다.)"]}], "words": [{"id": "enbw11", "w": "email", "sub": "/ˈiːmeɪl/", "m": "이메일", "ex": "Please reply to my email."}, {"id": "enbw12", "w": "phone", "sub": "/foʊn/", "m": "전화", "ex": "My phone battery is low."}, {"id": "enbw13", "w": "computer", "sub": "/kəmˈpjuːtər/", "m": "컴퓨터", "ex": "This computer is very slow."}, {"id": "enbw14", "w": "document", "sub": "/ˈdɑːkjumənt/", "m": "문서", "ex": "Please sign this document."}, {"id": "enbw15", "w": "report", "sub": "/rɪˈpɔːrt/", "m": "보고서", "ex": "I finished the report last night."}, {"id": "enbw16", "w": "project", "sub": "/ˈprɑːdʒekt/", "m": "프로젝트", "ex": "Our project ends next month."}, {"id": "enbw17", "w": "team", "sub": "/tiːm/", "m": "팀", "ex": "Our team works well together."}, {"id": "enbw18", "w": "company", "sub": "/ˈkʌmpəni/", "m": "회사", "ex": "He works for a small company."}, {"id": "enbw19", "w": "business", "sub": "/ˈbɪznəs/", "m": "사업, 업무", "ex": "Business is slow this week."}, {"id": "enbw20", "w": "price", "sub": "/praɪs/", "m": "가격", "ex": "The price went up again."}], "sents": [{"id": "enbs1", "g": 0, "ko": "저는 보통 버스를 탑니다.", "t": "I usually take the bus.", "r": ""}, {"id": "enbs2", "g": 0, "ko": "오늘은 택시를 타고 있습니다.", "t": "Today I am taking a taxi.", "r": ""}, {"id": "enbs3", "g": 1, "ko": "회의가 길었습니다.", "t": "The meeting was long.", "r": ""}, {"id": "enbs4", "g": 1, "ko": "그들은 어제 집에 있었습니다.", "t": "They were at home yesterday.", "r": ""}, {"id": "enbs5", "g": 2, "ko": "우리는 지난 금요일에 프로젝트를 끝냈습니다.", "t": "We finished the project last Friday.", "r": ""}, {"id": "enbs6", "g": 2, "ko": "그녀는 점심 뒤에 저에게 전화했습니다.", "t": "She called me after lunch.", "r": ""}]}, "3": {"grammars": [{"grammar": "불규칙동사 과거형 (go-went / buy-bought)", "desc": "자주 쓰는 동사의 불규칙 과거형을 익힙니다", "detail": ["<strong>형태</strong>: go-went, buy-bought, see-saw, take-took처럼 형태를 외웁니다", "<strong>뜻·쓰임</strong>: 과거에 끝난 동작을 말합니다", "<strong>헷갈리는 포인트</strong>: did를 쓴 문장에서는 went가 아니라 go처럼 원형을 씁니다", "<strong>기본 예문</strong>: I went to the bank yesterday. (저는 어제 은행에 갔습니다.) / He bought a new laptop. (그는 새 노트북을 샀습니다.)"]}, {"grammar": "과거진행형 (was/were + -ing)", "desc": "과거 한 시점에 진행 중이던 동작을 말합니다", "detail": ["<strong>형태</strong>: was/were + 동사-ing", "<strong>뜻·쓰임</strong>: 과거의 배경 동작이나 그때 하고 있던 일을 나타냅니다", "<strong>헷갈리는 포인트</strong>: 짧은 사건이 끼어들 때는 과거단순과 함께 자주 씁니다", "<strong>기본 예문</strong>: I was working at eight last night. (저는 어젯밤 8시에 일하고 있었습니다.) / They were eating when I arrived. (제가 도착했을 때 그들은 식사 중이었습니다.)"]}, {"grammar": "미래 계획 (be going to)", "desc": "이미 정한 계획과 조짐이 보이는 미래를 말합니다", "detail": ["<strong>형태</strong>: am/is/are going to + 동사원형", "<strong>뜻·쓰임</strong>: 계획·의도, 현재 조짐으로 예측되는 일을 나타냅니다", "<strong>헷갈리는 포인트</strong>: going to 뒤에는 동사원형이며, 이동 동사 go와 헷갈리지 않습니다", "<strong>기본 예문</strong>: We are going to hire two people. (우리는 두 명을 채용할 예정입니다.) / Look at the clouds. It is going to rain. (구름을 보세요. 비가 올 것 같습니다.)"]}], "words": [{"id": "enbw21", "w": "money", "sub": "/ˈmʌni/", "m": "돈", "ex": "I need money for the ticket."}, {"id": "enbw22", "w": "bank", "sub": "/bæŋk/", "m": "은행", "ex": "The bank opens at nine."}, {"id": "enbw23", "w": "account", "sub": "/əˈkaʊnt/", "m": "계좌, 계정", "ex": "I opened a new account."}, {"id": "enbw24", "w": "payment", "sub": "/ˈpeɪmənt/", "m": "지불, 결제", "ex": "Payment is due on Friday."}, {"id": "enbw25", "w": "ticket", "sub": "/ˈtɪkɪt/", "m": "표, 티켓", "ex": "I bought a ticket online."}, {"id": "enbw26", "w": "travel", "sub": "/ˈtrævəl/", "m": "여행하다", "ex": "We travel to Busan in May."}, {"id": "enbw27", "w": "airport", "sub": "/ˈerpɔːrt/", "m": "공항", "ex": "The airport was crowded."}, {"id": "enbw28", "w": "hotel", "sub": "/hoʊˈtel/", "m": "호텔", "ex": "The hotel is near the beach."}, {"id": "enbw29", "w": "room", "sub": "/ruːm/", "m": "방", "ex": "This room is quiet and clean."}, {"id": "enbw30", "w": "breakfast", "sub": "/ˈbrekfəst/", "m": "아침 식사", "ex": "Breakfast is served at seven."}], "sents": [{"id": "enbs1", "g": 0, "ko": "저는 어제 은행에 갔습니다.", "t": "I went to the bank yesterday.", "r": ""}, {"id": "enbs2", "g": 0, "ko": "그는 새 노트북을 샀습니다.", "t": "He bought a new laptop.", "r": ""}, {"id": "enbs3", "g": 1, "ko": "저는 어젯밤 8시에 일하고 있었습니다.", "t": "I was working at eight last night.", "r": ""}, {"id": "enbs4", "g": 1, "ko": "제가 도착했을 때 그들은 식사 중이었습니다.", "t": "They were eating when I arrived.", "r": ""}, {"id": "enbs5", "g": 2, "ko": "우리는 두 명을 채용할 예정입니다.", "t": "We are going to hire two people.", "r": ""}, {"id": "enbs6", "g": 2, "ko": "구름을 보세요. 비가 올 것 같습니다.", "t": "Look at the clouds. It is going to rain.", "r": ""}]}, "4": {"grammars": [{"grammar": "미래 예측·즉석 결정 (will)", "desc": "예측과 그 자리에서 정한 일을 말합니다", "detail": ["<strong>형태</strong>: will + 동사원형, 부정은 will not/won't", "<strong>뜻·쓰임</strong>: 예측, 약속, 즉석 결정, 제안에 씁니다", "<strong>헷갈리는 포인트</strong>: 미리 정한 계획은 going to나 현재진행이 더 자연스러울 때가 많습니다", "<strong>기본 예문</strong>: I will send the file today. (오늘 파일을 보내겠습니다.) / The train will be late. (기차가 늦을 것입니다.)"]}, {"grammar": "능력·허락 (can / could)", "desc": "할 수 있는 일과 정중한 요청을 말합니다", "detail": ["<strong>형태</strong>: can/could + 동사원형", "<strong>뜻·쓰임</strong>: 능력, 허락, 요청을 나타내며 could가 더 정중합니다", "<strong>헷갈리는 포인트</strong>: 과거 능력은 could, 특정 상황에서 해낸 일은 was able to가 더 정확할 때가 있습니다", "<strong>기본 예문</strong>: I can speak a little English. (저는 영어를 조금 할 수 있습니다.) / Could you open the window? (창문을 열어 주시겠어요?)"]}, {"grammar": "의무 (must / have to)", "desc": "해야 하는 일과 규칙을 말합니다", "detail": ["<strong>형태</strong>: must + 동사원형, have/has to + 동사원형", "<strong>뜻·쓰임</strong>: must는 말하는 사람의 강한 판단, have to는 외부 규칙에 자주 씁니다", "<strong>헷갈리는 포인트</strong>: must not은 금지, do not have to는 하지 않아도 됨이라 뜻이 다릅니다", "<strong>기본 예문</strong>: You must wear a helmet here. (여기서는 헬멧을 써야 합니다.) / I have to leave at six. (저는 6시에 떠나야 합니다.)"]}], "words": [{"id": "enbw31", "w": "lunch", "sub": "/lʌntʃ/", "m": "점심", "ex": "Let's have lunch together."}, {"id": "enbw32", "w": "dinner", "sub": "/ˈdɪnər/", "m": "저녁 식사", "ex": "Dinner is ready now."}, {"id": "enbw33", "w": "restaurant", "sub": "/ˈrestərɑːnt/", "m": "식당", "ex": "That restaurant is always busy."}, {"id": "enbw34", "w": "menu", "sub": "/ˈmenjuː/", "m": "메뉴", "ex": "Can I see the menu?"}, {"id": "enbw35", "w": "order", "sub": "/ˈɔːrdər/", "m": "주문하다", "ex": "I ordered soup and salad."}, {"id": "enbw36", "w": "delicious", "sub": "/dɪˈlɪʃəs/", "m": "맛있는", "ex": "This soup is delicious."}, {"id": "enbw37", "w": "hungry", "sub": "/ˈhʌŋɡri/", "m": "배고픈", "ex": "I am hungry after work."}, {"id": "enbw38", "w": "thirsty", "sub": "/ˈθɜːrsti/", "m": "목마른", "ex": "She felt thirsty after running."}, {"id": "enbw39", "w": "healthy", "sub": "/ˈhelθi/", "m": "건강한", "ex": "Vegetables keep you healthy."}, {"id": "enbw40", "w": "exercise", "sub": "/ˈeksərsaɪz/", "m": "운동", "ex": "Exercise helps me sleep well."}], "sents": [{"id": "enbs1", "g": 0, "ko": "오늘 파일을 보내겠습니다.", "t": "I will send the file today.", "r": ""}, {"id": "enbs2", "g": 0, "ko": "기차가 늦을 것입니다.", "t": "The train will be late.", "r": ""}, {"id": "enbs3", "g": 1, "ko": "저는 영어를 조금 할 수 있습니다.", "t": "I can speak a little English.", "r": ""}, {"id": "enbs4", "g": 1, "ko": "창문을 열어 주시겠어요?", "t": "Could you open the window?", "r": ""}, {"id": "enbs5", "g": 2, "ko": "여기서는 헬멧을 써야 합니다.", "t": "You must wear a helmet here.", "r": ""}, {"id": "enbs6", "g": 2, "ko": "저는 6시에 떠나야 합니다.", "t": "I have to leave at six.", "r": ""}]}, "5": {"grammars": [{"grammar": "조언 (should / shouldn't)", "desc": "하는 것이 좋은 일을 권합니다", "detail": ["<strong>형태</strong>: should/should not + 동사원형", "<strong>뜻·쓰임</strong>: 조언과 바람직한 행동을 나타냅니다", "<strong>헷갈리는 포인트</strong>: must보다 약하며, should 뒤에 to를 붙이지 않습니다", "<strong>기본 예문</strong>: You should take a break. (쉬는 게 좋겠습니다.) / We shouldn't send it yet. (아직 보내지 않는 게 좋겠습니다.)"]}, {"grammar": "가능성·허락 (may / might)", "desc": "그럴지도 모르는 일과 허락을 말합니다", "detail": ["<strong>형태</strong>: may/might + 동사원형", "<strong>뜻·쓰임</strong>: 가능성은 may/might, 공식적 허락 요청은 may를 씁니다", "<strong>헷갈리는 포인트</strong>: might가 may보다 가능성이 낮게 느껴질 수 있으나 절대적 차이는 아닙니다", "<strong>기본 예문</strong>: It may rain this afternoon. (오늘 오후에 비가 올지도 모릅니다.) / May I use your phone? (전화를 써도 될까요?)"]}, {"grammar": "정중한 희망 (would like to)", "desc": "원하는 것을 정중하게 말합니다", "detail": ["<strong>형태</strong>: would like + 명사, would like to + 동사원형", "<strong>뜻·쓰임</strong>: 주문·요청·희망을 부드럽게 표현합니다", "<strong>헷갈리는 포인트</strong>: like와 달리 would like 뒤 동사에는 to가 필요합니다", "<strong>기본 예문</strong>: I would like a cup of tea. (차 한 잔 주세요.) / We would like to change the date. (날짜를 바꾸고 싶습니다.)"]}], "words": [{"id": "enbw41", "w": "doctor", "sub": "/ˈdɑːktər/", "m": "의사", "ex": "The doctor told me to rest."}, {"id": "enbw42", "w": "hospital", "sub": "/ˈhɑːspɪtəl/", "m": "병원", "ex": "He went to the hospital yesterday."}, {"id": "enbw43", "w": "medicine", "sub": "/ˈmedɪsɪn/", "m": "약", "ex": "Take this medicine twice a day."}, {"id": "enbw44", "w": "tired", "sub": "/ˈtaɪərd/", "m": "피곤한", "ex": "I feel tired this morning."}, {"id": "enbw45", "w": "sleep", "sub": "/sliːp/", "m": "자다, 수면", "ex": "I need more sleep tonight."}, {"id": "enbw46", "w": "weather", "sub": "/ˈweðər/", "m": "날씨", "ex": "The weather is nice today."}, {"id": "enbw47", "w": "rain", "sub": "/reɪn/", "m": "비", "ex": "Rain is expected tomorrow."}, {"id": "enbw48", "w": "snow", "sub": "/snoʊ/", "m": "눈", "ex": "Snow covered the road."}, {"id": "enbw49", "w": "cold", "sub": "/koʊld/", "m": "추운, 감기", "ex": "It is cold outside today."}, {"id": "enbw50", "w": "hot", "sub": "/hɑːt/", "m": "더운, 뜨거운", "ex": "The coffee is too hot."}], "sents": [{"id": "enbs1", "g": 0, "ko": "쉬는 게 좋겠습니다.", "t": "You should take a break.", "r": ""}, {"id": "enbs2", "g": 0, "ko": "아직 보내지 않는 게 좋겠습니다.", "t": "We shouldn't send it yet.", "r": ""}, {"id": "enbs3", "g": 1, "ko": "오늘 오후에 비가 올지도 모릅니다.", "t": "It may rain this afternoon.", "r": ""}, {"id": "enbs4", "g": 1, "ko": "전화를 써도 될까요?", "t": "May I use your phone?", "r": ""}, {"id": "enbs5", "g": 2, "ko": "차 한 잔 주세요.", "t": "I would like a cup of tea.", "r": ""}, {"id": "enbs6", "g": 2, "ko": "날짜를 바꾸고 싶습니다.", "t": "We would like to change the date.", "r": ""}]}, "6": {"grammars": [{"grammar": "존재 표현 (there is / there are)", "desc": "무엇이 있다고 소개합니다", "detail": ["<strong>형태</strong>: There is + 단수, There are + 복수", "<strong>뜻·쓰임</strong>: 장소에 있는 사람·사물을 처음 소개합니다", "<strong>헷갈리는 포인트</strong>: 뒤 명사의 수에 is/are를 맞추며, the가 붙은 특정 대상에는 보통 쓰지 않습니다", "<strong>기본 예문</strong>: There is a problem with the printer. (프린터에 문제가 있습니다.) / There are three meetings today. (오늘 회의가 세 개 있습니다.)"]}, {"grammar": "some / any", "desc": "긍정·부정·의문에서 수량을 말합니다", "detail": ["<strong>형태</strong>: 긍정문 some, 부정·의문문 any + 명사", "<strong>뜻·쓰임</strong>: 정확한 수를 모르는 양을 나타냅니다", "<strong>헷갈리는 포인트</strong>: 권유·요청 의문문에서는 some을 자주 씁니다", "<strong>기본 예문</strong>: I need some paper. (종이가 좀 필요합니다.) / Do you have any questions? (질문이 있으신가요?)"]}, {"grammar": "much / many / a lot of", "desc": "셀 수 있는 것과 없는 것의 양을 말합니다", "detail": ["<strong>형태</strong>: many + 복수명사, much + 불가산명사, a lot of + 둘 다", "<strong>뜻·쓰임</strong>: 많은 양을 나타냅니다", "<strong>헷갈리는 포인트</strong>: 긍정문에서는 a lot of가 자연스럽고 much/many는 부정·의문에 자주 씁니다", "<strong>기본 예문</strong>: We have a lot of work today. (오늘 일이 많습니다.) / How many people are coming? (몇 명이 오나요?)"]}], "words": [{"id": "enbw51", "w": "season", "sub": "/ˈsiːzən/", "m": "계절", "ex": "Spring is my favorite season."}, {"id": "enbw52", "w": "weekend", "sub": "/ˈwiːkend/", "m": "주말", "ex": "We rest on the weekend."}, {"id": "enbw53", "w": "holiday", "sub": "/ˈhɑːlədeɪ/", "m": "휴일, 휴가", "ex": "Tomorrow is a public holiday."}, {"id": "enbw54", "w": "morning", "sub": "/ˈmɔːrnɪŋ/", "m": "아침", "ex": "I exercise every morning."}, {"id": "enbw55", "w": "evening", "sub": "/ˈiːvnɪŋ/", "m": "저녁", "ex": "We walk in the evening."}, {"id": "enbw56", "w": "yesterday", "sub": "/ˈjestərdeɪ/", "m": "어제", "ex": "I met her yesterday."}, {"id": "enbw57", "w": "tomorrow", "sub": "/təˈmɑːroʊ/", "m": "내일", "ex": "See you tomorrow morning."}, {"id": "enbw58", "w": "early", "sub": "/ˈɜːrli/", "m": "일찍, 이른", "ex": "He arrived early today."}, {"id": "enbw59", "w": "late", "sub": "/leɪt/", "m": "늦은", "ex": "Sorry, I am late."}, {"id": "enbw60", "w": "soon", "sub": "/suːn/", "m": "곧", "ex": "The bus will arrive soon."}], "sents": [{"id": "enbs1", "g": 0, "ko": "프린터에 문제가 있습니다.", "t": "There is a problem with the printer.", "r": ""}, {"id": "enbs2", "g": 0, "ko": "오늘 회의가 세 개 있습니다.", "t": "There are three meetings today.", "r": ""}, {"id": "enbs3", "g": 1, "ko": "종이가 좀 필요합니다.", "t": "I need some paper.", "r": ""}, {"id": "enbs4", "g": 1, "ko": "질문이 있으신가요?", "t": "Do you have any questions?", "r": ""}, {"id": "enbs5", "g": 2, "ko": "오늘 일이 많습니다.", "t": "We have a lot of work today.", "r": ""}, {"id": "enbs6", "g": 2, "ko": "몇 명이 오나요?", "t": "How many people are coming?", "r": ""}]}}}, "intermediate": {"ttsLang": "en-US", "days": {"1": {"grammars": [{"grammar": "미래 시간절 (when / as soon as + present)", "desc": "미래 시점을 현재형으로 말합니다", "detail": ["<strong>형태</strong>: when/as soon as/until + 현재단순, 주절은 will", "<strong>뜻·쓰임</strong>: 미래의 시간 조건을 나타냅니다", "<strong>헷갈리는 포인트</strong>: 시간절 안에 will을 넣지 않습니다", "<strong>기본 예문</strong>: I will call you as soon as I arrive. (도착하자마자 전화하겠습니다.) / Wait here until I come back. (제가 돌아올 때까지 여기서 기다리세요.)"]}, {"grammar": "현재진행 미래 약속 (present continuous for arrangements)", "desc": "이미 잡힌 약속과 일정을 현재진행으로 말합니다", "detail": ["<strong>형태</strong>: am/is/are + 동사-ing + 미래 시간 표현", "<strong>뜻·쓰임</strong>: 상대와 정해진 약속·일정을 나타냅니다", "<strong>헷갈리는 포인트</strong>: 단순 예측에는 쓰지 않으며, 시간 표현이 함께 오는 경우가 많습니다", "<strong>기본 예문</strong>: I am meeting the client tomorrow. (내일 고객을 만날 예정입니다.) / We are flying to Busan on Friday. (우리는 금요일에 부산으로 비행합니다.)"]}, {"grammar": "임박·예정 표현 (be about to / be due to)", "desc": "곧 일어날 일과 예정된 일을 말합니다", "detail": ["<strong>형태</strong>: be about to + 동사원형, be due to + 동사원형", "<strong>뜻·쓰임</strong>: 임박함과 공식 일정을 나타냅니다", "<strong>헷갈리는 포인트</strong>: be about to는 보통 가까운 미래에 씁니다", "<strong>기본 예문</strong>: The meeting is about to start. (회의가 곧 시작됩니다.) / The train is due to arrive at six. (기차는 6시에 도착할 예정입니다.)"]}], "words": [{"id": "enmw1", "w": "experience", "sub": "/ɪkˈspɪriəns/", "m": "경험", "ex": "She has experience in sales."}, {"id": "enmw2", "w": "skill", "sub": "/skɪl/", "m": "기술, 능력", "ex": "Communication is an important skill."}, {"id": "enmw3", "w": "ability", "sub": "/əˈbɪləti/", "m": "능력", "ex": "He has the ability to lead."}, {"id": "enmw4", "w": "opportunity", "sub": "/ˌɑːpərˈtuːnəti/", "m": "기회", "ex": "This is a good opportunity."}, {"id": "enmw5", "w": "challenge", "sub": "/ˈtʃælɪndʒ/", "m": "도전, 과제", "ex": "The new job is a challenge."}, {"id": "enmw6", "w": "decision", "sub": "/dɪˈsɪʒən/", "m": "결정", "ex": "We made a decision yesterday."}, {"id": "enmw7", "w": "choice", "sub": "/tʃɔɪs/", "m": "선택", "ex": "You made the right choice."}, {"id": "enmw8", "w": "reason", "sub": "/ˈriːzən/", "m": "이유", "ex": "Tell me the reason."}, {"id": "enmw9", "w": "result", "sub": "/rɪˈzʌlt/", "m": "결과", "ex": "The result was better than expected."}, {"id": "enmw10", "w": "effort", "sub": "/ˈefərt/", "m": "노력", "ex": "Your effort paid off."}], "sents": [{"id": "enms1", "g": 0, "ko": "도착하자마자 전화하겠습니다.", "t": "I will call you as soon as I arrive.", "r": ""}, {"id": "enms2", "g": 0, "ko": "제가 돌아올 때까지 여기서 기다리세요.", "t": "Wait here until I come back.", "r": ""}, {"id": "enms3", "g": 1, "ko": "내일 고객을 만날 예정입니다.", "t": "I am meeting the client tomorrow.", "r": ""}, {"id": "enms4", "g": 1, "ko": "우리는 금요일에 부산으로 비행합니다.", "t": "We are flying to Busan on Friday.", "r": ""}, {"id": "enms5", "g": 2, "ko": "회의가 곧 시작됩니다.", "t": "The meeting is about to start.", "r": ""}, {"id": "enms6", "g": 2, "ko": "기차는 6시에 도착할 예정입니다.", "t": "The train is due to arrive at six.", "r": ""}]}, "2": {"grammars": [{"grammar": "분리 가능 구동사 (turn on / pick up)", "desc": "목적어 위치가 바뀌는 구동사를 씁니다", "detail": ["<strong>형태</strong>: turn on the light, turn it on처럼 대명사는 가운데", "<strong>뜻·쓰임</strong>: 일상 동작을 자연스럽게 표현합니다", "<strong>헷갈리는 포인트</strong>: 대명사 목적어는 동사와 입자 사이에 둡니다", "<strong>기본 예문</strong>: Please turn off the computer. (컴퓨터를 꺼 주세요.) / I picked it up from the floor. (바닥에서 그것을 주웠습니다.)"]}, {"grammar": "분리 불가 구동사 (look after / get on with)", "desc": "붙어서 쓰는 구동사를 익힙니다", "detail": ["<strong>형태</strong>: look after, get on with, run into + 목적어", "<strong>뜻·쓰임</strong>: 돌보다, 잘 지내다, 우연히 만나다를 말합니다", "<strong>헷갈리는 포인트</strong>: 목적어를 동사와 입자 사이에 넣지 않습니다", "<strong>기본 예문</strong>: She looks after her parents. (그녀는 부모님을 돌봅니다.) / I ran into an old friend. (옛 친구를 우연히 만났습니다.)"]}, {"grammar": "전치사 + -ing (interested in doing)", "desc": "전치사 뒤 동사는 -ing로 바꿉니다", "detail": ["<strong>형태</strong>: 전치사 + 동사-ing, be interested in, thank you for", "<strong>뜻·쓰임</strong>: 전치사의 목적어로 활동을 씁니다", "<strong>헷갈리는 포인트</strong>: to가 전치사일 때도 뒤에 -ing가 옵니다", "<strong>기본 예문</strong>: Thank you for helping me. (도와주셔서 감사합니다.) / He is good at solving problems. (그는 문제 해결을 잘합니다.)"]}], "words": [{"id": "enmw11", "w": "success", "sub": "/səkˈses/", "m": "성공", "ex": "Hard work leads to success."}, {"id": "enmw12", "w": "failure", "sub": "/ˈfeɪljər/", "m": "실패", "ex": "Failure teaches us lessons."}, {"id": "enmw13", "w": "goal", "sub": "/ɡoʊl/", "m": "목표", "ex": "Set a clear goal first."}, {"id": "enmw14", "w": "plan", "sub": "/plæn/", "m": "계획", "ex": "Our plan changed suddenly."}, {"id": "enmw15", "w": "prepare", "sub": "/prɪˈper/", "m": "준비하다", "ex": "Prepare for the meeting early."}, {"id": "enmw16", "w": "organize", "sub": "/ˈɔːrɡənaɪz/", "m": "정리하다, 조직하다", "ex": "Organize your files by date."}, {"id": "enmw17", "w": "manage", "sub": "/ˈmænɪdʒ/", "m": "관리하다", "ex": "She manages a small team."}, {"id": "enmw18", "w": "improve", "sub": "/ɪmˈpruːv/", "m": "개선하다, 나아지다", "ex": "Practice improves your English."}, {"id": "enmw19", "w": "develop", "sub": "/dɪˈveləp/", "m": "개발하다, 발전하다", "ex": "We develop new products yearly."}, {"id": "enmw20", "w": "increase", "sub": "/ɪnˈkriːs/", "m": "증가하다", "ex": "Prices increase every year."}], "sents": [{"id": "enms1", "g": 0, "ko": "컴퓨터를 꺼 주세요.", "t": "Please turn off the computer.", "r": ""}, {"id": "enms2", "g": 0, "ko": "바닥에서 그것을 주웠습니다.", "t": "I picked it up from the floor.", "r": ""}, {"id": "enms3", "g": 1, "ko": "그녀는 부모님을 돌봅니다.", "t": "She looks after her parents.", "r": ""}, {"id": "enms4", "g": 1, "ko": "옛 친구를 우연히 만났습니다.", "t": "I ran into an old friend.", "r": ""}, {"id": "enms5", "g": 2, "ko": "도와주셔서 감사합니다.", "t": "Thank you for helping me.", "r": ""}, {"id": "enms6", "g": 2, "ko": "그는 문제 해결을 잘합니다.", "t": "He is good at solving problems.", "r": ""}]}, "3": {"grammars": [{"grammar": "say vs tell", "desc": "말하다 동사를 대상 유무로 구분합니다", "detail": ["<strong>형태</strong>: say + 내용, tell + 사람 + 내용, tell a story/lie", "<strong>뜻·쓰임</strong>: 전달 방식에 따라 동사를 고릅니다", "<strong>헷갈리는 포인트</strong>: tell to me가 아니라 tell me라고 합니다", "<strong>기본 예문</strong>: She said hello to me. (그녀는 저에게 인사했습니다.) / Please tell me the truth. (진실을 말해 주세요.)"]}, {"grammar": "뜻이 바뀌는 동사 (stop / remember / try + to/-ing)", "desc": "뒤 형태에 따라 뜻이 달라지는 동사를 구분합니다", "detail": ["<strong>형태</strong>: stop to do 멈춰서 하다, stop doing 그만하다 등", "<strong>뜻·쓰임</strong>: remember, forget, try도 형태에 따라 뜻이 바뀝니다", "<strong>헷갈리는 포인트</strong>: try to는 노력, try -ing는 시험 삼아 해보기입니다", "<strong>기본 예문</strong>: I stopped to buy coffee. (커피를 사려고 멈췄습니다.) / I stopped drinking coffee. (커피 마시는 것을 그만뒀습니다.)"]}, {"grammar": "감정 형용사 -ed vs -ing (bored / boring)", "desc": "느끼는 사람과 원인 대상을 구분합니다", "detail": ["<strong>형태</strong>: 사람의 감정은 -ed, 원인은 -ing", "<strong>뜻·쓰임</strong>: bored는 지루함을 느끼고 boring은 지루하게 만듭니다", "<strong>헷갈리는 포인트</strong>: I am boring은 내가 남을 지루하게 한다는 뜻입니다", "<strong>기본 예문</strong>: I am bored with this task. (이 일이 지루합니다.) / The movie was boring. (영화가 지루했습니다.)"]}], "words": [{"id": "enmw21", "w": "decrease", "sub": "/dɪˈkriːs/", "m": "감소하다", "ex": "Sales decreased last month."}, {"id": "enmw22", "w": "reduce", "sub": "/rɪˈduːs/", "m": "줄이다", "ex": "Reduce waste at home."}, {"id": "enmw23", "w": "support", "sub": "/səˈpɔːrt/", "m": "지원하다, 지지하다", "ex": "I support your decision."}, {"id": "enmw24", "w": "provide", "sub": "/prəˈvaɪd/", "m": "제공하다", "ex": "The hotel provides free breakfast."}, {"id": "enmw25", "w": "require", "sub": "/rɪˈkwaɪər/", "m": "요구하다, 필요로 하다", "ex": "This job requires patience."}, {"id": "enmw26", "w": "include", "sub": "/ɪnˈkluːd/", "m": "포함하다", "ex": "The price includes tax."}, {"id": "enmw27", "w": "avoid", "sub": "/əˈvɔɪd/", "m": "피하다", "ex": "Avoid making the same mistake."}, {"id": "enmw28", "w": "allow", "sub": "/əˈlaʊ/", "m": "허용하다", "ex": "Smoking is not allowed here."}, {"id": "enmw29", "w": "permit", "sub": "/pərˈmɪt/", "m": "허가하다, 허가증", "ex": "You need a permit to park here."}, {"id": "enmw30", "w": "suggest", "sub": "/səɡˈdʒest/", "m": "제안하다", "ex": "I suggest leaving early."}], "sents": [{"id": "enms1", "g": 0, "ko": "그녀는 저에게 인사했습니다.", "t": "She said hello to me.", "r": ""}, {"id": "enms2", "g": 0, "ko": "진실을 말해 주세요.", "t": "Please tell me the truth.", "r": ""}, {"id": "enms3", "g": 1, "ko": "커피를 사려고 멈췄습니다.", "t": "I stopped to buy coffee.", "r": ""}, {"id": "enms4", "g": 1, "ko": "커피 마시는 것을 그만뒀습니다.", "t": "I stopped drinking coffee.", "r": ""}, {"id": "enms5", "g": 2, "ko": "이 일이 지루합니다.", "t": "I am bored with this task.", "r": ""}, {"id": "enms6", "g": 2, "ko": "영화가 지루했습니다.", "t": "The movie was boring.", "r": ""}]}, "4": {"grammars": [{"grammar": "목적 표현 (in order to / so that)", "desc": "목적을 분명히 말합니다", "detail": ["<strong>형태</strong>: in order to + 동사원형, so that + 주어 + can/will", "<strong>뜻·쓰임</strong>: 왜 하는지를 격식 있게 나타냅니다", "<strong>헷갈리는 포인트</strong>: so that절에는 주어와 조동사가 필요합니다", "<strong>기본 예문</strong>: I saved money in order to travel. (여행하기 위해 돈을 모았습니다.) / Speak slowly so that everyone can understand. (모두가 이해할 수 있도록 천천히 말하세요.)"]}, {"grammar": "대조 연결어 (however / on the other hand)", "desc": "문장과 문장을 대조합니다", "detail": ["<strong>형태</strong>: 문장 앞 However, 쉼표, on the other hand", "<strong>뜻·쓰임</strong>: 앞 내용과 반대되는 정보를 연결합니다", "<strong>헷갈리는 포인트</strong>: however는 접속사가 아니므로 문장 연결 방식이 다릅니다", "<strong>기본 예문</strong>: The plan is cheap. However, it takes time. (계획은 저렴합니다. 하지만 시간이 걸립니다.) / On the other hand, online classes are flexible. (반면에 온라인 수업은 유연합니다.)"]}, {"grammar": "정중한 간접질문 (Could you tell me where ...?)", "desc": "질문을 부드럽게 감싸 묻습니다", "detail": ["<strong>형태</strong>: Could you tell me + 의문사 + 주어 + 동사?", "<strong>뜻·쓰임</strong>: 길·정보를 정중하게 묻습니다", "<strong>헷갈리는 포인트</strong>: 간접질문 안에서는 의문문 어순을 쓰지 않습니다", "<strong>기본 예문</strong>: Could you tell me where the station is? (역이 어디인지 알려 주시겠어요?) / Do you know when the store closes? (가게가 언제 닫는지 아세요?)"]}], "words": [{"id": "enmw31", "w": "recommend", "sub": "/ˌrekəˈmend/", "m": "추천하다", "ex": "I recommend this restaurant."}, {"id": "enmw32", "w": "advise", "sub": "/ədˈvaɪz/", "m": "조언하다", "ex": "Doctors advise regular exercise."}, {"id": "enmw33", "w": "explain", "sub": "/ɪkˈspleɪn/", "m": "설명하다", "ex": "Please explain the rule again."}, {"id": "enmw34", "w": "describe", "sub": "/dɪˈskraɪb/", "m": "묘사하다", "ex": "Describe your hometown briefly."}, {"id": "enmw35", "w": "mention", "sub": "/ˈmenʃən/", "m": "언급하다", "ex": "He mentioned your name."}, {"id": "enmw36", "w": "discuss", "sub": "/dɪˈskʌs/", "m": "논의하다", "ex": "Let's discuss the budget."}, {"id": "enmw37", "w": "agree", "sub": "/əˈɡriː/", "m": "동의하다", "ex": "I agree with your opinion."}, {"id": "enmw38", "w": "disagree", "sub": "/ˌdɪsəˈɡriː/", "m": "동의하지 않다", "ex": "We disagree on this point."}, {"id": "enmw39", "w": "argue", "sub": "/ˈɑːrɡjuː/", "m": "논쟁하다", "ex": "They argue about money often."}, {"id": "enmw40", "w": "complain", "sub": "/kəmˈpleɪn/", "m": "불평하다", "ex": "Customers complain about delays."}], "sents": [{"id": "enms1", "g": 0, "ko": "여행하기 위해 돈을 모았습니다.", "t": "I saved money in order to travel.", "r": ""}, {"id": "enms2", "g": 0, "ko": "모두가 이해할 수 있도록 천천히 말하세요.", "t": "Speak slowly so that everyone can understand.", "r": ""}, {"id": "enms3", "g": 1, "ko": "계획은 저렴합니다. 하지만 시간이 걸립니다.", "t": "The plan is cheap. However, it takes time.", "r": ""}, {"id": "enms4", "g": 1, "ko": "반면에 온라인 수업은 유연합니다.", "t": "On the other hand, online classes are flexible.", "r": ""}, {"id": "enms5", "g": 2, "ko": "역이 어디인지 알려 주시겠어요?", "t": "Could you tell me where the station is?", "r": ""}, {"id": "enms6", "g": 2, "ko": "가게가 언제 닫는지 아세요?", "t": "Do you know when the store closes?", "r": ""}]}, "5": {"grammars": [{"grammar": "another / other / the other", "desc": "또 하나와 나머지를 구분합니다", "detail": ["<strong>형태</strong>: another + 단수, other + 복수·불가산, the other + 특정 나머지", "<strong>뜻·쓰임</strong>: 추가와 나머지를 나타냅니다", "<strong>헷갈리는 포인트</strong>: others는 대명사로 혼자 쓰입니다", "<strong>기본 예문</strong>: Can I have another cup? (한 잔 더 주시겠어요?) / The other students are outside. (다른 학생들은 밖에 있습니다.)"]}, {"grammar": "불가산명사 주의 (advice / information / furniture)", "desc": "셀 수 없는 명사를 바르게 씁니다", "detail": ["<strong>형태</strong>: advice, information, furniture, equipment는 복수형 없음", "<strong>뜻·쓰임</strong>: 조언·정보·가구·장비를 양으로 말합니다", "<strong>헷갈리는 포인트</strong>: 개수를 말할 때는 a piece of를 씁니다", "<strong>기본 예문</strong>: She gave me useful advice. (그녀는 유용한 조언을 해 주었습니다.) / We need new furniture. (새 가구가 필요합니다.)"]}, {"grammar": "부분 수량 (all of / most of / some of)", "desc": "전체의 일부를 말합니다", "detail": ["<strong>형태</strong>: all/most/some/none of + the·소유격 + 명사", "<strong>뜻·쓰임</strong>: 특정 집단의 비율을 나타냅니다", "<strong>헷갈리는 포인트</strong>: of 뒤에는 특정 대상이 와야 합니다", "<strong>기본 예문</strong>: Most of the team agreed. (팀 대부분이 동의했습니다.) / Some of my friends live abroad. (제 친구 중 일부는 해외에 삽니다.)"]}], "words": [{"id": "enmw41", "w": "apologize", "sub": "/əˈpɑːlədʒaɪz/", "m": "사과하다", "ex": "I apologize for the delay."}, {"id": "enmw42", "w": "thank", "sub": "/θæŋk/", "m": "감사하다", "ex": "Thank you for your help."}, {"id": "enmw43", "w": "invite", "sub": "/ɪnˈvaɪt/", "m": "초대하다", "ex": "We invite you to dinner."}, {"id": "enmw44", "w": "accept", "sub": "/əkˈsept/", "m": "받아들이다", "ex": "She accepted the offer."}, {"id": "enmw45", "w": "refuse", "sub": "/rɪˈfjuːz/", "m": "거절하다", "ex": "He refused to answer."}, {"id": "enmw46", "w": "offer", "sub": "/ˈɔːfər/", "m": "제안하다, 제안", "ex": "They offered a discount."}, {"id": "enmw47", "w": "promise", "sub": "/ˈprɑːmɪs/", "m": "약속하다, 약속", "ex": "I promise to call you."}, {"id": "enmw48", "w": "hope", "sub": "/hoʊp/", "m": "희망하다", "ex": "I hope you feel better."}, {"id": "enmw49", "w": "expect", "sub": "/ɪkˈspekt/", "m": "예상하다, 기대하다", "ex": "We expect rain tomorrow."}, {"id": "enmw50", "w": "imagine", "sub": "/ɪˈmædʒɪn/", "m": "상상하다", "ex": "Imagine living by the sea."}], "sents": [{"id": "enms1", "g": 0, "ko": "한 잔 더 주시겠어요?", "t": "Can I have another cup?", "r": ""}, {"id": "enms2", "g": 0, "ko": "다른 학생들은 밖에 있습니다.", "t": "The other students are outside.", "r": ""}, {"id": "enms3", "g": 1, "ko": "그녀는 유용한 조언을 해 주었습니다.", "t": "She gave me useful advice.", "r": ""}, {"id": "enms4", "g": 1, "ko": "새 가구가 필요합니다.", "t": "We need new furniture.", "r": ""}, {"id": "enms5", "g": 2, "ko": "팀 대부분이 동의했습니다.", "t": "Most of the team agreed.", "r": ""}, {"id": "enms6", "g": 2, "ko": "제 친구 중 일부는 해외에 삽니다.", "t": "Some of my friends live abroad.", "r": ""}]}, "6": {"grammars": [{"grammar": "반의무·금지 구분 (mustn't vs don't have to)", "desc": "금지과 불필요를 구분합니다", "detail": ["<strong>형태</strong>: mustn't + 동사원형은 금지, don't have to는 불필요", "<strong>뜻·쓰임</strong>: 규칙 해석의 핵심 차이를 나타냅니다", "<strong>헷갈리는 포인트</strong>: needn't도 불필요 쪽이며 금지 뜻이 아닙니다", "<strong>기본 예문</strong>: You mustn't share this password. (이 비밀번호를 공유해서는 안 됩니다.) / You don't have to attend the optional session. (선택 세션에는 참석하지 않아도 됩니다.)"]}, {"grammar": "기한 전치사 (by / until)", "desc": "마감과 지속을 구분합니다", "detail": ["<strong>형태</strong>: by + 시점까지 완료, until + 시점까지 계속", "<strong>뜻·쓰임</strong>: 업무 마감 표현의 핵심입니다", "<strong>헷갈리는 포인트</strong>: by Friday는 금요일까지 완료, until Friday는 금요일까지 계속입니다", "<strong>기본 예문</strong>: Please send it by Friday. (금요일까지 보내 주세요.) / The office is open until six. (사무실은 6시까지 열려 있습니다.)"]}, {"grammar": "혼동 부사 (actually / eventually / currently)", "desc": "자주 헷갈리는 부사를 구분합니다", "detail": ["<strong>형태</strong>: actually 사실은, eventually 결국, currently 현재", "<strong>뜻·쓰임</strong>: 한국어와 비슷해 보이는 뜻을 바로잡습니다", "<strong>헷갈리는 포인트</strong>: actually는 현재라는 뜻이 아닙니다", "<strong>기본 예문</strong>: Actually, I disagree. (사실은 동의하지 않습니다.) / We are currently reviewing the data. (현재 데이터를 검토 중입니다.)"]}], "words": [{"id": "enmw51", "w": "remember", "sub": "/rɪˈmembər/", "m": "기억하다", "ex": "Remember to lock the door."}, {"id": "enmw52", "w": "forget", "sub": "/fərˈɡet/", "m": "잊다", "ex": "Don't forget your umbrella."}, {"id": "enmw53", "w": "realize", "sub": "/ˈriːəlaɪz/", "m": "깨닫다", "ex": "I realized my mistake."}, {"id": "enmw54", "w": "notice", "sub": "/ˈnoʊtɪs/", "m": "알아차리다, 공지", "ex": "Did you notice the sign?"}, {"id": "enmw55", "w": "recognize", "sub": "/ˈrekəɡnaɪz/", "m": "알아보다, 인정하다", "ex": "I recognize that voice."}, {"id": "enmw56", "w": "understand", "sub": "/ˌʌndərˈstænd/", "m": "이해하다", "ex": "I understand your concern."}, {"id": "enmw57", "w": "believe", "sub": "/bɪˈliːv/", "m": "믿다", "ex": "I believe in your ability."}, {"id": "enmw58", "w": "doubt", "sub": "/daʊt/", "m": "의심하다", "ex": "I doubt that story."}, {"id": "enmw59", "w": "wonder", "sub": "/ˈwʌndər/", "m": "궁금해하다", "ex": "I wonder why he left."}, {"id": "enmw60", "w": "prefer", "sub": "/prɪˈfɜːr/", "m": "선호하다", "ex": "I prefer tea to coffee."}], "sents": [{"id": "enms1", "g": 0, "ko": "이 비밀번호를 공유해서는 안 됩니다.", "t": "You mustn't share this password.", "r": ""}, {"id": "enms2", "g": 0, "ko": "선택 세션에는 참석하지 않아도 됩니다.", "t": "You don't have to attend the optional session.", "r": ""}, {"id": "enms3", "g": 1, "ko": "금요일까지 보내 주세요.", "t": "Please send it by Friday.", "r": ""}, {"id": "enms4", "g": 1, "ko": "사무실은 6시까지 열려 있습니다.", "t": "The office is open until six.", "r": ""}, {"id": "enms5", "g": 2, "ko": "사실은 동의하지 않습니다.", "t": "Actually, I disagree.", "r": ""}, {"id": "enms6", "g": 2, "ko": "현재 데이터를 검토 중입니다.", "t": "We are currently reviewing the data.", "r": ""}]}}}};
+const FLUENTIA_EN_LEVEL_TO_LANG = { beginner: 'enb', intermediate: 'enm', advanced: 'en' };
+const FLUENTIA_EN_LANG_TO_LEVEL = { enb: 'beginner', enm: 'intermediate', en: 'advanced' };
+DATA.enb = FLUENTIA_EN_LEVELS.beginner;
+DATA.enm = FLUENTIA_EN_LEVELS.intermediate;
+DATA.enb.quizPool = [{"id": "enbq1", "q": "I ___ a student.", "choices": ["am", "is", "are", "be"], "ans": 0, "exp": "I 뒤에는 am. he/she/it은 is, you/we/they는 are를 써요."}, {"id": "enbq2", "q": "She ___ to school every day.", "choices": ["go", "goes", "going", "gone"], "ans": 1, "exp": "every day 습관 + 주어 She(3인칭 단수)라 goes."}, {"id": "enbq3", "q": "Look! They ___ soccer now.", "choices": ["play", "plays", "are playing", "played"], "ans": 2, "exp": "now 지금 하는 중이라 현재진행 are playing."}, {"id": "enbq4", "q": "I ___ TV yesterday.", "choices": ["watch", "watched", "watches", "watching"], "ans": 1, "exp": "yesterday 과거라 watched."}, {"id": "enbq5", "q": "There ___ two books on the desk.", "choices": ["is", "are", "am", "be"], "ans": 1, "exp": "two books 복수라 there are."}, {"id": "enbq6", "q": "Do you have ___ questions?", "choices": ["some", "any", "many", "a few"], "ans": 1, "exp": "일반 의문문에서는 any를 써요. some은 긍정문·권유에 써요."}, {"id": "enbq7", "q": "This bag is ___ than that one.", "choices": ["big", "bigger", "biggest", "more big"], "ans": 1, "exp": "than이 있으면 비교급 bigger."}, {"id": "enbq8", "q": "I am ___ in music.", "choices": ["interest", "interested", "interesting", "interests"], "ans": 1, "exp": "사람의 감정은 -ed(interested), 사물이 주는 느낌은 -ing(interesting)."}, {"id": "enbq9", "q": "He gets up ___ seven.", "choices": ["in", "on", "at", "to"], "ans": 2, "exp": "시각 앞에는 at. 요일은 on, 월·연도는 in."}, {"id": "enbq10", "q": "Would you like ___ tea?", "choices": ["some", "any", "many", "a few"], "ans": 0, "exp": "권유하는 의문문에서는 some을 써요."}, {"id": "enbq11", "q": "She can ___ English well.", "choices": ["speaks", "speak", "speaking", "spoke"], "ans": 1, "exp": "can 뒤에는 동사원형 speak."}, {"id": "enbq12", "q": "The coffee is too hot ___ drink.", "choices": ["to", "for", "of", "with"], "ans": 0, "exp": "too ~ to = 너무 ~해서 …할 수 없다."}];
+DATA.enm.quizPool = [{"id": "enmq1", "q": "She ___ me the truth.", "choices": ["said", "told", "spoke", "talked"], "ans": 1, "exp": "tell + 사람 + 내용. say는 뒤에 사람을 바로 쓰지 않아요."}, {"id": "enmq2", "q": "I stopped ___ coffee last month. (커피를 끊었다)", "choices": ["to drink", "drinking", "drink", "drank"], "ans": 1, "exp": "stop + -ing = 하던 것을 그만두다. stop to = ~하려고 멈추다."}, {"id": "enmq3", "q": "The long meeting was really ___.", "choices": ["bored", "boring", "bore", "bores"], "ans": 1, "exp": "사물·상황이 지루하게 만들면 -ing(boring), 느끼는 사람은 -ed(bored)."}, {"id": "enmq4", "q": "You ___ come tomorrow. It is optional. (안 와도 된다)", "choices": ["mustn't", "don't have to", "can't", "shouldn't"], "ans": 1, "exp": "don't have to = 할 필요 없다. mustn't = 하면 안 된다(금지)."}, {"id": "enmq5", "q": "Please send the file ___ Friday. (금요일까지 기한)", "choices": ["until", "by", "since", "from"], "ans": 1, "exp": "기한은 by, 계속되는 상태의 끝은 until."}, {"id": "enmq6", "q": "We are ___ reviewing the data. (현재)", "choices": ["actually", "eventually", "currently", "finally"], "ans": 2, "exp": "currently = 현재. actually = 사실은, eventually = 결국."}, {"id": "enmq7", "q": "There are ___ people here today.", "choices": ["less", "fewer", "much", "little"], "ans": 1, "exp": "셀 수 있는 명사 people에는 fewer."}, {"id": "enmq8", "q": "He ___ goes out at night. (거의 ~않는다)", "choices": ["hard", "hardly", "late", "lately"], "ans": 1, "exp": "hardly = 거의 ~않다. hard = 열심히·단단한."}, {"id": "enmq9", "q": "Prices ___ every year.", "choices": ["raise", "rise", "lift", "put up"], "ans": 1, "exp": "rise는 자동사(오르다), raise는 타동사(올리다)."}, {"id": "enmq10", "q": "Despite ___ rain, we went out.", "choices": ["the", "of", "in", "for"], "ans": 0, "exp": "despite 뒤에는 명사. in spite of와 같은 뜻이에요."}, {"id": "enmq11", "q": "I am used to ___ up early.", "choices": ["get", "getting", "gets", "got"], "ans": 1, "exp": "be used to + -ing = ~에 익숙하다. used to + 원형 = 예전엔 ~하곤 했다."}, {"id": "enmq12", "q": "He suggested ___ a short break.", "choices": ["to take", "taking", "take", "took"], "ans": 1, "exp": "suggest 뒤에는 -ing. suggest to는 쓰지 않아요."}];
+function isEnLang(lang) { return lang === 'en' || lang === 'enb' || lang === 'enm'; }
 function quizStateKey(lang) { return 'quiz_state_' + lang; }
 function wrongQuizKey(lang) { return 'quiz_wrong_' + lang; }
 
@@ -5039,10 +5070,11 @@ function switchTab(t) {
 
 document.getElementById('langEnBtn').onclick = () => {
   const keepTab = activeTabName();
-  curLang = 'en'; curDay = getLastDay('en'); wordIdx = 0; sentIdx = 0;
+  curLang = FLUENTIA_EN_LEVEL_TO_LANG[fluentiaEnSavedLevel()]; curDay = getLastDay(curLang); wordIdx = 0; sentIdx = 0;
   document.getElementById('appRoot').classList.remove('jp-mode');
   document.getElementById('langEnBtn').className = 'lang-btn active-en';
   document.getElementById('langJpBtn').className = 'lang-btn';
+  updateEnLevelBar();
   renderDays(); renderWord(); renderSent(); switchTab(keepTab);
 };
 document.getElementById('langJpBtn').onclick = () => {
@@ -5051,17 +5083,18 @@ document.getElementById('langJpBtn').onclick = () => {
   document.getElementById('appRoot').classList.add('jp-mode');
   document.getElementById('langEnBtn').className = 'lang-btn';
   document.getElementById('langJpBtn').className = 'lang-btn active-jp';
+  updateEnLevelBar();
   renderDays(); renderWord(); renderSent(); switchTab(keepTab);
 };
 
 document.getElementById('flashBox').onclick = () => document.getElementById('flashAnswer').classList.toggle('hidden');
 document.getElementById('wordTtsBtn').onclick = () => {
   const w = getWordList()[wordIdx];
-  const isEn = curLang === 'en';
+  const isEn = isEnLang(curLang);
   playItemAudio(w.id, isEn ? w.w : w.sub, DATA[curLang].ttsLang, document.getElementById('wordTtsBtn'), isEn ? '🇺🇸 미국식' : '🔊 발음');
 };
 document.getElementById('wordTtsGbBtn').onclick = () => {
-  if (curLang !== 'en') return;
+  if (!isEnLang(curLang)) return;
   const w = getWordList()[wordIdx];
   playItemAudio(w.id + '_gb', w.w, 'en-GB', document.getElementById('wordTtsGbBtn'), '🇬🇧 영국식');
 };
@@ -5099,7 +5132,7 @@ document.getElementById('wordFilterReview').onclick = () => {
 document.getElementById('listenAllBtn').onclick = toggleListenAll;
 document.getElementById('listenCurrentBtn').onclick = () => {
   const s = DATA[curLang].days[curDay].sents[sentIdx];
-  const isEn = curLang === 'en';
+  const isEn = isEnLang(curLang);
   playItemAudio(s.id, s.t, isEn ? 'en-US' : DATA[curLang].ttsLang,
     document.getElementById('listenCurrentBtn'), isEn ? '🇺🇸 지금 문장 듣기' : '🔊 지금 문장 듣기');
 };
@@ -5120,11 +5153,11 @@ document.getElementById('revealSentBtn').onclick = () => {
 };
 document.getElementById('sentTtsBtn').onclick = () => {
   const s = DATA[curLang].days[curDay].sents[sentIdx];
-  const isEn = curLang === 'en';
+  const isEn = isEnLang(curLang);
   playItemAudio(s.id, s.t, DATA[curLang].ttsLang, document.getElementById('sentTtsBtn'), isEn ? '🇺🇸 미국식' : '🔊 듣기');
 };
 document.getElementById('sentTtsGbBtn').onclick = () => {
-  if (curLang !== 'en') return;
+  if (!isEnLang(curLang)) return;
   const s = DATA[curLang].days[curDay].sents[sentIdx];
   playItemAudio(s.id + '_gb', s.t, 'en-GB', document.getElementById('sentTtsGbBtn'), '🇬🇧 영국식');
 };
@@ -5183,6 +5216,47 @@ document.getElementById('indexToggleAllBtn').addEventListener('click', toggleAll
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = () => switchTab(btn.dataset.tab);
 });
+
+
+/* ---- Fluentia EN 난이도 선택 (초보·중급·고급) ---- */
+function fluentiaEnSavedLevel() {
+  let lv = '';
+  try { lv = localStorage.getItem('fluentia_en_level') || ''; } catch (e) {}
+  return FLUENTIA_EN_LEVEL_TO_LANG[lv] ? lv : 'advanced';
+}
+function updateEnLevelBar() {
+  const bar = document.getElementById('levelSwitch');
+  if (!bar) return;
+  bar.classList.toggle('hidden', !isEnLang(curLang));
+  const cur = FLUENTIA_EN_LANG_TO_LEVEL[curLang] || 'advanced';
+  bar.querySelectorAll('.level-btn').forEach(b => {
+    const on = b.dataset.level === cur;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function selectFluentiaEnLevel(level) {
+  if (!FLUENTIA_EN_LEVEL_TO_LANG[level]) return;
+  const keepTab = activeTabName();
+  stopAudio(); stopListenAll();
+  curLang = FLUENTIA_EN_LEVEL_TO_LANG[level];
+  curDay = getLastDay(curLang);
+  wordIdx = 0; sentIdx = 0;
+  try { localStorage.setItem('fluentia_en_level', level); } catch (e) {}
+  updateEnLevelBar();
+  renderDays(); renderWord(); renderSent(); updateDayProgress();
+  switchTab(keepTab);
+}
+document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
+  b.onclick = () => selectFluentiaEnLevel(b.dataset.level);
+});
+(function initFluentiaEnLevel() {
+  if (!isEnLang(curLang)) { updateEnLevelBar(); return; }
+  curLang = FLUENTIA_EN_LEVEL_TO_LANG[fluentiaEnSavedLevel()];
+  curDay = getLastDay(curLang);
+  wordIdx = 0; sentIdx = 0;
+  updateEnLevelBar();
+})();
 
 renderDays();
 renderWord();
