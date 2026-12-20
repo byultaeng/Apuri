@@ -607,7 +607,7 @@
     .nav-row .btn { min-width: 88px; }
   }
 
-  /* 진입 스플래시: 아이콘 + 로딩 표시, 약 2초 뒤 사라진다 */
+  /* 진입 스플래시: 아이콘 + 로딩 표시, 약 1초 뒤 사라진다 */
   #splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .35s ease}
   #splash.hide{opacity:0;pointer-events:none}
   #splash img{width:112px;height:112px;border-radius:26px}
@@ -670,7 +670,7 @@
   <div class="splash-dots"><span>●</span><span>●</span><span>●</span></div>
 </div>
 <script>
-(function(){var t=Date.now();function hide(){var el=document.getElementById('splash');if(!el)return;var w=Math.max(0,2000-(Date.now()-t));setTimeout(function(){el.classList.add('hide');setTimeout(function(){el.remove();},400);},w);}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,4000);})();
+(function(){var t=Date.now();function hide(){var el=document.getElementById('splash');if(!el)return;var w=Math.max(0,2000-(Date.now()-t));setTimeout(function(){el.classList.add('hide');setTimeout(function(){el.remove();},400);},w);}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,3000);})();
 </script>
 <div class="wrap jp-mode" id="appRoot">
   <div class="top-bar">
@@ -867,7 +867,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v30-all-tabs-day';
+const APP_VERSION = 'lang-study-v30-787df00ae614';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
