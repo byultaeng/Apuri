@@ -234,22 +234,6 @@
     padding: 11px; border: 1px solid var(--line); border-radius: 11px; margin-bottom: 8px;
     background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .progress-box {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    padding: 9px 12px; margin-bottom: 10px;
-  }
-  .progress-head {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--ink);
-  }
-  .progress-head span:last-child { font-family: 'JetBrains Mono', monospace; color: var(--ink-muted); }
-  .progress-track {
-    height: 6px; border-radius: 999px; background: var(--surface-sub); overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease;
-  }
-  .jp-mode .progress-fill { background: var(--jp); }
   .hl-word {
     background: var(--accent-soft); color: var(--accent-ink);
     padding: 1px 4px; border-radius: 6px; border-bottom: 1.5px dashed var(--accent);
@@ -338,7 +322,7 @@
   .quiz-retry-bar .qr-btn:active, .quiz-wrong-review .qr-btn:active { filter: brightness(0.97); }
   .quiz-retry-bar .qr-btn:focus-visible, .quiz-wrong-review .qr-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
 
-  /* 📑 전체목록 (목차 · 즉시 설명) */
+  /* 📑 목록 (목차 · 즉시 설명) */
   .idx-tools { margin-bottom: 10px; }
   .idx-tools .filter-row { margin-bottom: 8px; }
   .idx-search {
@@ -564,6 +548,64 @@
   .level-btn:active { background: var(--surface-sub); }
   .level-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); box-shadow: var(--shadow); }
   .level-btn:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+
+  /* UI 정리 (진도칸 제거 기준): 여백·탭·카드·버튼 정렬, 첫 화면 동선 */
+  .wrap { max-width: 720px; padding: 18px 16px calc(40px + env(safe-area-inset-bottom)); }
+  .top-bar { margin-bottom: 10px; }
+  .brand h1 { font-size: 21px; letter-spacing: -0.3px; }
+  .brand p { margin-top: 2px; font-size: 13px; }
+  .level-switch { margin-bottom: 10px; }
+  .day-nav { gap: 8px; margin-bottom: 10px; }
+  .tabs {
+    position: sticky; top: 8px; z-index: 20;
+    gap: 5px; padding: 5px; border-radius: 16px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .tab-btn { min-height: 48px; padding: 8px 2px; border-radius: 12px; font-size: clamp(11.5px, 3.2vw, 13.5px); letter-spacing: -0.2px; }
+  .tab-btn.active { color: var(--accent-ink); }
+  .jp-mode .tab-btn.active { color: var(--jp); }
+  .card { border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+  .card-meta { margin-bottom: 12px; }
+  .grammar-banner, .quiz-banner { border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .grammar-banner .g-head, .quiz-banner .qb-title { font-size: 17px; }
+  .grammar-banner .g-sub, .quiz-banner .qb-sub { font-size: 14px; line-height: 1.55; }
+  .listen-bar { gap: 8px; margin-bottom: 12px; }
+  .listen-bar .btn { flex: 1 1 140px; }
+  .listen-status { flex: 1 1 100%; min-height: 0; }
+  .listen-status:empty { display: none; }
+  .btn { min-height: 46px; padding: 11px 14px; border-radius: 12px; font-size: 14.5px; }
+  .btn-row { gap: 8px; }
+  .nav-row { margin-top: 12px; gap: 10px; }
+  .nav-row .btn { min-width: 96px; }
+  .flash-box { padding: 30px 16px; border-radius: 16px; margin-bottom: 16px; }
+  .flash-word { font-size: 32px; line-height: 1.3; }
+  .flash-meaning { font-size: 19px; }
+  .flash-ex { font-size: 15px; line-height: 1.65; }
+  .ko-prompt, .target-line { font-size: 19px; line-height: 1.55; }
+  .filter-row { gap: 8px; margin-bottom: 12px; }
+  .filter-btn { min-height: 46px; border-radius: 12px; font-size: 14px; }
+  .word-list-pane { gap: 10px; }
+  .word-list-btn { min-height: 48px; padding: 11px 10px; font-size: 15.5px; }
+  .review-first { border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; }
+  .quiz-mode-switch, .idx-subtabs { border-radius: 16px; padding: 5px; margin-bottom: 14px; }
+  .quiz-choices { gap: 10px; }
+  .quiz-choice { padding: 13px 14px; border-radius: 13px; }
+  .idx-tools { margin-bottom: 12px; }
+  .idx-search { border-radius: 13px; }
+  .empty-box { border-radius: 20px; padding: 32px 18px; }
+  .today-review-line { margin-bottom: 14px; }
+  .btn:focus-visible, .tab-btn:focus-visible, .filter-btn:focus-visible,
+  .word-list-btn:focus-visible, .quiz-choice:focus-visible {
+    outline: none; box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .jp-mode .btn:focus-visible, .jp-mode .tab-btn:focus-visible,
+  .jp-mode .filter-btn:focus-visible, .jp-mode .word-list-btn:focus-visible,
+  .jp-mode .quiz-choice:focus-visible { box-shadow: 0 0 0 3px var(--jp-soft); }
+  @media (max-width: 420px) {
+    .wrap { padding-left: 14px; padding-right: 14px; }
+    .card { padding: 16px; }
+    .nav-row .btn { min-width: 88px; }
+  }
 </style>
 <!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
@@ -612,6 +654,7 @@
   <div class="top-bar">
     <div class="brand">
       <h1>📚 Fluentia JP</h1>
+      <p>N5~N1 단어 · 문법 · 퀴즈</p>
     </div>
   </div>
 
@@ -643,20 +686,13 @@
     <button type="button" class="day-latest-btn hidden" id="dayLatestBtn" title="최신 Day로 이동">최신</button>
   </div>
 
-  <div class="progress-box" id="dayProgressBox">
-    <div class="progress-head">
-      <span id="dayProgLabel">Day 1 진도</span>
-      <span id="dayProgCount">단어 0/10 · 문장 0/6</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="dayProgFill" style="width:0%"></div></div>
-  </div>
 
   <div class="tabs">
     <button class="tab-btn" data-tab="words">🔤 단어</button>
-    <button class="tab-btn active" data-tab="study">📘 문법·문장</button>
+    <button class="tab-btn active" data-tab="study">📘 문법</button>
     <button class="tab-btn" data-tab="quiz">🧩 퀴즈</button>
-    <button class="tab-btn" data-tab="index">📑 전체목록</button>
-    <button class="tab-btn" data-tab="record">🔁 복습함</button>
+    <button class="tab-btn" data-tab="index">📑 목록</button>
+    <button class="tab-btn" data-tab="record">🔁 복습</button>
   </div>
 
     <button type="button" class="review-first hidden" id="reviewFirstBanner" aria-label="복습 먼저: 다시 볼 단어 카드로 이동">
@@ -676,7 +712,7 @@
     </div>
     <div class="empty-box hidden" id="wordEmpty">
       <strong>다시 보기로 표시한 단어가 없어요</strong>
-      단어를 보다가 🔁 다시 보기를 누르면 여기에 모여요.
+      🔁 다시 보기를 누른 단어가 모여요.
     </div>
     <div class="word-layout" id="wordLayout">
       <div class="word-list-pane" id="wordListPane"></div>
@@ -759,7 +795,7 @@
     <div id="quizDailyWrap">
       <div class="quiz-banner">
         <p class="qb-title" id="quizBannerTitle">🧩 오늘의 퀴즈</p>
-        <p class="qb-sub" id="quizBannerSub">매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 문법·뉘앙스·문장 구조</p>
+        <p class="qb-sub" id="quizBannerSub">랜덤 5문제 · 문법·뉘앙스·문장 구조</p>
       </div>
       <div class="quiz-retry-bar hidden" id="quizRetryBar">
         <span class="qr-text">❌ 틀린 문제 <strong id="quizWrongCount">0</strong>개 — 다음 퀴즈 맨 앞에 다시 출제돼요</span>
@@ -777,7 +813,7 @@
   <!-- TAB 4: REVIEW -->
   <section id="tab-record" class="hidden">
     <div class="card">
-      <div class="card-meta"><span class="tag">🔁 복습함 (일본어)</span></div>
+      <div class="card-meta"><span class="tag">🔁 복습 (일본어)</span></div>
       <div id="reviewList"></div>
     </div>
   </section>
@@ -810,7 +846,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v23-fbb5e56a00b9';
+const APP_VERSION = 'lang-study-v25-ui-clean';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -3721,14 +3757,6 @@ function setState(id, val) {
   updateDayProgress();
 }
 function updateDayProgress() {
-  const d = DATA[curLang].days[curDay];
-  const wDone = d.words.filter(w => { const st = getState(w.id); return st === 'done' || st === 'review'; }).length;
-  const sDone = d.sents.filter(s => { const st = getState(s.id); return st === 'done' || st === 'review'; }).length;
-  const total = d.words.length + d.sents.length;
-  const pct = total ? Math.round(((wDone + sDone) / total) * 100) : 0;
-  document.getElementById('dayProgLabel').textContent = `Day ${curDay} 진도 (${pct}%)`;
-  document.getElementById('dayProgCount').textContent = `단어 ${wDone}/${d.words.length} · 문장 ${sDone}/${d.sents.length}`;
-  document.getElementById('dayProgFill').style.width = pct + '%';
   updateReviewFirstBanner();
 }
 function todayStr() {
@@ -4144,7 +4172,7 @@ function renderRecord() {
   }
 }
 
-/* ---- 📑 전체목록 (Day별 문법·단어 목차, 누르면 즉시 설명 펼침) ---- */
+/* ---- 📑 목록 (Day별 문법·단어 목차, 누르면 즉시 설명 펼침) ---- */
 let indexFilter = 'all';
 let indexQuery = '';
 const indexOpen = {};
@@ -4274,7 +4302,7 @@ function indexWordMatches(w, q) {
   return [w.w, w.sub, w.m, w.ex].join(' ').toLowerCase().indexOf(q) >= 0;
 }
 
-/* ---- 📑 전체목록 서브탭: 📅 Day별 / 📚 문법 도감 / 📖 단어 도감 ---- */
+/* ---- 📑 목록 서브탭: 📅 Day별 / 📚 문법 도감 / 📖 단어 도감 ---- */
 let idxSub = 'days';
 const bankGroupOpen = {};              // 사용자가 직접 펼친 주제 그룹
 let bankSearchCollapsedGroups = {};   // 검색 중 사용자가 접은 주제 그룹
@@ -5329,7 +5357,7 @@ function updateQuizRetryBar() {
   if (sub) {
     sub.textContent = ids.length
       ? `매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 틀린 문제 ${ids.length}개 먼저 재출제`
-      : '매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 문법·뉘앙스·문장 구조';
+      : '랜덤 5문제 · 문법·뉘앙스·문장 구조';
   }
 }
 
@@ -5421,7 +5449,6 @@ function switchTab(t) {
   if (tabQuiz) tabQuiz.classList.toggle('hidden', t !== 'quiz');
   const hideDay = t === 'quiz' || t === 'index';
   document.getElementById('dayRow').classList.toggle('hidden', hideDay);
-  document.getElementById('dayProgressBox').classList.toggle('hidden', hideDay);
   if (t === 'record') renderRecord();
   if (t === 'words') renderWord();
   if (t === 'quiz') renderQuiz();
