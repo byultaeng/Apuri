@@ -511,20 +511,6 @@
   @media (prefers-color-scheme: dark) {
     .update-banner .ub-btn { color: #0B1220; }
   }
-  /* Fluentia JP 급수 선택 바 (N5·N4·N3·N2·N1 한 줄, 44px 터치 영역) */
-  .level-switch {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px;
-  }
-  .level-btn {
-    min-width: 0; min-height: 44px; padding: 0 2px; border-radius: 13px;
-    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-muted);
-    font-family: inherit; font-size: clamp(13px, 3.6vw, 15px); font-weight: 800; letter-spacing: 0.2px;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .level-btn:active { background: var(--surface-sub); }
-  .level-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); box-shadow: var(--shadow); }
-  .level-btn:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
 
   /* 가독성 개선 (승인 1순위): 본문 16px·예문 17.5px·해석 14.5px·줄간격 1.65·여백 16/12·터치 44px */
   body { font-size: 16px; line-height: 1.65; }
@@ -548,6 +534,36 @@
   .idx-pager-info { font-size: 14.5px; font-weight: 700; color: var(--ink-muted); }
   .today-review-line { font-size: 16px; font-weight: 800; margin: 0 0 12px; }
   .fav-head { font-size: 16px; font-weight: 800; margin: 0 0 8px; }
+  .quiz-mode-switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    background: var(--surface-sub); padding: 4px; border-radius: 14px; margin-bottom: 12px;
+  }
+  .quiz-mode-btn {
+    border: 0; background: transparent; color: var(--ink-muted);
+    min-height: 44px; padding: 6px 8px; border-radius: 10px; min-width: 0;
+    font-family: inherit; font-size: clamp(12.5px, 3.5vw, 14px); font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    letter-spacing: -0.3px; white-space: nowrap;
+  }
+  .quiz-mode-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .jp-mode .quiz-mode-btn.active { color: var(--jp); }
+  .quiz-mode-btn:active { opacity: 0.75; }
+  .quiz-mode-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+  .jp-mode .quiz-mode-btn:focus-visible { box-shadow: 0 0 0 2px var(--jp-soft); }
+  /* Fluentia JP 급수 선택 바 (N5·N4·N3·N2·N1 한 줄, 44px 터치 영역) */
+  .level-switch {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px;
+  }
+  .level-btn {
+    min-width: 0; min-height: 44px; padding: 0 2px; border-radius: 13px;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-muted);
+    font-family: inherit; font-size: clamp(13px, 3.6vw, 15px); font-weight: 800; letter-spacing: 0.2px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .level-btn:active { background: var(--surface-sub); }
+  .level-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); box-shadow: var(--shadow); }
+  .level-btn:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
 </style>
 <!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
@@ -736,20 +752,26 @@
 
   <!-- TAB 3: DAILY QUIZ -->
   <section id="tab-quiz" class="hidden">
-    <div class="quiz-banner">
-      <p class="qb-title">🧩 오늘의 퀴즈</p>
-      <p class="qb-sub" id="quizBannerSub">매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 문법·뉘앙스·문장 구조</p>
+    <div class="quiz-mode-switch" id="quizModeSwitch" role="tablist" aria-label="퀴즈 방식">
+      <button type="button" class="quiz-mode-btn active" data-qmode="daily" role="tab" aria-selected="true">📝 오늘의 퀴즈</button>
+      <button type="button" class="quiz-mode-btn" data-qmode="compare" role="tab" aria-selected="false">🔍 도감 비교 퀴즈</button>
     </div>
-    <div class="quiz-retry-bar hidden" id="quizRetryBar">
-      <span class="qr-text">❌ 틀린 문제 <strong id="quizWrongCount">0</strong>개 — 다음 퀴즈 맨 앞에 다시 출제돼요</span>
-      <button type="button" class="qr-btn" id="quizRetryBtn">틀린 문제 다시 풀기</button>
+    <div id="quizDailyWrap">
+      <div class="quiz-banner">
+        <p class="qb-title" id="quizBannerTitle">🧩 오늘의 퀴즈</p>
+        <p class="qb-sub" id="quizBannerSub">매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 문법·뉘앙스·문장 구조</p>
+      </div>
+      <div class="quiz-retry-bar hidden" id="quizRetryBar">
+        <span class="qr-text">❌ 틀린 문제 <strong id="quizWrongCount">0</strong>개 — 다음 퀴즈 맨 앞에 다시 출제돼요</span>
+        <button type="button" class="qr-btn" id="quizRetryBtn">틀린 문제 다시 풀기</button>
+      </div>
+      <div class="quiz-head">
+        <span class="quiz-score" id="quizScore">맞힌 개수 0 / 5</span>
+        <button class="btn" id="quizResetBtn">🔄 새 문제 (초기화)</button>
+      </div>
+      <div id="quizList"></div>
     </div>
-    <div class="quiz-head">
-      <span class="quiz-score" id="quizScore">맞힌 개수 0 / 5</span>
-      <button class="btn" id="quizResetBtn">🔄 새 문제 (초기화)</button>
-    </div>
-    <div id="quizList"></div>
-    <div id="bankQuizList"></div>
+    <div id="bankQuizList" class="hidden"></div>
   </section>
 
   <!-- TAB 4: REVIEW -->
@@ -788,7 +810,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v23-371aeec85d06';
+const APP_VERSION = 'lang-study-v23-bc5134b91c9b';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -3930,7 +3952,6 @@ function renderSent(opts) {
   syncListenUI();
 }
 
-
 /* ===== 개선: 즐겨찾기 · 도감 페이징/단일 아코디언 · 도감 비교 퀴즈 ===== */
 const BANK_PAGE_SIZE = 20;
 const bankPage = {}; const vocabPage = {};
@@ -3989,7 +4010,7 @@ function renderBankQuiz() {
   const head = document.createElement('p'); head.className = 'fav-head';
   head.textContent = '📚 도감 비교 퀴즈 5문제 (헷갈리는 문법 비교)';
   el.appendChild(head);
-  (BANK_QUIZ[curLang] || []).forEach((q, qi) => {
+  (BANK_QUIZ[bankLangKey()] || []).forEach((q, qi) => {
     const card = document.createElement('div'); card.className = 'card quiz-card';
     const num = document.createElement('div'); num.className = 'quiz-num'; num.textContent = `도감 Q${qi + 1}`;
     const qt = document.createElement('p'); qt.className = 'quiz-q'; qt.textContent = q.q;
@@ -4017,6 +4038,26 @@ function renderBankQuiz() {
     el.appendChild(card);
   });
 }
+let quizMode = 'daily';
+function applyQuizMode() {
+  const daily = document.getElementById('quizDailyWrap');
+  const bank = document.getElementById('bankQuizList');
+  if (daily) daily.classList.toggle('hidden', quizMode !== 'daily');
+  if (bank) bank.classList.toggle('hidden', quizMode !== 'compare');
+  document.querySelectorAll('#quizModeSwitch .quiz-mode-btn').forEach(b => {
+    const on = b.dataset.qmode === quizMode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function setQuizMode(m) {
+  quizMode = m === 'compare' ? 'compare' : 'daily';
+  if (quizMode === 'compare') renderBankQuiz(); else renderQuiz();
+  applyQuizMode();
+}
+document.querySelectorAll('#quizModeSwitch .quiz-mode-btn').forEach(b => {
+  b.onclick = () => setQuizMode(b.dataset.qmode);
+});
 
 function renderRecord() {
   const rev = document.getElementById('reviewList');
@@ -4047,10 +4088,12 @@ function renderRecord() {
     favs.forEach(f => {
       const row = document.createElement('div'); row.className = 'review-item';
       const left = document.createElement('div'); left.style.minWidth = '0';
-      const t = document.createElement('div'); t.style.cssText = 'font-size:16px;font-weight:700;line-height:1.65;'; t.textContent = '⭐ ' + f.title;
+      const t = document.createElement('div'); t.style.cssText = 'font-size:16px;font-weight:700;line-height:1.65;';
+      const badge = document.createElement('span'); badge.className = 'fav-badge'; badge.style.cssText = 'margin:0 6px 0 0;'; badge.textContent = '도감';
+      t.appendChild(badge); t.appendChild(document.createTextNode(f.title));
       const sub = document.createElement('div'); sub.style.cssText = 'font-size:14.5px;color:var(--ink-muted);line-height:1.65;'; sub.textContent = f.sub || '';
       left.appendChild(t); left.appendChild(sub); row.appendChild(left);
-      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fav-btn'; btn.textContent = '⭐ 해제';
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fav-btn'; btn.style.cssText = 'margin-bottom:0;'; btn.textContent = '⭐ 해제';
       btn.onclick = () => { toggleFav(f); renderRecord(); };
       row.appendChild(btn); rev.appendChild(row);
     });
@@ -4829,6 +4872,7 @@ function renderVocabBank(q) {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open && !bodyBuilt) buildItems();
       updateIndexToggleAll([], null, searching);
+      if (open && !searching) renderIndex();
     };
 
     sec.appendChild(head);
@@ -5340,6 +5384,7 @@ function renderQuiz() {
   document.getElementById('quizScore').textContent = `맞힌 개수 ${correct} / ${st.ids.length}`;
   updateQuizRetryBar();
   renderBankQuiz();
+  applyQuizMode();
 }
 
 function answerQuiz(qid, origIdx) {
