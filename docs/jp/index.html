@@ -810,7 +810,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v23-bc5134b91c9b';
+const APP_VERSION = 'lang-study-v23-fbb5e56a00b9';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -3978,10 +3978,10 @@ function favBadge(key) {
 }
 function makePager(page, pages, onGo) {
   const nav = document.createElement('div'); nav.className = 'idx-pager';
-  const prev = document.createElement('button'); prev.type = 'button'; prev.className = 'btn'; prev.textContent = '← 이전'; prev.disabled = page <= 0;
+  const prev = document.createElement('button'); prev.type = 'button'; prev.className = 'btn'; prev.textContent = '◀ 이전'; prev.disabled = page <= 0;
   prev.onclick = () => onGo(page - 1);
-  const info = document.createElement('span'); info.className = 'idx-pager-info'; info.textContent = `${page + 1} / ${pages}쪽 · 20개씩`;
-  const next = document.createElement('button'); next.type = 'button'; next.className = 'btn'; next.textContent = '다음 →'; next.disabled = page >= pages - 1;
+  const info = document.createElement('span'); info.className = 'idx-pager-info'; info.textContent = `${page + 1} / ${pages}`;
+  const next = document.createElement('button'); next.type = 'button'; next.className = 'btn'; next.textContent = '다음 ▶'; next.disabled = page >= pages - 1;
   next.onclick = () => onGo(page + 1);
   nav.appendChild(prev); nav.appendChild(info); nav.appendChild(next);
   return nav;
@@ -4577,7 +4577,8 @@ function renderGrammarBank(q) {
 
     const gPageKey = curLang + '-' + group;
     const gPages = searching ? 1 : Math.max(1, Math.ceil(items.length / BANK_PAGE_SIZE));
-    let gPage = Math.min(bankPage[gPageKey] || 0, gPages - 1); bankPage[gPageKey] = gPage;
+    const gPage = searching ? 0 : Math.min(bankPage[gPageKey] || 0, gPages - 1);
+    if (!searching) bankPage[gPageKey] = gPage;
     const pageItems = searching ? items : items.slice(gPage * BANK_PAGE_SIZE, gPage * BANK_PAGE_SIZE + BANK_PAGE_SIZE);
     pageItems.forEach(item => {
       const ik = curLang + '-bank-' + item.t;
@@ -4757,7 +4758,8 @@ function renderVocabBank(q) {
     const buildItems = () => {
       const vPageKey = curLang + '-' + group;
       const vPages = searching ? 1 : Math.max(1, Math.ceil(items.length / BANK_PAGE_SIZE));
-      let vPage = Math.min(vocabPage[vPageKey] || 0, vPages - 1); vocabPage[vPageKey] = vPage;
+      const vPage = searching ? 0 : Math.min(vocabPage[vPageKey] || 0, vPages - 1);
+      if (!searching) vocabPage[vPageKey] = vPage;
       const pageItems = searching ? items : items.slice(vPage * BANK_PAGE_SIZE, vPage * BANK_PAGE_SIZE + BANK_PAGE_SIZE);
       pageItems.forEach(item => {
         const ik = curLang + '-vocab-' + item.level + '-' + item.w;
