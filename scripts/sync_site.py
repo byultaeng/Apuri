@@ -586,6 +586,40 @@ renderSent();
 updateDayProgress();
 """
 
+# 진입 스플래시 (EN·JP 전용 웹앱에만 넣는다. APK 가 불러오는 all·TH 와 미니앱 원본에는 넣지 않음) — fe50003 역반영
+SPLASH_CSS = """
+  /* 진입 스플래시: 아이콘 + 로딩 표시, 약 1초 뒤 사라진다 */
+  #splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .35s ease}
+  #splash.hide{opacity:0;pointer-events:none}
+  #splash img{width:112px;height:112px;border-radius:26px}
+  #splash .splash-name{font-size:26px;font-weight:800;color:var(--ink)}
+  #splash .splash-spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--accent);animation:splashSpin .8s linear infinite}
+  #splash .splash-dots{font-size:20px;font-weight:700;color:var(--ink-muted);letter-spacing:4px}
+  #splash .splash-dots span{animation:splashDot 1.2s infinite}
+  #splash .splash-dots span:nth-child(2){animation-delay:.2s}
+  #splash .splash-dots span:nth-child(3){animation-delay:.4s}
+  @keyframes splashSpin{to{transform:rotate(360deg)}}
+  @keyframes splashDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+"""
+
+SPLASH_HTML = """<div id="splash" role="status" aria-label="불러오는 중">
+  <img src="../icons/icon-192.png" alt="%(title)s 아이콘">
+  <div class="splash-name">%(title)s</div>
+  <div class="splash-spin"></div>
+  <div class="splash-dots"><span>●</span><span>●</span><span>●</span></div>
+</div>
+<script>
+(function(){var t=Date.now();function hide(){var el=document.getElementById('splash');if(!el)return;var w=Math.max(0,1000-(Date.now()-t));setTimeout(function(){el.classList.add('hide');setTimeout(function(){el.remove();},400);},w);}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,3000);})();
+</script>
+"""
+
+
+def inject_splash(s, cfg):
+    """EN·JP 전용 웹앱 진입 스플래시: 스타일과 본문 주입."""
+    s = _sub_once(r"</style>", lambda m: SPLASH_CSS + "</style>", s, "스플래시 CSS")
+    return _sub_once(r"(<body[^>]*>\n)", lambda m: m.group(1) + SPLASH_HTML % {"title": cfg["title"]}, s, "스플래시 HTML")
+
+
 FLUENTIA_JP_LEVEL_ORDER = ["N5", "N4", "N3", "N2"]
 
 
@@ -598,8 +632,8 @@ def apply_fluentia_jp_levels(s, fluentia_jp):
     if not clips:
         raise RuntimeError("fluentia_jp_levels.json audioClips 가 비어 있습니다")
 
-    # 1) CSS
-    s = _sub_once(r"</style>", lambda m: FLUENTIA_JP_CSS + "</style>", s, "Fluentia JP CSS")
+    # 1) CSS — 뒤의 'UI 정리' 규칙(.level-switch { margin-bottom: 10px; })이 이기도록 그 앞에 둔다 (2bd43c3 역반영)
+    s = _sub_once(r"\n  /\* UI 정리", lambda m: FLUENTIA_JP_CSS + m.group(0), s, "Fluentia JP CSS")
 
     # 2) 급수 선택 바 HTML
     s = _sub_once(r'\n  <div class="day-nav" id="dayRow">\n',
@@ -725,6 +759,8 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
 
     # 8) 전용 PWA 태그 주입 (APP_VERSION·version.json 경로는 하위 디렉터리 기준으로)
     s = inject_version(s, version, True)
+    # 8.5) EN·JP 전용 웹앱 진입 스플래시 (아이콘 + 로딩 약 1초)
+    s = inject_splash(s, cfg)
     if "</head>" not in s:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
     return s.replace("</head>", variant_pwa_block(cfg) + "</head>", 1)
