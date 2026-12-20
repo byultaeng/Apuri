@@ -624,7 +624,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   @keyframes splashSpin{to{transform:rotate(360deg)}}
   @keyframes splashDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
 
-  /* ===== 테마 (스노우·봄·여름·가을·자연) — 가독성 우선, 본문 대비 유지 ===== */
+  /* ===== 테마 (겨울·봄·여름·가을·자연) — 가독성 우선, 본문 대비 유지 ===== */
   html[data-theme="snow"] { --bg:#EDF3FA; --surface:#FFFFFF; --surface-sub:#DFEBF7; --ink:#16202B; --ink-muted:#43576B; --line:#C4D9EC; --accent:#1D6FB8; --accent-soft:#D6EAF8; --accent-ink:#124E82; --jp:#BE123C; --jp-soft:#FFE4E6; --kr:#0F766E; --kr-soft:#CCFBF1; --shadow:0 2px 10px rgba(22,32,43,.08); }
   html[data-theme="spring"] { --bg:#FDF1F5; --surface:#FFFDFE; --surface-sub:#FBE0EA; --ink:#2B1A20; --ink-muted:#65424F; --line:#F0C4D4; --accent:#BE2458; --accent-soft:#FBDCE8; --accent-ink:#8F1743; --jp:#BE123C; --jp-soft:#FFE4E6; --kr:#0F766E; --kr-soft:#CCFBF1; --shadow:0 2px 10px rgba(43,26,32,.08); }
   html[data-theme="summer"] { --bg:#E8F6F6; --surface:#FFFFFF; --surface-sub:#D3EEEE; --ink:#11302E; --ink-muted:#3A5D5A; --line:#B7DEDB; --accent:#0E7490; --accent-soft:#C9F1F5; --accent-ink:#0C556B; --jp:#BE123C; --jp-soft:#FFE4E6; --kr:#0F766E; --kr-soft:#CCFBF1; --shadow:0 2px 10px rgba(17,48,46,.08); }
@@ -637,7 +637,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     html[data-theme="autumn"] { --bg:#241A0F; --surface:#322414; --surface-sub:#43301A; --ink:#FAF0DE; --ink-muted:#D6BC93; --line:#5C4423; --accent:#F0B25C; --accent-soft:#4D3410; --accent-ink:#FDEBC8; --jp:#F87171; --jp-soft:#450A0A; --kr:#2DD4BF; --kr-soft:#115E59; }
     html[data-theme="nature"] { --bg:#12200F; --surface:#1B2E17; --surface-sub:#263E20; --ink:#EFF7EC; --ink-muted:#AAC9A2; --line:#37522E; --accent:#8FD07F; --accent-soft:#24401E; --accent-ink:#DFF2D5; --jp:#FB7185; --jp-soft:#4C0519; --kr:#2DD4BF; --kr-soft:#115E59; }
   }
-  .theme-settings { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:0 14px; margin-bottom:12px; box-shadow:var(--shadow); }
+  .theme-settings { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:0 14px; margin-top:16px; box-shadow:var(--shadow); }
   .theme-settings summary { min-height:44px; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:14px; font-weight:800; color:var(--ink); list-style:none; }
   .theme-settings summary::-webkit-details-marker { display:none; }
   .theme-settings summary .theme-current { margin-left:auto; font-size:12.5px; font-weight:700; color:var(--accent-ink); background:var(--accent-soft); border-radius:999px; padding:3px 10px; }
@@ -708,17 +708,6 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   </div>
 
 
-  <details class="theme-settings" id="themeSettings">
-    <summary>⚙️ 설정 · 테마<span class="theme-current" id="themeCurrentLabel">기본</span></summary>
-    <div class="theme-row" role="group" aria-label="테마 선택">
-      <button type="button" class="theme-btn" data-theme-option="default" aria-pressed="false"><span class="theme-dot" style="background:#F6F4EE"></span>기본</button>
-      <button type="button" class="theme-btn" data-theme-option="snow" aria-pressed="false"><span class="theme-dot" style="background:#BFD9F2"></span>❄️ 스노우</button>
-      <button type="button" class="theme-btn" data-theme-option="spring" aria-pressed="false"><span class="theme-dot" style="background:#F8BBD0"></span>🌸 봄</button>
-      <button type="button" class="theme-btn" data-theme-option="summer" aria-pressed="false"><span class="theme-dot" style="background:#7FDBDA"></span>🌊 여름</button>
-      <button type="button" class="theme-btn" data-theme-option="autumn" aria-pressed="false"><span class="theme-dot" style="background:#E8A85C"></span>🍂 가을</button>
-      <button type="button" class="theme-btn" data-theme-option="nature" aria-pressed="false"><span class="theme-dot" style="background:#9CCB86"></span>🌿 자연</button>
-    </div>
-  </details>
 
   <div class="update-banner hidden" id="updateBanner" role="status" aria-live="polite">
     <span class="ub-text">🔄 새 업데이트가 있어요!</span>
@@ -903,12 +892,23 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     <div id="grammarBankList" class="hidden"></div>
     <div id="vocabBankList" class="hidden"></div>
   </section>
+  <details class="theme-settings" id="themeSettings">
+    <summary>⚙️ 설정 · 테마<span class="theme-current" id="themeCurrentLabel">기본</span></summary>
+    <div class="theme-row" role="group" aria-label="테마 선택">
+      <button type="button" class="theme-btn" data-theme-option="default" aria-pressed="false"><span class="theme-dot" style="background:#F6F4EE"></span>기본</button>
+      <button type="button" class="theme-btn" data-theme-option="snow" aria-pressed="false"><span class="theme-dot" style="background:#BFD9F2"></span>❄️ 겨울</button>
+      <button type="button" class="theme-btn" data-theme-option="spring" aria-pressed="false"><span class="theme-dot" style="background:#F8BBD0"></span>🌸 봄</button>
+      <button type="button" class="theme-btn" data-theme-option="summer" aria-pressed="false"><span class="theme-dot" style="background:#7FDBDA"></span>🌊 여름</button>
+      <button type="button" class="theme-btn" data-theme-option="autumn" aria-pressed="false"><span class="theme-dot" style="background:#E8A85C"></span>🍂 가을</button>
+      <button type="button" class="theme-btn" data-theme-option="nature" aria-pressed="false"><span class="theme-dot" style="background:#9CCB86"></span>🌿 자연</button>
+    </div>
+  </details>
 </div>
 
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v36-themes';
+const APP_VERSION = 'lang-study-v38-theme-winter';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
