@@ -525,6 +525,29 @@
   .level-btn:active { background: var(--surface-sub); }
   .level-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); box-shadow: var(--shadow); }
   .level-btn:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+
+  /* 가독성 개선 (승인 1순위): 본문 16px·예문 17.5px·해석 14.5px·줄간격 1.65·여백 16/12·터치 44px */
+  body { font-size: 16px; line-height: 1.65; }
+  .card { padding: 16px; margin-bottom: 12px; font-size: 16px; line-height: 1.65; }
+  .idx-day { padding: 16px; }
+  .idx-item { margin-bottom: 12px; }
+  .idx-title { font-size: 16px; line-height: 1.65; }
+  .idx-sub { font-size: 14.5px; line-height: 1.65; }
+  .idx-detail { font-size: 16px; line-height: 1.65; padding: 16px; }
+  .idx-ex-line { font-size: 17.5px; line-height: 1.65; }
+  .idx-word-ex { font-size: 14.5px; line-height: 1.65; }
+  .idx-word-mean { font-size: 16px; }
+  .quiz-q { font-size: 16px; line-height: 1.65; }
+  .quiz-choice { font-size: 16px; min-height: 44px; }
+  .quiz-exp { font-size: 14.5px; line-height: 1.65; }
+  .btn, .tab-btn, .filter-btn, .idx-open-day, .idx-tts-row .btn { min-height: 44px; }
+  .fav-btn { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; padding: 0 12px; margin-bottom: 10px; }
+  .fav-badge { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--warn-soft); color: var(--ink); font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .idx-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+  .idx-pager .btn { min-height: 44px; min-width: 44px; }
+  .idx-pager-info { font-size: 14.5px; font-weight: 700; color: var(--ink-muted); }
+  .today-review-line { font-size: 16px; font-weight: 800; margin: 0 0 12px; }
+  .fav-head { font-size: 16px; font-weight: 800; margin: 0 0 8px; }
 </style>
 <!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
@@ -726,6 +749,7 @@
       <button class="btn" id="quizResetBtn">🔄 새 문제 (초기화)</button>
     </div>
     <div id="quizList"></div>
+    <div id="bankQuizList"></div>
   </section>
 
   <!-- TAB 4: REVIEW -->
@@ -764,7 +788,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v22-371aeec85d06';
+const APP_VERSION = 'lang-study-v23-371aeec85d06';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -3906,6 +3930,94 @@ function renderSent(opts) {
   syncListenUI();
 }
 
+
+/* ===== 개선: 즐겨찾기 · 도감 페이징/단일 아코디언 · 도감 비교 퀴즈 ===== */
+const BANK_PAGE_SIZE = 20;
+const bankPage = {}; const vocabPage = {};
+function favKey() { return 'fluentia_favs_' + curLang; }
+function loadFavs() { try { const a = JSON.parse(localStorage.getItem(favKey()) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function saveFavs(a) { try { localStorage.setItem(favKey(), JSON.stringify(a)); } catch (e) {} }
+function isFav(key) { return loadFavs().some(f => f.key === key); }
+function toggleFav(item) {
+  const a = loadFavs(); const i = a.findIndex(f => f.key === item.key);
+  if (i >= 0) a.splice(i, 1); else a.unshift(item);
+  saveFavs(a); return i < 0;
+}
+function makeFavBtn(item) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'fav-btn';
+  const sync = () => { const on = isFav(item.key); b.textContent = on ? '⭐ 즐겨찾기 해제' : '☆ 즐겨찾기'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+  sync();
+  b.onclick = () => { toggleFav(item); sync(); renderIndex(); };
+  return b;
+}
+function favBadge(key) {
+  if (!isFav(key)) return null;
+  const s = document.createElement('span'); s.className = 'fav-badge'; s.textContent = '⭐ 즐겨찾기'; return s;
+}
+function makePager(page, pages, onGo) {
+  const nav = document.createElement('div'); nav.className = 'idx-pager';
+  const prev = document.createElement('button'); prev.type = 'button'; prev.className = 'btn'; prev.textContent = '← 이전'; prev.disabled = page <= 0;
+  prev.onclick = () => onGo(page - 1);
+  const info = document.createElement('span'); info.className = 'idx-pager-info'; info.textContent = `${page + 1} / ${pages}쪽 · 20개씩`;
+  const next = document.createElement('button'); next.type = 'button'; next.className = 'btn'; next.textContent = '다음 →'; next.disabled = page >= pages - 1;
+  next.onclick = () => onGo(page + 1);
+  nav.appendChild(prev); nav.appendChild(info); nav.appendChild(next);
+  return nav;
+}
+const BANK_QUIZ = {
+  en: [
+    { q: '“I have lived here since 2020.”와 뜻이 같은 것은?', choices: ['2020년부터 지금까지 살고 있다', '2020년에 살다가 이사했다', '2020년에 살 예정이다'], ans: 0, exp: 'have lived + since는 과거에 시작해 지금까지 이어지는 현재완료입니다.' },
+    { q: '“You must not smoke here.”와 “You don’t have to smoke here.”의 차이는?', choices: ['둘 다 금지', '앞은 금지, 뒤는 의무 없음', '앞은 의무 없음, 뒤는 금지'], ans: 1, exp: 'must not은 금지, don’t have to는 안 해도 된다는 뜻입니다.' },
+    { q: '“If I were rich, I would travel.”가 나타내는 것은?', choices: ['실제로 부자라 여행한다', '과거에 여행했다', '지금 부자가 아니라는 가정'], ans: 2, exp: 'If + were, would는 현재 사실과 반대되는 가정입니다.' },
+    { q: '“I stopped to smoke.”와 “I stopped smoking.”의 차이는?', choices: ['앞은 피우려고 멈춤, 뒤는 담배를 끊음', '둘 다 담배를 끊음', '앞은 담배를 끊음, 뒤는 피우려고 멈춤'], ans: 0, exp: 'stop to 동사는 목적, stop -ing는 하던 일을 중단한다는 뜻입니다.' },
+    { q: '“The report was written by Kim.”에서 주어 The report의 역할은?', choices: ['쓰는 사람', '쓰인 대상', '쓰는 도구'], ans: 1, exp: '수동태에서는 주어가 동작을 받는 대상입니다.' }
+  ],
+  jp: [
+    { q: '「雨が降るかもしれません」と「雨が降るはずです」の違いは？', choices: ['前者は可能性、後者は根拠のある予想', '両方とも確実', '前者は確実、後者は可能性'], ans: 0, exp: 'かもしれません은 가능성, はずです는 근거 있는 예상입니다.' },
+    { q: '「先生に褒められました」は何を表しますか？', choices: ['先生を褒めた', '先生に褒められた（受身）', '先生に褒めさせた'], ans: 1, exp: '〜に〜られました는 수동 표현입니다.' },
+    { q: '「行かなければならない」と「行かなくてもいい」の違いは？', choices: ['両方とも義務', '前者は義務、後者は不要', '前者は不要、後者は義務'], ans: 1, exp: 'なければなりません은 의무, なくてもいいです는 안 해도 된다는 뜻입니다.' },
+    { q: '「忙しいのに、彼は手伝ってくれました」の「のに」は？', choices: ['理由', '逆接（〜にもかかわらず）', '目的'], ans: 1, exp: 'のに는 예상과 반대되는 결과를 잇는 역접입니다.' },
+    { q: '「彼は日本語が話せます」と「彼は日本語を話します」の違いは？', choices: ['前者は能力、後者は行為', '両方とも能力', '前者は行為、後者は能力'], ans: 0, exp: '話せます는 가능형으로 능력을 나타냅니다.' }
+  ]
+};
+const bankQuizAnswers = {};
+function renderBankQuiz() {
+  const el = document.getElementById('bankQuizList');
+  if (!el) return;
+  el.innerHTML = '';
+  const head = document.createElement('p'); head.className = 'fav-head';
+  head.textContent = '📚 도감 비교 퀴즈 5문제 (헷갈리는 문법 비교)';
+  el.appendChild(head);
+  (BANK_QUIZ[curLang] || []).forEach((q, qi) => {
+    const card = document.createElement('div'); card.className = 'card quiz-card';
+    const num = document.createElement('div'); num.className = 'quiz-num'; num.textContent = `도감 Q${qi + 1}`;
+    const qt = document.createElement('p'); qt.className = 'quiz-q'; qt.textContent = q.q;
+    card.appendChild(num); card.appendChild(qt);
+    const wrap = document.createElement('div'); wrap.className = 'quiz-choices';
+    const chosen = bankQuizAnswers[curLang + qi];
+    q.choices.forEach((c, ci) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-choice'; b.textContent = c;
+      if (typeof chosen === 'number') {
+        b.disabled = true;
+        if (ci === q.ans) b.classList.add('correct');
+        else if (ci === chosen) b.classList.add('wrong');
+      } else {
+        b.onclick = () => { bankQuizAnswers[curLang + qi] = ci; renderBankQuiz(); };
+      }
+      wrap.appendChild(b);
+    });
+    card.appendChild(wrap);
+    if (typeof chosen === 'number') {
+      const exp = document.createElement('p');
+      exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
+      exp.textContent = (chosen === q.ans ? '⭕ 정답! ' : `❌ 오답 · 정답: ${q.choices[q.ans]} — `) + q.exp;
+      card.appendChild(exp);
+    }
+    el.appendChild(card);
+  });
+}
+
 function renderRecord() {
   const rev = document.getElementById('reviewList');
   const items = [];
@@ -3923,6 +4035,26 @@ function renderRecord() {
   });
   const wrongQuiz = loadWrongQuizIds(curLang);
   rev.innerHTML = '';
+  const todayLine = document.createElement('p');
+  todayLine.className = 'today-review-line';
+  todayLine.textContent = `오늘 복습 ${items.length + wrongQuiz.length}개`;
+  rev.appendChild(todayLine);
+  const favs = loadFavs();
+  if (favs.length) {
+    const fh = document.createElement('p'); fh.className = 'fav-head';
+    fh.textContent = `⭐ 즐겨찾기 ${favs.length}개`;
+    rev.appendChild(fh);
+    favs.forEach(f => {
+      const row = document.createElement('div'); row.className = 'review-item';
+      const left = document.createElement('div'); left.style.minWidth = '0';
+      const t = document.createElement('div'); t.style.cssText = 'font-size:16px;font-weight:700;line-height:1.65;'; t.textContent = '⭐ ' + f.title;
+      const sub = document.createElement('div'); sub.style.cssText = 'font-size:14.5px;color:var(--ink-muted);line-height:1.65;'; sub.textContent = f.sub || '';
+      left.appendChild(t); left.appendChild(sub); row.appendChild(left);
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fav-btn'; btn.textContent = '⭐ 해제';
+      btn.onclick = () => { toggleFav(f); renderRecord(); };
+      row.appendChild(btn); rev.appendChild(row);
+    });
+  }
   if (wrongQuiz.length) {
     const qrow = document.createElement('div');
     qrow.className = 'quiz-wrong-review';
@@ -4388,6 +4520,7 @@ function renderGrammarBank(q) {
         if (open) delete bankSearchCollapsedGroups[gk];
         else bankSearchCollapsedGroups[gk] = true;
       } else if (open) {
+        Object.keys(bankGroupOpen).forEach(k => delete bankGroupOpen[k]);
         bankGroupOpen[gk] = true;
       } else {
         delete bankGroupOpen[gk];
@@ -4396,9 +4529,14 @@ function renderGrammarBank(q) {
       caret.textContent = open ? '▼' : '▶';
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       updateIndexToggleAll([], null, searching);
+      if (open && !searching) renderIndex();
     };
 
-    items.forEach(item => {
+    const gPageKey = curLang + '-' + group;
+    const gPages = searching ? 1 : Math.max(1, Math.ceil(items.length / BANK_PAGE_SIZE));
+    let gPage = Math.min(bankPage[gPageKey] || 0, gPages - 1); bankPage[gPageKey] = gPage;
+    const pageItems = searching ? items : items.slice(gPage * BANK_PAGE_SIZE, gPage * BANK_PAGE_SIZE + BANK_PAGE_SIZE);
+    pageItems.forEach(item => {
       const ik = curLang + '-bank-' + item.t;
       const itemExpanded = bankItemExpanded(ik, searching);
       const wrap = document.createElement('div');
@@ -4421,6 +4559,7 @@ function renderGrammarBank(q) {
         lv.textContent = bankLevelLabel(bankLangKey(), item.level);
         tTitle.appendChild(lv);
       }
+      const fb = favBadge(ik); if (fb) tTitle.appendChild(fb);
       main.appendChild(tTitle);
       if (item.desc) {
         const sub = document.createElement('span');
@@ -4433,6 +4572,7 @@ function renderGrammarBank(q) {
 
       const detail = document.createElement('div');
       detail.className = 'idx-detail' + (itemExpanded ? '' : ' hidden');
+      detail.appendChild(makeFavBtn({ key: ik, type: 'grammar', title: item.t, sub: item.desc || '' }));
       const parts = indexGrammarParts(item);
       if (parts.explain.length) {
         const ul = document.createElement('ul');
@@ -4468,6 +4608,7 @@ function renderGrammarBank(q) {
           if (open) delete bankSearchClosedItems[ik];
           else bankSearchClosedItems[ik] = true;
         } else if (open) {
+          Object.keys(bankItemOpen).forEach(k => delete bankItemOpen[k]);
           bankItemOpen[ik] = true;
         } else {
           delete bankItemOpen[ik];
@@ -4475,11 +4616,13 @@ function renderGrammarBank(q) {
         detail.classList.toggle('hidden', !open);
         ic.textContent = open ? '▼' : '▶';
         row.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && !searching) renderIndex();
       };
       wrap.appendChild(row);
       wrap.appendChild(detail);
       body.appendChild(wrap);
     });
+    if (!searching && gPages > 1) body.appendChild(makePager(gPage, gPages, np => { bankPage[gPageKey] = np; renderIndex(); }));
 
     sec.appendChild(head);
     sec.appendChild(body);
@@ -4569,7 +4712,11 @@ function renderVocabBank(q) {
 
     let bodyBuilt = false;
     const buildItems = () => {
-      items.forEach(item => {
+      const vPageKey = curLang + '-' + group;
+      const vPages = searching ? 1 : Math.max(1, Math.ceil(items.length / BANK_PAGE_SIZE));
+      let vPage = Math.min(vocabPage[vPageKey] || 0, vPages - 1); vocabPage[vPageKey] = vPage;
+      const pageItems = searching ? items : items.slice(vPage * BANK_PAGE_SIZE, vPage * BANK_PAGE_SIZE + BANK_PAGE_SIZE);
+      pageItems.forEach(item => {
         const ik = curLang + '-vocab-' + item.level + '-' + item.w;
         const itemExpanded = vocabItemExpanded(ik, searching);
         const wrap = document.createElement('div');
@@ -4598,6 +4745,7 @@ function renderVocabBank(q) {
           lv.textContent = bankLevelLabel(bankLangKey(), item.level);
           tTitle.appendChild(lv);
         }
+        const fb = favBadge(ik); if (fb) tTitle.appendChild(fb);
         main.appendChild(tTitle);
         if (item.m) {
           const sub = document.createElement('span');
@@ -4610,6 +4758,7 @@ function renderVocabBank(q) {
 
         const detail = document.createElement('div');
         detail.className = 'idx-detail' + (itemExpanded ? '' : ' hidden');
+        detail.appendChild(makeFavBtn({ key: ik, type: 'vocab', title: item.w, sub: item.m || '' }));
         const mean = document.createElement('p');
         mean.className = 'idx-word-mean';
         mean.textContent = item.r ? `${item.r} — ${item.m}` : item.m;
@@ -4645,6 +4794,7 @@ function renderVocabBank(q) {
             if (open) delete vocabSearchClosedItems[ik];
             else vocabSearchClosedItems[ik] = true;
           } else if (open) {
+            Object.keys(vocabItemOpen).forEach(k => delete vocabItemOpen[k]);
             vocabItemOpen[ik] = true;
           } else {
             delete vocabItemOpen[ik];
@@ -4652,11 +4802,13 @@ function renderVocabBank(q) {
           detail.classList.toggle('hidden', !open);
           ic.textContent = open ? '▼' : '▶';
           row.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open && !searching) renderIndex();
         };
         wrap.appendChild(row);
         wrap.appendChild(detail);
         body.appendChild(wrap);
       });
+      if (!searching && vPages > 1) body.appendChild(makePager(vPage, vPages, np => { vocabPage[vPageKey] = np; renderIndex(); }));
       bodyBuilt = true;
     };
     if (expanded) buildItems();
@@ -4667,6 +4819,7 @@ function renderVocabBank(q) {
         if (open) delete vocabSearchCollapsedGroups[gk];
         else vocabSearchCollapsedGroups[gk] = true;
       } else if (open) {
+        Object.keys(vocabGroupOpen).forEach(k => delete vocabGroupOpen[k]);
         vocabGroupOpen[gk] = true;
       } else {
         delete vocabGroupOpen[gk];
@@ -5186,6 +5339,7 @@ function renderQuiz() {
   });
   document.getElementById('quizScore').textContent = `맞힌 개수 ${correct} / ${st.ids.length}`;
   updateQuizRetryBar();
+  renderBankQuiz();
 }
 
 function answerQuiz(qid, origIdx) {
