@@ -664,6 +664,7 @@
     <button type="button" class="day-latest-btn hidden" id="dayLatestBtn" title="최신 Day로 이동">최신</button>
   </div>
 
+
   <div class="tabs">
     <button class="tab-btn" data-tab="words">🔤 단어</button>
     <button class="tab-btn active" data-tab="study">📘 문법</button>
@@ -823,7 +824,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v25-8ae9bbdcd53a';
+const APP_VERSION = 'lang-study-v26-one-tap-update';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -5232,8 +5233,18 @@ function checkForUpdate(force) {
           return;
         }
         if (serverVersion !== APP_VERSION) {
+          lastServerVersion = serverVersion;
+          let once = '';
+          try { once = sessionStorage.getItem('fluentia_update_once') || ''; } catch (e) {}
+          if (once && once !== 'done') {
+            // 한 번 눌렀는데 아직 구버전이면 다시 누르지 않아도 자동으로 한 번 더 적용한다.
+            try { sessionStorage.setItem('fluentia_update_once', 'done'); } catch (e) {}
+            applyUpdateNow();
+            return;
+          }
           showUpdateBanner();
         } else {
+          try { sessionStorage.removeItem('fluentia_update_once'); } catch (e) {}
           swUpdatePending = false;
         }
       })
@@ -5244,36 +5255,73 @@ function checkForUpdate(force) {
       });
   } catch (e) {}
 }
+let lastServerVersion = '';
+let updateApplying = false;
 function applyUpdateNow() {
+  if (updateApplying) return;
+  updateApplying = true;
+  const btn = document.getElementById('updateBannerBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '업데이트 중…'; }
+  try { sessionStorage.setItem('fluentia_update_once', lastServerVersion || 'pending'); } catch (e) {}
+  let reloaded = false;
   function reloadFresh() {
+    if (reloaded) return;
+    reloaded = true;
     try {
       const u = new URL(location.href);
       u.searchParams.set('v', String(Date.now()));
       location.replace(u.toString());
-    } catch (e) {
-      location.reload();
-    }
+    } catch (e) { location.reload(); }
   }
-  const jobs = [];
-  try {
-    if (window.caches && typeof caches.keys === 'function') {
-      jobs.push(caches.keys().then(function (keys) {
-        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-      }).catch(function () {}));
+  // 새 서비스워커가 실제로 활성화(controllerchange)된 뒤에만 새로고침한다.
+  // 활성화 전에 새로고침하면 옛 워커가 다시 잡아 두 번 눌러야 했다.
+  let controllerChanged = false;
+  if (navigator.serviceWorker) {
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      controllerChanged = true;
+      clearCachesThenReload();
+    });
+  }
+  function clearCachesThenReload() {
+    const jobs = [];
+    try {
+      if (window.caches && typeof caches.keys === 'function') {
+        jobs.push(caches.keys().then(function (keys) {
+          return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        }).catch(function () {}));
+      }
+    } catch (e) {}
+    Promise.all(jobs).then(reloadFresh, reloadFresh);
+  }
+  function activateWaiting(reg) {
+    const worker = reg && (reg.waiting || reg.installing);
+    if (!worker) return false;
+    if (worker.state === 'installed') {
+      worker.postMessage({ type: 'SKIP_WAITING' });
+      return true;
     }
-  } catch (e) {}
+    worker.addEventListener('statechange', function () {
+      if (worker.state === 'installed') worker.postMessage({ type: 'SKIP_WAITING' });
+    });
+    return true;
+  }
+  const swJobs = [];
   try {
     if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
-      jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+      swJobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
         return Promise.all(regs.map(function (reg) {
-          return reg.update().catch(function () {});
+          activateWaiting(reg);
+          return reg.update().then(function () { activateWaiting(reg); }).catch(function () {});
         }));
       }).catch(function () {}));
     }
   } catch (e) {}
-  const done = Promise.all(jobs).catch(function () {});
-  const timeout = new Promise(function (resolve) { setTimeout(resolve, 1200); });
-  Promise.race([done, timeout]).then(reloadFresh, reloadFresh);
+  // 새 워커가 없거나 이미 최신이면 곧바로 캐시 교체 후 새로고침.
+  // 워커 교체 중이면 controllerchange를 기다리되, 4초 넘으면 강제 새로고침.
+  Promise.all(swJobs).then(function () {
+    setTimeout(function () { if (!controllerChanged) clearCachesThenReload(); }, 600);
+  });
+  setTimeout(reloadFresh, 4000);
 }
 function onServiceWorkerUpdate() {
   // 새 sw.js 가 대기·활성화됨 → version.json 으로 실제 새 버전인지 확인한다(이미 최신 HTML 이면 배너를 띄우지 않음).
