@@ -3703,6 +3703,47 @@ function idxNorm(s) {
   return indexPlain(s).toLowerCase().replace(/[〜~～\s]/g, '');
 }
 
+/* ===== Fluentia 뱅크 연동 (통합·EN·JP 공통 JSON) =====
+ * docs/fluentia_en_banks.json / docs/fluentia_jp_banks.json 을 fetch해
+ * GRAMMAR_BANK[lang]을 레벨별 그룹으로 교체하고, vocabBank는 BANK_VOCAB[lang]에 둔다.
+ * JSON이 비어 있거나 로드 실패 시 내장 GRAMMAR_BANK를 그대로 쓴다(검수 전 배포 안전).
+ * 스키마: {"grammarBank":[{t,level,desc,detail[]}], "vocabBank":[{w,r,m,ex,level}]}
+ */
+const BANK_VOCAB = { en: [], jp: [] };
+const BANK_LEVEL_ORDER = { en: ['A2','B1','B2','C1'], jp: ['N5','N4','N3','N2','N1'] };
+function bankJsonUrl(lang) {
+  const p = location.pathname;
+  const base = (/\/(en|jp)\//.test(p)) ? '../' : './';
+  return base + 'fluentia_' + lang + '_banks.json';
+}
+function groupBankByLevel(lang, items) {
+  const order = BANK_LEVEL_ORDER[lang] || [];
+  const groups = [];
+  order.forEach(lv => {
+    const its = items.filter(it => it.level === lv);
+    if (its.length) groups.push({ group: lv + ' 문법', items: its });
+  });
+  const rest = items.filter(it => order.indexOf(it.level) < 0);
+  if (rest.length) groups.push({ group: '기타 문법', items: rest });
+  return groups;
+}
+function loadFluentiaBanks() {
+  ['en','jp'].forEach(lang => {
+    fetch(bankJsonUrl(lang), { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!data) return;
+        if (Array.isArray(data.vocabBank)) BANK_VOCAB[lang] = data.vocabBank;
+        if (Array.isArray(data.grammarBank) && data.grammarBank.length && typeof GRAMMAR_BANK !== 'undefined') {
+          GRAMMAR_BANK[lang] = groupBankByLevel(lang, data.grammarBank);
+          if (typeof curLang !== 'undefined' && curLang === lang && typeof idxSub !== 'undefined' && idxSub === 'bank' && typeof renderIndex === 'function') renderIndex();
+        }
+      })
+      .catch(() => {});
+  });
+}
+loadFluentiaBanks();
+
 function bankGroups() {
   return (typeof GRAMMAR_BANK !== 'undefined' && GRAMMAR_BANK[curLang]) || [];
 }
