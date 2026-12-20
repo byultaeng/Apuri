@@ -422,6 +422,40 @@
   .idx-word-ex { margin: 0 0 10px; font-size: 13px; color: var(--ink-muted); }
   .idx-tts-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .idx-tts-row .btn { padding: 8px 12px; font-size: 12.5px; min-height: 40px; }
+  /* 전체목록 서브탭 · 필수 문법 도감 */
+  .idx-subtabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--surface-sub); padding: 4px; border-radius: 14px; margin-bottom: 10px;
+  }
+  .idx-subtab {
+    border: 0; background: transparent; color: var(--ink-muted);
+    min-height: 44px; padding: 6px 8px; border-radius: 10px;
+    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    white-space: nowrap; letter-spacing: -0.2px;
+  }
+  .idx-subtab.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .jp-mode .idx-subtab.active { color: var(--jp); }
+  .idx-subtab:active { opacity: 0.75; }
+  .idx-subtab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+  .jp-mode .idx-subtab:focus-visible { box-shadow: 0 0 0 2px var(--jp-soft); }
+  .idx-level {
+    margin-left: 6px; padding: 1px 7px; border-radius: 999px; vertical-align: 1px;
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+  .jp-mode .idx-level { background: var(--jp-soft); color: var(--jp); }
+  .idx-cross-hint {
+    width: 100%; min-height: 44px; margin-top: 10px; padding: 11px 13px;
+    border: 1.5px dashed var(--line); border-radius: 12px; background: var(--surface);
+    color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 700;
+    text-align: left; cursor: pointer; line-height: 1.45;
+  }
+  .idx-cross-hint:active { background: var(--surface-sub); }
+  .idx-cross-hint:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .jp-mode .idx-cross-hint:focus-visible { border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+  .idx-cross-hint .idx-cross-go { color: var(--accent-ink); font-weight: 800; }
+  .jp-mode .idx-cross-hint .idx-cross-go { color: var(--jp); }
   /* 단어 탭: 전체(단어만 목록) · 상세(카드) */
   .word-layout { display: block; }
   .word-list-pane { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -682,25 +716,30 @@
 
   <!-- TAB 5: ALL INDEX (목차 · 즉시 설명) -->
   <section id="tab-index" class="hidden">
+    <div class="idx-subtabs" role="tablist" aria-label="전체목록 보기 방식">
+      <button type="button" class="idx-subtab active" data-idxsub="days" role="tab" aria-selected="true">📅 Day별 목록</button>
+      <button type="button" class="idx-subtab" data-idxsub="bank" role="tab" aria-selected="false">📚 필수 문법 도감</button>
+    </div>
     <div class="idx-tools">
       <div class="filter-row" id="indexFilterRow">
         <button class="filter-btn active" type="button" data-ifilter="all">전체</button>
         <button class="filter-btn" type="button" data-ifilter="grammar">문법만</button>
         <button class="filter-btn" type="button" data-ifilter="words">단어만</button>
       </div>
-      <input class="idx-search" id="indexSearch" type="search" placeholder="단어·문법·뜻 검색..." autocomplete="off" aria-label="단어·문법·뜻 검색">
+      <input class="idx-search" id="indexSearch" type="search" placeholder="Day 문법·단어·뜻 검색..." autocomplete="off" aria-label="Day 문법·단어·뜻 검색">
     </div>
     <div class="idx-summary-row">
       <p class="idx-summary" id="indexSummary"></p>
       <button class="idx-toggle-all hidden" id="indexToggleAllBtn" type="button">모두 펼치기</button>
     </div>
     <div id="indexList"></div>
+    <div id="grammarBankList" class="hidden"></div>
   </section>
 </div>
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v18-402ddc4453af';
+const APP_VERSION = 'lang-study-v19-a6d30d4f9004';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -1778,6 +1817,984 @@ DATA.jp.quizPool = [
   { id: "jpq25", q: "工事（　）、騒音が発生しています。", choices: ["につれて", "に伴って", "とともに", "にしたがって"], ans: 1, exp: "명사 + に伴って = ~에 수반되어(공식적·문어적). 공사에 수반된 소음은 に伴って가 가장 자연스러워요." }
 ];
 
+/* ---- 📚 필수 문법 도감 (전체목록 · 서브탭) ----
+ * t: 문법명 / level: 급수·수준 / desc: 한국어 뜻 한 줄 요약 / detail: 접속·구조, 헷갈리는 포인트, 기본 예문 2개
+ */
+const GRAMMAR_BANK = {
+  en: [
+    {
+      group: '시제·완료',
+      items: [
+        {
+          t: '현재완료 (have + p.p.)',
+          level: '핵심',
+          desc: '"~해 봤다 / ~했다 / 계속 ~하고 있다" (경험·완료·계속·결과)',
+          detail: [
+            '<strong>형태</strong>: 주어 + have/has + 과거분사(p.p.) (3인칭 단수는 has)',
+            '<strong>쓰임 1 (경험)</strong>: "~해 본 적이 있다" (I have been to Japan.)',
+            '<strong>쓰임 2 (완료)</strong>: "방금 ~했다" (I have just finished the report.)',
+            '<strong>쓰임 3 (계속)</strong>: "계속 ~해 오고 있다" (We have worked together for five years.)',
+            '<strong>쓰임 4 (결과)</strong>: 지금 눈앞에 남은 결과 (I have lost my key — I can\'t get in.)',
+            '<strong>헷갈리는 포인트</strong>: 정해진 과거 시점(yesterday, last week, in 2020)과는 함께 쓰지 않아요. 그럴 땐 과거시제로! (× I have seen him yesterday → O I saw him yesterday)',
+            '<strong>기본 예문</strong>: I have already sent the file. (난 이미 파일을 보냈어.) / She has lived in Cheonan for three years. (그녀는 천안에서 3년째 살고 있어.)'
+          ]
+        },
+        {
+          t: '현재완료 vs 과거시제 (since / for / ago)',
+          level: '핵심',
+          desc: '과거 시점이 정해지면 과거시제, 지금과 이어지면 현재완료',
+          detail: [
+            '<strong>구조</strong>: 현재완료 = have/has + p.p. / 과거시제 = 동사 과거형',
+            '<strong>현재완료 시간 표현</strong>: since + 시작 시점, for + 기간, so far, recently, already, yet, ever, never',
+            '<strong>과거시제 시간 표현</strong>: yesterday, last night, ~ ago, in 2020, when + 과거',
+            '<strong>기준</strong>: 과거의 어느 한 시점이 콕 집히면 과거시제, 그 일이 지금과 이어지거나 결과가 남아 있으면 현재완료예요.',
+            '<strong>헷갈리는 포인트</strong>: since 뒤에는 시작 시점(과거), for 뒤에는 기간이 와요. "3년 전에 만났다"는 met three years ago(과거), "3년째 알고 지낸다"는 have known for three years(현재완료)예요.',
+            '<strong>기본 예문</strong>: We met in 2020. (우리는 2020년에 만났다.) / We have known each other since 2020. (우리는 2020년부터 알고 지냈다.)'
+          ]
+        },
+        {
+          t: '현재완료 진행형 (have been -ing)',
+          level: '핵심',
+          desc: '"계속 ~해 오고 있다" (과거부터 지금까지 이어지는 동작)',
+          detail: [
+            '<strong>형태</strong>: 주어 + have/has been + 동사-ing',
+            '<strong>뜻</strong>: 과거에 시작한 동작이 지금까지 끊기지 않고 이어지고 있음을 강조해요.',
+            '<strong>현재완료와 차이</strong>: have p.p.는 결과·완료 중심(I have read the book. = 다 읽었다), have been -ing는 동작이 계속되는 중(I have been reading the book. = 읽고 있는 중이다)이에요.',
+            '<strong>헷갈리는 포인트</strong>: 상태 동사(know, live, have)는 보통 진행형으로 쓰지 않아요. (× I have been knowing him → O I have known him)',
+            '<strong>기본 예문</strong>: I have been waiting for the reply since morning. (아침부터 답장을 기다리고 있어.) / She has been working at the plant for four years. (그녀는 4년째 공장에서 일하고 있어.)'
+          ]
+        },
+        {
+          t: '과거완료 (had + p.p.)',
+          level: '심화',
+          desc: '"그때 이미 ~했었다" (과거보다 더 앞선 일·과거의 과거)',
+          detail: [
+            '<strong>형태</strong>: 주어 + had + 과거분사(p.p.) (모든 주어에 had)',
+            '<strong>뜻</strong>: 과거의 어느 시점보다 먼저 일어난 일을 말해요. "과거의 과거"예요.',
+            '<strong>자주 쓰는 틀</strong>: by the time + 과거, had already p.p. / before, after, when과 함께 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: 일어난 순서대로 쓰면 과거시제 두 개로 충분해요. (I arrived, and the meeting started.) 순서를 뒤집어 말할 때만 과거완료가 필요해요. (When I arrived, the meeting had already started.)',
+            '<strong>기본 예문</strong>: By the time I got there, the line had stopped. (내가 도착했을 때 라인은 이미 멈춰 있었다.) / I realized I had left my ID at home. (나는 신분증을 집에 두고 온 걸 깨달았다.)'
+          ]
+        },
+        {
+          t: '미래진행·미래완료 (will be -ing / will have p.p.)',
+          level: '심화',
+          desc: '"~하고 있을 것이다 / ~을 끝냈을 것이다" (미래의 진행·완료)',
+          detail: [
+            '<strong>구조 (미래진행)</strong>: will be + 동사-ing = 미래의 특정 시점에 ~하고 있는 중 (This time tomorrow, I will be working.)',
+            '<strong>구조 (미래완료)</strong>: will have + p.p. = 미래의 특정 시점까지 ~을 끝냈을 것 (By Friday, we will have shipped it.)',
+            '<strong>쓰임</strong>: 일정·납기 예측에 자주 써요. by + 시점이면 완료 기준, at + 시점이면 그때 하는 중이에요.',
+            '<strong>헷갈리는 포인트</strong>: by + 시점이 오면 will have p.p., at + 시점이 오면 will be -ing예요. (× By Friday, I will be finish → O By Friday, I will have finished)',
+            '<strong>기본 예문</strong>: This time tomorrow, I will be driving to Seoul. (내일 이맘때 나는 서울로 운전하고 있을 거야.) / By next month, we will have finished the inspection. (다음 달이면 우리는 검사를 끝냈을 거야.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '가정법',
+      items: [
+        {
+          t: '가정법 과거 (If + 과거형, would + 동사원형)',
+          level: '핵심',
+          desc: '"~라면 ~할 텐데" (현재 사실과 반대인 상상)',
+          detail: [
+            '<strong>형태</strong>: If + 주어 + 과거형, 주어 + would/could + 동사원형',
+            '<strong>뜻</strong>: 지금 사실과 반대되는 상황을 가정해요. 과거형을 쓰지만 뜻은 현재예요.',
+            '<strong>be동사</strong>: 가정법에서는 주어와 상관없이 were를 써요. (If I were you …)',
+            '<strong>헷갈리는 포인트</strong>: if절에는 would를 쓰지 않아요. would는 주절에만! (× If I would have time → O If I had time)',
+            '<strong>기본 예문</strong>: If I had more time, I would take the training. (시간이 더 있다면 그 교육을 들을 텐데.) / If I were you, I would ask the manager first. (내가 너라면 팀장님께 먼저 물어볼 거야.)'
+          ]
+        },
+        {
+          t: '가정법 과거완료 (If + had p.p., would have p.p.)',
+          level: '심화',
+          desc: '"~했더라면 ~했을 텐데" (과거 사실과 반대인 상상·후회)',
+          detail: [
+            '<strong>형태</strong>: If + 주어 + had p.p., 주어 + would/could have + p.p.',
+            '<strong>뜻</strong>: 지난 일이 그렇게 되지 않았다는 걸 전제로, 다른 결과를 상상해요.',
+            '<strong>줄임</strong>: I would have = I\'d have, had not = hadn\'t',
+            '<strong>헷갈리는 포인트</strong>: 가정법 과거(현재 반대)와 섞지 마세요. 지난 일의 후회면 if절에 had p.p., 주절에 would have p.p.예요. (If I had checked it, I would have caught the error.)',
+            '<strong>기본 예문</strong>: If I had known the deadline, I would have finished earlier. (마감을 알았더라면 더 일찍 끝냈을 텐데.) / She would have passed if she had practiced more. (그녀가 더 연습했더라면 합격했을 거야.)'
+          ]
+        },
+        {
+          t: 'I wish + 가정법',
+          level: '핵심',
+          desc: '"~라면 좋겠다 / ~했으면 좋았을 텐데" (이루기 어려운 소망·후회)',
+          detail: [
+            '<strong>형태 1 (현재 소망)</strong>: I wish + 주어 + 과거형 (지금 사실과 반대) — I wish I had more free time.',
+            '<strong>형태 2 (과거 후회)</strong>: I wish + 주어 + had p.p. (지난 일에 대한 후회) — I wish I had taken that job.',
+            '<strong>다른 표현</strong>: I wish I could + 동사원형(~할 수 있다면 좋겠다)도 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: I hope는 실제로 가능성이 있는 바람(~하면 좋겠다), I wish는 사실과 반대라 거의 이뤄지지 않는 소망이에요. I hope 뒤에는 현재시제를 그대로 써요.',
+            '<strong>기본 예문</strong>: I wish I knew his phone number. (그의 전화번호를 안다면 좋겠다.) / I wish I had checked the label earlier. (라벨을 더 일찍 확인했더라면 좋았을 텐데.)'
+          ]
+        },
+        {
+          t: 'as if / as though + 가정법',
+          level: '심화',
+          desc: '"마치 ~인 것처럼" (사실과 다른 비유·추측)',
+          detail: [
+            '<strong>형태</strong>: as if / as though + 주어 + 과거형(현재 사실 반대) / had p.p.(과거 사실 반대)',
+            '<strong>뜻</strong>: 실제로는 아니지만 그런 것처럼 보이거나 말할 때 써요.',
+            '<strong>현실성</strong>: 실제로 그럴 가능성이 높으면 직설법(현재시제)도 써요. (It looks as if it is going to rain.)',
+            '<strong>헷갈리는 포인트</strong>: 주어가 1인칭이어도 be동사는 were를 쓰는 경우가 많아요. (He talks as if he were the boss.)',
+            '<strong>기본 예문</strong>: He talks as if he had seen the whole process. (그는 마치 전 과정을 다 본 것처럼 말해.) / She looked as if she were about to cry. (그녀는 마치 울기 직전인 것처럼 보였어.)'
+          ]
+        },
+        {
+          t: 'It\'s (high) time + 주어 + 과거형',
+          level: '심화',
+          desc: '"이제 ~할 때다" (아직 안 한 일에 대한 재촉)',
+          detail: [
+            '<strong>형태</strong>: It\'s (about/high) time + 주어 + 과거형',
+            '<strong>뜻</strong>: 해야 할 시점이 이미 지났거나 막 됐다는 뜻이에요. 과거형을 쓰지만 뜻은 현재·미래예요.',
+            '<strong>to부정사와 차이</strong>: It\'s time to go.는 단순히 "갈 시간이다", It\'s time we went.는 "이제 우리 가야 할 때다"라는 재촉이에요.',
+            '<strong>헷갈리는 포인트</strong>: for + 사람을 쓰려면 It\'s time for us to go.처럼 to부정사로 써요. (× It\'s time for us went)',
+            '<strong>기본 예문</strong>: It\'s time we started the inspection. (이제 검사를 시작할 때야.) / It\'s high time you told the truth. (이제는 사실대로 말할 때야.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '조동사·추측',
+      items: [
+        {
+          t: 'must have + p.p.',
+          level: '핵심',
+          desc: '"~했음이 틀림없다" (과거 일에 대한 강한 확신)',
+          detail: [
+            '<strong>형태</strong>: 주어 + must have + 과거분사(p.p.)',
+            '<strong>뜻</strong>: 지난 일에 대해 확실한 근거를 가지고 "그랬을 게 분명하다"라고 말해요.',
+            '<strong>부정형</strong>: "~했을 리 없다"는 must not have p.p.보다 can\'t have p.p.를 훨씬 많이 써요.',
+            '<strong>헷갈리는 포인트</strong>: must have p.p.(과거 추측)와 had to(과거의 의무, ~해야 했다)를 구별하세요. (He must have missed it. = 놓쳤음이 틀림없다 / He had to miss it. = 어쩔 수 없이 놓쳐야 했다)',
+            '<strong>기본 예문</strong>: The tray must have slipped during packing. (포장 중에 트레이가 미끄러졌음이 틀림없어.) / You must have been tired after the night shift. (야간 근무 후에는 많이 피곤했을 거야.)'
+          ]
+        },
+        {
+          t: 'can\'t / couldn\'t have + p.p.',
+          level: '핵심',
+          desc: '"~했을 리 없다" (과거 일에 대한 강한 부정 추측)',
+          detail: [
+            '<strong>형태</strong>: 주어 + can\'t / couldn\'t have + 과거분사(p.p.)',
+            '<strong>뜻</strong>: 근거를 바탕으로 "그랬을 가능성이 전혀 없다"라고 할 때 써요.',
+            '<strong>차이</strong>: can\'t have p.p.는 지금 확신이 강하고, couldn\'t have p.p.는 조금 더 완곡하거나 가정적인 느낌이에요.',
+            '<strong>헷갈리는 포인트</strong>: must have p.p.(틀림없다)의 반대는 must not이 아니라 can\'t/couldn\'t예요. (There\'s no way — it can\'t have happened.)',
+            '<strong>기본 예문</strong>: He can\'t have sent the file — it\'s still in the outbox. (그는 파일을 보냈을 리 없어 — 아직 보낼 편지함에 있어.) / She couldn\'t have known the result yet. (그녀가 아직 결과를 알 리 없어.)'
+          ]
+        },
+        {
+          t: 'should have + p.p. / shouldn\'t have + p.p.',
+          level: '핵심',
+          desc: '"~했어야 했는데 / ~하지 말았어야 했는데" (지난 일에 대한 후회·아쉬움)',
+          detail: [
+            '<strong>형태</strong>: 주어 + should (not) have + 과거분사(p.p.)',
+            '<strong>뜻</strong>: 하지 않은 일을 두고 "했어야 했다", 한 일을 두고 "안 했어야 했다"라고 후회할 때 써요.',
+            '<strong>should와 차이</strong>: should + 동사원형은 지금 할 일에 대한 조언, should have p.p.는 이미 지나간 일에 대한 후회예요.',
+            '<strong>헷갈리는 포인트</strong>: should have p.p.는 후회 외에 "~했겠지"라는 추측도 돼요. (He should have arrived by now. = 지금쯤 도착했을 텐데) 문맥으로 판단해요.',
+            '<strong>기본 예문</strong>: I should have checked the settings before starting. (시작하기 전에 설정을 확인했어야 했는데.) / You shouldn\'t have waited for me. (나를 기다리지 말았어야 했는데.)'
+          ]
+        },
+        {
+          t: 'could have + p.p.',
+          level: '심화',
+          desc: '"~할 수도 있었는데" (하지 않은 가능성에 대한 아쉬움)',
+          detail: [
+            '<strong>형태</strong>: 주어 + could (not) have + 과거분사(p.p.)',
+            '<strong>뜻 1 (아쉬움)</strong>: ~할 수 있었는데 안 했다 (I could have finished it yesterday.)',
+            '<strong>뜻 2 (추측)</strong>: ~했을 수도 있다 (He could have taken the earlier train.)',
+            '<strong>헷갈리는 포인트</strong>: "간신히 ~했다"는 was able to, "~할 수 있었는데 (안 했다)"는 could have p.p.예요. (× I could finish it yesterday → O I was able to finish it yesterday)',
+            '<strong>기본 예문</strong>: We could have saved time by checking first. (먼저 확인했으면 시간을 아낄 수 있었는데.) / They could have missed the notice. (그들이 공지를 못 봤을 수도 있어.)'
+          ]
+        },
+        {
+          t: 'needn\'t have + p.p. vs didn\'t need to',
+          level: '심화',
+          desc: '"~할 필요 없었는데 해 버렸다" vs "~할 필요가 없어서 안 했다"',
+          detail: [
+            '<strong>형태 1 (needn\'t have + p.p.)</strong>: 할 필요가 없었는데 해 버렸다는 뜻 (You needn\'t have waited. = 기다리지 않아도 됐는데)',
+            '<strong>형태 2 (didn\'t need to + 동사원형)</strong>: 할 필요가 없어서 하지 않았다는 뜻 (I didn\'t need to buy one. = 살 필요가 없어서 안 샀다)',
+            '<strong>미국식</strong>: 미국 영어에서는 needn\'t 대신 don\'t need to / didn\'t need to가 흔해요.',
+            '<strong>헷갈리는 포인트</strong>: needn\'t have p.p.는 이미 한 일, didn\'t need to는 안 한 일이에요. 뜻이 정반대이니 결과를 보고 골라요.',
+            '<strong>기본 예문</strong>: You needn\'t have printed the extra copies. (여분을 인쇄하지 않아도 됐는데.) / I didn\'t need to print them because they were online. (온라인에 있어서 인쇄할 필요가 없었어.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '접속사·분사구문',
+      items: [
+        {
+          t: 'although / though vs despite / in spite of',
+          level: '핵심',
+          desc: '"~에도 불구하고" — 뒤에 절이면 although, 명사·-ing면 despite',
+          detail: [
+            '<strong>접속사</strong>: although / though / even though + 주어 + 동사 (절)',
+            '<strong>전치사</strong>: despite / in spite of + 명사 / 동명사(-ing)',
+            '<strong>구어</strong>: though는 문장 끝에 "그래도"로도 자주 쓰여요. (It was late. I went anyway, though.)',
+            '<strong>헷갈리는 포인트</strong>: despite 뒤에 동사가 오면 반드시 -ing로! (× despite it rained → O despite the rain / despite raining)',
+            '<strong>기본 예문</strong>: Although the line was busy, we met the deadline. (라인이 바빴지만 우리는 마감을 맞췄다.) / Despite the busy line, we met the deadline. (바쁜 라인에도 불구하고 우리는 마감을 맞췄다.)'
+          ]
+        },
+        {
+          t: 'because vs because of / due to',
+          level: '핵심',
+          desc: '"~때문에" — 뒤에 절이면 because, 명사면 because of / due to',
+          detail: [
+            '<strong>접속사</strong>: because + 주어 + 동사 (절)',
+            '<strong>전치사구</strong>: because of / due to / owing to + 명사 / 동명사',
+            '<strong>due to vs because of</strong>: due to는 "~에 기인한"이라는 격식 있는 느낌으로 보고서·공식 문서에 자주 쓰여요.',
+            '<strong>헷갈리는 포인트</strong>: because of 뒤에 동사가 오면 -ing로 바꿔요. (× because of it rained → O because of the rain / because of raining)',
+            '<strong>기본 예문</strong>: The label was rejected because the color was off. (색이 맞지 않아서 라벨이 반려됐다.) / The label was rejected because of the wrong color. (잘못된 색 때문에 라벨이 반려됐다.)'
+          ]
+        },
+        {
+          t: '분사구문 기본 (-ing / p.p.)',
+          level: '핵심',
+          desc: '"~하면서 / ~되어서" — 접속사+주어를 줄여 만든 구문',
+          detail: [
+            '<strong>능동</strong>: 주어가 직접 하는 동작 → 현재분사(-ing)로 시작 (Walking to work, I met him.)',
+            '<strong>수동</strong>: 주어가 당하는 동작 → 과거분사(p.p.)로 시작 (Written in English, the manual is easy to follow.)',
+            '<strong>만드는 법</strong>: 접속사와 같은 주어를 지우고, 동사를 -ing(수동이면 p.p.)로 바꿔요. (Because I was tired, I went home. → Being tired, I went home.)',
+            '<strong>헷갈리는 포인트</strong>: 분사구문의 주어는 반드시 뒤 문장의 주어와 같아야 해요. 다르면 문장이 어색하거나 틀려요. (× Walking to work, the bus came → 주어가 다름)',
+            '<strong>기본 예문</strong>: Checking the settings first, we started the machine. (먼저 설정을 확인한 뒤 우리는 기계를 시동했다.) / Surprised by the result, she called the supervisor. (결과에 놀라서 그녀는 관리자에게 전화했다.)'
+          ]
+        },
+        {
+          t: '완료·수동 분사구문 (having p.p. / being p.p.)',
+          level: '심화',
+          desc: '"~한 뒤에 / ~되어" — 주절보다 먼저 일어난 일·수동을 분사로',
+          detail: [
+            '<strong>형태 1 (완료 분사)</strong>: having + p.p. = 주절보다 먼저 끝난 동작 (Having finished the report, he left.)',
+            '<strong>형태 2 (수동 분사)</strong>: (being) + p.p. = 주어가 당한 동작 (Being asked to wait, the customer sat down.)',
+            '<strong>부정</strong>: 분사구문 맨 앞에 not / never를 붙여요. (Not knowing the answer, I asked.)',
+            '<strong>헷갈리는 포인트</strong>: 두 동작이 거의 동시에 일어나면 having p.p. 대신 -ing를 써도 돼요. 순서·선후를 분명히 할 때만 having p.p.를 써요.',
+            '<strong>기본 예문</strong>: Having checked all the labels, we shipped the boxes. (모든 라벨을 확인한 뒤 우리는 상자를 출고했다.) / Being asked to wait, the customer sat down. (기다려 달라는 말을 듣고 손님은 앉았다.)'
+          ]
+        },
+        {
+          t: 'while / whereas / during',
+          level: '핵심',
+          desc: '"~하는 동안"은 while + 절 / during + 명사, 대조는 while·whereas',
+          detail: [
+            '<strong>구조 1 (while + 절)</strong>: ~하는 동안(시간) 또는 ~인 반면(대조) — While I was working, the phone rang.',
+            '<strong>구조 2 (during + 명사)</strong>: ~ 동안(기간) — During the meeting, my phone rang.',
+            '<strong>구조 3 (whereas + 절)</strong>: 두 사실을 뚜렷하게 대조(~인 반면에) — Line A is fast, whereas Line B is slow.',
+            '<strong>헷갈리는 포인트</strong>: during 뒤에 주어+동사(절)가 오면 틀려요. while 뒤에 명사만 오면 어색해요. (× during I worked / × while the meeting)',
+            '<strong>기본 예문</strong>: While we were inspecting the lot, a sensor alarm went off. (로트를 검사하는 동안 센서 경보가 울렸다.) / During the inspection, a sensor alarm went off. (검사 중에 센서 경보가 울렸다.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '관계사',
+      items: [
+        {
+          t: '관계대명사 vs 관계부사',
+          level: '핵심',
+          desc: '뒤 문장에 빈자리가 있으면 관계대명사(who/which), 없으면 관계부사(where/when)',
+          detail: [
+            '<strong>형태 1 (관계대명사)</strong>: who(사람), which(사물), that(둘 다) — 뒤에 주어·목적어 자리가 비어 있어요. (the man who called me)',
+            '<strong>형태 2 (관계부사)</strong>: where(장소), when(시간), why(이유) — 뒤에 완전한 문장이 와요. (the plant where I work)',
+            '<strong>전치사 + which</strong>: where 대신 in which, when 대신 on which로 바꿔 쓸 수 있어요. (the day on which we met)',
+            '<strong>헷갈리는 포인트</strong>: 관계부사 뒤에는 주어+동사가 다 있어요. (× the place where I visited → visited의 목적어가 비므로 which/that)',
+            '<strong>기본 예문</strong>: The machine that broke down is being repaired. (고장 난 기계가 수리 중이다.) / The plant where I work is in Cheonan. (내가 일하는 공장은 천안에 있다.)'
+          ]
+        },
+        {
+          t: '계속적 용법 (comma + which / who)',
+          level: '핵심',
+          desc: '"그리고 그것은 / 그런데 그" — 쉼표로 앞 내용에 덧붙여 설명',
+          detail: [
+            '<strong>형태</strong>: , which / , who / , whose — 쉼표 뒤에서 앞의 명사나 문장 전체를 설명해요.',
+            '<strong>뜻</strong>: "그리고 그것은 ~" 또는 "그런데 그것은 ~"으로 앞 문장에 이어 말해요.',
+            '<strong>which vs that</strong>: 계속적 용법에는 that을 쓰지 못해요. (× , that is why → O , which is why)',
+            '<strong>헷갈리는 포인트</strong>: 문장 전체를 받을 때도 which를 써요. (He was late, which upset the team.)',
+            '<strong>기본 예문</strong>: We moved the line, which reduced defects. (우리는 라인을 옮겼고, 그 덕에 불량이 줄었다.) / My manager, who joined last year, knows the system well. (작년에 합류한 우리 팀장님은 그 시스템을 잘 알아.)'
+          ]
+        },
+        {
+          t: 'that만 쓰는 경우 vs that 못 쓰는 경우',
+          level: '심화',
+          desc: '최상급·서수·all·only 뒤에는 that, 계속적 용법·전치사 뒤에는 that 불가',
+          detail: [
+            '<strong>형태 1 (that을 쓰는 경우)</strong>: 선행사가 최상급·서수·all/every/only/no, 사람+사물, 의문사(who/which)가 이미 있을 때',
+            '<strong>형태 2 (that을 못 쓰는 경우)</strong>: 계속적 용법(쉼표 뒤), 전치사 바로 뒤(in which, for whom), 소유격(whose)',
+            '<strong>생략</strong>: 목적격 관계대명사는 생략할 수 있어요. (the report (that) I sent)',
+            '<strong>헷갈리는 포인트</strong>: that은 전치사 뒤에 올 수 없어요. (× the tool with that I fixed it → O the tool with which I fixed it)',
+            '<strong>기본 예문</strong>: This is the only sample that passed the test. (이것이 시험을 통과한 유일한 샘플이다.) / The person to whom I reported has left. (내가 보고하던 사람이 떠났다.)'
+          ]
+        },
+        {
+          t: 'what vs which',
+          level: '핵심',
+          desc: 'what = 선행사를 품은 것(the thing that), which = 정해진 것 중 선택·지칭',
+          detail: [
+            '<strong>형태 1 (what)</strong>: 선행사 없이 "~하는 것"을 만들어요. (What I need is time. = 내게 필요한 것은 시간이다)',
+            '<strong>형태 2 (which)</strong>: 앞에 이미 명사(선행사)가 있거나, 몇 개 중에서 고를 때 써요. (the report which I sent / which do you prefer?)',
+            '<strong>what vs that</strong>: what은 선행사를 포함하므로 앞에 명사를 두면 틀려요. (× the thing what I need → O the thing that I need)',
+            '<strong>헷갈리는 포인트</strong>: "내가 말한 것"은 what I said, "내가 말한 그 보고서"는 the report that I mentioned예요. 앞에 명사가 있으면 which/that!',
+            '<strong>기본 예문</strong>: What we need is a clear answer. (우리에게 필요한 것은 분명한 답이다.) / The answer which you gave was correct. (네가 준 답이 맞았다.)'
+          ]
+        },
+        {
+          t: '복합관계사 (whatever / whoever / whenever / however)',
+          level: '심화',
+          desc: '"무엇이든 / 누구든 / 언제든 / 아무리 ~해도" — 명사절·양보절을 만드는 표현',
+          detail: [
+            '<strong>형태 1 (명사절)</strong>: whatever(무엇이든), whoever(누구든) — I\'ll take whatever you have.',
+            '<strong>형태 2 (양보절)</strong>: whatever / however + 형용사·부사 = 아무리 ~해도 — However hard it is, we finish today.',
+            '<strong>형태 3 (whenever / wherever)</strong>: 언제든 / 어디서든 — Call me whenever you need help.',
+            '<strong>헷갈리는 포인트</strong>: whatever는 "anything that", however는 however + 형용사/부사(~아무리 ~해도)로 뒤에 명사가 바로 오지 않아요. (× however the problem → O whatever the problem / however hard the problem is)',
+            '<strong>기본 예문</strong>: Whoever finds the error should report it right away. (누가 오류를 찾든 바로 보고해야 한다.) / However busy we are, we check the first piece. (아무리 바빠도 첫 제품은 확인한다.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '도치·강조',
+      items: [
+        {
+          t: '부정어 문두 도치 (Never / Hardly / Not only)',
+          level: '심화',
+          desc: '부정어가 문장 앞에 오면 조동사가 주어 앞으로 나와요',
+          detail: [
+            '<strong>형태</strong>: Never / Hardly / Seldom / Little / Not only 등이 문장 맨 앞에 오면 + 조동사 + 주어 + 동사원형',
+            '<strong>예</strong>: Never have I seen such a clean line. / Not only did she finish early, but she also checked ours.',
+            '<strong>조동사가 없을 때</strong>: 일반동사면 do/does/did를 주어 앞에 놓아요. (Seldom does he complain.)',
+            '<strong>헷갈리는 포인트</strong>: Here / There / 부사구가 앞에 와도 주어가 대명사면 도치하지 않아요. (Here it comes.는 그대로)',
+            '<strong>기본 예문</strong>: Never have I seen so many defects in one lot. (한 로트에서 이렇게 많은 불량을 본 적이 없어.) / Not only did he finish late, but he also forgot to sign. (그는 늦게 끝냈을 뿐 아니라 서명도 잊었다.)'
+          ]
+        },
+        {
+          t: 'only + 부사구 문두 도치',
+          level: '심화',
+          desc: '"오직 ~할 때 / ~한 뒤에야 비로소" — only가 이끄는 부사구가 문두에 오면 도치',
+          detail: [
+            '<strong>형태</strong>: Only + 부사구(전치사구·부사절) + 조동사 + 주어 + 동사',
+            '<strong>뜻</strong>: "~하고 나서야 비로소"라고 강조해요.',
+            '<strong>예</strong>: Only then did I understand the problem. / Only when we checked the sample did we see the crack.',
+            '<strong>헷갈리는 포인트</strong>: only가 주어를 꾸미면 도치하지 않아요. (Only you know the answer.) only 뒤에 부사구가 와서 주절이 도치돼요.',
+            '<strong>기본 예문</strong>: Only after the check did we notice the color difference. (확인한 뒤에야 비로소 색 차이를 알아챘다.) / Only by measuring every part can we guarantee quality. (모든 부품을 측정해야만 품질을 보장할 수 있다.)'
+          ]
+        },
+        {
+          t: '가정법 if 생략 도치 (Were I / Had I known / Should you)',
+          level: '심화',
+          desc: '"만약 ~라면 / ~했더라면" — if를 빼고 주어·조동사를 앞으로',
+          detail: [
+            '<strong>형태 1 (Were + 주어)</strong>: If I were you → Were I you (가정법 과거)',
+            '<strong>형태 2 (Had + 주어 + p.p.)</strong>: If I had known → Had I known (가정법 과거완료)',
+            '<strong>형태 3 (Should + 주어)</strong>: If you should need help → Should you need help (혹시 ~하게 되면)',
+            '<strong>헷갈리는 포인트</strong>: 도치문에서는 if를 쓰지 않아요. "Had I had time"처럼 had가 두 번 나올 수 있어요.',
+            '<strong>기본 예문</strong>: Had I checked the order form, I would have caught the mistake. (주문서를 확인했더라면 실수를 잡았을 텐데.) / Should you have any questions, let me know. (질문이 있으시면 알려 주세요.)'
+          ]
+        },
+        {
+          t: '강조 구문 (It is ~ that / do 강조 / What ~ is)',
+          level: '핵심',
+          desc: '"바로 ~이다" — It is ~ that, do/does/did, What ~ is로 강조',
+          detail: [
+            '<strong>형태 1 (It is ~ that)</strong>: 강조할 말을 It is와 that 사이에 넣어요. (It was the sensor that failed.)',
+            '<strong>형태 2 (do 강조)</strong>: 긍정문 동사 앞에 do/does/did를 넣어요. (I did check the label.) 의문·부정문이 아니어도 do를 써요.',
+            '<strong>형태 3 (What ~ is)</strong>: "~한 것은 …이다" (What matters is consistency.)',
+            '<strong>헷갈리는 포인트</strong>: do 강조 뒤 동사는 반드시 동사원형! (× I did checked → O I did check)',
+            '<strong>기본 예문</strong>: It was the seed change that caused the defect. (결함을 일으킨 것은 시드 변경이었다.) / I do appreciate your help. (정말로 도와줘서 고마워요.)'
+          ]
+        },
+        {
+          t: 'so / neither + 조동사 도치 (So do I / Neither have I)',
+          level: '핵심',
+          desc: '"나도 그래 / 나도 아니야" — 앞 동사를 받아 조동사 도치로 동의 표시',
+          detail: [
+            '<strong>형태 1 (긍정 동의)</strong>: So + 조동사 + 주어 (I like it. — So do I.)',
+            '<strong>형태 2 (부정 동의)</strong>: Neither / Nor + 조동사 + 주어 (I haven\'t seen it. — Neither have I.)',
+            '<strong>조동사 고르기</strong>: 앞 문장의 조동사(be, do, have, can, will)를 그대로 받아요. 일반동사는 do/does/did를 써요.',
+            '<strong>헷갈리는 포인트</strong>: "나도 그래"는 So do I, "정말 그래!"라는 맞장구는 So I do예요. 어순이 다르니 구별하세요.',
+            '<strong>기본 예문</strong>: She finished the check. — So did I. (그녀가 확인을 끝냈어. — 나도 끝냈어.) / I can\'t find the manual. — Neither can I. (매뉴얼을 못 찾겠어. — 나도 못 찾겠어.)'
+          ]
+        }
+      ]
+    }
+  ],
+  jp: [
+    {
+      group: '조건·가정',
+      items: [
+        {
+          t: '〜とあれば',
+          level: 'N1',
+          desc: '~라고 한다면 / ~을 위해서라면 (특별한 상황·조건)',
+          detail: [
+            '<strong>접속</strong>: 명사 / 동사·형용사 보통형 + とあれば',
+            '<strong>뜻</strong>: ~라는 특별한 상황이라면(주로 예외적·절실한 조건)이라는 뜻이에요. ためなら(~을 위해서라면)에 가까워요.',
+            '<strong>쓰임</strong>: "아이를 위해서라면", "회사의 명령이라면"처럼 어떤 일을 위해서라면 마다하지 않는다는 문장에 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜とあれば는 조건이 특별하고 절실할 때, 〜なら는 보통 조건을 말해요. 〜とあれば 뒤에는 의지·각오 표현이 자주 와요.',
+            '<strong>기본 예문</strong>: 会社の命令とあれば、休日でも出勤します。 (회사의 명령이라면 휴일이라도 출근하겠습니다.) / 家族のためとあれば、どんな苦労もいとわない。 (가족을 위해서라면 어떤 고생도 마다하지 않는다.)'
+          ]
+        },
+        {
+          t: '〜なしには / 〜なしでは',
+          level: 'N2',
+          desc: '~없이는 (뒤에 부정 결론)',
+          detail: [
+            '<strong>접속</strong>: 명사 + なしには / なしでは (동사는 名詞形 + なしには)',
+            '<strong>뜻</strong>: ~이 없으면 안 된다, ~없이는 불가능하다는 뜻이에요. 뒤에는 반드시 부정 표현(できない, 無理だ 등)이 와요.',
+            '<strong>쓰임</strong>: "협력 없이는 못 한다", "데이터 없이는 판단할 수 없다"처럼 필수 조건을 강조해요.',
+            '<strong>헷갈리는 포인트</strong>: 〜ないことには(~하지 않고서는)와 비슷하지만, なしには는 명사 뒤에 붙어요. 뒤에 긍정문이 오면 틀려요.',
+            '<strong>기본 예문</strong>: 現場の確認なしには、原因は特定できません。 (현장 확인 없이는 원인을 특정할 수 없습니다.) / みんなの協力なしでは、この仕事は終わらない。 (모두의 협력 없이는 이 일은 끝나지 않는다.)'
+          ]
+        },
+        {
+          t: '〜ない限り(は)',
+          level: 'N2',
+          desc: '~하지 않는 한 (그 조건이 되지 않으면 결과도 없다)',
+          detail: [
+            '<strong>접속</strong>: 동사 ない형 + 限り(は) (する → しない限り)',
+            '<strong>뜻</strong>: ~하지 않으면(그 조건이 성립하지 않으면) 뒤의 일은 일어나지 않는다는 뜻이에요.',
+            '<strong>쓰임</strong>: 後ろ에는 부정·불가능 표현이 와요. (〜ない限り、できない / 変わらない)',
+            '<strong>헷갈리는 포인트</strong>: 〜ないことには는 "~하지 않고서는"으로 앞 조건이 실제로 안 된 상황에 쓰고, 〜ない限り는 "~하지 않는 한"이라는 조건 범위를 말해요. 〜限り는 긍정형(する限り = ~하는 한)으로도 써요.',
+            '<strong>기본 예문</strong>: 注文書を確認しない限り、生産は始められません。 (주문서를 확인하지 않는 한 생산은 시작할 수 없습니다.) / 自分で経験しない限り、本当の大変さはわからない。 (직접 겪지 않는 한 진짜 힘든 점은 모른다.)'
+          ]
+        },
+        {
+          t: '〜ものなら',
+          level: 'N2',
+          desc: '~할 수 있다면 (가능하면 해 보고 싶다) / ~하려다가는 (경고)',
+          detail: [
+            '<strong>접속</strong>: 동사 가능형 + ものなら (できるものなら) / 동사 意向形 + ものなら (しようものなら)',
+            '<strong>뜻 1</strong>: 가능형 + ものなら = "할 수 있다면 해 보고 싶다"는 소망 (できれば~したい).',
+            '<strong>뜻 2</strong>: 意向形 + ものなら = "~하려다가는 큰일 난다"는 경고·가정.',
+            '<strong>헷갈리는 포인트</strong>: 가능형 뒤에는 소망, 意向形(しよう・行こう) 뒤에는 나쁜 결과 경고예요. 형태로 구별하세요.',
+            '<strong>기본 예문</strong>: 時間が戻せるものなら、やり直したい。 (시간을 되돌릴 수 있다면 다시 하고 싶다.) / 上司に逆らおうものなら、すぐ注意される。 (상사에게 거스르려다가는 바로 주의를 받는다.)'
+          ]
+        },
+        {
+          t: '〜くらいなら',
+          level: 'N2',
+          desc: '~할 바에는 차라리 ~하는 편이 낫다',
+          detail: [
+            '<strong>접속</strong>: 동사 사전형·ない형 + くらいなら',
+            '<strong>뜻</strong>: 하기 싫은 일을 할 바에는 차라리 다른 쪽을 택하겠다는 뜻이에요. 뒤에는 〜したほうがいい, 〜たい 등이 와요.',
+            '<strong>쓰임</strong>: "거짓말을 하느니 차라리 침묵하겠다"처럼 나쁜 선택지와 비교해 더 나은 대안을 말해요.',
+            '<strong>헷갈리는 포인트</strong>: 〜よりはましだ(~보다는 낫다)보다 강한 표현이고, 앞에는 하기 싫은 일이 와요. くらいなら 대신 ぐらいなら도 같은 뜻이에요.',
+            '<strong>기본 예문</strong>: 間違った報告をするくらいなら、まだ確認を待ちたい。 (잘못된 보고를 할 바에는 차라리 확인을 기다리고 싶다.) / 毎日残業するくらいなら、早く帰れるように工夫したい。 (매일 야근할 바에는 일찍 퇴근할 수 있게 궁리하고 싶다.)'
+          ]
+        },
+        {
+          t: '〜てこそ',
+          level: 'N2',
+          desc: '~해야 비로소 (~을 통해 비로소 결과가 나온다)',
+          detail: [
+            '<strong>접속</strong>: 동사 て형 + こそ',
+            '<strong>뜻</strong>: ~해야 비로소(그래야만) 뒤의 결과가 가능하다는 뜻이에요.',
+            '<strong>쓰임</strong>: 後ろ에는 긍정적인 결론이 와요. (〜こそ、〜できる / 〜になる)',
+            '<strong>헷갈리는 포인트</strong>: 〜ばこそ(~이기에)는 이유 강조, 〜てこそ는 조건 강조예요. て형 뒤에는 주로 긍정 결론이 오는 점도 기억하세요.',
+            '<strong>기본 예문</strong>: 現場を見てこそ、本当の問題がわかる。 (현장을 봐야 비로소 진짜 문제를 알 수 있다.) / 続けてこそ、技術は身につく。 (계속해야 비로소 기술이 몸에 익는다.)'
+          ]
+        },
+        {
+          t: '〜としたら / 〜とすれば',
+          level: 'N2',
+          desc: '만약 ~라면 (가정·추측)',
+          detail: [
+            '<strong>접속</strong>: 보통형 + としたら / とすれば (な형용사·명사는 だ를 뺀 형태도 가능)',
+            '<strong>뜻</strong>: 앞의 내용을 사실이라고 가정하고 "그렇다면"이라고 말해요. 〜なら보다 추측·가정의 느낌이 강해요.',
+            '<strong>쓰임</strong>: もし〜としたら처럼 もし와 함께 자주 써요. 〜としたら 뒤에는 결과·판단(どうなる?, 〜だろう)이 와요.',
+            '<strong>헷갈리는 포인트</strong>: 〜とすれば는 〜としたら와 거의 같지만 조금 더 문어적·객관적이에요. 〜たら(~하면)는 실제 조건, 〜としたら는 상상 가정이에요.',
+            '<strong>기본 예문</strong>: もしこの検査で合格しなかったとしたら、どうしますか。 (만약 이 검사에서 합격하지 못한다면 어떻게 하시겠어요?) / 彼が本当に知っていたとすれば、なぜ言わなかったのだろう。 (그가 정말 알고 있었다고 한다면 왜 말하지 않았을까.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '역접·양보',
+      items: [
+        {
+          t: '〜とはいえ',
+          level: 'N1',
+          desc: '~라고는 해도 (~이긴 하지만)',
+          detail: [
+            '<strong>접속</strong>: 명사 / 보통형 + とはいえ',
+            '<strong>뜻</strong>: 앞의 사실을 인정하지만 그래도 뒤의 내용이 성립한다는 역접이에요.',
+            '<strong>쓰임</strong>: 〜とはいっても(~라고는 해도)로 바꿔 쓸 수 있어요. 문어체·공식적인 문장에 잘 어울려요.',
+            '<strong>헷갈리는 포인트</strong>: 〜ものの(~이기는 하지만)와 비슷하지만, とはいえ는 앞 내용을 짧게 인정하고 뒤에 반전을 이어요. 뒤에 부정적인 결과가 오는 경우가 많아요.',
+            '<strong>기본 예문</strong>: 工場は小さくないとはいえ、最新の設備が揃っている。 (공장은 작지 않다고는 해도 최신 설비가 갖춰져 있다.) / 春とはいえ、朝晩はまだ寒い。 (봄이라고는 해도 아침저녁은 아직 춥다.)'
+          ]
+        },
+        {
+          t: '〜ながらも',
+          level: 'N2',
+          desc: '~하면서도 / ~이지만 (~임에도)',
+          detail: [
+            '<strong>접속</strong>: 동사 ます형 어간 + ながらも / 명사·な형용사는 でありながらも (い형용사는 그대로 + ながらも)',
+            '<strong>뜻 1</strong>: 두 동작이 동시에(~하면서도) / <strong>뜻 2</strong>: 앞 사실과 반대로(~이지만). 앞 사실을 인정하며 뒤에 반대·의외의 내용을 이어요.',
+            '<strong>쓰임</strong>: 小さな工場ながらも、世界と取引している처럼 "~이지만"의 양보로 자주 쓰여요.',
+            '<strong>헷갈리는 포인트</strong>: 〜ながら(~하면서)와 다르게 も가 붙으면 양보(역접)의 뜻이 돼요. 명사는 ながらも·でありながらも, な형용사는 でありながらも 형태예요.',
+            '<strong>기본 예문</strong>: 狭いながらも、よく整理された現場です。 (좁으면서도 잘 정리된 현장입니다.) / 初めての作業ながらも、手際よく終えた。 (처음 하는 작업이면서도 솜씨 좋게 끝냈다.)'
+          ]
+        },
+        {
+          t: '〜たところで',
+          level: 'N2',
+          desc: '~해 봤자 (아무 소용없다)',
+          detail: [
+            '<strong>접속</strong>: 동사 た형 + ところで',
+            '<strong>뜻</strong>: ~한들, ~해 봤자 소용없다는 뜻이에요. 뒤에는 반드시 부정·소용없음 표현이 와요.',
+            '<strong>쓰임</strong>: 今から急いだところで間に合わない처럼 이미 늦은 상황에 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜ても(~해도)는 단순 양보·가정이 가능하지만, たところで 뒤에는 "결과가 무의미하다"는 결론이 와야 자연스러워요.',
+            '<strong>기본 예문</strong>: 今から文句を言ったところで、納期には間に合わない。 (지금 와서 불평해 봤자 납기에는 못 맞춘다.) / 一人で頑張ったところで、限度がある。 (혼자 힘써 봤자 한계가 있다.)'
+          ]
+        },
+        {
+          t: '〜からといって',
+          level: 'N2',
+          desc: '~라고 해서 (그렇다고 해서 ~는 아니다)',
+          detail: [
+            '<strong>접속</strong>: 보통형 + からといって',
+            '<strong>뜻</strong>: 앞의 이유만으로 뒤의 결론(주로 부정: ~とは限らない, ~わけではない, ~てはいけない)을 내리면 안 된다는 뜻이에요.',
+            '<strong>쓰임</strong>: "값이 비싸다고 해서 품질이 좋은 건 아니다"처럼 이유와 결론을 끊어 줄 때 써요.',
+            '<strong>헷갈리는 포인트</strong>: 後ろ는 부정 결론이 자연스러워요. 긍정 결론이 오면 어색해요. 〜からといって는 회화·문어 모두 써요.',
+            '<strong>기본 예문</strong>: 日本語が話せるからといって、仕事ができるとは限らない。 (일본어를 할 수 있다고 해서 일을 잘하는 건 아니다.) / 一度失敗したからといって、あきらめる必要はない。 (한 번 실패했다고 해서 포기할 필요는 없다.)'
+          ]
+        },
+        {
+          t: '〜にもかかわらず',
+          level: 'N2',
+          desc: '~에도 불구하고 (~임에도)',
+          detail: [
+            '<strong>접속</strong>: 명사 / 보통형 + にもかかわらず (な형용사·명사는 である도 가능)',
+            '<strong>뜻</strong>: 앞의 사실과 반대되는 결과가 일어났다는 뜻이에요. 격식 있는 표현이에요.',
+            '<strong>쓰임</strong>: 〜のに보다 격식·문어적이고, 앞 사실을 객관적으로 짚은 뒤 반전을 말해요.',
+            '<strong>헷갈리는 포인트</strong>: 앞에 명사가 오면 조사 없이 바로 붙여요. な형용사는 〜であるにもかかわらず 형태예요. (× 静かにもかかわらず → O 静かであるにもかかわらず)',
+            '<strong>기본 예문</strong>: 悪天候にもかかわらず、予定通り出荷した。 (악천후에도 불구하고 예정대로 출하했다.) / 再三の注意にもかかわらず、同じミスが繰り返された。 (거듭된 주의에도 불구하고 같은 실수가 반복됐다.)'
+          ]
+        },
+        {
+          t: '〜であれ〜であれ',
+          level: 'N1',
+          desc: '~이든 ~이든 (어느 쪽이든 상관없이)',
+          detail: [
+            '<strong>접속</strong>: 명사 + であれ + 명사 + であれ',
+            '<strong>뜻</strong>: 어느 쪽이어도 결과·태도가 같다는 뜻이에요. 보통 대조되는 두 명사를 넣어요.',
+            '<strong>쓰임</strong>: 何であれ(무엇이든), 誰であれ(누구든)처럼 의문사와도 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜にしろ〜にしろ(~하든 ~하든)와 비슷한데, であれ〜であれ는 명사만 받아요. 동사가 오면 〜にしろ〜にしろ를 써요.',
+            '<strong>기본 예문</strong>: 手作業であれ、機械作業であれ、確認は欠かせない。 (수작업이든 기계작업이든 확인은 빼놓을 수 없다.) / 社員であれ、上司であれ、ルールを守るべきだ。 (사원이든 상사든 규칙을 지켜야 한다.)'
+          ]
+        },
+        {
+          t: '〜ようが〜まいが',
+          level: 'N1',
+          desc: '~하든 말든 (어찌 되든 상관없다)',
+          detail: [
+            '<strong>접속</strong>: 동사 意向形 + が + 동사 사전형(ない형) + まいが (〜ようと〜まいと도 같은 뜻)',
+            '<strong>뜻</strong>: ~하든 하지 않든 상관없다는 뜻이에요.',
+            '<strong>쓰임</strong>: 상대의 행동이 결과에 영향을 주지 않는다는 뉘앙스로 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜まい는 1그룹 동사는 ない형 + まい(行くまい), 2·3그룹은 するまい·来るまい(こまい)예요. 〜ようが〜まいが 뒤에는 상관없다는 말이 와요.',
+            '<strong>기본 예문</strong>: 周りがどう言おうが言うまいが、自分で確認して決める。 (주변이 뭐라 하든 말든 직접 확인해서 정한다.) / 賛成しようがしまいが、結果は変わらない。 (찬성하든 말든 결과는 변하지 않는다.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '이유·원인',
+      items: [
+        {
+          t: '〜だけに',
+          level: 'N2',
+          desc: '~인 만큼 (그래서 더욱)',
+          detail: [
+            '<strong>접속</strong>: 명사 / 보통형 + だけに',
+            '<strong>뜻</strong>: 앞의 사실에 상응해서 "그런 만큼 더욱 ~하다"는 뜻이에요.',
+            '<strong>쓰임</strong>: "기대가 큰 만큼 실망도 크다", "오랜 경력인 만큼 실수가 없다"처럼 알맞은 결과·감정을 이어요.',
+            '<strong>헷갈리는 포인트</strong>: 〜だけあって(~답게)는 긍정 평가에만 쓰고, 〜だけに는 나쁜 결과에도 쓸 수 있어요. (期待が大きいだけに、落胆も大きい)',
+            '<strong>기본 예문</strong>: 経験が長いだけに、判断が早い。 (경력이 긴 만큼 판단이 빠르다.) / 初めての挑戦だけに、慎重にならざるを得ない。 (첫 도전인 만큼 신중해질 수밖에 없다.)'
+          ]
+        },
+        {
+          t: '〜がゆえに',
+          level: 'N1',
+          desc: '~이기에 (~때문에)',
+          detail: [
+            '<strong>접속</strong>: 명사 + がゆえに / 보통형 + がゆえに (문어체)',
+            '<strong>뜻</strong>: ~ 때문에, ~이기에라는 격식 있는 이유 표현이에요.',
+            '<strong>쓰임</strong>: 〜が故に처럼 故를 쓰기도 해요. 문서·문어에서 자주 보이고, 회화에서는 〜から・〜ので를 더 많이 써요.',
+            '<strong>헷갈리는 포인트</strong>: 이유의 〜ゆえに와 원인의 〜ゆえ(명사)를 구별하세요. 〜がゆえに 뒤에는 결과 문장이 오고, 〜ゆえ(に)는 "그 때문에"로 문장을 잇기도 해요.',
+            '<strong>기본 예문</strong>: 品質を最優先にするがゆえに、納期は厳しい。 (품질을 최우선으로 하기에 납기는 엄격하다.) / 経験が浅いがゆえに、同じミスを繰り返した。 (경험이 얕기에 같은 실수를 반복했다.)'
+          ]
+        },
+        {
+          t: '〜ものだから / 〜もので',
+          level: 'N2',
+          desc: '~라서 (~했기 때문에 — 변명·핑계)',
+          detail: [
+            '<strong>접속</strong>: 보통형 + ものだから / もので (な형용사·명사는 な·である)',
+            '<strong>뜻</strong>: ~했기 때문에라는 이유를 말하는데, 변명·핑계·사과의 뉘앙스가 있어요.',
+            '<strong>쓰임</strong>: 急いでいたものだから、確認を忘れました처럼 핑계를 설명할 때 자주 써요. もので는 더 정중·문어적이에요.',
+            '<strong>헷갈리는 포인트</strong>: 〜から・〜ので보다 이유를 강조하고 변명 느낌이 강해요. な형용사는 静かなものだから(な), 명사는 雨なものだから(な)처럼 접속해요.',
+            '<strong>기본 예문</strong>: 電車が遅れたものだから、会議に間に合いませんでした。 (전철이 늦어서 회의에 못 맞췄습니다.) / 急いでいたもので、連絡を忘れてしまいました。 (급한 나머지 연락을 잊고 말았습니다.)'
+          ]
+        },
+        {
+          t: '〜ことから',
+          level: 'N2',
+          desc: '~인 것으로 보아 / ~에서 (이유·근거)',
+          detail: [
+            '<strong>접속</strong>: 보통형 + ことから (명사는 + であることから)',
+            '<strong>뜻</strong>: ~라는 사실에서(근거), ~이기 때문에라는 뜻이에요. 원인·이유·판단의 근거를 나타내요.',
+            '<strong>쓰임</strong>: "이름이 비슷한 것에서 유래했다", "증거가 없었기 때문에 무혐의가 됐다"처럼 근거를 짚어요.',
+            '<strong>헷갈리는 포인트</strong>: 〜ことだから는 상대의 성격·성향을 근거로 추측할 때(彼のことだから、きっと~), 〜ことから는 사실 근거·이유예요. 헷갈리지 마세요.',
+            '<strong>기본 예문</strong>: 部品に傷が見つかったことから、ラインを止めた。 (부품에서 흠이 발견된 데서 라인을 멈췄다.) / 名前が似ていることから、よく間違えられる。 (이름이 비슷해서 자주 혼동된다.)'
+          ]
+        },
+        {
+          t: '〜とあって',
+          level: 'N1',
+          desc: '~인 상황이라서 (특별한 상황 때문에)',
+          detail: [
+            '<strong>접속</strong>: 명사 / 보통형 + とあって',
+            '<strong>뜻</strong>: ~라는 특별한 상황 때문에(그 상황이라 어쩔 수 없이)라는 뜻이에요.',
+            '<strong>쓰임</strong>: 신년 첫날·인기 행사·사고 직후처럼 특별한 상황과 그 결과를 말할 때 써요. 뒤에 평소와 다른 모습이 와요.',
+            '<strong>헷갈리는 포인트</strong>: 〜とあって는 특별한 상황, 〜だけに는 상응하는 결과. 〜とあって 뒤에는 현재의 모습이 자주 와요.',
+            '<strong>기본 예문</strong>: 新商品の発売日とあって、店には長い行列ができていた。 (신제품 출시일이라 매장에는 긴 줄이 늘어서 있었다.) / 初めての海外出張とあって、緊張していた。 (첫 해외 출장이라 긴장하고 있었다.)'
+          ]
+        },
+        {
+          t: '〜ばこそ',
+          level: 'N1',
+          desc: '~이기에 (긍정적인 이유를 강조)',
+          detail: [
+            '<strong>접속</strong>: 동사·형용사 仮定形(ば형) + こそ (명사·な형용사는 であればこそ)',
+            '<strong>뜻</strong>: ~이기 때문에 (오히려 긍정적인 결과가 나온다)는 뜻이에요. 이유를 강하게 강조해요.',
+            '<strong>쓰임</strong>: 後ろ에는 긍정·소망 표현이 와요. (〜こそ、〜のだ / 〜たい)',
+            '<strong>헷갈리는 포인트</strong>: 〜てこそ(~해야 비로소)는 조건, 〜ばこそ는 이유예요. ば형 뒤에 こそ가 붙으면 이유 강조가 돼요.',
+            '<strong>기본 예문</strong>: 品質を大切にすればこそ、お客様の信頼が続く。 (품질을 중요하게 여기기에 고객의 신뢰가 이어진다.) / 健康であればこそ、仕事も頑張れる。 (건강하기에 일도 열심히 할 수 있다.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '시간·계기',
+      items: [
+        {
+          t: '〜にあたって',
+          level: 'N2',
+          desc: '~에 즈음하여 / ~할 때에 (어떤 일을 시작할 때)',
+          detail: [
+            '<strong>접속</strong>: 명사 / 동사 사전형 + にあたって (する는 するにあたって)',
+            '<strong>뜻</strong>: 어떤 일을 시작하거나 하는 데 있어서라는 뜻이에요. 격식 있고 정중한 표현이에요.',
+            '<strong>쓰임</strong>: 인사말·안내문·식사에서 "시작함에 앞서"처럼 자주 써요. 〜に先立って(~에 앞서)와 바꿔 쓸 수 있는 경우가 많아요.',
+            '<strong>헷갈리는 포인트</strong>: 〜に際して는 행위 자체에 초점을 맞추는 격식 문어체이고, 〜にあたって는 "~에 즈음하여"라는 정중한 표현이에요. 회화에서는 〜とき가 더 자연스러워요.',
+            '<strong>기본 예문</strong>: 新しいラインの稼働にあたって、安全確認を行います。 (새 라인의 가동에 앞서 안전 확인을 합니다.) / 入社にあたって、皆さんに挨拶を申し上げます。 (입사에 즈음하여 여러분께 인사드립니다.)'
+          ]
+        },
+        {
+          t: '〜に際して',
+          level: 'N2',
+          desc: '~에 임하여 / ~할 때에 (격식 있는 시점 표현)',
+          detail: [
+            '<strong>접속</strong>: 명사(주로 동작성 명사) / 동사 사전형 + に際して',
+            '<strong>뜻</strong>: 어떤 일을 하려는 시점에라는 뜻으로, 격식 있는 문어체예요.',
+            '<strong>쓰임</strong>: 안내문·계약·공지에 자주 쓰여요. 〜にあたって보다 행위 자체에 초점을 맞춰요.',
+            '<strong>헷갈리는 포인트</strong>: 〜に際して는 주로 동작성 명사에 붙고, 일상 회화에서는 〜とき가 더 자연스러워요. 〜にあたって와 바꿔 쓸 수 있는 경우가 많아요.',
+            '<strong>기본 예문</strong>: ご注文に際して、以下の点をご確認ください。 (주문하실 때 아래 사항을 확인해 주십시오.) / 監査に際して、すべての記録を提出してください。 (감사에 임하여 모든 기록을 제출해 주세요.)'
+          ]
+        },
+        {
+          t: '〜や否や',
+          level: 'N1',
+          desc: '~하자마자 (거의 동시에 바로)',
+          detail: [
+            '<strong>접속</strong>: 동사 사전형 + や否や',
+            '<strong>뜻</strong>: ~하자마자 곧바로 다음 일이 일어났다는 뜻이에요. 의외성·빠름을 강조해요.',
+            '<strong>쓰임</strong>: 과거의 사실을 서술할 때 많이 써요. 後ろ에는 이미 일어난 일(た형 등)이 와요.',
+            '<strong>헷갈리는 포인트</strong>: 〜が早いか(~하자마자)와 비슷해요. 〜や否や는 주어가 사람이 아닌 경우(ベルが鳴るや否や)에도 잘 쓰여요. や否や 뒤에 의지·명령은 오지 않아요.',
+            '<strong>기본 예문</strong>: チャイムが鳴るや否や、作業が始まった。 (차임벨이 울리자마자 작업이 시작됐다.) / 注文が入るや否や、工場は忙しくなった。 (주문이 들어오자마자 공장은 바빠졌다.)'
+          ]
+        },
+        {
+          t: '〜そばから',
+          level: 'N2',
+          desc: '~하는 족족 (해도 해도 다시)',
+          detail: [
+            '<strong>접속</strong>: 동사 사전형·た형 + そばから',
+            '<strong>뜻</strong>: ~하는 대로 곧바로, 해도 해도 또 같은 일이 반복된다는 뜻이에요. 보통 안 좋은 일에 써요.',
+            '<strong>쓰임</strong>: 教えるそばから忘れる(가르치는 족족 잊어버린다), 片付けるそばから汚す(치우는 족족 더럽힌다)처럼 반복을 나타내요.',
+            '<strong>헷갈리는 포인트</strong>: 〜たびに(~할 때마다)는 단순 반복, 〜そばから는 "해도 해도 금방"이라는 짜증·우려가 담겨요. 사전형·た형 모두 붙을 수 있어요.',
+            '<strong>기본 예문</strong>: 教えるそばから、同じミスを繰り返している。 (가르치는 족족 같은 실수를 반복하고 있다.) / 確認するそばから新しい疑問が出てくる。 (확인하는 족족 새로운 의문이 생겨난다.)'
+          ]
+        },
+        {
+          t: '〜てからというもの',
+          level: 'N2',
+          desc: '~하고 나서부터 줄곧 (그 뒤로 쭉 ~이다)',
+          detail: [
+            '<strong>접속</strong>: 동사 て형 + からというもの',
+            '<strong>뜻</strong>: ~하고 나서부터 계속 그 상태가 이어지고 있다는 뜻이에요. 변화의 지속을 강조해요.',
+            '<strong>쓰임</strong>: 後ろ에는 ずっと·ずいぶん처럼 계속·변화를 나타내는 말이 와요.',
+            '<strong>헷갈리는 포인트</strong>: 〜て以来(~하고 나서 지금까지)와 비슷하지만, 〜てからというもの은 감정·변화가 뚜렷했다는 뉘앙스가 강해요.',
+            '<strong>기본 예문</strong>: 新しい機械を入れてからというもの、不良が減った。 (새 기계를 들이고 나서부터 불량이 줄었다.) / この仕事を始めてからというもの、時間が経つのが早い。 (이 일을 시작하고 나서부터 시간 가는 게 빠르다.)'
+          ]
+        },
+        {
+          t: '〜を皮切りに',
+          level: 'N2',
+          desc: '~을 시작으로 (첫 사례로 삼아 잇달아)',
+          detail: [
+            '<strong>접속</strong>: 명사 + を皮切りに(して) / を皮切りとして',
+            '<strong>뜻</strong>: ~을 시작으로 해서 그 뒤에 여러 일이 잇달아 일어난다는 뜻이에요.',
+            '<strong>쓰임</strong>: "첫 지점을 시작으로 전국으로 확대", "첫 발표를 시작으로 시리즈가 이어졌다"처럼 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜を皮切りにして도 같은 뜻이에요. 〜をきっかけに(~을 계기로)는 단순 계기, 〜を皮切りに는 "첫 번째로 삼아"라는 시작점 강조예요.',
+            '<strong>기본 예문</strong>: チョナン工場を皮切りに、全国の拠点で点検が始まった。 (천안 공장을 시작으로 전국 거점에서 점검이 시작됐다.) / この商品を皮切りに、新製品が次々と発売された。 (이 상품을 시작으로 신제품이 잇달아 출시됐다.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '판단·추측',
+      items: [
+        {
+          t: '〜に相違ない',
+          level: 'N1',
+          desc: '~임이 틀림없다 (강한 확신·단정)',
+          detail: [
+            '<strong>접속</strong>: 명사 / 보통형 + に相違ない (な형용사는 である)',
+            '<strong>뜻</strong>: ~임이 틀림없다. 문어적인 단단한 단정 표현이에요.',
+            '<strong>쓰임</strong>: 근거를 바탕으로 "틀림없다"고 단언할 때 써요. 〜に違いない(~임이 틀림없다)보다 더 딱딱하고 문어적이에요.',
+            '<strong>헷갈리는 포인트</strong>: 회화에서는 〜に違いない·〜はずだ를 더 많이 써요. な형용사 앞에서 である로 접속하는 점을 주의하세요.',
+            '<strong>기본 예문</strong>: データがすべて一致していることから、彼の結論は正しいに相違ない。 (데이터가 모두 일치하는 것으로 보아 그의 결론은 틀림없이 맞다.) / これは製造工程上の問題に相違ない。 (이것은 제조 공정상의 문제임에 틀림없다.)'
+          ]
+        },
+        {
+          t: '〜にほかならない',
+          level: 'N2',
+          desc: '~에 다름 아니다 / 바로 ~이다',
+          detail: [
+            '<strong>접속</strong>: 명사 + にほかならない',
+            '<strong>뜻</strong>: ~외에는 없다, 바로 ~이다라는 뜻으로 원인·본질을 강하게 단정해요.',
+            '<strong>쓰임</strong>: "이 성공은 팀의 협력 덕분에 다름 아니다", "원인은 확인 부족에 다름 아니다"처럼 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜に過ぎない(~에 불과하다)와 반대 방향이에요. にほかならない는 "바로 그것이다", に過ぎない는 "그것뿐이다". 앞에는 명사만 와요.',
+            '<strong>기본 예문</strong>: 品質が上がったのは、現場の努力にほかならない。 (품질이 오른 것은 현장의 노력에 다름 아니다.) / この遅れは、連絡不足にほかならない。 (이 지연은 연락 부족에 다름 아니다.)'
+          ]
+        },
+        {
+          t: '〜まい',
+          level: 'N2',
+          desc: '~하지 않을 것이다 / ~하지 말자 (부정 의지·추측)',
+          detail: [
+            '<strong>접속</strong>: 1그룹 동사는 사전형·ない형 + まい (行くまい・行かないまい), 2·3그룹은 するまい·来るまい(こまい)',
+            '<strong>뜻 1 (의지)</strong>: ~하지 않겠다, ~하지 말자 (二度と行くまい)',
+            '<strong>뜻 2 (추측)</strong>: ~하지 않을 것이다, ~않을지도 모른다 (彼は来るまい)',
+            '<strong>헷갈리는 포인트</strong>: 〜まい는 문어적이고, 회화에서는 〜ないだろう・〜ないつもりだ를 더 많이 써요. まい 뒤에는 명사가 바로 붙기도 해요(来るまいと思った).',
+            '<strong>기본 예문</strong>: 失敗しても、もう二度とあきらめるまい。 (실패해도 다시는 포기하지 않겠다.) / これだけ遅れては、彼も来るまい。 (이렇게 늦으면 그도 오지 않을 것이다.)'
+          ]
+        },
+        {
+          t: '〜からには',
+          level: 'N2',
+          desc: '~한 이상 (이왕 ~했으니 반드시)',
+          detail: [
+            '<strong>접속</strong>: 보통형 + からには (명사·な형용사는 であるからには)',
+            '<strong>뜻</strong>: ~한 이상(이왕 ~했으니)이라는 뜻으로, 앞 사실을 전제로 뒤에 의지·의무·당연한 결론이 와요.',
+            '<strong>쓰임</strong>: 後ろ에는 〜なければならない, 〜たい, 〜つもりだ 등이 자주 와요.',
+            '<strong>헷갈리는 포인트</strong>: 〜以上(は)(~한 이상은)와 거의 같은 뜻이에요. 〜からには는 회화체, 〜以上は는 약간 더 문어적이에요. 명사는 であるからには로 접속해요.',
+            '<strong>기본 예문</strong>: 引き受けたからには、最後までやり遂げます。 (맡은 이상 끝까지 해내겠습니다.) / プロであるからには、妥協は許されない。 (프로인 이상 타협은 용납되지 않는다.)'
+          ]
+        },
+        {
+          t: '〜べく',
+          level: 'N1',
+          desc: '~하기 위해 (의도적으로 — 문어체)',
+          detail: [
+            '<strong>접속</strong>: 동사 사전형 + べく (する는 すべく)',
+            '<strong>뜻</strong>: ~하기 위해서라는 뜻의 문어체 표현이에요. 목적을 강하게 나타내요.',
+            '<strong>쓰임</strong>: 〜するべく、〜に赴く처럼 공식적·문어적인 문장에 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜べく는 "~하기 위해", 〜べくして(~할 만한 이유로 당연히)와 구별하세요. 〜ために는 회화에도 잘 써요.',
+            '<strong>기본 예문</strong>: 海外の工場を視察すべく、現地へ向かった。 (해외 공장을 시찰하기 위해 현지로 향했다.) / 原因を解明すべく、調査チームが編成された。 (원인을 규명하기 위해 조사팀이 편성됐다.)'
+          ]
+        },
+        {
+          t: '〜まじき',
+          level: 'N1',
+          desc: '~해서는 안 될 (있어서 말이 안 되는)',
+          detail: [
+            '<strong>접속</strong>: 동사 사전형 + まじき + 명사 (주로 あるまじき・許すまじき 형태)',
+            '<strong>뜻</strong>: 그 신분·입장에 어울리지 않는, "~으로서 있어서는 안 될"이라는 강한 비판이에요.',
+            '<strong>쓰임</strong>: 許すまじき行為(용서해서는 안 될 행위), あるまじき態度(있을 수 없는 태도)처럼 명사를 꾸며요.',
+            '<strong>헷갈리는 포인트</strong>: 〜まじき는 뒤에 반드시 명사가 와요. 〜まい(~하지 않을 것이다)와 형태가 비슷하지만 뜻이 완전히 달라요.',
+            '<strong>기본 예문</strong>: 安全を無視するとは、製造現場にあるまじき行為だ。 (안전을 무시하다니 제조 현장에 있어서는 안 될 행위다.) / お客様を裏切るのは、サービス業にあるまじき態度だ。 (고객을 배신하는 것은 서비스업에 있어서는 안 될 태도다.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '한정·강조',
+      items: [
+        {
+          t: '〜に限る',
+          level: 'N2',
+          desc: '~이 최고다 / ~로 한정된다',
+          detail: [
+            '<strong>접속</strong>: 명사 / 동사 사전형·ない형 + に限る',
+            '<strong>뜻 1 (최선)</strong>: ~이 최고다, ~하는 게 제일이다 (夏は冷たい物に限る)',
+            '<strong>뜻 2 (한정)</strong>: ~로 한정한다, ~만 해당된다 (申し込みは先着順に限る)',
+            '<strong>헷갈리는 포인트</strong>: "~에 한정된다"는 〜に限る, "하필 ~만"은 〜に限って예요. に限って는 뒤에 안 좋은 일이 자주 와요.',
+            '<strong>기본 예문</strong>: この作業は経験者に限る。 (이 작업은 경험자로 한정된다.) / 疲れた時は温かいお茶に限る。 (피곤할 때는 따뜻한 차가 최고다.)'
+          ]
+        },
+        {
+          t: '〜に限って',
+          level: 'N2',
+          desc: '~만큼은 / 하필 ~만 (~할 때에 한해서)',
+          detail: [
+            '<strong>접속</strong>: 명사 / 동사 사전형(ない형) + に限って',
+            '<strong>뜻 1 (신뢰·예외)</strong>: ~만큼은 특별히 (うちの子に限って、そんなことはしない = 우리 아이만큼은 그러지 않는다)',
+            '<strong>뜻 2 (하필)</strong>: 하필 ~만 (大事な日に限って雨が降る = 중요한 날에 한해서 비가 온다)',
+            '<strong>헷갈리는 포인트</strong>: 〜に限って 뒤에 안 좋은 일이 오면 "하필 ~할 때", 신뢰 문맥이면 "~만큼은(~일 리 없다)"으로 해석해요.',
+            '<strong>기본 예문</strong>: 忙しい日に限って、トラブルが起きる。 (바쁜 날에 한해서 트러블이 생긴다.) / 彼に限って、約束を忘れるはずがない。 (그만큼은 약속을 잊을 리가 없다.)'
+          ]
+        },
+        {
+          t: '〜ならでは',
+          level: 'N1',
+          desc: '~만의 / ~이기에 가능한 (그것만의 특징)',
+          detail: [
+            '<strong>접속</strong>: 명사 + ならでは(の + 명사 / だ)',
+            '<strong>뜻</strong>: 다른 것에서는 할 수 없는, "~만의" "~ 특유의"라는 뜻이에요.',
+            '<strong>쓰임</strong>: 〜ならではの味(~만의 맛), 手作りならではの暖かさ처럼 칭찬하는 문맥에 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜ならでは 뒤에 の가 붙어 명사를 꾸미는 형태가 가장 흔해요. 뒤에 부정이 오면 "~없이는 불가능"이라는 뜻도 있어요(〜ならではできない).',
+            '<strong>기본 예문</strong>: この工場ならではの品質管理がある。 (이 공장만의 품질 관리가 있다.) / 長年の経験ならではの判断だ。 (오랜 경험만이 할 수 있는 판단이다.)'
+          ]
+        },
+        {
+          t: '〜をおいて',
+          level: 'N1',
+          desc: '~을 제외하고는 (유일한 선택)',
+          detail: [
+            '<strong>접속</strong>: 명사 + をおいて (보통 〜をおいて他にない・〜をおいて〜はいない 형태)',
+            '<strong>뜻</strong>: ~을 제외하고는 없다, ~말고는 적임자가 없다는 뜻이에요.',
+            '<strong>쓰임</strong>: 後ろ에는 반드시 부정 표현(いない, ない)이 와요. 유일한 선택·인물을 강조해요.',
+            '<strong>헷갈리는 포인트</strong>: 〜を除いて(~을 빼고)는 단순 제외, 〜をおいて는 "그것 말고는 없다"라는 유일성 강조예요.',
+            '<strong>기본 예문</strong>: この問題を解決できるのは、彼をおいて他にいない。 (이 문제를 해결할 수 있는 사람은 그 말고는 없다.) / 今の状況を説明できるデータは、これをおいてない。 (지금 상황을 설명할 수 있는 데이터는 이것 말고는 없다.)'
+          ]
+        },
+        {
+          t: '〜だに',
+          level: 'N1',
+          desc: '~조차 (상상도 못 한다·미처)',
+          detail: [
+            '<strong>접속</strong>: 명사 / 동사 사전형 + だに',
+            '<strong>뜻</strong>: ~조차도. 주로 想像だにしない(상상조차 못 한다), 考えるだに恐ろしい(생각만 해도 무섭다)처럼 부정·강조 문맥에 써요.',
+            '<strong>쓰임</strong>: 〜だに는 문어적이고, 회화에서는 〜さえ를 더 많이 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜だに 뒤에는 〜ない・〜しない・恐ろしい 같은 부정·평가 표현이 와요. 〜さえ(~조차)와 비슷하지만 だに는 격식·문어예요.',
+            '<strong>기본 예문</strong>: こんな大規模な不良が起きるとは、想像だにしなかった。 (이런 대규모 불량이 일어날 줄은 상상조차 못 했다.) / 当時の苦労は、今思うだに胸が痛む。 (당시의 고생은 지금 생각만 해도 가슴이 아프다.)'
+          ]
+        },
+        {
+          t: '〜はおろか',
+          level: 'N2',
+          desc: '~은 말할 것도 없고 (더 작은 것도 못 한다)',
+          detail: [
+            '<strong>접속</strong>: 명사 + はおろか (보통 〜はおろか、〜も・さえ + 부정)',
+            '<strong>뜻</strong>: ~은 말할 것도 없고, 더 기본적인 것조차 안 된다는 뜻으로, 뒤에는 부정 표현이 와요.',
+            '<strong>쓰임</strong>: "일본어는 말할 것도 없고 영어도 못 한다", "치료는커녕 진단조차 못 받았다"처럼 더 큰 것과 더 작은 것을 대비해요.',
+            '<strong>헷갈리는 포인트</strong>: 〜はもちろん(~은 물론)은 긍정·부정 모두 가능하지만, 〜はおろか는 뒤에 부정이 와야 자연스러워요.',
+            '<strong>기본 예문</strong>: 初心者はおろか、ベテランでもこの機械には手を焼く。 (초심자는 말할 것도 없고 베테랑도 이 기계는 어려워한다.) / 休日はおろか、平日もゆっくり休めない。 (휴일은 말할 것도 없고 평일도 푹 쉬지 못한다.)'
+          ]
+        },
+        {
+          t: '〜たりとも',
+          level: 'N1',
+          desc: '~조차도 (하나도 ~않다 — 강한 부정)',
+          detail: [
+            '<strong>접속</strong>: 명사(주로 1·1명·하나) + たりとも + 부정',
+            '<strong>뜻</strong>: 최소 단위조차도 ~하지 않는다는 강한 부정이에요. (一日たりとも忘れない = 하루도 잊지 않는다)',
+            '<strong>쓰임</strong>: 後ろ에는 반드시 부정 표현이 와요. 숫자·단위 명사 뒤에 자주 붙어요.',
+            '<strong>헷갈리는 포인트</strong>: 〜たりとも는 "하나조차"라는 최소 단위 강조, 〜だに는 "상상조차"라는 문어적 강조예요. 뒤 부정이 필수인 점은 같아요.',
+            '<strong>기본 예문</strong>: 品質に関しては、一ミリたりとも妥協できない。 (품질에 관해서는 1밀리미터조차 타협할 수 없다.) / 納期は一日たりとも遅らせられない。 (납기는 하루도 늦출 수 없다.)'
+          ]
+        }
+      ]
+    },
+    {
+      group: '경어·수수',
+      items: [
+        {
+          t: '〜させていただく',
+          level: 'N2',
+          desc: '~하게 해 받다 (~하게 해 주시면 감사하겠습니다 — 겸양)',
+          detail: [
+            '<strong>접속</strong>: 1그룹 ない형 + せて + いただく, 2그룹 + させて + いただく, する → させていただく',
+            '<strong>뜻</strong>: 상대의 허락·호의를 받아 ~하게 해 받는다는 뜻으로, 하는 일을 낮춰 겸손하게 말해요.',
+            '<strong>쓰임</strong>: 비즈니스에서 "설명하게 해 받겠습니다", "確認させていただきます"처럼 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: 상대 허락이 필요 없는 일에 남용하면 어색해요. 〜させてもらう보다 더 정중하고 공식적이에요.',
+            '<strong>기본 예문</strong>: 資料を確認させていただきます。 (자료를 확인하겠습니다.) / 本日は私からご説明させていただきます。 (오늘은 제가 설명드리겠습니다.)'
+          ]
+        },
+        {
+          t: '〜お/ご〜いただく',
+          level: 'N2',
+          desc: '~해 주시다 (~해 주시면 감사하겠습니다 — 겸양)',
+          detail: [
+            '<strong>접속</strong>: お + 和語 동사 ます형 어간 + いただく / ご + 漢語 명사 + いただく',
+            '<strong>뜻</strong>: 상대가 해 주는 행동을 공손하게 표현하는 겸양어예요. 〜てもらう의 겸양 형태예요.',
+            '<strong>쓰임</strong>: お読みいただく(읽어 주시다), ご確認いただく(확인해 주시다)처럼 비즈니스 문서·메일에서 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜ていただく는 동사 て형 뒤(確認していただく), お/ご〜いただく는 명사형 중간에 끼워 넣는 형태예요. する 동사는 ご説明いただく처럼 ご+명사+いただく예요.',
+            '<strong>기본 예문</strong>: ご確認いただけますと幸いです。 (확인해 주시면 감사하겠습니다.) / お時間をいただきありがとうございます。 (시간을 내 주셔서 감사합니다.)'
+          ]
+        },
+        {
+          t: '〜お/ご〜いたす',
+          level: 'N2',
+          desc: '~해 드리다 (~을 하다 — 겸양)',
+          detail: [
+            '<strong>접속</strong>: お + 和語 동사 ます형 어간 + いたす / ご + 漢語 명사 + いたす',
+            '<strong>뜻</strong>: 내가 ~하다를 낮춰 표현하는 겸양어예요. 〜する를 낮춘 형태예요.',
+            '<strong>쓰임</strong>: お知らせいたします(알려 드립니다), ご連絡いたします(연락드립니다)처럼 공식적인 안내에 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: 〜いたす는 상대를 높이지 않고 내 행동만 낮춰요. 상대에게 ~해 받을 때는 いただく, 내가 ~해 드릴 때는 いたす예요.',
+            '<strong>기본 예문</strong>: 結果は明日改めてご連絡いたします。 (결과는 내일 다시 연락드리겠습니다.) / 当日のご案内はこちらでお知らせいたします。 (당일 안내는 이쪽에서 알려 드리겠습니다.)'
+          ]
+        },
+        {
+          t: '〜お/ご〜申し上げる',
+          level: 'N2',
+          desc: '~을 드리다 / ~을 말씀드리다 (더 높은 겸양)',
+          detail: [
+            '<strong>접속</strong>: お + 和語 동사 ます형 어간 + 申し上げる / ご + 漢語 명사 + 申し上げる',
+            '<strong>뜻</strong>: 말하다·하다를 아주 낮춰 상대에게 정중하게 말할 때 써요. 〜いたす보다 한 단계 더 겸손한 느낌이에요.',
+            '<strong>쓰임</strong>: お礼申し上げます(감사드립니다), ご連絡申し上げます(연락드립니다)처럼 인사·감사 표현에 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: 申し上げる는 말하다라는 뜻의 겸양어지만, ご〜申し上げる 형태로 "~드리다" 의미도 돼요. お願い申し上げます(부탁드립니다)처럼 관용 표현이 많아요.',
+            '<strong>기본 예문</strong>: 平素はお世話になっております。心よりお礼申し上げます。 (평소 신세지고 있습니다. 진심으로 감사드립니다.) / ご迷惑をおかけしたことを深くお詫び申し上げます。 (폐를 끼친 점 깊이 사과드립니다.)'
+          ]
+        },
+        {
+          t: '〜ていただく / 〜てくださる',
+          level: 'N2',
+          desc: '~해 주시다 — いただく는 내가 받음, くださる는 상대가 주심',
+          detail: [
+            '<strong>형태 1 (〜ていただく)</strong>: (내가) ~해 받다 = 상대에게 ~해 주시면 감사 — 確認していただく (내가 확인을 받는다)',
+            '<strong>형태 2 (〜てくださる)</strong>: 상대가 ~해 주시다 = 確認してくださる (상대가 확인해 주신다)',
+            '<strong>주어 구별</strong>: 私は先生に教えていただいた(내가 배웠다) / 先生が教えてくださった(선생님이 가르쳐 주셨다) — 주어에 따라 いただく·くださる를 골라요.',
+            '<strong>헷갈리는 포인트</strong>: 〜てくださる의 주어는 상대, 〜ていただく의 주어는 나(또는 내 편)예요. 〜てさしあげる는 윗사람에게는 어색해요.',
+            '<strong>기본 예문</strong>: 部長が現場を見てくださいました。 (부장님이 현장을 봐 주셨습니다.) / 先輩に資料を確認していただきました。 (선배가 자료를 확인해 주셨습니다.)'
+          ]
+        },
+        {
+          t: '〜お/ご〜願う',
+          level: 'N2',
+          desc: '~해 주시기를 부탁드립니다 (~을 부탁드립니다)',
+          detail: [
+            '<strong>접속</strong>: お + 和語 동사 ます형 어간 + 願う / ご + 漢語 명사 + 願う (주로 お〜願います 형태)',
+            '<strong>뜻</strong>: 상대에게 ~해 주시기를 부탁드린다는 정중한 부탁 표현이에요.',
+            '<strong>쓰임</strong>: お願いします의 격식 형태로, 안내문·비즈니스 메일에서 ご協力お願いいたします, ご確認お願いいたします처럼 자주 써요.',
+            '<strong>헷갈리는 포인트</strong>: お〜願います는 お〜ください보다 정중하지만 させていただく처럼 겸양이 아니라 부탁의 정중 표현이에요. ご〜いただく(받음)와 주어가 다르니 구별하세요.',
+            '<strong>기본 예문</strong>: こちらの資料をご確認願います。 (이 자료를 확인해 주시기 바랍니다.) / ご協力のほど、お願いいたします。 (협조 부탁드립니다.)'
+          ]
+        }
+      ]
+    }
+  ]
+};
+
 /* ---- 복습 먼저 배너 (review 상태 단어가 있으면 Day 화면 상단에 요약 표시) ---- */
 function updateReviewFirstBanner() {
   const el = document.getElementById('reviewFirstBanner');
@@ -2559,6 +3576,14 @@ function indexLatestKey(days) {
 function updateIndexToggleAll(renderedDays, latest, searching) {
   const btn = document.getElementById('indexToggleAllBtn');
   if (!btn) return;
+  if (idxSub === 'bank') {
+    if (!bankRenderedGroups.length) { btn.classList.add('hidden'); return; }
+    btn.classList.remove('hidden');
+    const allOpen = bankRenderedGroups.every(gname => bankGroupExpanded(curLang + '-' + gname, searching));
+    btn.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+    btn.setAttribute('aria-label', allOpen ? '모든 주제 접기' : '모든 주제 펼치기');
+    return;
+  }
   if (!renderedDays.length) { btn.classList.add('hidden'); return; }
   btn.classList.remove('hidden');
   const allOpen = renderedDays.every(dk => indexDayExpanded(dk, latest, searching));
@@ -2567,10 +3592,27 @@ function updateIndexToggleAll(renderedDays, latest, searching) {
 }
 
 function toggleAllIndexDays() {
-  const days = DATA[curLang].days;
-  const latest = indexLatestKey(days);
   const q = indexQuery.trim().toLowerCase();
   const searching = !!q;
+  if (idxSub === 'bank') {
+    const renderedGroups = bankRenderedGroups.slice();
+    if (!renderedGroups.length) return;
+    const allOpen = renderedGroups.every(gname => bankGroupExpanded(curLang + '-' + gname, searching));
+    if (searching) {
+      if (allOpen) renderedGroups.forEach(gname => { bankSearchCollapsedGroups[curLang + '-' + gname] = true; });
+      else bankSearchCollapsedGroups = {};
+    } else {
+      renderedGroups.forEach(gname => {
+        const gk = curLang + '-' + gname;
+        if (!allOpen) bankGroupOpen[gk] = true;
+        else delete bankGroupOpen[gk];
+      });
+    }
+    renderIndex();
+    return;
+  }
+  const days = DATA[curLang].days;
+  const latest = indexLatestKey(days);
   const rendered = indexRenderedDays;
   if (!rendered.length) return;
   const allOpen = rendered.every(dk => indexDayExpanded(dk, latest, searching));
@@ -2615,7 +3657,7 @@ function indexGrammarParts(g) {
 function indexGrammarMatches(g, q) {
   if (!q) return true;
   const parts = indexGrammarParts(g);
-  const hay = [g.grammar, g.desc].concat(parts.explain, parts.examples).map(indexPlain).join(' ').toLowerCase();
+  const hay = [g.grammar || g.t, g.level, g.desc].concat(parts.explain, parts.examples).map(indexPlain).join(' ').toLowerCase();
   return hay.indexOf(q) >= 0;
 }
 
@@ -2624,13 +3666,297 @@ function indexWordMatches(w, q) {
   return [w.w, w.sub, w.m, w.ex].join(' ').toLowerCase().indexOf(q) >= 0;
 }
 
+/* ---- 📑 전체목록 서브탭: 📅 Day별 목록 / 📚 필수 문법 도감 ---- */
+let idxSub = 'days';
+const bankGroupOpen = {};              // 사용자가 직접 펼친 주제 그룹
+let bankSearchCollapsedGroups = {};   // 검색 중 사용자가 접은 주제 그룹
+const bankItemOpen = {};              // 사용자가 직접 펼친 도감 문법
+let bankSearchClosedItems = {};       // 검색 중 사용자가 접은 도감 문법
+let bankRenderedGroups = [];
+
+function setIdxSub(sub) {
+  const next = sub === 'bank' ? 'bank' : 'days';
+  if (idxSub === next) return;
+  idxSub = next;
+  indexSearchCollapsed = {};
+  bankSearchCollapsedGroups = {};
+  bankSearchClosedItems = {};
+  renderIndex();
+}
+
+function syncIndexSubUI(isBank) {
+  document.querySelectorAll('.idx-subtab').forEach(b => {
+    const on = (b.dataset.idxsub === 'bank') === isBank;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const filterRow = document.getElementById('indexFilterRow');
+  if (filterRow) filterRow.classList.toggle('hidden', isBank);
+  const searchEl = document.getElementById('indexSearch');
+  if (searchEl) {
+    const ph = isBank ? '필수 문법·뜻·예문 검색...' : 'Day 문법·단어·뜻 검색...';
+    if (searchEl.placeholder !== ph) searchEl.placeholder = ph;
+    const al = isBank ? '필수 문법·뜻·예문 검색' : 'Day 문법·단어·뜻 검색';
+    if (searchEl.getAttribute('aria-label') !== al) searchEl.setAttribute('aria-label', al);
+  }
+}
+
+function idxNorm(s) {
+  return indexPlain(s).toLowerCase().replace(/[〜~～\s]/g, '');
+}
+
+function bankGroups() {
+  return (typeof GRAMMAR_BANK !== 'undefined' && GRAMMAR_BANK[curLang]) || [];
+}
+
+function bankItemMatches(item, q, groupName) {
+  const nq = idxNorm(q || '');
+  if (!nq) return true;
+  const hay = idxNorm([groupName || '', item.t, item.level, item.desc].concat(item.detail || []).join(' '));
+  return hay.indexOf(nq) >= 0;
+}
+
+function bankMatchGroups(q) {
+  return bankGroups().map(gr => ({
+    group: gr.group,
+    items: (gr.items || []).filter(it => bankItemMatches(it, q, gr.group))
+  })).filter(gr => gr.items.length);
+}
+
+function bankMatchCount(q) {
+  return bankMatchGroups(q).reduce((n, gr) => n + gr.items.length, 0);
+}
+
+function dayMatchCount(q) {
+  const days = DATA[curLang].days;
+  let n = 0;
+  Object.keys(days).forEach(dk => {
+    const day = days[dk];
+    (day.grammars || []).forEach(g => { if (indexGrammarMatches(g, q)) n++; });
+    (day.words || []).forEach(w => { if (indexWordMatches(w, q)) n++; });
+  });
+  return n;
+}
+
+function bankGroupExpanded(gk, searching) {
+  if (searching) return !bankSearchCollapsedGroups[gk];
+  return !!bankGroupOpen[gk];
+}
+
+function bankItemExpanded(ik, searching) {
+  if (searching) return !bankSearchClosedItems[ik];
+  return !!bankItemOpen[ik];
+}
+
+function makeIdxCrossHint(target, mainText, goText) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'idx-cross-hint';
+  const main = document.createElement('span');
+  main.textContent = mainText + ' — ';
+  const go = document.createElement('span');
+  go.className = 'idx-cross-go';
+  go.textContent = goText;
+  btn.appendChild(main);
+  btn.appendChild(go);
+  btn.onclick = () => setIdxSub(target);
+  return btn;
+}
+
+function renderGrammarBank(q) {
+  const el = document.getElementById('grammarBankList');
+  const sumEl = document.getElementById('indexSummary');
+  const listEl = document.getElementById('indexList');
+  if (!el) return;
+  if (listEl) { listEl.innerHTML = ''; listEl.classList.add('hidden'); }
+  el.classList.remove('hidden');
+  el.innerHTML = '';
+  const searching = !!q;
+  const allGroups = bankGroups();
+  const groups = bankMatchGroups(q);
+  const total = allGroups.reduce((n, gr) => n + (gr.items || []).length, 0);
+  const shown = groups.reduce((n, gr) => n + gr.items.length, 0);
+  const rendered = [];
+
+  groups.forEach(({ group, items }, gi) => {
+    rendered.push(group);
+    const gk = curLang + '-' + group;
+    const expanded = bankGroupExpanded(gk, searching);
+    const sec = document.createElement('section');
+    sec.className = 'card idx-day';
+    sec.dataset.bankGroup = group;
+
+    const head = document.createElement('div');
+    head.className = 'idx-day-head';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'idx-day-toggle';
+    toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    toggle.setAttribute('aria-controls', 'idxBankBody' + gi);
+    const caret = document.createElement('span');
+    caret.className = 'idx-day-caret';
+    caret.textContent = expanded ? '▼' : '▶';
+    const headText = document.createElement('span');
+    headText.className = 'idx-day-headtext';
+    const title = document.createElement('span');
+    title.className = 'idx-day-title';
+    title.textContent = group;
+    const meta = document.createElement('span');
+    meta.className = 'idx-day-meta';
+    meta.textContent = ` · ${items.length}개`;
+    headText.appendChild(title);
+    headText.appendChild(meta);
+    toggle.appendChild(caret);
+    toggle.appendChild(headText);
+    head.appendChild(toggle);
+
+    const body = document.createElement('div');
+    body.className = 'idx-day-body' + (expanded ? '' : ' hidden');
+    body.id = 'idxBankBody' + gi;
+
+    toggle.onclick = () => {
+      const open = body.classList.contains('hidden');
+      if (searching) {
+        if (open) delete bankSearchCollapsedGroups[gk];
+        else bankSearchCollapsedGroups[gk] = true;
+      } else if (open) {
+        bankGroupOpen[gk] = true;
+      } else {
+        delete bankGroupOpen[gk];
+      }
+      body.classList.toggle('hidden', !open);
+      caret.textContent = open ? '▼' : '▶';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      updateIndexToggleAll([], null, searching);
+    };
+
+    items.forEach(item => {
+      const ik = curLang + '-bank-' + item.t;
+      const itemExpanded = bankItemExpanded(ik, searching);
+      const wrap = document.createElement('div');
+      wrap.className = 'idx-item';
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'idx-row';
+      row.setAttribute('aria-expanded', itemExpanded ? 'true' : 'false');
+      const ic = document.createElement('span');
+      ic.className = 'idx-caret';
+      ic.textContent = itemExpanded ? '▼' : '▶';
+      const main = document.createElement('span');
+      main.className = 'idx-main';
+      const tTitle = document.createElement('span');
+      tTitle.className = 'idx-title';
+      tTitle.textContent = item.t;
+      if (item.level) {
+        const lv = document.createElement('span');
+        lv.className = 'idx-level';
+        lv.textContent = item.level;
+        tTitle.appendChild(lv);
+      }
+      main.appendChild(tTitle);
+      if (item.desc) {
+        const sub = document.createElement('span');
+        sub.className = 'idx-sub';
+        sub.textContent = item.desc;
+        main.appendChild(sub);
+      }
+      row.appendChild(ic);
+      row.appendChild(main);
+
+      const detail = document.createElement('div');
+      detail.className = 'idx-detail' + (itemExpanded ? '' : ' hidden');
+      const parts = indexGrammarParts(item);
+      if (parts.explain.length) {
+        const ul = document.createElement('ul');
+        parts.explain.forEach(x => {
+          const li = document.createElement('li');
+          li.innerHTML = x;
+          ul.appendChild(li);
+        });
+        detail.appendChild(ul);
+      }
+      if (parts.examples.length) {
+        const box = document.createElement('div');
+        box.className = 'idx-examples';
+        const lab = document.createElement('p');
+        lab.className = 'idx-ex-label';
+        lab.textContent = '기본 예문';
+        box.appendChild(lab);
+        const lines = [];
+        parts.examples.forEach(x => {
+          String(x).split(/\s+\/\s+/).forEach(p => { if (p.trim()) lines.push(p.trim()); });
+        });
+        lines.forEach(line => {
+          const p = document.createElement('p');
+          p.className = 'idx-ex-line';
+          p.textContent = line;
+          box.appendChild(p);
+        });
+        detail.appendChild(box);
+      }
+      row.onclick = () => {
+        const open = detail.classList.contains('hidden');
+        if (searching) {
+          if (open) delete bankSearchClosedItems[ik];
+          else bankSearchClosedItems[ik] = true;
+        } else if (open) {
+          bankItemOpen[ik] = true;
+        } else {
+          delete bankItemOpen[ik];
+        }
+        detail.classList.toggle('hidden', !open);
+        ic.textContent = open ? '▼' : '▶';
+        row.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      wrap.appendChild(row);
+      wrap.appendChild(detail);
+      body.appendChild(wrap);
+    });
+
+    sec.appendChild(head);
+    sec.appendChild(body);
+    el.appendChild(sec);
+  });
+
+  bankRenderedGroups = rendered;
+  if (sumEl) {
+    if (!total) sumEl.textContent = '';
+    else if (!searching) {
+      const langLabel = curLang === 'en' ? '영어 필수 문법' : '일본어 N1·N2 필수 문법';
+      sumEl.textContent = `${langLabel} ${total}개 · ${allGroups.length}개 주제`;
+    } else {
+      sumEl.textContent = `표시 ${shown}개 / 전체 ${total}개 (${groups.length}개 주제)`;
+    }
+  }
+  updateIndexToggleAll([], null, searching);
+  if (!shown) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-box';
+    const strong = document.createElement('strong');
+    strong.textContent = '찾는 문법이 없어요';
+    empty.appendChild(strong);
+    empty.appendChild(document.createTextNode('다른 문법·뜻·예문으로 검색하거나 서브탭을 바꿔 보세요.'));
+    el.appendChild(empty);
+  }
+  if (searching) {
+    const dayCount = dayMatchCount(q);
+    if (dayCount > 0) el.appendChild(makeIdxCrossHint('days', `📅 Day별 목록에서도 ${dayCount}개 찾았어요`, '눌러서 Day별 목록 보기 →'));
+  }
+}
+
 function renderIndex() {
   const listEl = document.getElementById('indexList');
+  const bankEl = document.getElementById('grammarBankList');
   const sumEl = document.getElementById('indexSummary');
   if (!listEl) return;
-  listEl.innerHTML = '';
+  const isBank = idxSub === 'bank';
+  syncIndexSubUI(isBank);
   const q = indexQuery.trim().toLowerCase();
   const searching = !!q;
+  if (isBank) { renderGrammarBank(q); return; }
+  listEl.classList.remove('hidden');
+  if (bankEl) { bankEl.classList.add('hidden'); bankEl.innerHTML = ''; }
+  listEl.innerHTML = '';
   const days = DATA[curLang].days;
   const dayKeys = Object.keys(days).map(Number).sort((a, b) => a - b); // Day 1 → 최신 순 (오름차순)
   const latest = dayKeys.length ? dayKeys[dayKeys.length - 1] : null;
@@ -2908,6 +4234,10 @@ function renderIndex() {
     empty.appendChild(strong);
     empty.appendChild(document.createTextNode('다른 단어·문법·뜻으로 검색하거나 필터를 바꿔 보세요.'));
     listEl.appendChild(empty);
+  }
+  if (searching) {
+    const bankCount = bankMatchCount(q);
+    if (bankCount > 0) listEl.appendChild(makeIdxCrossHint('bank', `📚 필수 문법 도감에서도 ${bankCount}개 찾았어요`, '눌러서 도감 보기 →'));
   }
 }
 
@@ -3246,7 +4576,12 @@ document.querySelectorAll('#indexFilterRow .filter-btn').forEach(btn => {
 document.getElementById('indexSearch').addEventListener('input', e => {
   indexQuery = e.target.value || '';
   indexSearchCollapsed = {};
+  bankSearchCollapsedGroups = {};
+  bankSearchClosedItems = {};
   renderIndex();
+});
+document.querySelectorAll('.idx-subtab').forEach(btn => {
+  btn.onclick = () => setIdxSub(btn.dataset.idxsub || 'days');
 });
 
 document.getElementById('daySelect').addEventListener('change', e => selectDay(e.target.value));
