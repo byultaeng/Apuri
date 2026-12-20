@@ -143,17 +143,20 @@ VARIANTS = {
     },
 }
 
-# 태국인용 한국어 학습 앱 Hanmal (/kr/) — 템플릿(hanmal_template.html) + hanmal_levels.json
+# 태국인용 한국어 학습 앱 Fluentia TH (/kr/, 예전 이름 Hanmal — 주소·localStorage 키는 그대로) — 템플릿(hanmal_template.html) + hanmal_levels.json
 KR_CFG = {
     "lang": "kr",
-    "title": "ฮันมัล · Hanmal — เรียนภาษาเกาหลี",
-    "short_name": "Hanmal",
-    "manifest_name": "ฮันมัล · Hanmal",
+    "title": "Fluentia TH — เรียนภาษาเกาหลี",
+    "short_name": "Fluentia TH",
+    "manifest_name": "Fluentia TH",
     "manifest_desc": "แอปเรียนภาษาเกาหลีสำหรับคนไทย บทละ 10 คำ ไวยากรณ์ 3 ข้อ ประโยค 6 ประโยค และแบบทดสอบ 8 ข้อ",
     "theme_color": "#0D9488",
 }
 
 INJECT_RE = re.compile(r"<!-- PWA-INJECT-START -->.*?<!-- PWA-INJECT-END -->\n?", re.S)
+# 피클 미니앱 원본에만 들어 있는 인라인 뱅크 데이터 블록(오프라인용). docs 배포본에서는 걷어내고
+# 같은 내용을 docs/fluentia_jp_banks.json · docs/fluentia_en_banks.json 에서 fetch 한다.
+BANKS_INLINE_RE = re.compile(r"<!-- FLUENTIA-BANKS-INLINE-START -->.*?<!-- FLUENTIA-BANKS-INLINE-END -->\n?", re.S)
 
 
 def source_hash():
@@ -198,11 +201,21 @@ def source_hash():
                 h.update(name.encode("utf-8"))
                 h.update(b":")
                 h.update(hashlib.sha256(f.read()).digest())
+    # 뱅크 JSON(검수 완료 데이터)도 지문에 넣어, 데이터가 바뀌면 배포 버전이 올라가게 한다.
+    h.update(b"\0banks\0")
+    for name in ("fluentia_jp_banks.json", "fluentia_en_banks.json"):
+        p = os.path.join(DOCS, name)
+        if os.path.isfile(p):
+            with open(p, "rb") as f:
+                h.update(name.encode("utf-8"))
+                h.update(b":")
+                h.update(hashlib.sha256(f.read()).digest())
     return h.hexdigest(), names, knames, hnames
 
 
 def build_docs_html(source_text, version):
     stripped = INJECT_RE.sub("", source_text)
+    stripped = BANKS_INLINE_RE.sub("", stripped)
     if "</head>" not in stripped:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
     stripped = _sub_once(r"<title>[^<]*</title>",
@@ -425,6 +438,7 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
     lang = cfg["lang"]
     other = "jp" if lang == "en" else "en"
     s = INJECT_RE.sub("", source_text)
+    s = BANKS_INLINE_RE.sub("", s)
 
     # 1) 제목·헤더 (h1에 이미 그 앱 이름이 크게 들어가므로 brand-names 줄은 중복이라 뺀다)
     s = _sub_once(r"<title>[^<]*</title>", lambda m: "<title>%s</title>" % cfg["title"], s, "<title>")
