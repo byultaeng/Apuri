@@ -10,10 +10,10 @@
   오디오(audio/ → ../audio/), 아이콘(icons/ → ../icons/),
   manifest(./manifest.json), 서비스워커(../sw.js) 경로를 전용 경로에 맞추고,
   다른 언어 데이터(DATA.xx)는 스크립트에서 제거하고 복습함도 한 언어만 보여 준다.
-- 태국인용 한국어 학습 Fluentia TH(/kr/)는 공개 웹앱에서 뺐다. docs/kr/ 은 지우고
-  다시 만들지 않는다. 대신 안드로이드 APK(Fluentia-TH.apk)에 넣을 HTML 을
-  apk-src/th/index.html 로 만든다(hanmal_template.html + hanmal_levels.json).
-- 통합 Fluentia APK(Fluentia.apk)에 넣을 통합 HTML 도 apk-src/fluentia/index.html 로 만든다.
+- 통합 Fluentia 는 docs/all/, 태국인용 한국어 학습 Fluentia TH 는 docs/th/ 로 만든다.
+  허브(docs/index.html)에는 EN·JP 만 노출하고, 통합·TH 는 APK 가 실시간으로 불러온다.
+  원본 HTML 은 apk-src/fluentia/index.html · apk-src/th/index.html 에도 남긴다.
+  예전 docs/kr/ 은 지우고 다시 만들지 않는다.
 - audio/*.mp3 (및 fluentia_jp_audio/) 를 docs/audio/ 로 복사한다(hanmal_audio 는 APK 용으로만 사용).
 - docs/version.json 에 배포 버전({"version": "<SW 캐시 이름>-<원본 지문>"})을 기록하고,
   각 HTML 의 APP_VERSION 상수에 같은 값을 심는다(새 버전 감지 배너가 version.json 과 비교).
@@ -150,7 +150,7 @@ VARIANTS = {
 
 # 태국인용 한국어 학습 앱 Fluentia TH (/kr/, 예전 이름 Hanmal — 주소·localStorage 키는 그대로) — 템플릿(hanmal_template.html) + hanmal_levels.json
 KR_CFG = {
-    "lang": "kr",
+    "lang": "th",
     "title": "Fluentia TH — เรียนภาษาเกาหลี",
     "short_name": "Fluentia TH",
     "manifest_name": "Fluentia TH",
@@ -370,7 +370,7 @@ __GA__
 
   <section class="apk" aria-label="안드로이드 앱 다운로드">
     <h3>📱 안드로이드 앱 (APK)</h3>
-    <p>학습 데이터와 오디오를 앱 안에 담아 오프라인에서도 바로 동작합니다. 내려받아 설치해 보세요.</p>
+    <p>앱을 열면 최신 웹앱을 실시간으로 불러옵니다. 인터넷 연결이 필요합니다.</p>
     <div class="dl-grid">
       <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia.apk"><b>Fluentia</b><span>영어·일본어 통합</span></a>
       <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-EN.apk"><b>Fluentia EN</b><span>영어 전용</span></a>
@@ -404,8 +404,55 @@ def build_apk_fluentia_html(source_text, version):
     stripped = _sub_once(r"<title>[^<]*</title>",
                          lambda m: "<title>%s</title>" % APP_NAME, stripped, "<title>")
     stripped = inject_version(stripped, version, False)
-    # 앱은 로컬 assets(https://appassets.androidplatform.net/assets/)에서 열리므로 manifest·SW 등록 없이 GA 만 넣는다.
+    # apk-src 원본은 manifest·SW 등록 없이 GA 만 넣는다. docs/all 은 build_all_html 이 따로 만든다.
     return stripped.replace("</head>", GA_BLOCK + "</head>", 1)
+
+
+ALL_CFG = {
+    "lang": "all",
+    "title": "Fluentia",
+    "short_name": "Fluentia",
+    "manifest_name": "Fluentia",
+    "manifest_desc": "매일 오전 6시에 새 Day가 추가되는 영어·일본어 통합 공부 앱.",
+    "theme_color": "#2563EB",
+}
+
+
+def build_all_html(source_text, version):
+    """통합 Fluentia 웹앱(docs/all/index.html). APK(Fluentia.apk)가 실시간으로 불러온다."""
+    s = INJECT_RE.sub("", source_text)
+    s = BANKS_INLINE_RE.sub("", s)
+    s = _sub_once(r"<title>[^<]*</title>", lambda m: "<title>%s</title>" % APP_NAME, s, "<title>")
+    # 한 단계 하위 경로(/Apuri/all/) 기준: 오디오·뱅크 JSON·version.json 을 한 단계 위로
+    s = re.sub(r"(['\"`])audio/", lambda m: m.group(1) + "../audio/", s)
+    if re.search(r"['\"`]audio/", s):
+        raise RuntimeError("통합 앱 변환 실패: ../ 로 바꾸지 못한 audio/ 경로가 있습니다")
+    s = _sub_once(r"/\\/\(en\|jp\)\\/", lambda m: r"/\/(en|jp|all)\/", s, "뱅크 JSON 경로")
+    s = inject_version(s, version, True)
+    if "</head>" not in s:
+        raise RuntimeError("index.html 에 </head> 태그가 없습니다")
+    return s.replace("</head>", variant_pwa_block(ALL_CFG) + "</head>", 1)
+
+
+def build_all_manifest():
+    manifest = {
+        "name": ALL_CFG["manifest_name"],
+        "short_name": ALL_CFG["short_name"],
+        "description": ALL_CFG["manifest_desc"],
+        "lang": "ko",
+        "dir": "ltr",
+        "start_url": "%s/all/" % SITE_BASE,
+        "scope": "%s/all/" % SITE_BASE,
+        "display": "standalone",
+        "orientation": "portrait",
+        "background_color": "#F6F4EE",
+        "theme_color": ALL_CFG["theme_color"],
+        "icons": [
+            {"src": "../icons/" + name, "sizes": sizes, "type": "image/png", "purpose": purpose}
+            for name, sizes, purpose in ICON_SPECS
+        ],
+    }
+    return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
 
 
 def sw_cache_name():
@@ -812,7 +859,7 @@ def main():
         hanmal = json.load(f)
 
     # 공개 웹앱: 언어 선택 허브(docs/index.html) + 영어 전용 + 일본어 전용.
-    # 태국인용 한국어(TH)는 웹앱에서 빼고 APK 전용 HTML 만 apk-src/th/index.html 로 만든다.
+    # 통합(all)·태국인용 한국어(th)는 허브에 노출하지 않고 APK 가 실시간으로 불러온다.
     version = site_version(cur_hash)
     outputs = [(DOCS_HTML, build_hub_html(version), "index.html")]
     for lang, cfg in VARIANTS.items():
@@ -820,6 +867,14 @@ def main():
                         build_variant_html(source_text, cfg, fluentia_jp, version), lang + "/index.html"))
         outputs.append((os.path.join(DOCS, lang, "manifest.json"),
                         build_variant_manifest(cfg), lang + "/manifest.json"))
+    outputs.append((os.path.join(DOCS, "all", "index.html"),
+                    build_all_html(source_text, version), "all/index.html"))
+    outputs.append((os.path.join(DOCS, "all", "manifest.json"),
+                    build_all_manifest(), "all/manifest.json"))
+    outputs.append((os.path.join(DOCS, "th", "index.html"),
+                    build_kr_html(hanmal_template, hanmal, version), "th/index.html"))
+    outputs.append((os.path.join(DOCS, "th", "manifest.json"),
+                    build_kr_manifest(KR_CFG), "th/manifest.json"))
     outputs.append((APK_FLUENTIA_HTML,
                     build_apk_fluentia_html(source_text, version), "apk-src/fluentia/index.html"))
     outputs.append((APK_TH_HTML,
@@ -844,10 +899,11 @@ def main():
             changed = True
 
     os.makedirs(DOCS_AUDIO, exist_ok=True)
-    # 공개 웹앱(EN·JP)이 쓰는 오디오만 docs/audio/ 에 둔다. hanmal_* 오디오는 APK 에만 넣는다.
-    want = set(audio_names) | set(fluentia_jp_audio_names)
+    # EN·JP·통합·TH 웹앱이 쓰는 오디오를 모두 docs/audio/ 에 둔다(APK 실시간 로딩용).
+    want = set(audio_names) | set(fluentia_jp_audio_names) | set(hanmal_audio_names)
     audio_jobs = ([(SRC_AUDIO, name) for name in audio_names]
-                  + [(FLUENTIA_JP_AUDIO_SRC, name) for name in fluentia_jp_audio_names])
+                  + [(FLUENTIA_JP_AUDIO_SRC, name) for name in fluentia_jp_audio_names]
+                  + [(HANMAL_AUDIO_SRC, name) for name in hanmal_audio_names])
     for src_dir, name in audio_jobs:
         src = os.path.join(src_dir, name)
         dst = os.path.join(DOCS_AUDIO, name)
