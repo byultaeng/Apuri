@@ -13,6 +13,8 @@
 - 통합 Fluentia 는 docs/all/, 태국인용 한국어 학습 Fluentia TH 는 docs/th/ 로 만든다.
   허브(docs/index.html)에는 EN·JP 만 노출하고, 통합·TH 는 APK 가 실시간으로 불러온다.
   원본 HTML 은 apk-src/fluentia/index.html · apk-src/th/index.html 에도 남긴다.
+  아이폰 Safari '홈 화면에 추가' 전용 PWA 인 docs/th-ios/ (https://byultaeng.github.io/Apuri/th-ios/) 도
+  같은 hanmal 템플릿에서 iOS 전용 메타·Safe Area·안내 배너만 덧입혀 함께 만든다(허브에는 노출하지 않음).
   예전 docs/kr/ 은 지우고 다시 만들지 않는다.
 - audio/*.mp3 (및 fluentia_jp_audio/) 를 docs/audio/ 로 복사한다(hanmal_audio 는 APK 용으로만 사용).
 - docs/version.json 에 배포 버전({"version": "<SW 캐시 이름>-<원본 지문>"})을 기록하고,
@@ -159,6 +161,111 @@ KR_CFG = {
     "manifest_desc": "แอปเรียนภาษาเกาหลีสำหรับคนไทย บทละ 10 คำ ไวยากรณ์ 3 ข้อ ประโยค 6 ประโยค และแบบทดสอบ 8 ข้อ",
     "theme_color": "#0D9488",
 }
+
+KR_IOS_SLUG = "th-ios"
+
+# docs/th-ios/ (아이폰 Safari '홈 화면에 추가' 전용 PWA) 용 iOS 메타·Safe Area·안내 배너.
+# docs/th/ 와 같은 hanmal 템플릿에서 만들되 iOS 전용 요소만 덧입힌다.
+KR_IOS_PWA_STYLE = """  /* iOS Safe Area (노치·다이나믹 아일랜드 · 홈 인디케이터) — th-ios 전용 */
+  .wrap {
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  body.has-ios-install-banner .wrap { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+  /* 태국어 '홈 화면에 추가' 안내 배너 (iOS Safari 일반 브라우저에서만 표시) */
+  .ios-install-banner {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 9999; display: flex; align-items: center; gap: 10px;
+    max-width: 656px; margin: 0 auto;
+    padding: 12px 10px 12px 14px;
+    border: 1.5px solid var(--kr); border-radius: 16px;
+    background: var(--surface); color: var(--ink);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  }
+  .ios-install-banner .ib-text { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+  .ios-install-banner .ib-close {
+    flex: 0 0 auto; width: 40px; height: 40px; border: none; border-radius: 999px;
+    background: var(--surface-sub); color: var(--ink);
+    font-family: inherit; font-size: 20px; font-weight: 800; line-height: 1;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .ios-install-banner .ib-close:active { filter: brightness(0.94); }
+  .ios-install-banner .ib-close:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--kr-soft); }
+"""
+
+KR_IOS_PWA_BLOCK = """<!-- PWA-INJECT-START -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../icons/icon-512.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<meta name="application-name" content="__APP_TITLE__">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="__APP_TITLE__">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+__STYLE__</style>
+__SW_JS__
+__GA__<!-- PWA-INJECT-END -->
+"""
+
+KR_IOS_BANNER_HTML = """<script>
+/* ---- iPhone '홈 화면에 추가' 안내 배너 (th-ios 전용) ----
+   - iOS Safari 일반 브라우저(window.navigator.standalone !== true 이고 display-mode: standalone 도 아닐 때)에서만 표시
+   - 홈 화면 앱 모드로 열면 숨김. 닫기(×) 누르면 localStorage 에 기억해 다시 뜨지 않음. ---- */
+(function () {
+  var DISMISS_KEY = 'fluentia_th_ios_install_banner_v1';
+  function isStandalone() {
+    try {
+      if (window.navigator.standalone === true) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) {}
+    return false;
+  }
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    // iPadOS 13+ (Macintosh UA + 터치 맥)
+    if (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1) return true;
+    return false;
+  }
+  function isDismissed() {
+    try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
+  }
+  function showInstallBanner() {
+    if (isStandalone() || isDismissed() || !isIOS()) return;
+    if (document.getElementById('iosInstallBanner')) return;
+    var bar = document.createElement('div');
+    bar.id = 'iosInstallBanner';
+    bar.className = 'ios-install-banner';
+    bar.setAttribute('role', 'note');
+    var text = document.createElement('span');
+    text.className = 'ib-text';
+    text.textContent = 'แตะปุ่มแชร์ (□↑) ด้านล่าง แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" เพื่อใช้งานเหมือนแอป';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.id = 'iosInstallBannerClose';
+    close.className = 'ib-close';
+    close.setAttribute('aria-label', 'ปิด');
+    close.textContent = '×';
+    close.addEventListener('click', function () {
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+      document.body.classList.remove('has-ios-install-banner');
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+    });
+    bar.appendChild(text);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+    document.body.classList.add('has-ios-install-banner');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showInstallBanner);
+  else showInstallBanner();
+})();
+</script>
+"""
+
 
 INJECT_RE = re.compile(r"<!-- PWA-INJECT-START -->.*?<!-- PWA-INJECT-END -->\n?", re.S)
 # 피클 미니앱 원본에만 들어 있는 인라인 뱅크 데이터 블록(오프라인용). docs 배포본에서는 걷어내고
@@ -853,15 +960,16 @@ def build_kr_html(template_text, hanmal, version):
     return s.replace("</head>", variant_pwa_block(KR_CFG) + "</head>", 1)
 
 
-def build_kr_manifest(cfg):
+def build_kr_manifest(cfg, slug=None):
+    slug = slug or cfg["lang"]
     manifest = {
         "name": cfg["manifest_name"],
         "short_name": cfg["short_name"],
         "description": cfg["manifest_desc"],
         "lang": "th",
         "dir": "ltr",
-        "start_url": "%s/%s/" % (SITE_BASE, cfg["lang"]),
-        "scope": "%s/%s/" % (SITE_BASE, cfg["lang"]),
+        "start_url": "%s/%s/" % (SITE_BASE, slug),
+        "scope": "%s/%s/" % (SITE_BASE, slug),
         "display": "standalone",
         "orientation": "portrait",
         "background_color": "#F6F4EE",
@@ -872,6 +980,38 @@ def build_kr_manifest(cfg):
         ],
     }
     return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+
+
+def kr_ios_pwa_block():
+    return (KR_IOS_PWA_BLOCK
+            .replace("__APP_TITLE__", KR_CFG["short_name"])
+            .replace("__STYLE__", KR_IOS_PWA_STYLE)
+            .replace("__SW_JS__", SW_WATCH_JS % {"sw": "../sw.js"})
+            .replace("__GA__", GA_BLOCK))
+
+
+def build_kr_ios_html(hanmal_template, hanmal, version):
+    """iPhone Safari 홈 화면 PWA 전용 Fluentia TH (docs/th-ios/index.html).
+    docs/th 와 같은 hanmal 템플릿에서 만들고 iOS 전용 메타·Safe Area·안내 배너·오디오 가드만 덧입힌다."""
+    s = build_kr_html(hanmal_template, hanmal, version)
+    # 템플릿 원본의 apple-mobile-web-app-capable 한 줄은 아래 iOS PWA 블록에서 다시 넣는다(중복 제거).
+    s = _sub_once(r'<meta name="apple-mobile-web-app-capable" content="yes">\n', "", s, "apple-mobile-web-app-capable")
+    if 'content="width=device-width, initial-scale=1.0, viewport-fit=cover"' not in s:
+        raise RuntimeError("th-ios 변환 실패: viewport-fit=cover 메타가 없습니다")
+    s, n = re.subn(INJECT_RE, lambda _m: kr_ios_pwa_block(), s, count=1)
+    if n != 1:
+        raise RuntimeError("th-ios 변환 실패: PWA-INJECT 블록을 찾지 못했습니다")
+    # iOS Safari 오디오 보완: 정지 직후 재생 거부(AbortError)로 대체 TTS 가 뒤늦게 울리지 않게 토큰을 무효화.
+    s = _sub_once(re.escape("function stopListenAll() {\n  listenAll.active = false;\n  listenAll.idx = 0;\n  clearListenAudio();"),
+                  lambda _m: "function stopListenAll() {\n  listenAll.active = false;\n  listenAll.idx = 0;\n  laPlayToken++;\n  clearListenAudio();",
+                  s, "stopListenAll")
+    s = _sub_once(re.escape("  const fallback = () => {\n    if (laPlayToken !== token || done) return;\n    done = true;"),
+                  lambda _m: "  const fallback = () => {\n    if (laPlayToken !== token || done) return;\n    if (!listenAll.active) { done = true; return; }\n    done = true;",
+                  s, "playListenClip fallback")
+    s = _sub_once(r"</body>\s*</html>\s*$",
+                  lambda _m: KR_IOS_BANNER_HTML + "</body>\n</html>\n",
+                  s, "body end")
+    return s
 
 
 def write_if_changed(path, text):
@@ -948,6 +1088,10 @@ def main():
                     build_kr_html(hanmal_template, hanmal, version), "th/index.html"))
     outputs.append((os.path.join(DOCS, "th", "manifest.json"),
                     build_kr_manifest(KR_CFG), "th/manifest.json"))
+    outputs.append((os.path.join(DOCS, KR_IOS_SLUG, "index.html"),
+                    build_kr_ios_html(hanmal_template, hanmal, version), KR_IOS_SLUG + "/index.html"))
+    outputs.append((os.path.join(DOCS, KR_IOS_SLUG, "manifest.json"),
+                    build_kr_manifest(KR_CFG, KR_IOS_SLUG), KR_IOS_SLUG + "/manifest.json"))
     outputs.append((APK_FLUENTIA_HTML,
                     build_apk_fluentia_html(source_text, version), "apk-src/fluentia/index.html"))
     outputs.append((APK_TH_HTML,
