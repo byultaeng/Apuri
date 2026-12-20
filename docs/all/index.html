@@ -772,7 +772,7 @@
     <div id="quizDailyWrap">
       <div class="quiz-banner">
         <p class="qb-title" id="quizBannerTitle">🧩 오늘의 퀴즈</p>
-        <p class="qb-sub" id="quizBannerSub">랜덤 5문제 · 문법·뉘앙스·문장 구조</p>
+        <p class="qb-sub" id="quizBannerSub">Day와 무관하게 매일 새로 출제 · 랜덤 5문제 · 문법·뉘앙스·문장 구조</p>
       </div>
       <div class="quiz-retry-bar hidden" id="quizRetryBar">
         <span class="qr-text">❌ 틀린 문제 <strong id="quizWrongCount">0</strong>개 — 다음 퀴즈 맨 앞에 다시 출제돼요</span>
@@ -823,7 +823,7 @@
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v28-splash-2s';
+const APP_VERSION = 'lang-study-v30-all-tabs-day';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -3618,7 +3618,7 @@ function renderBankQuiz() {
   if (!el) return;
   el.innerHTML = '';
   const head = document.createElement('p'); head.className = 'fav-head';
-  head.textContent = '📚 도감 비교 퀴즈 5문제 (헷갈리는 문법 비교)';
+  head.textContent = '📚 도감 비교 퀴즈 5문제 (Day와 무관 · 헷갈리는 문법 비교)';
   el.appendChild(head);
   (BANK_QUIZ[bankLangKey()] || []).forEach((q, qi) => {
     const card = document.createElement('div'); card.className = 'card quiz-card';
@@ -4938,8 +4938,8 @@ function updateQuizRetryBar() {
   const sub = document.getElementById('quizBannerSub');
   if (sub) {
     sub.textContent = ids.length
-      ? `매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 틀린 문제 ${ids.length}개 먼저 재출제`
-      : '랜덤 5문제 · 문법·뉘앙스·문장 구조';
+      ? `Day와 무관하게 매일 오전 6시 이후 새로 출제 · 랜덤 5문제 · 틀린 문제 ${ids.length}개 먼저 재출제`
+      : 'Day와 무관하게 매일 새로 출제 · 랜덤 5문제 · 문법·뉘앙스·문장 구조';
   }
 }
 
@@ -5029,8 +5029,7 @@ function switchTab(t) {
   document.getElementById('tab-index').classList.toggle('hidden', t !== 'index');
   const tabQuiz = document.getElementById('tab-quiz');
   if (tabQuiz) tabQuiz.classList.toggle('hidden', t !== 'quiz');
-  const hideDay = t === 'quiz' || t === 'index';
-  document.getElementById('dayRow').classList.toggle('hidden', hideDay);
+  document.getElementById('dayRow').classList.remove('hidden'); // 퀴즈·목록·복습 포함 모든 탭에서 Day 선택기 유지
   if (t === 'record') renderRecord();
   if (t === 'words') renderWord();
   if (t === 'quiz') renderQuiz();
