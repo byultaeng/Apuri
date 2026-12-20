@@ -885,7 +885,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v40-no-level-guide';
+const APP_VERSION = 'lang-study-v41-grammar5';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -4913,6 +4913,258 @@ DATA.enz = FLUENTIA_EN_STARTER;
 DATA.enz.quizPool = [{"id": "enzq1", "q": "I ___ busy today.", "choices": ["am", "is", "are", "be"], "ans": 0, "exp": "I 뒤에는 am이에요."}, {"id": "enzq2", "q": "I ___ get up early. (보통)", "choices": ["usually", "never yesterday", "tomorrow", "late"], "ans": 0, "exp": "보통은 usually예요."}, {"id": "enzq3", "q": "I want ___ home.", "choices": ["to go", "go to", "going to home", "goes"], "ans": 0, "exp": "want to + 동사예요."}, {"id": "enzq4", "q": "I need ___.", "choices": ["water", "to water is", "waters", "watering to"], "ans": 0, "exp": "명사만 오면 to가 없어요."}, {"id": "enzq5", "q": "I like ___.", "choices": ["tea", "to tea", "teas is", "drink tea to"], "ans": 0, "exp": "like 뒤에 명사가 와요."}, {"id": "enzq6", "q": "___ you like coffee?", "choices": ["Do", "Are", "Is", "Does you"], "ans": 0, "exp": "일반동사 질문은 Do you예요."}, {"id": "enzq7", "q": "How much ___ this shirt?", "choices": ["is", "are", "do", "does"], "ans": 0, "exp": "하나면 is예요."}, {"id": "enzq8", "q": "How much ___ these shoes?", "choices": ["are", "is", "do", "does"], "ans": 0, "exp": "여러 개면 are예요."}, {"id": "enzq9", "q": "I ___ work on Sunday.", "choices": ["don't", "not", "am not work", "doesn't"], "ans": 0, "exp": "I의 부정은 don't예요."}, {"id": "enzq10", "q": "I wake up ___ seven.", "choices": ["at", "in", "on", "to"], "ans": 0, "exp": "시각 앞에는 at이에요."}, {"id": "enzq11", "q": "I go ___ home.", "choices": ["", "to", "at", "in"], "ans": 0, "exp": "go home은 to가 없어요."}, {"id": "enzq12", "q": "I ___ hungry.", "choices": ["am", "have", "do", "can"], "ans": 0, "exp": "배고픔은 I am hungry예요."}];
 DATA.enm.quizPool = [{"id": "enmq1", "q": "Hardly had the meeting started ___ the alarm rang.", "choices": ["when", "than", "then", "that"], "ans": 0, "exp": "Hardly had ~ when. No sooner는 than과 짝이에요."}, {"id": "enmq2", "q": "No sooner had she called ___ help arrived.", "choices": ["when", "than", "that", "then"], "ans": 1, "exp": "No sooner had ~ than이에요."}, {"id": "enmq3", "q": "Not until Friday ___ we reach the milestone.", "choices": ["did", "do", "had", "were"], "ans": 0, "exp": "Not until 뒤 주절은 did 도치예요."}, {"id": "enmq4", "q": "If we had checked the forecast, we ___ short now.", "choices": ["would not be", "would not have been", "will not be", "were not"], "ans": 0, "exp": "과거 조건 + 현재 결과 혼합 조건문이에요."}, {"id": "enmq5", "q": "Keep a workaround ready ___ the system fails.", "choices": ["in case", "unless", "provided", "so that"], "ans": 0, "exp": "대비는 in case예요."}, {"id": "enmq6", "q": "The vendor ___ to be reliable.", "choices": ["is said", "says", "is saying", "said that"], "ans": 0, "exp": "is said to ~ 보고 수동 표현이에요."}, {"id": "enmq7", "q": "The process needs ___.", "choices": ["streamlining", "to streamline it by", "streamline", "streamlined by"], "ans": 0, "exp": "need + -ing는 수동 의미예요."}, {"id": "enmq8", "q": "He missed the deadline, ___ upset the client.", "choices": ["which", "what", "that", "who"], "ans": 0, "exp": "앞 절 전체를 받는 which예요."}, {"id": "enmq9", "q": "We needn't have printed it. It means ___.", "choices": ["we printed it unnecessarily", "we did not print it", "we must print it", "we could not print it"], "ans": 0, "exp": "needn't have p.p.는 할 필요 없었는데 한 일이에요."}, {"id": "enmq10", "q": "I suggest that he ___ the lead.", "choices": ["take", "takes", "took", "taking"], "ans": 0, "exp": "suggest that 뒤 동사원형이에요."}, {"id": "enmq11", "q": "It is essential that compliance ___.", "choices": ["be maintained", "is maintain", "maintains", "maintaining"], "ans": 0, "exp": "essential that 뒤 동사원형 be예요."}, {"id": "enmq12", "q": "Employees ___ remotely need clear goals.", "choices": ["working", "work", "worked by", "works"], "ans": 0, "exp": "능동 축약 관계절은 -ing예요."}];
 DATA.ena.quizPool = [{"id": "enaq1", "q": "It was the caveat ___ changed our decision.", "choices": ["that", "what", "which it", "who"], "ans": 0, "exp": "It is ~ that 강조구문이에요."}, {"id": "enaq2", "q": "What we need ___ an impartial review.", "choices": ["is", "are", "be", "being"], "ans": 0, "exp": "What절 주어는 단수 취급해요."}, {"id": "enaq3", "q": "Seldom ___ such volatile prices.", "choices": ["have we seen", "we have seen", "we saw", "did we saw"], "ans": 0, "exp": "Seldom 뒤 도치예요."}, {"id": "enaq4", "q": "Little ___ the talks would stall.", "choices": ["did we know", "we knew", "knew we", "we did know"], "ans": 0, "exp": "Little did ~ know예요."}, {"id": "enaq5", "q": "Only after arbitration ___ both sides compromise.", "choices": ["did", "do", "had", "were"], "ans": 0, "exp": "Only after 뒤 주절 도치예요."}, {"id": "enaq6", "q": "___ the data, she revised the hypothesis.", "choices": ["Having reviewed", "Review", "Reviewed by", "To reviewing"], "ans": 0, "exp": "먼저 끝낸 일은 Having p.p.예요."}, {"id": "enaq7", "q": "It depends on ___ the precedent applies.", "choices": ["whether", "if or", "that", "what"], "ans": 0, "exp": "전치사 뒤에는 whether예요."}, {"id": "enaq8", "q": "___ the ramifications, we must disclose them.", "choices": ["Whatever", "Whichever person", "Whoever", "However much people"], "ans": 0, "exp": "Whatever + 명사는 무엇이든이에요."}, {"id": "enaq9", "q": "By June, we ___ for a year.", "choices": ["will have been negotiating", "negotiate yesterday", "would negotiate then", "are negotiate"], "ans": 0, "exp": "미래완료진행이에요."}, {"id": "enaq10", "q": "He talks as if he ___ impartial.", "choices": ["were", "is being yesterday", "will be", "has"], "ans": 0, "exp": "as if 현재 가정은 과거형 were예요."}, {"id": "enaq11", "q": "I wish the dilemma ___ simpler.", "choices": ["were", "is yesterday", "will be", "has been now"], "ans": 0, "exp": "wish 현재 소망은 과거형이에요."}, {"id": "enaq12", "q": "I would rather you ___ discreet.", "choices": ["were", "are being yesterday", "will be", "to be"], "ans": 0, "exp": "would rather + 주어 + 과거형이에요."}];
+
+/* ---- 하루 문법 5개 확장 (테마가 분명한 Day만 · 왕초보/입문/N5 등 섞인 Day는 3~4개 유지) ---- */
+(function () {
+  function G(grammar, desc, form, point, ex) {
+    return { grammar: grammar, desc: desc, detail: [
+      '<strong>형태</strong>: ' + form,
+      '<strong>헷갈리는 포인트</strong>: ' + point,
+      '<strong>기본 예문</strong>: ' + ex
+    ] };
+  }
+  function S(id, g, ko, t, r) { return { id: id, g: g, ko: ko, t: t, r: r || '' }; }
+  var X = {
+    en: {
+      1: { g: [
+        G('be due to + 동사원형', '"~할 예정이다" (시간표·일정으로 정해진 예정)', '주어 + am/are/is + due to + 동사원형', 'be supposed to(약속·규칙)보다 일정표에 적힌 예정 느낌이 강해요. be about to는 눈앞의 임박이에요.', 'The train is due to arrive at nine. (기차는 9시에 도착할 예정이에요.)'),
+        G('be on the verge of + -ing / 명사', '"막 ~하려는 참이다" (임박)', '주어 + be + on the verge of + -ing/명사', 'be about to + 동사원형과 뜻은 비슷하지만 뒤에는 -ing나 명사가 와요.', 'We are on the verge of finishing the itinerary. (일정표를 막 마무리하려는 참이에요.)')
+      ], s: [
+        S('esx101', 0, '회의는 3시에 시작할 예정이에요.', 'The meeting is due to start at three.'),
+        S('esx102', 0, '잠정 일정은 내일 확정될 예정이에요.', 'The tentative schedule is due to be confirmed tomorrow.'),
+        S('esx103', 1, '그는 막 포기하려는 참이었어요.', 'He was on the verge of giving up.'),
+        S('esx104', 1, '우리는 막 합의에 이르려는 참이에요.', 'We are on the verge of reaching an agreement.')
+      ] },
+      2: { g: [
+        G('get used to + -ing / 명사', '"~에 익숙해지다" (과정이 진행 중)', '주어 + get/got + used to + -ing/명사', 'be used to는 이미 익숙한 상태, get used to는 익숙해지는 과정이에요. 뒤에는 동사원형이 아니라 -ing가 와요.', 'You will get used to working here. (여기서 일하는 데 익숙해질 거예요.)'),
+        G('be accustomed to + -ing / 명사', '"~에 익숙하다" (격식 있는 표현)', '주어 + be + accustomed to + -ing/명사', 'be used to와 뜻은 같고 조금 더 격식 있어요. accustomed to 뒤에도 -ing/명사가 와요.', 'She is accustomed to working alone. (그녀는 혼자 일하는 데 익숙해요.)')
+      ], s: [
+        S('esx201', 0, '새 일정에 점차 익숙해지고 있어요.', 'I am gradually getting used to the new schedule.'),
+        S('esx202', 0, '밤 근무에 익숙해지는 데 시간이 걸렸어요.', 'It took time to get used to night shifts.'),
+        S('esx203', 1, '그는 혼자 결정하는 데 익숙해요.', 'He is accustomed to deciding alone.'),
+        S('esx204', 1, '우리는 부족한 자원에 익숙해요.', 'We are accustomed to scarce resources.')
+      ] },
+      3: { g: [
+        G('be required to + 동사원형', '"~해야 한다" (규정·요건상 의무)', '주어 + be + required to + 동사원형', 'have to보다 규정·요건이 정한 의무 느낌이 강해요. must not(금지)과는 달라요.', 'You are required to submit the form. (양식을 제출해야 합니다.)'),
+        G('ought to + 동사원형', '"~하는 게 좋겠다" (should와 비슷한 조언)', '주어 + ought to + 동사원형 (부정: ought not to)', 'should와 뜻이 비슷해요. had better는 안 하면 곤란하다는 경고가 더 강해요.', 'You ought to verify the requirement first. (요건을 먼저 확인하는 게 좋겠어요.)')
+      ], s: [
+        S('esx301', 0, '모든 직원은 절차를 따라야 합니다.', 'All staff are required to follow the procedure.'),
+        S('esx302', 0, '신청서를 금요일까지 제출해야 합니다.', 'You are required to submit the application by Friday.'),
+        S('esx303', 1, '우선순위를 먼저 정하는 게 좋겠어요.', 'We ought to prioritize the tasks first.'),
+        S('esx304', 1, '의무를 미루지 않는 게 좋겠어요.', 'You ought not to delay your obligation.')
+      ] },
+      4: { g: [
+        G('must have + p.p.', '"~했음이 틀림없다" (과거에 대한 강한 추측)', '주어 + must have + 과거분사', 'might have(~했을지도 모른다)보다 확신이 강해요. 현재 추측은 must + 동사원형이에요.', 'He must have postponed the meeting. (그가 회의를 미뤘음이 틀림없어요.)'),
+        G("can't have + p.p.", '"~했을 리가 없다" (과거에 대한 강한 부정 추측)', "주어 + can't/couldn't have + 과거분사", 'must have의 반대예요. must not have라고 쓰지 않아요.', "She can't have forgotten the deadline. (그녀가 마감을 잊었을 리가 없어요.)")
+      ], s: [
+        S('esx401', 0, '그는 대안을 찾았음이 틀림없어요.', 'He must have found an alternative.'),
+        S('esx402', 0, '그녀는 지쳤음이 틀림없어요.', 'She must have been exhausted.'),
+        S('esx403', 1, '그들이 타협했을 리가 없어요.', "They can't have compromised so quickly."),
+        S('esx404', 1, '비용이 그렇게 저렴했을 리가 없어요.', "It can't have been that affordable.")
+      ] },
+      5: { g: [
+        G('prefer A to B', '"B보다 A를 선호하다"', 'prefer + 명사/-ing + to + 명사/-ing', 'would rather 뒤에는 동사원형, prefer 뒤에는 명사나 -ing가 와요. than이 아니라 to를 써요.', 'I prefer negotiating to arguing. (다투는 것보다 협상하는 쪽을 선호해요.)'),
+        G('in order to / so as to + 동사원형', '"~하기 위해" (목적)', 'in order to / so as to + 동사원형', 'so that 뒤에는 주어 + 동사가 오고, in order to 뒤에는 동사원형이 와요.', 'We met early in order to meet the deadline. (마감을 맞추기 위해 일찍 만났어요.)')
+      ], s: [
+        S('esx501', 0, '저는 미루는 것보다 자세히 설명하는 쪽을 선호해요.', 'I prefer elaborating to postponing.'),
+        S('esx502', 0, '그녀는 전화보다 이메일을 선호해요.', 'She prefers email to phone calls.'),
+        S('esx503', 1, '동기를 부여하기 위해 목표를 공유했어요.', 'We shared the goal in order to motivate the team.'),
+        S('esx504', 1, '실수를 피하려고 다시 확인했어요.', 'I checked again so as to avoid mistakes.')
+      ] },
+      6: { g: [
+        G('even if + 주어 + 동사', '"설령 ~하더라도" (가정 양보)', 'even if + 주어 + 동사, 주어 + 동사', 'although/even though는 실제 사실, even if는 아직 일어나지 않은 가정을 말해요.', 'Even if the plan is feasible, we need consensus. (계획이 가능하더라도 합의가 필요해요.)')
+      ], s: [
+        S('esx601', 0, '설령 비용이 늘더라도 일정을 지켜야 해요.', 'Even if the overhead rises, we must keep the schedule.'),
+        S('esx602', 0, '설령 그가 반대하더라도 진행할 거예요.', 'Even if he disagrees, we will proceed.')
+      ] }
+    },
+    enm: {
+      1: { g: [
+        G('Barely had ~ when', '"막 ~하자마자 ~했다"', 'Barely had + 주어 + p.p. when + 과거', 'Hardly/Scarcely had ~ when과 같은 구조예요. No sooner는 than과 짝이에요.', 'Barely had the handover ended when a bottleneck appeared. (인수인계가 끝나자마자 병목이 생겼어요.)'),
+        G('as soon as / the moment + 주어 + 동사', '"~하자마자"', 'as soon as / the moment + 주어 + 동사, 주어 + 동사', '도치는 없지만 뜻은 같아요. 미래 일이라도 as soon as 뒤는 현재형으로 써요.', 'As soon as the backlog clears, we will start. (밀린 업무가 정리되자마자 시작할 거예요.)')
+      ], s: [
+        S('enmsx101', 0, '회의가 막 시작되자마자 질문이 쏟아졌어요.', 'Barely had the meeting started when questions poured in.'),
+        S('enmsx102', 0, '그녀가 막 도착하자마자 경보가 울렸어요.', 'Barely had she arrived when the alarm rang.'),
+        S('enmsx103', 1, '이해관계자가 승인하자마자 진행했어요.', 'As soon as the stakeholder approved, we proceeded.'),
+        S('enmsx104', 1, '결과가 나오는 순간 공유할게요.', 'The moment the deliverable is ready, I will share it.')
+      ] },
+      2: { g: [
+        G('unless + 주어 + 동사', '"~하지 않으면 / ~인 경우를 제외하고"', 'unless + 주어 + 동사 (= if ~ not)', 'unless 뒤에 부정어를 또 넣지 않아요. in case는 만약을 대비한 준비예요.', 'Unless turnover falls, morale will drop. (이직률이 떨어지지 않으면 사기가 떨어질 거예요.)'),
+        G('on condition that + 주어 + 동사', '"~라는 조건으로"', 'on condition that + 주어 + 동사', 'provided/as long as보다 조건을 계약처럼 분명히 제시해요.', 'We agreed on condition that the margin improves. (이익률이 개선된다는 조건으로 합의했어요.)')
+      ], s: [
+        S('enmsx201', 0, '기준을 넘지 않으면 출시하지 않을 거예요.', 'Unless we pass the threshold, we will not launch.'),
+        S('enmsx202', 0, '예측이 바뀌지 않으면 계획대로 갑니다.', 'Unless the forecast changes, we will follow the plan.'),
+        S('enmsx203', 1, '부채가 줄 것이라는 조건으로 승인했어요.', 'They approved it on condition that the liability decreases.'),
+        S('enmsx204', 1, '유지율이 오른다는 조건으로 예산을 늘렸어요.', 'We raised the budget on condition that retention improves.')
+      ] },
+      4: { g: [
+        G('where / when (관계부사)', '"~하는 곳/때" (장소·시간 선행사 수식)', '장소 + where + 주어 + 동사 / 시간 + when + 주어 + 동사', 'which는 사물·절을 받고, where/when은 장소·시간을 받아요. 뒤 절은 완전한 문장이에요.', 'This is the office where we held the meeting. (여기가 회의를 연 사무실이에요.)'),
+        G('전치사 + which', '"~에 대해/으로" (격식 있는 관계절)', '명사 + 전치사 + which + 주어 + 동사', 'which 뒤 전치사를 앞으로 옮긴 격식 표현이에요. 사람에게는 whom을 써요.', 'The report on which we based the plan was explicit. (계획의 근거가 된 보고서는 명시적이었어요.)')
+      ], s: [
+        S('enmsx401', 0, '여기가 우리가 처음 만난 곳이에요.', 'This is the place where we first met.'),
+        S('enmsx402', 0, '그가 떠난 날을 기억해요.', 'I remember the day when he left.'),
+        S('enmsx403', 1, '그녀가 의지한 자료는 간결했어요.', 'The data on which she relied was concise.'),
+        S('enmsx404', 1, '우리가 논의한 주제는 미묘했어요.', 'The topic about which we talked was nuanced.')
+      ] },
+      5: { g: [
+        G('might have + p.p.', '"~했을지도 모른다" (과거 가능성)', '주어 + might have + 과거분사', 'should have(했어야 했다)와 달리 실제로 했을 가능성을 말해요.', 'The workload might have caused the burnout. (업무량이 번아웃을 일으켰을지도 몰라요.)'),
+        G('would have + p.p.', '"~했을 텐데" (가정법 과거완료 결과)', '주어 + would have + 과거분사 (if + had p.p.와 짝)', '실제로는 일어나지 않은 결과를 말해요. could have는 가능했던 일이에요.', 'With more autonomy, she would have stayed. (자율성이 더 있었다면 그녀는 남았을 거예요.)')
+      ], s: [
+        S('enmsx501', 0, '인센티브가 사기를 올렸을지도 몰라요.', 'The incentive might have raised morale.'),
+        S('enmsx502', 0, '그가 불만을 제기했을지도 몰라요.', 'He might have raised a grievance.'),
+        S('enmsx503', 1, '멘토링이 있었다면 적응이 쉬웠을 거예요.', 'With mentoring, adaptation would have been easier.'),
+        S('enmsx504', 1, '평가가 공정했다면 불만이 줄었을 거예요.', 'If the appraisal had been fair, complaints would have decreased.')
+      ] },
+      6: { g: [
+        G('It is imperative that + 주어 + 동사원형', '"~하는 것이 필수적이다" (격식)', 'It is imperative/essential that + 주어 + (should) + 동사원형', 'essential과 같은 구조예요. that절 동사는 주어와 상관없이 원형이에요.', 'It is imperative that disclosure be complete. (공시가 완전해야 합니다.)'),
+        G('propose that + 주어 + 동사원형', '"~하자고 제안하다"', 'propose/suggest/recommend that + 주어 + 동사원형', '제안·요구 동사 뒤 that절은 동사원형을 써요. 사실을 말하는 that절과 달라요.', 'We propose that the clause be revised. (조항을 개정하자고 제안합니다.)')
+      ], s: [
+        S('enmsx601', 0, '규정을 준수하는 것이 필수적입니다.', 'It is imperative that we comply with the rules.'),
+        S('enmsx602', 0, '기밀을 지키는 것이 필수적입니다.', 'It is imperative that confidentiality be protected.'),
+        S('enmsx603', 1, '합의를 문서화하자고 제안합니다.', 'We propose that the settlement be documented.'),
+        S('enmsx604', 1, '감사를 연기하자고 제안했어요.', 'She proposed that the audit be postponed.')
+      ] }
+    },
+    ena: {
+      1: { g: [
+        G('It was not until ~ that', '"~하고 나서야 비로소 ~했다" (강조)', 'It was not until + 시간/절 + that + 주어 + 동사', 'Not until 도치와 뜻은 같지만 that절로 강조해요.', 'It was not until the caveat emerged that we paused. (단서가 나오고 나서야 멈췄어요.)'),
+        G('The reason ~ is that', '"~인 이유는 ~이기 때문이다"', 'The reason (why) + 주어 + 동사 + is that + 절', 'because와 겹쳐 쓰지 않아요. The reason is because는 피하는 게 좋아요.', 'The reason we hesitated is that the precedent was unclear. (망설인 이유는 선례가 불분명했기 때문이에요.)')
+      ], s: [
+        S('enasx101', 0, '판결이 나오고 나서야 영향이 분명해졌어요.', 'It was not until the ruling came that the ramification became clear.'),
+        S('enasx102', 0, '중재가 끝나고 나서야 합의했어요.', 'It was not until arbitration ended that we settled.'),
+        S('enasx103', 1, '우리가 멈춘 이유는 관할이 달랐기 때문이에요.', 'The reason we stopped is that the jurisdiction differed.'),
+        S('enasx104', 1, '그가 반대한 이유는 허점이 있었기 때문이에요.', 'The reason he objected is that there was a loophole.')
+      ] },
+      2: { g: [
+        G('Under no circumstances + 조동사 + 주어', '"어떤 경우에도 ~하지 않다" (도치)', 'Under no circumstances + 조동사 + 주어 + 동사원형', '부정 표현이 문장 앞에 오면 조동사가 주어 앞에 와요.', 'Under no circumstances should we ignore the risk. (어떤 경우에도 위험을 무시해서는 안 돼요.)'),
+        G('Not only ~ but also (도치)', '"~일 뿐만 아니라 ~이기도 하다"', 'Not only + 조동사 + 주어 + 동사, but also + 주어 + 동사', 'Not only가 앞에 오면 첫 절만 도치돼요.', 'Not only did costs dwindle, but quality also improved. (비용이 줄었을 뿐만 아니라 품질도 좋아졌어요.)')
+      ], s: [
+        S('enasx201', 0, '어떤 경우에도 자료를 공개해서는 안 돼요.', 'Under no circumstances should we disclose the data.'),
+        S('enasx202', 0, '어떤 경우에도 문제를 악화시켜서는 안 돼요.', 'Under no circumstances must we exacerbate the problem.'),
+        S('enasx203', 1, '그는 회복력이 있을 뿐만 아니라 적응도 빨라요.', 'Not only is he resilient, but he also adapts quickly.'),
+        S('enasx204', 1, '시장이 정체됐을 뿐만 아니라 수요도 줄었어요.', 'Not only did the market stagnate, but demand also fell.')
+      ] },
+      3: { g: [
+        G('Seen from ~', '"~에서 보면" (수동 분사구문)', 'Seen/Judged from + 명사, 주어 + 동사', '주어가 보는 쪽이 아니라 보이는 대상일 때 Seen을 써요.', 'Seen from this angle, the plan is pragmatic. (이 각도에서 보면 계획은 실용적이에요.)'),
+        G('Weather permitting', '"날씨가 허락하면" (독립분사구문)', '명사 + -ing/p.p., 주어 + 동사', '분사구문에 자체 주어(weather)가 있는 독립분사구문이에요.', 'Weather permitting, the meticulous review will finish today. (날씨가 허락하면 꼼꼼한 검토가 오늘 끝날 거예요.)')
+      ], s: [
+        S('enasx301', 0, '밖에서 보면 결정은 대담해 보여요.', 'Seen from outside, the decision looks bold.'),
+        S('enasx302', 0, '이 기준에서 보면 그는 공정해요.', 'Judged by this standard, he is impartial.'),
+        S('enasx303', 1, '시간이 허락하면 더 자세히 설명할게요.', 'Time permitting, I will explain in more detail.'),
+        S('enasx304', 1, '모든 사정을 고려하면 그녀는 신중했어요.', 'All things considered, she was discreet.')
+      ] },
+      6: { g: [
+        G('But for / Without + 명사', '"~이 없었다면" (가정)', 'But for/Without + 명사, 주어 + would have + p.p.', 'If it had not been for와 같은 뜻이에요.', 'But for your help, we would have failed. (당신 도움이 없었다면 실패했을 거예요.)'),
+        G('Suppose / Supposing + 절', '"만약 ~라면" (가정 제시)', 'Suppose/Supposing + 주어 + 과거동사, 주어 + would + 동사원형', '상대에게 가정을 던질 때 써요. wish는 아쉬움을 말해요.', 'Suppose the rule were ubiquitous, what would change? (그 규칙이 어디에나 있다면 무엇이 달라질까요?)')
+      ], s: [
+        S('enasx601', 0, '그 도구가 없었다면 불가능했을 거예요.', 'But for that tool, it would have been impossible.'),
+        S('enasx602', 0, '지원이 없었다면 프로젝트는 멈췄을 거예요.', 'Without support, the project would have stopped.'),
+        S('enasx603', 1, '시간이 더 있다면 무엇을 바꾸겠어요?', 'Suppose you had more time, what would you change?'),
+        S('enasx604', 1, '그 세부 사항이 사소하다면 왜 중요하죠?', 'Supposing the detail were trivial, why would it matter?')
+      ] }
+    },
+    jp: {
+      1: { g: [
+        G('〜とは限らない (N1·N2)', '"꼭 ~인 것은 아니다" (부분 부정)', '보통형 + とは限らない', 'わけではない와 비슷하지만 일반론을 부정할 때 자주 써요.', '高いものが良いとは限らない。 (비싼 것이 꼭 좋은 것은 아니다.)'),
+        G('〜はずがない (N2)', '"~할 리가 없다" (근거 있는 강한 부정)', '보통형 + はずがない', 'わけがない와 비슷해요. はずだ(틀림없다)의 부정으로 근거를 전제해요.', '彼が約束を忘れるはずがない。 (그가 약속을 잊을 리가 없다.)')
+      ], s: [
+        S('jsx101', 0, '검토했다고 해서 꼭 옳은 것은 아닙니다.', '検討したからといって、正しいとは限りません。', 'けんとうしたからといって、ただしいとはかぎりません。'),
+        S('jsx102', 0, '비싼 방법이 꼭 빠른 것은 아닙니다.', '高い方法が速いとは限りません。', 'たかいほうほうがはやいとはかぎりません。'),
+        S('jsx103', 1, '그가 실수를 그냥 지나칠 리가 없습니다.', '彼がミスを見過ごすはずがありません。', 'かれがミスをみすごすはずがありません。'),
+        S('jsx104', 1, '자료 없이 결론이 나올 리가 없습니다.', 'データなしに結論が出るはずがありません。', 'データなしにけつろんがでるはずがありません。')
+      ] },
+      2: { g: [
+        G('〜得ない (N2)', '"~할 수 없다" (문어적 불가)', 'ます형 어간 + 得ない（えない）', 'かねる(완곡한 거절)와 달리 가능성 자체가 없음을 말해요.', 'この結果は到底受け入れ得ない。 (이 결과는 도저히 받아들일 수 없다.)'),
+        G('〜ようもない (N1)', '"~할 방법조차 없다"', 'ます형 어간 + ようもない', 'ようがない보다 방법조차 없다는 느낌이 강해요.', '連絡先がなければ、知らせようもない。 (연락처가 없으면 알릴 방법조차 없다.)')
+      ], s: [
+        S('jsx201', 0, '이 차이는 도저히 설명할 수 없습니다.', 'この相違は到底説明し得ません。', 'このそういはとうていせつめいしえません。'),
+        S('jsx202', 0, '그 제안은 받아들일 수 없습니다.', 'その提案は受け入れ得ません。', 'そのていあんはうけいれえません。'),
+        S('jsx203', 1, '자료가 없으면 확인할 방법조차 없습니다.', '資料がなければ、確認しようもありません。', 'しりょうがなければ、かくにんしようもありません。'),
+        S('jsx204', 1, '이름을 모르면 찾을 방법조차 없습니다.', '名前が分からなければ、探しようもありません。', 'なまえがわからなければ、さがしようもありません。')
+      ] },
+      3: { g: [
+        G('〜ずにはいられない (N2)', '"~하지 않고는 못 배기다" (감정 억제 불가)', 'ない형 어간 + ずにはいられない (する→せずには)', 'ざるを得ない(어쩔 수 없이 해야 함)와 달리 감정을 참지 못하는 경우예요.', '結果を見て、笑わずにはいられなかった。 (결과를 보고 웃지 않을 수 없었다.)'),
+        G('〜ないではおかない (N1)', '"반드시 ~하고 만다" (강한 의지)', 'ない형 + ではおかない', 'ずにはいられない는 감정, ないではおかない는 반드시 실현시키려는 의지예요.', '彼は約束を果たさないではおかない。 (그는 약속을 반드시 지키고 만다.)')
+      ], s: [
+        S('jsx301', 0, '그 소식을 듣고 걱정하지 않을 수 없었습니다.', 'その知らせを聞いて、心配せずにはいられませんでした。', 'そのしらせをきいて、しんぱいせずにはいられませんでした。'),
+        S('jsx302', 0, '결과를 보고 안도하지 않을 수 없었습니다.', '結果を見て、安心せずにはいられませんでした。', 'けっかをみて、あんしんせずにはいられませんでした。'),
+        S('jsx303', 1, '그녀는 목표를 이루지 않고는 못 배깁니다.', '彼女は目標を達成しないではおきません。', 'かのじょはもくひょうをたっせいしないではおきません。'),
+        S('jsx304', 1, '그는 잘못을 바로잡지 않고는 못 배깁니다.', '彼は誤りを正さないではおきません。', 'かれはあやまりをたださないではおきません。')
+      ] },
+      4: { g: [
+        G('〜にほかならない (N2)', '"다름 아닌 ~이다" (단정)', '명사/보통형 + にほかならない', 'に過ぎない(~에 불과하다)와 반대 방향의 단정이에요.', '成功は努力の結果にほかならない。 (성공은 노력의 결과에 다름 아니다.)'),
+        G('〜に相違ない (N1)', '"~임에 틀림없다" (격식 있는 확신)', '보통형 + に相違ない（そういない）', 'に違いない와 뜻은 같고 더 격식·문어적이에요.', '彼は事情を知っているに相違ない。 (그는 사정을 알고 있음에 틀림없다.)')
+      ], s: [
+        S('jsx401', 0, '신뢰는 꾸준한 확인의 결과에 다름 아닙니다.', '信頼は絶え間ない確認の結果にほかなりません。', 'しんらいはたえまないかくにんのけっかにほかなりません。'),
+        S('jsx402', 0, '그 우려는 정보 부족에서 온 것에 다름 아닙니다.', 'その懸念は情報不足によるものにほかなりません。', 'そのけねんはじょうほうぶそくによるものにほかなりません。'),
+        S('jsx403', 1, '그가 해당 제도를 알고 있음에 틀림없습니다.', '彼は該当する制度を知っているに相違ありません。', 'かれはがいとうするせいどをしっているにそういありません。'),
+        S('jsx404', 1, '비용을 감당할 방법이 있음에 틀림없습니다.', '費用を賄う方法があるに相違ありません。', 'ひようをまかなうほうほうがあるにそういありません。')
+      ] },
+      5: { g: [
+        G('〜一方だ (N2)', '"점점 ~해지기만 하다" (한 방향 변화)', '동사 사전형 + 一方だ', '一方で(대조·병행)와 달리 변화가 한 방향으로만 진행돼요.', '物価は上がる一方だ。 (물가는 오르기만 한다.)'),
+        G('〜反面 (N2)', '"~인 반면에" (대조)', '보통형 + 反面（はんめん）', '一方で와 비슷해요. 같은 대상의 양면을 대조할 때 자주 써요.', '便利な反面、費用が高い。 (편리한 반면에 비용이 비싸다.)')
+      ], s: [
+        S('jsx501', 0, '수요는 늘어만 갑니다.', '需要は増える一方です。', 'じゅようはふえるいっぽうです。'),
+        S('jsx502', 0, '신뢰는 조금씩 회복되어만 갑니다.', '信頼は徐々に取り戻される一方です。', 'しんらいはじょじょにとりもどされるいっぽうです。'),
+        S('jsx503', 1, '철저한 반면에 시간이 걸립니다.', '徹底している反面、時間がかかります。', 'てっていしているはんめん、じかんがかかります。'),
+        S('jsx504', 1, '원활한 반면에 비용이 듭니다.', '円滑な反面、費用がかかります。', 'えんかつなはんめん、ひようがかかります。')
+      ] },
+      6: { g: [
+        G('〜と相まって (N1)', '"~와 어우러져" (두 요인이 함께 작용)', '명사 + と相まって（あいまって）', 'とともに(함께)보다 두 요인이 서로 영향을 주며 결과를 만든다는 느낌이에요.', '努力と才能が相まって、成果が出た。 (노력과 재능이 어우러져 성과가 나왔다.)')
+      ], s: [
+        S('jsx601', 0, '준비와 협력이 어우러져 일정이 앞당겨졌습니다.', '準備と協力が相まって、予定が早まりました。', 'じゅんびときょうりょくがあいまって、よていがはやまりました。'),
+        S('jsx602', 0, '경험과 판단이 어우러져 위기를 넘겼습니다.', '経験と判断が相まって、危機を乗り越えました。', 'けいけんとはんだんがあいまって、ききをのりこえました。')
+      ] }
+    }
+  };
+  Object.keys(X).forEach(function (lang) {
+    if (!DATA[lang] || !DATA[lang].days) return;
+    Object.keys(X[lang]).forEach(function (d) {
+      var day = DATA[lang].days[d];
+      if (!day || day.grammars.length >= 5) return;
+      var base = day.grammars.length;
+      X[lang][d].g.forEach(function (g) { day.grammars.push(g); });
+      X[lang][d].s.forEach(function (s) { s.g = base + s.g; day.sents.push(s); });
+    });
+  });
+  var Q = {
+    en: [
+      { id: 'enq26', q: 'The train is ___ arrive at nine — that is the timetable.', choices: ['due to', 'on the verge of', 'used to', 'rather'], ans: 0, exp: '시간표상 예정 → be due to + 동사원형.' },
+      { id: 'enq27', q: 'I am still ___ working nights. (익숙해지는 중)', choices: ['getting used to', 'used to', 'get used', 'accustomed'], ans: 0, exp: '과정은 get used to + -ing.' },
+      { id: 'enq28', q: 'You are ___ submit the form by Friday. (규정상 의무)', choices: ['required to', 'ought', 'rather to', 'supposed'], ans: 0, exp: '규정·요건상 의무 → be required to.' },
+      { id: 'enq29', q: "She ___ forgotten the deadline — she reminded us yesterday.", choices: ['must have', "can't have", 'might as well', 'would rather'], ans: 1, exp: '과거 강한 부정 추측 → can\'t have + p.p.' },
+      { id: 'enq30', q: 'I prefer email ___ phone calls.', choices: ['than', 'to', 'from', 'over to'], ans: 1, exp: 'prefer A to B.' },
+      { id: 'enq31', q: '___ it rains, we will go. (설령 비가 오더라도)', choices: ['Although', 'Even if', 'Despite', 'Nevertheless'], ans: 1, exp: '가정 양보는 even if, 실제 사실은 although.' }
+    ],
+    enm: [
+      { id: 'enmq13', q: '___ we pass the threshold, we will not launch.', choices: ['Unless', 'In case', 'Provided', 'As long'], ans: 0, exp: 'unless = if ~ not.' },
+      { id: 'enmq14', q: 'This is the office ___ we held the meeting.', choices: ['which', 'where', 'what', 'whose'], ans: 1, exp: '장소 선행사 + where.' },
+      { id: 'enmq15', q: 'With more autonomy, she ___ stayed.', choices: ['would have', 'might as well', 'should to', 'used to'], ans: 0, exp: '가정법 결과 → would have + p.p.' },
+      { id: 'enmq16', q: 'It is imperative that disclosure ___ complete.', choices: ['is', 'be', 'being', 'to be'], ans: 1, exp: 'imperative that절은 동사원형 be.' }
+    ],
+    ena: [
+      { id: 'enaq13', q: 'It was not until Friday ___ we settled.', choices: ['that', 'when', 'which', 'than'], ans: 0, exp: 'It was not until ~ that 강조구문.' },
+      { id: 'enaq14', q: 'Under no circumstances ___ we disclose the data.', choices: ['we should', 'should we', 'we must to', 'did we should'], ans: 1, exp: '부정 표현 앞에서는 도치.' },
+      { id: 'enaq15', q: '___ from outside, the decision looks bold.', choices: ['Seeing', 'Seen', 'See', 'To see'], ans: 1, exp: '대상이 보이는 쪽이면 Seen from.' },
+      { id: 'enaq16', q: 'But for your help, we ___ failed.', choices: ['would have', 'will', 'must to', 'used to'], ans: 0, exp: 'But for + 명사, would have + p.p.' }
+    ],
+    jp: [
+      { id: 'jpq26', q: '高いものが良い（　）。(꼭 좋은 것은 아니다)', choices: ['とは限らない', 'はずがない', 'に違いない', 'に過ぎない'], ans: 0, exp: '부분 부정 → とは限らない.' },
+      { id: 'jpq27', q: '連絡先がなければ、知らせ（　）。(방법조차 없다)', choices: ['ようもない', 'かねない', 'わけだ', 'に違いない'], ans: 0, exp: '방법조차 없음 → ようもない.' },
+      { id: 'jpq28', q: '結果を見て、笑わ（　）いられなかった。', choices: ['ずには', 'ないでは', 'ざるを', 'ないことに'], ans: 0, exp: '감정 억제 불가 → ずにはいられない.' },
+      { id: 'jpq29', q: '成功は努力の結果（　）。(다름 아니다)', choices: ['に過ぎない', 'にほかならない', 'とは限らない', 'はずがない'], ans: 1, exp: '단정 → にほかならない.' },
+      { id: 'jpq30', q: '物価は上がる（　）。(오르기만 한다)', choices: ['一方だ', '一方で', 'ものの', '反面'], ans: 0, exp: '한 방향 변화 → 一方だ.' },
+      { id: 'jpq31', q: '努力と才能が（　）、成果が出た。', choices: ['相まって', '伴って', 'つれて', 'したがって'], ans: 0, exp: '두 요인이 어우러짐 → と相まって.' }
+    ]
+  };
+  Object.keys(Q).forEach(function (lang) {
+    if (!DATA[lang] || !Array.isArray(DATA[lang].quizPool)) return;
+    Q[lang].forEach(function (q) {
+      if (!DATA[lang].quizPool.some(function (x) { return x.id === q.id; })) DATA[lang].quizPool.push(q);
+    });
+  });
+})();
+
 function isEnLang(lang) { return lang === 'enz' || lang === 'eni' || lang === 'en' || lang === 'enm' || lang === 'ena'; }
 function quizStateKey(lang) { return 'quiz_state_' + lang; }
 function wrongQuizKey(lang) { return 'quiz_wrong_' + lang; }
