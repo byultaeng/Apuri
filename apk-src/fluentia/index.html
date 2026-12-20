@@ -852,7 +852,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v42-7554293c8ccd';
+const APP_VERSION = 'lang-study-v43-642a3a6c0588';
 const AUDIO_CLIPS = {
   ew101: ['audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['audio/en_words_d1.mp3', 1.326, 2.338],
@@ -2050,7 +2050,61 @@ const AUDIO_CLIPS = {
   jsx503: ['audio/jp_sents_d5.mp3', 43.171, 46.231],
   jsx504: ['audio/jp_sents_d5.mp3', 47.054, 49.630],
   jsx601: ['audio/jp_sents_d6.mp3', 46.926, 50.703],
-  jsx602: ['audio/jp_sents_d6.mp3', 52.176, 55.880]
+  jsx602: ['audio/jp_sents_d6.mp3', 52.176, 55.880],
+  ew161: ['audio/en_words_d7.mp3', 0.000, 0.948],
+  ew162: ['audio/en_words_d7.mp3', 1.483, 2.355],
+  ew163: ['audio/en_words_d7.mp3', 3.043, 4.007],
+  ew164: ['audio/en_words_d7.mp3', 4.446, 5.442],
+  ew165: ['audio/en_words_d7.mp3', 6.087, 7.013],
+  ew166: ['audio/en_words_d7.mp3', 7.463, 8.270],
+  ew167: ['audio/en_words_d7.mp3', 8.844, 9.788],
+  ew168: ['audio/en_words_d7.mp3', 10.312, 11.200],
+  ew169: ['audio/en_words_d7.mp3', 11.765, 12.675],
+  ew170: ['audio/en_words_d7.mp3', 13.152, 14.080],
+  ew161_gb: ['audio/en_gb_words_d7.mp3', 0.000, 1.058],
+  ew162_gb: ['audio/en_gb_words_d7.mp3', 1.645, 2.617],
+  ew163_gb: ['audio/en_gb_words_d7.mp3', 3.357, 4.405],
+  ew164_gb: ['audio/en_gb_words_d7.mp3', 4.842, 5.956],
+  ew165_gb: ['audio/en_gb_words_d7.mp3', 6.596, 7.682],
+  ew166_gb: ['audio/en_gb_words_d7.mp3', 8.173, 9.082],
+  ew167_gb: ['audio/en_gb_words_d7.mp3', 9.684, 10.662],
+  ew168_gb: ['audio/en_gb_words_d7.mp3', 11.241, 12.240],
+  ew169_gb: ['audio/en_gb_words_d7.mp3', 12.720, 13.679],
+  ew170_gb: ['audio/en_gb_words_d7.mp3', 14.143, 15.070],
+  es41: ['audio/en_sents_d7.mp3', 0.000, 4.038],
+  es42: ['audio/en_sents_d7.mp3', 5.687, 8.044],
+  es43: ['audio/en_sents_d7.mp3', 9.500, 12.524],
+  es44: ['audio/en_sents_d7.mp3', 13.530, 15.734],
+  es45: ['audio/en_sents_d7.mp3', 16.887, 19.661],
+  es46: ['audio/en_sents_d7.mp3', 20.543, 22.766],
+  es47: ['audio/en_sents_d7.mp3', 23.756, 25.848],
+  es48: ['audio/en_sents_d7.mp3', 26.897, 28.900],
+  es41_gb: ['audio/en_gb_sents_d7.mp3', 0.000, 4.756],
+  es42_gb: ['audio/en_gb_sents_d7.mp3', 5.698, 8.289],
+  es43_gb: ['audio/en_gb_sents_d7.mp3', 9.088, 12.246],
+  es44_gb: ['audio/en_gb_sents_d7.mp3', 13.063, 16.107],
+  es45_gb: ['audio/en_gb_sents_d7.mp3', 16.630, 19.828],
+  es46_gb: ['audio/en_gb_sents_d7.mp3', 20.510, 23.543],
+  es47_gb: ['audio/en_gb_sents_d7.mp3', 24.265, 26.607],
+  es48_gb: ['audio/en_gb_sents_d7.mp3', 27.240, 29.510],
+  jw61: ['audio/jp_words_d7.mp3', 0.000, 0.939],
+  jw62: ['audio/jp_words_d7.mp3', 1.905, 2.765],
+  jw63: ['audio/jp_words_d7.mp3', 3.772, 4.713],
+  jw64: ['audio/jp_words_d7.mp3', 5.376, 6.318],
+  jw65: ['audio/jp_words_d7.mp3', 7.125, 7.925],
+  jw66: ['audio/jp_words_d7.mp3', 8.517, 9.539],
+  jw67: ['audio/jp_words_d7.mp3', 10.113, 11.167],
+  jw68: ['audio/jp_words_d7.mp3', 12.013, 13.135],
+  jw69: ['audio/jp_words_d7.mp3', 13.932, 14.828],
+  jw70: ['audio/jp_words_d7.mp3', 15.348, 16.120],
+  js38: ['audio/jp_sents_d7.mp3', 0.000, 4.020],
+  js39: ['audio/jp_sents_d7.mp3', 5.648, 8.944],
+  js40: ['audio/jp_sents_d7.mp3', 10.627, 13.869],
+  js41: ['audio/jp_sents_d7.mp3', 15.662, 19.713],
+  js42: ['audio/jp_sents_d7.mp3', 21.245, 24.670],
+  js43: ['audio/jp_sents_d7.mp3', 26.362, 29.661],
+  js44: ['audio/jp_sents_d7.mp3', 31.245, 35.360],
+  js45: ['audio/jp_sents_d7.mp3', 36.918, 40.460]
 };
 
 const DATA = {
@@ -2420,6 +2474,72 @@ const DATA = {
           { id: "es37", g: 1, ko: "그 합의는 잠정적이지만, 유용한 이정표이다.", t: "Even though the agreement is provisional, it is a useful milestone.", r: "" }
         ]
       },
+      7: {
+        grammars: [
+          {
+            grammar: "stop + -ing",
+            desc: "\"~하던 것을 멈추다\" (stop + -ing: 하고 있던 동작을 그만둠)",
+            detail: [
+              "<strong>형태</strong>: stop + 동명사(-ing) (예: stop smoking, stop wasting time)",
+              "<strong>뜻</strong>: 하고 있던 동작 자체를 그만두거나 중단한다는 뜻이에요. \"~하는 것을 멈추다\"로 해석해요.",
+              "<strong>헷갈리는 포인트</strong>: stop + -ing(하던 동작을 그만둠) / stop + to 동사원형(멈춰서 ~하러 감) — to가 없으면 \"하던 일을 그만두다\", to가 있으면 \"~하기 위해 멈추다\"예요. (He stopped smoking. = 담배를 끊었다 / He stopped to smoke. = 담배를 피우려고 멈춰 섰다)",
+              "<strong>기본 예문</strong>: Stop delegating tasks; supervise and minimize errors. (업무를 위임하는 것을 멈추고, 감독하며 오류를 최소화하세요.) / Please stop wasting time and assess risks. (시간을 낭비하는 것을 멈추고 위험을 평가하세요.)"
+            ]
+          },
+          {
+            grammar: "stop + to 동사원형",
+            desc: "\"~하려고 멈추다\" (stop + to 동사원형: 하던 일을 멈추고 ~하러 감)",
+            detail: [
+              "<strong>형태</strong>: stop + to + 동사원형 (예: stop to rest, stop to check)",
+              "<strong>뜻</strong>: 하던 일이나 이동을 멈추고 \"~하기 위해서\" 다른 동작을 한다는 뜻이에요. to 이하가 목적을 나타내요.",
+              "<strong>헷갈리는 포인트</strong>: stop + to 동사원형(목적: ~하려고 멈추다) / stop + -ing(중단: ~하던 것을 그만두다) — 문장에서 \"멈춰서 ~하러 갔다\"라면 to가 꼭 필요해요. (We stopped to clarify the rules. = 규칙을 명확히 하려고 멈췄다 / We stopped clarifying the rules. = 규칙을 명확히 하던 것을 그만두었다)",
+              "<strong>기본 예문</strong>: We stopped to clarify the new rules. (우리는 새 규칙을 명확히 하려고 멈췄다.) / She stopped to justify her new plan. (그녀는 새 계획을 정당화하려고 멈춰 섰다.)"
+            ]
+          },
+          {
+            grammar: "remember + -ing",
+            desc: "\"~했던 것을 기억하다\" (remember + -ing: 이미 했던 일을 떠올림)",
+            detail: [
+              "<strong>형태</strong>: remember + 동명사(-ing) (예: remember meeting, remember locking)",
+              "<strong>뜻</strong>: 과거에 이미 했던 일을 \"그랬던 것이 기억난다\"라고 떠올린다는 뜻이에요. 동작이 먼저 일어나고 기억이 뒤따라요.",
+              "<strong>헷갈리는 포인트</strong>: remember + -ing(이미 한 일을 기억) / remember + to 동사원형(앞으로 해야 할 일을 잊지 않음) — last month, yesterday처럼 지난 일과 함께 쓰면 remember + -ing예요. (I remember locking the door. = 문을 잠갔던 게 기억난다 / I remembered to lock the door. = 문을 잠가야 한다는 걸 잊지 않았다)",
+              "<strong>기본 예문</strong>: I remember reconciling these invoices last month. (나는 지난달에 이 송장들을 맞췄던 게 기억난다.) / We remember retaining the old supplier. (우리는 예전 거래처를 유지했던 것을 기억한다.)"
+            ]
+          },
+          {
+            grammar: "remember + to 동사원형",
+            desc: "\"~할 것을 기억하다\" (remember + to 동사원형: 해야 할 일을 잊지 않음)",
+            detail: [
+              "<strong>형태</strong>: remember + to + 동사원형 (예: remember to call, remember to check)",
+              "<strong>뜻</strong>: 앞으로 해야 할 일을 \"잊지 않고 챙기다\"라는 뜻이에요. 기억이 먼저이고 동작은 나중에 일어나요.",
+              "<strong>헷갈리는 포인트</strong>: remember + to 동사원형(해야 할 일을 잊지 않고 하다) / remember + -ing(이미 한 일을 떠올리다) — 앞으로 할 일이나 부탁·주의 사항에는 remember + to 동사원형을 써요. (Remember to specify the price. = 가격을 명시해야 한다는 걸 기억하세요 / I remember specifying the price. = 가격을 명시했던 게 기억나요)",
+              "<strong>기본 예문</strong>: Remember to comply with all safety rules. (모든 안전 규칙을 준수해야 한다는 것을 기억하세요.) / Remember to specify the price in writing. (가격을 서면으로 명시해야 하는 것을 기억하세요.)"
+            ]
+          }
+        ],
+        words: [
+          { id: "ew161", w: "reconcile", sub: "동사", m: "화해시키다; (수치를) 맞추다, 대조하다", ex: "Please reconcile these invoices today." },
+          { id: "ew162", w: "comply", sub: "동사", m: "따르다, 준수하다", ex: "All staff must comply with the safety rules." },
+          { id: "ew163", w: "delegate", sub: "동사", m: "위임하다, 맡기다", ex: "She delegated the task to her assistant." },
+          { id: "ew164", w: "specify", sub: "동사", m: "명시하다, 구체적으로 밝히다", ex: "Please specify the price in writing." },
+          { id: "ew165", w: "minimize", sub: "동사", m: "최소화하다", ex: "We must minimize errors before shipping." },
+          { id: "ew166", w: "retain", sub: "동사", m: "유지하다, 보유하다", ex: "We decided to retain our old supplier." },
+          { id: "ew167", w: "justify", sub: "동사", m: "정당화하다, 근거를 밝히다", ex: "Can you justify this extra cost?" },
+          { id: "ew168", w: "clarify", sub: "동사", m: "명확히 하다, 분명히 하다", ex: "Could you clarify the new rules?" },
+          { id: "ew169", w: "assess", sub: "동사", m: "평가하다, 사정하다", ex: "We need to assess the risks first." },
+          { id: "ew170", w: "supervise", sub: "동사", m: "감독하다, 관리하다", ex: "He supervises the whole production line." }
+        ],
+        sents: [
+          { id: "es41", g: 0, ko: "업무를 위임하는 것을 멈추고, 감독하며 오류를 최소화하세요.", t: "Stop delegating tasks; supervise and minimize errors.", r: "" },
+          { id: "es42", g: 1, ko: "우리는 새 규칙을 명확히 하려고 멈췄다.", t: "We stopped to clarify the new rules.", r: "" },
+          { id: "es43", g: 2, ko: "나는 지난달에 이 송장들을 맞췄던 게 기억난다.", t: "I remember reconciling these invoices last month.", r: "" },
+          { id: "es44", g: 3, ko: "모든 안전 규칙을 준수해야 한다는 것을 기억하세요.", t: "Remember to comply with all safety rules.", r: "" },
+          { id: "es45", g: 0, ko: "시간을 낭비하는 것을 멈추고 위험을 평가하세요.", t: "Please stop wasting time and assess risks.", r: "" },
+          { id: "es46", g: 3, ko: "가격을 서면으로 명시해야 하는 것을 기억하세요.", t: "Remember to specify the price in writing.", r: "" },
+          { id: "es47", g: 2, ko: "우리는 예전 거래처를 유지했던 것을 기억한다.", t: "We remember retaining the old supplier.", r: "" },
+          { id: "es48", g: 1, ko: "그녀는 새 계획을 정당화하려고 멈춰 섰다.", t: "She stopped to justify her new plan.", r: "" }
+        ]
+      }
     }
   },
   jp: {
@@ -2774,6 +2894,72 @@ const DATA = {
           { id: "js36", g: 3, ko: "신뢰가 흔들림과 동시에, 거래처와의 균형도 어려워졌다.", t: "信頼が揺らぐとともに、取引先との兼ね合いも難しくなった。", r: "しんらいがゆらぐとともに、とりひきさきとのかねあいもむずかしくなった。" },
           { id: "js37", g: 3, ko: "조건을 못 보고 지나치면, 나중에 납득이 안 되는 기분이 남는다. 주선해 주신 데 감사함과 동시에, 확인을 철저히 하고 싶다.", t: "条件を見落とすと、後で割り切れない気持ちが残る。取り計らいに感謝するとともに、確認を徹底したい。", r: "じょうけんをみおとすと、あとでわりきれないきもちがのこる。とりはからいにかんしゃするとともに、かくにんをてっていしたい。" }
         ]
+      },
+      7: {
+        grammars: [
+          {
+            grammar: "〜に即して (N1)",
+            desc: "\"~에 비추어 / ~에 맞게\" (실제 상황·기준에 맞추어)",
+            detail: [
+              "<strong>접속</strong>: 명사 + に即して / 명사 + に即した + 명사 (예: 実情に即して, 実務に即した手順)",
+              "<strong>뜻</strong>: 실제 상황이나 현실의 기준에서 벗어나지 않게 맞춘다는 뜻이에요. \"현실에 비추어 그대로\"라는 느낌이에요.",
+              "<strong>헷갈리는 포인트</strong>: 〜に即して(실제 상황·실무에 맞게: 現場の実情に即して·実務に即して) / 〜に則って(규칙·법·규정을 그대로 따라: 社内規程に則って·規定に則って) / 〜に照らして(기준과 비교해 판단: 法令に照らして·基準に照らして) / 〜に沿って(방침·방향에서 벗어나지 않게: 会社の方針に沿って) — 即은 \"실제에 맞춤\", 則은 \"규칙을 따름\", 照는 \"비추어 판단\"이에요.",
+              "<strong>기본 예문</strong>: 現場の実情に即して、懸案の手順を組み直した。（현장 실정에 맞추어 현안 절차를 다시 짰다.） / 実務に即して、踏襲すべき手順を選んだ。（실무에 맞추어 답습해야 할 절차를 골랐다.）"
+            ]
+          },
+          {
+            grammar: "〜に則って (N1)",
+            desc: "\"~에 따라 / ~대로\" (규칙·법·방침을 그대로 따름)",
+            detail: [
+              "<strong>접속</strong>: 명사 + に則って / 명사 + に則った + 명사 (예: 社内規程に則って, 規定に則った処理)",
+              "<strong>뜻</strong>: 법·규칙·절차를 기준으로 삼아 그것을 그대로 따른다는 뜻이에요.",
+              "<strong>헷갈리는 포인트</strong>: 〜に則って(규정·법규를 그대로 따름: 社内規程に則って·規定に則って) / 〜に即して(실제 상황에 맞춤: 実情に即して) / 〜に照らして(기준에 비추어 판단: 法令に照らして) / 〜に沿って(방침·요청의 방향을 따라감: 方針に沿って) — きまりをそのまま当てはめる 느낌은 に則って가 가장 자연스러워요.",
+              "<strong>기본 예문</strong>: 社内規程に則って、申請を却下した。（사내 규정에 따라 신청을 각하했다.） / 規定に則って、手順の撤回を認めた。（규정에 따라 절차의 철회를 승인했다.）"
+            ]
+          },
+          {
+            grammar: "〜に照らして (N1·N2)",
+            desc: "\"~에 비추어 보아\" (기준과 비교해 판단)",
+            detail: [
+              "<strong>접속</strong>: 명사 + に照らして / 명사 + に照らした + 명사 (예: 法令に照らして, 基準に照らした判断)",
+              "<strong>뜻</strong>: 법·기준·도덕 같은 잣대에 비추어 맞는지 틀리는지 판단한다는 뜻이에요.",
+              "<strong>헷갈리는 포인트</strong>: 〜に照らして(기준에 비추어 판단: 法令に照らして·基準に照らして) / 〜に即して(실제 상황에 맞춤: 実情に即して) / 〜に則って(규칙을 그대로 따름: 規程に則って) / 〜に沿って(방침·방향을 따라감: 方針に沿って) — 照らす는 \"비추다\"라서 기준에 대 보아 판단할 때 써요.",
+              "<strong>기본 예문</strong>: 法令に照らして、契約の趣旨を確認した。（법령에 비추어 계약의 취지를 확인했다.） / 基準に照らして、品質を損なう工程を精査した。（기준에 비추어 품질을 해치는 공정을 정밀 조사했다.）"
+            ]
+          },
+          {
+            grammar: "〜に沿って (N2)",
+            desc: "\"~을 따라 / ~에 맞추어\" (방향·방침·요청에서 벗어나지 않게)",
+            detail: [
+              "<strong>접속</strong>: 명사 + に沿って / 명사 + に沿った + 명사 (예: 方針に沿って, 計画に沿った進行)",
+              "<strong>뜻</strong>: 선을 따라가듯 방침·방향·요청·단계에서 벗어나지 않게 진행한다는 뜻이에요.",
+              "<strong>헷갈리는 포인트</strong>: 〜に沿って(방향·방침·요청을 따라: 会社の方針に沿って·指示に沿って) / 〜に即して(실제에 맞춤: 実情に即して) / 〜に則って(규칙을 그대로 따름: 規程に則って) / 〜に照らして(기준에 비추어 판단: 法令に照らして) — 方針·指示·計画처럼 \"방향\"을 나타내는 말 뒤에는 に沿って가 가장 자연스러워요.",
+              "<strong>기본 예문</strong>: 会社の方針に沿って、損失を免れる策を講じた。（회사 방침에 따라 손실을 면할 대책을 강구했다.） / 指示に沿って、上長に具申する内容をまとめた。（지시에 따라 상급자에게 건의할 내용을 정리했다.）"
+            ]
+          }
+        ],
+        words: [
+          { id: "jw61", w: "踏襲", sub: "とうしゅう", m: "답습, 전례를 그대로 따름", ex: "前例を踏襲する。（전례를 답습하다.）" },
+          { id: "jw62", w: "趣旨", sub: "しゅし", m: "취지, 요지", ex: "会議の趣旨を説明する。（회의의 취지를 설명하다.）" },
+          { id: "jw63", w: "懸案", sub: "けんあん", m: "현안, 미해결 안건", ex: "懸案事項を整理する。（현안 사항을 정리하다.）" },
+          { id: "jw64", w: "精査", sub: "せいさ", m: "정밀 조사, 정밀 검토", ex: "契約書を精査する。（계약서를 정밀 검토하다.）" },
+          { id: "jw65", w: "却下", sub: "きゃっか", m: "각하, 기각", ex: "申請が却下された。（신청이 각하되었다.）" },
+          { id: "jw66", w: "講じる", sub: "こうじる", m: "강구하다, 마련하다", ex: "対策を講じる。（대책을 강구하다.）" },
+          { id: "jw67", w: "損なう", sub: "そこなう", m: "해치다, 손상하다", ex: "品質を損なう。（품질을 해치다.）" },
+          { id: "jw68", w: "免れる", sub: "まぬがれる", m: "면하다, 벗어나다", ex: "損失を免れる。（손실을 면하다.）" },
+          { id: "jw69", w: "撤回", sub: "てっかい", m: "철회", ex: "提案を撤回する。（제안을 철회하다.）" },
+          { id: "jw70", w: "具申", sub: "ぐしん", m: "상부에 보고·건의함", ex: "上長に具申する。（상급자에게 건의하다.）" }
+        ],
+        sents: [
+          { id: "js38", g: 0, ko: "현장의 실정에 맞추어, 현안 절차를 다시 짰다.", t: "現場の実情に即して、懸案の手順を組み直した。", r: "げんばのじつじょうにそくして、けんあんのてじゅんをくみなおした。" },
+          { id: "js39", g: 1, ko: "사내 규정에 따라 신청을 각하했다.", t: "社内規程に則って、申請を却下した。", r: "しゃないきていにのっとって、しんせいをきゃっかした。" },
+          { id: "js40", g: 2, ko: "법령에 비추어 계약의 취지를 확인했다.", t: "法令に照らして、契約の趣旨を確認した。", r: "ほうれいにてらして、けいやくのしゅしをかくにんした。" },
+          { id: "js41", g: 3, ko: "회사 방침에 따라 손실을 면할 대책을 강구했다.", t: "会社の方針に沿って、損失を免れる策を講じた。", r: "かいしゃのほうしんにそって、そんしつをまぬがれるさくをこうじた。" },
+          { id: "js42", g: 0, ko: "실무에 맞추어, 답습해야 할 절차를 골랐다.", t: "実務に即して、踏襲すべき手順を選んだ。", r: "じつむにそくして、とうしゅうすべきてじゅんをえらんだ。" },
+          { id: "js43", g: 1, ko: "규정에 따라 절차의 철회를 승인했다.", t: "規定に則って、手順の撤回を認めた。", r: "きていにのっとって、てじゅんのてっかいをみとめた。" },
+          { id: "js44", g: 2, ko: "기준에 비추어, 품질을 해치는 공정을 정밀 조사했다.", t: "基準に照らして、品質を損なう工程を精査した。", r: "きじゅんにてらして、ひんしつをそこなうこうていをせいさした。" },
+          { id: "js45", g: 3, ko: "지시에 따라, 상급자에게 건의할 내용을 정리했다.", t: "指示に沿って、上長に具申する内容をまとめた。", r: "しじにそって、じょうちょうにぐしんするないようをまとめた。" }
+        ]
       }
     }
   }
@@ -2805,7 +2991,12 @@ DATA.en.quizPool = [
   { id: "enq22", q: "___ he was tired, he finished the report.", choices: ["Despite", "In spite of", "Although", "Nevertheless"], ans: 2, exp: "뒤에 절(he was tired)이 오므로 although. despite·in spite of 뒤에는 명사·-ing." },
   { id: "enq23", q: "The instructions were ambiguous; ___, everyone understood the goal.", choices: ["despite", "although", "nevertheless", "even though"], ans: 2, exp: "앞 문장 전체를 받아 반대 방향으로 이어 주는 문장 연결 부사 → nevertheless." },
   { id: "enq24", q: "\"Even though\"와 \"although\"의 차이로 맞는 것은?", choices: ["even though 뒤에는 명사만 온다", "even though가 사실을 더 강하게 강조한다", "although는 과거에만 쓴다", "둘 다 부사다"], ans: 1, exp: "even though는 although보다 실제로 일어난 사실을 더 강하게 강조해요. 둘 다 접속사라 뒤에 절이 와요." },
-  { id: "enq25", q: "Despite ___ hard, she missed the deadline.", choices: ["work", "worked", "working", "works"], ans: 2, exp: "despite + -ing. despite 뒤에 동사가 오면 반드시 동명사(-ing)로 써요." }
+  { id: "enq25", q: "Despite ___ hard, she missed the deadline.", choices: ["work", "worked", "working", "works"], ans: 2, exp: "despite + -ing. despite 뒤에 동사가 오면 반드시 동명사(-ing)로 써요." },
+  { id: "enq32", q: "He stopped ___ last year, so he feels healthier now.", choices: ["smoke", "to smoke", "smoking", "smoked"], ans: 2, exp: "stop + -ing = 하던 동작을 그만둠 → stopped smoking(담배를 끊었다). stop to smoke는 \"담배를 피우려고 멈춰 섰다\"예요." },
+  { id: "enq33", q: "We stopped ___ the new rules before we started.", choices: ["clarify", "to clarify", "clarifying", "clarified"], ans: 1, exp: "멈춰서 ~하려고 → stop + to 동사원형. stop clarifying이면 \"명확히 하던 것을 그만두었다\"는 뜻이 돼요." },
+  { id: "enq34", q: "I remember ___ these invoices last month.", choices: ["to reconcile", "reconciling", "reconcile", "reconciled"], ans: 1, exp: "지난달에 이미 한 일을 떠올림 → remember + -ing. remember to reconcile은 \"앞으로 맞춰야 할 일을 기억하다\"예요." },
+  { id: "enq35", q: "Remember ___ the price in writing before you send it.", choices: ["specify", "to specify", "specifying", "specified"], ans: 1, exp: "아직 안 한 일을 잊지 않고 챙김 → remember + to 동사원형. remember specifying은 \"명시했던 것을 기억하다\"예요." },
+  { id: "enq36", q: "Which sentence is correct for something you did last year?", choices: ["I remember to retain the old supplier last year.", "I remember retaining the old supplier last year.", "I remember retain the old supplier last year.", "I remember retaining to the old supplier last year."], ans: 1, exp: "last year처럼 이미 지난 일은 remember + -ing. remember + to 동사원형은 앞으로 해야 할 일에 써요." }
 ];
 
 DATA.jp.quizPool = [
@@ -2833,7 +3024,12 @@ DATA.jp.quizPool = [
   { id: "jpq22", q: "上司の指示（　）処理しました。", choices: ["につれて", "にしたがって", "に伴って", "とともに"], ans: 1, exp: "지시·규칙에 따름은 にしたがって만. につれて·に伴って는 지시 준수에 쓰지 않아요." },
   { id: "jpq23", q: "「〜とともに」만 가지고 있는 의미는?", choices: ["변화 동반", "~와 함께(동반자)", "원인", "양보"], ans: 1, exp: "とともに는 \"~와 함께\"라는 동반자 뜻이 있어요. につれて·に伴って·にしたがって는 변화 동반에만 써요." },
   { id: "jpq24", q: "年を取る（　）、体力が落ちてきた。 가장 자연스러운 것은?", choices: ["につれて", "に伴って", "にしたがって", "どれも同じ"], ans: 0, exp: "시간이 지나며 점진적으로 변하는 흐름 → につれて가 가장 자연스러워요." },
-  { id: "jpq25", q: "工事（　）、騒音が発生しています。", choices: ["につれて", "に伴って", "とともに", "にしたがって"], ans: 1, exp: "명사 + に伴って = ~에 수반되어(공식적·문어적). 공사에 수반된 소음은 に伴って가 가장 자연스러워요." }
+  { id: "jpq25", q: "工事（　）、騒音が発生しています。", choices: ["につれて", "に伴って", "とともに", "にしたがって"], ans: 1, exp: "명사 + に伴って = ~에 수반되어(공식적·문어적). 공사에 수반된 소음은 に伴って가 가장 자연스러워요." },
+  { id: "jpq32", q: "「現場の実情___、計画を立て直した。」 (현장 실정에 맞추어)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 0, exp: "「現場の実情に即して」 = 현장 실정에 맞추어. 実際の状況に合わせる → に即して." },
+  { id: "jpq33", q: "「社内規程___、申請を却下した。」 (사내 규정에 따라)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 1, exp: "「社内規程に則って」 = 사내 규정에 따라. 규칙을 그대로 따르므로 に則って." },
+  { id: "jpq34", q: "「法令___、適否を判断する。」 (법령에 비추어)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 2, exp: "「法令に照らして」 = 법령에 비추어. 기준과 비교해 판단할 때 に照らして." },
+  { id: "jpq35", q: "「会社の方針___、業務を進める。」 (회사 방침에 따라)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 3, exp: "「会社の方針に沿って」 = 회사 방침에 따라. 방침·방향에서 벗어나지 않게 → に沿って." },
+  { id: "jpq36", q: "「〜に則って」와 「〜に即して」의 차이로 맞는 것은?", choices: ["則って는 규칙을 그대로 따름, 即して는 실제 상황에 맞춤", "則って는 실제 상황에 맞춤, 即して는 규칙을 그대로 따름", "둘 다 기준에 비추어 판단한다", "則って는 방향, 即して는 판단"], ans: 0, exp: "「規程に則って」 = 규칙을 그대로 따름, 「実情に即して」 = 실제 상황에 맞춤. 則은 규칙(法則), 即은 실제에 맞추는 뜻이에요." }
 ];
 
 /* ---- 📚 필수 문법 도감 (전체목록 · 서브탭) ----
