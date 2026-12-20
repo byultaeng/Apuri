@@ -609,7 +609,7 @@ SPLASH_HTML = """<div id="splash" role="status" aria-label="불러오는 중">
   <div class="splash-dots"><span>●</span><span>●</span><span>●</span></div>
 </div>
 <script>
-(function(){var t=Date.now();function hide(){var el=document.getElementById('splash');if(!el)return;var w=Math.max(0,1000-(Date.now()-t));setTimeout(function(){el.classList.add('hide');setTimeout(function(){el.remove();},400);},w);}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,3000);})();
+(function(){var t=Date.now();function hide(){var el=document.getElementById('splash');if(!el)return;var w=Math.max(0,2000-(Date.now()-t));setTimeout(function(){el.classList.add('hide');setTimeout(function(){el.remove();},400);},w);}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,3000);})();
 </script>
 """
 
