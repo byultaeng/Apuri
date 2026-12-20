@@ -133,7 +133,8 @@ VARIANTS = {
         "manifest_name": "Fluentia EN",
         "manifest_desc": "매일 오전 6시에 새 Day가 추가되는 영어 전용 공부 앱. Day별 단어 10개, 문법 3~4개, 문장 6~7개, 퀴즈 5문제와 복습함을 제공합니다.",
         "theme_color": "#2563EB",
-        "review_tag": "복습함 (영어)",
+        "review_tag": "복습 (영어)",
+        "sub": "B2~C1 실전 단어 · 문법 · 퀴즈",
     },
     "jp": {
         "lang": "jp",
@@ -144,7 +145,8 @@ VARIANTS = {
         "manifest_name": "Fluentia JP",
         "manifest_desc": "매일 오전 6시에 새 Day가 추가되는 일본어 전용 공부 앱. Day별 단어 10개, 문법 3~4개, 문장 6~7개, 퀴즈 5문제와 복습함을 제공합니다.",
         "theme_color": "#E11D48",
-        "review_tag": "복습함 (일본어)",
+        "review_tag": "복습 (일본어)",
+        "sub": "N5~N1 단어 · 문법 · 퀴즈",
     },
 }
 
@@ -671,10 +673,10 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
     s = INJECT_RE.sub("", source_text)
     s = BANKS_INLINE_RE.sub("", s)
 
-    # 1) 제목·헤더 (h1에 이미 그 앱 이름이 크게 들어가므로 brand-names 줄은 중복이라 뺀다)
+    # 1) 제목·헤더 (h1에 이미 그 앱 이름이 크게 들어가므로 부제는 앱별 문구로 바꾼다)
     s = _sub_once(r"<title>[^<]*</title>", lambda m: "<title>%s</title>" % cfg["title"], s, "<title>")
     s = _sub_once(r"<h1>[^<]*</h1>", lambda m: "<h1>%s</h1>" % cfg["h1"], s, "<h1>")
-    s = _sub_once(r'[ \t]*<p class="brand-names">[^<]*</p>\r?\n', lambda m: "", s, "brand-names 줄")
+    s = _sub_once(r'<p class="brand-sub">[^<]*</p>', lambda m: "<p>%s</p>" % cfg["sub"], s, "brand-sub 줄")
 
     # 2) 언어 전환 UI 숨기고 버튼 비활성화 (요소는 남겨 둬야 기존 스크립트가 오류 없이 돈다)
     s = _sub_once(r'<div class="lang-switch">',
@@ -696,7 +698,7 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
     # 4) 복습함은 이 언어 항목만
     s = _sub_once(r"\['en', 'jp'\]\.forEach\(lang => \{",
                   lambda m: "['%s'].forEach(lang => {" % lang, s, "복습함 언어 목록")
-    s = _sub_once(r"복습함 \(영어 \+ 일본어\)", lambda m: cfg["review_tag"], s, "복습함 제목")
+    s = _sub_once(r"복습 \(영어 \+ 일본어\)", lambda m: cfg["review_tag"], s, "복습함 제목")
 
     # 5) 다른 언어 데이터는 DATA 에서 제거 (퀴즈 문제은행 DATA.xx.quizPool 포함)
     s = _sub_once(
