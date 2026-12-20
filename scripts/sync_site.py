@@ -616,8 +616,42 @@ SPLASH_HTML = """<div id="splash" role="status" aria-label="불러오는 중">
 
 def inject_splash(s, cfg):
     """EN·JP 전용 웹앱 진입 스플래시: 스타일과 본문 주입."""
-    s = _sub_once(r"</style>", lambda m: SPLASH_CSS + "</style>", s, "스플래시 CSS")
+    # 테마 CSS 앞에 넣어 순서를 뮤즈 배포본(스플래시 → 테마)과 같게 둔다.
+    s = _sub_once(r"\n  /\* ===== 테마", lambda m: SPLASH_CSS + m.group(0), s, "스플래시 CSS")
     return _sub_once(r"(<body[^>]*>\n)", lambda m: m.group(1) + SPLASH_HTML % {"title": cfg["title"]}, s, "스플래시 HTML")
+
+
+def strip_fluentia_en_levels(s):
+    """Fluentia JP 전용 앱에서 공용 원본의 영어 5단계 UI·데이터·선택 JS를 걷어낸다.
+
+    문법 5개 확장 IIFE 와 isEnLang 은 JP 에서도 쓰므로 남긴다.
+    """
+    # 1) 영어 난이도 선택 바 CSS
+    a = s.index("  /* Fluentia EN 난이도 선택 바")
+    b = s.index("  /* UI 정리", a)
+    s = s[:a] + s[b:]
+    # 2) 영어 난이도 선택 바 HTML
+    a = s.index('  <div class="level-switch" id="levelSwitch" role="tablist" aria-label="영어 난이도 선택">')
+    b = s.index("  </div>\n", a) + len("  </div>\n")
+    while s[b:b + 1] == "\n":
+        b += 1
+    s = s[:a] + s[b:]
+    # 3) 영어 레벨 데이터 (FLUENTIA_EN_LEVELS ~ DATA.ena.quizPool)
+    a = s.index("/* ---- Fluentia EN 난이도별 데이터")
+    b = s.index("/* ---- 하루 문법 5개 확장", a)
+    s = s[:a] + s[b:]
+    # 4) 영어 난이도 선택 JS (init IIFE 포함)
+    a = s.index("\n/* ---- Fluentia EN 난이도 선택 (왕초보·입문·초급·중급·고급) ---- */")
+    endmark = "\nrenderDays();\nrenderWord();\nrenderSent();\nupdateDayProgress();"
+    b = s.index(endmark, a)
+    s = s[:a] + s[b:]
+    # 5) 언어 전환 핸들러를 JP 단독 형태로 되돌린다
+    s = s.replace("curLang = FLUENTIA_EN_LEVEL_TO_LANG[fluentiaEnSavedLevel()]; curDay = getLastDay(curLang);",
+                  "curLang = 'en'; curDay = getLastDay('en');")
+    s = s.replace("  updateEnLevelBar();\n", "")
+    if "FLUENTIA_EN_" in s or "updateEnLevelBar" in s:
+        raise RuntimeError("Fluentia JP 변환 실패: 영어 레벨 코드가 남아 있습니다")
+    return s
 
 
 FLUENTIA_JP_LEVEL_ORDER = ["N5", "N4", "N3", "N2"]
@@ -710,7 +744,6 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
     # 1) 제목·헤더 (h1에 이미 그 앱 이름이 크게 들어가므로 부제는 앱별 문구로 바꾼다)
     s = _sub_once(r"<title>[^<]*</title>", lambda m: "<title>%s</title>" % cfg["title"], s, "<title>")
     s = _sub_once(r"<h1>[^<]*</h1>", lambda m: "<h1>%s</h1>" % cfg["h1"], s, "<h1>")
-    s = _sub_once(r'<p class="brand-sub">[^<]*</p>', lambda m: "<p>%s</p>" % cfg["sub"], s, "brand-sub 줄")
 
     # 2) 언어 전환 UI 숨기고 버튼 비활성화 (요소는 남겨 둬야 기존 스크립트가 오류 없이 돈다)
     s = _sub_once(r'<div class="lang-switch">',
@@ -729,9 +762,10 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
         s, "curLang 초기값",
     )
 
-    # 4) 복습함은 이 언어 항목만
-    s = _sub_once(r"\['en', 'jp'\]\.forEach\(lang => \{",
-                  lambda m: "['%s'].forEach(lang => {" % lang, s, "복습함 언어 목록")
+    # 4) 복습함은 이 언어 항목만 (영어는 왕초보~고급 5단계 전체)
+    review_rep = "['enz', 'eni', 'en', 'enm', 'ena']" if lang == "en" else "['jp']"
+    s = _sub_once(r"\['enz', 'eni', 'en', 'enm', 'ena', 'jp'\]\.forEach\(lang => \{",
+                  lambda m: review_rep + ".forEach(lang => {", s, "복습함 언어 목록")
     s = _sub_once(r"복습 \(영어 \+ 일본어\)", lambda m: cfg["review_tag"], s, "복습함 제목")
 
     # 5) 다른 언어 데이터는 DATA 에서 제거 (퀴즈 문제은행 DATA.xx.quizPool 포함)
@@ -750,6 +784,7 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
                       lambda m: '<div class="wrap jp-mode" id="appRoot">', s, "appRoot")
         if not fluentia_jp:
             raise RuntimeError("Fluentia JP 급수 데이터(fluentia_jp_levels.json)가 필요합니다")
+        s = strip_fluentia_en_levels(s)
         s = apply_fluentia_jp_levels(s, fluentia_jp)
 
     # 7) 오디오 경로: 한 단계 위 ../audio/ 로

@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0D9488">
+<script>/* 저장된 테마를 첫 화면 전에 적용해 깜빡임을 막습니다. */
+try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer','autumn','nature'].indexOf(__t)>-1)document.documentElement.setAttribute('data-theme',__t);}catch(e){}
+</script>
+
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Fluentia TH — เรียนภาษาเกาหลีสำหรับคนไทย วันละ 10 คำ + ไวยากรณ์ 3 ข้อ + ประโยค 6 ประโยค">
 <title>Fluentia TH</title>
@@ -462,6 +466,28 @@
     .update-banner .ub-btn { color: #0B1220; }
   }
 
+  /* ===== 테마 (겨울·봄·여름·가을·자연) — 가독성 우선, 본문 대비 유지 ===== */
+  html[data-theme="snow"] { --bg:#EDF3FA; --surface:#FFFFFF; --surface-sub:#DFEBF7; --ink:#16202B; --ink-muted:#43576B; --line:#C4D9EC; --accent:#1D6FB8; --accent-soft:#D6EAF8; --accent-ink:#124E82; --jp:#BE123C; --jp-soft:#FFE4E6; --kr:#0F766E; --kr-soft:#CCFBF1; --shadow:0 2px 10px rgba(22,32,43,.08); }
+  html[data-theme="spring"] { --bg:#FDF1F5; --surface:#FFFDFE; --surface-sub:#FBE0EA; --ink:#2B1A20; --ink-muted:#65424F; --line:#F0C4D4; --accent:#BE2458; --accent-soft:#FBDCE8; --accent-ink:#8F1743; --jp:#BE123C; --jp-soft:#FFE4E6; --kr:#0F766E; --kr-soft:#CCFBF1; --shadow:0 2px 10px rgba(43,26,32,.08); }
+  html[data-theme="summer"] { --bg:#E8F6F6; --surface:#FFFFFF; --surface-sub:#D3EEEE; --ink:#11302E; --ink-muted:#3A5D5A; --line:#B7DEDB; --accent:#0E7490; --accent-soft:#C9F1F5; --accent-ink:#0C556B; --jp:#BE123C; --jp-soft:#FFE4E6; --kr:#0F766E; --kr-soft:#CCFBF1; --shadow:0 2px 10px rgba(17,48,46,.08); }
+  html[data-theme="autumn"] { --bg:#FAF2E4; --surface:#FFFCF5; --surface-sub:#F1E0C2; --ink:#2E2114; --ink-muted:#66502F; --line:#E3CDA3; --accent:#A64E08; --accent-soft:#FBE7C3; --accent-ink:#7E3C06; --jp:#B91C1C; --jp-soft:#FEE2E2; --kr:#0F766E; --kr-soft:#CCFBF1; --shadow:0 2px 10px rgba(46,33,20,.09); }
+  html[data-theme="nature"] { --bg:#EDF5EA; --surface:#FCFEFB; --surface-sub:#DBEAD3; --ink:#1B2A19; --ink-muted:#445C40; --line:#C0D8B6; --accent:#2C7A30; --accent-soft:#D8EED2; --accent-ink:#1D5921; --jp:#BE123C; --jp-soft:#FFE4E6; --kr:#0F766E; --kr-soft:#CCFBF1; --shadow:0 2px 10px rgba(27,42,25,.08); }
+  @media (prefers-color-scheme: dark) {
+    html[data-theme="snow"] { --bg:#0D1622; --surface:#16222F; --surface-sub:#1E2F42; --ink:#EDF4FB; --ink-muted:#A9C2D8; --line:#2A405A; --accent:#7DB9E8; --accent-soft:#173650; --accent-ink:#CFE8FA; --jp:#FB7185; --jp-soft:#4C0519; --kr:#2DD4BF; --kr-soft:#115E59; }
+    html[data-theme="spring"] { --bg:#211218; --surface:#2D1B22; --surface-sub:#3D2530; --ink:#FBEEF3; --ink-muted:#D8AFC0; --line:#54333F; --accent:#F28BB4; --accent-soft:#4A2133; --accent-ink:#FBDCE8; --jp:#FB7185; --jp-soft:#4C0519; --kr:#2DD4BF; --kr-soft:#115E59; }
+    html[data-theme="summer"] { --bg:#0B2122; --surface:#123031; --surface-sub:#1A4040; --ink:#EAF7F7; --ink-muted:#A3CBCB; --line:#255454; --accent:#67D7E8; --accent-soft:#12414D; --accent-ink:#CFFAFE; --jp:#FB7185; --jp-soft:#4C0519; --kr:#2DD4BF; --kr-soft:#115E59; }
+    html[data-theme="autumn"] { --bg:#241A0F; --surface:#322414; --surface-sub:#43301A; --ink:#FAF0DE; --ink-muted:#D6BC93; --line:#5C4423; --accent:#F0B25C; --accent-soft:#4D3410; --accent-ink:#FDEBC8; --jp:#F87171; --jp-soft:#450A0A; --kr:#2DD4BF; --kr-soft:#115E59; }
+    html[data-theme="nature"] { --bg:#12200F; --surface:#1B2E17; --surface-sub:#263E20; --ink:#EFF7EC; --ink-muted:#AAC9A2; --line:#37522E; --accent:#8FD07F; --accent-soft:#24401E; --accent-ink:#DFF2D5; --jp:#FB7185; --jp-soft:#4C0519; --kr:#2DD4BF; --kr-soft:#115E59; }
+  }
+  .theme-settings { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:0 14px; margin-top:16px; box-shadow:var(--shadow); }
+  .theme-settings summary { min-height:44px; display:flex; align-items:center; gap:6px; cursor:pointer; font-size:14px; font-weight:800; color:var(--ink); list-style:none; }
+  .theme-settings summary::-webkit-details-marker { display:none; }
+  .theme-settings summary .theme-current { margin-left:auto; font-size:12.5px; font-weight:700; color:var(--accent-ink); background:var(--accent-soft); border-radius:999px; padding:3px 10px; }
+  .theme-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:2px 0 14px; }
+  .theme-btn { min-height:48px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:12px; font-size:14px; font-weight:800; font-family:inherit; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px 4px; }
+  .theme-btn .theme-dot { width:14px; height:14px; border-radius:50%; border:1px solid rgba(0,0,0,.18); flex:0 0 auto; }
+  .theme-btn[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-soft); }
+  .theme-btn:focus-visible, .theme-settings summary:focus-visible { outline:none; box-shadow:0 0 0 3px var(--accent-soft); border-radius:12px; }
 </style>
 </head>
 <body class="kr-mode">
@@ -627,6 +653,18 @@
     </div>
     <div id="indexList"></div>
   </section>
+  <details class="theme-settings" id="themeSettings">
+    <summary>🎨 ธีม<span class="theme-current" id="themeCurrentLabel">ค่าเริ่มต้น</span></summary>
+    <div class="theme-row" role="group" aria-label="เลือกธีม">
+      <button type="button" class="theme-btn" data-theme-option="default" aria-pressed="false"><span class="theme-dot" style="background:#F6F4EE"></span>ค่าเริ่มต้น</button>
+      <button type="button" class="theme-btn" data-theme-option="snow" aria-pressed="false"><span class="theme-dot" style="background:#BFD9F2"></span>❄️ ฤดูหนาว</button>
+      <button type="button" class="theme-btn" data-theme-option="spring" aria-pressed="false"><span class="theme-dot" style="background:#F8BBD0"></span>🌸 ใบไม้ผลิ</button>
+      <button type="button" class="theme-btn" data-theme-option="summer" aria-pressed="false"><span class="theme-dot" style="background:#7FDBDA"></span>🌊 ร้อน</button>
+      <button type="button" class="theme-btn" data-theme-option="autumn" aria-pressed="false"><span class="theme-dot" style="background:#E8A85C"></span>🍂 ใบไม้ร่วง</button>
+      <button type="button" class="theme-btn" data-theme-option="nature" aria-pressed="false"><span class="theme-dot" style="background:#9CCB86"></span>🌿 ธรรมชาติ</button>
+    </div>
+  </details>
+
 </div>
 
 <script>
@@ -1945,5 +1983,40 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   window.addEventListener('focus', function () { checkForUpdate(false); });
 })();
 </script>
+<script>
+(function () {
+  var THEMES = ['snow', 'spring', 'summer', 'autumn', 'nature'];
+  var KEY = 'fluentia_theme';
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-theme-option]'));
+  var label = document.getElementById('themeCurrentLabel');
+  function current() {
+    var t = document.documentElement.getAttribute('data-theme');
+    return THEMES.indexOf(t) > -1 ? t : 'default';
+  }
+  function sync() {
+    var cur = current();
+    btns.forEach(function (b) {
+      var on = b.getAttribute('data-theme-option') === cur;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on && label) label.textContent = b.textContent.trim();
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-theme-option');
+      if (THEMES.indexOf(t) > -1) {
+        document.documentElement.setAttribute('data-theme', t);
+        try { localStorage.setItem(KEY, t); } catch (e) {}
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        try { localStorage.removeItem(KEY); } catch (e) {}
+      }
+      sync();
+    });
+  });
+  sync();
+})();
+</script>
+
 </body>
 </html>
