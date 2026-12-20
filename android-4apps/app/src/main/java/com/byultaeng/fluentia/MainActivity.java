@@ -21,6 +21,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -48,6 +49,8 @@ public class MainActivity extends Activity {
     private Button retryButton;
     private String entryUrl;
     private boolean pageLoaded;
+    private long splashStartMs;
+    private static final long SPLASH_MIN_MS = 1000;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -81,7 +84,7 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        settings.setUserAgentString(settings.getUserAgentString() + " FluentiaAndroid/2.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " FluentiaAndroid/3.0");
 
         CookieManager cookieManager = CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);
@@ -99,7 +102,15 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 pageLoaded = true;
-                overlay.setVisibility(View.GONE);
+                // 스플래시는 최소 약 1초 보여 준 뒤 앱으로 넘어간다.
+                long wait = SPLASH_MIN_MS - (System.currentTimeMillis() - splashStartMs);
+                if (wait > 0) {
+                    overlay.postDelayed(() -> {
+                        if (pageLoaded) overlay.setVisibility(View.GONE);
+                    }, wait);
+                } else {
+                    overlay.setVisibility(View.GONE);
+                }
             }
 
             @Override
@@ -152,12 +163,24 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
+        ImageView splashIcon = new ImageView(this);
+        splashIcon.setImageResource(R.mipmap.ic_launcher);
+        splashIcon.setContentDescription(getString(R.string.app_name));
+        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(dp(112), dp(112));
+        iconParams.gravity = Gravity.CENTER_HORIZONTAL;
+        splashIcon.setLayoutParams(iconParams);
+        box.addView(splashIcon);
+
         overlayTitle = new TextView(this);
         overlayTitle.setText(getString(R.string.app_name));
         overlayTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 28);
         overlayTitle.setTypeface(Typeface.DEFAULT_BOLD);
         overlayTitle.setTextColor(Color.parseColor("#1B1A17"));
         overlayTitle.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        titleParams.topMargin = dp(20);
+        overlayTitle.setLayoutParams(titleParams);
         box.addView(overlayTitle);
 
         overlayProgress = new ProgressBar(this);
@@ -197,6 +220,7 @@ public class MainActivity extends Activity {
     }
 
     private void showLoading() {
+        splashStartMs = System.currentTimeMillis();
         overlay.setVisibility(View.VISIBLE);
         overlayProgress.setVisibility(View.VISIBLE);
         retryButton.setVisibility(View.GONE);
