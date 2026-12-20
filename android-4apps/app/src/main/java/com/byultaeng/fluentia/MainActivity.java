@@ -3,49 +3,57 @@ package com.byultaeng.fluentia;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
-import android.content.res.AssetManager;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.CookieManager;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.FrameLayout;
-
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 
 /**
  * Fluentia 4종(통합 · EN · JP · TH) 공용 웹뷰 앱.
  *
- * 앱 안에 번들한 assets(HTML · JSON · mp3)를 100% 로컬에서 연다.
- * WebViewAssetLoader 없이 shouldInterceptRequest 로
- * https://appassets.androidplatform.net/assets/<entry_path> 요청을 assets/ 에서 직접 응답한다.
- * (오디오 재생을 위해 HTTP Range 요청도 처리한다.)
+ * 앱 안에 HTML·데이터를 번들하지 않고, GitHub Pages 웹앱을 실시간으로 불러온다.
+ * flavor 별 진입 주소는 build.gradle 의 entry_url 리소스로 정한다.
+ *   Fluentia    https://byultaeng.github.io/Apuri/all/
+ *   Fluentia EN https://byultaeng.github.io/Apuri/en/
+ *   Fluentia JP https://byultaeng.github.io/Apuri/jp/
+ *   Fluentia TH https://byultaeng.github.io/Apuri/th/
+ * 로딩·오류 화면은 큰 글씨 안내와 다시 시도 버튼으로 보여 준다(가독성).
  */
 public class MainActivity extends Activity {
 
-    private static final String ASSET_HOST = "appassets.androidplatform.net";
-    private static final String ASSET_PREFIX = "/assets/";
-    private static final String START_URL = "https://" + ASSET_HOST + ASSET_PREFIX;
+    private static final String APP_HOST = "byultaeng.github.io";
 
     private WebView webView;
+    private LinearLayout overlay;
+    private TextView overlayTitle;
+    private TextView overlayMessage;
+    private ProgressBar overlayProgress;
+    private Button retryButton;
+    private String entryUrl;
+    private boolean pageLoaded;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        entryUrl = getString(R.string.entry_url);
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#F6F4EE"));
@@ -55,6 +63,8 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
         root.addView(webView);
+        overlay = buildOverlay();
+        root.addView(overlay);
         setContentView(root);
 
         WebSettings settings = webView.getSettings();
@@ -80,12 +90,33 @@ public class MainActivity extends Activity {
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
-            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                Uri uri = request.getUrl();
-                if (uri != null && ASSET_HOST.equalsIgnoreCase(uri.getHost())) {
-                    return serveAsset(uri, request.getRequestHeaders());
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                if (!pageLoaded) {
+                    showLoading();
                 }
-                return null;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                pageLoaded = true;
+                overlay.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request,
+                                        WebResourceError error) {
+                if (request != null && request.isForMainFrame()) {
+                    showError();
+                }
+            }
+
+            @SuppressWarnings("deprecation")
+            @Override
+            public void onReceivedError(WebView view, int errorCode,
+                                        String description, String failingUrl) {
+                if (failingUrl != null && failingUrl.equals(view.getUrl())) {
+                    showError();
+                }
             }
 
             @Override
@@ -104,141 +135,91 @@ public class MainActivity extends Activity {
             webView.restoreState(savedInstanceState);
         }
         if (webView.getUrl() == null) {
-            webView.loadUrl(START_URL + getString(R.string.entry_path));
+            showLoading();
+            webView.loadUrl(entryUrl);
         }
     }
 
-    /** 앱 안 assets/ 에서 파일을 읽어 응답한다. 없으면 404. 오디오용 Range 요청도 처리한다. */
-    private WebResourceResponse serveAsset(Uri uri, Map<String, String> requestHeaders) {
-        String path = uri.getPath();
-        if (path == null || !path.startsWith(ASSET_PREFIX)) {
-            return textResponse(404, "Not Found");
-        }
-        String rel = path.substring(ASSET_PREFIX.length());
-        if (rel.isEmpty() || rel.endsWith("/")) {
-            rel = rel + "index.html";
-        }
-        // 경로 이탈 방지
-        if (rel.startsWith("/") || rel.contains("..")) {
-            return textResponse(404, "Not Found");
-        }
+    /** 큰 글씨 로딩·오류 안내 화면. 다시 시도 버튼은 56dp 높이로 크게 둔다. */
+    private LinearLayout buildOverlay() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(Color.parseColor("#F6F4EE"));
+        int pad = dp(32);
+        box.setPadding(pad, pad, pad, pad);
+        box.setLayoutParams(new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
 
-        byte[] data;
-        try {
-            AssetManager assets = getAssets();
-            InputStream in = assets.open(rel);
-            data = readAll(in);
-            in.close();
-        } catch (IOException e) {
-            return textResponse(404, "Not Found");
-        }
+        overlayTitle = new TextView(this);
+        overlayTitle.setText(getString(R.string.app_name));
+        overlayTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 28);
+        overlayTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        overlayTitle.setTextColor(Color.parseColor("#1B1A17"));
+        overlayTitle.setGravity(Gravity.CENTER);
+        box.addView(overlayTitle);
 
-        String mime = mimeFor(rel);
-        String encoding = isTextMime(mime) ? "utf-8" : null;
-        int total = data.length;
+        overlayProgress = new ProgressBar(this);
+        LinearLayout.LayoutParams progressParams = new LinearLayout.LayoutParams(dp(56), dp(56));
+        progressParams.topMargin = dp(28);
+        progressParams.gravity = Gravity.CENTER_HORIZONTAL;
+        overlayProgress.setLayoutParams(progressParams);
+        box.addView(overlayProgress);
 
-        Map<String, String> headers = new HashMap<>();
-        headers.put("Accept-Ranges", "bytes");
+        overlayMessage = new TextView(this);
+        overlayMessage.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        overlayMessage.setTextColor(Color.parseColor("#1B1A17"));
+        overlayMessage.setGravity(Gravity.CENTER);
+        overlayMessage.setLineSpacing(0, 1.4f);
+        LinearLayout.LayoutParams messageParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        messageParams.topMargin = dp(24);
+        overlayMessage.setLayoutParams(messageParams);
+        box.addView(overlayMessage);
 
-        String rangeHeader = null;
-        if (requestHeaders != null) {
-            for (Map.Entry<String, String> e : requestHeaders.entrySet()) {
-                if ("range".equalsIgnoreCase(e.getKey())) {
-                    rangeHeader = e.getValue();
-                    break;
-                }
-            }
-        }
-
-        int start = 0;
-        int end = total - 1;
-        boolean partial = false;
-        if (rangeHeader != null && rangeHeader.toLowerCase(Locale.US).startsWith("bytes=")) {
-            String spec = rangeHeader.substring(6).split(",")[0].trim();
-            int dash = spec.indexOf('-');
-            if (dash >= 0) {
-                String a = spec.substring(0, dash).trim();
-                String b = spec.substring(dash + 1).trim();
-                try {
-                    if (a.isEmpty()) {
-                        // bytes=-N : 끝에서 N바이트
-                        long suffix = Long.parseLong(b);
-                        if (suffix > 0) {
-                            start = (int) Math.max(0, total - suffix);
-                            end = total - 1;
-                            partial = true;
-                        }
-                    } else {
-                        long s = Long.parseLong(a);
-                        long e = b.isEmpty() ? (total - 1) : Long.parseLong(b);
-                        if (s >= 0 && s < total) {
-                            start = (int) s;
-                            end = (int) Math.min(e, total - 1);
-                            if (end >= start) partial = true;
-                        }
-                    }
-                } catch (NumberFormatException ignored) {
-                }
-            }
-            if (!partial && total > 0) {
-                headers.put("Content-Range", "bytes */" + total);
-                return new WebResourceResponse(mime, encoding, 416, "Range Not Satisfiable",
-                        headers, new ByteArrayInputStream(new byte[0]));
-            }
-        }
-
-        int length = end - start + 1;
-        headers.put("Content-Length", String.valueOf(length));
-        if (partial) {
-            headers.put("Content-Range", "bytes " + start + "-" + end + "/" + total);
-            return new WebResourceResponse(mime, encoding, 206, "Partial Content",
-                    headers, new ByteArrayInputStream(data, start, length));
-        }
-        return new WebResourceResponse(mime, encoding, 200, "OK",
-                headers, new ByteArrayInputStream(data, 0, Math.max(total, 0)));
+        retryButton = new Button(this);
+        retryButton.setText("다시 시도");
+        retryButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        retryButton.setTypeface(Typeface.DEFAULT_BOLD);
+        retryButton.setAllCaps(false);
+        LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(56));
+        buttonParams.topMargin = dp(28);
+        retryButton.setLayoutParams(buttonParams);
+        retryButton.setOnClickListener(v -> {
+            pageLoaded = false;
+            showLoading();
+            webView.loadUrl(entryUrl);
+        });
+        box.addView(retryButton);
+        return box;
     }
 
-    private static WebResourceResponse textResponse(int status, String reason) {
-        return new WebResourceResponse("text/plain", "utf-8", status, reason,
-                new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
+    private void showLoading() {
+        overlay.setVisibility(View.VISIBLE);
+        overlayProgress.setVisibility(View.VISIBLE);
+        retryButton.setVisibility(View.GONE);
+        overlayMessage.setText("불러오는 중이에요.\n잠시만 기다려 주세요.");
     }
 
-    private static byte[] readAll(InputStream in) throws IOException {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        byte[] buf = new byte[16384];
-        int n;
-        while ((n = in.read(buf)) > 0) {
-            out.write(buf, 0, n);
-        }
-        return out.toByteArray();
+    private void showError() {
+        pageLoaded = false;
+        overlay.setVisibility(View.VISIBLE);
+        overlayProgress.setVisibility(View.GONE);
+        retryButton.setVisibility(View.VISIBLE);
+        overlayMessage.setText("인터넷 연결을 확인해 주세요.\n연결한 뒤 다시 시도해 주세요.");
     }
 
-    private static String mimeFor(String name) {
-        String lower = name.toLowerCase(Locale.US);
-        if (lower.endsWith(".html") || lower.endsWith(".htm")) return "text/html";
-        if (lower.endsWith(".js") || lower.endsWith(".mjs")) return "application/javascript";
-        if (lower.endsWith(".json")) return "application/json";
-        if (lower.endsWith(".css")) return "text/css";
-        if (lower.endsWith(".mp3")) return "audio/mpeg";
-        if (lower.endsWith(".png")) return "image/png";
-        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
-        if (lower.endsWith(".svg")) return "image/svg+xml";
-        if (lower.endsWith(".ico")) return "image/x-icon";
-        if (lower.endsWith(".woff2")) return "font/woff2";
-        if (lower.endsWith(".txt")) return "text/plain";
-        return "application/octet-stream";
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
-    private static boolean isTextMime(String mime) {
-        return mime.startsWith("text/") || mime.equals("application/json")
-                || mime.equals("application/javascript") || mime.equals("image/svg+xml");
-    }
-
-    /** 앱 안 페이지는 WebView 안에서 계속 열고, 외부 링크는 기본 브라우저로 연다. */
+    /** Fluentia 웹앱 주소는 WebView 안에서 계속 열고, 외부 링크는 기본 브라우저로 연다. */
     private boolean handleUrl(Uri uri) {
         if (uri == null) return false;
         String host = uri.getHost();
-        if (host != null && host.equalsIgnoreCase(ASSET_HOST)) {
+        if (host != null && host.equalsIgnoreCase(APP_HOST)) {
             return false;
         }
         try {
