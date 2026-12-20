@@ -4,7 +4,7 @@
  * - 공개 웹앱은 /Apuri/ 허브와 /Apuri/en/, /Apuri/jp/ 두 앱만 둔다(/kr/ 제거).
  * 캐시 버전은 배포 시 필요하면 바꿔도 되고, HTML 은 항상 네트워크를 먼저 본다.
  */
-const CACHE_NAME = 'lang-study-v25';
+const CACHE_NAME = 'lang-study-v26';
 const CORE_ASSETS = ['./', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -12,6 +12,10 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
   );
   self.skipWaiting();
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
