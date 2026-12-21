@@ -1510,12 +1510,12 @@ def inject_th_settings(s):
 
 import re
 
-# fluentia-notice-close-v1 + fluentia-settings-bgclose-v2: 옛 기본 공지 제거 + 설정창 빈 공간 탭 닫기 (멱등)
+# fluentia-notice-close-v1 + fluentia-settings-bgclose-v3: 옛 기본 공지 제거 + 설정창 빈 곳 탭 닫기 (멱등)
 _SETTINGS_BGCLOSE_JS = """<script>
-/* fluentia-settings-bgclose-v2: 설정창 빈 공간을 누르면 닫힌다. */
+/* fluentia-settings-bgclose-v3: 설정창 빈 곳을 누르면 닫힌다. */
 (function () {
-  if (window.__fluentiaBgCloseV2) return;
-  window.__fluentiaBgCloseV2 = true;
+  if (window.__fluentiaBgCloseV3) return;
+  window.__fluentiaBgCloseV3 = true;
   function overlay() { return document.getElementById('settingsOverlay'); }
   function isOpen(o) { return !!o && !o.classList.contains('hidden'); }
   var lastClose = null;
@@ -1523,25 +1523,22 @@ _SETTINGS_BGCLOSE_JS = """<script>
     o.classList.add('hidden');
     lastClose = { t: Date.now(), x: e ? e.clientX : -999, y: e ? e.clientY : -999 };
   }
-  function isEmptyArea(t, o) {
-    if (t === o) return true;
-    if (!t || !t.classList || !o.contains(t)) return false;
-    return t.classList.contains('settings-sheet') ||
-           t.classList.contains('settings-sec') ||
-           t.classList.contains('settings-head') ||
-           t.classList.contains('settings-row');
+  function isInteractive(t, o) {
+    if (!t || t.nodeType !== 1) return false;
+    if (t.closest && t.closest('button, a, input, select, textarea, label, summary, [role="button"], [onclick]')) return true;
+    for (var el = t; el && el !== o; el = el.parentElement) {
+      if (el.onclick) return true;
+    }
+    return false;
   }
   var down = null;
   document.addEventListener('pointerdown', function (e) {
     var o = overlay();
     if (!isOpen(o)) { down = null; return; }
     if (e.target === o || !o.contains(e.target)) { close(o, e); down = null; return; }
-    if (isEmptyArea(e.target, o)) {
-      var sheet = o.querySelector('.settings-sheet');
-      down = { x: e.clientX, y: e.clientY, scroll: sheet ? sheet.scrollTop : 0 };
-    } else {
-      down = null;
-    }
+    if (isInteractive(e.target, o)) { down = null; return; }
+    var sheet = o.querySelector('.settings-sheet');
+    down = { x: e.clientX, y: e.clientY, scroll: sheet ? sheet.scrollTop : 0 };
   }, true);
   document.addEventListener('pointerup', function (e) {
     if (!down) return;
@@ -1550,7 +1547,7 @@ _SETTINGS_BGCLOSE_JS = """<script>
     if (!isOpen(o)) return;
     var sheet = o.querySelector('.settings-sheet');
     if (Math.abs(e.clientX - d.x) < 10 && Math.abs(e.clientY - d.y) < 10 &&
-        (!sheet || sheet.scrollTop === d.scroll) && isEmptyArea(e.target, o)) {
+        (!sheet || sheet.scrollTop === d.scroll) && !isInteractive(e.target, o)) {
       close(o, e);
     }
   }, true);
@@ -1571,23 +1568,23 @@ _SETTINGS_BGCLOSE_JS = """<script>
 </script>
 """
 
-_SETTINGS_BGCLOSE_V1 = re.compile(
-    r"<script>\n/\* fluentia-settings-bgclose-v1:.*?</script>\n", re.S)
+_SETTINGS_BGCLOSE_OLD = re.compile(
+    r"<script>\n/\* fluentia-settings-bgclose-v[12]:.*?</script>\n", re.S)
 
 
 def inject_notice_close(s):
-    """기본 공지 폴백에서 삭제된 공지 항목을 빼고, 빈 공간 탭 닫기 v2를 보장한다(멱등)."""
+    """기본 공지 폴백에서 삭제된 공지 항목을 빼고, 빈 곳 탭 닫기 v3를 보장한다(멱등)."""
     s = re.sub(r"[ \t]*\{ id: '2026-12-21-settings-notice'[^\n]*\}\n", "", s)
-    if "fluentia-settings-bgclose-v2" in s:
+    if "fluentia-settings-bgclose-v3" in s:
         return s
-    if "fluentia-settings-bgclose-v1" in s:
-        s, n = _SETTINGS_BGCLOSE_V1.subn(lambda m: _SETTINGS_BGCLOSE_JS, s, count=1)
+    if "fluentia-settings-bgclose-v1" in s or "fluentia-settings-bgclose-v2" in s:
+        s, n = _SETTINGS_BGCLOSE_OLD.subn(lambda m: _SETTINGS_BGCLOSE_JS, s, count=1)
         if n != 1:
-            raise RuntimeError("bgclose v1 블록 교체 실패")
+            raise RuntimeError("bgclose 구버전 블록 교체 실패")
         return s
     if 'id="settingsOverlay"' in s:
         if "</body>" not in s:
-            raise RuntimeError("설정 빈 공간 닫기 주입 실패: </body> 없음")
+            raise RuntimeError("설정 빈 곳 닫기 주입 실패: </body> 없음")
         s = s.replace("</body>", _SETTINGS_BGCLOSE_JS + "</body>", 1)
     return s
 
