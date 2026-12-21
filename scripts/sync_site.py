@@ -2653,6 +2653,230 @@ if(TH){
     return s
 
 
+# fluentia-dict-merge-v6: 문법 사전 안에 목차 보기 통합 (멱등)
+def inject_dict_merge(s):
+    """문법 사전 안에 목차(레벨·단원순) 보기 통합. '문법 도감' 서브탭 제거. 멱등."""
+    if 'fluentia-dict-merge-v6' in s:
+        return s
+    th = 'data-idxsub="bank"' not in s
+    css = """
+/* fluentia-dict-merge-v6 */
+.gd-view-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--surface-sub,#eef2f7);padding:4px;border-radius:14px;margin-bottom:10px}
+.gd-view-btn{border:0;background:transparent;color:var(--ink-muted,#5b6b82);min-height:44px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.gd-view-btn.active{background:var(--surface,#fff);color:var(--ink,#17233b);box-shadow:var(--shadow,0 1px 4px rgba(0,0,0,.08))}
+"""
+    assert '</style>' in s
+    s = s.replace('</style>', css + '</style>', 1)
+    # 보기 전환 컨테이너: 목록들 위
+    anchor = '<div id="indexList"></div>'
+    assert anchor in s
+    s = s.replace(anchor, '<div id="gdViewSwitch" class="gd-view-switch hidden" role="tablist"></div>\n    ' + anchor, 1)
+    if not th:
+        # '문법 도감' 서브탭 제거, 4열 -> 3열
+        btn = '      <button type="button" class="idx-subtab" data-idxsub="bank" role="tab" aria-selected="false">📚 문법 도감</button>\n'
+        assert btn in s
+        s = s.replace(btn, '', 1)
+        old_grid = 'display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;'
+        assert old_grid in s
+        s = s.replace(old_grid, 'display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;', 1)
+        # 목차 보기(idxSub='bank')에서도 문법 사전 서브탭이 선택 상태로 보이게
+        old_sync = "  const sub = (active === 'bank' || active === 'words' || active === 'dict') ? active : 'days';"
+        assert old_sync in s
+        s = s.replace(old_sync,
+                      "  const sub = active === 'bank' ? 'dict' : ((active === 'words' || active === 'dict') ? active : 'days');", 1)
+        # 사전 보기 검색 placeholder
+        s = s.replace("      : sub === 'words' ? '필수 단어·읽기·뜻·예문 검색...'\n      : '문법·단어·뜻 검색...';",
+                      "      : sub === 'words' ? '필수 단어·읽기·뜻·예문 검색...'\n      : sub === 'dict' ? '문법·뜻·설명 검색...'\n      : '문법·단어·뜻 검색...';", 1)
+        s = s.replace("      : sub === 'words' ? '필수 단어·읽기·뜻·예문 검색'\n      : '문법·단어·뜻 검색';",
+                      "      : sub === 'words' ? '필수 단어·읽기·뜻·예문 검색'\n      : sub === 'dict' ? '문법·뜻·설명 검색'\n      : '문법·단어·뜻 검색';", 1)
+        s = s.replace("const ph = sub === 'bank'", "const ph = active === 'bank'", 1)
+        s = s.replace("const al = sub === 'bank'", "const al = active === 'bank'", 1)
+        # 목차 요약 이름
+        s = s.replace("const langLabel = isEnLang(curLang) ? '영어 필수 문법' : '일본어 필수 문법';",
+                      "const langLabel = isEnLang(curLang) ? '영어 기초문법 목차' : '일본어 기초문법 목차';", 1)
+        s = s.replace("const ph = active === 'bank' ? '필수 문법·뜻·예문 검색...'",
+                      "const ph = active === 'bank' ? '기초문법·뜻·예문 검색...'", 1)
+        s = s.replace("const al = active === 'bank' ? '필수 문법·뜻·예문 검색'",
+                      "const al = active === 'bank' ? '기초문법·뜻·예문 검색'", 1)
+        # 검색 교차 힌트 라벨 (문법 쪽만, 단어 도감 유지)
+        s = s.replace("`📚 문법 도감에서도 ${gramCount}개 찾았어요`, '눌러서 문법 도감 보기 →'",
+                      "`📕 문법 사전 목차에서도 ${gramCount}개 찾았어요`, '눌러서 목차 보기 →'")
+        s = s.replace("`📚 필수 문법 도감에서도 ${bankCount}개 찾았어요`, '눌러서 도감 보기 →'",
+                      "`📕 문법 사전 목차에서도 ${bankCount}개 찾았어요`, '눌러서 목차 보기 →'")
+        # 비교 퀴즈 라벨에서 도감 제거
+        s = s.replace('>🔍 도감 비교 퀴즈</button>', '>🔍 비교 퀴즈</button>')
+        s = s.replace('📚 도감 비교 퀴즈 5문제', '🔍 비교 퀴즈 5문제')
+        s = s.replace("showToast('🔄 새 도감 비교 퀴즈 5문제를 불러왔어요')",
+                      "showToast('🔄 새 비교 퀴즈 5문제를 불러왔어요')")
+        s = s.replace("num.textContent = `도감 Q${qi + 1}`;", "num.textContent = `비교 Q${qi + 1}`;")
+        s = s.replace("badge.textContent = '도감';", "badge.textContent = '문법';")
+    # 주석 속 옛 이름도 정리 (단어 도감은 유지)
+    s = s.replace('문법 도감', '문법 목차').replace('도감 비교', '비교').replace('도감 페이징', '목차 페이징')
+    s = s.replace('도감 문법', '목차 문법')
+    js = r'''
+<script>
+/* fluentia-dict-merge-v6 */
+(function(){
+var TH = !document.querySelector('[data-idxsub="dict"]');
+var lastView = 'dict';           // 사전 안에서 마지막으로 본 보기 (dict=순서 사전, toc=목차)
+var thView = 'dict';
+var thOpen = {};
+window.__gdView = function(){ return TH ? thView : lastView; };
+function viewLabels(){
+  if(TH) return ['เรียงตามอักษรเกาหลี', 'สารบัญ'];
+  var jp = (typeof curLang!=='undefined' && curLang==='jp');
+  return [jp ? '가나순' : '알파벳순', '목차'];
+}
+function buildSwitch(active){
+  var sw = document.getElementById('gdViewSwitch'); if(!sw) return;
+  var labels = viewLabels();
+  sw.setAttribute('aria-label', TH ? 'มุมมองพจนานุกรมไวยากรณ์' : '문법 사전 보기 방식');
+  sw.innerHTML = '';
+  [['dict', labels[0]], ['toc', labels[1]]].forEach(function(pair){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gd-view-btn' + (active === pair[0] ? ' active' : '');
+    b.dataset.gdview = pair[0];
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', active === pair[0] ? 'true' : 'false');
+    b.textContent = pair[1];
+    b.onclick = function(){
+      if(TH){
+        if(thView === pair[0]) return;
+        thView = pair[0];
+        renderIndex();
+      } else {
+        lastView = pair[0];
+        setIdxSub(pair[0] === 'toc' ? 'bank' : 'dict');
+      }
+    };
+    sw.appendChild(b);
+  });
+  sw.classList.remove('hidden');
+}
+function hideSwitch(){
+  var sw = document.getElementById('gdViewSwitch');
+  if(sw) sw.classList.add('hidden');
+}
+if(!TH){
+  var origRenderIndex = renderIndex;
+  window.renderIndex = function(){
+    origRenderIndex();
+    if(typeof idxSub !== 'undefined' && (idxSub === 'dict' || idxSub === 'bank')){
+      if(idxSub === 'bank'){
+        lastView = 'toc';
+        var gd = document.getElementById('grammarDictList');
+        if(gd){ gd.classList.add('hidden'); gd.innerHTML = ''; }
+      }
+      buildSwitch(idxSub === 'bank' ? 'toc' : 'dict');
+    } else hideSwitch();
+  };
+  // 문법 사전 서브탭으로 돌아오면 마지막 보기(목차였으면 목차) 복원
+  var dictTab = document.querySelector('[data-idxsub="dict"]');
+  if(dictTab) dictTab.addEventListener('click', function(){
+    if(lastView === 'toc' && typeof idxSub !== 'undefined' && idxSub === 'dict') setIdxSub('bank');
+  });
+} else {
+  function thPlain(x){ return String(x==null?'':x).replace(/<[^>]+>/g,' '); }
+  function thNorm(x){ return thPlain(x).toLowerCase().replace(/[\s〜~～\-–—·.,!?'"“”‘’()\[\]\/]/g,''); }
+  function renderThToc(q){
+    var el = document.getElementById('grammarDictList'); if(!el) return;
+    var listEl = document.getElementById('indexList');
+    if(listEl) listEl.classList.add('hidden');
+    el.classList.remove('hidden'); el.innerHTML = '';
+    var tg = document.getElementById('indexToggleAllBtn'); if(tg) tg.classList.add('hidden');
+    var lvLabel = {beg:'ระดับต้น', mid:'ระดับกลาง', adv:'ระดับสูง'};
+    var nq = thNorm(q || '');
+    var total = 0, shown = 0;
+    var frag = document.createDocumentFragment();
+    Object.keys(DATA).forEach(function(lv){
+      var days = (DATA[lv] && DATA[lv].days) || {};
+      Object.keys(days).map(Number).sort(function(a,b){return a-b;}).forEach(function(dk){
+        var grams = (days[dk] && days[dk].grammars) || [];
+        var items = grams.filter(function(g){
+          total++;
+          if(!nq) return true;
+          return thNorm([g.grammar, g.desc].concat(g.detail || []).join(' ')).indexOf(nq) >= 0;
+        });
+        if(!items.length) return;
+        var h = document.createElement('p'); h.className = 'gd-head';
+        h.textContent = (lvLabel[lv] || lv) + ' · บทที่ ' + dk;
+        frag.appendChild(h);
+        items.forEach(function(g){
+          shown++;
+          var key = lv + '-' + dk + '-' + g.grammar;
+          var open = !!thOpen[key];
+          var wrap = document.createElement('div'); wrap.className = 'gd-item';
+          var row = document.createElement('button'); row.type = 'button'; row.className = 'gd-row';
+          row.setAttribute('aria-expanded', open ? 'true' : 'false');
+          var caret = document.createElement('span'); caret.textContent = open ? '▼' : '▶';
+          var main = document.createElement('span'); main.className = 'gd-main';
+          main.innerHTML = '<span class="gd-title"></span>' + (g.desc ? '<span class="gd-sub"></span>' : '');
+          main.querySelector('.gd-title').textContent = thPlain(g.grammar).trim();
+          if(g.desc) main.querySelector('.gd-sub').textContent = thPlain(g.desc);
+          row.appendChild(caret); row.appendChild(main);
+          var detail = document.createElement('div');
+          detail.className = 'gd-detail' + (open ? '' : ' hidden');
+          if(open){
+            var explain = [], examples = [];
+            (g.detail || []).forEach(function(x){
+              if(/ตัวอย่างพื้นฐาน/.test(thPlain(x))) examples.push(String(x).replace(/^\s*<strong>[^<]*<\/strong>\s*[:：]?\s*/, ''));
+              else explain.push(x);
+            });
+            if(explain.length){
+              var ul = document.createElement('ul');
+              explain.forEach(function(x){ var li = document.createElement('li'); li.innerHTML = x; ul.appendChild(li); });
+              detail.appendChild(ul);
+            }
+            examples.forEach(function(x){
+              String(x).split(/\s+\/\s+/).forEach(function(line){
+                line = thPlain(line).trim(); if(!line) return;
+                var box = document.createElement('div'); box.className = 'gd-ex';
+                var p = document.createElement('p'); p.textContent = line; box.appendChild(p);
+                var speak = line.replace(/\s*\([^)]*\)\s*$/, '').trim();
+                var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-listen';
+                btn.textContent = '🔊 ฟังเสียง';
+                btn.setAttribute('aria-label', 'ฟังเสียงตัวอย่าง');
+                btn.onclick = function(){
+                  if(typeof playItemAudio === 'function') playItemAudio('gd-none', speak, 'ko-KR', btn, btn.textContent);
+                };
+                box.appendChild(btn); detail.appendChild(box);
+              });
+            });
+          }
+          row.onclick = function(){ thOpen[key] = !thOpen[key]; renderIndex(); };
+          wrap.appendChild(row); wrap.appendChild(detail); frag.appendChild(wrap);
+        });
+      });
+    });
+    var sum = document.getElementById('indexSummary');
+    if(sum) sum.textContent = 'สารบัญไวยากรณ์ ' + shown + ' / ' + total + ' รายการ';
+    if(!shown){
+      var empty = document.createElement('div'); empty.className = 'empty-box';
+      empty.textContent = 'ไม่พบไวยากรณ์ที่ค้นหา';
+      el.appendChild(empty);
+    } else el.appendChild(frag);
+  }
+  var origDict = window.renderGrammarDict;
+  window.renderGrammarDict = function(q){
+    if(thView === 'toc'){ renderThToc(q); return; }
+    origDict(q);
+  };
+  var origRenderIndexTh = renderIndex;
+  window.renderIndex = function(){
+    origRenderIndexTh();
+    if(window.__gdMode) buildSwitch(thView); else hideSwitch();
+  };
+}
+})();
+</script>
+'''
+    assert '</body>' in s
+    s = s.replace('</body>', js + '</body>', 1)
+    assert 'fluentia-dict-merge-v6' in s
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -2663,6 +2887,7 @@ def inject_settings_extra(s):
     s = inject_bank_toggle_fix(s)
     s = inject_wn_delete(s)
     s = inject_grammar_dict(s)
+    s = inject_dict_merge(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
