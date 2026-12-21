@@ -1375,7 +1375,7 @@ VERSION_STATUS_JS = r"""
 (function () {
   function shortVer(v) {
     var m = String(v || '').match(/-v(\d+)/);
-    return m ? 'v' + m[1] : String(v || '');
+    if (!m) return String(v || ''); var n = parseInt(m[1], 10); return 'v' + (n >= 68 ? n - 67 : n);
   }
   function verNum(v) {
     var m = String(v || '').match(/-v(\d+)/);
@@ -1710,10 +1710,311 @@ def inject_wordbank(s):
     return s
 
 
+# fluentia-wrongnote-v1: 오답노트 자동생성+해설 (멱등)
+WRONGNOTE_JS = r"""
+<style>
+/* fluentia-wrongnote-v1 */
+.wn-entry{border:1px solid var(--border,#e5e7eb);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--surface,#fff)}
+.wn-entry.resolved{opacity:.65}
+.wn-meta{font-size:12px;color:var(--ink-muted,#6b7280);margin-bottom:6px;font-weight:700}
+.wn-q{font-size:15px;font-weight:700;line-height:1.55;margin:0 0 8px;white-space:pre-wrap}
+.wn-line{font-size:14px;line-height:1.6;margin:2px 0}
+.wn-my{color:var(--bad,#dc2626);font-weight:700}
+.wn-ans{color:var(--ok,#15803d);font-weight:800}
+.wn-exp{font-size:14px;line-height:1.65;margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface-sub,#f3f4f6)}
+.wn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wn-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.wn-empty{font-size:14px;color:var(--ink-muted,#6b7280);line-height:1.6}
+.wn-toggle{font-size:13px;display:flex;align-items:center;gap:6px}
+#wnQuizBtn{margin:0 0 12px}
+</style>
+<script>
+/* fluentia-wrongnote-v1: 오답노트 자동생성 + 해설 보강.
+   틀린 문제(오늘의 퀴즈 문법·동적, 도감 비교퀴즈)를 언어별 localStorage에 자동 기록.
+   같은 문제는 횟수·최근일 갱신, 다시 맞히면 해결 표시. 기존 quiz_wrong_* 기록 마이그레이션. */
+(function () {
+  var TH = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  var L = TH ? {
+    title: '📓 สมุดข้อที่ตอบผิด', retry: 'ทำข้อที่ผิดอีกครั้ง', clear: 'ล้างสมุด',
+    empty: 'ยังไม่มีข้อที่ตอบผิด ข้อที่ตอบผิดจะถูกบันทึกที่นี่อัตโนมัติ',
+    my: 'คำตอบของฉัน', ans: 'คำตอบที่ถูก', exp: 'คำอธิบาย', times: 'ผิด {n} ครั้ง',
+    resolved: '✅ แก้ได้แล้ว', showResolved: 'แสดงข้อที่แก้ได้แล้ว', more: 'ดูเพิ่มเติม',
+    confirmClear: 'ล้างสมุดข้อที่ตอบผิดทั้งหมดไหม?', old: 'บันทึกเดิม', view: '📓 สมุดข้อที่ตอบผิด {n} ข้อ'
+  } : {
+    title: '📓 오답노트', retry: '오답만 다시 풀기', clear: '오답노트 초기화',
+    empty: '아직 틀린 문제가 없어요. 퀴즈에서 틀리면 여기에 자동으로 기록돼요.',
+    my: '내 답', ans: '정답', exp: '해설', times: '{n}번 틀림',
+    resolved: '✅ 해결했어요', showResolved: '해결한 문제도 보기', more: '더 보기',
+    confirmClear: '오답노트를 전부 지울까요?', old: '기존 기록', view: '📓 오답노트 {n}개 보기'
+  };
+  function normLang(lang) {
+    lang = String(lang || '');
+    if (TH) return 'th';
+    if (lang === 'jp' || /^n[1-5]$/.test(lang)) return 'jp';
+    return 'en';
+  }
+  function curNorm() {
+    if (TH) return 'th';
+    try { return normLang(typeof curLang !== 'undefined' ? curLang : 'en'); } catch (e) { return 'en'; }
+  }
+  function key(lang) { return 'fluentia_wrongnote_' + normLang(lang); }
+  function load(lang) {
+    try {
+      var arr = JSON.parse(localStorage.getItem(key(lang)) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function save(lang, arr) {
+    try { localStorage.setItem(key(lang), JSON.stringify(arr.slice(0, 300))); } catch (e) {}
+  }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  window.wnExp = function (q) {
+    if (!q) return '';
+    if (q.exp) return q.exp;
+    var ans = q.choices && q.choices[q.ans];
+    if (q.wnWord) {
+      var s = q.wnWord + ' = ' + (q.wnMeaning || '');
+      if (q.wnPos) s += ' (' + q.wnPos + ')';
+      if (q.wnEx) s += ' · ' + q.wnEx;
+      return s;
+    }
+    return TH ? ('คำตอบที่ถูกคือ «' + ans + '»') : ('정답은 「' + ans + '」이에요.');
+  };
+  window.wnRecord = function (lang, q, chosen) {
+    if (!q || !q.id || typeof chosen !== 'number') return;
+    var nl = normLang(lang);
+    var arr = load(nl);
+    var i = -1;
+    for (var k = 0; k < arr.length; k++) if (arr[k].id === q.id) { i = k; break; }
+    if (chosen === q.ans) {
+      if (i >= 0 && !arr[i].resolved) { arr[i].resolved = true; arr[i].resolvedDate = today(); save(nl, arr); }
+    } else {
+      var entry = {
+        id: q.id, q: q.q, choices: q.choices, ans: q.ans, my: chosen,
+        exp: window.wnExp(q), date: today(), count: 1, resolved: false
+      };
+      if (i >= 0) { entry.count = (arr[i].count || 1) + 1; entry.firstDate = arr[i].firstDate || arr[i].date; arr.splice(i, 1); }
+      arr.unshift(entry);
+      save(nl, arr);
+    }
+    renderNote();
+  };
+  function migrate() {
+    if (TH) return;
+    ['en', 'jp'].forEach(function (nl) {
+      var flag = 'fluentia_wrongnote_migrated_' + nl;
+      try { if (localStorage.getItem(flag)) return; } catch (e) { return; }
+      var ids = [];
+      try {
+        Object.keys(localStorage).forEach(function (k) {
+          if (k.indexOf('quiz_wrong_') === 0 && normLang(k.slice(11)) === nl) {
+            (JSON.parse(localStorage.getItem(k) || '[]') || []).forEach(function (id) {
+              if (ids.indexOf(id) < 0) ids.push(id);
+            });
+          }
+        });
+      } catch (e) {}
+      if (ids.length && typeof DATA !== 'undefined') {
+        var byId = {};
+        Object.values(DATA).forEach(function (d) {
+          ((d && d.quizPool) || []).forEach(function (q) { if (q && q.id) byId[q.id] = q; });
+        });
+        var arr = load(nl);
+        ids.forEach(function (id) {
+          var q = byId[id];
+          if (!q || arr.some(function (e) { return e.id === id; })) return;
+          arr.push({ id: id, q: q.q, choices: q.choices, ans: q.ans, my: -1,
+                     exp: window.wnExp(q), date: '', count: 1, resolved: false });
+        });
+        save(nl, arr);
+      }
+      try { localStorage.setItem(flag, '1'); } catch (e) {}
+    });
+  }
+  var showResolved = false, showCount = 20;
+  function unresolved(lang) { return load(lang).filter(function (e) { return !e.resolved; }); }
+  function retry() {
+    var lang = curNorm();
+    var items = unresolved(lang).slice(0, 10).map(function (e) {
+      return { id: e.id, q: e.q, choices: e.choices, ans: e.ans, exp: e.exp, dyn: 1 };
+    });
+    if (!items.length) return;
+    var st = {
+      day: (typeof quizDayKey === 'function') ? quizDayKey() : today(),
+      dyn: 2, items: items, ids: items.map(function (q) { return q.id; }),
+      orders: items.map(function (q) {
+        var o = q.choices.map(function (_, i) { return i; });
+        return (typeof shuffleArr === 'function') ? shuffleArr(o) : o;
+      }),
+      answers: {}, prevIds: []
+    };
+    if (TH) { if (typeof saveQuizState === 'function') saveQuizState(st); }
+    else if (typeof saveQuizState === 'function') saveQuizState(curLang, st);
+    if (typeof setQuizMode === 'function') setQuizMode('daily');
+    if (typeof switchTab === 'function') switchTab('quiz');
+    if (typeof renderQuiz === 'function') renderQuiz();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function renderNote() {
+    var host = document.getElementById('wnSection');
+    var lang = curNorm();
+    var all = load(lang);
+    var open = all.filter(function (e) { return !e.resolved; });
+    var qb = document.getElementById('wnQuizBtn');
+    if (qb) qb.textContent = L.view.replace('{n}', open.length);
+    if (!host) return;
+    host.innerHTML = '';
+    var head = el('div', 'wn-head');
+    head.appendChild(el('h3', '', L.title + ' (' + open.length + ')'));
+    var tog = el('label', 'wn-toggle');
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = showResolved;
+    cb.onchange = function () { showResolved = cb.checked; renderNote(); };
+    tog.appendChild(cb); tog.appendChild(document.createTextNode(L.showResolved));
+    head.appendChild(tog);
+    host.appendChild(head);
+    var actions = el('div', 'wn-actions');
+    var rb = el('button', 'btn', '🔁 ' + L.retry); rb.type = 'button';
+    rb.disabled = !open.length; rb.onclick = retry;
+    var clr = el('button', 'btn', L.clear); clr.type = 'button';
+    clr.disabled = !all.length;
+    clr.onclick = function () {
+      if (!window.confirm(L.confirmClear)) return;
+      save(lang, []);
+      if (!TH) { try { localStorage.removeItem('quiz_wrong_' + (typeof curLang !== 'undefined' ? curLang : lang)); } catch (e) {} }
+      renderNote();
+      if (typeof updateQuizRetryBar === 'function') updateQuizRetryBar();
+    };
+    actions.appendChild(rb); actions.appendChild(clr);
+    host.appendChild(actions);
+    var list = showResolved ? all : open;
+    if (!list.length) { host.appendChild(el('p', 'wn-empty', L.empty)); return; }
+    list.slice(0, showCount).forEach(function (e) {
+      var card = el('div', 'wn-entry' + (e.resolved ? ' resolved' : ''));
+      var meta = (e.date || L.old) + ' · ' + L.times.replace('{n}', e.count || 1)
+        + (e.resolved ? ' · ' + L.resolved : '');
+      card.appendChild(el('div', 'wn-meta', meta));
+      card.appendChild(el('p', 'wn-q', e.q));
+      if (typeof e.my === 'number' && e.my >= 0 && e.choices[e.my] != null) {
+        var my = el('p', 'wn-line');
+        my.appendChild(document.createTextNode('❌ ' + L.my + ': '));
+        my.appendChild(el('span', 'wn-my', e.choices[e.my]));
+        card.appendChild(my);
+      }
+      var an = el('p', 'wn-line');
+      an.appendChild(document.createTextNode('⭕ ' + L.ans + ': '));
+      an.appendChild(el('span', 'wn-ans', e.choices[e.ans]));
+      card.appendChild(an);
+      card.appendChild(el('p', 'wn-exp', '💡 ' + L.exp + ' — ' + (e.exp || '')));
+      host.appendChild(card);
+    });
+    if (list.length > showCount) {
+      var more = el('button', 'btn', L.more + ' (' + (list.length - showCount) + ')');
+      more.type = 'button';
+      more.onclick = function () { showCount += 20; renderNote(); };
+      host.appendChild(more);
+    }
+  }
+  function init() {
+    migrate();
+    var record = document.getElementById('tab-record');
+    if (record && !document.getElementById('wnSection')) {
+      var sec = document.createElement('div');
+      sec.className = 'card'; sec.id = 'wnSection';
+      record.insertBefore(sec, record.firstChild);
+    }
+    var quiz = document.getElementById('tab-quiz');
+    if (quiz && !document.getElementById('wnQuizBtn')) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.id = 'wnQuizBtn';
+      b.onclick = function () { if (typeof switchTab === 'function') switchTab('record'); renderNote(); };
+      var sw = document.getElementById('quizModeSwitch');
+      if (sw && sw.nextSibling) quiz.insertBefore(b, sw.nextSibling);
+      else quiz.insertBefore(b, quiz.firstChild);
+    }
+    document.querySelectorAll('.tab-btn').forEach(function (t) {
+      t.addEventListener('click', function () { setTimeout(renderNote, 0); });
+    });
+    ['langEnBtn', 'langJpBtn'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', function () { setTimeout(renderNote, 0); });
+    });
+    renderNote();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+"""
+
+def inject_wrongnote(s):
+    """오답노트 자동생성+해설 보강+표시버전 v1 리셋 주입(멱등)."""
+    if "fluentia-wrongnote-v1" in s:
+        return s
+    # 1) 오늘의 퀴즈 답 기록 훅 (EN/JP/all)
+    old = "if (q && !q.dyn) recordQuizResult(lang, qid, origIdx === q.ans);"
+    if old in s:
+        s = s.replace(old, old + "\n  if (q && window.wnRecord) wnRecord(lang, q, origIdx);", 1)
+    else:
+        # 태국어판: answerQuiz 안에 훅
+        old_th = "st.answers[qid] = origIdx;\n  saveQuizState(st);\n  renderQuiz();"
+        if old_th not in s:
+            raise RuntimeError("오답노트 주입 실패: answerQuiz 앵커 없음")
+        s = s.replace(old_th,
+                      "st.answers[qid] = origIdx;\n  saveQuizState(st);\n"
+                      "  var _wq = quizItemsById(st)[qid];\n"
+                      "  if (_wq && window.wnRecord) wnRecord('th', _wq, origIdx);\n"
+                      "  renderQuiz();", 1)
+    # 2) 도감 비교퀴즈: 문제 id 부여 + 답 기록 훅
+    old_bank = "return { q: src.q, choices: order.map(i => src.choices[i]), ans: order.indexOf(src.ans), exp: src.exp };"
+    if old_bank not in s:
+        raise RuntimeError("오답노트 주입 실패: 비교퀴즈 앵커 없음")
+    s = s.replace(old_bank,
+                  "return { id: 'bankq_' + key + '_' + idx, q: src.q, choices: order.map(i => src.choices[i]), ans: order.indexOf(src.ans), exp: src.exp };", 1)
+    old_click = "b.onclick = () => { bankQuizAnswers[curLang + qi] = ci; renderBankQuiz(); };"
+    if old_click not in s:
+        raise RuntimeError("오답노트 주입 실패: 비교퀴즈 클릭 앵커 없음")
+    s = s.replace(old_click,
+                  "b.onclick = () => { bankQuizAnswers[curLang + qi] = ci; "
+                  "if (window.wnRecord) wnRecord(bankLangKey(), q, ci); renderBankQuiz(); };", 1)
+    # 3) 해설 표시: exp 없으면 자동 생성 + 해설 라벨
+    s = s.replace("`❌ 오답 · 정답: ${q.choices[q.ans]} — `) + q.exp;",
+                  "`❌ 오답 · 정답: ${q.choices[q.ans]} — 해설: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));")
+    s = s.replace("'⭕ 정답! ' : `❌ 오답",
+                  "'⭕ 정답! 해설: ' : `❌ 오답")
+    s = s.replace("`❌ ผิด · คำตอบที่ถูก: ${q.choices[q.ans]} — `) + q.exp;",
+                  "`❌ ผิด · คำตอบที่ถูก: ${q.choices[q.ans]} — คำอธิบาย: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));")
+    s = s.replace("'⭕ ถูกต้อง! ' : `❌ ผิด",
+                  "'⭕ ถูกต้อง! คำอธิบาย: ' : `❌ ผิด")
+    # 4) 동적 단어 문제에 단어 정보 실어 해설 자동 생성에 사용
+    old_dyn = "ans: choices.indexOf(answerText), exp: exp, dyn: 1, wordId: word.id"
+    if old_dyn in s:
+        s = s.replace(old_dyn,
+                      "ans: choices.indexOf(answerText), exp: exp, dyn: 1, wordId: word.id, "
+                      "wnWord: word.w, wnMeaning: word.m, wnPos: word.pos || '', wnEx: word.ex || ''", 1)
+    # 5) 표시 버전 v1 리셋: 내부 빌드 68부터 표시 v1 (68→v1, 69→v2…)
+    old_short = "return m ? 'v' + m[1] : String(v || '');"
+    if old_short in s:
+        s = s.replace(old_short,
+                      "if (!m) return String(v || ''); var n = parseInt(m[1], 10); "
+                      "return 'v' + (n >= 68 ? n - 67 : n);", 1)
+    if "</body>" not in s:
+        raise RuntimeError("오답노트 주입 실패: </body> 없음")
+    return s.replace("</body>", WRONGNOTE_JS + "</body>", 1)
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
     s = inject_wordbank(s)
+    s = inject_wrongnote(s)
     s = inject_dynamic_quiz(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
@@ -2462,7 +2763,7 @@ def main():
     outputs.append((APK_TH_HTML,
                     build_kr_html(hanmal_template, hanmal, version), "apk-src/th/index.html"))
     outputs.append((VERSION_FILE,
-                    json.dumps({"version": version}, ensure_ascii=False) + "\n", "version.json"))
+                    json.dumps({"version": version, "build": int(re.search(r"-v(\d+)", version).group(1)) if re.search(r"-v(\d+)", version) else 0, "display": "v" + str(max(1, (int(re.search(r"-v(\d+)", version).group(1)) - 67) if re.search(r"-v(\d+)", version) and int(re.search(r"-v(\d+)", version).group(1)) >= 68 else (int(re.search(r"-v(\d+)", version).group(1)) if re.search(r"-v(\d+)", version) else 1)))}, ensure_ascii=False) + "\n", "version.json"))
 
     # 예전 태국인용 웹앱(/Apuri/kr/)은 더 이상 공개하지 않는다. 남아 있으면 지운다.
     kr_dir = os.path.join(DOCS, "kr")
