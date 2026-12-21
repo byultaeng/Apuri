@@ -1369,11 +1369,76 @@ def inject_day_rename(s):
     return s.replace("</head>", DAY_RENAME_HEAD + "</head>", 1)
 
 
+# ---- 설정 버전 + 업데이트 상태 표시 (fluentia-version-status-v1) ----
+VERSION_STATUS_JS = r"""
+<script>
+/* fluentia-version-status-v1: 설정 열 때 version.json(no-store) 확인해
+   "v61 · 최신 버전이에요" / "v60 · 새 버전 v61 업데이트 중…" 표시. 실패 시 버전만. */
+(function () {
+  function shortVer(v) {
+    var m = String(v || '').match(/-v(\d+)/);
+    return m ? 'v' + m[1] : String(v || '');
+  }
+  function verNum(v) {
+    var m = String(v || '').match(/-v(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function isThai() {
+    return (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  }
+  function render(remote) {
+    var el = document.getElementById('settingsVersion');
+    if (!el || typeof APP_VERSION !== 'string' || APP_VERSION.indexOf('__APP_VERSION__') > -1) return;
+    var cur = shortVer(APP_VERSION);
+    if (!remote) { el.textContent = cur; return; }
+    if (verNum(remote) > verNum(APP_VERSION)) {
+      el.textContent = isThai()
+        ? cur + ' · กำลังอัปเดตเป็นเวอร์ชันใหม่ ' + shortVer(remote) + '…'
+        : cur + ' · 새 버전 ' + shortVer(remote) + ' 업데이트 중…';
+    } else {
+      el.textContent = isThai() ? cur + ' · เป็นเวอร์ชันล่าสุด' : cur + ' · 최신 버전이에요';
+    }
+  }
+  function check() {
+    if (typeof APP_VERSION !== 'string' || APP_VERSION.indexOf('__APP_VERSION__') > -1) return;
+    render(null);
+    var url = (typeof UPDATE_VERSION_URL === 'string' && UPDATE_VERSION_URL)
+      ? UPDATE_VERSION_URL : '../version.json';
+    try {
+      fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) { return res && res.ok ? res.json() : null; })
+        .then(function (data) { render(data && typeof data.version === 'string' ? data.version : null); })
+        .catch(function () { render(null); });
+    } catch (e) { render(null); }
+  }
+  var btn = document.getElementById('settingsBtn');
+  if (btn) btn.addEventListener('click', function () { setTimeout(check, 0); });
+  var overlay = document.getElementById('settingsOverlay');
+  if (overlay && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (!overlay.classList.contains('hidden')) check();
+    }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+"""
+
+
+def inject_version_status(s):
+    """설정 버전 상태 표시 스크립트를 </body> 앞에 주입한다(멱등)."""
+    if "fluentia-version-status-v1" in s:
+        return s
+    if "</body>" not in s:
+        raise RuntimeError("버전 상태 주입 실패: </body> 없음")
+    return s.replace("</body>", VERSION_STATUS_JS + "</body>", 1)
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_dynamic_quiz(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
+    s = inject_version_status(s)
     s = fix_en_quiz_minor(s)
     s = s.replace('<p id="settingsVersion">', '<p id="settingsVersion" style="text-align:right">')  # 앱 버전 오른쪽 정렬
     s = s.replace("meta.textContent = n.date || '';",
