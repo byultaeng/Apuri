@@ -2244,6 +2244,43 @@ def inject_quiz_retry(s):
     return s.replace("</body>", QUIZ_RETRY_JS + "</body>", 1)
 
 
+# fluentia-bank-toggle-fix-v3: 업데이트 보류 판정 수정 (멱등)
+def inject_bank_toggle_fix(s):
+    """fluentia-bank-toggle-fix-v3: 자동 업데이트 보류 판정 수정(멱등).
+    기존 quizInProgress는 숨은 오늘의 퀴즈(10)+도감 비교퀴즈(5) 카드를 합쳐 세서,
+    어느 한쪽만 일부 답해도 업데이트가 무기한 보류됐다(실기기에서 v2 토글 미적용 원인).
+    보이는 퀴즈 영역의 카드만 세도록 고친다."""
+    if "fluentia-bank-toggle-fix-v3" in s:
+        return s
+    old = (
+        "  function quizInProgress() {\n"
+        "    var cards = document.querySelectorAll('#quizList .quiz-card, #bankQuizCards .quiz-card');\n"
+        "    if (!cards.length) return false;\n"
+        "    var answered = 0;\n"
+        "    cards.forEach(function (c) { if (c.querySelector('.quiz-choice.correct, .quiz-choice.wrong')) answered++; });\n"
+        "    return answered > 0 && answered < cards.length;\n"
+        "  }"
+    )
+    if old not in s:
+        raise RuntimeError("bank-toggle-fix 주입 실패: quizInProgress 앵커 없음")
+    new = (
+        "  function quizInProgress() { /* fluentia-bank-toggle-fix-v3: 보이는 퀴즈만 판정 */\n"
+        "    var wraps = [document.getElementById('quizDailyWrap'), document.getElementById('bankQuizWrap')];\n"
+        "    for (var w = 0; w < wraps.length; w++) {\n"
+        "      var wrap = wraps[w];\n"
+        "      if (!wrap || wrap.classList.contains('hidden') || wrap.offsetParent === null) continue;\n"
+        "      var cards = wrap.querySelectorAll('.quiz-card');\n"
+        "      if (!cards.length) continue;\n"
+        "      var answered = 0;\n"
+        "      cards.forEach(function (c) { if (c.querySelector('.quiz-choice.correct, .quiz-choice.wrong')) answered++; });\n"
+        "      if (answered > 0 && answered < cards.length) return true;\n"
+        "    }\n"
+        "    return false;\n"
+        "  }"
+    )
+    return s.replace(old, new, 1)
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -2251,6 +2288,7 @@ def inject_settings_extra(s):
     s = inject_wrongnote(s)
     s = inject_dynamic_quiz(s)
     s = inject_quiz_retry(s)
+    s = inject_bank_toggle_fix(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
