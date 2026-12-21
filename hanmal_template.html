@@ -351,7 +351,12 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .toast-msg.show { opacity: 1; }
-  /* #970 5번: 복습 단어 배지 */
+  /* #970 3·5번: วันนี้ 개수 요약(2 บรรทัด) · คำศัพท์ทบทวนป้าย */
+  .day-count-summary {
+    margin: -2px 0 10px; padding: 8px 12px; border-radius: 12px;
+    background: var(--surface-sub); color: var(--ink-muted);
+    font-size: 12.5px; font-weight: 700; line-height: 1.55; white-space: pre-line;
+  }
   .word-review-badge {
     display: inline-block; margin-right: 4px; padding: 1px 6px; border-radius: 999px;
     background: var(--warn-soft); color: var(--warn); font-size: 10.5px; font-weight: 800; vertical-align: 1px;
@@ -664,6 +669,8 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
     <button class="tab-btn" data-tab="record">🔁 ทบทวน</button>
     <button class="tab-btn" data-tab="index">📑 ทั้งหมด</button>
   </div>
+
+  <p class="day-count-summary" id="dayCountSummary" aria-live="polite"></p>
 
   <!-- TAB 1: DAILY 10 WORDS -->
   <section id="tab-words" class="hidden">
@@ -1232,6 +1239,25 @@ function setState(id, val) {
   markAttendance();
   updateDayProgress();
 }
+function getTodayQuizCount() {
+  try {
+    if (typeof loadQuizState === 'function') {
+      const st = loadQuizState();
+      if (st && Array.isArray(st.ids) && st.ids.length) return st.ids.length;
+    }
+  } catch (e) {}
+  return 10;
+}
+function updateDayCountSummary() {
+  const el = document.getElementById('dayCountSummary');
+  if (!el) return;
+  const d = DATA[curLang] && DATA[curLang].days && DATA[curLang].days[curDay];
+  if (!d) { el.textContent = ''; return; }
+  const wc = getWordCounts();
+  const line1 = `🔤 คำศัพท์ ${wc.today}${wc.review ? ` (+ทบทวน ${wc.review})` : ''} · 📘 ไวยากรณ์ ${(d.grammars || []).length}`;
+  const line2 = `✍️ ประโยค ${(d.sents || []).length} · 🧩 แบบทดสอบ ${getTodayQuizCount()}`;
+  el.textContent = line1 + '\n' + line2;
+}
 function updateDayProgress() {
   const d = DATA[curLang].days[curDay];
   const wDone = d.words.filter(w => { const st = getState(w.id); return st === 'done' || st === 'review'; }).length;
@@ -1241,6 +1267,7 @@ function updateDayProgress() {
   document.getElementById('dayProgLabel').textContent = `ความคืบหน้า ${dayLabel(curLang, curDay)} (${pct}%)`;
   document.getElementById('dayProgCount').textContent = `คำศัพท์ ${wDone}/${d.words.length} · ประโยค ${sDone}/${d.sents.length}`;
   document.getElementById('dayProgFill').style.width = pct + '%';
+  if (typeof updateDayCountSummary === 'function') updateDayCountSummary();
 }
 function todayStr() {
   const d = new Date();
@@ -2112,6 +2139,7 @@ function renderQuiz() {
   document.getElementById('quizScore').textContent = `ตอบถูก ${correct} / ${st.ids.length}`;
   renderBankQuiz();
   applyQuizMode();
+  if (typeof updateDayCountSummary === 'function') updateDayCountSummary();
 }
 
 function answerQuiz(qid, origIdx) {
