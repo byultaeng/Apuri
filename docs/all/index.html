@@ -1038,7 +1038,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v69-e2c5e60b347d';
+const APP_VERSION = 'lang-study-v70-bee342e40bfd';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -8229,12 +8229,18 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     var bar = document.getElementById('updateBanner');
     return !!(bar && !bar.classList.contains('hidden'));
   }
-  function quizInProgress() {
-    var cards = document.querySelectorAll('#quizList .quiz-card, #bankQuizCards .quiz-card');
-    if (!cards.length) return false;
-    var answered = 0;
-    cards.forEach(function (c) { if (c.querySelector('.quiz-choice.correct, .quiz-choice.wrong')) answered++; });
-    return answered > 0 && answered < cards.length;
+  function quizInProgress() { /* fluentia-bank-toggle-fix-v3: 보이는 퀴즈만 판정 */
+    var wraps = [document.getElementById('quizDailyWrap'), document.getElementById('bankQuizWrap')];
+    for (var w = 0; w < wraps.length; w++) {
+      var wrap = wraps[w];
+      if (!wrap || wrap.classList.contains('hidden') || wrap.offsetParent === null) continue;
+      var cards = wrap.querySelectorAll('.quiz-card');
+      if (!cards.length) continue;
+      var answered = 0;
+      cards.forEach(function (c) { if (c.querySelector('.quiz-choice.correct, .quiz-choice.wrong')) answered++; });
+      if (answered > 0 && answered < cards.length) return true;
+    }
+    return false;
   }
   function guardAllows() {
     try {
