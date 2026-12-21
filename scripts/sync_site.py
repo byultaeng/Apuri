@@ -2281,6 +2281,89 @@ def inject_bank_toggle_fix(s):
     return s.replace(old, new, 1)
 
 
+# fluentia-wn-delete-v4: 오답노트 문제별 삭제 (멱등)
+def inject_wn_delete(s):
+    """오답노트 문제별 삭제(확인창 없이, 되돌리기 토스트). 멱등."""
+    if 'fluentia-wn-delete-v4' in s:
+        return s
+    if 'fluentia-wrongnote-v1' not in s:
+        return s
+    # CSS
+    css_anchor = '#wnQuizBtn{margin:0 0 12px}'
+    assert css_anchor in s
+    s = s.replace(css_anchor, css_anchor + """
+/* fluentia-wn-delete-v4 */
+.wn-entry{position:relative}
+.wn-meta{padding-right:44px}
+.wn-del{position:absolute;top:8px;right:8px;width:36px;height:36px;border:1px solid var(--border,#e5e7eb);border-radius:10px;background:var(--surface,#fff);color:var(--ink-muted,#6b7280);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wn-del:active{transform:scale(.94)}
+.wn-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;background:#1f2937;color:#fff;font-size:14px;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:92vw}
+.wn-toast button{background:none;border:none;color:#7dd3fc;font-size:14px;font-weight:800;cursor:pointer;padding:2px 0}""", 1)
+    # helper functions inside wrongnote closure, before renderNote
+    helper_anchor = '  function renderNote() {'
+    assert helper_anchor in s
+    helper = '''  /* fluentia-wn-delete-v4 */
+  var wnToastTimer = null;
+  function wnRemoveFromWrongIds(id) {
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf('quiz_wrong_') !== 0) return;
+        var arr = JSON.parse(localStorage.getItem(k) || '[]') || [];
+        var next = arr.filter(function (x) { return x !== id; });
+        if (next.length !== arr.length) localStorage.setItem(k, JSON.stringify(next));
+      });
+    } catch (e) {}
+  }
+  function wnShowUndo(lang, entry, index) {
+    var old = document.getElementById('wnToast');
+    if (old) old.remove();
+    if (wnToastTimer) clearTimeout(wnToastTimer);
+    var toast = el('div', 'wn-toast'); toast.id = 'wnToast';
+    toast.appendChild(el('span', '', TH ? 'ลบแล้ว' : '삭제했어요'));
+    var undo = el('button', '', TH ? 'เลิกทำ' : '되돌리기'); undo.type = 'button';
+    undo.onclick = function () {
+      var arr = load(lang);
+      if (!arr.some(function (e) { return e.id === entry.id; })) {
+        arr.splice(Math.min(index, arr.length), 0, entry);
+        save(lang, arr);
+      }
+      toast.remove();
+      renderNote();
+      if (typeof updateQuizRetryBar === 'function') updateQuizRetryBar();
+    };
+    toast.appendChild(undo);
+    document.body.appendChild(toast);
+    wnToastTimer = setTimeout(function () { toast.remove(); }, 5000);
+  }
+  function wnDeleteEntry(lang, id) {
+    var arr = load(lang);
+    var index = -1;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { index = i; break; }
+    if (index < 0) return;
+    var entry = arr[index];
+    arr.splice(index, 1);
+    save(lang, arr);
+    wnRemoveFromWrongIds(id);
+    renderNote();
+    if (typeof updateQuizRetryBar === 'function') updateQuizRetryBar();
+    wnShowUndo(lang, entry, index);
+  }
+'''
+    s = s.replace(helper_anchor, helper + helper_anchor, 1)
+    # delete button per card (incl. resolved)
+    card_anchor = "      var card = el('div', 'wn-entry' + (e.resolved ? ' resolved' : ''));"
+    assert card_anchor in s
+    btn = card_anchor + """
+      var del = el('button', 'wn-del', '🗑'); del.type = 'button';
+      del.setAttribute('aria-label', TH ? 'ลบข้อนี้ออกจากสมุดข้อที่ตอบผิด' : '이 문제 오답노트에서 삭제');
+      del.title = del.getAttribute('aria-label');
+      (function (entryId) { del.onclick = function () { wnDeleteEntry(lang, entryId); }; })(e.id);
+      card.appendChild(del);"""
+    s = s.replace(card_anchor, btn, 1)
+    assert 'fluentia-wn-delete-v4' in s
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -2289,6 +2372,7 @@ def inject_settings_extra(s):
     s = inject_dynamic_quiz(s)
     s = inject_quiz_retry(s)
     s = inject_bank_toggle_fix(s)
+    s = inject_wn_delete(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
