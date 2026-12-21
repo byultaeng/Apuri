@@ -798,7 +798,7 @@ def fix_en_quiz_minor(s):
     return s
 
 
-# ---- 동적 단어 퀴즈 주입 (오늘의 퀴즈 5문제 = 문법 2~3 + 동적 2~3) ----
+# ---- 동적 단어 퀴즈 주입 (EN/JP/TH 오늘의 퀴즈 10문제 = 문법 5~6 + 동적 4~5) ----
 DYNAMIC_QUIZ_HELPERS_JS = r"""
 /* ---- 동적 단어 퀴즈 (fluentia-dynamic-quiz-v1): 단어→뜻 / 뜻→단어 / 예문 빈칸 ---- */
 function dynNorm(x) { return String(x == null ? '' : x).trim().toLowerCase(); }
@@ -931,15 +931,90 @@ def _dyn_replace_once(s, old, new, what):
     return s.replace(old, new, 1)
 
 
-def inject_dynamic_quiz(s):
-    """오늘의 퀴즈를 문법 2~3 + 동적 단어 퀴즈 2~3 혼합으로 바꾼다(멱등).
+def _upgrade_quiz_10(s):
+    """이미 동적 퀴즈가 주입된 생성물의 오늘의 퀴즈를 10문제로 올린다(멱등).
 
-    EN/JP/통합(quizPoolById 방식)과 TH(Day 퀴즈 quizPool() 방식) 모두 처리한다.
+    EN/JP/통합(5문제)과 TH(5문제 또는 중간 8문제) 모두 문법 5~6 + 동적 4~5.
+    상태 마커를 dyn:2 로 올려, 저장된 구 세트는 버려지고 새 10문제 세트로 교체된다.
+    도감 비교 퀴즈 5문제는 그대로 둔다.
+    """
+    if "Math.random() < 0.5 ? 4 : 5" in s:
+        return s
+    if "function quizPoolById(lang)" in s:
+        s = _dyn_replace_once(
+            s,
+            "    // 오늘의 퀴즈 5문제 = 문법(quizPool) 2~3 + 동적 단어 퀴즈 2~3 혼합. 다시 풀기마다 새 조합.\n"
+            "    // 틀린 문법 문제는 문법 자리 안에서 우선 재출제한다.\n"
+            "    const dynCount = Math.random() < 0.5 ? 2 : 3;\n"
+            "    const grammarCount = 5 - dynCount;",
+            "    // 오늘의 퀴즈 10문제 = 문법(quizPool) 5~6 + 동적 단어 퀴즈 4~5 혼합. 다시 풀기마다 새 조합.\n"
+            "    // 틀린 문법 문제는 문법 자리 안에서 우선 재출제한다.\n"
+            "    const dynCount = Math.random() < 0.5 ? 4 : 5;\n"
+            "    const grammarCount = 10 - dynCount;",
+            "EN/JP newQuizSet 10문제")
+        s = _dyn_replace_once(
+            s,
+            "    if (ids.length + dynItems.length < 5) {\n"
+            "      // 동적 풀이 부족하면 문법 문제로 채운다(fallback)\n"
+            "      const extra = shuffleArr(pool.filter(q => ids.indexOf(q.id) < 0))\n"
+            "        .slice(0, 5 - ids.length - dynItems.length);",
+            "    if (ids.length + dynItems.length < 10) {\n"
+            "      // 동적 풀이 부족하면 문법 문제로 채운다(fallback)\n"
+            "      const extra = shuffleArr(pool.filter(q => ids.indexOf(q.id) < 0))\n"
+            "        .slice(0, 10 - ids.length - dynItems.length);",
+            "EN/JP fallback 10")
+        s = _dyn_replace_once(s, "    dyn: 1,\n    items: picked,",
+                              "    dyn: 2,\n    items: picked,", "EN/JP dyn 마커")
+        s = _dyn_replace_once(
+            s,
+            "  if (!st || st.day !== quizDayKey() || st.dyn !== 1) st = newQuizSet(lang);",
+            "  if (!st || st.day !== quizDayKey() || st.dyn !== 2) st = newQuizSet(lang);",
+            "EN/JP renderQuiz dyn2")
+        s = s.replace("랜덤 5문제 · 문법 + 단어 동적 퀴즈 혼합",
+                      "랜덤 10문제 · 문법 + 단어 동적 퀴즈 혼합")
+        s = s.replace("랜덤 5문제 · 틀린 문제", "랜덤 10문제 · 틀린 문제")
+        return s
+    if "function quizPool() {" in s:
+        # TH 구 5문제(dyn:1) 또는 중간 8문제(dyn:2) 모두 10문제로
+        s = s.replace(
+            "    if (!st || !Array.isArray(st.ids) || !st.ids.length || st.dyn !== 1) return null;",
+            "    if (!st || !Array.isArray(st.ids) || !st.ids.length || st.dyn !== 2) return null;")
+        old_blocks = [
+            ("  // 오늘의 퀴즈 5문제 = Day 문법 퀴즈 2~3 + 동적 단어 퀴즈 2~3 혼합. 다시 풀기마다 새 조합.\n"
+             "  const grammarPool = quizPool();\n"
+             "  const dynCount = grammarPool.length ? (Math.random() < 0.5 ? 2 : 3) : 5;\n"
+             "  const dynItems = dynMakeQuestions(curLang, dynCount);\n"
+             "  const grammarCount = Math.max(0, Math.min(grammarPool.length, 5 - dynItems.length));"),
+            ("  // 태국어 오늘의 퀴즈 8문제 = Day 문법 퀴즈 4~5 + 동적 단어 퀴즈 3~4 혼합. 다시 풀기마다 새 조합.\n"
+             "  const grammarPool = quizPool();\n"
+             "  const dynCount = grammarPool.length ? (Math.random() < 0.5 ? 3 : 4) : 8;\n"
+             "  const dynItems = dynMakeQuestions(curLang, dynCount);\n"
+             "  const grammarCount = Math.max(0, Math.min(grammarPool.length, 8 - dynItems.length));"),
+        ]
+        new_block = ("  // 태국어 오늘의 퀴즈 10문제 = Day 문법 퀴즈 5~6 + 동적 단어 퀴즈 4~5 혼합. 다시 풀기마다 새 조합.\n"
+                     "  const grammarPool = quizPool();\n"
+                     "  const dynCount = grammarPool.length ? (Math.random() < 0.5 ? 4 : 5) : 10;\n"
+                     "  const dynItems = dynMakeQuestions(curLang, dynCount);\n"
+                     "  const grammarCount = Math.max(0, Math.min(grammarPool.length, 10 - dynItems.length));")
+        hit = [b for b in old_blocks if b in s]
+        if len(hit) != 1:
+            raise RuntimeError("동적 퀴즈 주입 실패: TH 10문제 업그레이드 앵커 %d개" % len(hit))
+        s = s.replace(hit[0], new_block, 1)
+        s = s.replace("    dyn: 1,\n    items: picked,", "    dyn: 2,\n    items: picked,")
+        return s
+    return s
+
+
+def inject_dynamic_quiz(s):
+    """오늘의 퀴즈를 동적 단어 퀴즈 혼합으로 바꾼다(멱등).
+
+    EN/JP/통합(quizPoolById 방식)과 TH(Day 퀴즈 quizPool() 방식) 모두
+    10문제 = 문법 5~6 + 동적 4~5.
     동적 문제는 상태(st.items)에 함께 저장돼 다시 풀기마다 새 조합으로 교체되고,
     틀린 문제 기록·진도·XP·북마크 키는 기존 그대로 유지된다.
     """
     if "fluentia-dynamic-quiz-v1" in s:
-        return s
+        return _upgrade_quiz_10(s)
     if "function quizPoolById(lang)" in s:
         helpers = DYNAMIC_QUIZ_HELPERS_JS + (
             "function quizItemsById(lang, st) {\n"
@@ -974,20 +1049,20 @@ def inject_dynamic_quiz(s):
             "  const st = {\n"
             "    day: quizDayKey(),\n",
             "  } else {\n"
-            "    // 오늘의 퀴즈 5문제 = 문법(quizPool) 2~3 + 동적 단어 퀴즈 2~3 혼합. 다시 풀기마다 새 조합.\n"
+            "    // 오늘의 퀴즈 10문제 = 문법(quizPool) 5~6 + 동적 단어 퀴즈 4~5 혼합. 다시 풀기마다 새 조합.\n"
             "    // 틀린 문법 문제는 문법 자리 안에서 우선 재출제한다.\n"
-            "    const dynCount = Math.random() < 0.5 ? 2 : 3;\n"
-            "    const grammarCount = 5 - dynCount;\n"
+            "    const dynCount = Math.random() < 0.5 ? 4 : 5;\n"
+            "    const grammarCount = 10 - dynCount;\n"
             "    ids = wrongIds.slice(0, grammarCount);\n"
             "    const avoid = new Set(oldIds.concat(ids));\n"
             "    let candidates = pool.filter(q => !avoid.has(q.id));\n"
             "    if (candidates.length < grammarCount - ids.length) candidates = pool.filter(q => ids.indexOf(q.id) < 0);\n"
             "    ids = ids.concat(shuffleArr(candidates).slice(0, Math.max(0, grammarCount - ids.length)).map(q => q.id));\n"
             "    dynItems = dynMakeQuestions(lang, dynCount);\n"
-            "    if (ids.length + dynItems.length < 5) {\n"
+            "    if (ids.length + dynItems.length < 10) {\n"
             "      // 동적 풀이 부족하면 문법 문제로 채운다(fallback)\n"
             "      const extra = shuffleArr(pool.filter(q => ids.indexOf(q.id) < 0))\n"
-            "        .slice(0, 5 - ids.length - dynItems.length);\n"
+            "        .slice(0, 10 - ids.length - dynItems.length);\n"
             "      ids = ids.concat(extra.map(q => q.id));\n"
             "    }\n"
             "    if (dynItems.length) dynSaveRecent(lang, dynItems.map(q => q.wordId));\n"
@@ -997,14 +1072,14 @@ def inject_dynamic_quiz(s):
             "    : shuffleArr(ids.map(id => byId[id]).concat(dynItems));\n"
             "  const st = {\n"
             "    day: quizDayKey(),\n"
-            "    dyn: 1,\n"
+            "    dyn: 2,\n"
             "    items: picked,\n",
             "newQuizSet 혼합")
         s = _dyn_replace_once(
             s,
             "  if (!st || st.day !== quizDayKey()) st = newQuizSet(lang);\n"
             "  const byId = quizPoolById(lang);",
-            "  if (!st || st.day !== quizDayKey() || st.dyn !== 1) st = newQuizSet(lang);\n"
+            "  if (!st || st.day !== quizDayKey() || st.dyn !== 2) st = newQuizSet(lang);\n"
             "  const byId = quizItemsById(lang, st);",
             "renderQuiz items")
         s = _dyn_replace_once(
@@ -1019,7 +1094,8 @@ def inject_dynamic_quiz(s):
                               "  if (q && !q.dyn) recordQuizResult(lang, qid, origIdx === q.ans);",
                               "동적 문제 틀린 기록 제외")
         s = s.replace("랜덤 5문제 · 문법·뉘앙스·문장 구조",
-                      "랜덤 5문제 · 문법 + 단어 동적 퀴즈 혼합")
+                      "랜덤 10문제 · 문법 + 단어 동적 퀴즈 혼합")
+        s = s.replace("랜덤 5문제 · 틀린 문제", "랜덤 10문제 · 틀린 문제")
         return s
     if "function quizPool() {" in s:
         helpers = DYNAMIC_QUIZ_HELPERS_JS + (
@@ -1037,7 +1113,7 @@ def inject_dynamic_quiz(s):
             "    if (!st || !Array.isArray(st.ids) || st.ids.length !== quizPool().length) return null;\n"
             "    const byId = {};\n"
             "    quizPool().forEach(q => { byId[q.id] = q; });",
-            "    if (!st || !Array.isArray(st.ids) || !st.ids.length || st.dyn !== 1) return null;\n"
+            "    if (!st || !Array.isArray(st.ids) || !st.ids.length || st.dyn !== 2) return null;\n"
             "    const byId = quizItemsById(st);",
             "TH loadQuizState items")
         s = _dyn_replace_once(
@@ -1046,15 +1122,15 @@ def inject_dynamic_quiz(s):
             "  const picked = shuffleArr(quizPool());\n"
             "  const st = {\n",
             "function newQuizSet() {\n"
-            "  // 오늘의 퀴즈 5문제 = Day 문법 퀴즈 2~3 + 동적 단어 퀴즈 2~3 혼합. 다시 풀기마다 새 조합.\n"
+            "  // 태국어 오늘의 퀴즈 10문제 = Day 문법 퀴즈 5~6 + 동적 단어 퀴즈 4~5 혼합. 다시 풀기마다 새 조합.\n"
             "  const grammarPool = quizPool();\n"
-            "  const dynCount = grammarPool.length ? (Math.random() < 0.5 ? 2 : 3) : 5;\n"
+            "  const dynCount = grammarPool.length ? (Math.random() < 0.5 ? 4 : 5) : 10;\n"
             "  const dynItems = dynMakeQuestions(curLang, dynCount);\n"
-            "  const grammarCount = Math.max(0, Math.min(grammarPool.length, 5 - dynItems.length));\n"
+            "  const grammarCount = Math.max(0, Math.min(grammarPool.length, 10 - dynItems.length));\n"
             "  const picked = shuffleArr(shuffleArr(grammarPool).slice(0, grammarCount).concat(dynItems));\n"
             "  if (dynItems.length) dynSaveRecent(curLang, dynItems.map(q => q.wordId));\n"
             "  const st = {\n"
-            "    dyn: 1,\n"
+            "    dyn: 2,\n"
             "    items: picked,\n",
             "TH newQuizSet 혼합")
         s = _dyn_replace_once(
