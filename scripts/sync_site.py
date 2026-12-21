@@ -801,6 +801,7 @@ def fix_en_quiz_minor(s):
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = fix_en_quiz_minor(s)
+    s = s.replace('<p id="settingsVersion">', '<p id="settingsVersion" style="text-align:right">')  # 앱 버전 오른쪽 정렬
     s = s.replace("meta.textContent = n.date || '';",
                   "meta.textContent = n.date || '';")
     s = s.replace(" }", " }")
@@ -872,7 +873,7 @@ def inject_settings(s, app_key, notices_url):
         '        </div>\n'
         '      </div>\n'
         '      <div class="settings-sec">\n'
-        '        <p id="settingsVersion"></p>\n'
+        '        <p id="settingsVersion" style="text-align:right"></p>\n'
         '      </div>\n'
         '    </div>\n'
         '  </div>\n'
