@@ -1510,28 +1510,84 @@ def inject_th_settings(s):
 
 import re
 
-# fluentia-notice-close-v1: 옛 기본 공지 제거 + 설정창 배경 클릭 닫기 (멱등)
+# fluentia-notice-close-v1 + fluentia-settings-bgclose-v2: 옛 기본 공지 제거 + 설정창 빈 공간 탭 닫기 (멱등)
 _SETTINGS_BGCLOSE_JS = """<script>
-/* fluentia-settings-bgclose-v1: 설정 오버레이 배경(빈 공간)을 누르면 닫힌다.
-   시트 내부 클릭은 target 이 시트/자식이라 닫히지 않는다. X 버튼은 기존 그대로. */
+/* fluentia-settings-bgclose-v2: 설정창 빈 공간을 누르면 닫힌다. */
 (function () {
-  var overlay = document.getElementById('settingsOverlay');
-  if (!overlay || overlay.__fluentiaBgClose) return;
-  overlay.__fluentiaBgClose = true;
-  overlay.addEventListener('click', function (e) {
-    if (e.target === overlay) overlay.classList.add('hidden');
-  });
+  if (window.__fluentiaBgCloseV2) return;
+  window.__fluentiaBgCloseV2 = true;
+  function overlay() { return document.getElementById('settingsOverlay'); }
+  function isOpen(o) { return !!o && !o.classList.contains('hidden'); }
+  var lastClose = null;
+  function close(o, e) {
+    o.classList.add('hidden');
+    lastClose = { t: Date.now(), x: e ? e.clientX : -999, y: e ? e.clientY : -999 };
+  }
+  function isEmptyArea(t, o) {
+    if (t === o) return true;
+    if (!t || !t.classList || !o.contains(t)) return false;
+    return t.classList.contains('settings-sheet') ||
+           t.classList.contains('settings-sec') ||
+           t.classList.contains('settings-head') ||
+           t.classList.contains('settings-row');
+  }
+  var down = null;
+  document.addEventListener('pointerdown', function (e) {
+    var o = overlay();
+    if (!isOpen(o)) { down = null; return; }
+    if (e.target === o || !o.contains(e.target)) { close(o, e); down = null; return; }
+    if (isEmptyArea(e.target, o)) {
+      var sheet = o.querySelector('.settings-sheet');
+      down = { x: e.clientX, y: e.clientY, scroll: sheet ? sheet.scrollTop : 0 };
+    } else {
+      down = null;
+    }
+  }, true);
+  document.addEventListener('pointerup', function (e) {
+    if (!down) return;
+    var d = down; down = null;
+    var o = overlay();
+    if (!isOpen(o)) return;
+    var sheet = o.querySelector('.settings-sheet');
+    if (Math.abs(e.clientX - d.x) < 10 && Math.abs(e.clientY - d.y) < 10 &&
+        (!sheet || sheet.scrollTop === d.scroll) && isEmptyArea(e.target, o)) {
+      close(o, e);
+    }
+  }, true);
+  document.addEventListener('pointercancel', function () { down = null; }, true);
+  document.addEventListener('click', function (e) {
+    if (lastClose && Date.now() - lastClose.t < 600 &&
+        Math.abs(e.clientX - lastClose.x) < 40 && Math.abs(e.clientY - lastClose.y) < 40) {
+      lastClose = null;
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    var o = overlay();
+    if (!isOpen(o)) return;
+    if (e.target === o || !o.contains(e.target)) close(o, e);
+  }, true);
 })();
 </script>
 """
 
+_SETTINGS_BGCLOSE_V1 = re.compile(
+    r"<script>\n/\* fluentia-settings-bgclose-v1:.*?</script>\n", re.S)
+
 
 def inject_notice_close(s):
-    """기본 공지 폴백에서 삭제된 공지 항목을 빼고, 배경 클릭 닫기를 보장한다(멱등)."""
+    """기본 공지 폴백에서 삭제된 공지 항목을 빼고, 빈 공간 탭 닫기 v2를 보장한다(멱등)."""
     s = re.sub(r"[ \t]*\{ id: '2026-12-21-settings-notice'[^\n]*\}\n", "", s)
-    if "fluentia-settings-bgclose-v1" not in s and 'id="settingsOverlay"' in s:
+    if "fluentia-settings-bgclose-v2" in s:
+        return s
+    if "fluentia-settings-bgclose-v1" in s:
+        s, n = _SETTINGS_BGCLOSE_V1.subn(lambda m: _SETTINGS_BGCLOSE_JS, s, count=1)
+        if n != 1:
+            raise RuntimeError("bgclose v1 블록 교체 실패")
+        return s
+    if 'id="settingsOverlay"' in s:
         if "</body>" not in s:
-            raise RuntimeError("설정 배경 클릭 닫기 주입 실패: </body> 없음")
+            raise RuntimeError("설정 빈 공간 닫기 주입 실패: </body> 없음")
         s = s.replace("</body>", _SETTINGS_BGCLOSE_JS + "</body>", 1)
     return s
 
