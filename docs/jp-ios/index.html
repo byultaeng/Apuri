@@ -1015,7 +1015,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v50-1bb5c5619d0c';
+const APP_VERSION = 'lang-study-v51-7b8c5c2d8cbb';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -3590,8 +3590,6 @@ DATA.en.quizPool = [
   { id: 'enq10', q: "You'd better ___ — or you'll miss the bus.", choices: ['to hurry', 'hurrying', 'hurry', 'hurried'], ans: 2, exp: 'had better + 동사원형 (to부정사 X). 안 그러면 큰일 난다는 경고성 충고.' },
   { id: 'enq11', q: 'You ___ get some rest — you have worked all day. (가장 자연스러운 일반 조언)', choices: ['should', 'had better to', 'must not', 'used to'], ans: 0, exp: '부드러운 일반 조언 → should + 동사원형. had better 뒤에는 to 없이 동사원형(had better get), must not은 금지.' },
   { id: 'enq12', q: "He ___ busy right now, so don't call him.", choices: ['maybe', 'may be', 'may', 'might'], ans: 1, exp: '조동사 may + be동사는 띄어 쓴 may be. 문장 맨 앞 부사는 maybe.' },
-  { id: 'enq13', q: "He ___ the 8 o'clock train yesterday — he wasn't at the meeting.", choices: ['might miss', 'might have missed', 'might have to miss', 'may miss'], ans: 1, exp: '지난 일(과거 사실)에 대한 추측 → might have + p.p. might + 동사원형은 현재·미래 추측.' },
-  { id: 'enq14', q: "We ___ go home — there's nothing else we can do.", choices: ['might as well', 'might not', 'would rather not', 'must not'], ans: 0, exp: '어차피 다른 방법이 없으니 ~하는 편이 낫다 → may/might as well + 동사원형. might not·would rather not·must not은 “집에 가지 않는다”가 돼 문맥과 맞지 않아요.' },
   { id: 'enq15', q: 'I would rather ___ him than complain.', choices: ['to persuade', 'persuade', 'persuading', 'persuaded'], ans: 1, exp: 'would rather + 동사원형 (than + 동사원형). to부정사는 쓰지 않아요.' },
   { id: 'enq16', q: 'would + 동사원형과 used to + 동사원형의 차이로 알맞은 것은?', choices: ['would는 과거의 상태에도 쓸 수 있다', 'would는 과거의 반복 행동에만 쓴다', 'used to는 과거의 반복 행동에만 쓴다', '둘 다 현재의 습관을 나타낸다'], ans: 1, exp: 'would + 동사원형은 과거의 반복 행동 전용. used to는 과거 습관·상태 모두 가능.' },
   { id: 'enq17', q: 'Speak slowly ___ everyone can hear you.', choices: ['so that', 'so as to', 'in order to', 'such as'], ans: 0, exp: '목적(~할 수 있도록) → so that + 주어 + can/could. so as to·in order to 뒤에는 동사원형이 와요. such as는 “예를 들어”.' },
@@ -6889,21 +6887,29 @@ function shuffleArr(arr) {
       { id: 'enq26', q: 'The train is ___ arrive at nine — that is the timetable.', choices: ['due to', 'on the verge of', 'used to', 'rather'], ans: 0, exp: '시간표상 예정 → be due to + 동사원형.' },
       { id: 'enq27', q: 'I am still ___ working nights. (익숙해지는 중)', choices: ['getting used to', 'used to', 'get used', 'accustomed'], ans: 0, exp: '과정은 get used to + -ing.' },
       { id: 'enq28', q: 'You are ___ submit the form by Friday. (규정상 의무)', choices: ['required to', 'ought', 'rather to', 'supposed'], ans: 0, exp: '규정·요건상 의무 → be required to.' },
-      { id: 'enq29', q: "She ___ forgotten the deadline — she reminded us yesterday.", choices: ['must have', "can't have", 'might as well', 'would rather'], ans: 1, exp: '과거 강한 부정 추측 → can\'t have + p.p.' },
-      { id: 'enq30', q: 'I prefer email ___ phone calls.', choices: ['than', 'to', 'from', 'over to'], ans: 1, exp: 'prefer A to B.' },
+      { id: 'enq30', q: 'I have worked here ___ 2020.', choices: ['since', 'for', 'from', 'at'], ans: 0, exp: '특정 시점 앞에는 since, 기간 앞에는 for예요.' },
       { id: 'enq31', q: '___ it rains, we will go. (설령 비가 오더라도)', choices: ['Although', 'Even if', 'Despite', 'Nevertheless'], ans: 1, exp: '가정 양보는 even if, 실제 사실은 although.' }
     ],
     enm: [
       { id: 'enmq13', q: '___ we pass the threshold, we will not launch.', choices: ['Unless', 'In case', 'Provided', 'As long'], ans: 0, exp: 'unless = if ~ not.' },
       { id: 'enmq14', q: 'This is the office ___ we held the meeting.', choices: ['which', 'where', 'what', 'whose'], ans: 1, exp: '장소 선행사 + where.' },
-      { id: 'enmq15', q: 'With more autonomy, she ___ stayed.', choices: ['would have', 'might as well', 'should to', 'used to'], ans: 0, exp: '가정법 결과 → would have + p.p.' },
-      { id: 'enmq16', q: 'It is imperative that disclosure ___ complete.', choices: ['is', 'be', 'being', 'to be'], ans: 1, exp: 'imperative that절은 동사원형 be.' }
+      { id: 'enmq16', q: 'It is imperative that disclosure ___ complete.', choices: ['is', 'be', 'being', 'to be'], ans: 1, exp: 'imperative that절은 동사원형 be.' },
+      { id: 'enmq17', q: 'The report ___ already ___ to the client.', choices: ['has been sent', 'has sent', 'is send', 'sends yesterday'], ans: 0, exp: '현재완료 수동태는 has been + 과거분사예요.' },
+      { id: 'enmq18', q: "The file ___ you sent yesterday won't open.", choices: ['that', 'what', 'who', 'whose'], ans: 0, exp: '사물을 받는 목적격 관계대명사는 that이에요. what은 앞에 선행사가 없을 때 써요.' },
+      { id: 'enq13', q: "He ___ the 8 o'clock train yesterday — he wasn't at the meeting.", choices: ['might miss', 'might have missed', 'might have to miss', 'may miss'], ans: 1, exp: '지난 일(과거 사실)에 대한 추측 → might have + p.p. might + 동사원형은 현재·미래 추측.' },
+      { id: 'enq14', q: "We ___ go home — there's nothing else we can do.", choices: ['might as well', 'might not', 'would rather not', 'must not'], ans: 0, exp: '어차피 다른 방법이 없으니 ~하는 편이 낫다 → may/might as well + 동사원형. might not·would rather not·must not은 “집에 가지 않는다”가 돼 문맥과 맞지 않아요.' },
+      { id: 'enq29', q: "She ___ forgotten the deadline — she reminded us yesterday.", choices: ['must have', "can't have", 'might as well', 'would rather'], ans: 1, exp: '과거 강한 부정 추측 → can\'t have + p.p.' }
     ],
     ena: [
       { id: 'enaq13', q: 'It was not until Friday ___ we settled.', choices: ['that', 'when', 'which', 'than'], ans: 0, exp: 'It was not until ~ that 강조구문.' },
       { id: 'enaq14', q: 'Under no circumstances ___ we disclose the data.', choices: ['we should', 'should we', 'we must to', 'did we should'], ans: 1, exp: '부정 표현 앞에서는 도치.' },
       { id: 'enaq15', q: '___ from outside, the decision looks bold.', choices: ['Seeing', 'Seen', 'See', 'To see'], ans: 1, exp: '대상이 보이는 쪽이면 Seen from.' },
-      { id: 'enaq16', q: 'But for your help, we ___ failed.', choices: ['would have', 'will', 'must to', 'used to'], ans: 0, exp: 'But for + 명사, would have + p.p.' }
+      { id: 'enaq16', q: 'But for your help, we ___ failed.', choices: ['would have', 'will', 'must to', 'used to'], ans: 0, exp: 'But for + 명사, would have + p.p.' },
+      { id: 'enmq1', q: 'Hardly had the meeting started ___ the alarm rang.', choices: ['when', 'than', 'then', 'that'], ans: 0, exp: 'Hardly had ~ when. No sooner는 than과 짝이에요.' },
+      { id: 'enmq2', q: 'No sooner had she called ___ help arrived.', choices: ['when', 'than', 'that', 'then'], ans: 1, exp: 'No sooner had ~ than이에요.' },
+      { id: 'enmq3', q: 'Not until Friday ___ we reach the milestone.', choices: ['did', 'do', 'had', 'were'], ans: 0, exp: 'Not until 뒤 주절은 did 도치예요.' },
+      { id: 'enmq4', q: 'If we had checked the forecast, we ___ short now.', choices: ['would not be', 'would not have been', 'will not be', 'were not'], ans: 0, exp: '과거 조건 + 현재 결과 혼합 조건문이에요.' },
+      { id: 'enmq15', q: 'With more autonomy, she ___ stayed.', choices: ['would have', 'might as well', 'should to', 'used to'], ans: 0, exp: '가정법 결과 → would have + p.p.' }
     ],
     jp: [
       { id: 'jpq26', q: '高いものが良い（　）。(꼭 좋은 것은 아니다)', choices: ['とは限らない', 'はずがない', 'に違いない', 'に過ぎない'], ans: 0, exp: '부분 부정 → とは限らない.' },
