@@ -605,9 +605,9 @@ __GA__
 
 
 # ---- 설정창 + 공지사항 (원본 mini-apps/lang-study 에 역반영된 설정창을 생성물에 맞춰 준다) ----
-# 공지 데이터는 docs/notices.json 한 파일. 작성 권한은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)로 통제되며,
+# 공지 데이터는 docs/notices.json 한 파일. 작성 권한은 저장소 쓰기 권한자(라스·피스·뮤즈)로 통제되며,
 # 앱 안에는 입력칸을 두지 않는다(정적 페이지에서는 작성자 인증이 불가능하기 때문).
-# 운영자는 notices.json 의 notices 배열 맨 앞에 {id, date, title, body, author, audience?} 를 추가해 커밋한다.
+# 운영자는 notices.json 의 notices 배열 맨 앞에 {id, date, title, body, audience?} (작성자는 표시하지 않음) 를 추가해 커밋한다.
 # audience 를 생략하면 전 앱, "en"/"jp"/"th"/"all" 이면 해당 앱에만 표시된다.
 # 원본에는 설정창이 __NOTICES_URL__·__APP_KEY__ 자리표시자와 함께 들어 있고, 여기서 대상별 값만 치환한다.
 # 설정창이 없는 템플릿(hanmal_template.html)에는 아래 상수로 그대로 주입한다.
@@ -645,13 +645,13 @@ SETTINGS_CSS = """  /* 설정창 + 공지사항 */
 
 SETTINGS_JS = """<script>
 /* ---- 설정창 + 공지사항. 공지는 notices.json 을 읽어 표시만 한다.
-   작성은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)만 파일 커밋으로 한다.
+   작성은 저장소 쓰기 권한자(라스·피스·뮤즈)만 파일 커밋으로 한다.
    피클 미니앱·오프라인에서는 아래 INLINE_NOTICES 기본 공지를 보여 준다. ---- */
 (function () {
   var NOTICES_URL = '__NOTICES_URL__';
   var APP_KEY = '__APP_KEY__';
   var INLINE_NOTICES = [
-    { id: '2026-12-21-settings-notice', date: '2026-12-21', title: '설정·공지사항이 생겼어요', body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.', author: '뮤즈2' }
+    { id: '2026-12-21-settings-notice', date: '2026-12-21', title: '설정·공지사항이 생겼어요', body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.' }
   ];
   var overlay = document.getElementById('settingsOverlay');
   var openBtn = document.getElementById('settingsBtn');
@@ -698,7 +698,7 @@ SETTINGS_JS = """<script>
       item.className = 'notice-item';
       var meta = document.createElement('div');
       meta.className = 'notice-meta';
-      meta.textContent = [n.date, n.author].filter(Boolean).join(' · ');
+      meta.textContent = n.date || '';
       var title = document.createElement('div');
       title.className = 'notice-title';
       title.textContent = n.title || '';
@@ -711,7 +711,7 @@ SETTINGS_JS = """<script>
   }
   function pickNotices(data) {
     return (data && Array.isArray(data.notices) ? data.notices : [])
-      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY); })
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all')); })
       .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
   }
   function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
@@ -774,7 +774,7 @@ SETTINGS_JS = """<script>
     if (resetTimer) clearTimeout(resetTimer);
     try {
       Object.keys(localStorage).forEach(function (k) {
-        if (/^(lang_|quiz_|fluentia_favs_|fluentia_jp_level|fluentia_en_level)/.test(k)) localStorage.removeItem(k);
+        if (/^(lang_|quiz_|fluentia_favs_|fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)/.test(k)) localStorage.removeItem(k);
       });
     } catch (e) {}
     location.reload();
@@ -783,6 +783,30 @@ SETTINGS_JS = """<script>
 </script>
 """
 
+
+SETTINGS_EXTRA_HTML = '      <div class="settings-sec" id="settingsExtraSec">\n        <h3>🔊 음성 속도</h3>\n        <div class="settings-row" role="group" aria-label="음성 속도 선택">\n          <button type="button" class="settings-opt" data-audio-rate="0.8" aria-pressed="false">느리게</button>\n          <button type="button" class="settings-opt" data-audio-rate="1" aria-pressed="false">보통</button>\n          <button type="button" class="settings-opt" data-audio-rate="1.2" aria-pressed="false">빠르게</button>\n        </div>\n        <p style="margin:10px 0 6px">문장 자동재생</p>\n        <div class="settings-row" role="group" aria-label="문장 자동재생 선택">\n          <button type="button" class="settings-opt" data-autoplay="off" aria-pressed="false">끄기</button>\n          <button type="button" class="settings-opt" data-autoplay="on" aria-pressed="false">켜기</button>\n        </div>\n        <h3 style="margin-top:14px">🎯 하루 목표</h3>\n        <div class="settings-row" role="group" aria-label="하루 목표 선택">\n          <button type="button" class="settings-opt" data-daily-goal="5" aria-pressed="false">5문장</button>\n          <button type="button" class="settings-opt" data-daily-goal="10" aria-pressed="false">10문장</button>\n          <button type="button" class="settings-opt" data-daily-goal="20" aria-pressed="false">20문장</button>\n        </div>\n        <p id="goalStatus" style="margin-top:8px"></p>\n      </div>\n'
+
+SETTINGS_EXTRA_JS = "<script>\n/* ---- 설정 추가: 음성 속도·문장 자동재생·하루 목표·연속 학습일 ---- */\n(function () {\n  var RATE_KEY = 'fluentia_audio_rate';\n  var AUTO_KEY = 'fluentia_autoplay';\n  var GOAL_KEY = 'fluentia_daily_goal';\n  var COUNT_KEY = 'fluentia_today_count';\n  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }\n  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }\n  function getRate() {\n    var r = parseFloat(lsGet(RATE_KEY));\n    return (r === 0.8 || r === 1.2) ? r : 1;\n  }\n  function getGoal() {\n    var g = parseInt(lsGet(GOAL_KEY), 10);\n    return (g === 5 || g === 20) ? g : 10;\n  }\n  function todayStr2() {\n    var d = new Date();\n    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');\n  }\n  function getTodayCount() {\n    try {\n      var o = JSON.parse(lsGet(COUNT_KEY) || 'null');\n      if (o && o.date === todayStr2() && typeof o.count === 'number') return o.count;\n    } catch (e) {}\n    return 0;\n  }\n  function getStreak() {\n    var streak = 0;\n    var now = new Date();\n    for (var i = 0; i < 365; i++) {\n      var d = new Date(now); d.setDate(now.getDate() - i);\n      var k = 'lang_day_' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');\n      if (lsGet(k) === '1') streak++;\n      else if (i === 0) continue;\n      else break;\n    }\n    return streak;\n  }\n  function markBtns(attr, val) {\n    Array.prototype.forEach.call(document.querySelectorAll('[' + attr + ']'), function (b) {\n      var on = b.getAttribute(attr) === String(val);\n      b.classList.toggle('active', on);\n      b.setAttribute('aria-pressed', on ? 'true' : 'false');\n    });\n  }\n  function updateGoalStatus() {\n    var el = document.getElementById('goalStatus');\n    if (!el) return;\n    var count = getTodayCount(), goal = getGoal(), streak = getStreak();\n    el.textContent = '오늘 ' + count + ' / ' + goal + '문장' + (count >= goal ? ' · 목표 달성 🎉' : '') + ' · 연속 학습 ' + streak + '일';\n  }\n  function applyAll() {\n    markBtns('data-audio-rate', getRate());\n    markBtns('data-autoplay', lsGet(AUTO_KEY) === '1' ? 'on' : 'off');\n    markBtns('data-daily-goal', getGoal());\n    updateGoalStatus();\n  }\n  Array.prototype.forEach.call(document.querySelectorAll('[data-audio-rate]'), function (b) {\n    b.addEventListener('click', function () {\n      lsSet(RATE_KEY, b.getAttribute('data-audio-rate'));\n      try { if (typeof curAudio !== 'undefined' && curAudio) curAudio.playbackRate = getRate(); } catch (e) {}\n      try { if (typeof laAudio !== 'undefined' && laAudio) laAudio.playbackRate = getRate(); } catch (e) {}\n      applyAll();\n    });\n  });\n  Array.prototype.forEach.call(document.querySelectorAll('[data-autoplay]'), function (b) {\n    b.addEventListener('click', function () {\n      lsSet(AUTO_KEY, b.getAttribute('data-autoplay') === 'on' ? '1' : '0');\n      applyAll();\n    });\n  });\n  Array.prototype.forEach.call(document.querySelectorAll('[data-daily-goal]'), function (b) {\n    b.addEventListener('click', function () {\n      lsSet(GOAL_KEY, b.getAttribute('data-daily-goal'));\n      applyAll();\n    });\n  });\n  var openBtn2 = document.getElementById('settingsBtn');\n  if (openBtn2) openBtn2.addEventListener('click', updateGoalStatus);\n\n  /* 모든 오디오 재생에 속도 적용 (문장 카드·전체 듣기·단어) */\n  if (window.HTMLMediaElement && !HTMLMediaElement.prototype.__fluentiaRatePatched) {\n    var origPlay = HTMLMediaElement.prototype.play;\n    HTMLMediaElement.prototype.play = function () {\n      try { this.playbackRate = getRate(); } catch (e) {}\n      return origPlay.apply(this, arguments);\n    };\n    HTMLMediaElement.prototype.__fluentiaRatePatched = true;\n  }\n  if ('speechSynthesis' in window && !window.speechSynthesis.__fluentiaRatePatched) {\n    var origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);\n    window.speechSynthesis.speak = function (u) {\n      try { u.rate = (u.rate || 1) * getRate(); } catch (e) {}\n      return origSpeak(u);\n    };\n    try { window.speechSynthesis.__fluentiaRatePatched = true; } catch (e) {}\n  }\n\n  /* 학습 활동(문장 외움/다시) 시 오늘 진행량 기록. 연속일은 기존 lang_day_ 기록 재사용 */\n  if (typeof window.setState === 'function' && !window.setState.__fluentiaGoalPatched) {\n    var origSetState = window.setState;\n    var wrapped = function (id, val) {\n      var r = origSetState.apply(this, arguments);\n      if (val) {\n        lsSet(COUNT_KEY, JSON.stringify({ date: todayStr2(), count: getTodayCount() + 1 }));\n        updateGoalStatus();\n      }\n      return r;\n    };\n    wrapped.__fluentiaGoalPatched = true;\n    window.setState = wrapped;\n  }\n\n  /* 문장 카드가 바뀔 때 자동재생 (사용자가 한 번 조작한 뒤부터, 전체 듣기 중 제외) */\n  var interacted = false;\n  ['pointerdown', 'keydown'].forEach(function (ev) {\n    document.addEventListener(ev, function () { interacted = true; }, { once: true, passive: true });\n  });\n  var counter = document.getElementById('sentCounter');\n  if (counter && window.MutationObserver) {\n    var lastText = counter.textContent;\n    var timer = null;\n    new MutationObserver(function () {\n      if (counter.textContent === lastText) return;\n      lastText = counter.textContent;\n      if (!interacted || lsGet(AUTO_KEY) !== '1') return;\n      var overlay = document.getElementById('settingsOverlay');\n      if (overlay && !overlay.classList.contains('hidden')) return;\n      var listenBtn = document.getElementById('listenAllBtn');\n      if (listenBtn && listenBtn.textContent.indexOf('정지') > -1) return;\n      if (timer) clearTimeout(timer);\n      timer = setTimeout(function () {\n        var btn = document.getElementById('listenCurrentBtn') || document.getElementById('sentTtsBtn');\n        if (btn) btn.click();\n      }, 350);\n    }).observe(counter, { childList: true, characterData: true, subtree: true });\n  }\n  applyAll();\n})();\n</script>\n"
+
+
+def inject_settings_extra(s):
+    """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
+    s = s.replace("meta.textContent = n.date || '';",
+                  "meta.textContent = n.date || '';")
+    s = s.replace(" }", " }")
+    s = s.replace("(라스·피스·뮤즈)", "(라스·피스·뮤즈)")
+    s = s.replace("return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all'));",
+                  "return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all'));")
+    s = s.replace("fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)",
+                  "fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)")
+    if "settingsExtraSec" in s:
+        return s
+    anchor = '      <div class="settings-sec">\n        <h3>학습 기록</h3>'
+    if anchor not in s:
+        raise RuntimeError("설정 추가 주입 실패: 학습 기록 섹션을 찾지 못했습니다")
+    s = s.replace(anchor, SETTINGS_EXTRA_HTML + anchor, 1)
+    s = _sub_once(r"</body>", lambda m: SETTINGS_EXTRA_JS + "</body>", s, "설정 추가 JS")
+    return s
 
 def inject_settings(s, app_key, notices_url):
     """설정창(테마 이동+글자 크기+기록 초기화+버전)과 공지 목록을 생성물에 주입한다.
@@ -799,7 +823,7 @@ def inject_settings(s, app_key, notices_url):
                       lambda m: "'" + notices_url + "'", s, "공지 URL")
         s = _sub_once(re.escape("'__APP_KEY__'"),
                       lambda m: "'%s'" % app_key, s, "앱 키")
-        return s
+        return inject_settings_extra(s)
     s = _sub_once(r"</style>", lambda m: SETTINGS_CSS + "</style>", s, "설정창 CSS")
     s = _sub_once(
         r'(<div class="brand">\s*<h1>[^<]*</h1>(?:\s*<p>[^<]*</p>)?\s*</div>)',
@@ -846,7 +870,7 @@ def inject_settings(s, app_key, notices_url):
     s = s[:m.start()] + overlay + s[m.end():]
     js = SETTINGS_JS.replace("__NOTICES_URL__", notices_url).replace("__APP_KEY__", app_key)
     s = _sub_once(r"</body>\s*</html>\s*$", lambda _m: js + "</body>\n</html>\n", s, "설정창 JS")
-    return s
+    return inject_settings_extra(s)
 
 
 def build_hub_html(version):
