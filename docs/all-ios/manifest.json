@@ -1,0 +1,33 @@
+{
+  "name": "Fluentia",
+  "short_name": "Fluentia",
+  "description": "매일 오전 6시에 새 Day가 추가되는 영어·일본어 통합 공부 앱.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/Apuri/all-ios/",
+  "scope": "/Apuri/all-ios/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F4EE",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "../icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

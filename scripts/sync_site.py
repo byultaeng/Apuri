@@ -15,6 +15,8 @@
   원본 HTML 은 apk-src/fluentia/index.html · apk-src/th/index.html 에도 남긴다.
   아이폰 Safari '홈 화면에 추가' 전용 PWA 인 docs/th-ios/ (https://byultaeng.github.io/Apuri/th-ios/) 도
   같은 hanmal 템플릿에서 iOS 전용 메타·Safe Area·안내 배너만 덧입혀 함께 만든다(허브에는 노출하지 않음).
+  통합·영어·일본어 아이폰 전용 docs/all-ios/ · docs/en-ios/ · docs/jp-ios/ 도 같은 방식으로
+  docs/all · docs/en · docs/jp 생성물에 iOS 전용 요소만 덧입혀 함께 만든다(허브에는 노출하지 않음).
   예전 docs/kr/ 은 지우고 다시 만들지 않는다.
 - audio/*.mp3 (및 fluentia_jp_audio/) 를 docs/audio/ 로 복사한다(hanmal_audio 는 APK 용으로만 사용).
 - docs/version.json 에 배포 버전({"version": "<SW 캐시 이름>-<원본 지문>"})을 기록하고,
@@ -249,6 +251,112 @@ KR_IOS_BANNER_HTML = """<script>
     close.id = 'iosInstallBannerClose';
     close.className = 'ib-close';
     close.setAttribute('aria-label', 'ปิด');
+    close.textContent = '×';
+    close.addEventListener('click', function () {
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+      document.body.classList.remove('has-ios-install-banner');
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+    });
+    bar.appendChild(text);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+    document.body.classList.add('has-ios-install-banner');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showInstallBanner);
+  else showInstallBanner();
+})();
+</script>
+"""
+
+
+# docs/all-ios/ · docs/en-ios/ · docs/jp-ios/ (아이폰 Safari '홈 화면에 추가' 전용 PWA) 용
+# iOS 메타·Safe Area·안내 배너. th-ios 와 같은 구성이되 색 변수는 EN·JP·통합 공용
+# --accent/--accent-soft 를 쓰고, 배너 문구·닫기 기억 키는 앱별로 나눈다.
+IOS_SLUGS = {"all": "all-ios", "en": "en-ios", "jp": "jp-ios"}
+
+IOS_PWA_STYLE = """  /* iOS Safe Area (노치·다이나믹 아일랜드 · 홈 인디케이터) — *-ios 전용 */
+  .wrap {
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  body.has-ios-install-banner .wrap { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+  /* '홈 화면에 추가' 안내 배너 (iOS Safari 일반 브라우저에서만 표시) */
+  .ios-install-banner {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 9999; display: flex; align-items: center; gap: 10px;
+    max-width: 656px; margin: 0 auto;
+    padding: 12px 10px 12px 14px;
+    border: 1.5px solid var(--accent); border-radius: 16px;
+    background: var(--surface); color: var(--ink);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  }
+  .ios-install-banner .ib-text { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+  .ios-install-banner .ib-close {
+    flex: 0 0 auto; width: 40px; height: 40px; border: none; border-radius: 999px;
+    background: var(--surface-sub); color: var(--ink);
+    font-family: inherit; font-size: 20px; font-weight: 800; line-height: 1;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .ios-install-banner .ib-close:active { filter: brightness(0.94); }
+  .ios-install-banner .ib-close:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+"""
+
+IOS_PWA_BLOCK = """<!-- PWA-INJECT-START -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+<meta name="application-name" content="__APP_TITLE__">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="__APP_TITLE__">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+__STYLE__</style>
+__SW_JS__
+__GA__<!-- PWA-INJECT-END -->
+"""
+
+IOS_BANNER_HTML = """<script>
+/* ---- iPhone '홈 화면에 추가' 안내 배너 (__SLUG__ 전용) ----
+   - iOS Safari 일반 브라우저(window.navigator.standalone !== true 이고 display-mode: standalone 도 아닐 때)에서만 표시
+   - 홈 화면 앱 모드로 열면 숨김. 닫기(×) 누르면 localStorage 에 기억해 다시 뜨지 않음. ---- */
+(function () {
+  var DISMISS_KEY = 'fluentia___SLUG_KEY___ios_install_banner_v1';
+  function isStandalone() {
+    try {
+      if (window.navigator.standalone === true) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) {}
+    return false;
+  }
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    // iPadOS 13+ (Macintosh UA + 터치 맥)
+    if (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1) return true;
+    return false;
+  }
+  function isDismissed() {
+    try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
+  }
+  function showInstallBanner() {
+    if (isStandalone() || isDismissed() || !isIOS()) return;
+    if (document.getElementById('iosInstallBanner')) return;
+    var bar = document.createElement('div');
+    bar.id = 'iosInstallBanner';
+    bar.className = 'ios-install-banner';
+    bar.setAttribute('role', 'note');
+    var text = document.createElement('span');
+    text.className = 'ib-text';
+    text.textContent = '아래 공유 버튼(□↑)을 누르고 "홈 화면에 추가"를 선택하면 앱처럼 쓸 수 있어요';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.id = 'iosInstallBannerClose';
+    close.className = 'ib-close';
+    close.setAttribute('aria-label', '닫기');
     close.textContent = '×';
     close.addEventListener('click', function () {
       try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
@@ -543,15 +651,15 @@ def build_all_html(source_text, version):
     return s.replace("</head>", variant_pwa_block(ALL_CFG) + "</head>", 1)
 
 
-def build_all_manifest():
+def build_all_manifest(slug="all"):
     manifest = {
         "name": ALL_CFG["manifest_name"],
         "short_name": ALL_CFG["short_name"],
         "description": ALL_CFG["manifest_desc"],
         "lang": "ko",
         "dir": "ltr",
-        "start_url": "%s/all/" % SITE_BASE,
-        "scope": "%s/all/" % SITE_BASE,
+        "start_url": "%s/%s/" % (SITE_BASE, slug),
+        "scope": "%s/%s/" % (SITE_BASE, slug),
         "display": "standalone",
         "orientation": "portrait",
         "background_color": "#F6F4EE",
@@ -908,15 +1016,16 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
     return s.replace("</head>", variant_pwa_block(cfg) + "</head>", 1)
 
 
-def build_variant_manifest(cfg):
+def build_variant_manifest(cfg, slug=None):
+    slug = slug or cfg["lang"]
     manifest = {
         "name": cfg["manifest_name"],
         "short_name": cfg["short_name"],
         "description": cfg["manifest_desc"],
         "lang": "ko",
         "dir": "ltr",
-        "start_url": "%s/%s/" % (SITE_BASE, cfg["lang"]),
-        "scope": "%s/%s/" % (SITE_BASE, cfg["lang"]),
+        "start_url": "%s/%s/" % (SITE_BASE, slug),
+        "scope": "%s/%s/" % (SITE_BASE, slug),
         "display": "standalone",
         "orientation": "portrait",
         "background_color": "#F6F4EE",
@@ -1014,6 +1123,46 @@ def build_kr_ios_html(hanmal_template, hanmal, version):
     return s
 
 
+def ios_pwa_block(cfg):
+    return (IOS_PWA_BLOCK
+            .replace("__APP_TITLE__", cfg["short_name"])
+            .replace("__STYLE__", IOS_PWA_STYLE)
+            .replace("__SW_JS__", SW_WATCH_JS % {"sw": "../sw.js"})
+            .replace("__GA__", GA_BLOCK))
+
+
+def build_ios_html(base_html, cfg, slug):
+    """iPhone Safari 홈 화면 PWA 전용 Fluentia (docs/all-ios · en-ios · jp-ios/index.html).
+    docs/all · en · jp 생성물과 같은 내용에 iOS 전용 메타·Safe Area·안내 배너·오디오 가드만 덧입힌다.
+    한 단계 하위 경로라 오디오(../audio/)·version.json(../)·서비스워커(../sw.js) 경로는 그대로 맞고,
+    뱅크 JSON 경로 판정 정규식에만 *-ios 슬러그를 더한다."""
+    s = base_html
+    # 원본의 apple-mobile-web-app-capable 한 줄은 아래 iOS PWA 블록에서 다시 넣는다(중복 제거).
+    s = _sub_once(r'<meta name="apple-mobile-web-app-capable" content="yes">\n', "", s, "apple-mobile-web-app-capable")
+    if 'content="width=device-width, initial-scale=1.0, viewport-fit=cover"' not in s:
+        raise RuntimeError("%s 변환 실패: viewport-fit=cover 메타가 없습니다" % slug)
+    s, n = re.subn(INJECT_RE, lambda _m: ios_pwa_block(cfg), s, count=1)
+    if n != 1:
+        raise RuntimeError("%s 변환 실패: PWA-INJECT 블록을 찾지 못했습니다" % slug)
+    # 뱅크 JSON 은 docs/ 루트에 있으므로 *-ios 경로에서도 한 단계 위(../)를 보게 한다.
+    s = _sub_once(r"/\\/\(en\|jp(?:\|all)?\)\\/",
+                  lambda m: r"/\/(en|jp|all|en-ios|jp-ios|all-ios)\/", s, "뱅크 JSON 경로")
+    # iOS Safari 오디오 보완: 정지 직후 재생 거부(AbortError)로 대체 TTS 가 뒤늦게 울리지 않게 토큰을 무효화.
+    s = _sub_once(re.escape("function stopListenAll() {\n  listenAll.active = false;\n  listenAll.idx = 0;\n  clearListenAudio();"),
+                  lambda _m: "function stopListenAll() {\n  listenAll.active = false;\n  listenAll.idx = 0;\n  laPlayToken++;\n  clearListenAudio();",
+                  s, "stopListenAll")
+    s = _sub_once(re.escape("  const fallback = () => {\n    if (laPlayToken !== token || done) return;\n    done = true;"),
+                  lambda _m: "  const fallback = () => {\n    if (laPlayToken !== token || done) return;\n    if (!listenAll.active) { done = true; return; }\n    done = true;",
+                  s, "playListenClip fallback")
+    banner = (IOS_BANNER_HTML
+              .replace("__SLUG__", slug)
+              .replace("__SLUG_KEY__", slug.replace("-", "_")))
+    s = _sub_once(r"</body>\s*</html>\s*$",
+                  lambda _m: banner + "</body>\n</html>\n",
+                  s, "body end")
+    return s
+
+
 def write_if_changed(path, text):
     old = None
     if os.path.isfile(path):
@@ -1076,14 +1225,27 @@ def main():
     version = site_version(cur_hash)
     outputs = [(DOCS_HTML, build_hub_html(version), "index.html")]
     for lang, cfg in VARIANTS.items():
+        variant_html = build_variant_html(source_text, cfg, fluentia_jp, version)
         outputs.append((os.path.join(DOCS, lang, "index.html"),
-                        build_variant_html(source_text, cfg, fluentia_jp, version), lang + "/index.html"))
+                        variant_html, lang + "/index.html"))
         outputs.append((os.path.join(DOCS, lang, "manifest.json"),
                         build_variant_manifest(cfg), lang + "/manifest.json"))
+        ios_slug = IOS_SLUGS[lang]
+        outputs.append((os.path.join(DOCS, ios_slug, "index.html"),
+                        build_ios_html(variant_html, cfg, ios_slug), ios_slug + "/index.html"))
+        outputs.append((os.path.join(DOCS, ios_slug, "manifest.json"),
+                        build_variant_manifest(cfg, ios_slug), ios_slug + "/manifest.json"))
+    all_html = build_all_html(source_text, version)
     outputs.append((os.path.join(DOCS, "all", "index.html"),
-                    build_all_html(source_text, version), "all/index.html"))
+                    all_html, "all/index.html"))
     outputs.append((os.path.join(DOCS, "all", "manifest.json"),
                     build_all_manifest(), "all/manifest.json"))
+    outputs.append((os.path.join(DOCS, IOS_SLUGS["all"], "index.html"),
+                    build_ios_html(all_html, ALL_CFG, IOS_SLUGS["all"]),
+                    IOS_SLUGS["all"] + "/index.html"))
+    outputs.append((os.path.join(DOCS, IOS_SLUGS["all"], "manifest.json"),
+                    build_all_manifest(IOS_SLUGS["all"]),
+                    IOS_SLUGS["all"] + "/manifest.json"))
     outputs.append((os.path.join(DOCS, "th", "index.html"),
                     build_kr_html(hanmal_template, hanmal, version), "th/index.html"))
     outputs.append((os.path.join(DOCS, "th", "manifest.json"),
