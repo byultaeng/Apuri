@@ -2918,6 +2918,59 @@ def inject_label_fix(s):
     return s
 
 
+# fluentia-bug-sweep-v8: 전체 버그 점검 수정 (멱등)
+def inject_bug_sweep(s):
+    """전체 버그 점검 수정 v8 (멱등).
+    - 일본어 버튼 (N1·N2) -> (N5~N1)
+    - 'Day와 무관' 잔존 표기 -> 순서 표기
+    - 문법 사전 메타: 단원 번호 제거, 레벨만 표시 (이중 레벨·카테고리 제거)
+    - 태국어판 사전 제목의 한국어 레벨 접미사 (초급) 등 제거
+    - 단어 도감 요약 '급수' -> '단계', 검색 0건 '(0개 급수)' 제거
+    """
+    if 'fluentia-bug-sweep-v8' in s:
+        return s
+    # 1) 일본어 언어 버튼 라벨
+    s = s.replace('🇯🇵 일본어 (N1·N2)</button>', '🇯🇵 일본어 (N5~N1)</button>')
+    # 2) Day 잔존 표기
+    s = s.replace('Day와 무관하게 매일 새로 출제', '순서와 무관하게 매일 새로 출제')
+    s = s.replace('Day와 무관하게 매일 오전 6시 이후 새로 출제',
+                  '순서와 무관하게 매일 오전 6시 이후 새로 출제')
+    s = s.replace('비교 퀴즈 5문제 (Day와 무관 · 헷갈리는 문법 비교)',
+                  '비교 퀴즈 5문제 (순서 무관 · 헷갈리는 문법 비교)')
+    # 3) 문법 사전 메타: 레벨만 (단원 번호·카테고리·이중 레벨 제거)
+    old_meta_start = "var meta=(function(){/* fluentia-label-fix-v7 */"
+    i = s.find(old_meta_start)
+    if i >= 0:
+        j = s.find("})();", i)
+        assert j > i
+        new_meta = (
+            "var meta=(function(){/* fluentia-bug-sweep-v8 */"
+            "var conv={'A1':'왕초보','A2':'입문','B1':'초급','B2':'중급','C1':'고급','C2':'고급'};"
+            "var lv=(it.levels||[]).map(function(x){return conv[x]||x;})"
+            ".filter(Boolean);"
+            "if(lv.length) return lv[0];"
+            "var src=(it.srcs||[]).filter(function(x){return x&&!/^\\d+$/.test(String(x).trim());});"
+            "return src.length?String(src[0]).trim():'';})();"
+        )
+        s = s[:i] + new_meta + s[j + len("})();"):]
+    # 4) 태국어판: 사전/목차 제목에서 한국어 레벨 접미사 제거 (메타에 태국어 레벨 표시됨)
+    s = s.replace(
+        "add(g.grammar,g.desc,g.detail,lvLabel[lv]||lv,String(dk).padStart(2,'0'));",
+        "add(String(g.grammar||'').replace(/\\s*\\((?:초급|중급|고급)\\)\\s*$/,''),g.desc,g.detail,lvLabel[lv]||lv,String(dk).padStart(2,'0')); /* fluentia-bug-sweep-v8 */")
+    s = s.replace(
+        "main.querySelector('.gd-title').textContent = thPlain(g.grammar).trim();",
+        "main.querySelector('.gd-title').textContent = thPlain(g.grammar).trim().replace(/\\s*\\((?:초급|중급|고급)\\)\\s*$/,''); /* fluentia-bug-sweep-v8 */")
+    # 5) 단어 도감 요약 표기
+    s = s.replace("sumEl.textContent = `${langLabel} ${total}개 · ${allGroups.length}개 급수`;",
+                  "sumEl.textContent = `${langLabel} ${total}개 · ${allGroups.length}개 단계`; /* fluentia-bug-sweep-v8 */")
+    s = s.replace("sumEl.textContent = `표시 ${shown}개 / 전체 ${total}개 (${groups.length}개 급수)`;",
+                  "sumEl.textContent = `표시 ${shown}개 / 전체 ${total}개`; /* fluentia-bug-sweep-v8 */")
+    if 'fluentia-bug-sweep-v8' not in s:
+        assert '</body>' in s
+        s = s.replace('</body>', '<!-- fluentia-bug-sweep-v8 -->\n</body>', 1)
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -2930,6 +2983,7 @@ def inject_settings_extra(s):
     s = inject_grammar_dict(s)
     s = inject_dict_merge(s)
     s = inject_label_fix(s)
+    s = inject_bug_sweep(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
