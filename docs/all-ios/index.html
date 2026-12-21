@@ -975,6 +975,26 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
           <button type="button" class="settings-opt" data-font-size="large" aria-pressed="false">크게</button>
         </div>
       </div>
+      <div class="settings-sec" id="settingsExtraSec">
+        <h3>🔊 음성 속도</h3>
+        <div class="settings-row" role="group" aria-label="음성 속도 선택">
+          <button type="button" class="settings-opt" data-audio-rate="0.8" aria-pressed="false">느리게</button>
+          <button type="button" class="settings-opt" data-audio-rate="1" aria-pressed="false">보통</button>
+          <button type="button" class="settings-opt" data-audio-rate="1.2" aria-pressed="false">빠르게</button>
+        </div>
+        <p style="margin:10px 0 6px">문장 자동재생</p>
+        <div class="settings-row" role="group" aria-label="문장 자동재생 선택">
+          <button type="button" class="settings-opt" data-autoplay="off" aria-pressed="false">끄기</button>
+          <button type="button" class="settings-opt" data-autoplay="on" aria-pressed="false">켜기</button>
+        </div>
+        <h3 style="margin-top:14px">🎯 하루 목표</h3>
+        <div class="settings-row" role="group" aria-label="하루 목표 선택">
+          <button type="button" class="settings-opt" data-daily-goal="5" aria-pressed="false">5문장</button>
+          <button type="button" class="settings-opt" data-daily-goal="10" aria-pressed="false">10문장</button>
+          <button type="button" class="settings-opt" data-daily-goal="20" aria-pressed="false">20문장</button>
+        </div>
+        <p id="goalStatus" style="margin-top:8px"></p>
+      </div>
       <div class="settings-sec">
         <h3>학습 기록</h3>
         <p>이 기기에 저장된 진도·퀴즈·즐겨찾기를 지웁니다. 테마와 글자 크기는 유지돼요.</p>
@@ -993,7 +1013,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v53-ba6f43794c64';
+const APP_VERSION = 'lang-study-v54-ba6f43794c64';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -7673,13 +7693,13 @@ window.fluentiaCheckForUpdate = checkForUpdate;
 
 <script>
 /* ---- 설정창 + 공지사항. 공지는 notices.json 을 읽어 표시만 한다.
-   작성은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)만 파일 커밋으로 한다.
+   작성은 저장소 쓰기 권한자(라스·피스·뮤즈)만 파일 커밋으로 한다.
    피클 미니앱·오프라인에서는 아래 INLINE_NOTICES 기본 공지를 보여 준다. ---- */
 (function () {
   var NOTICES_URL = '../notices.json';
   var APP_KEY = 'all';
   var INLINE_NOTICES = [
-    { id: '2026-12-21-settings-notice', date: '2026-12-21', title: '설정·공지사항이 생겼어요', body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.', author: '뮤즈2' }
+    { id: '2026-12-21-settings-notice', date: '2026-12-21', title: '설정·공지사항이 생겼어요', body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.' }
   ];
   var overlay = document.getElementById('settingsOverlay');
   var openBtn = document.getElementById('settingsBtn');
@@ -7726,7 +7746,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
       item.className = 'notice-item';
       var meta = document.createElement('div');
       meta.className = 'notice-meta';
-      meta.textContent = [n.date, n.author].filter(Boolean).join(' · ');
+      meta.textContent = n.date || '';
       var title = document.createElement('div');
       title.className = 'notice-title';
       title.textContent = n.title || '';
@@ -7739,7 +7759,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   }
   function pickNotices(data) {
     return (data && Array.isArray(data.notices) ? data.notices : [])
-      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY); })
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all')); })
       .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
   }
   function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
@@ -7802,7 +7822,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     if (resetTimer) clearTimeout(resetTimer);
     try {
       Object.keys(localStorage).forEach(function (k) {
-        if (/^(lang_|quiz_|fluentia_favs_|fluentia_jp_level|fluentia_en_level)/.test(k)) localStorage.removeItem(k);
+        if (/^(lang_|quiz_|fluentia_favs_|fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)/.test(k)) localStorage.removeItem(k);
       });
     } catch (e) {}
     location.reload();
@@ -7861,6 +7881,148 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showInstallBanner);
   else showInstallBanner();
+})();
+</script>
+<script>
+/* ---- 설정 추가: 음성 속도·문장 자동재생·하루 목표·연속 학습일 ---- */
+(function () {
+  var RATE_KEY = 'fluentia_audio_rate';
+  var AUTO_KEY = 'fluentia_autoplay';
+  var GOAL_KEY = 'fluentia_daily_goal';
+  var COUNT_KEY = 'fluentia_today_count';
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function getRate() {
+    var r = parseFloat(lsGet(RATE_KEY));
+    return (r === 0.8 || r === 1.2) ? r : 1;
+  }
+  function getGoal() {
+    var g = parseInt(lsGet(GOAL_KEY), 10);
+    return (g === 5 || g === 20) ? g : 10;
+  }
+  function todayStr2() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function getTodayCount() {
+    try {
+      var o = JSON.parse(lsGet(COUNT_KEY) || 'null');
+      if (o && o.date === todayStr2() && typeof o.count === 'number') return o.count;
+    } catch (e) {}
+    return 0;
+  }
+  function getStreak() {
+    var streak = 0;
+    var now = new Date();
+    for (var i = 0; i < 365; i++) {
+      var d = new Date(now); d.setDate(now.getDate() - i);
+      var k = 'lang_day_' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      if (lsGet(k) === '1') streak++;
+      else if (i === 0) continue;
+      else break;
+    }
+    return streak;
+  }
+  function markBtns(attr, val) {
+    Array.prototype.forEach.call(document.querySelectorAll('[' + attr + ']'), function (b) {
+      var on = b.getAttribute(attr) === String(val);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function updateGoalStatus() {
+    var el = document.getElementById('goalStatus');
+    if (!el) return;
+    var count = getTodayCount(), goal = getGoal(), streak = getStreak();
+    el.textContent = '오늘 ' + count + ' / ' + goal + '문장' + (count >= goal ? ' · 목표 달성 🎉' : '') + ' · 연속 학습 ' + streak + '일';
+  }
+  function applyAll() {
+    markBtns('data-audio-rate', getRate());
+    markBtns('data-autoplay', lsGet(AUTO_KEY) === '1' ? 'on' : 'off');
+    markBtns('data-daily-goal', getGoal());
+    updateGoalStatus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-audio-rate]'), function (b) {
+    b.addEventListener('click', function () {
+      lsSet(RATE_KEY, b.getAttribute('data-audio-rate'));
+      try { if (typeof curAudio !== 'undefined' && curAudio) curAudio.playbackRate = getRate(); } catch (e) {}
+      try { if (typeof laAudio !== 'undefined' && laAudio) laAudio.playbackRate = getRate(); } catch (e) {}
+      applyAll();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-autoplay]'), function (b) {
+    b.addEventListener('click', function () {
+      lsSet(AUTO_KEY, b.getAttribute('data-autoplay') === 'on' ? '1' : '0');
+      applyAll();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-daily-goal]'), function (b) {
+    b.addEventListener('click', function () {
+      lsSet(GOAL_KEY, b.getAttribute('data-daily-goal'));
+      applyAll();
+    });
+  });
+  var openBtn2 = document.getElementById('settingsBtn');
+  if (openBtn2) openBtn2.addEventListener('click', updateGoalStatus);
+
+  /* 모든 오디오 재생에 속도 적용 (문장 카드·전체 듣기·단어) */
+  if (window.HTMLMediaElement && !HTMLMediaElement.prototype.__fluentiaRatePatched) {
+    var origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      try { this.playbackRate = getRate(); } catch (e) {}
+      return origPlay.apply(this, arguments);
+    };
+    HTMLMediaElement.prototype.__fluentiaRatePatched = true;
+  }
+  if ('speechSynthesis' in window && !window.speechSynthesis.__fluentiaRatePatched) {
+    var origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+    window.speechSynthesis.speak = function (u) {
+      try { u.rate = (u.rate || 1) * getRate(); } catch (e) {}
+      return origSpeak(u);
+    };
+    try { window.speechSynthesis.__fluentiaRatePatched = true; } catch (e) {}
+  }
+
+  /* 학습 활동(문장 외움/다시) 시 오늘 진행량 기록. 연속일은 기존 lang_day_ 기록 재사용 */
+  if (typeof window.setState === 'function' && !window.setState.__fluentiaGoalPatched) {
+    var origSetState = window.setState;
+    var wrapped = function (id, val) {
+      var r = origSetState.apply(this, arguments);
+      if (val) {
+        lsSet(COUNT_KEY, JSON.stringify({ date: todayStr2(), count: getTodayCount() + 1 }));
+        updateGoalStatus();
+      }
+      return r;
+    };
+    wrapped.__fluentiaGoalPatched = true;
+    window.setState = wrapped;
+  }
+
+  /* 문장 카드가 바뀔 때 자동재생 (사용자가 한 번 조작한 뒤부터, 전체 듣기 중 제외) */
+  var interacted = false;
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function () { interacted = true; }, { once: true, passive: true });
+  });
+  var counter = document.getElementById('sentCounter');
+  if (counter && window.MutationObserver) {
+    var lastText = counter.textContent;
+    var timer = null;
+    new MutationObserver(function () {
+      if (counter.textContent === lastText) return;
+      lastText = counter.textContent;
+      if (!interacted || lsGet(AUTO_KEY) !== '1') return;
+      var overlay = document.getElementById('settingsOverlay');
+      if (overlay && !overlay.classList.contains('hidden')) return;
+      var listenBtn = document.getElementById('listenAllBtn');
+      if (listenBtn && listenBtn.textContent.indexOf('정지') > -1) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        var btn = document.getElementById('listenCurrentBtn') || document.getElementById('sentTtsBtn');
+        if (btn) btn.click();
+      }, 350);
+    }).observe(counter, { childList: true, characterData: true, subtree: true });
+  }
+  applyAll();
 })();
 </script>
 </body>
