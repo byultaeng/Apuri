@@ -1273,10 +1273,116 @@ def inject_auto_refresh(s):
     return s.replace("</body>", AUTO_REFRESH_JS + "</body>", 1)
 
 
+# ---- Day 표기 → 번호+주제 (fluentia-day-rename-v1) ----
+# 사용자에게 보이는 "Day N" / 태국어 "บทที่ N" 을 "01 주제" 형식으로 바꾼다.
+# 내부 데이터 키·localStorage 키·진도/XP/북마크는 건드리지 않는다(표기만 교체).
+DAY_TOPICS = {"enz": ["자기소개·빈도", "원하다·필요하다", "묻고 답하기", "하루 일과", "장소·위치", "할 수 있다·상태"], "eni": ["의무·계획·부탁", "과거 습관·경험", "목적·이유", "비교·선호", "충고·금지·추측", "존재·수량·묻기"], "en": ["예정·임박·계획", "익숙함·과거 습관", "의무·금지·충고", "가능성·추측", "선호·습관·목적", "양보·대조", "-ing vs to부정사"], "enm": ["~하자마자·비로소", "조건 표현", "수동·사역·필요", "관계대명사", "과거 조동사", "제안·요구 that절"], "ena": ["강조구문", "부정·only 도치", "분사구문", "명사절·양보", "미래완료·과거의 미래", "가정법·소망"], "n5": ["조사 は·が·に·で·を", "진행·형용사·시간", "형용사 활용·허가·부탁", "희망·비교·이동 목적", "수량·가격·권유", "존재·전후·방향", "나열 조사 と·や·か"], "n4": ["시도·준비·동시 동작", "완료·양태·쉬움/어려움", "목적·조건·막 ~한 참", "경험·설명·가정", "충고·의무·추측", "이유·역접·의지", "추측 표현 비교"], "n3": ["결심·당연·기준", "한정·원인 평가", "기간·부분 부정·반복", "대상·이후·대신/반면", "동시·경향·~답다", "비례·조건·겸사", "당연·충고·금지"], "n2": ["어쩔 수 없음·양보·변화", "불가능·확신·정반대", "역접·동반·가능성", "우려·범위·계기", "어려움·한정·필연", "무관·대응·관련", "앞서서 표현 비교"], "jp": ["わけ 표현", "かねる·ようがない", "부정 조건·어쩔 수 없음", "확신·한정·최선", "진행·대조·역접", "동반·변화·따름", "기준에 따라"], "beg": ["หัวข้อ·ประธาน·คำว่า เป็น", "สถานที่·อดีต·อยาก", "กรรม·ขอร้อง·ห้าม", "เชื่อมประโยค·ก็/เท่านั้น·จาก-ถึง", "กับ·ไม่/ทำไม่ได้·ต้อง/ได้"], "mid": ["นิสัย·เหตุผล·ดูเหมือน", "เพราะ·ถ้าในอดีต·น่าลอง/เกือบ", "ไม่ต้องพูดถึง·ตรงข้าม·เพื่อให้", "ก็จริงแต่·อาจจะ·หลังจาก", "กลัวว่า·ไม่มีทาง·ระหว่าง"], "adv": ["ขึ้นอยู่กับ·ถือว่า·ไม่เพียงแต่", "เหตุไม่คาดคิด·โอกาส·ถึงขั้น", "สมมติในอดีต·ถึงแม้", "มักจะ·ในขณะที่·จำเป็น", "ทำบ้างไม่ทำบ้าง·ธรรมดา·แม้ว่า"]}
+
+DAY_RENAME_HEAD = """
+<style>
+/* day-rename: 번호 배지 + 주제 */
+.day-select { font-weight: 700; }
+.idx-day-title { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.idx-day-title .num-badge { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--muted, #8a8f98); background: var(--surface-sub, rgba(127,127,127,.14)); border-radius: 999px; padding: 2px 8px; }
+.idx-day-title .topic { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idx-day-headtext { min-width: 0; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.idx-day-meta { white-space: nowrap; font-size: 12px; margin-left: 40px; }
+.idx-day-toggle { min-width: 0; }
+</style>
+<script>
+/* fluentia-day-rename-v1 */
+var DAY_TOPICS = {"enz": ["자기소개·빈도", "원하다·필요하다", "묻고 답하기", "하루 일과", "장소·위치", "할 수 있다·상태"], "eni": ["의무·계획·부탁", "과거 습관·경험", "목적·이유", "비교·선호", "충고·금지·추측", "존재·수량·묻기"], "en": ["예정·임박·계획", "익숙함·과거 습관", "의무·금지·충고", "가능성·추측", "선호·습관·목적", "양보·대조", "-ing vs to부정사"], "enm": ["~하자마자·비로소", "조건 표현", "수동·사역·필요", "관계대명사", "과거 조동사", "제안·요구 that절"], "ena": ["강조구문", "부정·only 도치", "분사구문", "명사절·양보", "미래완료·과거의 미래", "가정법·소망"], "n5": ["조사 は·が·に·で·を", "진행·형용사·시간", "형용사 활용·허가·부탁", "희망·비교·이동 목적", "수량·가격·권유", "존재·전후·방향", "나열 조사 と·や·か"], "n4": ["시도·준비·동시 동작", "완료·양태·쉬움/어려움", "목적·조건·막 ~한 참", "경험·설명·가정", "충고·의무·추측", "이유·역접·의지", "추측 표현 비교"], "n3": ["결심·당연·기준", "한정·원인 평가", "기간·부분 부정·반복", "대상·이후·대신/반면", "동시·경향·~답다", "비례·조건·겸사", "당연·충고·금지"], "n2": ["어쩔 수 없음·양보·변화", "불가능·확신·정반대", "역접·동반·가능성", "우려·범위·계기", "어려움·한정·필연", "무관·대응·관련", "앞서서 표현 비교"], "jp": ["わけ 표현", "かねる·ようがない", "부정 조건·어쩔 수 없음", "확신·한정·최선", "진행·대조·역접", "동반·변화·따름", "기준에 따라"], "beg": ["หัวข้อ·ประธาน·คำว่า เป็น", "สถานที่·อดีต·อยาก", "กรรม·ขอร้อง·ห้าม", "เชื่อมประโยค·ก็/เท่านั้น·จาก-ถึง", "กับ·ไม่/ทำไม่ได้·ต้อง/ได้"], "mid": ["นิสัย·เหตุผล·ดูเหมือน", "เพราะ·ถ้าในอดีต·น่าลอง/เกือบ", "ไม่ต้องพูดถึง·ตรงข้าม·เพื่อให้", "ก็จริงแต่·อาจจะ·หลังจาก", "กลัวว่า·ไม่มีทาง·ระหว่าง"], "adv": ["ขึ้นอยู่กับ·ถือว่า·ไม่เพียงแต่", "เหตุไม่คาดคิด·โอกาส·ถึงขั้น", "สมมติในอดีต·ถึงแม้", "มักจะ·ในขณะที่·จำเป็น", "ทำบ้างไม่ทำบ้าง·ธรรมดา·แม้ว่า"]};
+function dayLabel(lang, d) {
+  var t = (DAY_TOPICS[lang] || [])[Number(d) - 1] || '';
+  return String(d).padStart(2, '0') + (t ? ' ' + t : '');
+}
+</script>
+"""
+
+DAY_RENAME_REPS = [
+    # EN/JP/통합
+    ("opt.textContent = d === latest ? `Day ${d} (최신)` : `Day ${d}`;",
+     "opt.textContent = d === latest ? dayLabel(curLang, d) + ' (최신)' : dayLabel(curLang, d);"),
+    ("? `🔁 Day ${w.originDay} 복습 · ${wordIdx + 1} / ${list.length}`",
+     "? `🔁 ${dayLabel(curLang, w.originDay)} 복습 · ${wordIdx + 1} / ${list.length}`"),
+    (": `Day ${curDay} · ${wordIdx + 1} / ${list.length}`;",
+     ": `${dayLabel(curLang, curDay)} · ${wordIdx + 1} / ${list.length}`;"),
+    ("document.getElementById('sentTag').textContent = `Day ${curDay} · 문장 ${sentIdx + 1} / ${d.sents.length}`;",
+     "document.getElementById('sentTag').textContent = `${dayLabel(curLang, curDay)} · 문장 ${sentIdx + 1} / ${d.sents.length}`;"),
+    ("title.textContent = 'Day ' + dk;",
+     "title.innerHTML = '<span class=\"num-badge\">' + String(dk).padStart(2, '0') + '</span><span class=\"topic\">' + ((DAY_TOPICS[curLang] || [])[dk - 1] || '') + '</span>';"),
+    ("openBtn.textContent = '이 Day 열기 →';", "openBtn.textContent = '열기 →';"),
+    ("sumEl.textContent = `Day ${dayKeys[0]}~Day ${dayKeys[dayKeys.length - 1]} · 문법 ${totalGrammar}개 · 단어 ${totalWords}개`;",
+     "sumEl.textContent = `${String(dayKeys[0]).padStart(2, '0')}~${String(dayKeys[dayKeys.length - 1]).padStart(2, '0')} · 문법 ${totalGrammar}개 · 단어 ${totalWords}개`;"),
+    ('aria-label="Day 선택"', 'aria-label="학습 선택"'),
+    ('aria-label="이전 Day" title="이전 Day"', 'aria-label="이전" title="이전"'),
+    ('aria-label="다음 Day" title="다음 Day"', 'aria-label="다음" title="다음"'),
+    ('title="최신 Day로 이동"', 'title="최신으로 이동"'),
+    ('placeholder="Day 문법·단어·뜻 검색..."', 'placeholder="문법·단어·뜻 검색..."'),
+    ('aria-label="Day 문법·단어·뜻 검색"', 'aria-label="문법·단어·뜻 검색"'),
+    ("'모든 Day 접기'", "'모두 접기'"),
+    ("'모든 Day 펼치기'", "'모두 펼치기'"),
+    ("'Day 문법·단어·뜻 검색...'", "'문법·단어·뜻 검색...'"),
+    ("'Day 문법·단어·뜻 검색'", "'문법·단어·뜻 검색'"),
+    ('📅 Day별', '📅 순서별'),
+    ('Day별 목록에서도', '순서별 목록에서도'),
+    ('눌러서 Day별 목록 보기', '눌러서 순서별 목록 보기'),
+    ('Day별 목록 보기 →', '순서별 목록 보기 →'),
+    ('<span class="tag" id="wordDayTag">Day 1 · 1 / 10</span>',
+     '<span class="tag" id="wordDayTag">01 · 1 / 10</span>'),
+    # 태국어 บทที่ N → 번호+주제
+    ("opt.textContent = d === latest ? `บทที่ ${d} (ล่าสุด)` : `บทที่ ${d}`;",
+     "opt.textContent = d === latest ? dayLabel(curLang, d) + ' (ล่าสุด)' : dayLabel(curLang, d);"),
+    ("? `🔁 ทบทวน บทที่ ${w.originDay} · ${wordIdx + 1} / ${list.length}`",
+     "? `🔁 ทบทวน ${dayLabel(curLang, w.originDay)} · ${wordIdx + 1} / ${list.length}`"),
+    (": `บทที่ ${curDay} · ${wordIdx + 1} / ${list.length}`;",
+     ": `${dayLabel(curLang, curDay)} · ${wordIdx + 1} / ${list.length}`;"),
+    ("document.getElementById('sentTag').textContent = `บทที่ ${curDay} · ประโยค ${sentIdx + 1} / ${d.sents.length}`;",
+     "document.getElementById('sentTag').textContent = `${dayLabel(curLang, curDay)} · ประโยค ${sentIdx + 1} / ${d.sents.length}`;"),
+    ("document.getElementById('dayProgLabel').textContent = `ความคืบหน้า บทที่ ${curDay} (${pct}%)`;",
+     "document.getElementById('dayProgLabel').textContent = `ความคืบหน้า ${dayLabel(curLang, curDay)} (${pct}%)`;"),
+    ("title.textContent = 'บทที่ ' + dk;",
+     "title.innerHTML = '<span class=\"num-badge\">' + String(dk).padStart(2, '0') + '</span><span class=\"topic\">' + ((DAY_TOPICS[curLang] || [])[dk - 1] || '') + '</span>';"),
+    ("openBtn.textContent = 'เปิดบทนี้ →';", "openBtn.textContent = 'เปิด →';"),
+    ("sumEl.textContent = `บทที่ ${dayKeys[0]}–บทที่ ${dayKeys[dayKeys.length - 1]} · ไวยากรณ์ ${totalGrammar} ข้อ · คำศัพท์ ${totalWords} คำ`;",
+     "sumEl.textContent = `${String(dayKeys[0]).padStart(2, '0')}–${String(dayKeys[dayKeys.length - 1]).padStart(2, '0')} · ไวยากรณ์ ${totalGrammar} ข้อ · คำศัพท์ ${totalWords} คำ`;"),
+    ('aria-label="บทก่อนหน้า" title="บทก่อนหน้า"', 'aria-label="ก่อนหน้า" title="ก่อนหน้า"'),
+    ('aria-label="บทถัดไป" title="บทถัดไป"', 'aria-label="ถัดไป" title="ถัดไป"'),
+    ('title="ไปยังบทล่าสุด"', 'title="ไปยังล่าสุด"'),
+    ('aria-label="เลือกบทเรียน"', 'aria-label="เลือกหัวข้อ"'),
+    ("'ย่อทุกบท'", "'ย่อทั้งหมด'"),
+    ("'ขยายทุกบท'", "'ขยายทั้งหมด'"),
+    ('บทที่เลือกมี 8 ข้อ', 'หัวข้อที่เลือกมี 10 ข้อ'),
+    ('<span id="dayProgLabel">ความคืบหน้า บทที่ 1</span>',
+     '<span id="dayProgLabel">ความคืบหน้า 01</span>'),
+    ('<span class="tag" id="wordDayTag">บทที่ 1 · 1 / 10</span>',
+     '<span class="tag" id="wordDayTag">01 · 1 / 10</span>'),
+    ('<span class="tag" id="sentTag">บทที่ 1 · ประโยค 1 / 6</span>',
+     '<span class="tag" id="sentTag">01 · ประโยค 1 / 6</span>'),
+]
+
+
+def inject_day_rename(s):
+    """Day/บทที่ 표기를 번호+주제로 바꾼다(멱등)."""
+    if "fluentia-day-rename-v1" in s:
+        return s
+    if "</head>" not in s:
+        raise RuntimeError("Day 표기 교체 실패: </head> 없음")
+    hits = 0
+    for a, b in DAY_RENAME_REPS:
+        if a in s:
+            hits += s.count(a)
+            s = s.replace(a, b)
+    if hits < 5:
+        raise RuntimeError("Day 표기 교체 실패: 앵커 %d개만 찾음" % hits)
+    return s.replace("</head>", DAY_RENAME_HEAD + "</head>", 1)
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_dynamic_quiz(s)
     s = inject_auto_refresh(s)
+    s = inject_day_rename(s)
     s = fix_en_quiz_minor(s)
     s = s.replace('<p id="settingsVersion">', '<p id="settingsVersion" style="text-align:right">')  # 앱 버전 오른쪽 정렬
     s = s.replace("meta.textContent = n.date || '';",
