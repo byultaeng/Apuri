@@ -1060,7 +1060,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v66-f3dc296e002b';
+const APP_VERSION = 'lang-study-v67-f3dc296e002b';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -5474,7 +5474,7 @@ function vocabBankGroups() { return groupVocabByLevel(bankLangKey(), vocabBankIt
 function vocabItemMatches(item, q, groupName) {
   const nq = idxNorm(q || '');
   if (!nq) return true;
-  const hay = idxNorm([groupName || '', item.w, item.r, item.m, item.ex, item.level].join(' '));
+  const hay = idxNorm([groupName || '', item.w, item.r, item.m, item.ex, item.level, item.pos, item.cat].join(' '));
   return hay.indexOf(nq) >= 0;
 }
 
@@ -5791,7 +5791,7 @@ function renderVocabBank(q) {
       const vPages = searching ? 1 : Math.max(1, Math.ceil(items.length / BANK_PAGE_SIZE));
       const vPage = searching ? 0 : Math.min(vocabPage[vPageKey] || 0, vPages - 1);
       if (!searching) vocabPage[vPageKey] = vPage;
-      const pageItems = searching ? items : items.slice(vPage * BANK_PAGE_SIZE, vPage * BANK_PAGE_SIZE + BANK_PAGE_SIZE);
+      const pageItems = searching ? items.slice(0, 100) : items.slice(vPage * BANK_PAGE_SIZE, vPage * BANK_PAGE_SIZE + BANK_PAGE_SIZE);
       pageItems.forEach(item => {
         const ik = curLang + '-vocab-' + item.level + '-' + item.w;
         const itemExpanded = vocabItemExpanded(ik, searching);
@@ -5837,8 +5837,20 @@ function renderVocabBank(q) {
         detail.appendChild(makeFavBtn({ key: ik, type: 'vocab', title: item.w, sub: item.m || '' }));
         const mean = document.createElement('p');
         mean.className = 'idx-word-mean';
-        mean.textContent = item.r ? `${item.r} — ${item.m}` : item.m;
+        mean.textContent = (item.pos ? item.pos + ' · ' : '') + (item.r ? `${item.r} — ${item.m}` : item.m)
+          + (item.cat ? ' (' + item.cat + ')' : '');
         detail.appendChild(mean);
+        const speakBtn = document.createElement('button');
+        speakBtn.type = 'button';
+        speakBtn.className = 'btn';
+        speakBtn.textContent = '🔊 듣기';
+        speakBtn.onclick = () => {
+          if (typeof playItemAudio === 'function') {
+            playItemAudio('bank_' + bankLangKey() + '_' + item.w, item.w,
+              bankLangKey() === 'jp' ? 'ja-JP' : 'en-US', speakBtn, '🔊 듣기');
+          }
+        };
+        detail.appendChild(speakBtn);
         if (item.ex) {
           const box = document.createElement('div');
           box.className = 'idx-examples';
@@ -7175,6 +7187,22 @@ function dynWordPool(lang) {
       seen.add(k); out.push(w);
     });
   });
+  /* fluentia-wordbank-v1: 단어 도감 단어도 동적 퀴즈 풀에 포함(현재 레벨 급수만) */
+  try {
+    const bankLevels = { enz: ['A2'], eni: ['A2', 'B1'], en: ['B1', 'B2'], enm: ['B2', 'C1'], ena: ['C1'],
+      n5: ['N5'], n4: ['N4'], n3: ['N3'], n2: ['N2'], n1: ['N1'], jp: ['N5', 'N4', 'N3', 'N2', 'N1'] }[lang];
+    const bankLang = (lang === 'jp' || /^n[1-5]$/.test(lang)) ? 'jp'
+      : (['enz', 'eni', 'en', 'enm', 'ena'].indexOf(lang) >= 0 ? 'en' : null);
+    if (bankLevels && bankLang && typeof BANK_VOCAB !== 'undefined') {
+      (BANK_VOCAB[bankLang] || []).forEach((w, i) => {
+        if (!w || !w.w || !w.m || bankLevels.indexOf(w.level) < 0) return;
+        const k = dynNorm(w.w) + '|' + dynNorm(w.m);
+        if (seen.has(k)) return;
+        seen.add(k);
+        out.push({ id: 'bank_' + bankLang + '_' + i, w: w.w, m: w.m, ex: w.ex || '' });
+      });
+    }
+  } catch (e) {}
   return out;
 }
 function dynRecentKey(lang) { return 'quiz_dyn_recent_' + lang; }
