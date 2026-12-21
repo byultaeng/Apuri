@@ -950,7 +950,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v54-ba6f43794c64';
+const APP_VERSION = 'lang-study-v54-723cccfdc148';
 const AUDIO_CLIPS = {
   ew101: ['audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['audio/en_words_d1.mp3', 1.326, 2.338],
@@ -7633,7 +7633,9 @@ window.fluentiaCheckForUpdate = checkForUpdate;
 (function () {
   var NOTICES_URL = 'https://byultaeng.github.io/Apuri/notices.json';
   var APP_KEY = 'all';
+  var NOTICE_APP_KEY = (APP_KEY && APP_KEY.indexOf('__') === 0) ? 'all' : APP_KEY;
   var INLINE_NOTICES = [
+    { id: '2026-12-21-en-level-criteria', date: '2026-12-21', title: '영어 단계 분류 기준', body: '영어 5단계는 토익 점수를 기준으로 나눠요.\n왕초보: 토익 400 미만\n입문: 토익 400~549\n초급: 토익 550~699\n중급: 토익 700~849\n고급: 토익 850 이상', audience: 'en' },
     { id: '2026-12-21-settings-notice', date: '2026-12-21', title: '설정·공지사항이 생겼어요', body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.' }
   ];
   var overlay = document.getElementById('settingsOverlay');
@@ -7694,7 +7696,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   }
   function pickNotices(data) {
     return (data && Array.isArray(data.notices) ? data.notices : [])
-      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all')); })
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === NOTICE_APP_KEY || (n.audience === 'en' && NOTICE_APP_KEY === 'all')); })
       .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
   }
   function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
@@ -7907,5 +7909,6 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   applyAll();
 })();
 </script>
+
 </body>
 </html>
