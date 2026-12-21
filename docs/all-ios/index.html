@@ -294,7 +294,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
   .quiz-score { font-size: 14px; font-weight: 800; }
   .toast-msg {
-    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); bottom: auto; transform: translateX(-50%);
     max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px;
     background: var(--ink); color: var(--bg); font-size: 13.5px; font-weight: 700;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); z-index: 10000;
@@ -302,6 +302,32 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .toast-msg.show { opacity: 1; }
+  /* #970 3·5·8번: 첫 화면 동적 개수(2줄) · 복습 배지/별 · 비교 퀴즈 레벨 안내 */
+  .day-count-summary {
+    margin: -2px 0 10px; padding: 8px 12px; border-radius: 12px;
+    background: var(--surface-sub); color: var(--ink-muted);
+    font-size: 12.5px; font-weight: 700; line-height: 1.55; white-space: pre-line;
+  }
+  .word-chip { position: relative; display: flex; min-width: 0; }
+  .word-chip .word-list-btn { flex: 1 1 auto; min-width: 0; padding-right: 38px; }
+  .word-chip-fav {
+    position: absolute; top: 3px; right: 3px; width: 38px; height: 38px; min-height: 38px;
+    border: 0; border-radius: 999px; background: transparent; color: var(--ink-muted);
+    font-size: 17px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .word-chip-fav.on { color: #EAB308; }
+  .word-chip-fav:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+  .word-review-badge {
+    display: inline-block; margin-right: 4px; padding: 1px 6px; border-radius: 999px;
+    background: var(--warn-soft); color: var(--warn); font-size: 10.5px; font-weight: 800; vertical-align: 1px;
+  }
+  .review-badge {
+    padding: 2px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn);
+    font-size: 11.5px; font-weight: 800; white-space: nowrap;
+  }
+  .word-fav-toggle { min-width: 44px; min-height: 38px; padding: 0 10px; margin: 0 0 0 auto; font-size: 13.5px; }
+  .bank-quiz-level-info { margin: -4px 0 10px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.5; }
+  .settings-favs-btn { width: 100%; }
   .quiz-num { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
   .jp-mode .quiz-num { color: var(--jp); }
   .quiz-q { font-size: 15.5px; font-weight: 700; margin: 0 0 12px; line-height: 1.5; }
@@ -865,6 +891,8 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
     <button class="tab-btn" data-tab="record">🔁 복습</button>
   </div>
 
+  <p class="day-count-summary" id="dayCountSummary" aria-live="polite"></p>
+
     <button type="button" class="review-first hidden" id="reviewFirstBanner" aria-label="복습 먼저: 다시 볼 단어 카드로 이동">
       <span class="rf-icon" aria-hidden="true">🔁</span>
       <span class="rf-text">
@@ -877,7 +905,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
   <!-- TAB 1: DAILY 10 WORDS -->
   <section id="tab-words" class="hidden">
     <div class="filter-row" id="wordFilterRow">
-      <button class="filter-btn active" id="wordFilterAll">전체 (10)</button>
+      <button class="filter-btn active" id="wordFilterAll">오늘 단어 10</button>
       <button class="filter-btn" id="wordFilterReview">상세</button>
     </div>
     <div class="empty-box hidden" id="wordEmpty">
@@ -890,7 +918,9 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
     <div class="card" id="wordCard">
       <div class="card-meta">
         <span class="tag" id="wordDayTag">01 · 1 / 10</span>
+        <span class="review-badge hidden" id="wordReviewBadge">복습</span>
         <span class="tag hidden" id="wordStatus"></span>
+        <button type="button" class="fav-btn word-fav-toggle" id="wordFavBtn" aria-pressed="false" aria-label="즐겨찾기">☆ 즐겨찾기</button>
       </div>
       <div class="flash-box" id="flashBox">
         <p class="flash-word" id="flashWord"></p>
@@ -980,6 +1010,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
     </div>
     <div id="bankQuizWrap" class="hidden">
       <p class="fav-head">🔍 비교 퀴즈 5문제 (순서 무관 · 헷갈리는 문법 비교)</p>
+      <p class="bank-quiz-level-info" id="bankQuizLevelInfo"></p>
       <div class="quiz-head">
         <span class="quiz-score" id="bankQuizScore">맞힌 개수 0 / 5</span>
         <button type="button" class="btn" id="bankQuizResetBtn">🔄 새 문제 (초기화)</button>
@@ -1077,6 +1108,13 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
         <p id="goalStatus" style="margin-top:8px"></p>
       </div>
       <div class="settings-sec">
+        <h3>⭐ 즐겨찾기</h3>
+        <p>단어·문법에서 별표한 항목을 복습 화면에서 한 번에 볼 수 있어요.</p>
+        <div class="settings-row" style="margin-top:8px">
+          <button type="button" class="settings-opt settings-favs-btn" id="settingsFavsBtn">⭐ 즐겨찾기 목록 보기</button>
+        </div>
+      </div>
+      <div class="settings-sec">
         <h3>학습 기록</h3>
         <p>이 기기에 저장된 진도·퀴즈·즐겨찾기를 지웁니다. 테마와 글자 크기는 유지돼요.</p>
         <div class="settings-row" style="margin-top:8px">
@@ -1094,7 +1132,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v79-18d8760c8575';
+const APP_VERSION = 'lang-study-v80-b4b4c31744c9';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -5610,14 +5648,48 @@ function getWordList() {
   return getDayWordList();
 }
 
+function getWordCounts() {
+  const days = (DATA[curLang] && DATA[curLang].days) || {};
+  const d = days[curDay] || {};
+  const dayWords = d.words || [];
+  const seen = new Set(dayWords.map(w => w.id));
+  let reviewExtra = 0;
+  Object.entries(days).forEach(([dKey, dVal]) => {
+    if (Number(dKey) === curDay) return;
+    ((dVal && dVal.words) || []).forEach(w => {
+      if (getState(w.id) === 'review' && !seen.has(w.id)) { reviewExtra++; seen.add(w.id); }
+    });
+  });
+  return { today: dayWords.length, review: reviewExtra, total: dayWords.length + reviewExtra };
+}
 function updateWordFilterUI() {
   const allBtn = document.getElementById('wordFilterAll');
   const revBtn = document.getElementById('wordFilterReview');
   if (!allBtn || !revBtn) return;
-  allBtn.textContent = `전체 (${getDayWordList().length})`;
+  const wc = getWordCounts();
+  allBtn.textContent = wc.review ? `오늘 단어 ${wc.today} + 복습 ${wc.review}` : `오늘 단어 ${wc.today}`;
   revBtn.textContent = '상세';
   allBtn.classList.toggle('active', wordFilter !== 'detail');
   revBtn.classList.toggle('active', wordFilter === 'detail');
+}
+function getTodayQuizCount() {
+  try {
+    if (typeof loadQuizState === 'function' && typeof quizDayKey === 'function') {
+      const st = loadQuizState(curLang);
+      if (st && st.day === quizDayKey() && Array.isArray(st.ids) && st.ids.length) return st.ids.length;
+    }
+  } catch (e) {}
+  return 10;
+}
+function updateDayCountSummary() {
+  const el = document.getElementById('dayCountSummary');
+  if (!el) return;
+  const d = DATA[curLang] && DATA[curLang].days && DATA[curLang].days[curDay];
+  if (!d) { el.textContent = ''; return; }
+  const wc = getWordCounts();
+  const line1 = `🔤 단어 ${wc.today}${wc.review ? ` (+복습 ${wc.review})` : ''} · 📘 문법 ${(d.grammars || []).length}`;
+  const line2 = `✍️ 문장 ${(d.sents || []).length} · 🧩 퀴즈 ${getTodayQuizCount()}`;
+  el.textContent = line1 + '\n' + line2;
 }
 
 function getState(id) { return localStorage.getItem('lang_' + id) || ''; }
@@ -5629,6 +5701,7 @@ function setState(id, val) {
 }
 function updateDayProgress() {
   updateReviewFirstBanner();
+  if (typeof updateDayCountSummary === 'function') updateDayCountSummary();
 }
 function todayStr() {
   const d = new Date();
@@ -5717,18 +5790,38 @@ function renderWord() {
     listPane.classList.toggle('hidden', isDetail);
     listPane.innerHTML = '';
     list.forEach((item, i) => {
+      const chip = document.createElement('div');
+      chip.className = 'word-chip';
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'word-list-btn' + (i === wordIdx ? ' active' : '');
-      b.textContent = item.w;
       b.setAttribute('aria-pressed', i === wordIdx ? 'true' : 'false');
+      if (item.fromReview) {
+        const rb = document.createElement('span');
+        rb.className = 'word-review-badge';
+        rb.textContent = '복습';
+        b.appendChild(rb);
+      }
+      b.appendChild(document.createTextNode(item.w));
       b.onclick = () => { wordIdx = i; wordFilter = 'detail'; renderWord(); };
-      listPane.appendChild(b);
+      const fav = isFav(wordFavKey(item));
+      const star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'word-chip-fav' + (fav ? ' on' : '');
+      star.textContent = fav ? '⭐' : '☆';
+      star.setAttribute('aria-pressed', fav ? 'true' : 'false');
+      star.setAttribute('aria-label', `${item.w} 즐겨찾기 ${fav ? '해제' : '추가'}`);
+      star.onclick = (e) => { e.stopPropagation(); toggleFav(wordFavItem(item)); renderWord(); };
+      chip.appendChild(b);
+      chip.appendChild(star);
+      listPane.appendChild(chip);
     });
   }
   document.getElementById('wordDayTag').textContent = w.fromReview
     ? `🔁 ${dayLabel(curLang, w.originDay)} 복습 · ${wordIdx + 1} / ${list.length}`
     : `${dayLabel(curLang, curDay)} · ${wordIdx + 1} / ${list.length}`;
+  const revBadgeEl = document.getElementById('wordReviewBadge');
+  if (revBadgeEl) revBadgeEl.classList.toggle('hidden', !w.fromReview);
   document.getElementById('wordCounter').textContent = `${wordIdx + 1} / ${list.length}`;
   const st = getState(w.id);
   const stEl = document.getElementById('wordStatus');
@@ -5736,6 +5829,13 @@ function renderWord() {
   if (st === 'done') { stEl.textContent = '✅ 앎'; stEl.classList.add('done'); }
   else if (st === 'review') { stEl.textContent = '🔁 다시'; stEl.classList.add('review'); }
   else stEl.classList.add('hidden');
+  const wfBtn = document.getElementById('wordFavBtn');
+  if (wfBtn) {
+    const on = isFav(wordFavKey(w));
+    wfBtn.textContent = on ? '⭐ 즐겨찾기' : '☆ 즐겨찾기';
+    wfBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    wfBtn.classList.toggle('on', on);
+  }
 
   document.getElementById('flashWord').textContent = w.w;
   document.getElementById('flashSub').textContent = isEnLang(curLang) ? `${w.sub} · 탭해서 뜻 보기` : '탭해서 읽기·뜻 보기';
@@ -5860,6 +5960,8 @@ function favKey() { return 'fluentia_favs_' + (isEnLang(curLang) ? 'en' : curLan
 function loadFavs() { try { const a = JSON.parse(localStorage.getItem(favKey()) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function saveFavs(a) { try { localStorage.setItem(favKey(), JSON.stringify(a)); } catch (e) {} }
 function isFav(key) { return loadFavs().some(f => f.key === key); }
+function wordFavKey(w) { return curLang + '-word-' + w.id; }
+function wordFavItem(w) { return { key: wordFavKey(w), type: 'word', title: w.w, sub: (w.m || '') }; }
 function toggleFav(item) {
   const a = loadFavs(); const i = a.findIndex(f => f.key === item.key);
   if (i >= 0) a.splice(i, 1); else a.unshift(item);
@@ -5889,48 +5991,48 @@ function makePager(page, pages, onGo) {
 }
 const BANK_QUIZ = {
   en: [
-    { q: "자연스러운 문장은?", choices: ["We have a meeting at 3 on Monday in June.", "We have a meeting in 3 at Monday on June.", "We have a meeting on 3 in Monday at June."], ans: 0, exp: "시각 앞에는 at, 요일 앞에는 on, 월 앞에는 in을 씁니다." },
-    { q: "\"Do you have ___ questions? I have ___ questions.\"에 맞는 조합은?", choices: ["any / some", "some / any", "any / any"], ans: 0, exp: "일반적인 의문문에는 any, 긍정문에는 some을 씁니다." },
-    { q: "\"How ___ people are coming? How ___ time do we have?\"에 맞는 조합은?", choices: ["many / much", "much / many", "many / many"], ans: 0, exp: "셀 수 있는 people 앞에는 many, 셀 수 없는 time 앞에는 much를 씁니다." },
-    { q: "자연스러운 문장은?", choices: ["I take the bus every day. Yesterday I took the bus, too.", "I take the bus every day. Yesterday I take the bus, too.", "I took the bus every day. Yesterday I take the bus, too."], ans: 0, exp: "every day는 현재형 take, yesterday는 과거형 took와 함께 씁니다." },
-    { q: "“You must not smoke here.”와 “You don’t have to smoke here.”의 차이는?", choices: ["둘 다 금지", "앞은 금지, 뒤는 의무 없음", "앞은 의무 없음, 뒤는 금지"], ans: 1, exp: "must not은 금지, don't have to는 안 해도 된다는 뜻입니다." },
-    { q: "\"Can you open the window?\"와 \"Could you open the window?\"의 차이는?", choices: ["둘 다 요청이고 could가 더 정중하다", "could는 과거의 능력만 뜻한다", "can만 요청에 쓸 수 있다"], ans: 0, exp: "요청할 때 could를 쓰면 can보다 부드럽고 정중하게 들립니다." },
-    { q: "\"I'm going to visit my parents this weekend.\"와 \"I'll carry that bag for you.\"의 차이는?", choices: ["앞은 미리 정한 계획, 뒤는 지금 막 정한 결정", "앞은 지금 막 정한 결정, 뒤는 미리 정한 계획", "둘 다 과거의 계획"], ans: 0, exp: "be going to는 이미 정한 계획, will은 말하는 순간 정한 결정에 자주 씁니다." },
-    { q: "\"This bag is cheaper than that one.\"과 \"This bag is the cheapest of the three.\"의 차이는?", choices: ["앞은 둘 비교, 뒤는 셋 이상 중 가장 저렴함", "앞은 셋 이상 비교, 뒤는 둘 비교", "둘 다 가장 저렴하다는 뜻"], ans: 0, exp: "cheaper than은 둘을 비교하고, the cheapest는 여럿 중 가장 저렴하다는 뜻입니다." },
-    { q: "“I have lived here since 2020.”와 뜻이 같은 것은?", choices: ["2020년부터 지금까지 살고 있다", "2020년에 살다가 이사했다", "2020년에 살 예정이다"], ans: 0, exp: "have lived + since는 과거에 시작해 지금까지 이어지는 현재완료입니다." },
-    { q: "“I stopped to smoke.”와 “I stopped smoking.”의 차이는?", choices: ["앞은 피우려고 멈춤, 뒤는 담배를 끊음", "둘 다 담배를 끊음", "앞은 담배를 끊음, 뒤는 피우려고 멈춤"], ans: 0, exp: "stop to 동사는 목적, stop -ing는 하던 일을 중단한다는 뜻입니다." },
-    { q: "“The report was written by Kim.”에서 주어 The report의 역할은?", choices: ["쓰는 사람", "쓰인 대상", "쓰는 도구"], ans: 1, exp: "수동태에서는 주어가 동작을 받는 대상입니다." },
-    { q: "\"I used to live alone.\"과 \"I'm used to living alone.\"의 차이는?", choices: ["앞은 과거의 습관, 뒤는 지금 익숙함", "앞은 지금 익숙함, 뒤는 과거의 습관", "둘 다 과거의 습관"], ans: 0, exp: "used to 동사는 과거 습관, be used to -ing는 익숙하다는 뜻입니다." },
-    { q: "“If I were rich, I would travel.”가 나타내는 것은?", choices: ["실제로 부자라 여행한다", "과거에 여행했다", "지금 부자가 아니라는 가정"], ans: 2, exp: "If ~ were, would ~는 현재 사실과 반대되는 가정입니다." },
-    { q: "둘 다 자연스러운 조합은?", choices: ["Although it was raining, we went out. / Despite the rain, we went out.", "Although the rain, we went out. / Despite it was raining, we went out.", "Although it was raining, we went out. / Despite it was raining, we went out."], ans: 0, exp: "although 뒤에는 절, despite 뒤에는 명사가 옵니다." },
-    { q: "\"Unless you hurry, you'll miss the bus.\"와 뜻이 같은 것은?", choices: ["If you don't hurry, you'll miss the bus.", "If you hurry, you'll miss the bus.", "Because you hurried, you'll miss the bus."], ans: 0, exp: "unless는 if not과 같은 뜻입니다." },
-    { q: "\"I wish I had studied harder last year.\"이 나타내는 것은?", choices: ["작년에 더 열심히 공부하지 않은 것을 후회한다", "작년에 열심히 공부해서 기쁘다", "내년에 열심히 공부할 계획이다"], ans: 0, exp: "I wish와 had p.p.를 쓰면 과거 일에 대한 후회를 나타냅니다." },
-    { q: "\"If I had saved money last year, I would be less worried now.\"이 나타내는 것은?", choices: ["작년에 저축하지 않아 지금 걱정이 더 많다", "작년에 저축해서 지금 걱정이 없다", "지금 저축하면 작년에 걱정이 없었을 것이다"], ans: 0, exp: "과거의 가정이 현재 결과로 이어지는 혼합가정법입니다." },
-    { q: "\"Never have I seen such a long line.\"과 뜻이 같은 것은?", choices: ["I have never seen such a long line.", "I often see such a long line.", "I saw a long line yesterday."], ans: 0, exp: "Never가 문장 앞에 오면 have와 주어의 순서가 바뀌는 도치가 일어납니다." },
-    { q: "자연스러운 문장은?", choices: ["I suggest that he take a day off.", "I suggest that he takes a day off yesterday.", "I suggest that he took a day off tomorrow."], ans: 0, exp: "suggest that 뒤에서는 주어와 상관없이 동사원형 take를 씁니다." },
-    { q: "\"Hardly had I sat down when the phone rang.\"과 뜻이 같은 것은?", choices: ["앉자마자 전화가 울렸다", "앉은 지 한참 뒤에 전화가 울렸다", "전화가 울려서 앉지 못했다"], ans: 0, exp: "Hardly had 주어 p.p. when은 하자마자 다른 일이 일어났다는 뜻입니다." }
+    { level: '입문', q: "자연스러운 문장은?", choices: ["We have a meeting at 3 on Monday in June.", "We have a meeting in 3 at Monday on June.", "We have a meeting on 3 in Monday at June."], ans: 0, exp: "시각 앞에는 at, 요일 앞에는 on, 월 앞에는 in을 씁니다." },
+    { level: '초급', q: "\"Do you have ___ questions? I have ___ questions.\"에 맞는 조합은?", choices: ["any / some", "some / any", "any / any"], ans: 0, exp: "일반적인 의문문에는 any, 긍정문에는 some을 씁니다." },
+    { level: '왕초보', q: "\"How ___ people are coming? How ___ time do we have?\"에 맞는 조합은?", choices: ["many / much", "much / many", "many / many"], ans: 0, exp: "셀 수 있는 people 앞에는 many, 셀 수 없는 time 앞에는 much를 씁니다." },
+    { level: '왕초보', q: "자연스러운 문장은?", choices: ["I take the bus every day. Yesterday I took the bus, too.", "I take the bus every day. Yesterday I take the bus, too.", "I took the bus every day. Yesterday I take the bus, too."], ans: 0, exp: "every day는 현재형 take, yesterday는 과거형 took와 함께 씁니다." },
+    { level: '입문', q: "“You must not smoke here.”와 “You don’t have to smoke here.”의 차이는?", choices: ["둘 다 금지", "앞은 금지, 뒤는 의무 없음", "앞은 의무 없음, 뒤는 금지"], ans: 1, exp: "must not은 금지, don't have to는 안 해도 된다는 뜻입니다." },
+    { level: '왕초보', q: "\"Can you open the window?\"와 \"Could you open the window?\"의 차이는?", choices: ["둘 다 요청이고 could가 더 정중하다", "could는 과거의 능력만 뜻한다", "can만 요청에 쓸 수 있다"], ans: 0, exp: "요청할 때 could를 쓰면 can보다 부드럽고 정중하게 들립니다." },
+    { level: '입문', q: "\"I'm going to visit my parents this weekend.\"와 \"I'll carry that bag for you.\"의 차이는?", choices: ["앞은 미리 정한 계획, 뒤는 지금 막 정한 결정", "앞은 지금 막 정한 결정, 뒤는 미리 정한 계획", "둘 다 과거의 계획"], ans: 0, exp: "be going to는 이미 정한 계획, will은 말하는 순간 정한 결정에 자주 씁니다." },
+    { level: '입문', q: "\"This bag is cheaper than that one.\"과 \"This bag is the cheapest of the three.\"의 차이는?", choices: ["앞은 둘 비교, 뒤는 셋 이상 중 가장 저렴함", "앞은 셋 이상 비교, 뒤는 둘 비교", "둘 다 가장 저렴하다는 뜻"], ans: 0, exp: "cheaper than은 둘을 비교하고, the cheapest는 여럿 중 가장 저렴하다는 뜻입니다." },
+    { level: '초급', q: "“I have lived here since 2020.”와 뜻이 같은 것은?", choices: ["2020년부터 지금까지 살고 있다", "2020년에 살다가 이사했다", "2020년에 살 예정이다"], ans: 0, exp: "have lived + since는 과거에 시작해 지금까지 이어지는 현재완료입니다." },
+    { level: '중급', q: "“I stopped to smoke.”와 “I stopped smoking.”의 차이는?", choices: ["앞은 피우려고 멈춤, 뒤는 담배를 끊음", "둘 다 담배를 끊음", "앞은 담배를 끊음, 뒤는 피우려고 멈춤"], ans: 0, exp: "stop to 동사는 목적, stop -ing는 하던 일을 중단한다는 뜻입니다." },
+    { level: '초급', q: "“The report was written by Kim.”에서 주어 The report의 역할은?", choices: ["쓰는 사람", "쓰인 대상", "쓰는 도구"], ans: 1, exp: "수동태에서는 주어가 동작을 받는 대상입니다." },
+    { level: '중급', q: "\"I used to live alone.\"과 \"I'm used to living alone.\"의 차이는?", choices: ["앞은 과거의 습관, 뒤는 지금 익숙함", "앞은 지금 익숙함, 뒤는 과거의 습관", "둘 다 과거의 습관"], ans: 0, exp: "used to 동사는 과거 습관, be used to -ing는 익숙하다는 뜻입니다." },
+    { level: '중급', q: "“If I were rich, I would travel.”가 나타내는 것은?", choices: ["실제로 부자라 여행한다", "과거에 여행했다", "지금 부자가 아니라는 가정"], ans: 2, exp: "If ~ were, would ~는 현재 사실과 반대되는 가정입니다." },
+    { level: '중급', q: "둘 다 자연스러운 조합은?", choices: ["Although it was raining, we went out. / Despite the rain, we went out.", "Although the rain, we went out. / Despite it was raining, we went out.", "Although it was raining, we went out. / Despite it was raining, we went out."], ans: 0, exp: "although 뒤에는 절, despite 뒤에는 명사가 옵니다." },
+    { level: '초급', q: "\"Unless you hurry, you'll miss the bus.\"와 뜻이 같은 것은?", choices: ["If you don't hurry, you'll miss the bus.", "If you hurry, you'll miss the bus.", "Because you hurried, you'll miss the bus."], ans: 0, exp: "unless는 if not과 같은 뜻입니다." },
+    { level: '중급', q: "\"I wish I had studied harder last year.\"이 나타내는 것은?", choices: ["작년에 더 열심히 공부하지 않은 것을 후회한다", "작년에 열심히 공부해서 기쁘다", "내년에 열심히 공부할 계획이다"], ans: 0, exp: "I wish와 had p.p.를 쓰면 과거 일에 대한 후회를 나타냅니다." },
+    { level: '고급', q: "\"If I had saved money last year, I would be less worried now.\"이 나타내는 것은?", choices: ["작년에 저축하지 않아 지금 걱정이 더 많다", "작년에 저축해서 지금 걱정이 없다", "지금 저축하면 작년에 걱정이 없었을 것이다"], ans: 0, exp: "과거의 가정이 현재 결과로 이어지는 혼합가정법입니다." },
+    { level: '고급', q: "\"Never have I seen such a long line.\"과 뜻이 같은 것은?", choices: ["I have never seen such a long line.", "I often see such a long line.", "I saw a long line yesterday."], ans: 0, exp: "Never가 문장 앞에 오면 have와 주어의 순서가 바뀌는 도치가 일어납니다." },
+    { level: '고급', q: "자연스러운 문장은?", choices: ["I suggest that he take a day off.", "I suggest that he takes a day off yesterday.", "I suggest that he took a day off tomorrow."], ans: 0, exp: "suggest that 뒤에서는 주어와 상관없이 동사원형 take를 씁니다." },
+    { level: '고급', q: "\"Hardly had I sat down when the phone rang.\"과 뜻이 같은 것은?", choices: ["앉자마자 전화가 울렸다", "앉은 지 한참 뒤에 전화가 울렸다", "전화가 울려서 앉지 못했다"], ans: 0, exp: "Hardly had 주어 p.p. when은 하자마자 다른 일이 일어났다는 뜻입니다." }
   ],
   jp: [
-    { q: "明日使う資料は、今日のうちに印刷して（　）ください。(미리 준비해 두세요)", choices: ["しまって", "みて", "おいて", "あって"], ans: 2, exp: "미리 해 두는 준비 → 〜ておく. 〜てしまう는 완료·아쉬움, 〜てみる는 시도예요. 구어에서는 〜とく로 줄여 말하기도 해요." },
-    { q: "部屋の窓が開けて（　）。(누군가 열어 둔 상태예요)", choices: ["います", "あります", "おきます", "しまいます"], ans: 1, exp: "누군가 해 둔 결과 상태가 남아 있음 → 〜てある(開けてあります). 저절로 열린 상태는 開いています예요." },
-    { q: "弟は新しいゲームをし（　）います。(동생이 하고 싶어 해요)", choices: ["たくて", "たがり", "たいで", "たがって"], ans: 3, exp: "남의 욕구는 겉으로 보이는 모습으로 말해 〜たがる를 써요. 〜たい는 주로 자기 자신의 욕구에 써요." },
-    { q: "私は母に早く帰ってきて（　）。(어머니가 돌아와 주길 바라요)", choices: ["ほしいです", "たいです", "たがります", "あります"], ans: 0, exp: "남이 해 주길 바랄 때 → 〜てほしい. 내가 하고 싶은 건 〜たい, 물건이 갖고 싶은 건 명사+がほしい예요." },
-    { q: "財布には千円（　）ありません。(천 엔밖에 없어요 — 부족한 느낌)", choices: ["だけ", "ばかり", "しか", "ほど"], ans: 2, exp: "부족하다는 느낌으로 \"~밖에 없다\" → 〜しか〜ない. だけ는 \"~뿐\"이라는 중립적 한정이라 뒤에 긍정문이 와요(千円だけあります)." },
-    { q: "「文句ばかり言っている」の「ばかり」が 주는 느낌은?", choices: ["딱 그것뿐이라는 중립적인 한정", "그것만 반복해서 불만스럽다는 느낌", "아마 그럴 것이라는 추측", "방금 끝났다는 느낌"], ans: 1, exp: "〜ばかり는 \"그것만 계속\"이라는 부정적·과한 느낌이 있어요. 文句だけ言っている는 중립적으로 \"불평만 말한다\"예요." },
-    { q: "日本語が話せる（　）、毎日練習しています。(말할 수 있게 되려고)", choices: ["ために", "のに", "ので", "ように"], ans: 3, exp: "가능형·상태 변화가 목표일 때는 〜ように. 〜ために는 자기 의지로 하는 동작(〜する)과 함께 써요(日本語を勉強するために…)." },
-    { q: "友達が手伝ってくれた（　）、早く終わりました。(고마운 마음)", choices: ["おかげで", "せいで", "ために", "のに"], ans: 0, exp: "좋은 결과에 대한 감사 → 〜おかげで. 나쁜 결과 탓은 〜せいで예요." },
-    { q: "雨が降っている（　）、彼は傘を持たずに出かけました。(실제로 비가 오는데도)", choices: ["ても", "ので", "のに", "から"], ans: 2, exp: "실제 사실과 기대가 어긋날 때 → 〜のに. 〜ても는 \"~하더라도\"라는 가정·일반론에 써요(雨が降っても出かけます)." },
-    { q: "駅に（　）、電話してください。(도착한 뒤에 전화해 주세요)", choices: ["着けば", "着いたら", "着くと", "着くなら"], ans: 1, exp: "어떤 일이 일어난 뒤의 부탁·명령 → 〜たら. 〜と·〜ば 뒤에는 명령·부탁을 쓰지 않아요." },
-    { q: "日本へ（　）、秋がおすすめです。(일본에 간다면 — 조언)", choices: ["行ったら", "行くと", "行けば", "行くなら"], ans: 3, exp: "상대 말을 받아 화제로 삼아 조언할 때 → 〜なら. 〜たら는 \"간 뒤에\"라는 시간 순서가 돼요." },
-    { q: "空が真っ暗で、今にも雨が（　）。(눈앞 모습을 보고 추측)", choices: ["降りそうだ", "降るそうだ", "降ったそうだ", "降るらしい"], ans: 0, exp: "눈앞 모습으로 \"~할 것 같다\" → 동사 ます형 어간+そうだ(降りそうだ). 보통형+そうだ(降るそうだ)는 들은 이야기(전문)예요." },
-    { q: "어른의 말투를 「子供っぽい」と言うときの感じは?", choices: ["아이답게 순수하다는 칭찬", "아이가 많다는 뜻", "유치하다는 부정적인 느낌", "아이인 것 같다는 추측"], ans: 2, exp: "〜っぽい는 \"~한 기운이 강하다\"로 어른에게는 유치하다는 부정적 느낌이에요. 子供らしい는 아이답게 순수하다는 긍정으로 쓸 수 있어요." },
-    { q: "友達が駅まで送って（　）。(친구가 나를 데려다줬어요)", choices: ["あげました", "もらいました", "やりました", "くれました"], ans: 3, exp: "남이 나(우리 쪽)에게 해 줄 때 → 〜てくれる. 주어가 友達が이므로 もらいました는 쓸 수 없어요." },
-    { q: "私は先生に作文を直して（　）。(부탁해서 고쳐 받았어요)", choices: ["くれました", "もらいました", "あげました", "やりました"], ans: 1, exp: "내가 남에게 부탁해 도움을 받을 때 → 〜てもらう. 주어가 私は이고 상대는 に로 표시해요." },
-    { q: "자기소개에서 자기 요리 실력을 말할 때 자연스러운 것은?", choices: ["料理が得意です", "料理が上手です", "料理が好きな上手です", "料理を上手です"], ans: 0, exp: "자기 실력은 料理が得意です가 자연스러워요. 上手です는 주로 남을 칭찬할 때 써서, 자기에게 쓰면 자화자찬처럼 들려요." },
-    { q: "この水は（　）です。(물 자체가 차가워요)", choices: ["寒い", "涼しい", "冷める", "冷たい"], ans: 3, exp: "닿아서 차가운 물건 → 冷たい. 寒い는 날씨·몸으로 느끼는 추위, 涼しい는 시원한 공기·바람에 써요." },
-    { q: "この車はとても（　）です。(속도가 빨라요)", choices: ["早い", "遅い", "速い", "急ぐ"], ans: 2, exp: "속도가 빠름 → 速い. 早い는 시각·시점이 이르다는 뜻이에요(朝早く起きる)." },
-    { q: "彼の住所を（　）か。(알고 있나요?)", choices: ["知っています", "分かっています", "分かります", "知ります"], ans: 0, exp: "정보를 알고 있는 상태 → 知っています. 分かる는 이해·파악, 知る는 알게 되는 순간을 말해요." },
-    { q: "「全部食べちゃった」は何のくだけた言い方?(일상 구어 축약)", choices: ["食べておいた", "食べてしまった", "食べてみた", "食べてあった"], ans: 1, exp: "〜ちゃう는 〜てしまう의 구어 축약이에요(食べちゃった=食べてしまった). 〜とく(ておく), 〜てる(ている)도 같은 축약이에요." }
+    { level: 'N4', q: "明日使う資料は、今日のうちに印刷して（　）ください。(미리 준비해 두세요)", choices: ["しまって", "みて", "おいて", "あって"], ans: 2, exp: "미리 해 두는 준비 → 〜ておく. 〜てしまう는 완료·아쉬움, 〜てみる는 시도예요. 구어에서는 〜とく로 줄여 말하기도 해요." },
+    { level: 'N4', q: "部屋の窓が開けて（　）。(누군가 열어 둔 상태예요)", choices: ["います", "あります", "おきます", "しまいます"], ans: 1, exp: "누군가 해 둔 결과 상태가 남아 있음 → 〜てある(開けてあります). 저절로 열린 상태는 開いています예요." },
+    { level: 'N4', q: "弟は新しいゲームをし（　）います。(동생이 하고 싶어 해요)", choices: ["たくて", "たがり", "たいで", "たがって"], ans: 3, exp: "남의 욕구는 겉으로 보이는 모습으로 말해 〜たがる를 써요. 〜たい는 주로 자기 자신의 욕구에 써요." },
+    { level: 'N4', q: "私は母に早く帰ってきて（　）。(어머니가 돌아와 주길 바라요)", choices: ["ほしいです", "たいです", "たがります", "あります"], ans: 0, exp: "남이 해 주길 바랄 때 → 〜てほしい. 내가 하고 싶은 건 〜たい, 물건이 갖고 싶은 건 명사+がほしい예요." },
+    { level: 'N5', q: "財布には千円（　）ありません。(천 엔밖에 없어요 — 부족한 느낌)", choices: ["だけ", "ばかり", "しか", "ほど"], ans: 2, exp: "부족하다는 느낌으로 \"~밖에 없다\" → 〜しか〜ない. だけ는 \"~뿐\"이라는 중립적 한정이라 뒤에 긍정문이 와요(千円だけあります)." },
+    { level: 'N3', q: "「文句ばかり言っている」の「ばかり」が 주는 느낌은?", choices: ["딱 그것뿐이라는 중립적인 한정", "그것만 반복해서 불만스럽다는 느낌", "아마 그럴 것이라는 추측", "방금 끝났다는 느낌"], ans: 1, exp: "〜ばかり는 \"그것만 계속\"이라는 부정적·과한 느낌이 있어요. 文句だけ言っている는 중립적으로 \"불평만 말한다\"예요." },
+    { level: 'N3', q: "日本語が話せる（　）、毎日練習しています。(말할 수 있게 되려고)", choices: ["ために", "のに", "ので", "ように"], ans: 3, exp: "가능형·상태 변화가 목표일 때는 〜ように. 〜ために는 자기 의지로 하는 동작(〜する)과 함께 써요(日本語を勉強するために…)." },
+    { level: 'N3', q: "友達が手伝ってくれた（　）、早く終わりました。(고마운 마음)", choices: ["おかげで", "せいで", "ために", "のに"], ans: 0, exp: "좋은 결과에 대한 감사 → 〜おかげで. 나쁜 결과 탓은 〜せいで예요." },
+    { level: 'N4', q: "雨が降っている（　）、彼は傘を持たずに出かけました。(실제로 비가 오는데도)", choices: ["ても", "ので", "のに", "から"], ans: 2, exp: "실제 사실과 기대가 어긋날 때 → 〜のに. 〜ても는 \"~하더라도\"라는 가정·일반론에 써요(雨が降っても出かけます)." },
+    { level: 'N5', q: "駅に（　）、電話してください。(도착한 뒤에 전화해 주세요)", choices: ["着けば", "着いたら", "着くと", "着くなら"], ans: 1, exp: "어떤 일이 일어난 뒤의 부탁·명령 → 〜たら. 〜と·〜ば 뒤에는 명령·부탁을 쓰지 않아요." },
+    { level: 'N3', q: "日本へ（　）、秋がおすすめです。(일본에 간다면 — 조언)", choices: ["行ったら", "行くと", "行けば", "行くなら"], ans: 3, exp: "상대 말을 받아 화제로 삼아 조언할 때 → 〜なら. 〜たら는 \"간 뒤에\"라는 시간 순서가 돼요." },
+    { level: 'N3', q: "空が真っ暗で、今にも雨が（　）。(눈앞 모습을 보고 추측)", choices: ["降りそうだ", "降るそうだ", "降ったそうだ", "降るらしい"], ans: 0, exp: "눈앞 모습으로 \"~할 것 같다\" → 동사 ます형 어간+そうだ(降りそうだ). 보통형+そうだ(降るそうだ)는 들은 이야기(전문)예요." },
+    { level: 'N3', q: "어른의 말투를 「子供っぽい」と言うときの感じは?", choices: ["아이답게 순수하다는 칭찬", "아이가 많다는 뜻", "유치하다는 부정적인 느낌", "아이인 것 같다는 추측"], ans: 2, exp: "〜っぽい는 \"~한 기운이 강하다\"로 어른에게는 유치하다는 부정적 느낌이에요. 子供らしい는 아이답게 순수하다는 긍정으로 쓸 수 있어요." },
+    { level: 'N4', q: "友達が駅まで送って（　）。(친구가 나를 데려다줬어요)", choices: ["あげました", "もらいました", "やりました", "くれました"], ans: 3, exp: "남이 나(우리 쪽)에게 해 줄 때 → 〜てくれる. 주어가 友達が이므로 もらいました는 쓸 수 없어요." },
+    { level: 'N4', q: "私は先生に作文を直して（　）。(부탁해서 고쳐 받았어요)", choices: ["くれました", "もらいました", "あげました", "やりました"], ans: 1, exp: "내가 남에게 부탁해 도움을 받을 때 → 〜てもらう. 주어가 私は이고 상대는 に로 표시해요." },
+    { level: 'N3', q: "자기소개에서 자기 요리 실력을 말할 때 자연스러운 것은?", choices: ["料理が得意です", "料理が上手です", "料理が好きな上手です", "料理を上手です"], ans: 0, exp: "자기 실력은 料理が得意です가 자연스러워요. 上手です는 주로 남을 칭찬할 때 써서, 자기에게 쓰면 자화자찬처럼 들려요." },
+    { level: 'N5', q: "この水は（　）です。(물 자체가 차가워요)", choices: ["寒い", "涼しい", "冷める", "冷たい"], ans: 3, exp: "닿아서 차가운 물건 → 冷たい. 寒い는 날씨·몸으로 느끼는 추위, 涼しい는 시원한 공기·바람에 써요." },
+    { level: 'N5', q: "この車はとても（　）です。(속도가 빨라요)", choices: ["早い", "遅い", "速い", "急ぐ"], ans: 2, exp: "속도가 빠름 → 速い. 早い는 시각·시점이 이르다는 뜻이에요(朝早く起きる)." },
+    { level: 'N4', q: "彼の住所を（　）か。(알고 있나요?)", choices: ["知っています", "分かっています", "分かります", "知ります"], ans: 0, exp: "정보를 알고 있는 상태 → 知っています. 分かる는 이해·파악, 知る는 알게 되는 순간을 말해요." },
+    { level: 'N3', q: "「全部食べちゃった」は何のくだけた言い方?(일상 구어 축약)", choices: ["食べておいた", "食べてしまった", "食べてみた", "食べてあった"], ans: 1, exp: "〜ちゃう는 〜てしまう의 구어 축약이에요(食べちゃった=食べてしまった). 〜とく(ておく), 〜てる(ている)도 같은 축약이에요." }
   ]
 };
 const bankQuizAnswers = {};
@@ -5949,7 +6051,12 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   if (appToastTimer) clearTimeout(appToastTimer);
-  appToastTimer = setTimeout(() => { t.classList.remove('show'); }, 1800);
+  appToastTimer = setTimeout(() => { t.classList.remove('show'); appToastTimer = null; }, 2600);
+}
+function hideToast() {
+  if (appToastTimer) { clearTimeout(appToastTimer); appToastTimer = null; }
+  const t = document.getElementById('appToast');
+  if (t) t.classList.remove('show');
 }
 function bankShuffle(arr) {
   const a = arr.slice();
@@ -5959,21 +6066,44 @@ function bankShuffle(arr) {
   }
   return a;
 }
-/* 비교 퀴즈: 직전 5문제 인덱스를 뺀 나머지(15문제)에서 랜덤 5문제를 뽑고 보기 순서도 섞는다. */
+/* #970 4번: 현재 선택한 레벨(급수)과 같은 문제를 우선 출제하고, 부족하면 다른 레벨에서 보완한다.
+   직전 5문제는 같은 레벨 안에서 되도록 피하고, 보기 순서도 섞는다. */
+function bankQuizLevelInfo(lk) {
+  if (lk === 'en') {
+    const lv = { enz: 'starter', eni: 'intro', en: 'beginner', enm: 'intermediate', ena: 'advanced' }[curLang] || 'beginner';
+    const name = { enz: '왕초보', eni: '입문', en: '초급', enm: '중급', ena: '고급' }[curLang] || '초급';
+    return { key: lv, label: name };
+  }
+  if (lk === 'jp') {
+    const name = { n5: 'N5', n4: 'N4', n3: 'N3', n2: 'N2', jp: 'N1', n1: 'N1' }[curLang] || 'N1';
+    return { key: name, label: name };
+  }
+  return { key: '', label: '' };
+}
 function newBankQuizSet(lk) {
   const key = lk || bankLangKey();
   const pool = BANK_QUIZ[key] || [];
+  const info = bankQuizLevelInfo(key);
+  const same = [], other = [];
+  pool.forEach((q, i) => {
+    if (info.label && q.level === info.label) same.push(i); else other.push(i);
+  });
   const prev = (bankQuizSet[key] && bankQuizSet[key].indices) || [];
   const prevSet = new Set(prev);
-  let candidates = pool.map((_, i) => i).filter(i => !prevSet.has(i));
-  if (candidates.length < Math.min(5, pool.length)) candidates = pool.map((_, i) => i);
-  const picked = bankShuffle(candidates).slice(0, Math.min(5, pool.length));
+  const notPrev = arr => arr.filter(i => !prevSet.has(i));
+  const order = [];
+  const pushAll = arr => arr.forEach(i => { if (order.indexOf(i) < 0) order.push(i); });
+  pushAll(bankShuffle(notPrev(same)));
+  pushAll(bankShuffle(same));
+  pushAll(bankShuffle(notPrev(other)));
+  pushAll(bankShuffle(other));
+  const picked = order.slice(0, Math.min(5, pool.length));
   const items = picked.map(idx => {
     const src = pool[idx];
-    const order = bankShuffle(src.choices.map((_, i) => i));
-    return { id: 'bankq_' + key + '_' + idx, q: src.q, choices: order.map(i => src.choices[i]), ans: order.indexOf(src.ans), exp: src.exp };
+    const orderC = bankShuffle(src.choices.map((_, i) => i));
+    return { id: 'bankq_' + key + '_' + idx, q: src.q, choices: orderC.map(i => src.choices[i]), ans: orderC.indexOf(src.ans), exp: src.exp, level: src.level || '' };
   });
-  bankQuizSet[key] = { indices: picked, items };
+  bankQuizSet[key] = { indices: picked, items, levelKey: info.key, levelLabel: info.label, sameCount: same.length, total: pool.length };
   return bankQuizSet[key];
 }
 function renderBankQuiz() {
@@ -5981,7 +6111,17 @@ function renderBankQuiz() {
   if (!el) return;
   el.innerHTML = '';
   const lk = bankLangKey();
-  const set = bankQuizSet[lk] || newBankQuizSet(lk);
+  const levelInfo = bankQuizLevelInfo(lk);
+  let set = bankQuizSet[lk];
+  if (!set || set.levelKey !== levelInfo.key) set = newBankQuizSet(lk);
+  const infoEl = document.getElementById('bankQuizLevelInfo');
+  if (infoEl) {
+    const take = Math.min(5, set.total);
+    if (!set.levelLabel) infoEl.textContent = `비교 문제 ${set.total}문제 풀에서 ${take}문제를 뽑아요 · 직전 회차 중복 최소화`;
+    else if (set.sameCount >= 5) infoEl.textContent = `현재 레벨(${set.levelLabel}) 비교 문제 ${set.sameCount}개 풀에서 ${take}문제 출제 · 전체 ${set.total}문제 중 같은 레벨 우선`;
+    else if (set.sameCount > 0) infoEl.textContent = `현재 레벨(${set.levelLabel}) 비교 문제 ${set.sameCount}개가 부족해 다른 레벨 ${take - set.sameCount}문제로 보완해 출제해요 · 전체 ${set.total}문제`;
+    else infoEl.textContent = `현재 레벨(${set.levelLabel}) 전용 비교 문제가 아직 없어 전체 ${set.total}문제 풀에서 출제해요`;
+  }
   const questions = set.items;
   let bankCorrect = 0;
   questions.forEach((q, qi) => {
@@ -6085,7 +6225,7 @@ function renderRecord() {
       const row = document.createElement('div'); row.className = 'review-item';
       const left = document.createElement('div'); left.style.minWidth = '0';
       const t = document.createElement('div'); t.style.cssText = 'font-size:16px;font-weight:700;line-height:1.65;';
-      const badge = document.createElement('span'); badge.className = 'fav-badge'; badge.style.cssText = 'margin:0 6px 0 0;'; badge.textContent = '문법';
+      const badge = document.createElement('span'); badge.className = 'fav-badge'; badge.style.cssText = 'margin:0 6px 0 0;'; badge.textContent = (f.type === 'vocab' || f.type === 'word') ? '단어' : '문법';
       t.appendChild(badge); t.appendChild(document.createTextNode(f.title));
       const sub = document.createElement('div'); sub.style.cssText = 'font-size:14.5px;color:var(--ink-muted);line-height:1.65;'; sub.textContent = f.sub || '';
       left.appendChild(t); left.appendChild(sub); row.appendChild(left);
@@ -8148,12 +8288,19 @@ function dynNorm(x) { return String(x == null ? '' : x).trim().toLowerCase(); }
 function dynWordPool(lang) {
   const out = []; const seen = new Set();
   const days = (DATA[lang] && DATA[lang].days) || {};
+  /* #970 4번: 같은 레벨·품사·범주 오답을 고를 수 있게 단어 메타데이터(level/pos/cat)를 보존한다. */
+  const dayLevel = { enz: 'A2', eni: 'A2', en: 'B1', enm: 'B2', ena: 'C1', n5: 'N5', n4: 'N4', n3: 'N3', n2: 'N2', jp: 'N1' }[lang] || '';
   Object.values(days).forEach(d => {
     (d.words || []).forEach(w => {
       if (!w || !w.w || !w.m) return;
       const k = dynNorm(w.w) + '|' + dynNorm(w.m);
       if (seen.has(k)) return;
-      seen.add(k); out.push(w);
+      seen.add(k);
+      out.push(Object.assign({}, w, {
+        level: w.level || dayLevel,
+        pos: w.pos || '',
+        cat: w.cat || ''
+      }));
     });
   });
   /* fluentia-wordbank-v1: 단어 도감 단어도 동적 퀴즈 풀에 포함(현재 레벨 급수만) */
@@ -8168,7 +8315,7 @@ function dynWordPool(lang) {
         const k = dynNorm(w.w) + '|' + dynNorm(w.m);
         if (seen.has(k)) return;
         seen.add(k);
-        out.push({ id: 'bank_' + bankLang + '_' + i, w: w.w, m: w.m, ex: w.ex || '' });
+        out.push({ id: 'bank_' + bankLang + '_' + i, w: w.w, m: w.m, ex: w.ex || '', level: w.level || '', pos: w.pos || '', cat: w.cat || '' });
       });
     }
   } catch (e) {}
@@ -8225,8 +8372,35 @@ function dynExMeaning(word) {
 function dynStripExMeaning(ex) {
   return String(ex || '').replace(/\s*[（(][^（()）]*[)）]\s*$/, '').trim();
 }
+/* #970 4번: 오답 보기는 같은 레벨·같은 품사·비슷한 의미 범주를 우선한다. */
+function dynGuessPos(word) {
+  if (!word) return '';
+  if (word.pos) return String(word.pos);
+  const w = String(word.w || '');
+  if (/[ぁ-ん]$/.test(w)) return '동사/형용사';
+  if (/[가-힣]/.test(w)) return /다$/.test(w) ? '동사/형용사' : '명사';
+  return '';
+}
+function dynPosTokens(pos) {
+  return String(pos || '').split(/[\/,·]/).map(s => s.trim()).filter(Boolean);
+}
+function dynSimilarityScore(word, cand) {
+  let score = 0;
+  if (word.level && cand.level && word.level === cand.level) score += 4;
+  const wp = dynPosTokens(dynGuessPos(word)), cp = dynPosTokens(dynGuessPos(cand));
+  if (wp.length && cp.length && wp.some(x => cp.indexOf(x) >= 0)) score += 3;
+  if (word.cat && cand.cat && word.cat === cand.cat) score += 2;
+  if (Math.abs(String(word.m || '').length - String(cand.m || '').length) <= 3) score += 1;
+  return score;
+}
+function dynChoiceOverlaps(a, b) {
+  a = dynNorm(a); b = dynNorm(b);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  return a.length >= 2 && b.length >= 2 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0);
+}
 /* 현재 레벨 단어 풀에서 동적 문제 count개를 만든다. 최근 출제 단어는 뒤로 미루고,
-   오답 보기는 같은 레벨에서 정답과 단어·뜻이 겹치지 않게 고른다. 풀이 부족하면 적게 돌려준다. */
+   오답 보기는 같은 레벨·품사·범주에서 정답과 단어·뜻이 겹치지 않게 고른다. 풀이 부족하면 적게 돌려준다. */
 function dynMakeQuestions(lang, count) {
   const pool = dynWordPool(lang);
   if (pool.length < 4 || count <= 0) return [];
@@ -8247,12 +8421,16 @@ function dynMakeQuestions(lang, count) {
     }
     const answerText = type === 'w2m' ? String(word.m) : String(word.w);
     const distractors = []; const seenChoice = new Set([dynNorm(answerText)]);
-    for (const cand of shuffleArr(pool)) {
+    const ranked = shuffleArr(pool)
+      .map(cand => ({ cand, score: dynSimilarityScore(word, cand) }))
+      .sort((a, b) => b.score - a.score);
+    for (const { cand } of ranked) {
       if (distractors.length >= 3) break;
       if (cand.id === word.id) continue;
       if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) continue;
       const text = type === 'w2m' ? String(cand.m) : String(cand.w);
       if (seenChoice.has(dynNorm(text))) continue;
+      if (dynChoiceOverlaps(text, answerText)) continue;
       seenChoice.add(dynNorm(text)); distractors.push(text);
     }
     if (distractors.length < 3) continue;
@@ -8468,6 +8646,7 @@ function renderQuiz() {
   updateQuizRetryBar();
   renderBankQuiz();
   applyQuizMode();
+  if (typeof updateDayCountSummary === 'function') updateDayCountSummary();
 }
 
 function answerQuiz(qid, origIdx) {
@@ -8501,6 +8680,7 @@ function activeTabName() {
 }
 
 function switchTab(t) {
+  if (typeof hideToast === 'function') hideToast();
   if (t !== 'study') { stopListenAll(); stopAudio(); }
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
   document.getElementById('tab-words').classList.toggle('hidden', t !== 'words');
@@ -8576,6 +8756,18 @@ document.getElementById('wordFilterAll').onclick = () => {
 document.getElementById('wordFilterReview').onclick = () => {
   if (wordFilter === 'detail') return;
   wordFilter = 'detail'; renderWord();
+};
+document.getElementById('wordFavBtn').onclick = () => {
+  const list = getWordList();
+  if (!list.length) return;
+  const w = list[wordIdx];
+  const on = toggleFav(wordFavItem(w));
+  const btn = document.getElementById('wordFavBtn');
+  if (btn) {
+    btn.textContent = on ? '⭐ 즐겨찾기' : '☆ 즐겨찾기';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('on', on);
+  }
 };
 
 document.getElementById('listenAllBtn').onclick = toggleListenAll;
@@ -8939,6 +9131,11 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   }
   openBtn.addEventListener('click', open);
   if (closeBtn) closeBtn.addEventListener('click', close);
+  var favsBtn = document.getElementById('settingsFavsBtn');
+  if (favsBtn) favsBtn.addEventListener('click', function () {
+    close();
+    if (typeof switchTab === 'function') switchTab('record');
+  });
   overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close();
@@ -9093,8 +9290,9 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   function updateGoalStatus() {
     var el = document.getElementById('goalStatus');
     if (!el) return;
-    var count = getTodayCount(), goal = getGoal(), streak = getStreak();
-    el.textContent = '오늘 ' + count + ' / ' + goal + '문장' + (count >= goal ? ' · 목표 달성 🎉' : '') + ' · 연속 학습 ' + streak + '일';
+    var count = getTodayCount(), goal = getGoal();
+    // #970 7번: 연속 학습일 '표시'만 숨긴다. lang_day_* 기록은 그대로 남아 있고 getStreak()도 유지한다.
+    el.textContent = '오늘 ' + count + ' / ' + goal + '문장' + (count >= goal ? ' · 목표 달성 🎉' : '');
   }
   function applyAll() {
     markBtns('data-audio-rate', getRate());
@@ -9803,10 +10001,11 @@ function gdNorm(x){ return gdPlain(x).toLowerCase().replace(/\((?:n[1-5]|초급|
 function gdEsc(x){ return gdPlain(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function gdLang(){ if(TH) return 'th'; return (typeof curLang!=='undefined' && curLang==='jp') ? 'jp' : 'en'; }
 function gdItems(){
-  var map={}, out=[];
+  var map={}, out=[], raw=0;
   function add(title,desc,detail,level,src){
     title=gdPlain(title).trim(); if(!title) return;
     var key=gdNorm(title); if(!key) return;
+    raw++;
     if(map[key]){
       var e=map[key];
       if(level && e.levels.indexOf(level)<0) e.levels.push(level);
@@ -9860,6 +10059,7 @@ function gdItems(){
     return a.sortKey.localeCompare(b.sortKey, lang==='jp'?'ja':(lang==='th'?'ko':'en'));
   });
   window.__gdCount = out.length;
+  window.__gdRawCount = raw;
   return out;
 }
 function gdGroup(it,lang){
@@ -9927,8 +10127,9 @@ window.renderGrammarDict = function(q){
     return gdNorm([it.title,it.desc,it.levels.join(' '),it.levels.map(function(l){return {'A1':'왕초보','A2':'입문','B1':'초급','B2':'중급','C1':'고급'}[l]||l;}).join(' ')].concat(it.detail||[]).join(' ')).indexOf(nq)>=0;
   });
   var sum=document.getElementById('indexSummary');
-  if(sum) sum.textContent = TH ? ('พจนานุกรมไวยากรณ์ '+shown.length+' / '+items.length+' รายการ')
-    : ('문법 사전 '+shown.length+'개 / 전체 '+items.length+'개'+(lang==='en'?' · 알파벳순':(lang==='jp'?' · 가나순':'')));
+  var rawCount=(window.__gdRawCount||items.length);
+  if(sum) sum.textContent = TH ? ('พจนานุกรมไวยากรณ์ ตัวกรองปัจจุบัน '+shown.length+' / ทั้งหมด '+rawCount+' รายการ · รวมรายการซ้ำแล้ว '+items.length+' รายการ')
+    : ('현재 필터 '+shown.length+' / 전체 '+rawCount+'개 · 같은 문법 중복 통합 후 '+items.length+'개'+(lang==='en'?' · 알파벳순':(lang==='jp'?' · 가나순':'')));
   if(!shown.length){
     var empty=document.createElement('div'); empty.className='empty-box';
     empty.textContent = TH?'ไม่พบไวยากรณ์ที่ค้นหา':'찾는 문법이 없어요';

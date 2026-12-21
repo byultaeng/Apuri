@@ -343,7 +343,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .kr-mode .quiz-mode-btn:focus-visible { box-shadow: 0 0 0 2px var(--kr-soft); }
   .bank-quiz-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--ink-muted); }
   .toast-msg {
-    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); bottom: auto; transform: translateX(-50%);
     max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px;
     background: var(--ink); color: var(--bg); font-size: 13.5px; font-weight: 700;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); z-index: 10000;
@@ -351,6 +351,11 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .toast-msg.show { opacity: 1; }
+  /* #970 5번: 복습 단어 배지 */
+  .word-review-badge {
+    display: inline-block; margin-right: 4px; padding: 1px 6px; border-radius: 999px;
+    background: var(--warn-soft); color: var(--warn); font-size: 10.5px; font-weight: 800; vertical-align: 1px;
+  }
 
   /* 📑 전체목록 (목차 · 즉시 설명) */
   .idx-tools { margin-bottom: 10px; }
@@ -663,7 +668,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
   <!-- TAB 1: DAILY 10 WORDS -->
   <section id="tab-words" class="hidden">
     <div class="filter-row" id="wordFilterRow">
-      <button class="filter-btn active" id="wordFilterAll">ทั้งหมด (10)</button>
+      <button class="filter-btn active" id="wordFilterAll">วันนี้ 10 คำ</button>
       <button class="filter-btn" id="wordFilterReview">รายละเอียด</button>
     </div>
     <div class="empty-box hidden" id="wordEmpty">
@@ -676,6 +681,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
     <div class="card" id="wordCard">
       <div class="card-meta">
         <span class="tag" id="wordDayTag">01 · 1 / 10</span>
+        <span class="word-review-badge hidden" id="wordReviewBadge">ทบทวน</span>
         <span class="tag hidden" id="wordStatus"></span>
       </div>
       <div class="flash-box" id="flashBox">
@@ -1192,11 +1198,26 @@ function getWordList() {
   return getDayWordList();
 }
 
+function getWordCounts() {
+  const days = (DATA[curLang] && DATA[curLang].days) || {};
+  const d = days[curDay] || {};
+  const dayWords = d.words || [];
+  const seen = new Set(dayWords.map(w => w.id));
+  let reviewExtra = 0;
+  Object.entries(days).forEach(([dKey, dVal]) => {
+    if (Number(dKey) === curDay) return;
+    ((dVal && dVal.words) || []).forEach(w => {
+      if (getState(w.id) === 'review' && !seen.has(w.id)) { reviewExtra++; seen.add(w.id); }
+    });
+  });
+  return { today: dayWords.length, review: reviewExtra, total: dayWords.length + reviewExtra };
+}
 function updateWordFilterUI() {
   const allBtn = document.getElementById('wordFilterAll');
   const revBtn = document.getElementById('wordFilterReview');
   if (!allBtn || !revBtn) return;
-  allBtn.textContent = `ทั้งหมด (${getDayWordList().length})`;
+  const wc = getWordCounts();
+  allBtn.textContent = wc.review ? `วันนี้ ${wc.today} คำ + ทบทวน ${wc.review}` : `วันนี้ ${wc.today} คำ`;
   revBtn.textContent = 'รายละเอียด';
   allBtn.classList.toggle('active', wordFilter !== 'detail');
   revBtn.classList.toggle('active', wordFilter === 'detail');
@@ -1297,8 +1318,14 @@ function renderWord() {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'word-list-btn' + (i === wordIdx ? ' active' : '');
-      b.textContent = item.w;
       b.setAttribute('aria-pressed', i === wordIdx ? 'true' : 'false');
+      if (item.fromReview) {
+        const rb = document.createElement('span');
+        rb.className = 'word-review-badge';
+        rb.textContent = 'ทบทวน';
+        b.appendChild(rb);
+      }
+      b.appendChild(document.createTextNode(item.w));
       b.onclick = () => { wordIdx = i; wordFilter = 'detail'; renderWord(); };
       listPane.appendChild(b);
     });
@@ -1306,6 +1333,8 @@ function renderWord() {
   document.getElementById('wordDayTag').textContent = w.fromReview
     ? `🔁 ทบทวน ${dayLabel(curLang, w.originDay)} · ${wordIdx + 1} / ${list.length}`
     : `${dayLabel(curLang, curDay)} · ${wordIdx + 1} / ${list.length}`;
+  const revBadgeEl = document.getElementById('wordReviewBadge');
+  if (revBadgeEl) revBadgeEl.classList.toggle('hidden', !w.fromReview);
   document.getElementById('wordCounter').textContent = `${wordIdx + 1} / ${list.length}`;
   const st = getState(w.id);
   const stEl = document.getElementById('wordStatus');
@@ -1812,12 +1841,13 @@ function dynNorm(x) { return String(x == null ? '' : x).trim().toLowerCase(); }
 function dynWordPool(lang) {
   const out = []; const seen = new Set();
   const days = (DATA[lang] && DATA[lang].days) || {};
+  /* #970 4번: 같은 레벨·비슷한 범주 오답을 고를 수 있게 레벨 태그를 붙여 보존한다. */
   Object.values(days).forEach(d => {
     (d.words || []).forEach(w => {
       if (!w || !w.w || !w.m) return;
       const k = dynNorm(w.w) + '|' + dynNorm(w.m);
       if (seen.has(k)) return;
-      seen.add(k); out.push(w);
+      seen.add(k); out.push(Object.assign({}, w, { level: w.level || lang }));
     });
   });
   /* fluentia-wordbank-v1: 단어 도감 단어도 동적 퀴즈 풀에 포함(현재 레벨 급수만) */
@@ -1889,8 +1919,33 @@ function dynExMeaning(word) {
 function dynStripExMeaning(ex) {
   return String(ex || '').replace(/\s*[（(][^（()）]*[)）]\s*$/, '').trim();
 }
+/* #970 4번: 오답 보기는 같은 레벨·비슷한 형태(품사 추정)·비슷한 뜻 길이를 우선한다. */
+function dynGuessPos(word) {
+  if (!word) return '';
+  if (word.pos) return String(word.pos);
+  const w = String(word.w || '');
+  if (/[가-힣]/.test(w)) return /다$/.test(w) ? '동사/형용사' : '명사';
+  return '';
+}
+function dynPosTokens(pos) {
+  return String(pos || '').split(/[\/,·]/).map(s => s.trim()).filter(Boolean);
+}
+function dynSimilarityScore(word, cand) {
+  let score = 0;
+  if (word.level && cand.level && word.level === cand.level) score += 4;
+  const wp = dynPosTokens(dynGuessPos(word)), cp = dynPosTokens(dynGuessPos(cand));
+  if (wp.length && cp.length && wp.some(x => cp.indexOf(x) >= 0)) score += 3;
+  if (Math.abs(String(word.m || '').length - String(cand.m || '').length) <= 3) score += 1;
+  return score;
+}
+function dynChoiceOverlaps(a, b) {
+  a = dynNorm(a); b = dynNorm(b);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  return a.length >= 2 && b.length >= 2 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0);
+}
 /* 현재 레벨 단어 풀에서 동적 문제 count개를 만든다. 최근 출제 단어는 뒤로 미루고,
-   오답 보기는 같은 레벨에서 정답과 단어·뜻이 겹치지 않게 고른다. 풀이 부족하면 적게 돌려준다. */
+   오답 보기는 같은 레벨·범주에서 정답과 단어·뜻이 겹치지 않게 고른다. 풀이 부족하면 적게 돌려준다. */
 function dynMakeQuestions(lang, count) {
   const pool = dynWordPool(lang);
   if (pool.length < 4 || count <= 0) return [];
@@ -1911,12 +1966,16 @@ function dynMakeQuestions(lang, count) {
     }
     const answerText = type === 'w2m' ? String(word.m) : String(word.w);
     const distractors = []; const seenChoice = new Set([dynNorm(answerText)]);
-    for (const cand of shuffleArr(pool)) {
+    const ranked = shuffleArr(pool)
+      .map(cand => ({ cand, score: dynSimilarityScore(word, cand) }))
+      .sort((a, b) => b.score - a.score);
+    for (const { cand } of ranked) {
       if (distractors.length >= 3) break;
       if (cand.id === word.id) continue;
       if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) continue;
       const text = type === 'w2m' ? String(cand.m) : String(cand.w);
       if (seenChoice.has(dynNorm(text))) continue;
+      if (dynChoiceOverlaps(text, answerText)) continue;
       seenChoice.add(dynNorm(text)); distractors.push(text);
     }
     if (distractors.length < 3) continue;
@@ -2114,7 +2173,12 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   if (appToastTimer) clearTimeout(appToastTimer);
-  appToastTimer = setTimeout(() => { t.classList.remove('show'); }, 1800);
+  appToastTimer = setTimeout(() => { t.classList.remove('show'); appToastTimer = null; }, 2600);
+}
+function hideToast() {
+  if (appToastTimer) { clearTimeout(appToastTimer); appToastTimer = null; }
+  const t = document.getElementById('appToast');
+  if (t) t.classList.remove('show');
 }
 function bankLangKey() { return 'th'; }
 function bankShuffle(arr) {
@@ -2230,6 +2294,7 @@ function activeTabName() {
 }
 
 function switchTab(t) {
+  if (typeof hideToast === 'function') hideToast();
   if (t !== 'study') { stopListenAll(); stopAudio(); }
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
   document.getElementById('tab-words').classList.toggle('hidden', t !== 'words');
@@ -2727,8 +2792,9 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   function updateGoalStatus() {
     var el = document.getElementById('goalStatus');
     if (!el) return;
-    var count = getTodayCount(), goal = getGoal(), streak = getStreak();
-    el.textContent = 'วันนี้ ' + count + ' / ' + goal + ' ประโยค' + (count >= goal ? ' · ถึงเป้าหมายแล้ว 🎉' : '') + ' · เรียนต่อเนื่อง ' + streak + ' วัน';
+    var count = getTodayCount(), goal = getGoal();
+    // #970 7번: 연속 학습일 '표시'만 숨긴다. lang_day_* 기록은 그대로 남아 있고 getStreak()도 유지한다.
+    el.textContent = 'วันนี้ ' + count + ' / ' + goal + ' ประโยค' + (count >= goal ? ' · ถึงเป้าหมายแล้ว 🎉' : '');
   }
   function applyAll() {
     markBtns('data-audio-rate', getRate());
@@ -3417,10 +3483,11 @@ function gdNorm(x){ return gdPlain(x).toLowerCase().replace(/\((?:n[1-5]|초급|
 function gdEsc(x){ return gdPlain(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function gdLang(){ if(TH) return 'th'; return (typeof curLang!=='undefined' && curLang==='jp') ? 'jp' : 'en'; }
 function gdItems(){
-  var map={}, out=[];
+  var map={}, out=[], raw=0;
   function add(title,desc,detail,level,src){
     title=gdPlain(title).trim(); if(!title) return;
     var key=gdNorm(title); if(!key) return;
+    raw++;
     if(map[key]){
       var e=map[key];
       if(level && e.levels.indexOf(level)<0) e.levels.push(level);
@@ -3474,6 +3541,7 @@ function gdItems(){
     return a.sortKey.localeCompare(b.sortKey, lang==='jp'?'ja':(lang==='th'?'ko':'en'));
   });
   window.__gdCount = out.length;
+  window.__gdRawCount = raw;
   return out;
 }
 function gdGroup(it,lang){
@@ -3541,8 +3609,9 @@ window.renderGrammarDict = function(q){
     return gdNorm([it.title,it.desc,it.levels.join(' '),it.levels.map(function(l){return {'A1':'왕초보','A2':'입문','B1':'초급','B2':'중급','C1':'고급'}[l]||l;}).join(' ')].concat(it.detail||[]).join(' ')).indexOf(nq)>=0;
   });
   var sum=document.getElementById('indexSummary');
-  if(sum) sum.textContent = TH ? ('พจนานุกรมไวยากรณ์ '+shown.length+' / '+items.length+' รายการ')
-    : ('문법 사전 '+shown.length+'개 / 전체 '+items.length+'개'+(lang==='en'?' · 알파벳순':(lang==='jp'?' · 가나순':'')));
+  var rawCount=(window.__gdRawCount||items.length);
+  if(sum) sum.textContent = TH ? ('พจนานุกรมไวยากรณ์ ตัวกรองปัจจุบัน '+shown.length+' / ทั้งหมด '+rawCount+' รายการ · รวมรายการซ้ำแล้ว '+items.length+' รายการ')
+    : ('현재 필터 '+shown.length+' / 전체 '+rawCount+'개 · 같은 문법 중복 통합 후 '+items.length+'개'+(lang==='en'?' · 알파벳순':(lang==='jp'?' · 가나순':'')));
   if(!shown.length){
     var empty=document.createElement('div'); empty.className='empty-box';
     empty.textContent = TH?'ไม่พบไวยากรณ์ที่ค้นหา':'찾는 문법이 없어요';
