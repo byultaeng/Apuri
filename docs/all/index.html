@@ -885,7 +885,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v46-1031c0ad2f02';
+const APP_VERSION = 'lang-study-v47-c373d87d237f';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -4784,7 +4784,26 @@ function renderBankQuiz() {
   const head = document.createElement('p'); head.className = 'fav-head';
   head.textContent = '📚 도감 비교 퀴즈 5문제 (Day와 무관 · 헷갈리는 문법 비교)';
   el.appendChild(head);
-  (BANK_QUIZ[bankLangKey()] || []).forEach((q, qi) => {
+  const questions = BANK_QUIZ[bankLangKey()] || [];
+  let bankCorrect = 0;
+  questions.forEach((q, qi) => {
+    const chosen = bankQuizAnswers[curLang + qi];
+    if (typeof chosen === 'number' && chosen === q.ans) bankCorrect++;
+  });
+  const scoreRow = document.createElement('div'); scoreRow.className = 'quiz-head';
+  const score = document.createElement('span'); score.className = 'quiz-score'; score.id = 'bankQuizScore';
+  score.textContent = `맞힌 개수 ${bankCorrect} / ${questions.length}`;
+  const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'btn'; resetBtn.id = 'bankQuizResetBtn';
+  resetBtn.textContent = '🔄 다시 풀기';
+  resetBtn.onclick = () => {
+    Object.keys(bankQuizAnswers).forEach(k => {
+      if (k.indexOf(curLang) === 0 && /^\d+$/.test(k.slice(curLang.length))) delete bankQuizAnswers[k];
+    });
+    renderBankQuiz();
+  };
+  scoreRow.appendChild(score); scoreRow.appendChild(resetBtn);
+  el.appendChild(scoreRow);
+  questions.forEach((q, qi) => {
     const card = document.createElement('div'); card.className = 'card quiz-card';
     const num = document.createElement('div'); num.className = 'quiz-num'; num.textContent = `도감 Q${qi + 1}`;
     const qt = document.createElement('p'); qt.className = 'quiz-q'; qt.textContent = q.q;
