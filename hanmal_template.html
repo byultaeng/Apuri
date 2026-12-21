@@ -326,6 +326,31 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   }
   .quiz-exp.ok { border-left: 3px solid var(--ok); }
   .quiz-exp.bad { border-left: 3px solid var(--bad); }
+  .quiz-mode-switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    background: var(--surface-sub); padding: 4px; border-radius: 14px; margin-bottom: 12px;
+  }
+  .quiz-mode-btn {
+    border: 0; background: transparent; color: var(--ink-muted);
+    min-height: 44px; padding: 6px 8px; border-radius: 10px; min-width: 0;
+    font-family: inherit; font-size: clamp(12.5px, 3.5vw, 14px); font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .quiz-mode-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  .kr-mode .quiz-mode-btn.active { color: var(--kr); }
+  .quiz-mode-btn:active { opacity: 0.75; }
+  .quiz-mode-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+  .kr-mode .quiz-mode-btn:focus-visible { box-shadow: 0 0 0 2px var(--kr-soft); }
+  .bank-quiz-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--ink-muted); }
+  .toast-msg {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px;
+    background: var(--ink); color: var(--bg); font-size: 13.5px; font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); z-index: 10000;
+    opacity: 0; transition: opacity 0.18s ease; pointer-events: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast-msg.show { opacity: 1; }
 
   /* 📑 전체목록 (목차 · 즉시 설명) */
   .idx-tools { margin-bottom: 10px; }
@@ -616,17 +641,31 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     </div>
   </section>
 
-  <!-- TAB 3: DAILY QUIZ (8 per day) -->
+  <!-- TAB 3: DAILY QUIZ (8 per day) + COMPARE QUIZ -->
   <section id="tab-quiz" class="hidden">
-    <div class="quiz-banner">
-      <p class="qb-title">🧩 แบบทดสอบประจำวัน</p>
-      <p class="qb-sub">ไวยากรณ์ · คำที่สับสน · โครงสร้างประโยค · บทที่เลือกมี 8 ข้อ สุ่มลำดับใหม่ได้ทุกเมื่อ</p>
+    <div class="quiz-mode-switch" id="quizModeSwitch" role="tablist" aria-label="ประเภทแบบทดสอบ">
+      <button type="button" class="quiz-mode-btn active" data-qmode="daily" role="tab" aria-selected="true">📝 แบบทดสอบประจำวัน</button>
+      <button type="button" class="quiz-mode-btn" data-qmode="compare" role="tab" aria-selected="false">🔍 แบบทดสอบเปรียบเทียบ</button>
     </div>
-    <div class="quiz-head">
-      <span class="quiz-score" id="quizScore">ตอบถูก 0 / 8</span>
-      <button class="btn" id="quizResetBtn">🔄 ชุดใหม่ (เริ่มใหม่)</button>
+    <div id="quizDailyWrap">
+      <div class="quiz-banner">
+        <p class="qb-title">🧩 แบบทดสอบประจำวัน</p>
+        <p class="qb-sub">ไวยากรณ์ · คำที่สับสน · โครงสร้างประโยค · บทที่เลือกมี 8 ข้อ สุ่มลำดับใหม่ได้ทุกเมื่อ</p>
+      </div>
+      <div class="quiz-head">
+        <span class="quiz-score" id="quizScore">ตอบถูก 0 / 8</span>
+        <button class="btn" id="quizResetBtn">🔄 ชุดใหม่ (เริ่มใหม่)</button>
+      </div>
+      <div id="quizList"></div>
     </div>
-    <div id="quizList"></div>
+    <div id="bankQuizWrap" class="hidden">
+      <p class="bank-quiz-title">📚 คำถามเปรียบเทียบ 5 ข้อ (ไม่ขึ้นกับวันที่ · คำและไวยากรณ์ที่สับสน)</p>
+      <div class="quiz-head">
+        <span class="quiz-score" id="bankQuizScore">ตอบถูก 0 / 5</span>
+        <button type="button" class="btn" id="bankQuizResetBtn">🔄 ชุดใหม่ (เริ่มใหม่)</button>
+      </div>
+      <div id="bankQuizCards"></div>
+    </div>
   </section>
 
   <!-- TAB 4: REVIEW -->
@@ -1696,6 +1735,8 @@ function renderQuiz() {
     listEl.appendChild(card);
   });
   document.getElementById('quizScore').textContent = `ตอบถูก ${correct} / ${st.ids.length}`;
+  renderBankQuiz();
+  applyQuizMode();
 }
 
 function answerQuiz(qid, origIdx) {
@@ -1705,6 +1746,137 @@ function answerQuiz(qid, origIdx) {
   saveQuizState(st);
   renderQuiz();
 }
+
+/* ---- แบบทดสอบเปรียบเทียบ (도감 비교 퀴즈): 20문제 중 직전 5문제 제외 랜덤 5문제 + 보기 셔플 ---- */
+const BANK_QUIZ = {
+  th: [
+    { q: "«저는 김치를 ___» (ฉันชอบกิมจิ)", choices: ["좋아요", "좋아해요", "좋아요해요", "좋아예요"], ans: 1, exp: "«좋아하다» แปลว่า ชอบ และใช้กับกรรม «김치를 좋아해요» ส่วน «좋다» แปลว่า ดี หรือรู้สึกชอบ เช่น «김치가 좋아요»" },
+    { q: "«두 사람 생각이 ___» (ความคิดของสองคนต่างกัน)", choices: ["틀려요", "맞아요", "달라요", "같아요"], ans: 2, exp: "«다르다» แปลว่า ต่างกัน ส่วน «틀리다» แปลว่า ผิดหรือไม่ถูกต้อง" },
+    { q: "«오늘 날씨가 너무 ___» (วันนี้อากาศร้อนมาก)", choices: ["더워요", "뜨거워요", "차가워요", "추워요"], ans: 0, exp: "อากาศร้อนหรือรู้สึกร้อนใช้ «덥다 → 더워요» ส่วน «뜨겁다» ใช้กับของที่ร้อนเมื่อสัมผัส เช่น ซุปร้อน" },
+    { q: "«이 물은 너무 ___» (น้ำนี้เย็นมาก)", choices: ["추워요", "더워요", "뜨거워요", "차가워요"], ans: 3, exp: "ของที่เย็นเมื่อสัมผัสใช้ «차갑다 → 차가워요» ส่วน «춥다» ใช้กับอากาศหนาวหรือคนรู้สึกหนาว" },
+    { q: "«버스가 ___» (รถเมล์มาช้ากว่าเวลา)", choices: ["느려요", "빨라요", "늦어요", "일찍 와요"], ans: 2, exp: "มาช้าหรือสายใช้ «늦다 → 늦어요» ส่วน «느리다» แปลว่า ช้าในด้านความเร็ว" },
+    { q: "«친구한테 돈을 ___» (ยืมเงินจากเพื่อน)", choices: ["빌렸어요", "빌려줬어요", "샀어요", "팔았어요"], ans: 0, exp: "«빌리다» แปลว่า ยืมจากคนอื่น ส่วน «빌려주다» แปลว่า ให้คนอื่นยืม" },
+    { q: "«밖에 있어요. 집에 우산을 ___» (อยู่ข้างนอก จะเอาร่มกลับบ้าน)", choices: ["가져올게요", "가져갈게요", "데려올게요", "데려갈게요"], ans: 1, exp: "เอาสิ่งของจากที่ที่อยู่ตอนนี้ไปที่อื่นใช้ «가져가다» ส่วน «가져오다» คือเอามายังที่ที่ผู้พูดอยู่ และ «데려가다/데려오다» ใช้กับคนหรือสัตว์" },
+    { q: "«모자를 ___» (สวมหมวก)", choices: ["입어요", "신어요", "타요", "써요"], ans: 3, exp: "หมวกและแว่นใช้ «쓰다» เสื้อผ้าใช้ «입다» ส่วนรองเท้าใช้ «신다»" },
+    { q: "«오늘은 금요일이에요. 모레는 무슨 요일이에요?»", choices: ["토요일이에요", "일요일이에요", "월요일이에요", "목요일이에요"], ans: 1, exp: "«내일» คือพรุ่งนี้ ส่วน «모레» คือมะรืนนี้ (อีกสองวัน) วันศุกร์บวกสองวันจึงเป็นวันอาทิตย์" },
+    { q: "«친구가 아직 안 ___» (เพื่อนยังไม่มา)", choices: ["왔어요", "와요", "올 거예요", "오고 싶어요"], ans: 0, exp: "«아직 안 왔어요» แปลว่า ยังไม่มา ส่วน «벌써 왔어요» แปลว่า มาแล้ว (เร็วกว่าที่คิด)" },
+    { q: "«커피 한 잔 ___ 마실래요?» (ดื่มกาแฟอีกแก้วไหม)", choices: ["또", "다시", "자주", "더"], ans: 3, exp: "เพิ่มปริมาณอีกใช้ «한 잔 더» ส่วน «또» แปลว่า อีกครั้ง เช่น «또 오세요» (มาอีกนะ)" },
+    { q: "«문 ___ 열어 주세요.» (ช่วยเปิดประตูให้หน่อย — พูดขออย่างนุ่มนวล ไม่ได้หมายถึงเปิดแค่นิดเดียว)", choices: ["조금", "많이", "좀", "빨리"], ans: 2, exp: "«좀» ในประโยคขอร้องช่วยทำให้ฟังนุ่มนวลขึ้น ส่วน «조금» เน้นปริมาณเล็กน้อย เช่น เปิดประตูแค่นิดเดียว" },
+    { q: "«문이 ___ 있어요.» (ประตูเปิดอยู่ — เป็นสภาพตอนนี้)", choices: ["열려", "열고", "열어서", "열면"], ans: 0, exp: "สภาพที่เปิดอยู่ใช้ «열려 있어요» ส่วน «열고 있어요» แปลว่า กำลังเปิดประตูอยู่ (มีคนกำลังทำ)" },
+    { q: "«제가 커피를 사 ___?» (ให้ฉันซื้อกาแฟให้ไหม — เสนอตัวทำให้)", choices: ["줄래요", "줄까요", "주고 싶어요", "줬어요"], ans: 1, exp: "เสนอตัวทำสิ่งหนึ่งให้อีกฝ่ายใช้ «-(으)ㄹ까요?» เช่น «제가 사 줄까요?» ส่วน «-(으)ㄹ래요?» มักถามว่าอีกฝ่ายอยากทำหรือจะทำไหม" },
+    { q: "«배가 고픈데, 뭐 먹을까요?» — คำว่า «-는데» ในประโยคนี้ทำหน้าที่ใด?", choices: ["บอกว่าแม้หิวก็จะไม่กิน", "บอกอดีต", "สั่งให้กิน", "บอกเหตุผลและเกริ่นก่อนถาม"], ans: 3, exp: "«-는데» ใช้เกริ่นสถานการณ์ก่อนถามหรือขอความเห็น ส่วน «-지만» เน้นความขัดแย้ง เช่น «배고프지만 참을게요» (หิวแต่จะอดทน)" },
+    { q: "«학생들에게 연필을 한 자루___ 줬어요.» (ให้นักเรียนคนละหนึ่งแท่ง)", choices: ["마다", "부터", "씩", "까지"], ans: 2, exp: "แบ่งให้คนละจำนวนเท่ากันใช้ «-씩» เช่น «한 자루씩» ส่วน «-마다» แปลว่า ทุก ๆ เช่น «날마다» (ทุกวัน)" },
+    { q: "«세 ___ 동안 공부했어요.» (เรียนเป็นเวลาสามชั่วโมง)", choices: ["시", "시간", "분", "일"], ans: 1, exp: "ระยะเวลาใช้ «시간» เช่น «세 시간» คือสามชั่วโมง ส่วน «세 시» คือเวลาสามโมง" },
+    { q: "«선생님___ 여쭤봤어요.» (ถามคุณครู — พูดอย่างยกย่อง)", choices: ["께", "한테", "에서", "으로"], ans: 0, exp: "ผู้รับที่เป็นผู้ใหญ่หรือควรยกย่องใช้ «께» เช่น «선생님께» ส่วน «한테» ใช้ทั่วไปกับเพื่อนหรือคนใกล้ตัว" },
+    { q: "(พูดกับลูกค้า) «___ 회사는 내일 쉬어요.» — เลือกคำที่ถ่อมตัวเมื่อพูดถึงบริษัทของตัวเอง", choices: ["우리", "너희", "저희", "그들"], ans: 2, exp: "เมื่อพูดกับคนนอกและต้องการถ่อมตัวเรื่องกลุ่มของตัวเองใช้ «저희» เช่น «저희 회사» ส่วน «우리» ใช้ทั่วไปในกลุ่มเดียวกัน" },
+    { q: "«지갑을 잃어버렸어요. ___?» (ทำกระเป๋าสตางค์หาย ทำยังไงดี)", choices: ["어떻게요", "어디예요", "언제예요", "어떡해요"], ans: 3, exp: "เมื่อเจอปัญหาและพูดว่า ทำยังไงดี ใช้ «어떡해요?» ส่วน «어떻게» แปลว่า อย่างไร ใช้ถามวิธี เช่น «어떻게 가요?» (ไปอย่างไร)" }
+  ]
+};
+const bankQuizAnswers = {};
+const bankQuizSet = {};
+let appToastTimer = null;
+function showToast(msg) {
+  let t = document.getElementById('appToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'appToast';
+    t.className = 'toast-msg';
+    t.setAttribute('role', 'status');
+    t.setAttribute('aria-live', 'polite');
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  if (appToastTimer) clearTimeout(appToastTimer);
+  appToastTimer = setTimeout(() => { t.classList.remove('show'); }, 1800);
+}
+function bankLangKey() { return 'th'; }
+function bankShuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+function newBankQuizSet(lk) {
+  const key = lk || bankLangKey();
+  const pool = BANK_QUIZ[key] || [];
+  const prev = (bankQuizSet[key] && bankQuizSet[key].indices) || [];
+  const prevSet = new Set(prev);
+  let candidates = pool.map((_, i) => i).filter(i => !prevSet.has(i));
+  if (candidates.length < Math.min(5, pool.length)) candidates = pool.map((_, i) => i);
+  const picked = bankShuffle(candidates).slice(0, Math.min(5, pool.length));
+  const items = picked.map(idx => {
+    const src = pool[idx];
+    const order = bankShuffle(src.choices.map((_, i) => i));
+    return { q: src.q, choices: order.map(i => src.choices[i]), ans: order.indexOf(src.ans), exp: src.exp };
+  });
+  bankQuizSet[key] = { indices: picked, items };
+  return bankQuizSet[key];
+}
+function renderBankQuiz() {
+  const el = document.getElementById('bankQuizCards');
+  if (!el) return;
+  el.innerHTML = '';
+  const lk = bankLangKey();
+  const set = bankQuizSet[lk] || newBankQuizSet(lk);
+  const questions = set.items;
+  let bankCorrect = 0;
+  questions.forEach((q, qi) => {
+    const chosen = bankQuizAnswers[curLang + qi];
+    if (typeof chosen === 'number' && chosen === q.ans) bankCorrect++;
+  });
+  const score = document.getElementById('bankQuizScore');
+  if (score) score.textContent = `ตอบถูก ${bankCorrect} / ${questions.length}`;
+  questions.forEach((q, qi) => {
+    const card = document.createElement('div'); card.className = 'card quiz-card';
+    const num = document.createElement('div'); num.className = 'quiz-num'; num.textContent = `เปรียบเทียบ Q${qi + 1}`;
+    const qt = document.createElement('p'); qt.className = 'quiz-q'; qt.textContent = q.q;
+    card.appendChild(num); card.appendChild(qt);
+    const wrap = document.createElement('div'); wrap.className = 'quiz-choices';
+    const chosen = bankQuizAnswers[curLang + qi];
+    q.choices.forEach((c, ci) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-choice'; b.textContent = c;
+      if (typeof chosen === 'number') {
+        b.disabled = true;
+        if (ci === q.ans) b.classList.add('correct');
+        else if (ci === chosen) b.classList.add('wrong');
+      } else {
+        b.onclick = () => { bankQuizAnswers[curLang + qi] = ci; renderBankQuiz(); };
+      }
+      wrap.appendChild(b);
+    });
+    card.appendChild(wrap);
+    if (typeof chosen === 'number') {
+      const exp = document.createElement('p');
+      exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
+      exp.textContent = (chosen === q.ans ? '⭕ ถูกต้อง! ' : `❌ ผิด · คำตอบที่ถูก: ${q.choices[q.ans]} — `) + q.exp;
+      card.appendChild(exp);
+    }
+    el.appendChild(card);
+  });
+}
+let quizMode = 'daily';
+function applyQuizMode() {
+  const daily = document.getElementById('quizDailyWrap');
+  const bank = document.getElementById('bankQuizWrap');
+  if (daily) daily.classList.toggle('hidden', quizMode !== 'daily');
+  if (bank) bank.classList.toggle('hidden', quizMode !== 'compare');
+  document.querySelectorAll('#quizModeSwitch .quiz-mode-btn').forEach(b => {
+    const on = b.dataset.qmode === quizMode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function setQuizMode(m) {
+  quizMode = m === 'compare' ? 'compare' : 'daily';
+  if (quizMode === 'compare') renderBankQuiz(); else renderQuiz();
+  applyQuizMode();
+}
+document.querySelectorAll('#quizModeSwitch .quiz-mode-btn').forEach(b => {
+  b.onclick = () => setQuizMode(b.dataset.qmode);
+});
 
 function activeTabName() {
   if (!document.getElementById('tab-words').classList.contains('hidden')) return 'words';
@@ -1844,6 +2016,14 @@ document.getElementById('nextSentBtn').onclick = () => {
 };
 
 document.getElementById('quizResetBtn').onclick = () => { newQuizSet(); renderQuiz(); };
+document.getElementById('bankQuizResetBtn').onclick = () => {
+  Object.keys(bankQuizAnswers).forEach(k => {
+    if (k.indexOf(curLang) === 0 && /^\d+$/.test(k.slice(curLang.length))) delete bankQuizAnswers[k];
+  });
+  newBankQuizSet(bankLangKey());
+  renderBankQuiz();
+  showToast('🔄 โหลดคำถามเปรียบเทียบชุดใหม่ 5 ข้อแล้ว');
+};
 
 document.querySelectorAll('#indexFilterRow .filter-btn').forEach(btn => {
   btn.onclick = () => {

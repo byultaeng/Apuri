@@ -877,7 +877,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
       <p class="fav-head">📚 도감 비교 퀴즈 5문제 (Day와 무관 · 헷갈리는 문법 비교)</p>
       <div class="quiz-head">
         <span class="quiz-score" id="bankQuizScore">맞힌 개수 0 / 5</span>
-        <button type="button" class="btn" id="bankQuizResetBtn">🔄 다시 풀기</button>
+        <button type="button" class="btn" id="bankQuizResetBtn">🔄 새 문제 (초기화)</button>
       </div>
       <div id="bankQuizCards"></div>
     </div>
@@ -931,7 +931,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v48-ddf27d999e5d';
+const APP_VERSION = 'lang-study-v49-047500e65337';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -4810,21 +4810,52 @@ function makePager(page, pages, onGo) {
 }
 const BANK_QUIZ = {
   en: [
-    { q: '“I have lived here since 2020.”와 뜻이 같은 것은?', choices: ['2020년부터 지금까지 살고 있다', '2020년에 살다가 이사했다', '2020년에 살 예정이다'], ans: 0, exp: 'have lived + since는 과거에 시작해 지금까지 이어지는 현재완료입니다.' },
-    { q: '“You must not smoke here.”와 “You don’t have to smoke here.”의 차이는?', choices: ['둘 다 금지', '앞은 금지, 뒤는 의무 없음', '앞은 의무 없음, 뒤는 금지'], ans: 1, exp: 'must not은 금지, don’t have to는 안 해도 된다는 뜻입니다.' },
-    { q: '“If I were rich, I would travel.”가 나타내는 것은?', choices: ['실제로 부자라 여행한다', '과거에 여행했다', '지금 부자가 아니라는 가정'], ans: 2, exp: 'If + were, would는 현재 사실과 반대되는 가정입니다.' },
-    { q: '“I stopped to smoke.”와 “I stopped smoking.”의 차이는?', choices: ['앞은 피우려고 멈춤, 뒤는 담배를 끊음', '둘 다 담배를 끊음', '앞은 담배를 끊음, 뒤는 피우려고 멈춤'], ans: 0, exp: 'stop to 동사는 목적, stop -ing는 하던 일을 중단한다는 뜻입니다.' },
-    { q: '“The report was written by Kim.”에서 주어 The report의 역할은?', choices: ['쓰는 사람', '쓰인 대상', '쓰는 도구'], ans: 1, exp: '수동태에서는 주어가 동작을 받는 대상입니다.' }
+    { q: "자연스러운 문장은?", choices: ["We have a meeting at 3 on Monday in June.", "We have a meeting in 3 at Monday on June.", "We have a meeting on 3 in Monday at June."], ans: 0, exp: "시각 앞에는 at, 요일 앞에는 on, 월 앞에는 in을 씁니다." },
+    { q: "\"Do you have ___ questions? I have ___ questions.\"에 맞는 조합은?", choices: ["any / some", "some / any", "any / any"], ans: 0, exp: "일반적인 의문문에는 any, 긍정문에는 some을 씁니다." },
+    { q: "\"How ___ people are coming? How ___ time do we have?\"에 맞는 조합은?", choices: ["many / much", "much / many", "many / many"], ans: 0, exp: "셀 수 있는 people 앞에는 many, 셀 수 없는 time 앞에는 much를 씁니다." },
+    { q: "자연스러운 문장은?", choices: ["I take the bus every day. Yesterday I took the bus, too.", "I take the bus every day. Yesterday I take the bus, too.", "I took the bus every day. Yesterday I take the bus, too."], ans: 0, exp: "every day는 현재형 take, yesterday는 과거형 took와 함께 씁니다." },
+    { q: "“You must not smoke here.”와 “You don’t have to smoke here.”의 차이는?", choices: ["둘 다 금지", "앞은 금지, 뒤는 의무 없음", "앞은 의무 없음, 뒤는 금지"], ans: 1, exp: "must not은 금지, don't have to는 안 해도 된다는 뜻입니다." },
+    { q: "\"Can you open the window?\"와 \"Could you open the window?\"의 차이는?", choices: ["둘 다 요청이고 could가 더 정중하다", "could는 과거의 능력만 뜻한다", "can만 요청에 쓸 수 있다"], ans: 0, exp: "요청할 때 could를 쓰면 can보다 부드럽고 정중하게 들립니다." },
+    { q: "\"I'm going to visit my parents this weekend.\"와 \"I'll carry that bag for you.\"의 차이는?", choices: ["앞은 미리 정한 계획, 뒤는 지금 막 정한 결정", "앞은 지금 막 정한 결정, 뒤는 미리 정한 계획", "둘 다 과거의 계획"], ans: 0, exp: "be going to는 이미 정한 계획, will은 말하는 순간 정한 결정에 자주 씁니다." },
+    { q: "\"This bag is cheaper than that one.\"과 \"This bag is the cheapest of the three.\"의 차이는?", choices: ["앞은 둘 비교, 뒤는 셋 이상 중 가장 저렴함", "앞은 셋 이상 비교, 뒤는 둘 비교", "둘 다 가장 저렴하다는 뜻"], ans: 0, exp: "cheaper than은 둘을 비교하고, the cheapest는 여럿 중 가장 저렴하다는 뜻입니다." },
+    { q: "“I have lived here since 2020.”와 뜻이 같은 것은?", choices: ["2020년부터 지금까지 살고 있다", "2020년에 살다가 이사했다", "2020년에 살 예정이다"], ans: 0, exp: "have lived + since는 과거에 시작해 지금까지 이어지는 현재완료입니다." },
+    { q: "“I stopped to smoke.”와 “I stopped smoking.”의 차이는?", choices: ["앞은 피우려고 멈춤, 뒤는 담배를 끊음", "둘 다 담배를 끊음", "앞은 담배를 끊음, 뒤는 피우려고 멈춤"], ans: 0, exp: "stop to 동사는 목적, stop -ing는 하던 일을 중단한다는 뜻입니다." },
+    { q: "“The report was written by Kim.”에서 주어 The report의 역할은?", choices: ["쓰는 사람", "쓰인 대상", "쓰는 도구"], ans: 1, exp: "수동태에서는 주어가 동작을 받는 대상입니다." },
+    { q: "\"I used to live alone.\"과 \"I'm used to living alone.\"의 차이는?", choices: ["앞은 과거의 습관, 뒤는 지금 익숙함", "앞은 지금 익숙함, 뒤는 과거의 습관", "둘 다 과거의 습관"], ans: 0, exp: "used to 동사는 과거 습관, be used to -ing는 익숙하다는 뜻입니다." },
+    { q: "“If I were rich, I would travel.”가 나타내는 것은?", choices: ["실제로 부자라 여행한다", "과거에 여행했다", "지금 부자가 아니라는 가정"], ans: 2, exp: "If ~ were, would ~는 현재 사실과 반대되는 가정입니다." },
+    { q: "둘 다 자연스러운 조합은?", choices: ["Although it was raining, we went out. / Despite the rain, we went out.", "Although the rain, we went out. / Despite it was raining, we went out.", "Although it was raining, we went out. / Despite it was raining, we went out."], ans: 0, exp: "although 뒤에는 절, despite 뒤에는 명사가 옵니다." },
+    { q: "\"Unless you hurry, you'll miss the bus.\"와 뜻이 같은 것은?", choices: ["If you don't hurry, you'll miss the bus.", "If you hurry, you'll miss the bus.", "Because you hurried, you'll miss the bus."], ans: 0, exp: "unless는 if not과 같은 뜻입니다." },
+    { q: "\"I wish I had studied harder last year.\"이 나타내는 것은?", choices: ["작년에 더 열심히 공부하지 않은 것을 후회한다", "작년에 열심히 공부해서 기쁘다", "내년에 열심히 공부할 계획이다"], ans: 0, exp: "I wish와 had p.p.를 쓰면 과거 일에 대한 후회를 나타냅니다." },
+    { q: "\"If I had saved money last year, I would be less worried now.\"이 나타내는 것은?", choices: ["작년에 저축하지 않아 지금 걱정이 더 많다", "작년에 저축해서 지금 걱정이 없다", "지금 저축하면 작년에 걱정이 없었을 것이다"], ans: 0, exp: "과거의 가정이 현재 결과로 이어지는 혼합가정법입니다." },
+    { q: "\"Never have I seen such a long line.\"과 뜻이 같은 것은?", choices: ["I have never seen such a long line.", "I often see such a long line.", "I saw a long line yesterday."], ans: 0, exp: "Never가 문장 앞에 오면 have와 주어의 순서가 바뀌는 도치가 일어납니다." },
+    { q: "자연스러운 문장은?", choices: ["I suggest that he take a day off.", "I suggest that he takes a day off yesterday.", "I suggest that he took a day off tomorrow."], ans: 0, exp: "suggest that 뒤에서는 주어와 상관없이 동사원형 take를 씁니다." },
+    { q: "\"Hardly had I sat down when the phone rang.\"과 뜻이 같은 것은?", choices: ["앉자마자 전화가 울렸다", "앉은 지 한참 뒤에 전화가 울렸다", "전화가 울려서 앉지 못했다"], ans: 0, exp: "Hardly had 주어 p.p. when은 하자마자 다른 일이 일어났다는 뜻입니다." }
   ],
   jp: [
-    { q: '「雨が降るかもしれません」と「雨が降るはずです」の違いは？', choices: ['前者は可能性、後者は根拠のある予想', '両方とも確実', '前者は確実、後者は可能性'], ans: 0, exp: 'かもしれません은 가능성, はずです는 근거 있는 예상입니다.' },
-    { q: '「先生に褒められました」は何を表しますか？', choices: ['先生を褒めた', '先生に褒められた（受身）', '先生に褒めさせた'], ans: 1, exp: '〜に〜られました는 수동 표현입니다.' },
-    { q: '「行かなければならない」と「行かなくてもいい」の違いは？', choices: ['両方とも義務', '前者は義務、後者は不要', '前者は不要、後者は義務'], ans: 1, exp: 'なければなりません은 의무, なくてもいいです는 안 해도 된다는 뜻입니다.' },
-    { q: '「忙しいのに、彼は手伝ってくれました」の「のに」は？', choices: ['理由', '逆接（〜にもかかわらず）', '目的'], ans: 1, exp: 'のに는 예상과 반대되는 결과를 잇는 역접입니다.' },
-    { q: '「彼は日本語が話せます」と「彼は日本語を話します」の違いは？', choices: ['前者は能力、後者は行為', '両方とも能力', '前者は行為、後者は能力'], ans: 0, exp: '話せます는 가능형으로 능력을 나타냅니다.' }
+    { q: "明日使う資料は、今日のうちに印刷して（　）ください。(미리 준비해 두세요)", choices: ["しまって", "みて", "おいて", "あって"], ans: 2, exp: "미리 해 두는 준비 → 〜ておく. 〜てしまう는 완료·아쉬움, 〜てみる는 시도예요. 구어에서는 〜とく로 줄여 말하기도 해요." },
+    { q: "部屋の窓が開けて（　）。(누군가 열어 둔 상태예요)", choices: ["います", "あります", "おきます", "しまいます"], ans: 1, exp: "누군가 해 둔 결과 상태가 남아 있음 → 〜てある(開けてあります). 저절로 열린 상태는 開いています예요." },
+    { q: "弟は新しいゲームをし（　）います。(동생이 하고 싶어 해요)", choices: ["たくて", "たがり", "たいで", "たがって"], ans: 3, exp: "남의 욕구는 겉으로 보이는 모습으로 말해 〜たがる를 써요. 〜たい는 주로 자기 자신의 욕구에 써요." },
+    { q: "私は母に早く帰ってきて（　）。(어머니가 돌아와 주길 바라요)", choices: ["ほしいです", "たいです", "たがります", "あります"], ans: 0, exp: "남이 해 주길 바랄 때 → 〜てほしい. 내가 하고 싶은 건 〜たい, 물건이 갖고 싶은 건 명사+がほしい예요." },
+    { q: "財布には千円（　）ありません。(천 엔밖에 없어요 — 부족한 느낌)", choices: ["だけ", "ばかり", "しか", "ほど"], ans: 2, exp: "부족하다는 느낌으로 \"~밖에 없다\" → 〜しか〜ない. だけ는 \"~뿐\"이라는 중립적 한정이라 뒤에 긍정문이 와요(千円だけあります)." },
+    { q: "「文句ばかり言っている」の「ばかり」が 주는 느낌은?", choices: ["딱 그것뿐이라는 중립적인 한정", "그것만 반복해서 불만스럽다는 느낌", "아마 그럴 것이라는 추측", "방금 끝났다는 느낌"], ans: 1, exp: "〜ばかり는 \"그것만 계속\"이라는 부정적·과한 느낌이 있어요. 文句だけ言っている는 중립적으로 \"불평만 말한다\"예요." },
+    { q: "日本語が話せる（　）、毎日練習しています。(말할 수 있게 되려고)", choices: ["ために", "のに", "ので", "ように"], ans: 3, exp: "가능형·상태 변화가 목표일 때는 〜ように. 〜ために는 자기 의지로 하는 동작(〜する)과 함께 써요(日本語を勉強するために…)." },
+    { q: "友達が手伝ってくれた（　）、早く終わりました。(고마운 마음)", choices: ["おかげで", "せいで", "ために", "のに"], ans: 0, exp: "좋은 결과에 대한 감사 → 〜おかげで. 나쁜 결과 탓은 〜せいで예요." },
+    { q: "雨が降っている（　）、彼は傘を持たずに出かけました。(실제로 비가 오는데도)", choices: ["ても", "ので", "のに", "から"], ans: 2, exp: "실제 사실과 기대가 어긋날 때 → 〜のに. 〜ても는 \"~하더라도\"라는 가정·일반론에 써요(雨が降っても出かけます)." },
+    { q: "駅に（　）、電話してください。(도착한 뒤에 전화해 주세요)", choices: ["着けば", "着いたら", "着くと", "着くなら"], ans: 1, exp: "어떤 일이 일어난 뒤의 부탁·명령 → 〜たら. 〜と·〜ば 뒤에는 명령·부탁을 쓰지 않아요." },
+    { q: "日本へ（　）、秋がおすすめです。(일본에 간다면 — 조언)", choices: ["行ったら", "行くと", "行けば", "行くなら"], ans: 3, exp: "상대 말을 받아 화제로 삼아 조언할 때 → 〜なら. 〜たら는 \"간 뒤에\"라는 시간 순서가 돼요." },
+    { q: "空が真っ暗で、今にも雨が（　）。(눈앞 모습을 보고 추측)", choices: ["降りそうだ", "降るそうだ", "降ったそうだ", "降るらしい"], ans: 0, exp: "눈앞 모습으로 \"~할 것 같다\" → 동사 ます형 어간+そうだ(降りそうだ). 보통형+そうだ(降るそうだ)는 들은 이야기(전문)예요." },
+    { q: "어른의 말투를 「子供っぽい」と言うときの感じは?", choices: ["아이답게 순수하다는 칭찬", "아이가 많다는 뜻", "유치하다는 부정적인 느낌", "아이인 것 같다는 추측"], ans: 2, exp: "〜っぽい는 \"~한 기운이 강하다\"로 어른에게는 유치하다는 부정적 느낌이에요. 子供らしい는 아이답게 순수하다는 긍정으로 쓸 수 있어요." },
+    { q: "友達が駅まで送って（　）。(친구가 나를 데려다줬어요)", choices: ["あげました", "もらいました", "やりました", "くれました"], ans: 3, exp: "남이 나(우리 쪽)에게 해 줄 때 → 〜てくれる. 주어가 友達が이므로 もらいました는 쓸 수 없어요." },
+    { q: "私は先生に作文を直して（　）。(부탁해서 고쳐 받았어요)", choices: ["くれました", "もらいました", "あげました", "やりました"], ans: 1, exp: "내가 남에게 부탁해 도움을 받을 때 → 〜てもらう. 주어가 私は이고 상대는 に로 표시해요." },
+    { q: "자기소개에서 자기 요리 실력을 말할 때 자연스러운 것은?", choices: ["料理が得意です", "料理が上手です", "料理が好きな上手です", "料理を上手です"], ans: 0, exp: "자기 실력은 料理が得意です가 자연스러워요. 上手です는 주로 남을 칭찬할 때 써서, 자기에게 쓰면 자화자찬처럼 들려요." },
+    { q: "この水は（　）です。(물 자체가 차가워요)", choices: ["寒い", "涼しい", "冷める", "冷たい"], ans: 3, exp: "닿아서 차가운 물건 → 冷たい. 寒い는 날씨·몸으로 느끼는 추위, 涼しい는 시원한 공기·바람에 써요." },
+    { q: "この車はとても（　）です。(속도가 빨라요)", choices: ["早い", "遅い", "速い", "急ぐ"], ans: 2, exp: "속도가 빠름 → 速い. 早い는 시각·시점이 이르다는 뜻이에요(朝早く起きる)." },
+    { q: "彼の住所を（　）か。(알고 있나요?)", choices: ["知っています", "分かっています", "分かります", "知ります"], ans: 0, exp: "정보를 알고 있는 상태 → 知っています. 分かる는 이해·파악, 知る는 알게 되는 순간을 말해요." },
+    { q: "「全部食べちゃった」は何のくだけた言い方?(일상 구어 축약)", choices: ["食べておいた", "食べてしまった", "食べてみた", "食べてあった"], ans: 1, exp: "〜ちゃう는 〜てしまう의 구어 축약이에요(食べちゃった=食べてしまった). 〜とく(ておく), 〜てる(ている)도 같은 축약이에요." }
   ]
 };
 const bankQuizAnswers = {};
+const bankQuizSet = {};
 let appToastTimer = null;
 function showToast(msg) {
   let t = document.getElementById('appToast');
@@ -4841,11 +4872,38 @@ function showToast(msg) {
   if (appToastTimer) clearTimeout(appToastTimer);
   appToastTimer = setTimeout(() => { t.classList.remove('show'); }, 1800);
 }
+function bankShuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+/* 도감 비교 퀴즈: 직전 5문제 인덱스를 뺀 나머지(15문제)에서 랜덤 5문제를 뽑고 보기 순서도 섞는다. */
+function newBankQuizSet(lk) {
+  const key = lk || bankLangKey();
+  const pool = BANK_QUIZ[key] || [];
+  const prev = (bankQuizSet[key] && bankQuizSet[key].indices) || [];
+  const prevSet = new Set(prev);
+  let candidates = pool.map((_, i) => i).filter(i => !prevSet.has(i));
+  if (candidates.length < Math.min(5, pool.length)) candidates = pool.map((_, i) => i);
+  const picked = bankShuffle(candidates).slice(0, Math.min(5, pool.length));
+  const items = picked.map(idx => {
+    const src = pool[idx];
+    const order = bankShuffle(src.choices.map((_, i) => i));
+    return { q: src.q, choices: order.map(i => src.choices[i]), ans: order.indexOf(src.ans), exp: src.exp };
+  });
+  bankQuizSet[key] = { indices: picked, items };
+  return bankQuizSet[key];
+}
 function renderBankQuiz() {
   const el = document.getElementById('bankQuizCards');
   if (!el) return;
   el.innerHTML = '';
-  const questions = BANK_QUIZ[bankLangKey()] || [];
+  const lk = bankLangKey();
+  const set = bankQuizSet[lk] || newBankQuizSet(lk);
+  const questions = set.items;
   let bankCorrect = 0;
   questions.forEach((q, qi) => {
     const chosen = bankQuizAnswers[curLang + qi];
@@ -6651,8 +6709,9 @@ document.getElementById('bankQuizResetBtn').onclick = () => {
   Object.keys(bankQuizAnswers).forEach(k => {
     if (k.indexOf(curLang) === 0 && /^\d+$/.test(k.slice(curLang.length))) delete bankQuizAnswers[k];
   });
+  newBankQuizSet(bankLangKey());
   renderBankQuiz();
-  showToast('🔄 도감 비교 퀴즈를 초기화했어요');
+  showToast('🔄 새 도감 비교 퀴즈 5문제를 불러왔어요');
 };
 document.getElementById('quizRetryBtn').onclick = () => { newQuizSet(curLang, { wrongOnly: true }); renderQuiz(); };
 
