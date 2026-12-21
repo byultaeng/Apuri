@@ -3412,6 +3412,9 @@ def apply_fluentia_jp_levels(s, fluentia_jp):
     if "curLang === 'jp'" not in s:
         raise RuntimeError("Fluentia JP 변환 실패: curLang === 'jp' 패턴을 찾지 못했습니다")
     s = s.replace("curLang === 'jp'", "curLang !== 'en'")
+    # 라스 문법 사전(gdLang)·보기 라벨(viewLabels)은 공백 없는 curLang==='jp' 표기를 쓴다.
+    # JP 전용 앱에서는 N5~N2 급수에서도 일본어 사전이 떠야 하므로 함께 변환한다.
+    s = s.replace("curLang==='jp'", "curLang!=='en'")
 
     # 8) 초기 급수 복원 + 탭 연결 + 첫 렌더
     s = _sub_once(

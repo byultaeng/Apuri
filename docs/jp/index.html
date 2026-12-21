@@ -9427,7 +9427,7 @@ window.__gdState = GD;
 function gdPlain(x){ return String(x==null?'':x).replace(/<[^>]+>/g,' '); }
 function gdNorm(x){ return gdPlain(x).toLowerCase().replace(/\((?:n[1-5]|초급|중급|고급)\)/g,'').replace(/[\s〜~～\-–—·.,!?'"“”‘’()\[\]\/]/g,''); }
 function gdEsc(x){ return gdPlain(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-function gdLang(){ if(TH) return 'th'; return (typeof curLang!=='undefined' && curLang==='jp') ? 'jp' : 'en'; }
+function gdLang(){ if(TH) return 'th'; return (typeof curLang!=='undefined' && curLang!=='en') ? 'jp' : 'en'; }
 function gdItems(){
   var map={}, out=[];
   function add(title,desc,detail,level,src){
@@ -9661,7 +9661,7 @@ var thOpen = {};
 window.__gdView = function(){ return TH ? thView : lastView; };
 function viewLabels(){
   if(TH) return ['เรียงตามอักษรเกาหลี', 'สารบัญ'];
-  var jp = (typeof curLang!=='undefined' && curLang==='jp');
+  var jp = (typeof curLang!=='undefined' && curLang!=='en');
   return [jp ? '가나순' : '알파벳순', '목차'];
 }
 function buildSwitch(active){
