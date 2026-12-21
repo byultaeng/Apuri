@@ -798,8 +798,409 @@ def fix_en_quiz_minor(s):
     return s
 
 
+# ---- 동적 단어 퀴즈 주입 (오늘의 퀴즈 5문제 = 문법 2~3 + 동적 2~3) ----
+DYNAMIC_QUIZ_HELPERS_JS = r"""
+/* ---- 동적 단어 퀴즈 (fluentia-dynamic-quiz-v1): 단어→뜻 / 뜻→단어 / 예문 빈칸 ---- */
+function dynNorm(x) { return String(x == null ? '' : x).trim().toLowerCase(); }
+function dynWordPool(lang) {
+  const out = []; const seen = new Set();
+  const days = (DATA[lang] && DATA[lang].days) || {};
+  Object.values(days).forEach(d => {
+    (d.words || []).forEach(w => {
+      if (!w || !w.w || !w.m) return;
+      const k = dynNorm(w.w) + '|' + dynNorm(w.m);
+      if (seen.has(k)) return;
+      seen.add(k); out.push(w);
+    });
+  });
+  return out;
+}
+function dynRecentKey(lang) { return 'quiz_dyn_recent_' + lang; }
+function dynLoadRecent(lang) {
+  try { const a = JSON.parse(localStorage.getItem(dynRecentKey(lang)) || '[]'); return Array.isArray(a) ? a : []; }
+  catch (e) { return []; }
+}
+function dynSaveRecent(lang, ids) {
+  try {
+    const merged = dynLoadRecent(lang).concat(ids);
+    localStorage.setItem(dynRecentKey(lang), JSON.stringify(merged.slice(-30)));
+  } catch (e) {}
+}
+function dynCharClass(ch) {
+  if (!ch) return '';
+  if (/[A-Za-z]/.test(ch)) return 'latin';
+  if (/[\u3040-\u309f]/.test(ch)) return 'hira';
+  if (/[\u30a0-\u30ff]/.test(ch)) return 'kata';
+  if (/[\u4e00-\u9fff]/.test(ch)) return 'kanji';
+  if (/[\uac00-\ud7a3]/.test(ch)) return 'hangul';
+  if (/[\u0e00-\u0e7f]/.test(ch)) return 'thai';
+  if (/[0-9]/.test(ch)) return 'digit';
+  return 'other';
+}
+/* 예문(ex)에 단어가 독립 토큰으로 있을 때만 빈칸으로 바꾼 텍스트를 돌려준다.
+   앞뒤 문자가 같은 문자 종류로 이어지면 활용형·합성어의 일부로 보고 출제하지 않는다.
+   단, 일본어 한자 단어 뒤 조사(히라가나)는 독립 토큰으로 인정한다. */
+function dynBlankText(word) {
+  if (!word || !word.ex || !word.w) return null;
+  const ex = String(word.ex); const w = String(word.w).trim();
+  if (!w) return null;
+  const lower = ex.toLowerCase(); const wl = w.toLowerCase();
+  let from = 0;
+  while (true) {
+    const i = lower.indexOf(wl, from);
+    if (i < 0) return null;
+    const before = i > 0 ? ex[i - 1] : '';
+    const after = i + w.length < ex.length ? ex[i + w.length] : '';
+    const fc = dynCharClass(w[0]); const lc = dynCharClass(w[w.length - 1]);
+    const beforeOk = !before || dynCharClass(before) !== fc;
+    const afterOk = !after || dynCharClass(after) !== lc || (lc === 'kanji' && dynCharClass(after) === 'hira');
+    if (beforeOk && afterOk) return ex.slice(0, i) + '___' + ex.slice(i + w.length);
+    from = i + 1;
+  }
+}
+function dynExMeaning(word) {
+  if (word && word.exm) return String(word.exm);
+  const m = String((word && word.ex) || '').match(/[（(]([^（()）]*)[)）]\s*$/);
+  return m ? m[1].trim() : '';
+}
+function dynStripExMeaning(ex) {
+  return String(ex || '').replace(/\s*[（(][^（()）]*[)）]\s*$/, '').trim();
+}
+/* 현재 레벨 단어 풀에서 동적 문제 count개를 만든다. 최근 출제 단어는 뒤로 미루고,
+   오답 보기는 같은 레벨에서 정답과 단어·뜻이 겹치지 않게 고른다. 풀이 부족하면 적게 돌려준다. */
+function dynMakeQuestions(lang, count) {
+  const pool = dynWordPool(lang);
+  if (pool.length < 4 || count <= 0) return [];
+  const th = (lang === 'beg' || lang === 'mid' || lang === 'adv');
+  const recent = new Set(dynLoadRecent(lang));
+  const ordered = shuffleArr(pool.filter(w => !recent.has(w.id)))
+    .concat(shuffleArr(pool.filter(w => recent.has(w.id))));
+  const types = shuffleArr(['w2m', 'm2w', 'blank']);
+  const out = []; const used = new Set();
+  for (const word of ordered) {
+    if (out.length >= count) break;
+    if (used.has(word.id)) continue;
+    let type = types[out.length % types.length];
+    let blank = null;
+    if (type === 'blank') {
+      blank = dynBlankText(word);
+      if (!blank) type = out.length % 2 ? 'm2w' : 'w2m';
+    }
+    const answerText = type === 'w2m' ? String(word.m) : String(word.w);
+    const distractors = []; const seenChoice = new Set([dynNorm(answerText)]);
+    for (const cand of shuffleArr(pool)) {
+      if (distractors.length >= 3) break;
+      if (cand.id === word.id) continue;
+      if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) continue;
+      const text = type === 'w2m' ? String(cand.m) : String(cand.w);
+      if (seenChoice.has(dynNorm(text))) continue;
+      seenChoice.add(dynNorm(text)); distractors.push(text);
+    }
+    if (distractors.length < 3) continue;
+    const choices = shuffleArr([answerText].concat(distractors));
+    let q; let exp;
+    if (type === 'w2m') {
+      q = th ? ('「' + word.w + '」 แปลว่าอะไร?') : ('「' + word.w + '」의 뜻은?');
+      exp = word.w + ' = ' + word.m;
+    } else if (type === 'm2w') {
+      q = th ? ('คำใดแปลว่า「' + word.m + '」?') : ('「' + word.m + '」에 해당하는 단어는?');
+      exp = word.w + ' = ' + word.m;
+    } else {
+      q = (th ? 'เติมคำในช่องว่าง\n' : '빈칸에 알맞은 단어는?\n') + dynStripExMeaning(blank);
+      const em = dynExMeaning(word);
+      exp = (em ? em + ' · ' : '') + word.w + ' = ' + word.m;
+    }
+    if (word.ex && type !== 'blank') {
+      const em2 = dynExMeaning(word);
+      exp += ' · ' + dynStripExMeaning(word.ex) + (em2 ? ' (' + em2 + ')' : '');
+    }
+    out.push({
+      id: 'dyn_' + lang + '_' + word.id + '_' + type, q: q, choices: choices,
+      ans: choices.indexOf(answerText), exp: exp, dyn: 1, wordId: word.id
+    });
+    used.add(word.id);
+  }
+  return out;
+}
+"""
+
+
+def _dyn_replace_once(s, old, new, what):
+    if s.count(old) != 1:
+        raise RuntimeError("동적 퀴즈 주입 실패: %s 앵커 %d개" % (what, s.count(old)))
+    return s.replace(old, new, 1)
+
+
+def inject_dynamic_quiz(s):
+    """오늘의 퀴즈를 문법 2~3 + 동적 단어 퀴즈 2~3 혼합으로 바꾼다(멱등).
+
+    EN/JP/통합(quizPoolById 방식)과 TH(Day 퀴즈 quizPool() 방식) 모두 처리한다.
+    동적 문제는 상태(st.items)에 함께 저장돼 다시 풀기마다 새 조합으로 교체되고,
+    틀린 문제 기록·진도·XP·북마크 키는 기존 그대로 유지된다.
+    """
+    if "fluentia-dynamic-quiz-v1" in s:
+        return s
+    if "function quizPoolById(lang)" in s:
+        helpers = DYNAMIC_QUIZ_HELPERS_JS + (
+            "function quizItemsById(lang, st) {\n"
+            "  const byId = quizPoolById(lang);\n"
+            "  ((st && st.items) || []).forEach(q => { if (q && q.id) byId[q.id] = q; });\n"
+            "  return byId;\n"
+            "}\n\n"
+        )
+        s = _dyn_replace_once(s, "function quizStateKey(lang) {",
+                              helpers + "function quizStateKey(lang) {", "헬퍼 삽입")
+        s = _dyn_replace_once(
+            s,
+            "    const byId = quizPoolById(lang);\n"
+            "    if (!st.ids.every(id => byId[id])) return null;",
+            "    const byId = quizItemsById(lang, st);\n"
+            "    if (!st.ids.every(id => byId[id])) return null;",
+            "loadQuizState items")
+        s = _dyn_replace_once(s, "  let ids = [];\n",
+                              "  let ids = [];\n  let dynItems = [];\n", "dynItems 선언")
+        s = _dyn_replace_once(
+            s,
+            "  } else {\n"
+            "    // 틀린 문제를 맨 앞에 우선 배치하고, 남은 자리는 새 문제로 채운다\n"
+            "    ids = wrongIds.slice(0, 5);\n"
+            "    const avoid = new Set(oldIds.concat(ids));\n"
+            "    let candidates = pool.filter(q => !avoid.has(q.id));\n"
+            "    if (candidates.length < 5 - ids.length) candidates = pool.filter(q => ids.indexOf(q.id) < 0);\n"
+            "    ids = ids.concat(shuffleArr(candidates).slice(0, Math.max(0, 5 - ids.length)).map(q => q.id));\n"
+            "  }\n"
+            "  ids = ids.filter(id => byId[id]);\n"
+            "  const picked = ids.map(id => byId[id]);\n"
+            "  const st = {\n"
+            "    day: quizDayKey(),\n",
+            "  } else {\n"
+            "    // 오늘의 퀴즈 5문제 = 문법(quizPool) 2~3 + 동적 단어 퀴즈 2~3 혼합. 다시 풀기마다 새 조합.\n"
+            "    // 틀린 문법 문제는 문법 자리 안에서 우선 재출제한다.\n"
+            "    const dynCount = Math.random() < 0.5 ? 2 : 3;\n"
+            "    const grammarCount = 5 - dynCount;\n"
+            "    ids = wrongIds.slice(0, grammarCount);\n"
+            "    const avoid = new Set(oldIds.concat(ids));\n"
+            "    let candidates = pool.filter(q => !avoid.has(q.id));\n"
+            "    if (candidates.length < grammarCount - ids.length) candidates = pool.filter(q => ids.indexOf(q.id) < 0);\n"
+            "    ids = ids.concat(shuffleArr(candidates).slice(0, Math.max(0, grammarCount - ids.length)).map(q => q.id));\n"
+            "    dynItems = dynMakeQuestions(lang, dynCount);\n"
+            "    if (ids.length + dynItems.length < 5) {\n"
+            "      // 동적 풀이 부족하면 문법 문제로 채운다(fallback)\n"
+            "      const extra = shuffleArr(pool.filter(q => ids.indexOf(q.id) < 0))\n"
+            "        .slice(0, 5 - ids.length - dynItems.length);\n"
+            "      ids = ids.concat(extra.map(q => q.id));\n"
+            "    }\n"
+            "    if (dynItems.length) dynSaveRecent(lang, dynItems.map(q => q.wordId));\n"
+            "  }\n"
+            "  ids = ids.filter(id => byId[id]);\n"
+            "  const picked = opts.wrongOnly ? ids.map(id => byId[id])\n"
+            "    : shuffleArr(ids.map(id => byId[id]).concat(dynItems));\n"
+            "  const st = {\n"
+            "    day: quizDayKey(),\n"
+            "    dyn: 1,\n"
+            "    items: picked,\n",
+            "newQuizSet 혼합")
+        s = _dyn_replace_once(
+            s,
+            "  if (!st || st.day !== quizDayKey()) st = newQuizSet(lang);\n"
+            "  const byId = quizPoolById(lang);",
+            "  if (!st || st.day !== quizDayKey() || st.dyn !== 1) st = newQuizSet(lang);\n"
+            "  const byId = quizItemsById(lang, st);",
+            "renderQuiz items")
+        s = _dyn_replace_once(
+            s,
+            "    num.textContent = wrongSet.has(qid) ? `Q${qi + 1} · 🔁 틀린 문제 다시 풀기` : `Q${qi + 1}`;",
+            "    num.textContent = q.dyn ? `Q${qi + 1} · 🔤 단어 퀴즈`\n"
+            "      : (wrongSet.has(qid) ? `Q${qi + 1} · 🔁 틀린 문제 다시 풀기` : `Q${qi + 1}`);",
+            "단어 퀴즈 라벨")
+        s = _dyn_replace_once(s, "  const q = quizPoolById(lang)[qid];",
+                              "  const q = quizItemsById(lang, st)[qid];", "answerQuiz items")
+        s = _dyn_replace_once(s, "  if (q) recordQuizResult(lang, qid, origIdx === q.ans);",
+                              "  if (q && !q.dyn) recordQuizResult(lang, qid, origIdx === q.ans);",
+                              "동적 문제 틀린 기록 제외")
+        s = s.replace("랜덤 5문제 · 문법·뉘앙스·문장 구조",
+                      "랜덤 5문제 · 문법 + 단어 동적 퀴즈 혼합")
+        return s
+    if "function quizPool() {" in s:
+        helpers = DYNAMIC_QUIZ_HELPERS_JS + (
+            "function quizItemsById(st) {\n"
+            "  const byId = {};\n"
+            "  quizPool().forEach(q => { byId[q.id] = q; });\n"
+            "  ((st && st.items) || []).forEach(q => { if (q && q.id) byId[q.id] = q; });\n"
+            "  return byId;\n"
+            "}\n\n"
+        )
+        s = _dyn_replace_once(s, "function quizStateKey() {",
+                              helpers + "function quizStateKey() {", "TH 헬퍼 삽입")
+        s = _dyn_replace_once(
+            s,
+            "    if (!st || !Array.isArray(st.ids) || st.ids.length !== quizPool().length) return null;\n"
+            "    const byId = {};\n"
+            "    quizPool().forEach(q => { byId[q.id] = q; });",
+            "    if (!st || !Array.isArray(st.ids) || !st.ids.length || st.dyn !== 1) return null;\n"
+            "    const byId = quizItemsById(st);",
+            "TH loadQuizState items")
+        s = _dyn_replace_once(
+            s,
+            "function newQuizSet() {\n"
+            "  const picked = shuffleArr(quizPool());\n"
+            "  const st = {\n",
+            "function newQuizSet() {\n"
+            "  // 오늘의 퀴즈 5문제 = Day 문법 퀴즈 2~3 + 동적 단어 퀴즈 2~3 혼합. 다시 풀기마다 새 조합.\n"
+            "  const grammarPool = quizPool();\n"
+            "  const dynCount = grammarPool.length ? (Math.random() < 0.5 ? 2 : 3) : 5;\n"
+            "  const dynItems = dynMakeQuestions(curLang, dynCount);\n"
+            "  const grammarCount = Math.max(0, Math.min(grammarPool.length, 5 - dynItems.length));\n"
+            "  const picked = shuffleArr(shuffleArr(grammarPool).slice(0, grammarCount).concat(dynItems));\n"
+            "  if (dynItems.length) dynSaveRecent(curLang, dynItems.map(q => q.wordId));\n"
+            "  const st = {\n"
+            "    dyn: 1,\n"
+            "    items: picked,\n",
+            "TH newQuizSet 혼합")
+        s = _dyn_replace_once(
+            s,
+            "  if (!st) st = newQuizSet();\n"
+            "  const byId = {};\n"
+            "  quizPool().forEach(q => { byId[q.id] = q; });",
+            "  if (!st) st = newQuizSet();\n"
+            "  const byId = quizItemsById(st);",
+            "TH renderQuiz items")
+        s = _dyn_replace_once(
+            s,
+            "    num.textContent = `ข้อ ${qi + 1}`;",
+            "    num.textContent = q.dyn ? `ข้อ ${qi + 1} · 🔤 คำศัพท์` : `ข้อ ${qi + 1}`;",
+            "TH 단어 퀴즈 라벨")
+        return s
+    raise RuntimeError("동적 퀴즈 주입 실패: 퀴즈 구조를 찾지 못했습니다")
+
+
+# ---- 자동 새로고침 (새 버전 감지 시 유휴 상태면 자동 적용) ----
+AUTO_REFRESH_JS = r"""
+<script>
+/* ---- 자동 새로고침 (fluentia-auto-refresh-v1) ----
+   로드 시·30분마다·화면 복귀 시 서비스워커 업데이트를 확인한다.
+   새 버전 배너가 뜨면 학습/퀴즈 진행 중이 아닐 때 자동으로 적용하고,
+   진행 중이면 배너를 유지하다가 탭 이동·퀴즈 종료 시점에 적용한다(배너 탭으로도 적용).
+   적용 자체는 기존 업데이트 버튼 경로(SKIP_WAITING → controllerchange → 1회 새로고침)를 쓴다. */
+(function () {
+  if (typeof APP_VERSION !== 'string' || !APP_VERSION || APP_VERSION.indexOf('__APP_VERSION__') > -1) return;
+  var GUARD_KEY = 'fluentia_auto_refresh_guard';
+  var CHECK_INTERVAL = 30 * 60 * 1000;
+  var IDLE_MS = 60 * 1000;
+  var lastInteractAt = 0;
+  var autoApplying = false;
+  var pendingTimer = null;
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function () { lastInteractAt = Date.now(); }, { passive: true });
+  });
+  function bannerVisible() {
+    var bar = document.getElementById('updateBanner');
+    return !!(bar && !bar.classList.contains('hidden'));
+  }
+  function quizInProgress() {
+    var cards = document.querySelectorAll('#quizList .quiz-card, #bankQuizCards .quiz-card');
+    if (!cards.length) return false;
+    var answered = 0;
+    cards.forEach(function (c) { if (c.querySelector('.quiz-choice.correct, .quiz-choice.wrong')) answered++; });
+    return answered > 0 && answered < cards.length;
+  }
+  function isBusy(force) {
+    var overlay = document.getElementById('settingsOverlay');
+    if (overlay && !overlay.classList.contains('hidden')) return true;
+    try {
+      if (typeof curAudio !== 'undefined' && curAudio && !curAudio.paused) return true;
+      if (typeof laAudio !== 'undefined' && laAudio && !laAudio.paused) return true;
+    } catch (e) {}
+    var tab = (typeof activeTabName === 'function') ? activeTabName() : '';
+    if (tab === 'quiz' && quizInProgress()) return true;
+    if (!force && (tab === 'study' || tab === 'quiz' || tab === 'words') && Date.now() - lastInteractAt < IDLE_MS) return true;
+    return false;
+  }
+  function guardAllows() {
+    try {
+      var at = parseInt(sessionStorage.getItem(GUARD_KEY) || '0', 10);
+      return !(at && Date.now() - at < 5 * 60 * 1000);
+    } catch (e) { return true; }
+  }
+  function maybeAutoApply(force) {
+    if (autoApplying || !bannerVisible()) return;
+    if (isBusy(force)) return; // 진행 중이면 배너 유지, 탭 이동·퀴즈 종료·유휴 시점에 다시 시도
+    if (!guardAllows()) return; // 무한 새로고침 방지: 5분 안에 자동 적용은 1회만
+    var btn = document.getElementById('updateBannerBtn');
+    if (!btn || btn.disabled) return;
+    autoApplying = true;
+    try { sessionStorage.setItem(GUARD_KEY, String(Date.now())); } catch (e) {}
+    btn.click();
+  }
+  function scheduleMaybeAutoApply(delay, force) {
+    if (pendingTimer) clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(function () { maybeAutoApply(force); }, delay || 1500);
+  }
+  function checkSwUpdate() {
+    try {
+      if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistration === 'function') {
+        navigator.serviceWorker.getRegistration().then(function (reg) {
+          if (!reg) return;
+          if (reg.waiting && typeof window.__fluentiaOnSwUpdate === 'function') window.__fluentiaOnSwUpdate();
+          if (typeof reg.update === 'function') reg.update().catch(function () {});
+        }).catch(function () {});
+      }
+    } catch (e) {}
+    if (typeof window.fluentiaCheckForUpdate === 'function') window.fluentiaCheckForUpdate(false);
+    scheduleMaybeAutoApply(3000);
+  }
+  // 배너가 나타나는 순간 감지 (기존 버전 감시 흐름과 충돌 없이 관찰만 한다)
+  var bar = document.getElementById('updateBanner');
+  if (bar && window.MutationObserver) {
+    new MutationObserver(function () { if (bannerVisible()) scheduleMaybeAutoApply(1500); })
+      .observe(bar, { attributes: true, attributeFilter: ['class'] });
+  }
+  // 홈/다른 탭으로 복귀하거나 퀴즈를 마치면 대기 중인 업데이트를 적용한다
+  if (typeof window.switchTab === 'function' && !window.switchTab.__fluentiaAutoRefresh) {
+    var origSwitchTab = window.switchTab;
+    var wrappedSwitchTab = function (t) {
+      var r = origSwitchTab.apply(this, arguments);
+      if (t !== 'quiz') scheduleMaybeAutoApply(800, true);
+      return r;
+    };
+    wrappedSwitchTab.__fluentiaAutoRefresh = true;
+    window.switchTab = wrappedSwitchTab;
+  }
+  if (typeof window.answerQuiz === 'function' && !window.answerQuiz.__fluentiaAutoRefresh) {
+    var origAnswerQuiz = window.answerQuiz;
+    var wrappedAnswerQuiz = function () {
+      var r = origAnswerQuiz.apply(this, arguments);
+      if (!quizInProgress()) scheduleMaybeAutoApply(2500, true);
+      return r;
+    };
+    wrappedAnswerQuiz.__fluentiaAutoRefresh = true;
+    window.answerQuiz = wrappedAnswerQuiz;
+  }
+  setTimeout(checkSwUpdate, 5000);
+  setInterval(checkSwUpdate, CHECK_INTERVAL);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') checkSwUpdate();
+  });
+  // 유휴 상태가 되면 대기 중인 업데이트를 적용한다
+  setInterval(function () { if (bannerVisible()) maybeAutoApply(); }, 30000);
+})();
+</script>
+"""
+
+
+def inject_auto_refresh(s):
+    """자동 새로고침 스크립트를 </body> 앞에 주입한다(멱등)."""
+    if "fluentia-auto-refresh-v1" in s:
+        return s
+    if "</body>" not in s:
+        raise RuntimeError("자동 새로고침 주입 실패: </body> 없음")
+    return s.replace("</body>", AUTO_REFRESH_JS + "</body>", 1)
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
+    s = inject_dynamic_quiz(s)
+    s = inject_auto_refresh(s)
     s = fix_en_quiz_minor(s)
     s = s.replace('<p id="settingsVersion">', '<p id="settingsVersion" style="text-align:right">')  # 앱 버전 오른쪽 정렬
     s = s.replace("meta.textContent = n.date || '';",
