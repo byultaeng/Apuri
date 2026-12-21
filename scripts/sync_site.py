@@ -3373,7 +3373,8 @@ def apply_fluentia_jp_levels(s, fluentia_jp):
     for key in clips:
         if re.search(r"^\s{2}%s\s*:" % re.escape(key), m.group(1), re.M):
             raise RuntimeError("Fluentia JP audioClip 키 충돌: %s" % key)
-    new_block = "const AUDIO_CLIPS = {\n" + m.group(1) + ",\n" + ",\n".join(lines) + "\n};"
+    base_block = m.group(1).rstrip().rstrip(",")
+    new_block = "const AUDIO_CLIPS = {\n" + base_block + ",\n" + ",\n".join(lines) + "\n};"
     s = s[:m.start()] + new_block + s[m.end():]
 
     # 4) 급수별 데이터 블록 (N5~N2) + N1(DATA.jp) 매핑
