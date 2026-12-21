@@ -2364,6 +2364,295 @@ def inject_wn_delete(s):
     return s
 
 
+# fluentia-grammar-dict-v5: 알파벳/가나/가나다순 문법 사전 (멱등)
+def inject_grammar_dict(s):
+    """알파벳/가나/가나다순 문법 사전 (목록 탭 서브탭). 멱등."""
+    if 'fluentia-grammar-dict-v5' in s:
+        return s
+    th = 'idx-subtab' not in s
+    css = """
+/* fluentia-grammar-dict-v5 */
+.gd-bar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gd-bar::-webkit-scrollbar{display:none}
+.gd-chip{flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line,#dbe3ee);border-radius:999px;background:var(--surface,#fff);color:var(--ink,#17233b);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.gd-chip.active{background:var(--accent,#2563eb);border-color:var(--accent,#2563eb);color:#fff}
+.gd-head{font-size:15px;font-weight:900;color:var(--accent-ink,var(--accent,#2563eb));margin:14px 2px 8px}
+.gd-item{border:1px solid var(--line,#dbe3ee);border-radius:14px;background:var(--surface,#fff);margin-bottom:8px;overflow:hidden}
+.gd-row{width:100%;display:flex;gap:8px;align-items:flex-start;text-align:left;border:0;background:transparent;color:var(--ink,#17233b);font-family:inherit;padding:13px 14px;cursor:pointer;min-height:44px}
+.gd-main{flex:1;min-width:0}
+.gd-title{display:block;font-size:16px;font-weight:800;line-height:1.45;word-break:break-word}
+.gd-sub{display:block;font-size:13.5px;color:var(--ink-muted,#5b6b82);line-height:1.5;margin-top:2px}
+.gd-meta{display:block;font-size:12px;font-weight:700;color:var(--accent-ink,var(--accent,#2563eb));margin-top:4px}
+.gd-detail{padding:0 14px 14px;font-size:14.5px;line-height:1.65}
+.gd-detail ul{margin:4px 0 10px;padding-left:18px}
+.gd-ex{display:flex;gap:8px;align-items:flex-start;background:var(--accent-soft,#eaf1fe);border-radius:12px;padding:10px 12px;margin-top:8px}
+.gd-ex p{flex:1;margin:0;min-width:0}
+.gd-listen{flex:0 0 auto;min-height:44px;border:1px solid var(--line,#dbe3ee);border-radius:11px;background:var(--surface,#fff);color:var(--ink,#17233b);font-family:inherit;font-weight:800;cursor:pointer;padding:8px 11px}
+.gd-more{width:100%;min-height:48px;margin:6px 0 14px}
+"""
+    assert '</style>' in s
+    s = s.replace('</style>', css + '</style>', 1)
+    js = r'''
+<script>
+/* fluentia-grammar-dict-v5 */
+(function(){
+var TH = !document.querySelector('.idx-subtab');
+var GD = { letter:'ALL', limit:60, open:{} };
+window.__gdState = GD;
+function gdPlain(x){ return String(x==null?'':x).replace(/<[^>]+>/g,' '); }
+function gdNorm(x){ return gdPlain(x).toLowerCase().replace(/\((?:n[1-5]|초급|중급|고급)\)/g,'').replace(/[\s〜~～\-–—·.,!?'"“”‘’()\[\]\/]/g,''); }
+function gdEsc(x){ return gdPlain(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function gdLang(){ if(TH) return 'th'; return (typeof curLang!=='undefined' && curLang==='jp') ? 'jp' : 'en'; }
+function gdItems(){
+  var map={}, out=[];
+  function add(title,desc,detail,level,src){
+    title=gdPlain(title).trim(); if(!title) return;
+    var key=gdNorm(title); if(!key) return;
+    if(map[key]){
+      var e=map[key];
+      if(level && e.levels.indexOf(level)<0) e.levels.push(level);
+      if(src && e.srcs.indexOf(src)<0) e.srcs.push(src);
+      if((detail||[]).length>(e.detail||[]).length) e.detail=detail||[];
+      if(!e.desc && desc) e.desc=desc;
+      return;
+    }
+    var it={title:title,desc:desc||'',detail:detail||[],levels:level?[level]:[],srcs:src?[src]:[]};
+    map[key]=it; out.push(it);
+  }
+  var lang=gdLang();
+  if(TH){
+    var lvLabel={beg:'ระดับต้น',mid:'ระดับกลาง',adv:'ระดับสูง'};
+    Object.keys(DATA).forEach(function(lv){
+      var days=(DATA[lv]&&DATA[lv].days)||{};
+      Object.keys(days).forEach(function(dk){
+        (days[dk].grammars||[]).forEach(function(g){
+          add(g.grammar,g.desc,g.detail,lvLabel[lv]||lv,String(dk).padStart(2,'0'));
+        });
+      });
+    });
+  } else if(lang==='jp'){
+    var days=(DATA.jp&&DATA.jp.days)||{};
+    Object.keys(days).forEach(function(dk){
+      (days[dk].grammars||[]).forEach(function(g){
+        var m=String(g.grammar||'').match(/\((N[1-5])\)/);
+        add(g.grammar,g.desc,g.detail,m?m[1]:'',String(dk).padStart(2,'0'));
+      });
+    });
+    ((typeof GRAMMAR_BANK!=='undefined'&&GRAMMAR_BANK.jp)||[]).forEach(function(gr){
+      (gr.items||[]).forEach(function(it){ add(it.t,it.desc,it.detail,it.level,gr.group); });
+    });
+  } else {
+    var keys={enz:'왕초보',eni:'입문',en:'초급',enm:'중급',ena:'고급'};
+    Object.keys(keys).forEach(function(k){
+      var days=(DATA[k]&&DATA[k].days)||{};
+      Object.keys(days).forEach(function(dk){
+        (days[dk].grammars||[]).forEach(function(g){
+          add(g.grammar,g.desc,g.detail,keys[k],String(dk).padStart(2,'0'));
+        });
+      });
+    });
+    ((typeof GRAMMAR_BANK!=='undefined'&&GRAMMAR_BANK.en)||[]).forEach(function(gr){
+      (gr.items||[]).forEach(function(it){ add(it.t,it.desc,it.detail,it.level,gr.group); });
+    });
+  }
+  out.forEach(function(it){ var g=gdGroup(it,lang); it.group=g.group; it.sortKey=g.key; });
+  out.sort(function(a,b){
+    if(a.group!==b.group) return gdGroupOrder(a.group,lang)-gdGroupOrder(b.group,lang) || a.group.localeCompare(b.group);
+    return a.sortKey.localeCompare(b.sortKey, lang==='jp'?'ja':(lang==='th'?'ko':'en'));
+  });
+  window.__gdCount = out.length;
+  return out;
+}
+function gdGroup(it,lang){
+  var t=it.title.replace(/^[〜~～\-\s]+/,'');
+  if(lang==='en'){
+    var m=t.match(/^[A-Za-z][A-Za-z' -]*/);
+    if(m) return {group:m[0][0].toUpperCase(), key:m[0].toLowerCase()};
+    return {group:'기타', key:t};
+  }
+  if(lang==='jp'){
+    var kana=t.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});
+    var idx=kana.search(/[ぁ-ん]/);
+    if(idx<0) return {group:'その他', key:kana};
+    var ch=kana[idx], rows=[['あ','あいうえおぁぃぅぇぉ'],['か','かきくけこがぎぐげご'],['さ','さしすせそこざじずぜぞ'],['た','たちつてとだぢづでどっ'],['な','なにぬねの'],['は','はひふへほばびぶべぼぱぴぷぺぽ'],['ま','まみむめも'],['や','やゆよゃゅょ'],['ら','らりるれろ'],['わ','わをんゎ']];
+    for(var i=0;i<rows.length;i++) if(rows[i][1].indexOf(ch)>=0) return {group:rows[i][0]+'行', key:kana.slice(idx)};
+    return {group:'その他', key:kana.slice(idx)};
+  }
+  var hm=t.match(/[가-힣]/);
+  if(!hm) return {group:'기타', key:t};
+  var jamo=['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  var ini=Math.floor((hm[0].charCodeAt(0)-0xAC00)/588);
+  return {group:jamo[ini]||'기타', key:t.slice(t.indexOf(hm[0]))};
+}
+function gdGroupOrder(g,lang){
+  if(lang==='en'){ if(g==='기타') return 99; return g.charCodeAt(0); }
+  if(lang==='jp'){ var o=['あ行','か行','さ行','た行','な行','は行','ま行','や行','ら行','わ行','その他']; var i=o.indexOf(g); return i<0?99:i; }
+  var o2=['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','기타'];
+  var j=o2.indexOf(g); return j<0?99:j;
+}
+function gdParts(it){
+  var explain=[], examples=[];
+  (it.detail||[]).forEach(function(x){
+    var s=String(x);
+    if(/기본\s*예문|ตัวอย่างพื้นฐาน/.test(gdPlain(s))) examples.push(s.replace(/^\s*<strong>[^<]*<\/strong>\s*[:：]?\s*/,''));
+    else explain.push(s);
+  });
+  return {explain:explain, examples:examples};
+}
+window.renderGrammarDict = function(q){
+  var el=document.getElementById('grammarDictList'); if(!el) return;
+  ['indexList','grammarBankList','vocabBankList'].forEach(function(id){
+    var n=document.getElementById(id); if(n){ n.classList.add('hidden'); }
+  });
+  el.classList.remove('hidden'); el.innerHTML='';
+  var tg=document.getElementById('indexToggleAllBtn'); if(tg) tg.classList.add('hidden');
+  var lang=gdLang(), items=gdItems();
+  var groups=[]; items.forEach(function(it){ if(groups.indexOf(it.group)<0) groups.push(it.group); });
+  if(GD.letter!=='ALL' && groups.indexOf(GD.letter)<0) GD.letter='ALL';
+  var bar=document.createElement('div'); bar.className='gd-bar'; bar.setAttribute('role','tablist');
+  bar.setAttribute('aria-label', TH?'ตัวอักษรเกาหลี':'문법 사전 인덱스');
+  ['ALL'].concat(groups).forEach(function(g){
+    var b=document.createElement('button'); b.type='button';
+    b.className='gd-chip'+(GD.letter===g?' active':'');
+    b.dataset.gdletter=g;
+    b.textContent = g==='ALL' ? (TH?'ทั้งหมด':'전체') : g;
+    b.setAttribute('aria-selected', GD.letter===g?'true':'false');
+    b.onclick=function(){ GD.letter=g; GD.limit=60; renderGrammarDict(q); };
+    bar.appendChild(b);
+  });
+  el.appendChild(bar);
+  var nq=gdNorm(q||'');
+  var shown=items.filter(function(it){
+    if(GD.letter!=='ALL' && it.group!==GD.letter) return false;
+    if(!nq) return true;
+    return gdNorm([it.title,it.desc,it.levels.join(' ')].concat(it.detail||[]).join(' ')).indexOf(nq)>=0;
+  });
+  var sum=document.getElementById('indexSummary');
+  if(sum) sum.textContent = TH ? ('พจนานุกรมไวยากรณ์ '+shown.length+' / '+items.length+' รายการ')
+    : ('문법 사전 '+shown.length+'개 / 전체 '+items.length+'개'+(lang==='en'?' · 알파벳순':(lang==='jp'?' · 가나순':'')));
+  if(!shown.length){
+    var empty=document.createElement('div'); empty.className='empty-box';
+    empty.textContent = TH?'ไม่พบไวยากรณ์ที่ค้นหา':'찾는 문법이 없어요';
+    el.appendChild(empty); return;
+  }
+  var page=shown.slice(0,GD.limit), lastGroup=null;
+  page.forEach(function(it){
+    if(it.group!==lastGroup){
+      lastGroup=it.group;
+      var h=document.createElement('p'); h.className='gd-head'; h.textContent=it.group;
+      el.appendChild(h);
+    }
+    var wrap=document.createElement('div'); wrap.className='gd-item';
+    var open=!!GD.open[it.title];
+    var row=document.createElement('button'); row.type='button'; row.className='gd-row';
+    row.setAttribute('aria-expanded', open?'true':'false');
+    var caret=document.createElement('span'); caret.textContent=open?'▼':'▶';
+    var main=document.createElement('span'); main.className='gd-main';
+    var meta=[it.levels.join(' · '), it.srcs.slice(0,3).join(' · ')].filter(Boolean).join(' · ');
+    main.innerHTML='<span class="gd-title"></span>'+(it.desc?'<span class="gd-sub"></span>':'')+(meta?'<span class="gd-meta"></span>':'');
+    main.querySelector('.gd-title').textContent=it.title;
+    if(it.desc) main.querySelector('.gd-sub').textContent=gdPlain(it.desc);
+    if(meta) main.querySelector('.gd-meta').textContent=meta;
+    row.appendChild(caret); row.appendChild(main);
+    var detail=document.createElement('div'); detail.className='gd-detail'+(open?'':' hidden');
+    if(open){
+      var parts=gdParts(it);
+      if(parts.explain.length){
+        var ul=document.createElement('ul');
+        parts.explain.forEach(function(x){ var li=document.createElement('li'); li.innerHTML=x; ul.appendChild(li); });
+        detail.appendChild(ul);
+      }
+      parts.examples.forEach(function(x){
+        String(x).split(/\s+\/\s+/).forEach(function(line){
+          line=gdPlain(line).trim(); if(!line) return;
+          var box=document.createElement('div'); box.className='gd-ex';
+          var p=document.createElement('p'); p.textContent=line; box.appendChild(p);
+          var speak=line.replace(/\s*\([^)]*\)\s*$/,'').trim();
+          var btn=document.createElement('button'); btn.type='button'; btn.className='gd-listen';
+          btn.textContent=TH?'🔊 ฟังเสียง':'🔊 듣기';
+          btn.setAttribute('aria-label', TH?'ฟังเสียงตัวอย่าง':'예문 듣기');
+          btn.onclick=function(){
+            var code = lang==='jp'?'ja-JP':(lang==='th'?'ko-KR':'en-US');
+            if(typeof playItemAudio==='function') playItemAudio('gd-none',speak,code,btn,btn.textContent);
+          };
+          box.appendChild(btn); detail.appendChild(box);
+        });
+      });
+    }
+    row.onclick=function(){ GD.open[it.title]=!GD.open[it.title]; renderGrammarDict(q); };
+    wrap.appendChild(row); wrap.appendChild(detail); el.appendChild(wrap);
+  });
+  if(shown.length>GD.limit){
+    var more=document.createElement('button'); more.type='button'; more.className='btn gd-more';
+    more.textContent=(TH?'ดูเพิ่มเติม':'더보기')+' ('+GD.limit+' / '+shown.length+')';
+    more.onclick=function(){ GD.limit+=60; renderGrammarDict(q); };
+    el.appendChild(more);
+  }
+};
+if(TH){
+  var sec=document.getElementById('tab-index');
+  if(sec && !document.getElementById('gdSubtabs')){
+    var tabs=document.createElement('div'); tabs.id='gdSubtabs'; tabs.className='idx-subtabs';
+    tabs.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--surface-sub,#eef2f7);padding:4px;border-radius:14px;margin-bottom:10px';
+    [['days','📅 ตามลำดับ'],['dict','📕 พจนานุกรมไวยากรณ์']].forEach(function(pair){
+      var b=document.createElement('button'); b.type='button'; b.className='idx-subtab gd-th-tab';
+      b.dataset.gdsub=pair[0]; b.textContent=pair[1];
+      b.style.cssText='border:0;background:transparent;color:var(--ink-muted,#5b6b82);min-height:44px;border-radius:10px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer';
+      b.onclick=function(){
+        window.__gdMode = pair[0]==='dict';
+        GD.letter='ALL'; GD.limit=60;
+        var fr=document.getElementById('indexFilterRow'); if(fr) fr.classList.toggle('hidden', !!window.__gdMode);
+        var se=document.getElementById('indexSearch');
+        if(se) se.placeholder = window.__gdMode ? 'ค้นหาไวยากรณ์เกาหลี · ความหมาย...' : 'ค้นหาคำศัพท์ · ไวยากรณ์ · ความหมาย...';
+        document.querySelectorAll('.gd-th-tab').forEach(function(x){
+          var on=x.dataset.gdsub===pair[0];
+          x.classList.toggle('active',on);
+          x.style.background=on?'var(--surface,#fff)':'transparent';
+          x.style.color=on?'var(--ink,#17233b)':'var(--ink-muted,#5b6b82)';
+          x.setAttribute('aria-selected',on?'true':'false');
+        });
+        renderIndex();
+      };
+      tabs.appendChild(b);
+    });
+    sec.insertBefore(tabs, sec.firstChild);
+    var first=tabs.querySelector('[data-gdsub="days"]');
+    if(first){ first.classList.add('active'); first.style.background='var(--surface,#fff)'; first.style.color='var(--ink,#17233b)'; }
+  }
+}
+})();
+</script>
+'''
+    assert '</body>' in s
+    s = s.replace('</body>', js + '</body>', 1)
+    if th:
+        anchor = '<div id="indexList"></div>'
+        assert anchor in s
+        s = s.replace(anchor, anchor + '\n    <div id="grammarDictList" class="hidden"></div>', 1)
+        old = "function renderIndex() {\n  const listEl = document.getElementById('indexList');"
+        assert old in s
+        s = s.replace(old, old + "\n  if (window.__gdMode) { renderGrammarDict(indexQuery.trim().toLowerCase()); return; }\n  var gdEl=document.getElementById('grammarDictList'); if(gdEl) gdEl.classList.add('hidden'); if(listEl) listEl.classList.remove('hidden');", 1)
+    else:
+        # subtab button + 4-column grid
+        anchor = '<button type="button" class="idx-subtab" data-idxsub="words" role="tab" aria-selected="false">📖 단어 도감</button>'
+        assert anchor in s
+        s = s.replace(anchor, anchor + '\n      <button type="button" class="idx-subtab" data-idxsub="dict" role="tab" aria-selected="false">📕 문법 사전</button>', 1)
+        s = s.replace('grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;\n    background: var(--surface-sub); padding: 4px; border-radius: 14px; margin-bottom: 10px;',
+                      'grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;\n    background: var(--surface-sub); padding: 4px; border-radius: 14px; margin-bottom: 10px;', 1)
+        anchor2 = '<div id="vocabBankList" class="hidden"></div>'
+        assert anchor2 in s
+        s = s.replace(anchor2, anchor2 + '\n    <div id="grammarDictList" class="hidden"></div>', 1)
+        s = s.replace("(sub === 'bank' || sub === 'words')", "(sub === 'bank' || sub === 'words' || sub === 'dict')")
+        s = s.replace("(active === 'bank' || active === 'words')", "(active === 'bank' || active === 'words' || active === 'dict')")
+        old = "  if (idxSub === 'words') { renderVocabBank(q); return; }"
+        assert old in s
+        s = s.replace(old, old + "\n  if (idxSub === 'dict') { renderGrammarDict(q); return; }\n  var gdEl2=document.getElementById('grammarDictList'); if(gdEl2) gdEl2.classList.add('hidden');", 1)
+        s = s.replace("(idxSub === 'bank' || idxSub === 'words') renderIndex()",
+                      "(idxSub === 'bank' || idxSub === 'words' || idxSub === 'dict') renderIndex()")
+    assert 'fluentia-grammar-dict-v5' in s
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -2373,6 +2662,7 @@ def inject_settings_extra(s):
     s = inject_quiz_retry(s)
     s = inject_bank_toggle_fix(s)
     s = inject_wn_delete(s)
+    s = inject_grammar_dict(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
