@@ -650,9 +650,7 @@ SETTINGS_JS = """<script>
 (function () {
   var NOTICES_URL = '__NOTICES_URL__';
   var APP_KEY = '__APP_KEY__';
-  var INLINE_NOTICES = [
-    { id: '2026-12-21-settings-notice', date: '2026-12-21', title: '설정·공지사항이 생겼어요', body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.' }
-  ];
+  var INLINE_NOTICES = [];
   var overlay = document.getElementById('settingsOverlay');
   var openBtn = document.getElementById('settingsBtn');
   var closeBtn = document.getElementById('settingsCloseBtn');
@@ -1443,9 +1441,6 @@ _TH_SETTINGS_PAIRS = [
     ('<h3>📢 공지사항</h3>', '<h3>📢 ประกาศ</h3>'),
     ('<div id="noticeList"><p>공지사항을 불러오는 중이에요…</p></div>',
      '<div id="noticeList"><p>กำลังโหลดประกาศ…</p></div>'),
-    ("title: '설정·공지사항이 생겼어요'", "title: 'มีการตั้งค่าและประกาศแล้ว'"),
-    ("body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.'",
-     "body: 'กดปุ่ม ⚙️ ด้านบนเพื่อเปลี่ยนธีมและขนาดตัวอักษร และดูประกาศได้'"),
     ("empty.textContent = '아직 공지사항이 없어요.';", "empty.textContent = 'ยังไม่มีประกาศ';"),
     ("box.textContent = '공지사항을 불러오는 중이에요…';", "box.textContent = 'กำลังโหลดประกาศ…';"),
     ("box.textContent = '공지사항을 불러오지 못했어요. 네트워크를 확인해 주세요.';",
@@ -1513,6 +1508,34 @@ def inject_th_settings(s):
     return s
 
 
+import re
+
+# fluentia-notice-close-v1: 옛 기본 공지 제거 + 설정창 배경 클릭 닫기 (멱등)
+_SETTINGS_BGCLOSE_JS = """<script>
+/* fluentia-settings-bgclose-v1: 설정 오버레이 배경(빈 공간)을 누르면 닫힌다.
+   시트 내부 클릭은 target 이 시트/자식이라 닫히지 않는다. X 버튼은 기존 그대로. */
+(function () {
+  var overlay = document.getElementById('settingsOverlay');
+  if (!overlay || overlay.__fluentiaBgClose) return;
+  overlay.__fluentiaBgClose = true;
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) overlay.classList.add('hidden');
+  });
+})();
+</script>
+"""
+
+
+def inject_notice_close(s):
+    """기본 공지 폴백에서 삭제된 공지 항목을 빼고, 배경 클릭 닫기를 보장한다(멱등)."""
+    s = re.sub(r"[ \t]*\{ id: '2026-12-21-settings-notice'[^\n]*\}\n", "", s)
+    if "fluentia-settings-bgclose-v1" not in s and 'id="settingsOverlay"' in s:
+        if "</body>" not in s:
+            raise RuntimeError("설정 배경 클릭 닫기 주입 실패: </body> 없음")
+        s = s.replace("</body>", _SETTINGS_BGCLOSE_JS + "</body>", 1)
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_dynamic_quiz(s)
@@ -1530,13 +1553,13 @@ def inject_settings_extra(s):
     s = s.replace("fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)",
                   "fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)")
     if "settingsExtraSec" in s:
-        return inject_th_settings(s)
+        return inject_notice_close(inject_th_settings(s))
     anchor = '      <div class="settings-sec">\n        <h3>학습 기록</h3>'
     if anchor not in s:
         raise RuntimeError("설정 추가 주입 실패: 학습 기록 섹션을 찾지 못했습니다")
     s = s.replace(anchor, SETTINGS_EXTRA_HTML + anchor, 1)
     s = _sub_once(r"</body>", lambda m: SETTINGS_EXTRA_JS + "</body>", s, "설정 추가 JS")
-    return inject_th_settings(s)
+    return inject_notice_close(inject_th_settings(s))
 
 def inject_settings(s, app_key, notices_url):
     """설정창(테마 이동+글자 크기+기록 초기화+버전)과 공지 목록을 생성물에 주입한다.
