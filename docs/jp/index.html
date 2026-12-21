@@ -826,7 +826,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
   <div class="lang-switch hidden" aria-hidden="true">
     <button class="lang-btn" id="langEnBtn" disabled tabindex="-1">🇺🇸 영어 (왕초보~고급)</button>
-    <button class="lang-btn active-jp" id="langJpBtn" disabled tabindex="-1">🇯🇵 일본어 (N1·N2)</button>
+    <button class="lang-btn active-jp" id="langJpBtn" disabled tabindex="-1">🇯🇵 일본어 (N5~N1)</button>
   </div>
 
 
@@ -957,7 +957,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
     <div id="quizDailyWrap">
       <div class="quiz-banner">
         <p class="qb-title" id="quizBannerTitle">🧩 오늘의 퀴즈</p>
-        <p class="qb-sub" id="quizBannerSub">Day와 무관하게 매일 새로 출제 · 랜덤 10문제 · 문법 + 단어 동적 퀴즈 혼합</p>
+        <p class="qb-sub" id="quizBannerSub">순서와 무관하게 매일 새로 출제 · 랜덤 10문제 · 문법 + 단어 동적 퀴즈 혼합</p>
       </div>
       <div class="quiz-retry-bar hidden" id="quizRetryBar">
         <span class="qr-text">❌ 틀린 문제 <strong id="quizWrongCount">0</strong>개 — 다음 퀴즈 맨 앞에 다시 출제돼요</span>
@@ -970,7 +970,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
       <div id="quizList"></div>
     </div>
     <div id="bankQuizWrap" class="hidden">
-      <p class="fav-head">🔍 비교 퀴즈 5문제 (Day와 무관 · 헷갈리는 문법 비교)</p>
+      <p class="fav-head">🔍 비교 퀴즈 5문제 (순서 무관 · 헷갈리는 문법 비교)</p>
       <div class="quiz-head">
         <span class="quiz-score" id="bankQuizScore">맞힌 개수 0 / 5</span>
         <button type="button" class="btn" id="bankQuizResetBtn">🔄 새 문제 (초기화)</button>
@@ -1085,7 +1085,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v74-f986239f0757';
+const APP_VERSION = 'lang-study-v75-e14d0f2bd6c5';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -6429,9 +6429,9 @@ function renderVocabBank(q) {
     if (!total) sumEl.textContent = '';
     else if (!searching) {
       const langLabel = isEnLang(curLang) ? '영어 필수 단어' : '일본어 필수 단어';
-      sumEl.textContent = `${langLabel} ${total}개 · ${allGroups.length}개 급수`;
+      sumEl.textContent = `${langLabel} ${total}개 · ${allGroups.length}개 단계`; /* fluentia-bug-sweep-v8 */
     } else {
-      sumEl.textContent = `표시 ${shown}개 / 전체 ${total}개 (${groups.length}개 급수)`;
+      sumEl.textContent = `표시 ${shown}개 / 전체 ${total}개`; /* fluentia-bug-sweep-v8 */
     }
   }
   updateIndexToggleAll([], null, searching);
@@ -7299,8 +7299,8 @@ function updateQuizRetryBar() {
   const sub = document.getElementById('quizBannerSub');
   if (sub) {
     sub.textContent = ids.length
-      ? `Day와 무관하게 매일 오전 6시 이후 새로 출제 · 랜덤 10문제 · 틀린 문제 ${ids.length}개 먼저 재출제`
-      : 'Day와 무관하게 매일 새로 출제 · 랜덤 10문제 · 문법 + 단어 동적 퀴즈 혼합';
+      ? `순서와 무관하게 매일 오전 6시 이후 새로 출제 · 랜덤 10문제 · 틀린 문제 ${ids.length}개 먼저 재출제`
+      : '순서와 무관하게 매일 새로 출제 · 랜덤 10문제 · 문법 + 단어 동적 퀴즈 혼합';
   }
 }
 
@@ -8708,7 +8708,7 @@ function gdItems(){
       var days=(DATA[lv]&&DATA[lv].days)||{};
       Object.keys(days).forEach(function(dk){
         (days[dk].grammars||[]).forEach(function(g){
-          add(g.grammar,g.desc,g.detail,lvLabel[lv]||lv,String(dk).padStart(2,'0'));
+          add(String(g.grammar||'').replace(/\s*\((?:초급|중급|고급)\)\s*$/,''),g.desc,g.detail,lvLabel[lv]||lv,String(dk).padStart(2,'0')); /* fluentia-bug-sweep-v8 */
         });
       });
     });
@@ -8830,7 +8830,7 @@ window.renderGrammarDict = function(q){
     row.setAttribute('aria-expanded', open?'true':'false');
     var caret=document.createElement('span'); caret.textContent=open?'▼':'▶';
     var main=document.createElement('span'); main.className='gd-main';
-    var meta=(function(){/* fluentia-label-fix-v7 */var conv={'A1':'왕초보','A2':'입문','B1':'초급','B2':'중급','C1':'고급','C2':'고급'};var parts=[];it.levels.concat(it.srcs.slice(0,3)).forEach(function(x){String(x).split('·').forEach(function(t){t=t.trim(); t=conv[t]||t;var base=t.replace(/\s+(문법|단어)$/,'');if(base!==t && parts.indexOf(base)>=0) return;if(t && parts.indexOf(t)<0) parts.push(t);});});return parts.join(' · ');})();
+    var meta=(function(){/* fluentia-bug-sweep-v8 */var conv={'A1':'왕초보','A2':'입문','B1':'초급','B2':'중급','C1':'고급','C2':'고급'};var lv=(it.levels||[]).map(function(x){return conv[x]||x;}).filter(Boolean);if(lv.length) return lv[0];var src=(it.srcs||[]).filter(function(x){return x&&!/^\d+$/.test(String(x).trim());});return src.length?String(src[0]).trim():'';})();
     main.innerHTML='<span class="gd-title"></span>'+(it.desc?'<span class="gd-sub"></span>':'')+(meta?'<span class="gd-meta"></span>':'');
     main.querySelector('.gd-title').textContent=it.title;
     if(it.desc) main.querySelector('.gd-sub').textContent=gdPlain(it.desc);
@@ -9003,7 +9003,7 @@ if(!TH){
           var caret = document.createElement('span'); caret.textContent = open ? '▼' : '▶';
           var main = document.createElement('span'); main.className = 'gd-main';
           main.innerHTML = '<span class="gd-title"></span>' + (g.desc ? '<span class="gd-sub"></span>' : '');
-          main.querySelector('.gd-title').textContent = thPlain(g.grammar).trim();
+          main.querySelector('.gd-title').textContent = thPlain(g.grammar).trim().replace(/\s*\((?:초급|중급|고급)\)\s*$/,''); /* fluentia-bug-sweep-v8 */
           if(g.desc) main.querySelector('.gd-sub').textContent = thPlain(g.desc);
           row.appendChild(caret); row.appendChild(main);
           var detail = document.createElement('div');
