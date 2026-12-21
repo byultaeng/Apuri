@@ -2010,12 +2010,247 @@ def inject_wrongnote(s):
     return s.replace("</body>", WRONGNOTE_JS + "</body>", 1)
 
 
+# fluentia-quiz-retry-v1: 퀴즈 답 취소·변경 (멱등)
+QUIZ_RETRY_JS = r"""
+<style>
+/* fluentia-quiz-retry-v1 */
+.quiz-retry-hint{font-size:12.5px;color:var(--ink-muted,#6b7280);margin:8px 2px 0;line-height:1.5}
+#quizList .quiz-choice:not(:disabled),#bankQuizCards .quiz-choice:not(:disabled){cursor:pointer}
+</style>
+<script>
+/* fluentia-quiz-retry-v1: 답한 보기 재클릭=취소, 다른 보기 클릭=답 변경.
+   점수는 답 상태로 계산돼 최종 답 기준. 오답노트·틀린문제 기록은
+   세션 첫 답 전 스냅샷으로 되돌린 뒤 최종 답만 다시 기록해 중복 방지. */
+(function () {
+  var TH = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  var sessions = {};
+  function normLang(lang) {
+    lang = String(lang || '');
+    if (TH) return 'th';
+    if (lang === 'jp' || /^n[1-5]$/.test(lang)) return 'jp';
+    return 'en';
+  }
+  function noteKey(lang) { return 'fluentia_wrongnote_' + normLang(lang); }
+  function loadNote(lang) {
+    try {
+      var arr = JSON.parse(localStorage.getItem(noteKey(lang)) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveNote(lang, arr) {
+    try { localStorage.setItem(noteKey(lang), JSON.stringify(arr.slice(0, 300))); } catch (e) {}
+  }
+  function snapshot(lang, q, trackWrong) {
+    var arr = loadNote(lang);
+    var idx = -1;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === q.id) { idx = i; break; }
+    var snap = {
+      entry: idx >= 0 ? JSON.parse(JSON.stringify(arr[idx])) : null,
+      index: idx,
+      wasWrong: false
+    };
+    if (trackWrong && typeof loadWrongQuizIds === 'function') {
+      try { snap.wasWrong = loadWrongQuizIds(lang).indexOf(q.id) >= 0; } catch (e) {}
+    }
+    return snap;
+  }
+  function restore(lang, q, snap, trackWrong) {
+    var arr = loadNote(lang).filter(function (e) { return e.id !== q.id; });
+    if (snap.entry) arr.splice(Math.min(Math.max(snap.index, 0), arr.length), 0, snap.entry);
+    saveNote(lang, arr);
+    if (trackWrong && typeof recordQuizResult === 'function') {
+      recordQuizResult(lang, q.id, !snap.wasWrong);
+    }
+    if (typeof window.wnRender === 'function') window.wnRender();
+  }
+  window.qrRecord = function (lang, q, chosen, sessionKey, trackWrong) {
+    if (!q || !q.id) return;
+    var key = String(sessionKey || '') + '|' + normLang(lang) + '|' + q.id;
+    var sess = sessions[key];
+    if (!sess) {
+      sess = sessions[key] = { snap: snapshot(lang, q, trackWrong), trackWrong: !!trackWrong };
+    } else if (!(chosen === q.ans && !sess.snap.entry)) {
+      /* 최종 정답이고 기존 기록이 없으면, 이번에 틀렸던 기록은 해결 표시로 남긴다.
+         그 외에는 스냅샷으로 되돌린 뒤 최종 답만 기록해 횟수 중복을 막는다. */
+      restore(lang, q, sess.snap, sess.trackWrong);
+    }
+    if (trackWrong && typeof recordQuizResult === 'function') {
+      recordQuizResult(lang, q.id, chosen === q.ans);
+    }
+    if (typeof window.wnRecord === 'function') window.wnRecord(lang, q, chosen);
+  };
+  window.qrReset = function (lang, q, sessionKey, trackWrong) {
+    if (!q || !q.id) return;
+    var key = String(sessionKey || '') + '|' + normLang(lang) + '|' + q.id;
+    var sess = sessions[key];
+    if (sess) {
+      restore(lang, q, sess.snap, sess.trackWrong);
+      delete sessions[key];
+    }
+  };
+})();
+</script>
+"""
+
+def inject_quiz_retry(s):
+    """퀴즈 답 취소·변경 주입(멱등). inject_wrongnote·inject_dynamic_quiz 뒤에 호출."""
+    if "fluentia-quiz-retry-v1" in s:
+        return s
+    # 1) 오늘의 퀴즈: 답한 뒤에도 보기 클릭 가능
+    old_daily = (
+        "      if (answered) {\n"
+        "        b.disabled = true;\n"
+        "        if (origIdx === q.ans) b.classList.add('correct');\n"
+        "        else if (origIdx === chosen) b.classList.add('wrong');\n"
+        "      } else {\n"
+        "        b.onclick = () => answerQuiz(qid, origIdx);\n"
+        "      }"
+    )
+    if old_daily not in s:
+        raise RuntimeError("퀴즈 다시풀기 주입 실패: 오늘의 퀴즈 보기 앵커 없음")
+    s = s.replace(old_daily, (
+        "      if (answered) {\n"
+        "        if (origIdx === q.ans) b.classList.add('correct');\n"
+        "        else if (origIdx === chosen) b.classList.add('wrong');\n"
+        "      }\n"
+        "      b.setAttribute('aria-pressed', answered && origIdx === chosen ? 'true' : 'false');\n"
+        "      b.onclick = () => answerQuiz(qid, origIdx);"
+    ), 1)
+    # 2) 도감 비교퀴즈: 답한 뒤에도 보기 클릭 가능 + 같은 보기 재클릭 취소
+    old_bank = (
+        "      if (typeof chosen === 'number') {\n"
+        "        b.disabled = true;\n"
+        "        if (ci === q.ans) b.classList.add('correct');\n"
+        "        else if (ci === chosen) b.classList.add('wrong');\n"
+        "      } else {\n"
+        "        b.onclick = () => { bankQuizAnswers[curLang + qi] = ci; "
+        "if (window.wnRecord) wnRecord(bankLangKey(), q, ci); renderBankQuiz(); };\n"
+        "      }"
+    )
+    if old_bank not in s:
+        raise RuntimeError("퀴즈 다시풀기 주입 실패: 비교퀴즈 보기 앵커 없음")
+    s = s.replace(old_bank, (
+        "      if (typeof chosen === 'number') {\n"
+        "        if (ci === q.ans) b.classList.add('correct');\n"
+        "        else if (ci === chosen) b.classList.add('wrong');\n"
+        "      }\n"
+        "      b.setAttribute('aria-pressed', typeof chosen === 'number' && ci === chosen ? 'true' : 'false');\n"
+        "      b.onclick = () => {\n"
+        "        var _sk = 'bank|' + bankLangKey() + '|' + ((set.indices || []).join(','));\n"
+        "        if (bankQuizAnswers[curLang + qi] === ci) {\n"
+        "          delete bankQuizAnswers[curLang + qi];\n"
+        "          if (window.qrReset) qrReset(bankLangKey(), q, _sk, false);\n"
+        "        } else {\n"
+        "          bankQuizAnswers[curLang + qi] = ci;\n"
+        "          if (window.qrRecord) qrRecord(bankLangKey(), q, ci, _sk, false);\n"
+        "          else if (window.wnRecord) wnRecord(bankLangKey(), q, ci);\n"
+        "        }\n"
+        "        renderBankQuiz();\n"
+        "      };"
+    ), 1)
+    # 3) answerQuiz: 같은 보기 재클릭 취소, 다른 보기 답 변경
+    old_ans_en = (
+        "function answerQuiz(qid, origIdx) {\n"
+        "  const lang = curLang;\n"
+        "  const st = loadQuizState(lang);\n"
+        "  if (!st || st.ids.indexOf(qid) < 0) return;\n"
+        "  const q = quizItemsById(lang, st)[qid];\n"
+        "  st.answers[qid] = origIdx;\n"
+        "  saveQuizState(lang, st);\n"
+        "  try { localStorage.setItem('quiz_' + lang + '_' + qid, String(origIdx)); } catch (e) {}\n"
+        "  if (q && !q.dyn) recordQuizResult(lang, qid, origIdx === q.ans);\n"
+        "  if (q && window.wnRecord) wnRecord(lang, q, origIdx);\n"
+        "  renderQuiz();\n"
+        "}"
+    )
+    old_ans_th = (
+        "function answerQuiz(qid, origIdx) {\n"
+        "  const st = loadQuizState();\n"
+        "  if (!st || st.ids.indexOf(qid) < 0) return;\n"
+        "  st.answers[qid] = origIdx;\n"
+        "  saveQuizState(st);\n"
+        "  var _wq = quizItemsById(st)[qid];\n"
+        "  if (_wq && window.wnRecord) wnRecord('th', _wq, origIdx);\n"
+        "  renderQuiz();\n"
+        "}"
+    )
+    if old_ans_en in s:
+        s = s.replace(old_ans_en, (
+            "function answerQuiz(qid, origIdx) {\n"
+            "  const lang = curLang;\n"
+            "  const st = loadQuizState(lang);\n"
+            "  if (!st || st.ids.indexOf(qid) < 0) return;\n"
+            "  const q = quizItemsById(lang, st)[qid];\n"
+            "  var _sk = 'daily|' + lang + '|' + (st.day || '') + '|' + st.ids.join(',');\n"
+            "  if (st.answers[qid] === origIdx) {\n"
+            "    delete st.answers[qid];\n"
+            "    saveQuizState(lang, st);\n"
+            "    try { localStorage.removeItem('quiz_' + lang + '_' + qid); } catch (e) {}\n"
+            "    if (q && window.qrReset) qrReset(lang, q, _sk, !q.dyn);\n"
+            "  } else {\n"
+            "    st.answers[qid] = origIdx;\n"
+            "    saveQuizState(lang, st);\n"
+            "    try { localStorage.setItem('quiz_' + lang + '_' + qid, String(origIdx)); } catch (e) {}\n"
+            "    if (q && window.qrRecord) qrRecord(lang, q, origIdx, _sk, !q.dyn);\n"
+            "    else if (q) { if (!q.dyn) recordQuizResult(lang, qid, origIdx === q.ans);"
+            " if (window.wnRecord) wnRecord(lang, q, origIdx); }\n"
+            "  }\n"
+            "  renderQuiz();\n"
+            "}"
+        ), 1)
+    elif old_ans_th in s:
+        s = s.replace(old_ans_th, (
+            "function answerQuiz(qid, origIdx) {\n"
+            "  const st = loadQuizState();\n"
+            "  if (!st || st.ids.indexOf(qid) < 0) return;\n"
+            "  var _wq = quizItemsById(st)[qid];\n"
+            "  var _sk = 'daily|th|' + quizStateKey() + '|' + st.ids.join(',');\n"
+            "  if (st.answers[qid] === origIdx) {\n"
+            "    delete st.answers[qid];\n"
+            "    saveQuizState(st);\n"
+            "    if (_wq && window.qrReset) qrReset('th', _wq, _sk, false);\n"
+            "  } else {\n"
+            "    st.answers[qid] = origIdx;\n"
+            "    saveQuizState(st);\n"
+            "    if (_wq && window.qrRecord) qrRecord('th', _wq, origIdx, _sk, false);\n"
+            "    else if (_wq && window.wnRecord) wnRecord('th', _wq, origIdx);\n"
+            "  }\n"
+            "  renderQuiz();\n"
+            "}"
+        ), 1)
+    else:
+        raise RuntimeError("퀴즈 다시풀기 주입 실패: answerQuiz 앵커 없음")
+    # 4) 해설 아래 안내 문구
+    hint = (
+        "      card.appendChild(exp);\n"
+        "      const _hint = document.createElement('p');\n"
+        "      _hint.className = 'quiz-retry-hint';\n"
+        "      _hint.textContent = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0\n"
+        "        ? 'แตะตัวเลือกเดิมอีกครั้งเพื่อยกเลิก · แตะตัวเลือกอื่นเพื่อเปลี่ยนคำตอบ'\n"
+        "        : '같은 보기를 다시 누르면 취소 · 다른 보기를 누르면 답이 바뀌어요';\n"
+        "      card.appendChild(_hint);\n"
+    )
+    for tail in ("    }\n    listEl.appendChild(card);", "    }\n    el.appendChild(card);"):
+        old = "      card.appendChild(exp);\n" + tail
+        if old not in s:
+            raise RuntimeError("퀴즈 다시풀기 주입 실패: 해설 앵커 없음 " + tail)
+        s = s.replace(old, hint + tail, 1)
+    # 5) 오답노트 렌더 함수 노출 (취소 시 목록·개수 갱신)
+    old_wn = "  window.wnRecord = function (lang, q, chosen) {"
+    if old_wn in s and "window.wnRender" not in s:
+        s = s.replace(old_wn, "  window.wnRender = renderNote;\n" + old_wn, 1)
+    if "</body>" not in s:
+        raise RuntimeError("퀴즈 다시풀기 주입 실패: </body> 없음")
+    return s.replace("</body>", QUIZ_RETRY_JS + "</body>", 1)
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
     s = inject_wordbank(s)
     s = inject_wrongnote(s)
     s = inject_dynamic_quiz(s)
+    s = inject_quiz_retry(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
