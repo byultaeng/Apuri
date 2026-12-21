@@ -1629,9 +1629,91 @@ def inject_theme_color(s):
     return s
 
 
+# fluentia-wordbank-v1: 단어 도감 확장 연동 (멱등)
+def inject_wordbank(s):
+    """단어 도감(뱅크) 확장 연동(멱등): 동적 퀴즈 풀에 도감 단어 포함,
+    품사·영역 표시/검색, TTS 듣기 버튼, 검색 결과 그룹당 100개 상한."""
+    if "fluentia-wordbank-v1" in s:
+        return s
+    if "function dynWordPool(lang) {" not in s:
+        return s
+    # 1) 동적 퀴즈 풀에 도감 단어 추가 (레벨에 맞는 급수만)
+    old = """  Object.values(days).forEach(d => {
+    (d.words || []).forEach(w => {
+      if (!w || !w.w || !w.m) return;
+      const k = dynNorm(w.w) + '|' + dynNorm(w.m);
+      if (seen.has(k)) return;
+      seen.add(k); out.push(w);
+    });
+  });
+  return out;
+}"""
+    new = """  Object.values(days).forEach(d => {
+    (d.words || []).forEach(w => {
+      if (!w || !w.w || !w.m) return;
+      const k = dynNorm(w.w) + '|' + dynNorm(w.m);
+      if (seen.has(k)) return;
+      seen.add(k); out.push(w);
+    });
+  });
+  /* fluentia-wordbank-v1: 단어 도감 단어도 동적 퀴즈 풀에 포함(현재 레벨 급수만) */
+  try {
+    const bankLevels = { enz: ['A2'], eni: ['A2', 'B1'], en: ['B1', 'B2'], enm: ['B2', 'C1'], ena: ['C1'],
+      n5: ['N5'], n4: ['N4'], n3: ['N3'], n2: ['N2'], n1: ['N1'], jp: ['N5', 'N4', 'N3', 'N2', 'N1'] }[lang];
+    const bankLang = (lang === 'jp' || /^n[1-5]$/.test(lang)) ? 'jp'
+      : (['enz', 'eni', 'en', 'enm', 'ena'].indexOf(lang) >= 0 ? 'en' : null);
+    if (bankLevels && bankLang && typeof BANK_VOCAB !== 'undefined') {
+      (BANK_VOCAB[bankLang] || []).forEach((w, i) => {
+        if (!w || !w.w || !w.m || bankLevels.indexOf(w.level) < 0) return;
+        const k = dynNorm(w.w) + '|' + dynNorm(w.m);
+        if (seen.has(k)) return;
+        seen.add(k);
+        out.push({ id: 'bank_' + bankLang + '_' + i, w: w.w, m: w.m, ex: w.ex || '' });
+      });
+    }
+  } catch (e) {}
+  return out;
+}"""
+    assert old in s, "dynWordPool anchor"
+    s = s.replace(old, new, 1)
+    # 2) 검색 hay에 품사·영역 포함
+    s = s.replace(
+        "const hay = idxNorm([groupName || '', item.w, item.r, item.m, item.ex, item.level].join(' '));",
+        "const hay = idxNorm([groupName || '', item.w, item.r, item.m, item.ex, item.level, item.pos, item.cat].join(' '));", 1)
+    # 3) 검색 결과 그룹당 100개 상한(렌더링 성능)
+    s = s.replace(
+        "const pageItems = searching ? items : items.slice(vPage * BANK_PAGE_SIZE, vPage * BANK_PAGE_SIZE + BANK_PAGE_SIZE);",
+        "const pageItems = searching ? items.slice(0, 100) : items.slice(vPage * BANK_PAGE_SIZE, vPage * BANK_PAGE_SIZE + BANK_PAGE_SIZE);", 1)
+    # 4) 상세: 품사·영역 표시 + TTS 듣기 버튼(음원 없는 단어 폴백)
+    old_detail = """        const mean = document.createElement('p');
+        mean.className = 'idx-word-mean';
+        mean.textContent = item.r ? `${item.r} — ${item.m}` : item.m;
+        detail.appendChild(mean);"""
+    new_detail = """        const mean = document.createElement('p');
+        mean.className = 'idx-word-mean';
+        mean.textContent = (item.pos ? item.pos + ' · ' : '') + (item.r ? `${item.r} — ${item.m}` : item.m)
+          + (item.cat ? ' (' + item.cat + ')' : '');
+        detail.appendChild(mean);
+        const speakBtn = document.createElement('button');
+        speakBtn.type = 'button';
+        speakBtn.className = 'btn';
+        speakBtn.textContent = '🔊 듣기';
+        speakBtn.onclick = () => {
+          if (typeof playItemAudio === 'function') {
+            playItemAudio('bank_' + bankLangKey() + '_' + item.w, item.w,
+              bankLangKey() === 'jp' ? 'ja-JP' : 'en-US', speakBtn, '🔊 듣기');
+          }
+        };
+        detail.appendChild(speakBtn);"""
+    if old_detail in s:
+        s = s.replace(old_detail, new_detail, 1)
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
+    s = inject_wordbank(s)
     s = inject_dynamic_quiz(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
