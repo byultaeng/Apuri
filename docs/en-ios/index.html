@@ -1060,7 +1060,7 @@ function dayLabel(lang, d) {
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v60-f3dc296e002b';
+const APP_VERSION = 'lang-study-v61-f3dc296e002b';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -8324,6 +8324,57 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   });
   // 보류 중이던 업데이트(퀴즈 종료·가드 만료)를 주기적으로 다시 시도한다
   setInterval(function () { if (updateReady()) maybeAutoApply(); }, 5000);
+})();
+</script>
+
+<script>
+/* fluentia-version-status-v1: 설정 열 때 version.json(no-store) 확인해
+   "v61 · 최신 버전이에요" / "v60 · 새 버전 v61 업데이트 중…" 표시. 실패 시 버전만. */
+(function () {
+  function shortVer(v) {
+    var m = String(v || '').match(/-v(\d+)/);
+    return m ? 'v' + m[1] : String(v || '');
+  }
+  function verNum(v) {
+    var m = String(v || '').match(/-v(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function isThai() {
+    return (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  }
+  function render(remote) {
+    var el = document.getElementById('settingsVersion');
+    if (!el || typeof APP_VERSION !== 'string' || APP_VERSION.indexOf('__APP_VERSION__') > -1) return;
+    var cur = shortVer(APP_VERSION);
+    if (!remote) { el.textContent = cur; return; }
+    if (verNum(remote) > verNum(APP_VERSION)) {
+      el.textContent = isThai()
+        ? cur + ' · กำลังอัปเดตเป็นเวอร์ชันใหม่ ' + shortVer(remote) + '…'
+        : cur + ' · 새 버전 ' + shortVer(remote) + ' 업데이트 중…';
+    } else {
+      el.textContent = isThai() ? cur + ' · เป็นเวอร์ชันล่าสุด' : cur + ' · 최신 버전이에요';
+    }
+  }
+  function check() {
+    if (typeof APP_VERSION !== 'string' || APP_VERSION.indexOf('__APP_VERSION__') > -1) return;
+    render(null);
+    var url = (typeof UPDATE_VERSION_URL === 'string' && UPDATE_VERSION_URL)
+      ? UPDATE_VERSION_URL : '../version.json';
+    try {
+      fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) { return res && res.ok ? res.json() : null; })
+        .then(function (data) { render(data && typeof data.version === 'string' ? data.version : null); })
+        .catch(function () { render(null); });
+    } catch (e) { render(null); }
+  }
+  var btn = document.getElementById('settingsBtn');
+  if (btn) btn.addEventListener('click', function () { setTimeout(check, 0); });
+  var overlay = document.getElementById('settingsOverlay');
+  if (overlay && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (!overlay.classList.contains('hidden')) check();
+    }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+  }
 })();
 </script>
 </body>
