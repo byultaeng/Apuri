@@ -654,8 +654,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .theme-btn .theme-dot { width:14px; height:14px; border-radius:50%; border:1px solid rgba(0,0,0,.18); flex:0 0 auto; }
   .theme-btn[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-soft); }
   .theme-btn:focus-visible, .theme-settings summary:focus-visible { outline:none; box-shadow:0 0 0 3px var(--accent-soft); border-radius:12px; }
-
-  /* 설정창 + 공지사항 (sync 주입) */
+  /* 설정창 + 공지사항 */
   .settings-btn { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line);
     background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; }
   .settings-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -679,6 +678,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .settings-opt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   .settings-danger { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line);
     background: var(--surface); color: #DC2626; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .settings-danger.armed { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
   .notice-item { padding: 10px 0; border-top: 1px dashed var(--line); }
   .notice-item:first-child { border-top: none; padding-top: 0; }
   .notice-meta { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; }
@@ -1015,7 +1015,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v49-047500e65337';
+const APP_VERSION = 'lang-study-v50-1bb5c5619d0c';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.740],
   ew102: ['../audio/en_words_d1.mp3', 1.326, 2.338],
@@ -7517,6 +7517,145 @@ window.fluentiaCheckForUpdate = checkForUpdate;
 </script>
 
 <script>
+/* ---- 설정창 + 공지사항. 공지는 notices.json 을 읽어 표시만 한다.
+   작성은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)만 파일 커밋으로 한다.
+   피클 미니앱·오프라인에서는 아래 INLINE_NOTICES 기본 공지를 보여 준다. ---- */
+(function () {
+  var NOTICES_URL = '../notices.json';
+  var APP_KEY = 'jp';
+  var INLINE_NOTICES = [
+    { id: '2026-12-21-settings-notice', date: '2026-12-21', title: '설정·공지사항이 생겼어요', body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.', author: '뮤즈2' }
+  ];
+  var overlay = document.getElementById('settingsOverlay');
+  var openBtn = document.getElementById('settingsBtn');
+  var closeBtn = document.getElementById('settingsCloseBtn');
+  if (!overlay || !openBtn) return;
+  var lastFocus = null;
+  var noticesLoaded = false;
+  function open() {
+    lastFocus = document.activeElement;
+    overlay.classList.remove('hidden');
+    var v = document.getElementById('settingsVersion');
+    if (v && typeof APP_VERSION !== 'undefined') {
+      var deployed = (typeof isDeployedAppVersion === 'function')
+        ? isDeployedAppVersion()
+        : String(APP_VERSION).indexOf('__APP_VERSION__') === -1;
+      v.textContent = deployed ? ('앱 버전 ' + APP_VERSION) : '앱 버전 피클 미니앱';
+    }
+    if (!noticesLoaded) { noticesLoaded = true; loadNotices(); }
+    if (closeBtn) closeBtn.focus();
+  }
+  function close() {
+    overlay.classList.add('hidden');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close();
+  });
+
+  function renderNotices(list) {
+    var box = document.getElementById('noticeList');
+    if (!box) return;
+    box.textContent = '';
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.textContent = '아직 공지사항이 없어요.';
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (n) {
+      var item = document.createElement('article');
+      item.className = 'notice-item';
+      var meta = document.createElement('div');
+      meta.className = 'notice-meta';
+      meta.textContent = [n.date, n.author].filter(Boolean).join(' · ');
+      var title = document.createElement('div');
+      title.className = 'notice-title';
+      title.textContent = n.title || '';
+      var body = document.createElement('p');
+      body.className = 'notice-body';
+      body.textContent = n.body || '';
+      item.appendChild(meta); item.appendChild(title); item.appendChild(body);
+      box.appendChild(item);
+    });
+  }
+  function pickNotices(data) {
+    return (data && Array.isArray(data.notices) ? data.notices : [])
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY); })
+      .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+  }
+  function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
+  function loadNotices() {
+    var box = document.getElementById('noticeList');
+    if (box) box.textContent = '공지사항을 불러오는 중이에요…';
+    if (!NOTICES_URL || NOTICES_URL.indexOf('__') === 0) { renderNotices(inlineNotices()); return; }
+    fetch(NOTICES_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) { renderNotices(pickNotices(data)); })
+      .catch(function () {
+        var fallback = inlineNotices();
+        if (fallback.length) { renderNotices(fallback); return; }
+        if (box) box.textContent = '공지사항을 불러오지 못했어요. 네트워크를 확인해 주세요.';
+        noticesLoaded = false;
+      });
+  }
+
+  var FONT_KEY = 'fluentia_font_size';
+  var fontBtns = Array.prototype.slice.call(document.querySelectorAll('[data-font-size]'));
+  function applyFont(size) {
+    var wrap = document.getElementById('appRoot');
+    if (wrap) wrap.style.zoom = size === 'large' ? '1.12' : '';
+    fontBtns.forEach(function (b) {
+      var on = b.getAttribute('data-font-size') === size;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  var savedFont = 'normal';
+  try { if (localStorage.getItem(FONT_KEY) === 'large') savedFont = 'large'; } catch (e) {}
+  applyFont(savedFont);
+  fontBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var size = b.getAttribute('data-font-size');
+      try {
+        if (size === 'large') localStorage.setItem(FONT_KEY, 'large');
+        else localStorage.removeItem(FONT_KEY);
+      } catch (e) {}
+      applyFont(size);
+    });
+  });
+
+  var resetBtn = document.getElementById('settingsResetBtn');
+  var resetArmed = false;
+  var resetTimer = null;
+  function resetLabel() {
+    if (resetBtn) resetBtn.textContent = resetArmed ? '정말 초기화할까요? 다시 누르세요' : '학습 기록 초기화';
+    if (resetBtn) resetBtn.classList.toggle('armed', resetArmed);
+  }
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    if (!resetArmed) {
+      resetArmed = true;
+      resetLabel();
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () { resetArmed = false; resetLabel(); }, 4000);
+      return;
+    }
+    resetArmed = false;
+    if (resetTimer) clearTimeout(resetTimer);
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (/^(lang_|quiz_|fluentia_favs_|fluentia_jp_level|fluentia_en_level)/.test(k)) localStorage.removeItem(k);
+      });
+    } catch (e) {}
+    location.reload();
+  });
+})();
+</script>
+
+<script>
 /* ---- iPhone '홈 화면에 추가' 안내 배너 (jp-ios 전용) ----
    - iOS Safari 일반 브라우저(window.navigator.standalone !== true 이고 display-mode: standalone 도 아닐 때)에서만 표시
    - 홈 화면 앱 모드로 열면 숨김. 닫기(×) 누르면 localStorage 에 기억해 다시 뜨지 않음. ---- */
@@ -7567,117 +7706,6 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showInstallBanner);
   else showInstallBanner();
-})();
-</script>
-
-<script>
-/* ---- 설정창 + 공지사항 (sync 주입). 공지는 notices.json 을 읽어 표시만 한다.
-   작성은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)만 파일 커밋으로 한다. ---- */
-(function () {
-  var overlay = document.getElementById('settingsOverlay');
-  var openBtn = document.getElementById('settingsBtn');
-  var closeBtn = document.getElementById('settingsCloseBtn');
-  if (!overlay || !openBtn) return;
-  var lastFocus = null;
-  var noticesLoaded = false;
-  function open() {
-    lastFocus = document.activeElement;
-    overlay.classList.remove('hidden');
-    var v = document.getElementById('settingsVersion');
-    if (v && typeof APP_VERSION !== 'undefined') v.textContent = '앱 버전 ' + APP_VERSION;
-    if (!noticesLoaded) { noticesLoaded = true; loadNotices(); }
-    if (closeBtn) closeBtn.focus();
-  }
-  function close() {
-    overlay.classList.add('hidden');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  openBtn.addEventListener('click', open);
-  if (closeBtn) closeBtn.addEventListener('click', close);
-  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close();
-  });
-
-  function renderNotices(list) {
-    var box = document.getElementById('noticeList');
-    if (!box) return;
-    box.textContent = '';
-    if (!list.length) {
-      var empty = document.createElement('p');
-      empty.textContent = '아직 공지사항이 없어요.';
-      box.appendChild(empty);
-      return;
-    }
-    list.forEach(function (n) {
-      var item = document.createElement('article');
-      item.className = 'notice-item';
-      var meta = document.createElement('div');
-      meta.className = 'notice-meta';
-      meta.textContent = [n.date, n.author].filter(Boolean).join(' · ');
-      var title = document.createElement('div');
-      title.className = 'notice-title';
-      title.textContent = n.title || '';
-      var body = document.createElement('p');
-      body.className = 'notice-body';
-      body.textContent = n.body || '';
-      item.appendChild(meta); item.appendChild(title); item.appendChild(body);
-      box.appendChild(item);
-    });
-  }
-  function loadNotices() {
-    var box = document.getElementById('noticeList');
-    if (box) box.textContent = '공지사항을 불러오는 중이에요…';
-    fetch('../notices.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) {
-        var app = 'jp';
-        var list = (data && Array.isArray(data.notices) ? data.notices : [])
-          .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === app); })
-          .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
-        renderNotices(list);
-      })
-      .catch(function () {
-        if (box) box.textContent = '공지사항을 불러오지 못했어요. 네트워크를 확인해 주세요.';
-        noticesLoaded = false;
-      });
-  }
-
-  var FONT_KEY = 'fluentia_font_size';
-  var fontBtns = Array.prototype.slice.call(document.querySelectorAll('[data-font-size]'));
-  function applyFont(size) {
-    var wrap = document.getElementById('appRoot');
-    if (wrap) wrap.style.zoom = size === 'large' ? '1.12' : '';
-    fontBtns.forEach(function (b) {
-      var on = b.getAttribute('data-font-size') === size;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  var savedFont = 'normal';
-  try { if (localStorage.getItem(FONT_KEY) === 'large') savedFont = 'large'; } catch (e) {}
-  applyFont(savedFont);
-  fontBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var size = b.getAttribute('data-font-size');
-      try {
-        if (size === 'large') localStorage.setItem(FONT_KEY, 'large');
-        else localStorage.removeItem(FONT_KEY);
-      } catch (e) {}
-      applyFont(size);
-    });
-  });
-
-  var resetBtn = document.getElementById('settingsResetBtn');
-  if (resetBtn) resetBtn.addEventListener('click', function () {
-    if (!window.confirm('이 기기의 학습 기록(진도·퀴즈·즐겨찾기)을 모두 지울까요?')) return;
-    try {
-      Object.keys(localStorage).forEach(function (k) {
-        if (/^(lang_|quiz_|fluentia_favs_|fluentia_jp_level|fluentia_en_level)/.test(k)) localStorage.removeItem(k);
-      });
-    } catch (e) {}
-    location.reload();
-  });
 })();
 </script>
 </body>

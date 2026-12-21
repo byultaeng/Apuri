@@ -604,13 +604,14 @@ __GA__
 
 
 
-# ---- 설정창 + 공지사항 (sync 주입: 원본 mini-apps/lang-study 를 건드리지 않고 생성물에만 넣는다) ----
+# ---- 설정창 + 공지사항 (원본 mini-apps/lang-study 에 역반영된 설정창을 생성물에 맞춰 준다) ----
 # 공지 데이터는 docs/notices.json 한 파일. 작성 권한은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)로 통제되며,
 # 앱 안에는 입력칸을 두지 않는다(정적 페이지에서는 작성자 인증이 불가능하기 때문).
 # 운영자는 notices.json 의 notices 배열 맨 앞에 {id, date, title, body, author, audience?} 를 추가해 커밋한다.
 # audience 를 생략하면 전 앱, "en"/"jp"/"th"/"all" 이면 해당 앱에만 표시된다.
-SETTINGS_CSS = """
-  /* 설정창 + 공지사항 (sync 주입) */
+# 원본에는 설정창이 __NOTICES_URL__·__APP_KEY__ 자리표시자와 함께 들어 있고, 여기서 대상별 값만 치환한다.
+# 설정창이 없는 템플릿(hanmal_template.html)에는 아래 상수로 그대로 주입한다.
+SETTINGS_CSS = """  /* 설정창 + 공지사항 */
   .settings-btn { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line);
     background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; }
   .settings-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -634,6 +635,7 @@ SETTINGS_CSS = """
   .settings-opt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   .settings-danger { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line);
     background: var(--surface); color: #DC2626; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .settings-danger.armed { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
   .notice-item { padding: 10px 0; border-top: 1px dashed var(--line); }
   .notice-item:first-child { border-top: none; padding-top: 0; }
   .notice-meta { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; }
@@ -641,11 +643,16 @@ SETTINGS_CSS = """
   .notice-body { margin: 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
 """
 
-SETTINGS_JS = """
-<script>
-/* ---- 설정창 + 공지사항 (sync 주입). 공지는 notices.json 을 읽어 표시만 한다.
-   작성은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)만 파일 커밋으로 한다. ---- */
+SETTINGS_JS = """<script>
+/* ---- 설정창 + 공지사항. 공지는 notices.json 을 읽어 표시만 한다.
+   작성은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)만 파일 커밋으로 한다.
+   피클 미니앱·오프라인에서는 아래 INLINE_NOTICES 기본 공지를 보여 준다. ---- */
 (function () {
+  var NOTICES_URL = '__NOTICES_URL__';
+  var APP_KEY = '__APP_KEY__';
+  var INLINE_NOTICES = [
+    { id: '2026-12-21-settings-notice', date: '2026-12-21', title: '설정·공지사항이 생겼어요', body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.', author: '뮤즈2' }
+  ];
   var overlay = document.getElementById('settingsOverlay');
   var openBtn = document.getElementById('settingsBtn');
   var closeBtn = document.getElementById('settingsCloseBtn');
@@ -656,7 +663,12 @@ SETTINGS_JS = """
     lastFocus = document.activeElement;
     overlay.classList.remove('hidden');
     var v = document.getElementById('settingsVersion');
-    if (v && typeof APP_VERSION !== 'undefined') v.textContent = '앱 버전 ' + APP_VERSION;
+    if (v && typeof APP_VERSION !== 'undefined') {
+      var deployed = (typeof isDeployedAppVersion === 'function')
+        ? isDeployedAppVersion()
+        : String(APP_VERSION).indexOf('__APP_VERSION__') === -1;
+      v.textContent = deployed ? ('앱 버전 ' + APP_VERSION) : '앱 버전 피클 미니앱';
+    }
     if (!noticesLoaded) { noticesLoaded = true; loadNotices(); }
     if (closeBtn) closeBtn.focus();
   }
@@ -697,19 +709,22 @@ SETTINGS_JS = """
       box.appendChild(item);
     });
   }
+  function pickNotices(data) {
+    return (data && Array.isArray(data.notices) ? data.notices : [])
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY); })
+      .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+  }
+  function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
   function loadNotices() {
     var box = document.getElementById('noticeList');
     if (box) box.textContent = '공지사항을 불러오는 중이에요…';
-    fetch('__NOTICES_URL__?t=' + Date.now(), { cache: 'no-store' })
+    if (!NOTICES_URL || NOTICES_URL.indexOf('__') === 0) { renderNotices(inlineNotices()); return; }
+    fetch(NOTICES_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) {
-        var app = '__APP_KEY__';
-        var list = (data && Array.isArray(data.notices) ? data.notices : [])
-          .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === app); })
-          .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
-        renderNotices(list);
-      })
+      .then(function (data) { renderNotices(pickNotices(data)); })
       .catch(function () {
+        var fallback = inlineNotices();
+        if (fallback.length) { renderNotices(fallback); return; }
         if (box) box.textContent = '공지사항을 불러오지 못했어요. 네트워크를 확인해 주세요.';
         noticesLoaded = false;
       });
@@ -741,8 +756,22 @@ SETTINGS_JS = """
   });
 
   var resetBtn = document.getElementById('settingsResetBtn');
+  var resetArmed = false;
+  var resetTimer = null;
+  function resetLabel() {
+    if (resetBtn) resetBtn.textContent = resetArmed ? '정말 초기화할까요? 다시 누르세요' : '학습 기록 초기화';
+    if (resetBtn) resetBtn.classList.toggle('armed', resetArmed);
+  }
   if (resetBtn) resetBtn.addEventListener('click', function () {
-    if (!window.confirm('이 기기의 학습 기록(진도·퀴즈·즐겨찾기)을 모두 지울까요?')) return;
+    if (!resetArmed) {
+      resetArmed = true;
+      resetLabel();
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () { resetArmed = false; resetLabel(); }, 4000);
+      return;
+    }
+    resetArmed = false;
+    if (resetTimer) clearTimeout(resetTimer);
     try {
       Object.keys(localStorage).forEach(function (k) {
         if (/^(lang_|quiz_|fluentia_favs_|fluentia_jp_level|fluentia_en_level)/.test(k)) localStorage.removeItem(k);
@@ -759,9 +788,15 @@ def inject_settings(s, app_key, notices_url):
     """설정창(테마 이동+글자 크기+기록 초기화+버전)과 공지 목록을 생성물에 주입한다.
 
     기존 테마 <details id="themeSettings"> 블록은 ID 그대로 설정창 안으로 옮기므로
-    기존 테마 JS 는 무수정으로 동작한다. 이미 주입된 HTML 에는 다시 넣지 않는다.
+    기존 테마 JS 는 무수정으로 동작한다.
+    원본 mini-apps/lang-study/index.html 에 이미 설정창이 있으면(역반영) 대상별
+    공지 URL·앱 키 자리표시자만 치환하고, 없는 템플릿(hanmal_template.html)에는 통째로 주입한다.
     """
     if 'id="settingsOverlay"' in s:
+        s = _sub_once(re.escape("'__NOTICES_URL__'"),
+                      lambda m: "'" + notices_url + "'", s, "공지 URL")
+        s = _sub_once(re.escape("'__APP_KEY__'"),
+                      lambda m: "'%s'" % app_key, s, "앱 키")
         return s
     s = _sub_once(r"</style>", lambda m: SETTINGS_CSS + "</style>", s, "설정창 CSS")
     s = _sub_once(
