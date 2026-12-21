@@ -148,7 +148,7 @@ VARIANTS = {
         "short_name": "Fluentia JP",
         "manifest_name": "Fluentia JP",
         "manifest_desc": "매일 오전 6시에 새 Day가 추가되는 일본어 전용 공부 앱. Day별 단어 10개, 문법 3~4개, 문장 6~7개, 퀴즈 5문제와 복습함을 제공합니다.",
-        "theme_color": "#E11D48",
+        "theme_color": "#2563EB",
         "review_tag": "복습 (일본어)",
         "sub": "N5~N1 단어 · 문법 · 퀴즈",
     },
@@ -463,8 +463,8 @@ __GA__
     --en: #2563EB;
     --en-soft: #DBEAFE;
     --en-ink: #1E40AF;
-    --jp: #E11D48;
-    --jp-soft: #FFE4E6;
+    --jp: #2563EB;
+    --jp-soft: #DBEAFE;
     --th: #0D9488;
     --th-soft: #CCFBF1;
     --shadow: 0 2px 10px rgba(27, 26, 23, 0.06);
@@ -480,8 +480,8 @@ __GA__
       --en: #60A5FA;
       --en-soft: #1E3A5F;
       --en-ink: #BFDBFE;
-      --jp: #FB7185;
-      --jp-soft: #4C0519;
+      --jp: #60A5FA;
+      --jp-soft: #1E3A5F;
       --th: #2DD4BF;
       --th-soft: #134E4A;
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
@@ -1589,8 +1589,49 @@ def inject_notice_close(s):
     return s
 
 
+# fluentia-theme-color-v1: 언어 강조색 테마 연동 + 새 테마 5종 (멱등)
+_THEME_COLOR_CSS = '<style>\n/* fluentia-theme-color-v1: 언어 강조색(--jp/--kr)은 고정색이 아니라 선택 테마 accent를 따른다. */\nhtml[data-theme="ocean"] { --bg:#E6F2FB; --surface:#FFFFFF; --surface-sub:#D2E7F7; --ink:#102A43; --ink-muted:#3D5A73; --line:#A9CDE8; --accent:#0369A1; --accent-soft:#CFEAFB; --accent-ink:#075985; --shadow:0 2px 10px rgba(16,42,67,.09); }\nhtml[data-theme="sunset"] { --bg:#FFF1E6; --surface:#FFFDF9; --surface-sub:#FFE3CC; --ink:#3A2113; --ink-muted:#6E4A33; --line:#F2C49B; --accent:#C2410C; --accent-soft:#FFE0CC; --accent-ink:#9A3412; --shadow:0 2px 10px rgba(58,33,19,.09); }\nhtml[data-theme="lavender"] { --bg:#F1EDFB; --surface:#FFFFFF; --surface-sub:#E3DBF7; --ink:#241B3A; --ink-muted:#554A73; --line:#C6B9E8; --accent:#6D28D9; --accent-soft:#E4DBFB; --accent-ink:#5B21B6; --shadow:0 2px 10px rgba(36,27,58,.09); }\nhtml[data-theme="mint"] { --bg:#E7F8F0; --surface:#FFFFFF; --surface-sub:#CFEFE0; --ink:#12312A; --ink-muted:#3F6055; --line:#A7DCC6; --accent:#047857; --accent-soft:#CFF3E2; --accent-ink:#065F46; --shadow:0 2px 10px rgba(18,49,42,.09); }\nhtml[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7; --ink:#18181B; --ink-muted:#52525B; --line:#C9C9CF; --accent:#3F3F46; --accent-soft:#E4E4E7; --accent-ink:#27272A; --shadow:0 2px 10px rgba(24,24,27,.09); }\n@media (prefers-color-scheme: dark) {\n  html[data-theme="ocean"] { --bg:#081826; --surface:#10283D; --surface-sub:#173650; --ink:#EAF4FC; --ink-muted:#A8C6DE; --line:#2A4A66; --accent:#38BDF8; --accent-soft:#0C3A56; --accent-ink:#BAE6FD; }\n  html[data-theme="sunset"] { --bg:#241207; --surface:#331A0B; --surface-sub:#452610; --ink:#FFF3E8; --ink-muted:#E3BFA3; --line:#5F3A20; --accent:#FB923C; --accent-soft:#4A2408; --accent-ink:#FED7AA; }\n  html[data-theme="lavender"] { --bg:#171126; --surface:#221840; --surface-sub:#2E2154; --ink:#F3EFFF; --ink-muted:#C4B8E8; --line:#46356E; --accent:#A78BFA; --accent-soft:#33235E; --accent-ink:#DDD6FE; }\n  html[data-theme="mint"] { --bg:#07211A; --surface:#0E3026; --surface-sub:#164033; --ink:#E9FBF3; --ink-muted:#A9D6C2; --line:#265444; --accent:#34D399; --accent-soft:#0B3D2C; --accent-ink:#A7F3D0; }\n  html[data-theme="mono"] { --bg:#101012; --surface:#1C1C1F; --surface-sub:#29292E; --ink:#F4F4F5; --ink-muted:#B8B8C0; --line:#3A3A40; --accent:#D4D4D8; --accent-soft:#2E2E33; --accent-ink:#FAFAFA; }\n}\n:root, html[data-theme] {\n  --jp: var(--accent); --jp-soft: var(--accent-soft);\n  --kr: var(--accent); --kr-soft: var(--accent-soft);\n}\n.lang-btn.active-jp, .jp-mode .grammar-banner, .jp-mode .quiz-banner,\n.jp-mode .day-latest-btn, .kr-mode .grammar-banner, .kr-mode .quiz-banner,\n.kr-mode .day-latest-btn { color: var(--accent-ink); }\n.jp-mode .card.playing, .kr-mode .card.playing {\n  box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 18px color-mix(in srgb, var(--accent) 18%, transparent);\n}\n</style>\n'
+_NEW_THEMES = [('ocean', '#38BDF8', '🐠 바다', '🐠 ทะเล'), ('sunset', '#FB923C', '🌇 노을', '🌇 ยามเย็น'), ('lavender', '#A78BFA', '🪻 라벤더', '🪻 ลาเวนเดอร์'), ('mint', '#34D399', '🍃 민트', '🍃 มินต์'), ('mono', '#A1A1AA', '⚫ 모노', '⚫ โมโน')]
+
+
+def inject_theme_color(s):
+    """언어 강조색 테마 연동 + 새 테마 5종(바다·노을·라벤더·민트·모노)을 보장한다(멱등)."""
+    if "fluentia-theme-color-v1" in s:
+        return s
+    if "</head>" not in s:
+        raise RuntimeError("테마 색상 주입 실패: </head> 없음")
+    s = s.replace("</head>", _THEME_COLOR_CSS + "</head>", 1)
+    # 저장된 테마 복원 허용 목록 + 테마 선택 JS 목록에 새 테마 추가
+    s = s.replace(
+        "['snow','spring','summer','autumn','nature']",
+        "['snow','spring','summer','autumn','nature','ocean','sunset','lavender','mint','mono']",
+    )
+    s = s.replace(
+        "['snow', 'spring', 'summer', 'autumn', 'nature']",
+        "['snow', 'spring', 'summer', 'autumn', 'nature', 'ocean', 'sunset', 'lavender', 'mint', 'mono']",
+    )
+    # 테마 선택 버튼 추가 (태국어판은 태국어 라벨)
+    thai = "ธรรมชาติ" in s or "APP_KEY = 'th'" in s or "Fluentia TH" in s
+    m = re.search(
+        r'(?P<indent>[ \t]*)<button type="button" class="theme-btn" '
+        r'data-theme-option="nature"[^>]*>.*?</button>',
+        s,
+    )
+    if m and 'data-theme-option="ocean"' not in s:
+        indent = m.group("indent")
+        btns = "".join(
+            '\n%s<button type="button" class="theme-btn" data-theme-option="%s" '
+            'aria-pressed="false"><span class="theme-dot" style="background:%s"></span>%s</button>'
+            % (indent, key, dot, label_th if thai else label_ko)
+            for key, dot, label_ko, label_th in _NEW_THEMES
+        )
+        s = s[: m.end()] + btns + s[m.end() :]
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
+    s = inject_theme_color(s)
     s = inject_dynamic_quiz(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
