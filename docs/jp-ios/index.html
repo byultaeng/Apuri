@@ -1059,7 +1059,7 @@ function dayLabel(lang, d) {
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v62-f3dc296e002b';
+const APP_VERSION = 'lang-study-v63-f3dc296e002b';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -7729,7 +7729,6 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   var NOTICE_APP_KEY = (APP_KEY && APP_KEY.indexOf('__') === 0) ? 'all' : APP_KEY;
   var INLINE_NOTICES = [
     { id: '2026-12-21-en-level-criteria', date: '2026-12-21', title: '영어 단계 분류 기준', body: '영어 5단계는 토익 점수를 기준으로 나눠요.\n왕초보: 토익 400 미만\n입문: 토익 400~549\n초급: 토익 550~699\n중급: 토익 700~849\n고급: 토익 850 이상', audience: 'en' },
-    { id: '2026-12-21-settings-notice', date: '2026-12-21', title: '설정·공지사항이 생겼어요', body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.' }
   ];
   var overlay = document.getElementById('settingsOverlay');
   var openBtn = document.getElementById('settingsBtn');
@@ -8200,6 +8199,18 @@ window.fluentiaCheckForUpdate = checkForUpdate;
       if (!overlay.classList.contains('hidden')) check();
     }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
   }
+})();
+</script>
+<script>
+/* fluentia-settings-bgclose-v1: 설정 오버레이 배경(빈 공간)을 누르면 닫힌다.
+   시트 내부 클릭은 target 이 시트/자식이라 닫히지 않는다. X 버튼은 기존 그대로. */
+(function () {
+  var overlay = document.getElementById('settingsOverlay');
+  if (!overlay || overlay.__fluentiaBgClose) return;
+  overlay.__fluentiaBgClose = true;
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) overlay.classList.add('hidden');
+  });
 })();
 </script>
 </body>
