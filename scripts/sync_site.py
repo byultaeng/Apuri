@@ -1433,6 +1433,86 @@ def inject_version_status(s):
     return s.replace("</body>", VERSION_STATUS_JS + "</body>", 1)
 
 
+# fluentia-th-settings-v1: 태국어판 설정 라벨 전부 태국어로 (멱등)
+_TH_SETTINGS_PAIRS = [
+    # 설정 버튼/제목/닫기
+    ('id="settingsBtn" aria-label="설정 열기"', 'id="settingsBtn" aria-label="เปิดการตั้งค่า"'),
+    ('<h2 id="settingsTitle">⚙️ 설정</h2>', '<h2 id="settingsTitle">⚙️ การตั้งค่า</h2>'),
+    ('id="settingsCloseBtn" aria-label="설정 닫기"', 'id="settingsCloseBtn" aria-label="ปิดการตั้งค่า"'),
+    # 공지
+    ('<h3>📢 공지사항</h3>', '<h3>📢 ประกาศ</h3>'),
+    ('<div id="noticeList"><p>공지사항을 불러오는 중이에요…</p></div>',
+     '<div id="noticeList"><p>กำลังโหลดประกาศ…</p></div>'),
+    ("title: '설정·공지사항이 생겼어요'", "title: 'มีการตั้งค่าและประกาศแล้ว'"),
+    ("body: '헤더의 ⚙️ 버튼에서 테마·글자 크기를 바꾸고 공지사항을 확인할 수 있어요.'",
+     "body: 'กดปุ่ม ⚙️ ด้านบนเพื่อเปลี่ยนธีมและขนาดตัวอักษร และดูประกาศได้'"),
+    ("empty.textContent = '아직 공지사항이 없어요.';", "empty.textContent = 'ยังไม่มีประกาศ';"),
+    ("box.textContent = '공지사항을 불러오는 중이에요…';", "box.textContent = 'กำลังโหลดประกาศ…';"),
+    ("box.textContent = '공지사항을 불러오지 못했어요. 네트워크를 확인해 주세요.';",
+     "box.textContent = 'โหลดประกาศไม่สำเร็จ โปรดตรวจสอบเครือข่าย';"),
+    # 글자 크기
+    ('<h3>글자 크기</h3>', '<h3>ขนาดตัวอักษร</h3>'),
+    ('aria-label="글자 크기 선택"', 'aria-label="เลือกขนาดตัวอักษร"'),
+    ('data-font-size="normal" aria-pressed="false">보통</button>',
+     'data-font-size="normal" aria-pressed="false">ปกติ</button>'),
+    ('data-font-size="large" aria-pressed="false">크게</button>',
+     'data-font-size="large" aria-pressed="false">ใหญ่</button>'),
+    # 음성 속도
+    ('<h3>🔊 음성 속도</h3>', '<h3>🔊 ความเร็วเสียง</h3>'),
+    ('aria-label="음성 속도 선택"', 'aria-label="เลือกความเร็วเสียง"'),
+    ('data-audio-rate="0.8" aria-pressed="false">느리게</button>',
+     'data-audio-rate="0.8" aria-pressed="false">ช้า</button>'),
+    ('data-audio-rate="1" aria-pressed="false">보통</button>',
+     'data-audio-rate="1" aria-pressed="false">ปกติ</button>'),
+    ('data-audio-rate="1.2" aria-pressed="false">빠르게</button>',
+     'data-audio-rate="1.2" aria-pressed="false">เร็ว</button>'),
+    # 문장 자동재생
+    ('<p style="margin:10px 0 6px">문장 자동재생</p>',
+     '<p style="margin:10px 0 6px">เล่นเสียงอัตโนมัติ</p>'),
+    ('aria-label="문장 자동재생 선택"', 'aria-label="เลือกการเล่นเสียงอัตโนมัติ"'),
+    ('data-autoplay="off" aria-pressed="false">끄기</button>',
+     'data-autoplay="off" aria-pressed="false">ปิด</button>'),
+    ('data-autoplay="on" aria-pressed="false">켜기</button>',
+     'data-autoplay="on" aria-pressed="false">เปิด</button>'),
+    # 하루 목표
+    ('<h3 style="margin-top:14px">🎯 하루 목표</h3>',
+     '<h3 style="margin-top:14px">🎯 เป้าหมายรายวัน</h3>'),
+    ('aria-label="하루 목표 선택"', 'aria-label="เลือกเป้าหมายรายวัน"'),
+    ('data-daily-goal="5" aria-pressed="false">5문장</button>',
+     'data-daily-goal="5" aria-pressed="false">5 ประโยค</button>'),
+    ('data-daily-goal="10" aria-pressed="false">10문장</button>',
+     'data-daily-goal="10" aria-pressed="false">10 ประโยค</button>'),
+    ('data-daily-goal="20" aria-pressed="false">20문장</button>',
+     'data-daily-goal="20" aria-pressed="false">20 ประโยค</button>'),
+    ("el.textContent = '오늘 ' + count + ' / ' + goal + '문장' + (count >= goal ? ' · 목표 달성 🎉' : '') + ' · 연속 학습 ' + streak + '일';",
+     "el.textContent = 'วันนี้ ' + count + ' / ' + goal + ' ประโยค' + (count >= goal ? ' · ถึงเป้าหมายแล้ว 🎉' : '') + ' · เรียนต่อเนื่อง ' + streak + ' วัน';"),
+    # 학습 기록 초기화
+    ('<h3>학습 기록</h3>', '<h3>บันทึกการเรียน</h3>'),
+    ('<p>이 기기에 저장된 진도·퀴즈·즐겨찾기를 지웁니다. 테마와 글자 크기는 유지돼요.</p>',
+     '<p>ลบความคืบหน้า แบบทดสอบ และรายการโปรดที่บันทึกในเครื่องนี้ ธีมและขนาดตัวอักษรจะยังคงอยู่</p>'),
+    ('id="settingsResetBtn">학습 기록 초기화</button>',
+     'id="settingsResetBtn">ล้างบันทึกการเรียน</button>'),
+    ("resetBtn.textContent = resetArmed ? '정말 초기화할까요? 다시 누르세요' : '학습 기록 초기화';",
+     "resetBtn.textContent = resetArmed ? 'ล้างจริงหรือไม่? กดอีกครั้ง' : 'ล้างบันทึกการเรียน';"),
+    # 버전 (상태 표시는 이미 태국어, 기본 문구만)
+    ("v.textContent = deployed ? ('앱 버전 ' + APP_VERSION) : '앱 버전 피클 미니앱';",
+     "v.textContent = deployed ? ('เวอร์ชันแอป ' + APP_VERSION) : 'เวอร์ชันแอป (มินิแอป)';"),
+]
+
+
+def inject_th_settings(s):
+    """태국어판(APP_KEY='th') 설정창 라벨을 전부 태국어로 바꾼다(멱등).
+
+    영어·일본어·통합앱은 건드리지 않고, 학습 콘텐츠(한국어 문장·단어)도
+    설정 마크업/문자열의 정확한 맥락으로만 치환해 건드리지 않는다.
+    """
+    if "APP_KEY = 'th'" not in s and 'Fluentia TH' not in s:
+        return s
+    for old, new in _TH_SETTINGS_PAIRS:
+        s = s.replace(old, new)
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_dynamic_quiz(s)
@@ -1450,13 +1530,13 @@ def inject_settings_extra(s):
     s = s.replace("fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)",
                   "fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)")
     if "settingsExtraSec" in s:
-        return s
+        return inject_th_settings(s)
     anchor = '      <div class="settings-sec">\n        <h3>학습 기록</h3>'
     if anchor not in s:
         raise RuntimeError("설정 추가 주입 실패: 학습 기록 섹션을 찾지 못했습니다")
     s = s.replace(anchor, SETTINGS_EXTRA_HTML + anchor, 1)
     s = _sub_once(r"</body>", lambda m: SETTINGS_EXTRA_JS + "</body>", s, "설정 추가 JS")
-    return s
+    return inject_th_settings(s)
 
 def inject_settings(s, app_key, notices_url):
     """설정창(테마 이동+글자 크기+기록 초기화+버전)과 공지 목록을 생성물에 주입한다.
