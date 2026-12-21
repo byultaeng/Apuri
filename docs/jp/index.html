@@ -1029,7 +1029,7 @@ function dayLabel(lang, d) {
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v59-f3dc296e002b';
+const APP_VERSION = 'lang-study-v60-f3dc296e002b';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -7973,23 +7973,22 @@ window.fluentiaCheckForUpdate = checkForUpdate;
 
 
 <script>
-/* ---- 자동 새로고침 (fluentia-auto-refresh-v1) ----
-   로드 시·30분마다·화면 복귀 시 서비스워커 업데이트를 확인한다.
-   새 버전 배너가 뜨면 학습/퀴즈 진행 중이 아닐 때 자동으로 적용하고,
-   진행 중이면 배너를 유지하다가 탭 이동·퀴즈 종료 시점에 적용한다(배너 탭으로도 적용).
-   적용 자체는 기존 업데이트 버튼 경로(SKIP_WAITING → controllerchange → 1회 새로고침)를 쓴다. */
+/* ---- 자동 업데이트 (fluentia-auto-refresh-v2) ----
+   새 버전이 감지되면 배너를 띄우지 않고 즉시 자동 적용한다
+   (기존 업데이트 버튼 경로: SKIP_WAITING → controllerchange → 1회 새로고침).
+   단, 퀴즈를 일부만 답한 상태에서는 보류했다가 퀴즈 종료·탭 이동 시 적용한다.
+   무한 새로고침 방지: 5분 안에 자동 적용은 1회만(sessionStorage 가드). */
 (function () {
   if (typeof APP_VERSION !== 'string' || !APP_VERSION || APP_VERSION.indexOf('__APP_VERSION__') > -1) return;
   var GUARD_KEY = 'fluentia_auto_refresh_guard';
   var CHECK_INTERVAL = 30 * 60 * 1000;
-  var IDLE_MS = 60 * 1000;
-  var lastInteractAt = 0;
   var autoApplying = false;
   var pendingTimer = null;
-  ['pointerdown', 'keydown'].forEach(function (ev) {
-    document.addEventListener(ev, function () { lastInteractAt = Date.now(); }, { passive: true });
-  });
-  function bannerVisible() {
+  // 업데이트 배너는 화면에 띄우지 않는다(적용 버튼은 내부적으로만 사용)
+  var hideStyle = document.createElement('style');
+  hideStyle.textContent = '#updateBanner { display: none !important; }';
+  (document.head || document.documentElement).appendChild(hideStyle);
+  function updateReady() {
     var bar = document.getElementById('updateBanner');
     return !!(bar && !bar.classList.contains('hidden'));
   }
@@ -8000,37 +7999,25 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     cards.forEach(function (c) { if (c.querySelector('.quiz-choice.correct, .quiz-choice.wrong')) answered++; });
     return answered > 0 && answered < cards.length;
   }
-  function isBusy(force) {
-    var overlay = document.getElementById('settingsOverlay');
-    if (overlay && !overlay.classList.contains('hidden')) return true;
-    try {
-      if (typeof curAudio !== 'undefined' && curAudio && !curAudio.paused) return true;
-      if (typeof laAudio !== 'undefined' && laAudio && !laAudio.paused) return true;
-    } catch (e) {}
-    var tab = (typeof activeTabName === 'function') ? activeTabName() : '';
-    if (tab === 'quiz' && quizInProgress()) return true;
-    if (!force && (tab === 'study' || tab === 'quiz' || tab === 'words') && Date.now() - lastInteractAt < IDLE_MS) return true;
-    return false;
-  }
   function guardAllows() {
     try {
       var at = parseInt(sessionStorage.getItem(GUARD_KEY) || '0', 10);
       return !(at && Date.now() - at < 5 * 60 * 1000);
     } catch (e) { return true; }
   }
-  function maybeAutoApply(force) {
-    if (autoApplying || !bannerVisible()) return;
-    if (isBusy(force)) return; // 진행 중이면 배너 유지, 탭 이동·퀴즈 종료·유휴 시점에 다시 시도
-    if (!guardAllows()) return; // 무한 새로고침 방지: 5분 안에 자동 적용은 1회만
+  function maybeAutoApply() {
+    if (autoApplying || !updateReady()) return;
+    if (quizInProgress()) return; // 퀴즈 진행 중이면 배너 없이 보류, 종료·탭 이동 시 적용
+    if (!guardAllows()) return;
     var btn = document.getElementById('updateBannerBtn');
     if (!btn || btn.disabled) return;
     autoApplying = true;
     try { sessionStorage.setItem(GUARD_KEY, String(Date.now())); } catch (e) {}
     btn.click();
   }
-  function scheduleMaybeAutoApply(delay, force) {
+  function scheduleMaybeAutoApply(delay) {
     if (pendingTimer) clearTimeout(pendingTimer);
-    pendingTimer = setTimeout(function () { maybeAutoApply(force); }, delay || 1500);
+    pendingTimer = setTimeout(maybeAutoApply, delay || 500);
   }
   function checkSwUpdate() {
     try {
@@ -8045,18 +8032,16 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     if (typeof window.fluentiaCheckForUpdate === 'function') window.fluentiaCheckForUpdate(false);
     scheduleMaybeAutoApply(3000);
   }
-  // 배너가 나타나는 순간 감지 (기존 버전 감시 흐름과 충돌 없이 관찰만 한다)
   var bar = document.getElementById('updateBanner');
   if (bar && window.MutationObserver) {
-    new MutationObserver(function () { if (bannerVisible()) scheduleMaybeAutoApply(1500); })
+    new MutationObserver(function () { if (updateReady()) scheduleMaybeAutoApply(300); })
       .observe(bar, { attributes: true, attributeFilter: ['class'] });
   }
-  // 홈/다른 탭으로 복귀하거나 퀴즈를 마치면 대기 중인 업데이트를 적용한다
   if (typeof window.switchTab === 'function' && !window.switchTab.__fluentiaAutoRefresh) {
     var origSwitchTab = window.switchTab;
     var wrappedSwitchTab = function (t) {
       var r = origSwitchTab.apply(this, arguments);
-      if (t !== 'quiz') scheduleMaybeAutoApply(800, true);
+      scheduleMaybeAutoApply(300);
       return r;
     };
     wrappedSwitchTab.__fluentiaAutoRefresh = true;
@@ -8066,7 +8051,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     var origAnswerQuiz = window.answerQuiz;
     var wrappedAnswerQuiz = function () {
       var r = origAnswerQuiz.apply(this, arguments);
-      if (!quizInProgress()) scheduleMaybeAutoApply(2500, true);
+      if (!quizInProgress()) scheduleMaybeAutoApply(800);
       return r;
     };
     wrappedAnswerQuiz.__fluentiaAutoRefresh = true;
@@ -8077,8 +8062,8 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') checkSwUpdate();
   });
-  // 유휴 상태가 되면 대기 중인 업데이트를 적용한다
-  setInterval(function () { if (bannerVisible()) maybeAutoApply(); }, 30000);
+  // 보류 중이던 업데이트(퀴즈 종료·가드 만료)를 주기적으로 다시 시도한다
+  setInterval(function () { if (updateReady()) maybeAutoApply(); }, 5000);
 })();
 </script>
 </body>
