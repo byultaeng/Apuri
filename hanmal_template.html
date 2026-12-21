@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0D9488">
 <script>/* 저장된 테마를 첫 화면 전에 적용해 깜빡임을 막습니다. */
-try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer','autumn','nature'].indexOf(__t)>-1)document.documentElement.setAttribute('data-theme',__t);}catch(e){}
+try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer','autumn','nature','ocean','sunset','lavender','mint','mono'].indexOf(__t)>-1)document.documentElement.setAttribute('data-theme',__t);}catch(e){}
 </script>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -513,6 +513,104 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .theme-btn .theme-dot { width:14px; height:14px; border-radius:50%; border:1px solid rgba(0,0,0,.18); flex:0 0 auto; }
   .theme-btn[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-soft); }
   .theme-btn:focus-visible, .theme-settings summary:focus-visible { outline:none; box-shadow:0 0 0 3px var(--accent-soft); border-radius:12px; }
+  /* 설정창 + 공지사항 */
+  .settings-btn { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; }
+  .settings-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .settings-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.45);
+    display: flex; align-items: flex-end; justify-content: center; }
+  .settings-overlay.hidden { display: none; }
+  .settings-sheet { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    background: var(--surface); color: var(--ink); border-radius: 20px 20px 0 0;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); }
+  @media (min-width: 620px) { .settings-overlay { align-items: center; } .settings-sheet { border-radius: 20px; } }
+  .settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .settings-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+  .settings-close { width: 40px; height: 40px; border: none; border-radius: 999px; background: var(--surface-sub);
+    color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer; }
+  .settings-sec { padding: 12px 0; border-top: 1px solid var(--line); }
+  .settings-sec h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+  .settings-sec p { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+  .settings-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .settings-opt { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .settings-opt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .settings-danger { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); color: #DC2626; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .settings-danger.armed { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
+  .notice-item { padding: 10px 0; border-top: 1px dashed var(--line); }
+  .notice-item:first-child { border-top: none; padding-top: 0; }
+  .notice-meta { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; }
+  .notice-title { margin: 2px 0 4px; font-size: 14.5px; font-weight: 800; }
+  .notice-body { margin: 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+
+/* fluentia-grammar-dict-v5 */
+.gd-bar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gd-bar::-webkit-scrollbar{display:none}
+.gd-chip{flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line,#dbe3ee);border-radius:999px;background:var(--surface,#fff);color:var(--ink,#17233b);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.gd-chip.active{background:var(--accent,#2563eb);border-color:var(--accent,#2563eb);color:#fff}
+.gd-head{font-size:15px;font-weight:900;color:var(--accent-ink,var(--accent,#2563eb));margin:14px 2px 8px}
+.gd-item{border:1px solid var(--line,#dbe3ee);border-radius:14px;background:var(--surface,#fff);margin-bottom:8px;overflow:hidden}
+.gd-row{width:100%;display:flex;gap:8px;align-items:flex-start;text-align:left;border:0;background:transparent;color:var(--ink,#17233b);font-family:inherit;padding:13px 14px;cursor:pointer;min-height:44px}
+.gd-main{flex:1;min-width:0}
+.gd-title{display:block;font-size:16px;font-weight:800;line-height:1.45;word-break:break-word}
+.gd-sub{display:block;font-size:13.5px;color:var(--ink-muted,#5b6b82);line-height:1.5;margin-top:2px}
+.gd-meta{display:block;font-size:12px;font-weight:700;color:var(--accent-ink,var(--accent,#2563eb));margin-top:4px}
+.gd-detail{padding:0 14px 14px;font-size:14.5px;line-height:1.65}
+.gd-detail ul{margin:4px 0 10px;padding-left:18px}
+.gd-ex{display:flex;gap:8px;align-items:flex-start;background:var(--accent-soft,#eaf1fe);border-radius:12px;padding:10px 12px;margin-top:8px}
+.gd-ex p{flex:1;margin:0;min-width:0}
+.gd-listen{flex:0 0 auto;min-height:44px;border:1px solid var(--line,#dbe3ee);border-radius:11px;background:var(--surface,#fff);color:var(--ink,#17233b);font-family:inherit;font-weight:800;cursor:pointer;padding:8px 11px}
+.gd-more{width:100%;min-height:48px;margin:6px 0 14px}
+
+/* fluentia-dict-merge-v6 */
+.gd-view-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--surface-sub,#eef2f7);padding:4px;border-radius:14px;margin-bottom:10px}
+.gd-view-btn{border:0;background:transparent;color:var(--ink-muted,#5b6b82);min-height:44px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.gd-view-btn.active{background:var(--surface,#fff);color:var(--ink,#17233b);box-shadow:var(--shadow,0 1px 4px rgba(0,0,0,.08))}
+</style>
+
+<style>
+/* day-rename: 번호 배지 + 주제 */
+.day-select { font-weight: 700; }
+.idx-day-title { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.idx-day-title .num-badge { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--muted, #8a8f98); background: var(--surface-sub, rgba(127,127,127,.14)); border-radius: 999px; padding: 2px 8px; }
+.idx-day-title .topic { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idx-day-headtext { min-width: 0; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.idx-day-meta { white-space: nowrap; font-size: 12px; margin-left: 40px; }
+.idx-day-toggle { min-width: 0; }
+</style>
+<script>
+/* fluentia-day-rename-v1 */
+var DAY_TOPICS = {"enz": ["자기소개·빈도", "원하다·필요하다", "묻고 답하기", "하루 일과", "장소·위치", "할 수 있다·상태"], "eni": ["의무·계획·부탁", "과거 습관·경험", "목적·이유", "비교·선호", "충고·금지·추측", "존재·수량·묻기"], "en": ["예정·임박·계획", "익숙함·과거 습관", "의무·금지·충고", "가능성·추측", "선호·습관·목적", "양보·대조", "-ing vs to부정사"], "enm": ["~하자마자·비로소", "조건 표현", "수동·사역·필요", "관계대명사", "과거 조동사", "제안·요구 that절"], "ena": ["강조구문", "부정·only 도치", "분사구문", "명사절·양보", "미래완료·과거의 미래", "가정법·소망"], "n5": ["조사 は·が·に·で·を", "진행·형용사·시간", "형용사 활용·허가·부탁", "희망·비교·이동 목적", "수량·가격·권유", "존재·전후·방향", "나열 조사 と·や·か"], "n4": ["시도·준비·동시 동작", "완료·양태·쉬움/어려움", "목적·조건·막 ~한 참", "경험·설명·가정", "충고·의무·추측", "이유·역접·의지", "추측 표현 비교"], "n3": ["결심·당연·기준", "한정·원인 평가", "기간·부분 부정·반복", "대상·이후·대신/반면", "동시·경향·~답다", "비례·조건·겸사", "당연·충고·금지"], "n2": ["어쩔 수 없음·양보·변화", "불가능·확신·정반대", "역접·동반·가능성", "우려·범위·계기", "어려움·한정·필연", "무관·대응·관련", "앞서서 표현 비교"], "jp": ["わけ 표현", "かねる·ようがない", "부정 조건·어쩔 수 없음", "확신·한정·최선", "진행·대조·역접", "동반·변화·따름", "기준에 따라"], "beg": ["หัวข้อ·ประธาน·คำว่า เป็น", "สถานที่·อดีต·อยาก", "กรรม·ขอร้อง·ห้าม", "เชื่อมประโยค·ก็/เท่านั้น·จาก-ถึง", "กับ·ไม่/ทำไม่ได้·ต้อง/ได้"], "mid": ["นิสัย·เหตุผล·ดูเหมือน", "เพราะ·ถ้าในอดีต·น่าลอง/เกือบ", "ไม่ต้องพูดถึง·ตรงข้าม·เพื่อให้", "ก็จริงแต่·อาจจะ·หลังจาก", "กลัวว่า·ไม่มีทาง·ระหว่าง"], "adv": ["ขึ้นอยู่กับ·ถือว่า·ไม่เพียงแต่", "เหตุไม่คาดคิด·โอกาส·ถึงขั้น", "สมมติในอดีต·ถึงแม้", "มักจะ·ในขณะที่·จำเป็น", "ทำบ้างไม่ทำบ้าง·ธรรมดา·แม้ว่า"]};
+function dayLabel(lang, d) {
+  var t = (DAY_TOPICS[lang] || [])[Number(d) - 1] || '';
+  return String(d).padStart(2, '0') + (t ? ' ' + t : '');
+}
+</script>
+<style>
+/* fluentia-theme-color-v1: 언어 강조색(--jp/--kr)은 고정색이 아니라 선택 테마 accent를 따른다. */
+html[data-theme="ocean"] { --bg:#E6F2FB; --surface:#FFFFFF; --surface-sub:#D2E7F7; --ink:#102A43; --ink-muted:#3D5A73; --line:#A9CDE8; --accent:#0369A1; --accent-soft:#CFEAFB; --accent-ink:#075985; --shadow:0 2px 10px rgba(16,42,67,.09); }
+html[data-theme="sunset"] { --bg:#FFF1E6; --surface:#FFFDF9; --surface-sub:#FFE3CC; --ink:#3A2113; --ink-muted:#6E4A33; --line:#F2C49B; --accent:#C2410C; --accent-soft:#FFE0CC; --accent-ink:#9A3412; --shadow:0 2px 10px rgba(58,33,19,.09); }
+html[data-theme="lavender"] { --bg:#F1EDFB; --surface:#FFFFFF; --surface-sub:#E3DBF7; --ink:#241B3A; --ink-muted:#554A73; --line:#C6B9E8; --accent:#6D28D9; --accent-soft:#E4DBFB; --accent-ink:#5B21B6; --shadow:0 2px 10px rgba(36,27,58,.09); }
+html[data-theme="mint"] { --bg:#E7F8F0; --surface:#FFFFFF; --surface-sub:#CFEFE0; --ink:#12312A; --ink-muted:#3F6055; --line:#A7DCC6; --accent:#047857; --accent-soft:#CFF3E2; --accent-ink:#065F46; --shadow:0 2px 10px rgba(18,49,42,.09); }
+html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7; --ink:#18181B; --ink-muted:#52525B; --line:#C9C9CF; --accent:#3F3F46; --accent-soft:#E4E4E7; --accent-ink:#27272A; --shadow:0 2px 10px rgba(24,24,27,.09); }
+@media (prefers-color-scheme: dark) {
+  html[data-theme="ocean"] { --bg:#081826; --surface:#10283D; --surface-sub:#173650; --ink:#EAF4FC; --ink-muted:#A8C6DE; --line:#2A4A66; --accent:#38BDF8; --accent-soft:#0C3A56; --accent-ink:#BAE6FD; }
+  html[data-theme="sunset"] { --bg:#241207; --surface:#331A0B; --surface-sub:#452610; --ink:#FFF3E8; --ink-muted:#E3BFA3; --line:#5F3A20; --accent:#FB923C; --accent-soft:#4A2408; --accent-ink:#FED7AA; }
+  html[data-theme="lavender"] { --bg:#171126; --surface:#221840; --surface-sub:#2E2154; --ink:#F3EFFF; --ink-muted:#C4B8E8; --line:#46356E; --accent:#A78BFA; --accent-soft:#33235E; --accent-ink:#DDD6FE; }
+  html[data-theme="mint"] { --bg:#07211A; --surface:#0E3026; --surface-sub:#164033; --ink:#E9FBF3; --ink-muted:#A9D6C2; --line:#265444; --accent:#34D399; --accent-soft:#0B3D2C; --accent-ink:#A7F3D0; }
+  html[data-theme="mono"] { --bg:#101012; --surface:#1C1C1F; --surface-sub:#29292E; --ink:#F4F4F5; --ink-muted:#B8B8C0; --line:#3A3A40; --accent:#D4D4D8; --accent-soft:#2E2E33; --accent-ink:#FAFAFA; }
+}
+:root, html[data-theme] {
+  --jp: var(--accent); --jp-soft: var(--accent-soft);
+  --kr: var(--accent); --kr-soft: var(--accent-soft);
+}
+.lang-btn.active-jp, .jp-mode .grammar-banner, .jp-mode .quiz-banner,
+.jp-mode .day-latest-btn, .kr-mode .grammar-banner, .kr-mode .quiz-banner,
+.kr-mode .day-latest-btn { color: var(--accent-ink); }
+.jp-mode .card.playing, .kr-mode .card.playing {
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 18px color-mix(in srgb, var(--accent) 18%, transparent);
+}
 </style>
 </head>
 <body class="kr-mode">
@@ -522,6 +620,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
       <h1>📚 Fluentia TH</h1>
       <p>เรียนภาษาเกาหลีสำหรับคนไทย · วันละ 10 คำ + ไวยากรณ์ 3 ข้อ + ประโยค 6 ประโยค</p>
     </div>
+    <button type="button" class="settings-btn" id="settingsBtn" aria-label="เปิดการตั้งค่า" aria-haspopup="dialog">⚙️</button>
   </div>
 
   <div class="update-banner hidden" id="updateBanner" role="status" aria-live="polite">
@@ -536,18 +635,18 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   </div>
 
   <div class="day-nav" id="dayRow">
-    <button type="button" class="day-step" id="dayPrevBtn" aria-label="บทก่อนหน้า" title="บทก่อนหน้า">◀</button>
+    <button type="button" class="day-step" id="dayPrevBtn" aria-label="ก่อนหน้า" title="ก่อนหน้า">◀</button>
     <div class="day-select-wrap">
-      <select class="day-select" id="daySelect" aria-label="เลือกบทเรียน"></select>
+      <select class="day-select" id="daySelect" aria-label="เลือกหัวข้อ"></select>
       <span class="day-select-caret" aria-hidden="true">▼</span>
     </div>
-    <button type="button" class="day-step" id="dayNextBtn" aria-label="บทถัดไป" title="บทถัดไป">▶</button>
-    <button type="button" class="day-latest-btn hidden" id="dayLatestBtn" title="ไปยังบทล่าสุด">ล่าสุด</button>
+    <button type="button" class="day-step" id="dayNextBtn" aria-label="ถัดไป" title="ถัดไป">▶</button>
+    <button type="button" class="day-latest-btn hidden" id="dayLatestBtn" title="ไปยังล่าสุด">ล่าสุด</button>
   </div>
 
   <div class="progress-box" id="dayProgressBox">
     <div class="progress-head">
-      <span id="dayProgLabel">ความคืบหน้า บทที่ 1</span>
+      <span id="dayProgLabel">ความคืบหน้า 01</span>
       <span id="dayProgCount">คำศัพท์ 0/10 · ประโยค 0/6</span>
     </div>
     <div class="progress-track"><div class="progress-fill" id="dayProgFill" style="width:0%"></div></div>
@@ -576,7 +675,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
       <div class="word-detail-pane">
     <div class="card" id="wordCard">
       <div class="card-meta">
-        <span class="tag" id="wordDayTag">บทที่ 1 · 1 / 10</span>
+        <span class="tag" id="wordDayTag">01 · 1 / 10</span>
         <span class="tag hidden" id="wordStatus"></span>
       </div>
       <div class="flash-box" id="flashBox">
@@ -618,7 +717,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     </div>
     <div class="card" id="sentCard">
       <div class="card-meta">
-        <span class="tag" id="sentTag">บทที่ 1 · ประโยค 1 / 6</span>
+        <span class="tag" id="sentTag">01 · ประโยค 1 / 6</span>
         <span class="tag hidden" id="sentStatus"></span>
       </div>
       <p class="ko-prompt" id="sentPrompt"></p>
@@ -650,7 +749,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     <div id="quizDailyWrap">
       <div class="quiz-banner">
         <p class="qb-title">🧩 แบบทดสอบประจำวัน</p>
-        <p class="qb-sub">ไวยากรณ์ · คำที่สับสน · โครงสร้างประโยค · บทที่เลือกมี 8 ข้อ สุ่มลำดับใหม่ได้ทุกเมื่อ</p>
+        <p class="qb-sub">ไวยากรณ์ · คำที่สับสน · โครงสร้างประโยค · หัวข้อที่เลือกมี 10 ข้อ สุ่มลำดับใหม่ได้ทุกเมื่อ</p>
       </div>
       <div class="quiz-head">
         <span class="quiz-score" id="quizScore">ตอบถูก 0 / 8</span>
@@ -690,8 +789,21 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
       <p class="idx-summary" id="indexSummary"></p>
       <button class="idx-toggle-all hidden" id="indexToggleAllBtn" type="button">ขยายทั้งหมด</button>
     </div>
+    <div id="gdViewSwitch" class="gd-view-switch hidden" role="tablist"></div>
     <div id="indexList"></div>
+    <div id="grammarDictList" class="hidden"></div>
   </section>
+  <div class="settings-overlay hidden" id="settingsOverlay">
+    <div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-head">
+        <h2 id="settingsTitle">⚙️ การตั้งค่า</h2>
+        <button type="button" class="settings-close" id="settingsCloseBtn" aria-label="ปิดการตั้งค่า">×</button>
+      </div>
+      <div class="settings-sec">
+        <h3>📢 ประกาศ</h3>
+        <div id="noticeList"><p>กำลังโหลดประกาศ…</p></div>
+      </div>
+      <div class="settings-sec">
   <details class="theme-settings" id="themeSettings">
     <summary>🎨 ธีม<span class="theme-current" id="themeCurrentLabel">ค่าเริ่มต้น</span></summary>
     <div class="theme-row" role="group" aria-label="เลือกธีม">
@@ -701,8 +813,53 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
       <button type="button" class="theme-btn" data-theme-option="summer" aria-pressed="false"><span class="theme-dot" style="background:#7FDBDA"></span>🌊 ร้อน</button>
       <button type="button" class="theme-btn" data-theme-option="autumn" aria-pressed="false"><span class="theme-dot" style="background:#E8A85C"></span>🍂 ใบไม้ร่วง</button>
       <button type="button" class="theme-btn" data-theme-option="nature" aria-pressed="false"><span class="theme-dot" style="background:#9CCB86"></span>🌿 ธรรมชาติ</button>
+      <button type="button" class="theme-btn" data-theme-option="ocean" aria-pressed="false"><span class="theme-dot" style="background:#38BDF8"></span>🐠 ทะเล</button>
+      <button type="button" class="theme-btn" data-theme-option="sunset" aria-pressed="false"><span class="theme-dot" style="background:#FB923C"></span>🌇 ยามเย็น</button>
+      <button type="button" class="theme-btn" data-theme-option="lavender" aria-pressed="false"><span class="theme-dot" style="background:#A78BFA"></span>🪻 ลาเวนเดอร์</button>
+      <button type="button" class="theme-btn" data-theme-option="mint" aria-pressed="false"><span class="theme-dot" style="background:#34D399"></span>🍃 มินต์</button>
+      <button type="button" class="theme-btn" data-theme-option="mono" aria-pressed="false"><span class="theme-dot" style="background:#A1A1AA"></span>⚫ โมโน</button>
     </div>
   </details>
+      </div>
+      <div class="settings-sec">
+        <h3>ขนาดตัวอักษร</h3>
+        <div class="settings-row" role="group" aria-label="เลือกขนาดตัวอักษร">
+          <button type="button" class="settings-opt" data-font-size="normal" aria-pressed="false">ปกติ</button>
+          <button type="button" class="settings-opt" data-font-size="large" aria-pressed="false">ใหญ่</button>
+        </div>
+      </div>
+      <div class="settings-sec" id="settingsExtraSec">
+        <h3>🔊 ความเร็วเสียง</h3>
+        <div class="settings-row" role="group" aria-label="เลือกความเร็วเสียง">
+          <button type="button" class="settings-opt" data-audio-rate="0.8" aria-pressed="false">ช้า</button>
+          <button type="button" class="settings-opt" data-audio-rate="1" aria-pressed="false">ปกติ</button>
+          <button type="button" class="settings-opt" data-audio-rate="1.2" aria-pressed="false">เร็ว</button>
+        </div>
+        <p style="margin:10px 0 6px">เล่นเสียงอัตโนมัติ</p>
+        <div class="settings-row" role="group" aria-label="เลือกการเล่นเสียงอัตโนมัติ">
+          <button type="button" class="settings-opt" data-autoplay="off" aria-pressed="false">ปิด</button>
+          <button type="button" class="settings-opt" data-autoplay="on" aria-pressed="false">เปิด</button>
+        </div>
+        <h3 style="margin-top:14px">🎯 เป้าหมายรายวัน</h3>
+        <div class="settings-row" role="group" aria-label="เลือกเป้าหมายรายวัน">
+          <button type="button" class="settings-opt" data-daily-goal="5" aria-pressed="false">5 ประโยค</button>
+          <button type="button" class="settings-opt" data-daily-goal="10" aria-pressed="false">10 ประโยค</button>
+          <button type="button" class="settings-opt" data-daily-goal="20" aria-pressed="false">20 ประโยค</button>
+        </div>
+        <p id="goalStatus" style="margin-top:8px"></p>
+      </div>
+      <div class="settings-sec">
+        <h3>บันทึกการเรียน</h3>
+        <p>ลบความคืบหน้า แบบทดสอบ และรายการโปรดที่บันทึกในเครื่องนี้ ธีมและขนาดตัวอักษรจะยังคงอยู่</p>
+        <div class="settings-row" style="margin-top:8px">
+          <button type="button" class="settings-danger" id="settingsResetBtn">ล้างบันทึกการเรียน</button>
+        </div>
+      </div>
+      <div class="settings-sec">
+        <p id="settingsVersion" style="text-align:right"></p>
+      </div>
+    </div>
+  </div>
 
 </div>
 
@@ -1060,7 +1217,7 @@ function updateDayProgress() {
   const sDone = d.sents.filter(s => { const st = getState(s.id); return st === 'done' || st === 'review'; }).length;
   const total = d.words.length + d.sents.length;
   const pct = total ? Math.round(((wDone + sDone) / total) * 100) : 0;
-  document.getElementById('dayProgLabel').textContent = `ความคืบหน้า บทที่ ${curDay} (${pct}%)`;
+  document.getElementById('dayProgLabel').textContent = `ความคืบหน้า ${dayLabel(curLang, curDay)} (${pct}%)`;
   document.getElementById('dayProgCount').textContent = `คำศัพท์ ${wDone}/${d.words.length} · ประโยค ${sDone}/${d.sents.length}`;
   document.getElementById('dayProgFill').style.width = pct + '%';
 }
@@ -1095,7 +1252,7 @@ function renderDays() {
   keys.forEach(d => {
     const opt = document.createElement('option');
     opt.value = String(d);
-    opt.textContent = d === latest ? `บทที่ ${d} (ล่าสุด)` : `บทที่ ${d}`;
+    opt.textContent = d === latest ? dayLabel(curLang, d) + ' (ล่าสุด)' : dayLabel(curLang, d);
     sel.appendChild(opt);
   });
   sel.value = String(curDay);
@@ -1147,8 +1304,8 @@ function renderWord() {
     });
   }
   document.getElementById('wordDayTag').textContent = w.fromReview
-    ? `🔁 ทบทวน บทที่ ${w.originDay} · ${wordIdx + 1} / ${list.length}`
-    : `บทที่ ${curDay} · ${wordIdx + 1} / ${list.length}`;
+    ? `🔁 ทบทวน ${dayLabel(curLang, w.originDay)} · ${wordIdx + 1} / ${list.length}`
+    : `${dayLabel(curLang, curDay)} · ${wordIdx + 1} / ${list.length}`;
   document.getElementById('wordCounter').textContent = `${wordIdx + 1} / ${list.length}`;
   const st = getState(w.id);
   const stEl = document.getElementById('wordStatus');
@@ -1195,7 +1352,7 @@ function renderSent(opts) {
   document.getElementById('grammarDesc').textContent = gObj.desc;
   const detEl = document.getElementById('grammarDetail');
   detEl.innerHTML = '<ul>' + (gObj.detail || []).map(x => `<li>${x}</li>`).join('') + '</ul>';
-  document.getElementById('sentTag').textContent = `บทที่ ${curDay} · ประโยค ${sentIdx + 1} / ${d.sents.length}`;
+  document.getElementById('sentTag').textContent = `${dayLabel(curLang, curDay)} · ประโยค ${sentIdx + 1} / ${d.sents.length}`;
   document.getElementById('sentCounter').textContent = `${sentIdx + 1} / ${d.sents.length}`;
   const st = getState(s.id);
   const stEl = document.getElementById('sentStatus');
@@ -1311,7 +1468,7 @@ function updateIndexToggleAll(renderedDays, latest, searching) {
   btn.classList.remove('hidden');
   const allOpen = renderedDays.every(dk => indexDayExpanded(dk, latest, searching));
   btn.textContent = allOpen ? 'ย่อทั้งหมด' : 'ขยายทั้งหมด';
-  btn.setAttribute('aria-label', allOpen ? 'ย่อทุกบท' : 'ขยายทุกบท');
+  btn.setAttribute('aria-label', allOpen ? 'ย่อทั้งหมด' : 'ขยายทั้งหมด');
 }
 
 function toggleAllIndexDays() {
@@ -1367,6 +1524,8 @@ function indexWordMatches(w, q) {
 
 function renderIndex() {
   const listEl = document.getElementById('indexList');
+  if (window.__gdMode) { renderGrammarDict(indexQuery.trim().toLowerCase()); return; }
+  var gdEl=document.getElementById('grammarDictList'); if(gdEl) gdEl.classList.add('hidden'); if(listEl) listEl.classList.remove('hidden');
   const sumEl = document.getElementById('indexSummary');
   if (!listEl) return;
   listEl.innerHTML = '';
@@ -1414,7 +1573,7 @@ function renderIndex() {
     headText.className = 'idx-day-headtext';
     const title = document.createElement('span');
     title.className = 'idx-day-title';
-    title.textContent = 'บทที่ ' + dk;
+    title.innerHTML = '<span class="num-badge">' + String(dk).padStart(2, '0') + '</span><span class="topic">' + ((DAY_TOPICS[curLang] || [])[dk - 1] || '') + '</span>';
     if (dk === latest) {
       const badge = document.createElement('span');
       badge.className = 'idx-latest-badge';
@@ -1451,7 +1610,7 @@ function renderIndex() {
     const openBtn = document.createElement('button');
     openBtn.type = 'button';
     openBtn.className = 'btn idx-open-day';
-    openBtn.textContent = 'เปิดบทนี้ →';
+    openBtn.textContent = 'เปิด →';
     openBtn.onclick = () => {
       curDay = dk;
       saveLastDay(curLang, curDay);
@@ -1620,7 +1779,7 @@ function renderIndex() {
     if (!dayKeys.length) {
       sumEl.textContent = '';
     } else if (!q && indexFilter === 'all') {
-      sumEl.textContent = `บทที่ ${dayKeys[0]}–บทที่ ${dayKeys[dayKeys.length - 1]} · ไวยากรณ์ ${totalGrammar} ข้อ · คำศัพท์ ${totalWords} คำ`;
+      sumEl.textContent = `${String(dayKeys[0]).padStart(2, '0')}–${String(dayKeys[dayKeys.length - 1]).padStart(2, '0')} · ไวยากรณ์ ${totalGrammar} ข้อ · คำศัพท์ ${totalWords} คำ`;
     } else {
       sumEl.textContent = `แสดง ${shownItems} รายการ / ทั้งหมด ${total} (ไวยากรณ์ ${totalGrammar} · คำศัพท์ ${totalWords})`;
     }
@@ -1647,6 +1806,152 @@ function shuffleArr(arr) {
   return a;
 }
 
+
+/* ---- 동적 단어 퀴즈 (fluentia-dynamic-quiz-v1): 단어→뜻 / 뜻→단어 / 예문 빈칸 ---- */
+function dynNorm(x) { return String(x == null ? '' : x).trim().toLowerCase(); }
+function dynWordPool(lang) {
+  const out = []; const seen = new Set();
+  const days = (DATA[lang] && DATA[lang].days) || {};
+  Object.values(days).forEach(d => {
+    (d.words || []).forEach(w => {
+      if (!w || !w.w || !w.m) return;
+      const k = dynNorm(w.w) + '|' + dynNorm(w.m);
+      if (seen.has(k)) return;
+      seen.add(k); out.push(w);
+    });
+  });
+  /* fluentia-wordbank-v1: 단어 도감 단어도 동적 퀴즈 풀에 포함(현재 레벨 급수만) */
+  try {
+    const bankLevels = { enz: ['A2'], eni: ['A2', 'B1'], en: ['B1', 'B2'], enm: ['B2', 'C1'], ena: ['C1'],
+      n5: ['N5'], n4: ['N4'], n3: ['N3'], n2: ['N2'], n1: ['N1'], jp: ['N5', 'N4', 'N3', 'N2', 'N1'] }[lang];
+    const bankLang = (lang === 'jp' || /^n[1-5]$/.test(lang)) ? 'jp'
+      : (['enz', 'eni', 'en', 'enm', 'ena'].indexOf(lang) >= 0 ? 'en' : null);
+    if (bankLevels && bankLang && typeof BANK_VOCAB !== 'undefined') {
+      (BANK_VOCAB[bankLang] || []).forEach((w, i) => {
+        if (!w || !w.w || !w.m || bankLevels.indexOf(w.level) < 0) return;
+        const k = dynNorm(w.w) + '|' + dynNorm(w.m);
+        if (seen.has(k)) return;
+        seen.add(k);
+        out.push({ id: 'bank_' + bankLang + '_' + i, w: w.w, m: w.m, ex: w.ex || '' });
+      });
+    }
+  } catch (e) {}
+  return out;
+}
+function dynRecentKey(lang) { return 'quiz_dyn_recent_' + lang; }
+function dynLoadRecent(lang) {
+  try { const a = JSON.parse(localStorage.getItem(dynRecentKey(lang)) || '[]'); return Array.isArray(a) ? a : []; }
+  catch (e) { return []; }
+}
+function dynSaveRecent(lang, ids) {
+  try {
+    const merged = dynLoadRecent(lang).concat(ids);
+    localStorage.setItem(dynRecentKey(lang), JSON.stringify(merged.slice(-30)));
+  } catch (e) {}
+}
+function dynCharClass(ch) {
+  if (!ch) return '';
+  if (/[A-Za-z]/.test(ch)) return 'latin';
+  if (/[\u3040-\u309f]/.test(ch)) return 'hira';
+  if (/[\u30a0-\u30ff]/.test(ch)) return 'kata';
+  if (/[\u4e00-\u9fff]/.test(ch)) return 'kanji';
+  if (/[\uac00-\ud7a3]/.test(ch)) return 'hangul';
+  if (/[\u0e00-\u0e7f]/.test(ch)) return 'thai';
+  if (/[0-9]/.test(ch)) return 'digit';
+  return 'other';
+}
+/* 예문(ex)에 단어가 독립 토큰으로 있을 때만 빈칸으로 바꾼 텍스트를 돌려준다.
+   앞뒤 문자가 같은 문자 종류로 이어지면 활용형·합성어의 일부로 보고 출제하지 않는다.
+   단, 일본어 한자 단어 뒤 조사(히라가나)는 독립 토큰으로 인정한다. */
+function dynBlankText(word) {
+  if (!word || !word.ex || !word.w) return null;
+  const ex = String(word.ex); const w = String(word.w).trim();
+  if (!w) return null;
+  const lower = ex.toLowerCase(); const wl = w.toLowerCase();
+  let from = 0;
+  while (true) {
+    const i = lower.indexOf(wl, from);
+    if (i < 0) return null;
+    const before = i > 0 ? ex[i - 1] : '';
+    const after = i + w.length < ex.length ? ex[i + w.length] : '';
+    const fc = dynCharClass(w[0]); const lc = dynCharClass(w[w.length - 1]);
+    const beforeOk = !before || dynCharClass(before) !== fc;
+    const afterOk = !after || dynCharClass(after) !== lc || (lc === 'kanji' && dynCharClass(after) === 'hira');
+    if (beforeOk && afterOk) return ex.slice(0, i) + '___' + ex.slice(i + w.length);
+    from = i + 1;
+  }
+}
+function dynExMeaning(word) {
+  if (word && word.exm) return String(word.exm);
+  const m = String((word && word.ex) || '').match(/[（(]([^（()）]*)[)）]\s*$/);
+  return m ? m[1].trim() : '';
+}
+function dynStripExMeaning(ex) {
+  return String(ex || '').replace(/\s*[（(][^（()）]*[)）]\s*$/, '').trim();
+}
+/* 현재 레벨 단어 풀에서 동적 문제 count개를 만든다. 최근 출제 단어는 뒤로 미루고,
+   오답 보기는 같은 레벨에서 정답과 단어·뜻이 겹치지 않게 고른다. 풀이 부족하면 적게 돌려준다. */
+function dynMakeQuestions(lang, count) {
+  const pool = dynWordPool(lang);
+  if (pool.length < 4 || count <= 0) return [];
+  const th = (lang === 'beg' || lang === 'mid' || lang === 'adv');
+  const recent = new Set(dynLoadRecent(lang));
+  const ordered = shuffleArr(pool.filter(w => !recent.has(w.id)))
+    .concat(shuffleArr(pool.filter(w => recent.has(w.id))));
+  const types = shuffleArr(['w2m', 'm2w', 'blank']);
+  const out = []; const used = new Set();
+  for (const word of ordered) {
+    if (out.length >= count) break;
+    if (used.has(word.id)) continue;
+    let type = types[out.length % types.length];
+    let blank = null;
+    if (type === 'blank') {
+      blank = dynBlankText(word);
+      if (!blank) type = out.length % 2 ? 'm2w' : 'w2m';
+    }
+    const answerText = type === 'w2m' ? String(word.m) : String(word.w);
+    const distractors = []; const seenChoice = new Set([dynNorm(answerText)]);
+    for (const cand of shuffleArr(pool)) {
+      if (distractors.length >= 3) break;
+      if (cand.id === word.id) continue;
+      if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) continue;
+      const text = type === 'w2m' ? String(cand.m) : String(cand.w);
+      if (seenChoice.has(dynNorm(text))) continue;
+      seenChoice.add(dynNorm(text)); distractors.push(text);
+    }
+    if (distractors.length < 3) continue;
+    const choices = shuffleArr([answerText].concat(distractors));
+    let q; let exp;
+    if (type === 'w2m') {
+      q = th ? ('「' + word.w + '」 แปลว่าอะไร?') : ('「' + word.w + '」의 뜻은?');
+      exp = word.w + ' = ' + word.m;
+    } else if (type === 'm2w') {
+      q = th ? ('คำใดแปลว่า「' + word.m + '」?') : ('「' + word.m + '」에 해당하는 단어는?');
+      exp = word.w + ' = ' + word.m;
+    } else {
+      q = (th ? 'เติมคำในช่องว่าง\n' : '빈칸에 알맞은 단어는?\n') + dynStripExMeaning(blank);
+      const em = dynExMeaning(word);
+      exp = (em ? em + ' · ' : '') + word.w + ' = ' + word.m;
+    }
+    if (word.ex && type !== 'blank') {
+      const em2 = dynExMeaning(word);
+      exp += ' · ' + dynStripExMeaning(word.ex) + (em2 ? ' (' + em2 + ')' : '');
+    }
+    out.push({
+      id: 'dyn_' + lang + '_' + word.id + '_' + type, q: q, choices: choices,
+      ans: choices.indexOf(answerText), exp: exp, dyn: 1, wordId: word.id, wnWord: word.w, wnMeaning: word.m, wnPos: word.pos || '', wnEx: word.ex || ''
+    });
+    used.add(word.id);
+  }
+  return out;
+}
+function quizItemsById(st) {
+  const byId = {};
+  quizPool().forEach(q => { byId[q.id] = q; });
+  ((st && st.items) || []).forEach(q => { if (q && q.id) byId[q.id] = q; });
+  return byId;
+}
+
 function quizStateKey() { return KR_STORAGE_PREFIX + 'quiz_' + curLang + '_' + curDay; }
 function quizPool() { return (DATA[curLang].days[curDay] || {}).quiz || []; }
 
@@ -1655,9 +1960,8 @@ function loadQuizState() {
     const raw = localStorage.getItem(quizStateKey());
     if (!raw) return null;
     const st = JSON.parse(raw);
-    if (!st || !Array.isArray(st.ids) || st.ids.length !== quizPool().length) return null;
-    const byId = {};
-    quizPool().forEach(q => { byId[q.id] = q; });
+    if (!st || !Array.isArray(st.ids) || !st.ids.length || st.dyn !== 2) return null;
+    const byId = quizItemsById(st);
     if (!st.ids.every(id => byId[id])) return null;
     if (!Array.isArray(st.orders) || st.orders.length !== st.ids.length) return null;
     for (let i = 0; i < st.ids.length; i++) {
@@ -1675,8 +1979,16 @@ function saveQuizState(st) {
 }
 
 function newQuizSet() {
-  const picked = shuffleArr(quizPool());
+  // 태국어 오늘의 퀴즈 10문제 = Day 문법 퀴즈 5~6 + 동적 단어 퀴즈 4~5 혼합. 다시 풀기마다 새 조합.
+  const grammarPool = quizPool();
+  const dynCount = grammarPool.length ? (Math.random() < 0.5 ? 4 : 5) : 10;
+  const dynItems = dynMakeQuestions(curLang, dynCount);
+  const grammarCount = Math.max(0, Math.min(grammarPool.length, 10 - dynItems.length));
+  const picked = shuffleArr(shuffleArr(grammarPool).slice(0, grammarCount).concat(dynItems));
+  if (dynItems.length) dynSaveRecent(curLang, dynItems.map(q => q.wordId));
   const st = {
+    dyn: 2,
+    items: picked,
     ids: picked.map(q => q.id),
     orders: picked.map(q => shuffleArr(q.choices.map((_, i) => i))),
     answers: {}
@@ -1688,8 +2000,7 @@ function newQuizSet() {
 function renderQuiz() {
   let st = loadQuizState();
   if (!st) st = newQuizSet();
-  const byId = {};
-  quizPool().forEach(q => { byId[q.id] = q; });
+  const byId = quizItemsById(st);
   const listEl = document.getElementById('quizList');
   listEl.innerHTML = '';
   let correct = 0;
@@ -1704,7 +2015,7 @@ function renderQuiz() {
     card.className = 'card quiz-card';
     const num = document.createElement('div');
     num.className = 'quiz-num';
-    num.textContent = `ข้อ ${qi + 1}`;
+    num.textContent = q.dyn ? `ข้อ ${qi + 1} · 🔤 คำศัพท์` : `ข้อ ${qi + 1}`;
     const qText = document.createElement('p');
     qText.className = 'quiz-q';
     qText.textContent = q.q;
@@ -1717,20 +2028,25 @@ function renderQuiz() {
       b.className = 'quiz-choice';
       b.textContent = q.choices[origIdx];
       if (answered) {
-        b.disabled = true;
         if (origIdx === q.ans) b.classList.add('correct');
         else if (origIdx === chosen) b.classList.add('wrong');
-      } else {
-        b.onclick = () => answerQuiz(qid, origIdx);
       }
+      b.setAttribute('aria-pressed', answered && origIdx === chosen ? 'true' : 'false');
+      b.onclick = () => answerQuiz(qid, origIdx);
       choicesWrap.appendChild(b);
     });
     card.appendChild(choicesWrap);
     if (answered) {
       const exp = document.createElement('p');
       exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
-      exp.textContent = (chosen === q.ans ? '⭕ ถูกต้อง! ' : `❌ ผิด · คำตอบที่ถูก: ${q.choices[q.ans]} — `) + q.exp;
+      exp.textContent = (chosen === q.ans ? '⭕ ถูกต้อง! คำอธิบาย: ' : `❌ ผิด · คำตอบที่ถูก: ${q.choices[q.ans]} — คำอธิบาย: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));
       card.appendChild(exp);
+      const _hint = document.createElement('p');
+      _hint.className = 'quiz-retry-hint';
+      _hint.textContent = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0
+        ? 'แตะตัวเลือกเดิมอีกครั้งเพื่อยกเลิก · แตะตัวเลือกอื่นเพื่อเปลี่ยนคำตอบ'
+        : '같은 보기를 다시 누르면 취소 · 다른 보기를 누르면 답이 바뀌어요';
+      card.appendChild(_hint);
     }
     listEl.appendChild(card);
   });
@@ -1742,12 +2058,22 @@ function renderQuiz() {
 function answerQuiz(qid, origIdx) {
   const st = loadQuizState();
   if (!st || st.ids.indexOf(qid) < 0) return;
-  st.answers[qid] = origIdx;
-  saveQuizState(st);
+  var _wq = quizItemsById(st)[qid];
+  var _sk = 'daily|th|' + quizStateKey() + '|' + st.ids.join(',');
+  if (st.answers[qid] === origIdx) {
+    delete st.answers[qid];
+    saveQuizState(st);
+    if (_wq && window.qrReset) qrReset('th', _wq, _sk, false);
+  } else {
+    st.answers[qid] = origIdx;
+    saveQuizState(st);
+    if (_wq && window.qrRecord) qrRecord('th', _wq, origIdx, _sk, false);
+    else if (_wq && window.wnRecord) wnRecord('th', _wq, origIdx);
+  }
   renderQuiz();
 }
 
-/* ---- แบบทดสอบเปรียบเทียบ (도감 비교 퀴즈): 20문제 중 직전 5문제 제외 랜덤 5문제 + 보기 셔플 ---- */
+/* ---- แบบทดสอบเปรียบเทียบ (비교 퀴즈): 20문제 중 직전 5문제 제외 랜덤 5문제 + 보기 셔플 ---- */
 const BANK_QUIZ = {
   th: [
     { q: "«저는 김치를 ___» (ฉันชอบกิมจิ)", choices: ["좋아요", "좋아해요", "좋아요해요", "좋아예요"], ans: 1, exp: "«좋아하다» แปลว่า ชอบ และใช้กับกรรม «김치를 좋아해요» ส่วน «좋다» แปลว่า ดี หรือรู้สึกชอบ เช่น «김치가 좋아요»" },
@@ -1810,7 +2136,7 @@ function newBankQuizSet(lk) {
   const items = picked.map(idx => {
     const src = pool[idx];
     const order = bankShuffle(src.choices.map((_, i) => i));
-    return { q: src.q, choices: order.map(i => src.choices[i]), ans: order.indexOf(src.ans), exp: src.exp };
+    return { id: 'bankq_' + key + '_' + idx, q: src.q, choices: order.map(i => src.choices[i]), ans: order.indexOf(src.ans), exp: src.exp };
   });
   bankQuizSet[key] = { indices: picked, items };
   return bankQuizSet[key];
@@ -1839,20 +2165,36 @@ function renderBankQuiz() {
     q.choices.forEach((c, ci) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-choice'; b.textContent = c;
       if (typeof chosen === 'number') {
-        b.disabled = true;
         if (ci === q.ans) b.classList.add('correct');
         else if (ci === chosen) b.classList.add('wrong');
-      } else {
-        b.onclick = () => { bankQuizAnswers[curLang + qi] = ci; renderBankQuiz(); };
       }
+      b.setAttribute('aria-pressed', typeof chosen === 'number' && ci === chosen ? 'true' : 'false');
+      b.onclick = () => {
+        var _sk = 'bank|' + bankLangKey() + '|' + ((set.indices || []).join(','));
+        if (bankQuizAnswers[curLang + qi] === ci) {
+          delete bankQuizAnswers[curLang + qi];
+          if (window.qrReset) qrReset(bankLangKey(), q, _sk, false);
+        } else {
+          bankQuizAnswers[curLang + qi] = ci;
+          if (window.qrRecord) qrRecord(bankLangKey(), q, ci, _sk, false);
+          else if (window.wnRecord) wnRecord(bankLangKey(), q, ci);
+        }
+        renderBankQuiz();
+      };
       wrap.appendChild(b);
     });
     card.appendChild(wrap);
     if (typeof chosen === 'number') {
       const exp = document.createElement('p');
       exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
-      exp.textContent = (chosen === q.ans ? '⭕ ถูกต้อง! ' : `❌ ผิด · คำตอบที่ถูก: ${q.choices[q.ans]} — `) + q.exp;
+      exp.textContent = (chosen === q.ans ? '⭕ ถูกต้อง! คำอธิบาย: ' : `❌ ผิด · คำตอบที่ถูก: ${q.choices[q.ans]} — คำอธิบาย: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));
       card.appendChild(exp);
+      const _hint = document.createElement('p');
+      _hint.className = 'quiz-retry-hint';
+      _hint.textContent = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0
+        ? 'แตะตัวเลือกเดิมอีกครั้งเพื่อยกเลิก · แตะตัวเลือกอื่นเพื่อเปลี่ยนคำตอบ'
+        : '같은 보기를 다시 누르면 취소 · 다른 보기를 누르면 답이 바뀌어요';
+      card.appendChild(_hint);
     }
     el.appendChild(card);
   });
@@ -2165,7 +2507,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
 </script>
 <script>
 (function () {
-  var THEMES = ['snow', 'spring', 'summer', 'autumn', 'nature'];
+  var THEMES = ['snow', 'spring', 'summer', 'autumn', 'nature', 'ocean', 'sunset', 'lavender', 'mint', 'mono'];
   var KEY = 'fluentia_theme';
   var btns = Array.prototype.slice.call(document.querySelectorAll('[data-theme-option]'));
   var label = document.getElementById('themeCurrentLabel');
@@ -2198,5 +2540,1257 @@ window.fluentiaCheckForUpdate = checkForUpdate;
 })();
 </script>
 
+<script>
+/* ---- 설정창 + 공지사항. 공지는 notices.json 을 읽어 표시만 한다.
+   작성은 저장소 쓰기 권한자(라스·피스·뮤즈)만 파일 커밋으로 한다.
+   피클 미니앱·오프라인에서는 아래 INLINE_NOTICES 기본 공지를 보여 준다. ---- */
+(function () {
+  var NOTICES_URL = '__NOTICES_URL__';
+  var APP_KEY = '__APP_KEY__';
+  var INLINE_NOTICES = [
+  ];
+  var overlay = document.getElementById('settingsOverlay');
+  var openBtn = document.getElementById('settingsBtn');
+  var closeBtn = document.getElementById('settingsCloseBtn');
+  if (!overlay || !openBtn) return;
+  var lastFocus = null;
+  var noticesLoaded = false;
+  function open() {
+    lastFocus = document.activeElement;
+    overlay.classList.remove('hidden');
+    var v = document.getElementById('settingsVersion');
+    if (v && typeof APP_VERSION !== 'undefined') {
+      var deployed = (typeof isDeployedAppVersion === 'function')
+        ? isDeployedAppVersion()
+        : String(APP_VERSION).indexOf('__APP_VERSION__') === -1;
+      v.textContent = deployed ? ('เวอร์ชันแอป ' + APP_VERSION) : 'เวอร์ชันแอป (มินิแอป)';
+    }
+    if (!noticesLoaded) { noticesLoaded = true; loadNotices(); }
+    if (closeBtn) closeBtn.focus();
+  }
+  function close() {
+    overlay.classList.add('hidden');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close();
+  });
+
+  function renderNotices(list) {
+    var box = document.getElementById('noticeList');
+    if (!box) return;
+    box.textContent = '';
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.textContent = 'ยังไม่มีประกาศ';
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (n) {
+      var item = document.createElement('article');
+      item.className = 'notice-item';
+      var meta = document.createElement('div');
+      meta.className = 'notice-meta';
+      meta.textContent = n.date || '';
+      var title = document.createElement('div');
+      title.className = 'notice-title';
+      title.textContent = n.title || '';
+      var body = document.createElement('p');
+      body.className = 'notice-body';
+      body.textContent = n.body || '';
+      item.appendChild(meta); item.appendChild(title); item.appendChild(body);
+      box.appendChild(item);
+    });
+  }
+  function pickNotices(data) {
+    return (data && Array.isArray(data.notices) ? data.notices : [])
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all')); })
+      .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+  }
+  function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
+  function loadNotices() {
+    var box = document.getElementById('noticeList');
+    if (box) box.textContent = 'กำลังโหลดประกาศ…';
+    if (!NOTICES_URL || NOTICES_URL.indexOf('__') === 0) { renderNotices(inlineNotices()); return; }
+    fetch(NOTICES_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) { renderNotices(pickNotices(data)); })
+      .catch(function () {
+        var fallback = inlineNotices();
+        if (fallback.length) { renderNotices(fallback); return; }
+        if (box) box.textContent = 'โหลดประกาศไม่สำเร็จ โปรดตรวจสอบเครือข่าย';
+        noticesLoaded = false;
+      });
+  }
+
+  var FONT_KEY = 'fluentia_font_size';
+  var fontBtns = Array.prototype.slice.call(document.querySelectorAll('[data-font-size]'));
+  function applyFont(size) {
+    var wrap = document.getElementById('appRoot');
+    if (wrap) wrap.style.zoom = size === 'large' ? '1.12' : '';
+    fontBtns.forEach(function (b) {
+      var on = b.getAttribute('data-font-size') === size;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  var savedFont = 'normal';
+  try { if (localStorage.getItem(FONT_KEY) === 'large') savedFont = 'large'; } catch (e) {}
+  applyFont(savedFont);
+  fontBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var size = b.getAttribute('data-font-size');
+      try {
+        if (size === 'large') localStorage.setItem(FONT_KEY, 'large');
+        else localStorage.removeItem(FONT_KEY);
+      } catch (e) {}
+      applyFont(size);
+    });
+  });
+
+  var resetBtn = document.getElementById('settingsResetBtn');
+  var resetArmed = false;
+  var resetTimer = null;
+  function resetLabel() {
+    if (resetBtn) resetBtn.textContent = resetArmed ? 'ล้างจริงหรือไม่? กดอีกครั้ง' : 'ล้างบันทึกการเรียน';
+    if (resetBtn) resetBtn.classList.toggle('armed', resetArmed);
+  }
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    if (!resetArmed) {
+      resetArmed = true;
+      resetLabel();
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () { resetArmed = false; resetLabel(); }, 4000);
+      return;
+    }
+    resetArmed = false;
+    if (resetTimer) clearTimeout(resetTimer);
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (/^(lang_|quiz_|fluentia_favs_|fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)/.test(k)) localStorage.removeItem(k);
+      });
+    } catch (e) {}
+    location.reload();
+  });
+})();
+</script>
+<script>
+/* ---- 설정 추가: 음성 속도·문장 자동재생·하루 목표·연속 학습일 ---- */
+(function () {
+  var RATE_KEY = 'fluentia_audio_rate';
+  var AUTO_KEY = 'fluentia_autoplay';
+  var GOAL_KEY = 'fluentia_daily_goal';
+  var COUNT_KEY = 'fluentia_today_count';
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function getRate() {
+    var r = parseFloat(lsGet(RATE_KEY));
+    return (r === 0.8 || r === 1.2) ? r : 1;
+  }
+  function getGoal() {
+    var g = parseInt(lsGet(GOAL_KEY), 10);
+    return (g === 5 || g === 20) ? g : 10;
+  }
+  function todayStr2() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function getTodayCount() {
+    try {
+      var o = JSON.parse(lsGet(COUNT_KEY) || 'null');
+      if (o && o.date === todayStr2() && typeof o.count === 'number') return o.count;
+    } catch (e) {}
+    return 0;
+  }
+  function getStreak() {
+    var streak = 0;
+    var now = new Date();
+    for (var i = 0; i < 365; i++) {
+      var d = new Date(now); d.setDate(now.getDate() - i);
+      var k = 'lang_day_' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      if (lsGet(k) === '1') streak++;
+      else if (i === 0) continue;
+      else break;
+    }
+    return streak;
+  }
+  function markBtns(attr, val) {
+    Array.prototype.forEach.call(document.querySelectorAll('[' + attr + ']'), function (b) {
+      var on = b.getAttribute(attr) === String(val);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function updateGoalStatus() {
+    var el = document.getElementById('goalStatus');
+    if (!el) return;
+    var count = getTodayCount(), goal = getGoal(), streak = getStreak();
+    el.textContent = 'วันนี้ ' + count + ' / ' + goal + ' ประโยค' + (count >= goal ? ' · ถึงเป้าหมายแล้ว 🎉' : '') + ' · เรียนต่อเนื่อง ' + streak + ' วัน';
+  }
+  function applyAll() {
+    markBtns('data-audio-rate', getRate());
+    markBtns('data-autoplay', lsGet(AUTO_KEY) === '1' ? 'on' : 'off');
+    markBtns('data-daily-goal', getGoal());
+    updateGoalStatus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-audio-rate]'), function (b) {
+    b.addEventListener('click', function () {
+      lsSet(RATE_KEY, b.getAttribute('data-audio-rate'));
+      try { if (typeof curAudio !== 'undefined' && curAudio) curAudio.playbackRate = getRate(); } catch (e) {}
+      try { if (typeof laAudio !== 'undefined' && laAudio) laAudio.playbackRate = getRate(); } catch (e) {}
+      applyAll();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-autoplay]'), function (b) {
+    b.addEventListener('click', function () {
+      lsSet(AUTO_KEY, b.getAttribute('data-autoplay') === 'on' ? '1' : '0');
+      applyAll();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-daily-goal]'), function (b) {
+    b.addEventListener('click', function () {
+      lsSet(GOAL_KEY, b.getAttribute('data-daily-goal'));
+      applyAll();
+    });
+  });
+  var openBtn2 = document.getElementById('settingsBtn');
+  if (openBtn2) openBtn2.addEventListener('click', updateGoalStatus);
+
+  /* 모든 오디오 재생에 속도 적용 (문장 카드·전체 듣기·단어) */
+  if (window.HTMLMediaElement && !HTMLMediaElement.prototype.__fluentiaRatePatched) {
+    var origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      try { this.playbackRate = getRate(); } catch (e) {}
+      return origPlay.apply(this, arguments);
+    };
+    HTMLMediaElement.prototype.__fluentiaRatePatched = true;
+  }
+  if ('speechSynthesis' in window && !window.speechSynthesis.__fluentiaRatePatched) {
+    var origSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+    window.speechSynthesis.speak = function (u) {
+      try { u.rate = (u.rate || 1) * getRate(); } catch (e) {}
+      return origSpeak(u);
+    };
+    try { window.speechSynthesis.__fluentiaRatePatched = true; } catch (e) {}
+  }
+
+  /* 학습 활동(문장 외움/다시) 시 오늘 진행량 기록. 연속일은 기존 lang_day_ 기록 재사용 */
+  if (typeof window.setState === 'function' && !window.setState.__fluentiaGoalPatched) {
+    var origSetState = window.setState;
+    var wrapped = function (id, val) {
+      var r = origSetState.apply(this, arguments);
+      if (val) {
+        lsSet(COUNT_KEY, JSON.stringify({ date: todayStr2(), count: getTodayCount() + 1 }));
+        updateGoalStatus();
+      }
+      return r;
+    };
+    wrapped.__fluentiaGoalPatched = true;
+    window.setState = wrapped;
+  }
+
+  /* 문장 카드가 바뀔 때 자동재생 (사용자가 한 번 조작한 뒤부터, 전체 듣기 중 제외) */
+  var interacted = false;
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function () { interacted = true; }, { once: true, passive: true });
+  });
+  var counter = document.getElementById('sentCounter');
+  if (counter && window.MutationObserver) {
+    var lastText = counter.textContent;
+    var timer = null;
+    new MutationObserver(function () {
+      if (counter.textContent === lastText) return;
+      lastText = counter.textContent;
+      if (!interacted || lsGet(AUTO_KEY) !== '1') return;
+      var overlay = document.getElementById('settingsOverlay');
+      if (overlay && !overlay.classList.contains('hidden')) return;
+      var listenBtn = document.getElementById('listenAllBtn');
+      if (listenBtn && listenBtn.textContent.indexOf('정지') > -1) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        var btn = document.getElementById('listenCurrentBtn') || document.getElementById('sentTtsBtn');
+        if (btn) btn.click();
+      }, 350);
+    }).observe(counter, { childList: true, characterData: true, subtree: true });
+  }
+  applyAll();
+})();
+</script>
+
+<script>
+/* ---- 자동 업데이트 (fluentia-auto-refresh-v2) ----
+   새 버전이 감지되면 배너를 띄우지 않고 즉시 자동 적용한다
+   (기존 업데이트 버튼 경로: SKIP_WAITING → controllerchange → 1회 새로고침).
+   단, 퀴즈를 일부만 답한 상태에서는 보류했다가 퀴즈 종료·탭 이동 시 적용한다.
+   무한 새로고침 방지: 5분 안에 자동 적용은 1회만(sessionStorage 가드). */
+(function () {
+  if (typeof APP_VERSION !== 'string' || !APP_VERSION || APP_VERSION.indexOf('__APP_VERSION__') > -1) return;
+  var GUARD_KEY = 'fluentia_auto_refresh_guard';
+  var CHECK_INTERVAL = 30 * 60 * 1000;
+  var autoApplying = false;
+  var pendingTimer = null;
+  // 업데이트 배너는 화면에 띄우지 않는다(적용 버튼은 내부적으로만 사용)
+  var hideStyle = document.createElement('style');
+  hideStyle.textContent = '#updateBanner { display: none !important; }';
+  (document.head || document.documentElement).appendChild(hideStyle);
+  function updateReady() {
+    var bar = document.getElementById('updateBanner');
+    return !!(bar && !bar.classList.contains('hidden'));
+  }
+  function quizInProgress() { /* fluentia-bank-toggle-fix-v3: 보이는 퀴즈만 판정 */
+    var wraps = [document.getElementById('quizDailyWrap'), document.getElementById('bankQuizWrap')];
+    for (var w = 0; w < wraps.length; w++) {
+      var wrap = wraps[w];
+      if (!wrap || wrap.classList.contains('hidden') || wrap.offsetParent === null) continue;
+      var cards = wrap.querySelectorAll('.quiz-card');
+      if (!cards.length) continue;
+      var answered = 0;
+      cards.forEach(function (c) { if (c.querySelector('.quiz-choice.correct, .quiz-choice.wrong')) answered++; });
+      if (answered > 0 && answered < cards.length) return true;
+    }
+    return false;
+  }
+  function guardAllows() {
+    try {
+      var at = parseInt(sessionStorage.getItem(GUARD_KEY) || '0', 10);
+      return !(at && Date.now() - at < 5 * 60 * 1000);
+    } catch (e) { return true; }
+  }
+  function maybeAutoApply() {
+    if (autoApplying || !updateReady()) return;
+    if (quizInProgress()) return; // 퀴즈 진행 중이면 배너 없이 보류, 종료·탭 이동 시 적용
+    if (!guardAllows()) return;
+    var btn = document.getElementById('updateBannerBtn');
+    if (!btn || btn.disabled) return;
+    autoApplying = true;
+    try { sessionStorage.setItem(GUARD_KEY, String(Date.now())); } catch (e) {}
+    btn.click();
+  }
+  function scheduleMaybeAutoApply(delay) {
+    if (pendingTimer) clearTimeout(pendingTimer);
+    pendingTimer = setTimeout(maybeAutoApply, delay || 500);
+  }
+  function checkSwUpdate() {
+    try {
+      if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistration === 'function') {
+        navigator.serviceWorker.getRegistration().then(function (reg) {
+          if (!reg) return;
+          if (reg.waiting && typeof window.__fluentiaOnSwUpdate === 'function') window.__fluentiaOnSwUpdate();
+          if (typeof reg.update === 'function') reg.update().catch(function () {});
+        }).catch(function () {});
+      }
+    } catch (e) {}
+    if (typeof window.fluentiaCheckForUpdate === 'function') window.fluentiaCheckForUpdate(false);
+    scheduleMaybeAutoApply(3000);
+  }
+  var bar = document.getElementById('updateBanner');
+  if (bar && window.MutationObserver) {
+    new MutationObserver(function () { if (updateReady()) scheduleMaybeAutoApply(300); })
+      .observe(bar, { attributes: true, attributeFilter: ['class'] });
+  }
+  if (typeof window.switchTab === 'function' && !window.switchTab.__fluentiaAutoRefresh) {
+    var origSwitchTab = window.switchTab;
+    var wrappedSwitchTab = function (t) {
+      var r = origSwitchTab.apply(this, arguments);
+      scheduleMaybeAutoApply(300);
+      return r;
+    };
+    wrappedSwitchTab.__fluentiaAutoRefresh = true;
+    window.switchTab = wrappedSwitchTab;
+  }
+  if (typeof window.answerQuiz === 'function' && !window.answerQuiz.__fluentiaAutoRefresh) {
+    var origAnswerQuiz = window.answerQuiz;
+    var wrappedAnswerQuiz = function () {
+      var r = origAnswerQuiz.apply(this, arguments);
+      if (!quizInProgress()) scheduleMaybeAutoApply(800);
+      return r;
+    };
+    wrappedAnswerQuiz.__fluentiaAutoRefresh = true;
+    window.answerQuiz = wrappedAnswerQuiz;
+  }
+  setTimeout(checkSwUpdate, 5000);
+  setInterval(checkSwUpdate, CHECK_INTERVAL);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') checkSwUpdate();
+  });
+  // 보류 중이던 업데이트(퀴즈 종료·가드 만료)를 주기적으로 다시 시도한다
+  setInterval(function () { if (updateReady()) maybeAutoApply(); }, 5000);
+})();
+</script>
+
+<script>
+/* fluentia-version-status-v1: 설정 열 때 version.json(no-store) 확인해
+   "v61 · 최신 버전이에요" / "v60 · 새 버전 v61 업데이트 중…" 표시. 실패 시 버전만. */
+(function () {
+  function shortVer(v) {
+    var m = String(v || '').match(/-v(\d+)/);
+    if (!m) return String(v || ''); var n = parseInt(m[1], 10); return 'v' + (n >= 68 ? n - 67 : n);
+  }
+  function verNum(v) {
+    var m = String(v || '').match(/-v(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function isThai() {
+    return (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  }
+  function render(remote) {
+    var el = document.getElementById('settingsVersion');
+    if (!el || typeof APP_VERSION !== 'string' || APP_VERSION.indexOf('__APP_VERSION__') > -1) return;
+    var cur = shortVer(APP_VERSION);
+    if (!remote) { el.textContent = cur; return; }
+    if (verNum(remote) > verNum(APP_VERSION)) {
+      el.textContent = isThai()
+        ? cur + ' · กำลังอัปเดตเป็นเวอร์ชันใหม่ ' + shortVer(remote) + '…'
+        : cur + ' · 새 버전 ' + shortVer(remote) + ' 업데이트 중…';
+    } else {
+      el.textContent = isThai() ? cur + ' · เป็นเวอร์ชันล่าสุด' : cur + ' · 최신 버전이에요';
+    }
+  }
+  function check() {
+    if (typeof APP_VERSION !== 'string' || APP_VERSION.indexOf('__APP_VERSION__') > -1) return;
+    render(null);
+    var url = (typeof UPDATE_VERSION_URL === 'string' && UPDATE_VERSION_URL)
+      ? UPDATE_VERSION_URL : '../version.json';
+    try {
+      fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) { return res && res.ok ? res.json() : null; })
+        .then(function (data) { render(data && typeof data.version === 'string' ? data.version : null); })
+        .catch(function () { render(null); });
+    } catch (e) { render(null); }
+  }
+  var btn = document.getElementById('settingsBtn');
+  if (btn) btn.addEventListener('click', function () { setTimeout(check, 0); });
+  var overlay = document.getElementById('settingsOverlay');
+  if (overlay && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (!overlay.classList.contains('hidden')) check();
+    }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+<script>
+/* fluentia-settings-bgclose-v3: 설정창 빈 곳을 누르면 닫힌다. */
+(function () {
+  if (window.__fluentiaBgCloseV3) return;
+  window.__fluentiaBgCloseV3 = true;
+  function overlay() { return document.getElementById('settingsOverlay'); }
+  function isOpen(o) { return !!o && !o.classList.contains('hidden'); }
+  var lastClose = null;
+  function close(o, e) {
+    o.classList.add('hidden');
+    lastClose = { t: Date.now(), x: e ? e.clientX : -999, y: e ? e.clientY : -999 };
+  }
+  function isInteractive(t, o) {
+    if (!t || t.nodeType !== 1) return false;
+    if (t.closest && t.closest('button, a, input, select, textarea, label, summary, [role="button"], [onclick]')) return true;
+    for (var el = t; el && el !== o; el = el.parentElement) {
+      if (el.onclick) return true;
+    }
+    return false;
+  }
+  var down = null;
+  document.addEventListener('pointerdown', function (e) {
+    var o = overlay();
+    if (!isOpen(o)) { down = null; return; }
+    if (e.target === o || !o.contains(e.target)) { close(o, e); down = null; return; }
+    if (isInteractive(e.target, o)) { down = null; return; }
+    var sheet = o.querySelector('.settings-sheet');
+    down = { x: e.clientX, y: e.clientY, scroll: sheet ? sheet.scrollTop : 0 };
+  }, true);
+  document.addEventListener('pointerup', function (e) {
+    if (!down) return;
+    var d = down; down = null;
+    var o = overlay();
+    if (!isOpen(o)) return;
+    var sheet = o.querySelector('.settings-sheet');
+    if (Math.abs(e.clientX - d.x) < 10 && Math.abs(e.clientY - d.y) < 10 &&
+        (!sheet || sheet.scrollTop === d.scroll) && !isInteractive(e.target, o)) {
+      close(o, e);
+    }
+  }, true);
+  document.addEventListener('pointercancel', function () { down = null; }, true);
+  document.addEventListener('click', function (e) {
+    if (lastClose && Date.now() - lastClose.t < 600 &&
+        Math.abs(e.clientX - lastClose.x) < 40 && Math.abs(e.clientY - lastClose.y) < 40) {
+      lastClose = null;
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    var o = overlay();
+    if (!isOpen(o)) return;
+    if (e.target === o || !o.contains(e.target)) close(o, e);
+  }, true);
+})();
+</script>
+
+<style>
+/* fluentia-wrongnote-v1 */
+.wn-entry{border:1px solid var(--border,#e5e7eb);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--surface,#fff)}
+.wn-entry.resolved{opacity:.65}
+.wn-meta{font-size:12px;color:var(--ink-muted,#6b7280);margin-bottom:6px;font-weight:700}
+.wn-q{font-size:15px;font-weight:700;line-height:1.55;margin:0 0 8px;white-space:pre-wrap}
+.wn-line{font-size:14px;line-height:1.6;margin:2px 0}
+.wn-my{color:var(--bad,#dc2626);font-weight:700}
+.wn-ans{color:var(--ok,#15803d);font-weight:800}
+.wn-exp{font-size:14px;line-height:1.65;margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface-sub,#f3f4f6)}
+.wn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wn-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.wn-empty{font-size:14px;color:var(--ink-muted,#6b7280);line-height:1.6}
+.wn-toggle{font-size:13px;display:flex;align-items:center;gap:6px}
+#wnQuizBtn{margin:0 0 12px}
+/* fluentia-wn-delete-v4 */
+.wn-entry{position:relative}
+.wn-meta{padding-right:44px}
+.wn-del{position:absolute;top:8px;right:8px;width:36px;height:36px;border:1px solid var(--border,#e5e7eb);border-radius:10px;background:var(--surface,#fff);color:var(--ink-muted,#6b7280);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wn-del:active{transform:scale(.94)}
+.wn-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;background:#1f2937;color:#fff;font-size:14px;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:92vw}
+.wn-toast button{background:none;border:none;color:#7dd3fc;font-size:14px;font-weight:800;cursor:pointer;padding:2px 0}
+</style>
+<script>
+/* fluentia-wrongnote-v1: 오답노트 자동생성 + 해설 보강.
+   틀린 문제(오늘의 퀴즈 문법·동적, 비교퀴즈)를 언어별 localStorage에 자동 기록.
+   같은 문제는 횟수·최근일 갱신, 다시 맞히면 해결 표시. 기존 quiz_wrong_* 기록 마이그레이션. */
+(function () {
+  var TH = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  var L = TH ? {
+    title: '📓 สมุดข้อที่ตอบผิด', retry: 'ทำข้อที่ผิดอีกครั้ง', clear: 'ล้างสมุด',
+    empty: 'ยังไม่มีข้อที่ตอบผิด ข้อที่ตอบผิดจะถูกบันทึกที่นี่อัตโนมัติ',
+    my: 'คำตอบของฉัน', ans: 'คำตอบที่ถูก', exp: 'คำอธิบาย', times: 'ผิด {n} ครั้ง',
+    resolved: '✅ แก้ได้แล้ว', showResolved: 'แสดงข้อที่แก้ได้แล้ว', more: 'ดูเพิ่มเติม',
+    confirmClear: 'ล้างสมุดข้อที่ตอบผิดทั้งหมดไหม?', old: 'บันทึกเดิม', view: '📓 สมุดข้อที่ตอบผิด {n} ข้อ'
+  } : {
+    title: '📓 오답노트', retry: '오답만 다시 풀기', clear: '오답노트 초기화',
+    empty: '아직 틀린 문제가 없어요. 퀴즈에서 틀리면 여기에 자동으로 기록돼요.',
+    my: '내 답', ans: '정답', exp: '해설', times: '{n}번 틀림',
+    resolved: '✅ 해결했어요', showResolved: '해결한 문제도 보기', more: '더 보기',
+    confirmClear: '오답노트를 전부 지울까요?', old: '기존 기록', view: '📓 오답노트 {n}개 보기'
+  };
+  function normLang(lang) {
+    lang = String(lang || '');
+    if (TH) return 'th';
+    if (lang === 'jp' || /^n[1-5]$/.test(lang)) return 'jp';
+    return 'en';
+  }
+  function curNorm() {
+    if (TH) return 'th';
+    try { return normLang(typeof curLang !== 'undefined' ? curLang : 'en'); } catch (e) { return 'en'; }
+  }
+  function key(lang) { return 'fluentia_wrongnote_' + normLang(lang); }
+  function load(lang) {
+    try {
+      var arr = JSON.parse(localStorage.getItem(key(lang)) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function save(lang, arr) {
+    try { localStorage.setItem(key(lang), JSON.stringify(arr.slice(0, 300))); } catch (e) {}
+  }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  window.wnExp = function (q) {
+    if (!q) return '';
+    if (q.exp) return q.exp;
+    var ans = q.choices && q.choices[q.ans];
+    if (q.wnWord) {
+      var s = q.wnWord + ' = ' + (q.wnMeaning || '');
+      if (q.wnPos) s += ' (' + q.wnPos + ')';
+      if (q.wnEx) s += ' · ' + q.wnEx;
+      return s;
+    }
+    return TH ? ('คำตอบที่ถูกคือ «' + ans + '»') : ('정답은 「' + ans + '」이에요.');
+  };
+  window.wnRender = renderNote;
+  window.wnRecord = function (lang, q, chosen) {
+    if (!q || !q.id || typeof chosen !== 'number') return;
+    var nl = normLang(lang);
+    var arr = load(nl);
+    var i = -1;
+    for (var k = 0; k < arr.length; k++) if (arr[k].id === q.id) { i = k; break; }
+    if (chosen === q.ans) {
+      if (i >= 0 && !arr[i].resolved) { arr[i].resolved = true; arr[i].resolvedDate = today(); save(nl, arr); }
+    } else {
+      var entry = {
+        id: q.id, q: q.q, choices: q.choices, ans: q.ans, my: chosen,
+        exp: window.wnExp(q), date: today(), count: 1, resolved: false
+      };
+      if (i >= 0) { entry.count = (arr[i].count || 1) + 1; entry.firstDate = arr[i].firstDate || arr[i].date; arr.splice(i, 1); }
+      arr.unshift(entry);
+      save(nl, arr);
+    }
+    renderNote();
+  };
+  function migrate() {
+    if (TH) return;
+    ['en', 'jp'].forEach(function (nl) {
+      var flag = 'fluentia_wrongnote_migrated_' + nl;
+      try { if (localStorage.getItem(flag)) return; } catch (e) { return; }
+      var ids = [];
+      try {
+        Object.keys(localStorage).forEach(function (k) {
+          if (k.indexOf('quiz_wrong_') === 0 && normLang(k.slice(11)) === nl) {
+            (JSON.parse(localStorage.getItem(k) || '[]') || []).forEach(function (id) {
+              if (ids.indexOf(id) < 0) ids.push(id);
+            });
+          }
+        });
+      } catch (e) {}
+      if (ids.length && typeof DATA !== 'undefined') {
+        var byId = {};
+        Object.values(DATA).forEach(function (d) {
+          ((d && d.quizPool) || []).forEach(function (q) { if (q && q.id) byId[q.id] = q; });
+        });
+        var arr = load(nl);
+        ids.forEach(function (id) {
+          var q = byId[id];
+          if (!q || arr.some(function (e) { return e.id === id; })) return;
+          arr.push({ id: id, q: q.q, choices: q.choices, ans: q.ans, my: -1,
+                     exp: window.wnExp(q), date: '', count: 1, resolved: false });
+        });
+        save(nl, arr);
+      }
+      try { localStorage.setItem(flag, '1'); } catch (e) {}
+    });
+  }
+  var showResolved = false, showCount = 20;
+  function unresolved(lang) { return load(lang).filter(function (e) { return !e.resolved; }); }
+  function retry() {
+    var lang = curNorm();
+    var items = unresolved(lang).slice(0, 10).map(function (e) {
+      return { id: e.id, q: e.q, choices: e.choices, ans: e.ans, exp: e.exp, dyn: 1 };
+    });
+    if (!items.length) return;
+    var st = {
+      day: (typeof quizDayKey === 'function') ? quizDayKey() : today(),
+      dyn: 2, items: items, ids: items.map(function (q) { return q.id; }),
+      orders: items.map(function (q) {
+        var o = q.choices.map(function (_, i) { return i; });
+        return (typeof shuffleArr === 'function') ? shuffleArr(o) : o;
+      }),
+      answers: {}, prevIds: []
+    };
+    if (TH) { if (typeof saveQuizState === 'function') saveQuizState(st); }
+    else if (typeof saveQuizState === 'function') saveQuizState(curLang, st);
+    if (typeof setQuizMode === 'function') setQuizMode('daily');
+    if (typeof switchTab === 'function') switchTab('quiz');
+    if (typeof renderQuiz === 'function') renderQuiz();
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  /* fluentia-wn-delete-v4 */
+  var wnToastTimer = null;
+  function wnRemoveFromWrongIds(id) {
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf('quiz_wrong_') !== 0) return;
+        var arr = JSON.parse(localStorage.getItem(k) || '[]') || [];
+        var next = arr.filter(function (x) { return x !== id; });
+        if (next.length !== arr.length) localStorage.setItem(k, JSON.stringify(next));
+      });
+    } catch (e) {}
+  }
+  function wnShowUndo(lang, entry, index) {
+    var old = document.getElementById('wnToast');
+    if (old) old.remove();
+    if (wnToastTimer) clearTimeout(wnToastTimer);
+    var toast = el('div', 'wn-toast'); toast.id = 'wnToast';
+    toast.appendChild(el('span', '', TH ? 'ลบแล้ว' : '삭제했어요'));
+    var undo = el('button', '', TH ? 'เลิกทำ' : '되돌리기'); undo.type = 'button';
+    undo.onclick = function () {
+      var arr = load(lang);
+      if (!arr.some(function (e) { return e.id === entry.id; })) {
+        arr.splice(Math.min(index, arr.length), 0, entry);
+        save(lang, arr);
+      }
+      toast.remove();
+      renderNote();
+      if (typeof updateQuizRetryBar === 'function') updateQuizRetryBar();
+    };
+    toast.appendChild(undo);
+    document.body.appendChild(toast);
+    wnToastTimer = setTimeout(function () { toast.remove(); }, 5000);
+  }
+  function wnDeleteEntry(lang, id) {
+    var arr = load(lang);
+    var index = -1;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { index = i; break; }
+    if (index < 0) return;
+    var entry = arr[index];
+    arr.splice(index, 1);
+    save(lang, arr);
+    wnRemoveFromWrongIds(id);
+    renderNote();
+    if (typeof updateQuizRetryBar === 'function') updateQuizRetryBar();
+    wnShowUndo(lang, entry, index);
+  }
+  function renderNote() {
+    var host = document.getElementById('wnSection');
+    var lang = curNorm();
+    var all = load(lang);
+    var open = all.filter(function (e) { return !e.resolved; });
+    var qb = document.getElementById('wnQuizBtn');
+    if (qb) qb.textContent = L.view.replace('{n}', open.length);
+    if (!host) return;
+    host.innerHTML = '';
+    var head = el('div', 'wn-head');
+    head.appendChild(el('h3', '', L.title + ' (' + open.length + ')'));
+    var tog = el('label', 'wn-toggle');
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = showResolved;
+    cb.onchange = function () { showResolved = cb.checked; renderNote(); };
+    tog.appendChild(cb); tog.appendChild(document.createTextNode(L.showResolved));
+    head.appendChild(tog);
+    host.appendChild(head);
+    var actions = el('div', 'wn-actions');
+    var rb = el('button', 'btn', '🔁 ' + L.retry); rb.type = 'button';
+    rb.disabled = !open.length; rb.onclick = retry;
+    var clr = el('button', 'btn', L.clear); clr.type = 'button';
+    clr.disabled = !all.length;
+    clr.onclick = function () {
+      if (!window.confirm(L.confirmClear)) return;
+      save(lang, []);
+      if (!TH) { try { localStorage.removeItem('quiz_wrong_' + (typeof curLang !== 'undefined' ? curLang : lang)); } catch (e) {} }
+      renderNote();
+      if (typeof updateQuizRetryBar === 'function') updateQuizRetryBar();
+    };
+    actions.appendChild(rb); actions.appendChild(clr);
+    host.appendChild(actions);
+    var list = showResolved ? all : open;
+    if (!list.length) { host.appendChild(el('p', 'wn-empty', L.empty)); return; }
+    list.slice(0, showCount).forEach(function (e) {
+      var card = el('div', 'wn-entry' + (e.resolved ? ' resolved' : ''));
+      var del = el('button', 'wn-del', '🗑'); del.type = 'button';
+      del.setAttribute('aria-label', TH ? 'ลบข้อนี้ออกจากสมุดข้อที่ตอบผิด' : '이 문제 오답노트에서 삭제');
+      del.title = del.getAttribute('aria-label');
+      (function (entryId) { del.onclick = function () { wnDeleteEntry(lang, entryId); }; })(e.id);
+      card.appendChild(del);
+      var meta = (e.date || L.old) + ' · ' + L.times.replace('{n}', e.count || 1)
+        + (e.resolved ? ' · ' + L.resolved : '');
+      card.appendChild(el('div', 'wn-meta', meta));
+      card.appendChild(el('p', 'wn-q', e.q));
+      if (typeof e.my === 'number' && e.my >= 0 && e.choices[e.my] != null) {
+        var my = el('p', 'wn-line');
+        my.appendChild(document.createTextNode('❌ ' + L.my + ': '));
+        my.appendChild(el('span', 'wn-my', e.choices[e.my]));
+        card.appendChild(my);
+      }
+      var an = el('p', 'wn-line');
+      an.appendChild(document.createTextNode('⭕ ' + L.ans + ': '));
+      an.appendChild(el('span', 'wn-ans', e.choices[e.ans]));
+      card.appendChild(an);
+      card.appendChild(el('p', 'wn-exp', '💡 ' + L.exp + ' — ' + (e.exp || '')));
+      host.appendChild(card);
+    });
+    if (list.length > showCount) {
+      var more = el('button', 'btn', L.more + ' (' + (list.length - showCount) + ')');
+      more.type = 'button';
+      more.onclick = function () { showCount += 20; renderNote(); };
+      host.appendChild(more);
+    }
+  }
+  function init() {
+    migrate();
+    var record = document.getElementById('tab-record');
+    if (record && !document.getElementById('wnSection')) {
+      var sec = document.createElement('div');
+      sec.className = 'card'; sec.id = 'wnSection';
+      record.insertBefore(sec, record.firstChild);
+    }
+    var quiz = document.getElementById('tab-quiz');
+    if (quiz && !document.getElementById('wnQuizBtn')) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.id = 'wnQuizBtn';
+      b.onclick = function () { if (typeof switchTab === 'function') switchTab('record'); renderNote(); };
+      var sw = document.getElementById('quizModeSwitch');
+      if (sw && sw.nextSibling) quiz.insertBefore(b, sw.nextSibling);
+      else quiz.insertBefore(b, quiz.firstChild);
+    }
+    document.querySelectorAll('.tab-btn').forEach(function (t) {
+      t.addEventListener('click', function () { setTimeout(renderNote, 0); });
+    });
+    ['langEnBtn', 'langJpBtn'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', function () { setTimeout(renderNote, 0); });
+    });
+    renderNote();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<style>
+/* fluentia-quiz-retry-v1 */
+.quiz-retry-hint{font-size:12.5px;color:var(--ink-muted,#6b7280);margin:8px 2px 0;line-height:1.5}
+#quizList .quiz-choice:not(:disabled),#bankQuizCards .quiz-choice:not(:disabled){cursor:pointer}
+</style>
+<script>
+/* fluentia-quiz-retry-v1: 답한 보기 재클릭=취소, 다른 보기 클릭=답 변경.
+   점수는 답 상태로 계산돼 최종 답 기준. 오답노트·틀린문제 기록은
+   세션 첫 답 전 스냅샷으로 되돌린 뒤 최종 답만 다시 기록해 중복 방지. */
+(function () {
+  var TH = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  var sessions = {};
+  function normLang(lang) {
+    lang = String(lang || '');
+    if (TH) return 'th';
+    if (lang === 'jp' || /^n[1-5]$/.test(lang)) return 'jp';
+    return 'en';
+  }
+  function noteKey(lang) { return 'fluentia_wrongnote_' + normLang(lang); }
+  function loadNote(lang) {
+    try {
+      var arr = JSON.parse(localStorage.getItem(noteKey(lang)) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveNote(lang, arr) {
+    try { localStorage.setItem(noteKey(lang), JSON.stringify(arr.slice(0, 300))); } catch (e) {}
+  }
+  function snapshot(lang, q, trackWrong) {
+    var arr = loadNote(lang);
+    var idx = -1;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === q.id) { idx = i; break; }
+    var snap = {
+      entry: idx >= 0 ? JSON.parse(JSON.stringify(arr[idx])) : null,
+      index: idx,
+      wasWrong: false
+    };
+    if (trackWrong && typeof loadWrongQuizIds === 'function') {
+      try { snap.wasWrong = loadWrongQuizIds(lang).indexOf(q.id) >= 0; } catch (e) {}
+    }
+    return snap;
+  }
+  function restore(lang, q, snap, trackWrong) {
+    var arr = loadNote(lang).filter(function (e) { return e.id !== q.id; });
+    if (snap.entry) arr.splice(Math.min(Math.max(snap.index, 0), arr.length), 0, snap.entry);
+    saveNote(lang, arr);
+    if (trackWrong && typeof recordQuizResult === 'function') {
+      recordQuizResult(lang, q.id, !snap.wasWrong);
+    }
+    if (typeof window.wnRender === 'function') window.wnRender();
+  }
+  window.qrRecord = function (lang, q, chosen, sessionKey, trackWrong) {
+    if (!q || !q.id) return;
+    var key = String(sessionKey || '') + '|' + normLang(lang) + '|' + q.id;
+    var sess = sessions[key];
+    if (!sess) {
+      sess = sessions[key] = { snap: snapshot(lang, q, trackWrong), trackWrong: !!trackWrong };
+    } else if (!(chosen === q.ans && !sess.snap.entry)) {
+      /* 최종 정답이고 기존 기록이 없으면, 이번에 틀렸던 기록은 해결 표시로 남긴다.
+         그 외에는 스냅샷으로 되돌린 뒤 최종 답만 기록해 횟수 중복을 막는다. */
+      restore(lang, q, sess.snap, sess.trackWrong);
+    }
+    if (trackWrong && typeof recordQuizResult === 'function') {
+      recordQuizResult(lang, q.id, chosen === q.ans);
+    }
+    if (typeof window.wnRecord === 'function') window.wnRecord(lang, q, chosen);
+  };
+  window.qrReset = function (lang, q, sessionKey, trackWrong) {
+    if (!q || !q.id) return;
+    var key = String(sessionKey || '') + '|' + normLang(lang) + '|' + q.id;
+    var sess = sessions[key];
+    if (sess) {
+      restore(lang, q, sess.snap, sess.trackWrong);
+      delete sessions[key];
+    }
+  };
+})();
+</script>
+
+<script>
+/* fluentia-grammar-dict-v5 */
+(function(){
+var TH = !document.querySelector('.idx-subtab');
+var GD = { letter:'ALL', limit:60, open:{} };
+window.__gdState = GD;
+function gdPlain(x){ return String(x==null?'':x).replace(/<[^>]+>/g,' '); }
+function gdNorm(x){ return gdPlain(x).toLowerCase().replace(/\((?:n[1-5]|초급|중급|고급)\)/g,'').replace(/[\s〜~～\-–—·.,!?'"“”‘’()\[\]\/]/g,''); }
+function gdEsc(x){ return gdPlain(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function gdLang(){ if(TH) return 'th'; return (typeof curLang!=='undefined' && curLang==='jp') ? 'jp' : 'en'; }
+function gdItems(){
+  var map={}, out=[];
+  function add(title,desc,detail,level,src){
+    title=gdPlain(title).trim(); if(!title) return;
+    var key=gdNorm(title); if(!key) return;
+    if(map[key]){
+      var e=map[key];
+      if(level && e.levels.indexOf(level)<0) e.levels.push(level);
+      if(src && e.srcs.indexOf(src)<0) e.srcs.push(src);
+      if((detail||[]).length>(e.detail||[]).length) e.detail=detail||[];
+      if(!e.desc && desc) e.desc=desc;
+      return;
+    }
+    var it={title:title,desc:desc||'',detail:detail||[],levels:level?[level]:[],srcs:src?[src]:[]};
+    map[key]=it; out.push(it);
+  }
+  var lang=gdLang();
+  if(TH){
+    var lvLabel={beg:'ระดับต้น',mid:'ระดับกลาง',adv:'ระดับสูง'};
+    Object.keys(DATA).forEach(function(lv){
+      var days=(DATA[lv]&&DATA[lv].days)||{};
+      Object.keys(days).forEach(function(dk){
+        (days[dk].grammars||[]).forEach(function(g){
+          add(String(g.grammar||'').replace(/\s*\((?:초급|중급|고급)\)\s*$/,''),g.desc,g.detail,lvLabel[lv]||lv,String(dk).padStart(2,'0')); /* fluentia-bug-sweep-v8 */
+        });
+      });
+    });
+  } else if(lang==='jp'){
+    var days=(DATA.jp&&DATA.jp.days)||{};
+    Object.keys(days).forEach(function(dk){
+      (days[dk].grammars||[]).forEach(function(g){
+        var m=String(g.grammar||'').match(/\((N[1-5])\)/);
+        add(g.grammar,g.desc,g.detail,m?m[1]:'',String(dk).padStart(2,'0'));
+      });
+    });
+    ((typeof GRAMMAR_BANK!=='undefined'&&GRAMMAR_BANK.jp)||[]).forEach(function(gr){
+      (gr.items||[]).forEach(function(it){ add(it.t,it.desc,it.detail,it.level,gr.group); });
+    });
+  } else {
+    var keys={enz:'왕초보',eni:'입문',en:'초급',enm:'중급',ena:'고급'};
+    Object.keys(keys).forEach(function(k){
+      var days=(DATA[k]&&DATA[k].days)||{};
+      Object.keys(days).forEach(function(dk){
+        (days[dk].grammars||[]).forEach(function(g){
+          add(g.grammar,g.desc,g.detail,keys[k],String(dk).padStart(2,'0'));
+        });
+      });
+    });
+    ((typeof GRAMMAR_BANK!=='undefined'&&GRAMMAR_BANK.en)||[]).forEach(function(gr){
+      (gr.items||[]).forEach(function(it){ add(it.t,it.desc,it.detail,it.level,gr.group); });
+    });
+  }
+  out.forEach(function(it){ var g=gdGroup(it,lang); it.group=g.group; it.sortKey=g.key; });
+  out.sort(function(a,b){
+    if(a.group!==b.group) return gdGroupOrder(a.group,lang)-gdGroupOrder(b.group,lang) || a.group.localeCompare(b.group);
+    return a.sortKey.localeCompare(b.sortKey, lang==='jp'?'ja':(lang==='th'?'ko':'en'));
+  });
+  window.__gdCount = out.length;
+  return out;
+}
+function gdGroup(it,lang){
+  var t=it.title.replace(/^[〜~～\-\s]+/,'');
+  if(lang==='en'){
+    var m=t.match(/^[A-Za-z][A-Za-z' -]*/);
+    if(m) return {group:m[0][0].toUpperCase(), key:m[0].toLowerCase()};
+    return {group:'기타', key:t};
+  }
+  if(lang==='jp'){
+    var kana=t.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});
+    var idx=kana.search(/[ぁ-ん]/);
+    if(idx<0) return {group:'その他', key:kana};
+    var ch=kana[idx], rows=[['あ','あいうえおぁぃぅぇぉ'],['か','かきくけこがぎぐげご'],['さ','さしすせそこざじずぜぞ'],['た','たちつてとだぢづでどっ'],['な','なにぬねの'],['は','はひふへほばびぶべぼぱぴぷぺぽ'],['ま','まみむめも'],['や','やゆよゃゅょ'],['ら','らりるれろ'],['わ','わをんゎ']];
+    for(var i=0;i<rows.length;i++) if(rows[i][1].indexOf(ch)>=0) return {group:rows[i][0]+'行', key:kana.slice(idx)};
+    return {group:'その他', key:kana.slice(idx)};
+  }
+  var hm=t.match(/[가-힣]/);
+  if(!hm) return {group:'기타', key:t};
+  var jamo=['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  var ini=Math.floor((hm[0].charCodeAt(0)-0xAC00)/588);
+  return {group:jamo[ini]||'기타', key:t.slice(t.indexOf(hm[0]))};
+}
+function gdGroupOrder(g,lang){
+  if(lang==='en'){ if(g==='기타') return 99; return g.charCodeAt(0); }
+  if(lang==='jp'){ var o=['あ行','か行','さ行','た行','な行','は行','ま行','や行','ら行','わ行','その他']; var i=o.indexOf(g); return i<0?99:i; }
+  var o2=['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','기타'];
+  var j=o2.indexOf(g); return j<0?99:j;
+}
+function gdParts(it){
+  var explain=[], examples=[];
+  (it.detail||[]).forEach(function(x){
+    var s=String(x);
+    if(/기본\s*예문|ตัวอย่างพื้นฐาน/.test(gdPlain(s))) examples.push(s.replace(/^\s*<strong>[^<]*<\/strong>\s*[:：]?\s*/,''));
+    else explain.push(s);
+  });
+  return {explain:explain, examples:examples};
+}
+window.renderGrammarDict = function(q){
+  var el=document.getElementById('grammarDictList'); if(!el) return;
+  ['indexList','grammarBankList','vocabBankList'].forEach(function(id){
+    var n=document.getElementById(id); if(n){ n.classList.add('hidden'); }
+  });
+  el.classList.remove('hidden'); el.innerHTML='';
+  var tg=document.getElementById('indexToggleAllBtn'); if(tg) tg.classList.add('hidden');
+  var lang=gdLang(), items=gdItems();
+  var groups=[]; items.forEach(function(it){ if(groups.indexOf(it.group)<0) groups.push(it.group); });
+  if(GD.letter!=='ALL' && groups.indexOf(GD.letter)<0) GD.letter='ALL';
+  var bar=document.createElement('div'); bar.className='gd-bar'; bar.setAttribute('role','tablist');
+  bar.setAttribute('aria-label', TH?'ตัวอักษรเกาหลี':'문법 사전 인덱스');
+  ['ALL'].concat(groups).forEach(function(g){
+    var b=document.createElement('button'); b.type='button';
+    b.className='gd-chip'+(GD.letter===g?' active':'');
+    b.dataset.gdletter=g;
+    b.textContent = g==='ALL' ? (TH?'ทั้งหมด':'전체') : g;
+    b.setAttribute('aria-selected', GD.letter===g?'true':'false');
+    b.onclick=function(){ GD.letter=g; GD.limit=60; renderGrammarDict(q); };
+    bar.appendChild(b);
+  });
+  el.appendChild(bar);
+  var nq=gdNorm(q||'');
+  var shown=items.filter(function(it){
+    if(GD.letter!=='ALL' && it.group!==GD.letter) return false;
+    if(!nq) return true;
+    return gdNorm([it.title,it.desc,it.levels.join(' '),it.levels.map(function(l){return {'A1':'왕초보','A2':'입문','B1':'초급','B2':'중급','C1':'고급'}[l]||l;}).join(' ')].concat(it.detail||[]).join(' ')).indexOf(nq)>=0;
+  });
+  var sum=document.getElementById('indexSummary');
+  if(sum) sum.textContent = TH ? ('พจนานุกรมไวยากรณ์ '+shown.length+' / '+items.length+' รายการ')
+    : ('문법 사전 '+shown.length+'개 / 전체 '+items.length+'개'+(lang==='en'?' · 알파벳순':(lang==='jp'?' · 가나순':'')));
+  if(!shown.length){
+    var empty=document.createElement('div'); empty.className='empty-box';
+    empty.textContent = TH?'ไม่พบไวยากรณ์ที่ค้นหา':'찾는 문법이 없어요';
+    el.appendChild(empty); return;
+  }
+  var page=shown.slice(0,GD.limit), lastGroup=null;
+  page.forEach(function(it){
+    if(it.group!==lastGroup){
+      lastGroup=it.group;
+      var h=document.createElement('p'); h.className='gd-head'; h.textContent=it.group;
+      el.appendChild(h);
+    }
+    var wrap=document.createElement('div'); wrap.className='gd-item';
+    var open=!!GD.open[it.title];
+    var row=document.createElement('button'); row.type='button'; row.className='gd-row';
+    row.setAttribute('aria-expanded', open?'true':'false');
+    var caret=document.createElement('span'); caret.textContent=open?'▼':'▶';
+    var main=document.createElement('span'); main.className='gd-main';
+    var meta=(function(){/* fluentia-bug-sweep-v8 */var conv={'A1':'왕초보','A2':'입문','B1':'초급','B2':'중급','C1':'고급','C2':'고급'};var lv=(it.levels||[]).map(function(x){return conv[x]||x;}).filter(Boolean);if(lv.length) return lv[0];var src=(it.srcs||[]).filter(function(x){return x&&!/^\d+$/.test(String(x).trim());});return src.length?String(src[0]).trim():'';})();
+    main.innerHTML='<span class="gd-title"></span>'+(it.desc?'<span class="gd-sub"></span>':'')+(meta?'<span class="gd-meta"></span>':'');
+    main.querySelector('.gd-title').textContent=it.title;
+    if(it.desc) main.querySelector('.gd-sub').textContent=gdPlain(it.desc);
+    if(meta) main.querySelector('.gd-meta').textContent=meta;
+    row.appendChild(caret); row.appendChild(main);
+    var detail=document.createElement('div'); detail.className='gd-detail'+(open?'':' hidden');
+    if(open){
+      var parts=gdParts(it);
+      if(parts.explain.length){
+        var ul=document.createElement('ul');
+        parts.explain.forEach(function(x){ var li=document.createElement('li'); li.innerHTML=x; ul.appendChild(li); });
+        detail.appendChild(ul);
+      }
+      parts.examples.forEach(function(x){
+        String(x).split(/\s+\/\s+/).forEach(function(line){
+          line=gdPlain(line).trim(); if(!line) return;
+          var box=document.createElement('div'); box.className='gd-ex';
+          var p=document.createElement('p'); p.textContent=line; box.appendChild(p);
+          var speak=line.replace(/\s*\([^)]*\)\s*$/,'').trim();
+          var btn=document.createElement('button'); btn.type='button'; btn.className='gd-listen';
+          btn.textContent=TH?'🔊 ฟังเสียง':'🔊 듣기';
+          btn.setAttribute('aria-label', TH?'ฟังเสียงตัวอย่าง':'예문 듣기');
+          btn.onclick=function(){
+            var code = lang==='jp'?'ja-JP':(lang==='th'?'ko-KR':'en-US');
+            if(typeof playItemAudio==='function') playItemAudio('gd-none',speak,code,btn,btn.textContent);
+          };
+          box.appendChild(btn); detail.appendChild(box);
+        });
+      });
+    }
+    row.onclick=function(){ GD.open[it.title]=!GD.open[it.title]; renderGrammarDict(q); };
+    wrap.appendChild(row); wrap.appendChild(detail); el.appendChild(wrap);
+  });
+  if(shown.length>GD.limit){
+    var more=document.createElement('button'); more.type='button'; more.className='btn gd-more';
+    more.textContent=(TH?'ดูเพิ่มเติม':'더보기')+' ('+GD.limit+' / '+shown.length+')';
+    more.onclick=function(){ GD.limit+=60; renderGrammarDict(q); };
+    el.appendChild(more);
+  }
+};
+if(TH){
+  var sec=document.getElementById('tab-index');
+  if(sec && !document.getElementById('gdSubtabs')){
+    var tabs=document.createElement('div'); tabs.id='gdSubtabs'; tabs.className='idx-subtabs';
+    tabs.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--surface-sub,#eef2f7);padding:4px;border-radius:14px;margin-bottom:10px';
+    [['days','📅 ตามลำดับ'],['dict','📕 พจนานุกรมไวยากรณ์']].forEach(function(pair){
+      var b=document.createElement('button'); b.type='button'; b.className='idx-subtab gd-th-tab';
+      b.dataset.gdsub=pair[0]; b.textContent=pair[1];
+      b.style.cssText='border:0;background:transparent;color:var(--ink-muted,#5b6b82);min-height:44px;border-radius:10px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer';
+      b.onclick=function(){
+        window.__gdMode = pair[0]==='dict';
+        GD.letter='ALL'; GD.limit=60;
+        var fr=document.getElementById('indexFilterRow'); if(fr) fr.classList.toggle('hidden', !!window.__gdMode);
+        var se=document.getElementById('indexSearch');
+        if(se) se.placeholder = window.__gdMode ? 'ค้นหาไวยากรณ์เกาหลี · ความหมาย...' : 'ค้นหาคำศัพท์ · ไวยากรณ์ · ความหมาย...';
+        document.querySelectorAll('.gd-th-tab').forEach(function(x){
+          var on=x.dataset.gdsub===pair[0];
+          x.classList.toggle('active',on);
+          x.style.background=on?'var(--surface,#fff)':'transparent';
+          x.style.color=on?'var(--ink,#17233b)':'var(--ink-muted,#5b6b82)';
+          x.setAttribute('aria-selected',on?'true':'false');
+        });
+        renderIndex();
+      };
+      tabs.appendChild(b);
+    });
+    sec.insertBefore(tabs, sec.firstChild);
+    var first=tabs.querySelector('[data-gdsub="days"]');
+    if(first){ first.classList.add('active'); first.style.background='var(--surface,#fff)'; first.style.color='var(--ink,#17233b)'; }
+  }
+}
+})();
+</script>
+
+<script>
+/* fluentia-dict-merge-v6 */
+(function(){
+var TH = !document.querySelector('[data-idxsub="dict"]');
+var lastView = 'dict';           // 사전 안에서 마지막으로 본 보기 (dict=순서 사전, toc=목차)
+var thView = 'dict';
+var thOpen = {};
+window.__gdView = function(){ return TH ? thView : lastView; };
+function viewLabels(){
+  if(TH) return ['เรียงตามอักษรเกาหลี', 'สารบัญ'];
+  var jp = (typeof curLang!=='undefined' && curLang==='jp');
+  return [jp ? '가나순' : '알파벳순', '목차'];
+}
+function buildSwitch(active){
+  var sw = document.getElementById('gdViewSwitch'); if(!sw) return;
+  var labels = viewLabels();
+  sw.setAttribute('aria-label', TH ? 'มุมมองพจนานุกรมไวยากรณ์' : '문법 사전 보기 방식');
+  sw.innerHTML = '';
+  [['dict', labels[0]], ['toc', labels[1]]].forEach(function(pair){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gd-view-btn' + (active === pair[0] ? ' active' : '');
+    b.dataset.gdview = pair[0];
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', active === pair[0] ? 'true' : 'false');
+    b.textContent = pair[1];
+    b.onclick = function(){
+      if(TH){
+        if(thView === pair[0]) return;
+        thView = pair[0];
+        renderIndex();
+      } else {
+        lastView = pair[0];
+        setIdxSub(pair[0] === 'toc' ? 'bank' : 'dict');
+      }
+    };
+    sw.appendChild(b);
+  });
+  sw.classList.remove('hidden');
+}
+function hideSwitch(){
+  var sw = document.getElementById('gdViewSwitch');
+  if(sw) sw.classList.add('hidden');
+}
+if(!TH){
+  var origRenderIndex = renderIndex;
+  window.renderIndex = function(){
+    origRenderIndex();
+    if(typeof idxSub !== 'undefined' && (idxSub === 'dict' || idxSub === 'bank')){
+      if(idxSub === 'bank'){
+        lastView = 'toc';
+        var gd = document.getElementById('grammarDictList');
+        if(gd){ gd.classList.add('hidden'); gd.innerHTML = ''; }
+      }
+      buildSwitch(idxSub === 'bank' ? 'toc' : 'dict');
+    } else hideSwitch();
+  };
+  // 문법 사전 서브탭으로 돌아오면 마지막 보기(목차였으면 목차) 복원
+  var dictTab = document.querySelector('[data-idxsub="dict"]');
+  if(dictTab) dictTab.addEventListener('click', function(){
+    if(lastView === 'toc' && typeof idxSub !== 'undefined' && idxSub === 'dict') setIdxSub('bank');
+  });
+} else {
+  function thPlain(x){ return String(x==null?'':x).replace(/<[^>]+>/g,' '); }
+  function thNorm(x){ return thPlain(x).toLowerCase().replace(/[\s〜~～\-–—·.,!?'"“”‘’()\[\]\/]/g,''); }
+  function renderThToc(q){
+    var el = document.getElementById('grammarDictList'); if(!el) return;
+    var listEl = document.getElementById('indexList');
+    if(listEl) listEl.classList.add('hidden');
+    el.classList.remove('hidden'); el.innerHTML = '';
+    var tg = document.getElementById('indexToggleAllBtn'); if(tg) tg.classList.add('hidden');
+    var lvLabel = {beg:'ระดับต้น', mid:'ระดับกลาง', adv:'ระดับสูง'};
+    var nq = thNorm(q || '');
+    var total = 0, shown = 0;
+    var frag = document.createDocumentFragment();
+    Object.keys(DATA).forEach(function(lv){
+      var days = (DATA[lv] && DATA[lv].days) || {};
+      Object.keys(days).map(Number).sort(function(a,b){return a-b;}).forEach(function(dk){
+        var grams = (days[dk] && days[dk].grammars) || [];
+        var items = grams.filter(function(g){
+          total++;
+          if(!nq) return true;
+          return thNorm([g.grammar, g.desc].concat(g.detail || []).join(' ')).indexOf(nq) >= 0;
+        });
+        if(!items.length) return;
+        var h = document.createElement('p'); h.className = 'gd-head';
+        h.textContent = (lvLabel[lv] || lv) + ' · บทที่ ' + dk;
+        frag.appendChild(h);
+        items.forEach(function(g){
+          shown++;
+          var key = lv + '-' + dk + '-' + g.grammar;
+          var open = !!thOpen[key];
+          var wrap = document.createElement('div'); wrap.className = 'gd-item';
+          var row = document.createElement('button'); row.type = 'button'; row.className = 'gd-row';
+          row.setAttribute('aria-expanded', open ? 'true' : 'false');
+          var caret = document.createElement('span'); caret.textContent = open ? '▼' : '▶';
+          var main = document.createElement('span'); main.className = 'gd-main';
+          main.innerHTML = '<span class="gd-title"></span>' + (g.desc ? '<span class="gd-sub"></span>' : '');
+          main.querySelector('.gd-title').textContent = thPlain(g.grammar).trim().replace(/\s*\((?:초급|중급|고급)\)\s*$/,''); /* fluentia-bug-sweep-v8 */
+          if(g.desc) main.querySelector('.gd-sub').textContent = thPlain(g.desc);
+          row.appendChild(caret); row.appendChild(main);
+          var detail = document.createElement('div');
+          detail.className = 'gd-detail' + (open ? '' : ' hidden');
+          if(open){
+            var explain = [], examples = [];
+            (g.detail || []).forEach(function(x){
+              if(/ตัวอย่างพื้นฐาน/.test(thPlain(x))) examples.push(String(x).replace(/^\s*<strong>[^<]*<\/strong>\s*[:：]?\s*/, ''));
+              else explain.push(x);
+            });
+            if(explain.length){
+              var ul = document.createElement('ul');
+              explain.forEach(function(x){ var li = document.createElement('li'); li.innerHTML = x; ul.appendChild(li); });
+              detail.appendChild(ul);
+            }
+            examples.forEach(function(x){
+              String(x).split(/\s+\/\s+/).forEach(function(line){
+                line = thPlain(line).trim(); if(!line) return;
+                var box = document.createElement('div'); box.className = 'gd-ex';
+                var p = document.createElement('p'); p.textContent = line; box.appendChild(p);
+                var speak = line.replace(/\s*\([^)]*\)\s*$/, '').trim();
+                var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-listen';
+                btn.textContent = '🔊 ฟังเสียง';
+                btn.setAttribute('aria-label', 'ฟังเสียงตัวอย่าง');
+                btn.onclick = function(){
+                  if(typeof playItemAudio === 'function') playItemAudio('gd-none', speak, 'ko-KR', btn, btn.textContent);
+                };
+                box.appendChild(btn); detail.appendChild(box);
+              });
+            });
+          }
+          row.onclick = function(){ thOpen[key] = !thOpen[key]; renderIndex(); };
+          wrap.appendChild(row); wrap.appendChild(detail); frag.appendChild(wrap);
+        });
+      });
+    });
+    var sum = document.getElementById('indexSummary');
+    if(sum) sum.textContent = 'สารบัญไวยากรณ์ ' + shown + ' / ' + total + ' รายการ';
+    if(!shown){
+      var empty = document.createElement('div'); empty.className = 'empty-box';
+      empty.textContent = 'ไม่พบไวยากรณ์ที่ค้นหา';
+      el.appendChild(empty);
+    } else el.appendChild(frag);
+  }
+  var origDict = window.renderGrammarDict;
+  window.renderGrammarDict = function(q){
+    if(thView === 'toc'){ renderThToc(q); return; }
+    origDict(q);
+  };
+  var origRenderIndexTh = renderIndex;
+  window.renderIndex = function(){
+    origRenderIndexTh();
+    if(window.__gdMode) buildSwitch(thView); else hideSwitch();
+  };
+}
+})();
+</script>
 </body>
 </html>

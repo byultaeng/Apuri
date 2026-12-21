@@ -714,6 +714,50 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 .gd-view-btn{border:0;background:transparent;color:var(--ink-muted,#5b6b82);min-height:44px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .gd-view-btn.active{background:var(--surface,#fff);color:var(--ink,#17233b);box-shadow:var(--shadow,0 1px 4px rgba(0,0,0,.08))}
 </style>
+
+<style>
+/* day-rename: 번호 배지 + 주제 */
+.day-select { font-weight: 700; }
+.idx-day-title { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.idx-day-title .num-badge { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--muted, #8a8f98); background: var(--surface-sub, rgba(127,127,127,.14)); border-radius: 999px; padding: 2px 8px; }
+.idx-day-title .topic { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idx-day-headtext { min-width: 0; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.idx-day-meta { white-space: nowrap; font-size: 12px; margin-left: 40px; }
+.idx-day-toggle { min-width: 0; }
+</style>
+<script>
+/* fluentia-day-rename-v1 */
+var DAY_TOPICS = {"enz": ["자기소개·빈도", "원하다·필요하다", "묻고 답하기", "하루 일과", "장소·위치", "할 수 있다·상태"], "eni": ["의무·계획·부탁", "과거 습관·경험", "목적·이유", "비교·선호", "충고·금지·추측", "존재·수량·묻기"], "en": ["예정·임박·계획", "익숙함·과거 습관", "의무·금지·충고", "가능성·추측", "선호·습관·목적", "양보·대조", "-ing vs to부정사", "too vs enough"], "enm": ["~하자마자·비로소", "조건 표현", "수동·사역·필요", "관계대명사", "과거 조동사", "제안·요구 that절"], "ena": ["강조구문", "부정·only 도치", "분사구문", "명사절·양보", "미래완료·과거의 미래", "가정법·소망"], "n5": ["조사 は·が·に·で·を", "진행·형용사·시간", "형용사 활용·허가·부탁", "희망·비교·이동 목적", "수량·가격·권유", "존재·전후·방향", "나열 조사 と·や·か", "형용사 부사형·변화"], "n4": ["시도·준비·동시 동작", "완료·양태·쉬움/어려움", "목적·조건·막 ~한 참", "경험·설명·가정", "충고·의무·추측", "이유·역접·의지", "추측 표현 비교", "수동·사역·사역수동"], "n3": ["결심·당연·기준", "한정·원인 평가", "기간·부분 부정·반복", "대상·이후·대신/반면", "동시·경향·~답다", "비례·조건·겸사", "당연·충고·금지", "次第 표현 비교"], "n2": ["어쩔 수 없음·양보·변화", "불가능·확신·정반대", "역접·동반·가능성", "우려·범위·계기", "어려움·한정·필연", "무관·대응·관련", "앞서서 표현 비교", "なり·だの·やら"], "jp": ["わけ 표현", "かねる·ようがない", "부정 조건·어쩔 수 없음", "확신·한정·최선", "진행·대조·역접", "동반·변화·따름", "기준에 따라", "ずくめ·だらけ·まみれ·めく"], "beg": ["หัวข้อ·ประธาน·คำว่า เป็น", "สถานที่·อดีต·อยาก", "กรรม·ขอร้อง·ห้าม", "เชื่อมประโยค·ก็/เท่านั้น·จาก-ถึง", "กับ·ไม่/ทำไม่ได้·ต้อง/ได้"], "mid": ["นิสัย·เหตุผล·ดูเหมือน", "เพราะ·ถ้าในอดีต·น่าลอง/เกือบ", "ไม่ต้องพูดถึง·ตรงข้าม·เพื่อให้", "ก็จริงแต่·อาจจะ·หลังจาก", "กลัวว่า·ไม่มีทาง·ระหว่าง"], "adv": ["ขึ้นอยู่กับ·ถือว่า·ไม่เพียงแต่", "เหตุไม่คาดคิด·โอกาส·ถึงขั้น", "สมมติในอดีต·ถึงแม้", "มักจะ·ในขณะที่·จำเป็น", "ทำบ้างไม่ทำบ้าง·ธรรมดา·แม้ว่า"]};
+function dayLabel(lang, d) {
+  var t = (DAY_TOPICS[lang] || [])[Number(d) - 1] || '';
+  return String(d).padStart(2, '0') + (t ? ' ' + t : '');
+}
+</script>
+<style>
+/* fluentia-theme-color-v1: 언어 강조색(--jp/--kr)은 고정색이 아니라 선택 테마 accent를 따른다. */
+html[data-theme="ocean"] { --bg:#E6F2FB; --surface:#FFFFFF; --surface-sub:#D2E7F7; --ink:#102A43; --ink-muted:#3D5A73; --line:#A9CDE8; --accent:#0369A1; --accent-soft:#CFEAFB; --accent-ink:#075985; --shadow:0 2px 10px rgba(16,42,67,.09); }
+html[data-theme="sunset"] { --bg:#FFF1E6; --surface:#FFFDF9; --surface-sub:#FFE3CC; --ink:#3A2113; --ink-muted:#6E4A33; --line:#F2C49B; --accent:#C2410C; --accent-soft:#FFE0CC; --accent-ink:#9A3412; --shadow:0 2px 10px rgba(58,33,19,.09); }
+html[data-theme="lavender"] { --bg:#F1EDFB; --surface:#FFFFFF; --surface-sub:#E3DBF7; --ink:#241B3A; --ink-muted:#554A73; --line:#C6B9E8; --accent:#6D28D9; --accent-soft:#E4DBFB; --accent-ink:#5B21B6; --shadow:0 2px 10px rgba(36,27,58,.09); }
+html[data-theme="mint"] { --bg:#E7F8F0; --surface:#FFFFFF; --surface-sub:#CFEFE0; --ink:#12312A; --ink-muted:#3F6055; --line:#A7DCC6; --accent:#047857; --accent-soft:#CFF3E2; --accent-ink:#065F46; --shadow:0 2px 10px rgba(18,49,42,.09); }
+html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7; --ink:#18181B; --ink-muted:#52525B; --line:#C9C9CF; --accent:#3F3F46; --accent-soft:#E4E4E7; --accent-ink:#27272A; --shadow:0 2px 10px rgba(24,24,27,.09); }
+@media (prefers-color-scheme: dark) {
+  html[data-theme="ocean"] { --bg:#081826; --surface:#10283D; --surface-sub:#173650; --ink:#EAF4FC; --ink-muted:#A8C6DE; --line:#2A4A66; --accent:#38BDF8; --accent-soft:#0C3A56; --accent-ink:#BAE6FD; }
+  html[data-theme="sunset"] { --bg:#241207; --surface:#331A0B; --surface-sub:#452610; --ink:#FFF3E8; --ink-muted:#E3BFA3; --line:#5F3A20; --accent:#FB923C; --accent-soft:#4A2408; --accent-ink:#FED7AA; }
+  html[data-theme="lavender"] { --bg:#171126; --surface:#221840; --surface-sub:#2E2154; --ink:#F3EFFF; --ink-muted:#C4B8E8; --line:#46356E; --accent:#A78BFA; --accent-soft:#33235E; --accent-ink:#DDD6FE; }
+  html[data-theme="mint"] { --bg:#07211A; --surface:#0E3026; --surface-sub:#164033; --ink:#E9FBF3; --ink-muted:#A9D6C2; --line:#265444; --accent:#34D399; --accent-soft:#0B3D2C; --accent-ink:#A7F3D0; }
+  html[data-theme="mono"] { --bg:#101012; --surface:#1C1C1F; --surface-sub:#29292E; --ink:#F4F4F5; --ink-muted:#B8B8C0; --line:#3A3A40; --accent:#D4D4D8; --accent-soft:#2E2E33; --accent-ink:#FAFAFA; }
+}
+:root, html[data-theme] {
+  --jp: var(--accent); --jp-soft: var(--accent-soft);
+  --kr: var(--accent); --kr-soft: var(--accent-soft);
+}
+.lang-btn.active-jp, .jp-mode .grammar-banner, .jp-mode .quiz-banner,
+.jp-mode .day-latest-btn, .kr-mode .grammar-banner, .kr-mode .quiz-banner,
+.kr-mode .day-latest-btn { color: var(--accent-ink); }
+.jp-mode .card.playing, .kr-mode .card.playing {
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 18px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+</style>
 <!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
@@ -786,50 +830,6 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   gtag('config', 'G-KFX2BFR69G');
 </script>
 <!-- PWA-INJECT-END -->
-
-<style>
-/* day-rename: 번호 배지 + 주제 */
-.day-select { font-weight: 700; }
-.idx-day-title { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-.idx-day-title .num-badge { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--muted, #8a8f98); background: var(--surface-sub, rgba(127,127,127,.14)); border-radius: 999px; padding: 2px 8px; }
-.idx-day-title .topic { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.idx-day-headtext { min-width: 0; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.idx-day-meta { white-space: nowrap; font-size: 12px; margin-left: 40px; }
-.idx-day-toggle { min-width: 0; }
-</style>
-<script>
-/* fluentia-day-rename-v1 */
-var DAY_TOPICS = {"enz": ["자기소개·빈도", "원하다·필요하다", "묻고 답하기", "하루 일과", "장소·위치", "할 수 있다·상태"], "eni": ["의무·계획·부탁", "과거 습관·경험", "목적·이유", "비교·선호", "충고·금지·추측", "존재·수량·묻기"], "en": ["예정·임박·계획", "익숙함·과거 습관", "의무·금지·충고", "가능성·추측", "선호·습관·목적", "양보·대조", "-ing vs to부정사"], "enm": ["~하자마자·비로소", "조건 표현", "수동·사역·필요", "관계대명사", "과거 조동사", "제안·요구 that절"], "ena": ["강조구문", "부정·only 도치", "분사구문", "명사절·양보", "미래완료·과거의 미래", "가정법·소망"], "n5": ["조사 は·が·に·で·を", "진행·형용사·시간", "형용사 활용·허가·부탁", "희망·비교·이동 목적", "수량·가격·권유", "존재·전후·방향", "나열 조사 と·や·か"], "n4": ["시도·준비·동시 동작", "완료·양태·쉬움/어려움", "목적·조건·막 ~한 참", "경험·설명·가정", "충고·의무·추측", "이유·역접·의지", "추측 표현 비교"], "n3": ["결심·당연·기준", "한정·원인 평가", "기간·부분 부정·반복", "대상·이후·대신/반면", "동시·경향·~답다", "비례·조건·겸사", "당연·충고·금지"], "n2": ["어쩔 수 없음·양보·변화", "불가능·확신·정반대", "역접·동반·가능성", "우려·범위·계기", "어려움·한정·필연", "무관·대응·관련", "앞서서 표현 비교"], "jp": ["わけ 표현", "かねる·ようがない", "부정 조건·어쩔 수 없음", "확신·한정·최선", "진행·대조·역접", "동반·변화·따름", "기준에 따라"], "beg": ["หัวข้อ·ประธาน·คำว่า เป็น", "สถานที่·อดีต·อยาก", "กรรม·ขอร้อง·ห้าม", "เชื่อมประโยค·ก็/เท่านั้น·จาก-ถึง", "กับ·ไม่/ทำไม่ได้·ต้อง/ได้"], "mid": ["นิสัย·เหตุผล·ดูเหมือน", "เพราะ·ถ้าในอดีต·น่าลอง/เกือบ", "ไม่ต้องพูดถึง·ตรงข้าม·เพื่อให้", "ก็จริงแต่·อาจจะ·หลังจาก", "กลัวว่า·ไม่มีทาง·ระหว่าง"], "adv": ["ขึ้นอยู่กับ·ถือว่า·ไม่เพียงแต่", "เหตุไม่คาดคิด·โอกาส·ถึงขั้น", "สมมติในอดีต·ถึงแม้", "มักจะ·ในขณะที่·จำเป็น", "ทำบ้างไม่ทำบ้าง·ธรรมดา·แม้ว่า"]};
-function dayLabel(lang, d) {
-  var t = (DAY_TOPICS[lang] || [])[Number(d) - 1] || '';
-  return String(d).padStart(2, '0') + (t ? ' ' + t : '');
-}
-</script>
-<style>
-/* fluentia-theme-color-v1: 언어 강조색(--jp/--kr)은 고정색이 아니라 선택 테마 accent를 따른다. */
-html[data-theme="ocean"] { --bg:#E6F2FB; --surface:#FFFFFF; --surface-sub:#D2E7F7; --ink:#102A43; --ink-muted:#3D5A73; --line:#A9CDE8; --accent:#0369A1; --accent-soft:#CFEAFB; --accent-ink:#075985; --shadow:0 2px 10px rgba(16,42,67,.09); }
-html[data-theme="sunset"] { --bg:#FFF1E6; --surface:#FFFDF9; --surface-sub:#FFE3CC; --ink:#3A2113; --ink-muted:#6E4A33; --line:#F2C49B; --accent:#C2410C; --accent-soft:#FFE0CC; --accent-ink:#9A3412; --shadow:0 2px 10px rgba(58,33,19,.09); }
-html[data-theme="lavender"] { --bg:#F1EDFB; --surface:#FFFFFF; --surface-sub:#E3DBF7; --ink:#241B3A; --ink-muted:#554A73; --line:#C6B9E8; --accent:#6D28D9; --accent-soft:#E4DBFB; --accent-ink:#5B21B6; --shadow:0 2px 10px rgba(36,27,58,.09); }
-html[data-theme="mint"] { --bg:#E7F8F0; --surface:#FFFFFF; --surface-sub:#CFEFE0; --ink:#12312A; --ink-muted:#3F6055; --line:#A7DCC6; --accent:#047857; --accent-soft:#CFF3E2; --accent-ink:#065F46; --shadow:0 2px 10px rgba(18,49,42,.09); }
-html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7; --ink:#18181B; --ink-muted:#52525B; --line:#C9C9CF; --accent:#3F3F46; --accent-soft:#E4E4E7; --accent-ink:#27272A; --shadow:0 2px 10px rgba(24,24,27,.09); }
-@media (prefers-color-scheme: dark) {
-  html[data-theme="ocean"] { --bg:#081826; --surface:#10283D; --surface-sub:#173650; --ink:#EAF4FC; --ink-muted:#A8C6DE; --line:#2A4A66; --accent:#38BDF8; --accent-soft:#0C3A56; --accent-ink:#BAE6FD; }
-  html[data-theme="sunset"] { --bg:#241207; --surface:#331A0B; --surface-sub:#452610; --ink:#FFF3E8; --ink-muted:#E3BFA3; --line:#5F3A20; --accent:#FB923C; --accent-soft:#4A2408; --accent-ink:#FED7AA; }
-  html[data-theme="lavender"] { --bg:#171126; --surface:#221840; --surface-sub:#2E2154; --ink:#F3EFFF; --ink-muted:#C4B8E8; --line:#46356E; --accent:#A78BFA; --accent-soft:#33235E; --accent-ink:#DDD6FE; }
-  html[data-theme="mint"] { --bg:#07211A; --surface:#0E3026; --surface-sub:#164033; --ink:#E9FBF3; --ink-muted:#A9D6C2; --line:#265444; --accent:#34D399; --accent-soft:#0B3D2C; --accent-ink:#A7F3D0; }
-  html[data-theme="mono"] { --bg:#101012; --surface:#1C1C1F; --surface-sub:#29292E; --ink:#F4F4F5; --ink-muted:#B8B8C0; --line:#3A3A40; --accent:#D4D4D8; --accent-soft:#2E2E33; --accent-ink:#FAFAFA; }
-}
-:root, html[data-theme] {
-  --jp: var(--accent); --jp-soft: var(--accent-soft);
-  --kr: var(--accent); --kr-soft: var(--accent-soft);
-}
-.lang-btn.active-jp, .jp-mode .grammar-banner, .jp-mode .quiz-banner,
-.jp-mode .day-latest-btn, .kr-mode .grammar-banner, .kr-mode .quiz-banner,
-.kr-mode .day-latest-btn { color: var(--accent-ink); }
-.jp-mode .card.playing, .kr-mode .card.playing {
-  box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 18px color-mix(in srgb, var(--accent) 18%, transparent);
-}
-</style>
 </head>
 <body>
 <div id="splash" role="status" aria-label="불러오는 중">
@@ -1116,7 +1116,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v75-e14d0f2bd6c5';
+const APP_VERSION = 'lang-study-v76-fdcb3ed85069';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -2368,7 +2368,61 @@ const AUDIO_CLIPS = {
   js42: ['../audio/jp_sents_d7.mp3', 21.245, 24.670],
   js43: ['../audio/jp_sents_d7.mp3', 26.362, 29.661],
   js44: ['../audio/jp_sents_d7.mp3', 31.245, 35.360],
-  js45: ['../audio/jp_sents_d7.mp3', 36.918, 40.460]
+  js45: ['../audio/jp_sents_d7.mp3', 36.918, 40.460],
+  ew171: ['../audio/en_words_d8.mp3', 0.000, 1.016],
+  ew172: ['../audio/en_words_d8.mp3', 1.835, 2.848],
+  ew173: ['../audio/en_words_d8.mp3', 3.594, 4.388],
+  ew174: ['../audio/en_words_d8.mp3', 5.145, 6.076],
+  ew175: ['../audio/en_words_d8.mp3', 6.774, 7.504],
+  ew176: ['../audio/en_words_d8.mp3', 8.393, 9.277],
+  ew177: ['../audio/en_words_d8.mp3', 9.869, 10.920],
+  ew178: ['../audio/en_words_d8.mp3', 11.662, 12.595],
+  ew179: ['../audio/en_words_d8.mp3', 13.270, 14.163],
+  ew180: ['../audio/en_words_d8.mp3', 14.857, 15.720],
+  ew171_gb: ['../audio/en_gb_words_d8.mp3', 0.000, 0.932],
+  ew172_gb: ['../audio/en_gb_words_d8.mp3', 1.266, 2.788],
+  ew173_gb: ['../audio/en_gb_words_d8.mp3', 3.326, 4.163],
+  ew174_gb: ['../audio/en_gb_words_d8.mp3', 4.639, 5.860],
+  ew175_gb: ['../audio/en_gb_words_d8.mp3', 6.408, 7.363],
+  ew176_gb: ['../audio/en_gb_words_d8.mp3', 7.961, 9.043],
+  ew177_gb: ['../audio/en_gb_words_d8.mp3', 9.200, 10.841],
+  ew178_gb: ['../audio/en_gb_words_d8.mp3', 11.237, 12.468],
+  ew179_gb: ['../audio/en_gb_words_d8.mp3', 12.840, 14.119],
+  ew180_gb: ['../audio/en_gb_words_d8.mp3', 14.718, 15.770],
+  es49: ['../audio/en_sents_d8.mp3', 0.000, 2.615],
+  es50: ['../audio/en_sents_d8.mp3', 3.687, 6.132],
+  es51: ['../audio/en_sents_d8.mp3', 7.175, 9.597],
+  es52: ['../audio/en_sents_d8.mp3', 10.343, 12.589],
+  es53: ['../audio/en_sents_d8.mp3', 13.637, 16.075],
+  es54: ['../audio/en_sents_d8.mp3', 16.922, 19.457],
+  es55: ['../audio/en_sents_d8.mp3', 20.435, 22.561],
+  es56: ['../audio/en_sents_d8.mp3', 23.151, 25.420],
+  es49_gb: ['../audio/en_gb_sents_d8.mp3', 0.000, 2.914],
+  es50_gb: ['../audio/en_gb_sents_d8.mp3', 4.231, 6.931],
+  es51_gb: ['../audio/en_gb_sents_d8.mp3', 8.316, 10.938],
+  es52_gb: ['../audio/en_gb_sents_d8.mp3', 12.170, 14.783],
+  es53_gb: ['../audio/en_gb_sents_d8.mp3', 15.971, 18.806],
+  es54_gb: ['../audio/en_gb_sents_d8.mp3', 19.896, 22.954],
+  es55_gb: ['../audio/en_gb_sents_d8.mp3', 23.936, 26.502],
+  es56_gb: ['../audio/en_gb_sents_d8.mp3', 27.645, 30.160],
+  jw71: ['../audio/jp_words_d8.mp3', 0.000, 0.956],
+  jw72: ['../audio/jp_words_d8.mp3', 2.178, 3.205],
+  jw73: ['../audio/jp_words_d8.mp3', 4.144, 4.760],
+  jw74: ['../audio/jp_words_d8.mp3', 5.631, 6.586],
+  jw75: ['../audio/jp_words_d8.mp3', 7.426, 8.414],
+  jw76: ['../audio/jp_words_d8.mp3', 9.193, 9.944],
+  jw77: ['../audio/jp_words_d8.mp3', 10.717, 11.589],
+  jw78: ['../audio/jp_words_d8.mp3', 12.331, 13.148],
+  jw79: ['../audio/jp_words_d8.mp3', 13.894, 14.830],
+  jw80: ['../audio/jp_words_d8.mp3', 15.531, 16.230],
+  js46: ['../audio/jp_sents_d8.mp3', 0.000, 4.848],
+  js47: ['../audio/jp_sents_d8.mp3', 6.682, 12.762],
+  js48: ['../audio/jp_sents_d8.mp3', 14.492, 19.308],
+  js49: ['../audio/jp_sents_d8.mp3', 21.017, 25.719],
+  js50: ['../audio/jp_sents_d8.mp3', 27.532, 33.386],
+  js51: ['../audio/jp_sents_d8.mp3', 35.042, 40.581],
+  js52: ['../audio/jp_sents_d8.mp3', 42.239, 47.383],
+  js53: ['../audio/jp_sents_d8.mp3', 48.856, 54.260]
 };
 
 const DATA = {
@@ -2803,6 +2857,72 @@ const DATA = {
           { id: "es47", g: 2, ko: "우리는 예전 거래처를 유지했던 것을 기억한다.", t: "We remember retaining the old supplier.", r: "" },
           { id: "es48", g: 1, ko: "그녀는 새 계획을 정당화하려고 멈춰 섰다.", t: "She stopped to justify her new plan.", r: "" }
         ]
+      },
+      8: {
+        grammars: [
+          {
+            grammar: "too + 형용사 + to 동사원형",
+            desc: "\"너무 ~해서 ~할 수 없다\" (too + 형용사 + to 동사원형)",
+            detail: [
+              "<strong>형태</strong>: too + 형용사/부사 + to + 동사원형 (예: too heavy to carry, too crowded to board)",
+              "<strong>뜻</strong>: ~할 수 없을 만큼 상태가 지나치다는 뜻이에요. \"너무 ~해서 ...할 수 없다\"로 해석해요.",
+              "<strong>헷갈리는 포인트</strong>: too + 형용사 + to 동사원형(부정 결과: 너무 ~해서 못 함) / 형용사 + enough + to 동사원형(~할 만큼 충분히 ...하다) — too는 뒤에 오는 to부정사의 뜻을 부정해요. very는 단순히 \"매우\"일 뿐 \"못 한다\"는 뜻이 없어요. (This box is too heavy to lift. = 너무 무거워서 들 수 없다)",
+              "<strong>기본 예문</strong>: The station is too crowded to board quickly. (그 역은 너무 붐벼서 빨리 탈 수 없어요.) / The glass box is too fragile to ship. (그 유리 상자는 너무 깨지기 쉬워서 배송할 수 없어요.)"
+            ]
+          },
+          {
+            grammar: "too + 형용사 + for + 사람/명사",
+            desc: "\"~에게는/~에는 너무 ~하다\" (too + 형용사 + for + 대상)",
+            detail: [
+              "<strong>형태</strong>: too + 형용사 + for + 사람·명사 (+ to 동사원형) (예: too overpriced for us, too spacious for my room)",
+              "<strong>뜻</strong>: 누구에게·어떤 상황에는 정도가 지나치다는 대상을 for로 밝혀요.",
+              "<strong>헷갈리는 포인트</strong>: for + 사람·명사(~에게는·~에는) / to + 동사원형(~하기에는) — \"~에게는\"이면 for, \"~하기에는\"이면 to를 써요. for 뒤에 대상을 두고 to부정사를 붙이면 \"~에게는 너무 ~해서 …할 수 없다\"가 돼요. (The hotel room is too overpriced for us. = 우리에게는 너무 비싸요)",
+              "<strong>기본 예문</strong>: The hotel room is too overpriced for us. (그 호텔 객실은 우리에게는 너무 비싸요.) / This desk is too spacious for my room. (이 책상은 내 방에는 너무 넓어요.)"
+            ]
+          },
+          {
+            grammar: "형용사 + enough + to 동사원형",
+            desc: "\"~할 만큼 충분히 ...하다\" (형용사 + enough + to 동사원형)",
+            detail: [
+              "<strong>형태</strong>: 형용사/부사 + enough + to + 동사원형 (예: light enough to carry, early enough to catch)",
+              "<strong>뜻</strong>: ~할 수 있을 만큼 정도가 충분하다는 뜻이에요. too ~ to(~해서 할 수 없다)의 반대 느낌이에요.",
+              "<strong>헷갈리는 포인트</strong>: 형용사 + enough(형용사 뒤) / enough + 명사(명사 앞) — 위치가 반대예요. enough 뒤에는 보통 to부정사가 와서 \"~할 만큼\"의 뜻을 완성해요. (This speaker is lightweight enough to carry. = 들고 다닐 만큼 가벼워요)",
+              "<strong>기본 예문</strong>: This portable speaker is lightweight enough to carry. (이 휴대용 스피커는 들고 다닐 만큼 가벼워요.) / This waterproof cover is durable enough to use. (이 방수 커버는 쓸 만큼 내구성이 좋아요.)"
+            ]
+          },
+          {
+            grammar: "enough + 명사 (+ to 동사원형)",
+            desc: "\"~할 만큼 충분한 명사\" (enough + 명사 + to 동사원형)",
+            detail: [
+              "<strong>형태</strong>: enough + 명사 (+ to + 동사원형) (예: enough time to rest, enough space to park)",
+              "<strong>뜻</strong>: 어떤 일을 하기에 필요한 양이 충분하다는 뜻이에요.",
+              "<strong>헷갈리는 포인트</strong>: enough + 명사(명사 앞) / 형용사 + enough(형용사 뒤) — 명사를 꾸밀 때는 반드시 명사 앞에 와요. too much + 명사(~가 너무 많다)와도 비교해요. (We have enough room for a convenient counter. = 놓을 공간이 충분해요)",
+              "<strong>기본 예문</strong>: We have enough room for a convenient counter. (우리는 편리한 카운터를 놓을 만큼 공간이 충분해요.) / There are enough options to make booking affordable. (예약이 부담 없을 만큼 선택지가 충분해요.)"
+            ]
+          }
+        ],
+        words: [
+          { id: 'ew171', w: 'affordable', sub: '형용사', pos: '형용사', m: '가격이 알맞은, 부담 없는', ex: 'This laptop is affordable for a student.', exm: '이 노트북은 학생에게도 부담 없는 가격이에요.' },
+          { id: 'ew172', w: 'overpriced', sub: '형용사', pos: '형용사', m: '너무 비싼', ex: 'The hotel room is overpriced for a weekend stay.', exm: '그 호텔 객실은 주말 숙박치고는 너무 비싸요.' },
+          { id: 'ew173', w: 'portable', sub: '형용사', pos: '형용사', m: '휴대용의', ex: 'She always carries a portable speaker.', exm: '그녀는 항상 휴대용 스피커를 들고 다녀요.' },
+          { id: 'ew174', w: 'lightweight', sub: '형용사', pos: '형용사', m: '가벼운', ex: 'This bag is lightweight and easy to carry.', exm: '이 가방은 가볍고 들고 다니기 쉬워요.' },
+          { id: 'ew175', w: 'durable', sub: '형용사', pos: '형용사', m: '내구성이 좋은', ex: 'The cover is durable enough for daily use.', exm: '그 커버는 매일 써도 될 만큼 내구성이 좋아요.' },
+          { id: 'ew176', w: 'fragile', sub: '형용사', pos: '형용사', m: '깨지기 쉬운', ex: 'The glass box is fragile, so pack it carefully.', exm: '그 유리 상자는 깨지기 쉬우니 조심히 포장하세요.' },
+          { id: 'ew177', w: 'spacious', sub: '형용사', pos: '형용사', m: '넓은', ex: 'The hall is spacious enough for two hundred guests.', exm: '그 홀은 손님 200명을 받을 만큼 넓어요.' },
+          { id: 'ew178', w: 'crowded', sub: '형용사', pos: '형용사', m: '붐비는', ex: 'The station is too crowded to board quickly.', exm: '그 역은 너무 붐벼서 빨리 탈 수 없어요.' },
+          { id: 'ew179', w: 'convenient', sub: '형용사', pos: '형용사', m: '편리한', ex: 'The new app is convenient for quick orders.', exm: '그 새 앱은 빠른 주문에 편리해요.' },
+          { id: 'ew180', w: 'waterproof', sub: '형용사', pos: '형용사', m: '방수의', ex: 'This cover is waterproof enough for rainy days.', exm: '이 커버는 비 오는 날에도 충분히 방수돼요.' }
+        ],
+        sents: [
+          { id: "es49", g: 0, ko: "그 역은 너무 붐벼서 빨리 탈 수 없어요.", t: "The station is too crowded to board quickly.", r: "" },
+          { id: "es50", g: 0, ko: "그 유리 상자는 너무 깨지기 쉬워서 배송할 수 없어요.", t: "The glass box is too fragile to ship.", r: "" },
+          { id: "es51", g: 1, ko: "그 호텔 객실은 우리에게는 너무 비싸요.", t: "The hotel room is too overpriced for us.", r: "" },
+          { id: "es52", g: 1, ko: "이 책상은 내 방에는 너무 넓어요.", t: "This desk is too spacious for my room.", r: "" },
+          { id: "es53", g: 2, ko: "이 휴대용 스피커는 들고 다닐 만큼 가벼워요.", t: "This portable speaker is lightweight enough to carry.", r: "" },
+          { id: "es54", g: 2, ko: "이 방수 커버는 쓸 만큼 내구성이 좋아요.", t: "This waterproof cover is durable enough to use.", r: "" },
+          { id: "es55", g: 3, ko: "우리는 편리한 카운터를 놓을 만큼 공간이 충분해요.", t: "We have enough room for a convenient counter.", r: "" },
+          { id: "es56", g: 3, ko: "예약이 부담 없을 만큼 선택지가 충분해요.", t: "There are enough options to make booking affordable.", r: "" }
+        ]
       }
     }
   },
@@ -3224,6 +3344,72 @@ const DATA = {
           { id: "js44", g: 2, ko: "기준에 비추어, 품질을 해치는 공정을 정밀 조사했다.", t: "基準に照らして、品質を損なう工程を精査した。", r: "きじゅんにてらして、ひんしつをそこなうこうていをせいさした。" },
           { id: "js45", g: 3, ko: "지시에 따라, 상급자에게 건의할 내용을 정리했다.", t: "指示に沿って、上長に具申する内容をまとめた。", r: "しじにそって、じょうちょうにぐしんするないようをまとめた。" }
         ]
+      },
+      8: {
+        grammars: [
+          {
+            grammar: "〜ずくめ (N1)",
+            desc: "\"온통 ~투성이 / ~일색\" (좋은 일·기쁜 소식이 가득)",
+            detail: [
+              "<strong>접속</strong>: 명사 + ずくめ (예: おめでたいことずくめ, 黒ずくめ, ごちそうずくめ)",
+              "<strong>뜻</strong>: 한 가지 좋은 일이나 기쁜 소식이 가득 차 있는 상태를 말해요. 보통 긍정적인 내용에 많이 써요.",
+              "<strong>헷갈리는 포인트</strong>: 〜ずくめ(좋은 일이 가득: 祝福ずくめ·おめでたいことずくめ) / 〜だらけ(나쁜 것·먼지 등이 잔뜩: 不備だらけ·間違いだらけ) / 〜まみれ(액체·먼지가 표면에 덮임: 油まみれ·汗まみれ) / 〜めく(~다운 기색이 보임: 皮肉めく·変化めく) — ずくめ는 \"좋은 일 일색\", だらけ는 \"나쁜 것투성이\", まみれ는 \"온몸이 덮임\"이에요.",
+              "<strong>기본 예문</strong>: 長年の念願が叶い、社内は祝福の声ずくめだった。（오랜 염원이 이루어져 사내는 축복의 목소리로 가득했다.） / 表彰式は満場の拍手に包まれ、受賞者たちは喜びずくめだった。（표창식은 만장의 박수에 둘러싸여 수상자들은 기쁨 일색이었다.）"
+            ]
+          },
+          {
+            grammar: "〜だらけ (N1·N2)",
+            desc: "\"~투성이\" (나쁜 것·먼지 등이 잔뜩)",
+            detail: [
+              "<strong>접속</strong>: 명사 + だらけ (예: 不備だらけ, 間違いだらけ, 傷だらけ)",
+              "<strong>뜻</strong>: 바람직하지 않은 것이나 지저분한 것이 눈에 보일 만큼 가득하다는 뜻이에요. 대부분 부정적인 느낌이에요.",
+              "<strong>헷갈리는 포인트</strong>: 〜だらけ(나쁜 것이 잔뜩: 不備だらけ·間違いだらけ) / 〜ずくめ(좋은 일이 가득: 祝福ずくめ) / 〜まみれ(액체·가루가 겉에 묻음: 油まみれ·汗まみれ) — だらけ는 셀 수 있는 것·결점에도, まみれ는 액체·가루가 표면에 \"범벅\"이 된 모습에 써요.",
+              "<strong>기본 예문</strong>: 提出前の書類は不備だらけで、早急に修正が必要だ。（제출 전 서류는 미비점투성이여서 조속한 수정이 필요하다.） / 彼の説明は皮肉だらけで、聞いていて気分が悪くなった。（그의 설명은 빈정거림투성이여서 듣고 있기 불편했다.）"
+            ]
+          },
+          {
+            grammar: "〜まみれ (N1)",
+            desc: "\"~범벅 / 온몸이 ~투성이\" (액체·먼지가 표면에 덮임)",
+            detail: [
+              "<strong>접속</strong>: 명사 + まみれ (예: 汗まみれ, 泥まみれ, 油まみれ)",
+              "<strong>뜻</strong>: 땀·흙·기름·먼지 같은 것이 몸이나 물건의 표면에 잔뜩 묻어 있는 모습을 말해요.",
+              "<strong>헷갈리는 포인트</strong>: 〜まみれ(액체·가루가 표면에 덮임: 油まみれ·汗まみれ) / 〜だらけ(나쁜 것·결점이 잔뜩: 不備だらけ) / 〜ずくめ(좋은 일 일색: 祝福ずくめ) — まみれ는 \"더러워질 정도로 뒤덮인\" 느낌이 강해요. 좋은 말 뒤에는 거의 쓰지 않아요.",
+              "<strong>기본 예문</strong>: 工場の床は油まみれで、転倒防止に歯止めをかける対策が急がれる。（공장 바닥은 기름투성이여서 전도 방지에 제동을 거는 대책이 시급하다.） / 長期的な利益を見据えず、目先の数字ばかり追えば赤字まみれになる。（장기적 이익을 내다보지 않고 눈앞의 숫자만 쫓으면 적자투성이가 된다.）"
+            ]
+          },
+          {
+            grammar: "〜めく (N1)",
+            desc: "\"~다운 기색이 보이다 / ~처럼 되다\" (그런 느낌이 겉으로 드러남)",
+            detail: [
+              "<strong>접속</strong>: 명사 + めく (예: 皮肉めく, 春めく, 変化めく)",
+              "<strong>뜻</strong>: 어떤 기색이나 분위기가 겉으로 조금 드러나 보인다는 뜻이에요. 자동사처럼 쓰여요.",
+              "<strong>헷갈리는 포인트</strong>: 〜めく(기색이 겉으로 보임: 皮肉めく·変化めく) / 〜らしい(~답다: 春らしい) / 〜っぽい(~같다: 子供っぽい) — めく는 \"그런 기색이 난다\"는 움직임 느낌이라, 상태를 말하는 らしい보다 문어적·문학적인 표현이에요.",
+              "<strong>기본 예문</strong>: 社内の空気が変化めいてきたことを、今回のデータが示唆している。（사내 분위기가 변하는 기색이 보인다는 것을 이번 데이터가 시사하고 있다.） / 彼の発言は皮肉めいていて、会議の空気が一瞬で冷めた。（그의 발언은 빈정거리는 기색이어서 회의 분위기가 순식간에 식었다.）"
+            ]
+          }
+        ],
+        words: [
+          { id: "jw71", w: "祝福", sub: "しゅくふく", m: "축복", ex: "皆から祝福を受けた。（모두에게 축복을 받았다.）" },
+          { id: "jw72", w: "満場", sub: "まんじょう", m: "만장, 회장 전체", ex: "満場の拍手が起こった。（만장의 박수가 일어났다.）" },
+          { id: "jw73", w: "不備", sub: "ふび", m: "미비, 결함", ex: "書類に不備が見つかった。（서류에 미비점이 발견되었다.）" },
+          { id: "jw74", w: "皮肉", sub: "ひにく", m: "빈정거림, 아이러니", ex: "彼は皮肉を込めて笑った。（그는 빈정거림을 담아 웃었다.）" },
+          { id: "jw75", w: "見据える", sub: "みすえる", m: "내다보다, 직시하다", ex: "将来を見据えて準備する。（장래를 내다보고 준비하다.）" },
+          { id: "jw76", w: "示唆", sub: "しさ", m: "시사", ex: "結果が重要な示唆を与えた。（결과가 중요한 시사를 주었다.）" },
+          { id: "jw77", w: "拍車", sub: "はくしゃ", m: "박차", ex: "開発に拍車をかける。（개발에 박차를 가하다.）" },
+          { id: "jw78", w: "歯止め", sub: "はどめ", m: "제동, 억제", ex: "物価の上昇に歯止めがかからない。（물가 상승에 제동이 걸리지 않는다.）" },
+          { id: "jw79", w: "念願", sub: "ねんがん", m: "염원", ex: "長年の念願が叶った。（오랜 염원이 이루어졌다.）" },
+          { id: "jw80", w: "折り合い", sub: "おりあい", m: "타협점, 절충", ex: "双方が折り合いをつけた。（쌍방이 타협점을 찾았다.）" }
+        ],
+        sents: [
+          { id: "js46", g: 0, ko: "오랜 염원이 이루어져 사내는 축복의 목소리로 가득했다.", t: "長年の念願が叶い、社内は祝福の声ずくめだった。", r: "ながねんのねんがんがかない、しゃないはしゅくふくのこえずくめだった。" },
+          { id: "js47", g: 0, ko: "표창식은 만장의 박수에 둘러싸여 수상자들은 기쁨 일색이었다.", t: "表彰式は満場の拍手に包まれ、受賞者たちは喜びずくめだった。", r: "ひょうしょうしきはまんじょうのはくしゅにつつまれ、じゅしょうしゃたちはよろこびずくめだった。" },
+          { id: "js48", g: 1, ko: "제출 전 서류는 미비점투성이여서 조속한 수정이 필요하다.", t: "提出前の書類は不備だらけで、早急に修正が必要だ。", r: "ていしゅつまえのしょるいはふびだらけで、そうきゅうにしゅうせいがひつようだ。" },
+          { id: "js49", g: 1, ko: "그의 설명은 빈정거림투성이여서 듣고 있기 불편했다.", t: "彼の説明は皮肉だらけで、聞いていて気分が悪くなった。", r: "かれのせつめいはひにくだらけで、きいていてきぶんがわるくなった。" },
+          { id: "js50", g: 2, ko: "공장 바닥은 기름투성이여서 전도 방지에 제동을 거는 대책이 시급하다.", t: "工場の床は油まみれで、転倒防止に歯止めをかける対策が急がれる。", r: "こうじょうのゆかはあぶらまみれで、てんとうぼうしにはどめをかけるたいさくがいそがれる。" },
+          { id: "js51", g: 2, ko: "장기적 이익을 내다보지 않고 눈앞의 숫자만 쫓으면 적자투성이가 된다.", t: "長期的な利益を見据えず、目先の数字ばかり追えば赤字まみれになる。", r: "ちょうきてきなりえきをみすえず、めさきのすうじばかりおえばあかじまみれになる。" },
+          { id: "js52", g: 3, ko: "사내 분위기가 변하는 기색이 보인다는 것을 이번 데이터가 시사하고 있다.", t: "社内の空気が変化めいてきたことを、今回のデータが示唆している。", r: "しゃないのくうきがへんかめいてきたことを、こんかいのデータがしさしている。" },
+          { id: "js53", g: 3, ko: "쌍방이 타협점을 찾은 결과, 가격 인상에 박차를 가하는 안은 보류되었다.", t: "双方が折り合いをつけた結果、値上げに拍車をかける案は見送られた。", r: "そうほうがおりあいをつけたけっか、ねあげにはくしゃをかけるあんはみおくらられた。" }
+        ]
       }
     }
   }
@@ -3258,7 +3444,12 @@ DATA.en.quizPool = [
   { id: "enq33", q: "We stopped ___ the new rules before we started.", choices: ["clarify", "to clarify", "clarifying", "clarified"], ans: 1, exp: "멈춰서 ~하려고 → stop + to 동사원형. stop clarifying이면 \"명확히 하던 것을 그만두었다\"는 뜻이 돼요." },
   { id: "enq34", q: "I remember ___ these invoices last month.", choices: ["to reconcile", "reconciling", "reconcile", "reconciled"], ans: 1, exp: "지난달에 이미 한 일을 떠올림 → remember + -ing. remember to reconcile은 \"앞으로 맞춰야 할 일을 기억하다\"예요." },
   { id: "enq35", q: "Remember ___ the price in writing before you send it.", choices: ["specify", "to specify", "specifying", "specified"], ans: 1, exp: "아직 안 한 일을 잊지 않고 챙김 → remember + to 동사원형. remember specifying은 \"명시했던 것을 기억하다\"예요." },
-  { id: "enq36", q: "Which sentence is correct for something you did last year?", choices: ["I remember to retain the old supplier last year.", "I remember retaining the old supplier last year.", "I remember retain the old supplier last year.", "I remember retaining to the old supplier last year."], ans: 1, exp: "last year처럼 이미 지난 일은 remember + -ing. remember + to 동사원형은 앞으로 해야 할 일에 써요." }
+  { id: "enq36", q: "Which sentence is correct for something you did last year?", choices: ["I remember to retain the old supplier last year.", "I remember retaining the old supplier last year.", "I remember retain the old supplier last year.", "I remember retaining to the old supplier last year."], ans: 1, exp: "last year처럼 이미 지난 일은 remember + -ing. remember + to 동사원형은 앞으로 해야 할 일에 써요." },
+  { id: "enq37", q: "This suitcase is too heavy ___.", choices: ["carry", "to carry", "carrying", "for carry"], ans: 1, exp: "too + 형용사 + to 동사원형 → 너무 무거워서 들 수 없다는 뜻이에요." },
+  { id: "enq38", q: "The box is light enough ___.", choices: ["carry", "to carry", "carrying", "carries"], ans: 1, exp: "형용사 + enough + to 동사원형 → 들 만큼 가볍다는 뜻이에요." },
+  { id: "enq39", q: "We have ___ time to finish the report.", choices: ["enough", "too many", "enough of", "much enough"], ans: 0, exp: "명사 time 앞에는 enough + 명사예요. 형용사를 꾸밀 때는 형용사 뒤에 enough가 와요." },
+  { id: "enq40", q: "The room is ___ for four people.", choices: ["enough spacious", "spacious enough", "too spacious enough", "spacious too"], ans: 1, exp: "형용사 spacious를 꾸미는 enough는 뒤에 와요: spacious enough." },
+  { id: "enq41", q: "Which sentence means '너무 비싸서 살 수 없다'?", choices: ["The bag is too expensive to buy.", "The bag is expensive enough to buy.", "The bag is too expensive and buy.", "The bag is enough expensive to buy."], ans: 0, exp: "too + 형용사 + to부정사는 '너무 ~해서 …할 수 없다'는 부정 뜻이에요. enough는 '~할 만큼 충분히'라는 긍정 뜻이에요." }
 ];
 
 DATA.jp.quizPool = [
@@ -3291,7 +3482,12 @@ DATA.jp.quizPool = [
   { id: "jpq33", q: "「社内規程___、申請を却下した。」 (사내 규정에 따라)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 1, exp: "「社内規程に則って」 = 사내 규정에 따라. 규칙을 그대로 따르므로 に則って." },
   { id: "jpq34", q: "「法令___、適否を判断する。」 (법령에 비추어)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 2, exp: "「法令に照らして」 = 법령에 비추어. 기준과 비교해 판단할 때 に照らして." },
   { id: "jpq35", q: "「会社の方針___、業務を進める。」 (회사 방침에 따라)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 3, exp: "「会社の方針に沿って」 = 회사 방침에 따라. 방침·방향에서 벗어나지 않게 → に沿って." },
-  { id: "jpq36", q: "「〜に則って」와 「〜に即して」의 차이로 맞는 것은?", choices: ["則って는 규칙을 그대로 따름, 即して는 실제 상황에 맞춤", "則って는 실제 상황에 맞춤, 即して는 규칙을 그대로 따름", "둘 다 기준에 비추어 판단한다", "則って는 방향, 即して는 판단"], ans: 0, exp: "「規程に則って」 = 규칙을 그대로 따름, 「実情に即して」 = 실제 상황에 맞춤. 則은 규칙(法則), 即은 실제에 맞추는 뜻이에요." }
+  { id: "jpq36", q: "「〜に則って」와 「〜に即して」의 차이로 맞는 것은?", choices: ["則って는 규칙을 그대로 따름, 即して는 실제 상황에 맞춤", "則って는 실제 상황에 맞춤, 即して는 규칙을 그대로 따름", "둘 다 기준에 비추어 판단한다", "則って는 방향, 即して는 판단"], ans: 0, exp: "「規程に則って」 = 규칙을 그대로 따름, 「実情に即して」 = 실제 상황에 맞춤. 則은 규칙(法則), 即은 실제에 맞추는 뜻이에요." },
+  { id: "jpq37", q: "「書類が不備___で、やり直しになった。」 (미비점투성이여서)", choices: ["ずくめ", "だらけ", "まみれ", "めく"], ans: 1, exp: "나쁜 것·결점이 잔뜩 있을 때는 〜だらけ. 「不備だらけ」 = 미비점투성이." },
+  { id: "jpq38", q: "「合格の知らせに、家族は祝福___だった。」 (축복 일색이었다)", choices: ["ずくめ", "だらけ", "まみれ", "めく"], ans: 0, exp: "좋은 일이 가득할 때는 〜ずくめ. 「祝福ずくめ」 = 축복 일색." },
+  { id: "jpq39", q: "「作業員は汗___になって働いていた。」 (땀범벅이 되어)", choices: ["ずくめ", "だらけ", "まみれ", "めく"], ans: 2, exp: "땀·기름·흙 등 액체·가루가 표면에 덮일 때는 〜まみれ. 「汗まみれ」 = 땀범벅." },
+  { id: "jpq40", q: "「彼の言い方はどこか皮肉___ていて、気になった。」 (~다운 기색이 보여서)", choices: ["めく", "ずくめ", "だらけ", "まみれ"], ans: 0, exp: "그런 기색이 겉으로 드러날 때는 〜めく. 「皮肉めく」 = 빈정거리는 기색이 있다." },
+  { id: "jpq41", q: "「〜だらけ」와 「〜まみれ」의 차이로 맞는 것은?", choices: ["だらけ는 결점·나쁜 것이 잔뜩, まみれ는 액체·가루가 표면에 덮임", "だらけ는 좋은 일 일색, まみれ는 나쁜 것투성이", "둘 다 좋은 일에만 쓴다", "だらけ는 기색이 보임, まみれ는 기분이 나쁨"], ans: 0, exp: "だらけ는 「不備だらけ·間違いだらけ」처럼 결점·나쁜 것이 잔뜩, まみれ는 「汗まみれ·油まみれ」처럼 액체·가루가 표면에 덮인 모습이에요." }
 ];
 
 /* ---- 📚 필수 문법 목차 (전체목록 · 서브탭) ----
@@ -8295,59 +8491,6 @@ window.fluentiaCheckForUpdate = checkForUpdate;
 })();
 </script>
 
-<script>
-/* ---- iPhone '홈 화면에 추가' 안내 배너 (en-ios 전용) ----
-   - iOS Safari 일반 브라우저(window.navigator.standalone !== true 이고 display-mode: standalone 도 아닐 때)에서만 표시
-   - 홈 화면 앱 모드로 열면 숨김. 닫기(×) 누르면 localStorage 에 기억해 다시 뜨지 않음. ---- */
-(function () {
-  var DISMISS_KEY = 'fluentia_en_ios_ios_install_banner_v1';
-  function isStandalone() {
-    try {
-      if (window.navigator.standalone === true) return true;
-      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
-    } catch (e) {}
-    return false;
-  }
-  function isIOS() {
-    var ua = navigator.userAgent || '';
-    if (/iPhone|iPad|iPod/i.test(ua)) return true;
-    // iPadOS 13+ (Macintosh UA + 터치 맥)
-    if (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1) return true;
-    return false;
-  }
-  function isDismissed() {
-    try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
-  }
-  function showInstallBanner() {
-    if (isStandalone() || isDismissed() || !isIOS()) return;
-    if (document.getElementById('iosInstallBanner')) return;
-    var bar = document.createElement('div');
-    bar.id = 'iosInstallBanner';
-    bar.className = 'ios-install-banner';
-    bar.setAttribute('role', 'note');
-    var text = document.createElement('span');
-    text.className = 'ib-text';
-    text.textContent = '아래 공유 버튼(□↑)을 누르고 "홈 화면에 추가"를 선택하면 앱처럼 쓸 수 있어요';
-    var close = document.createElement('button');
-    close.type = 'button';
-    close.id = 'iosInstallBannerClose';
-    close.className = 'ib-close';
-    close.setAttribute('aria-label', '닫기');
-    close.textContent = '×';
-    close.addEventListener('click', function () {
-      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
-      document.body.classList.remove('has-ios-install-banner');
-      if (bar.parentNode) bar.parentNode.removeChild(bar);
-    });
-    bar.appendChild(text);
-    bar.appendChild(close);
-    document.body.appendChild(bar);
-    document.body.classList.add('has-ios-install-banner');
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showInstallBanner);
-  else showInstallBanner();
-})();
-</script>
 
 <script>
 /* ---- 자동 업데이트 (fluentia-auto-refresh-v2) ----
@@ -9319,6 +9462,59 @@ if(!TH){
     if(window.__gdMode) buildSwitch(thView); else hideSwitch();
   };
 }
+})();
+</script>
+<script>
+/* ---- iPhone '홈 화면에 추가' 안내 배너 (en-ios 전용) ----
+   - iOS Safari 일반 브라우저(window.navigator.standalone !== true 이고 display-mode: standalone 도 아닐 때)에서만 표시
+   - 홈 화면 앱 모드로 열면 숨김. 닫기(×) 누르면 localStorage 에 기억해 다시 뜨지 않음. ---- */
+(function () {
+  var DISMISS_KEY = 'fluentia_en_ios_ios_install_banner_v1';
+  function isStandalone() {
+    try {
+      if (window.navigator.standalone === true) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) {}
+    return false;
+  }
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    // iPadOS 13+ (Macintosh UA + 터치 맥)
+    if (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1) return true;
+    return false;
+  }
+  function isDismissed() {
+    try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
+  }
+  function showInstallBanner() {
+    if (isStandalone() || isDismissed() || !isIOS()) return;
+    if (document.getElementById('iosInstallBanner')) return;
+    var bar = document.createElement('div');
+    bar.id = 'iosInstallBanner';
+    bar.className = 'ios-install-banner';
+    bar.setAttribute('role', 'note');
+    var text = document.createElement('span');
+    text.className = 'ib-text';
+    text.textContent = '아래 공유 버튼(□↑)을 누르고 "홈 화면에 추가"를 선택하면 앱처럼 쓸 수 있어요';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.id = 'iosInstallBannerClose';
+    close.className = 'ib-close';
+    close.setAttribute('aria-label', '닫기');
+    close.textContent = '×';
+    close.addEventListener('click', function () {
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+      document.body.classList.remove('has-ios-install-banner');
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+    });
+    bar.appendChild(text);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+    document.body.classList.add('has-ios-install-banner');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showInstallBanner);
+  else showInstallBanner();
 })();
 </script>
 </body>
