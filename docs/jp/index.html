@@ -422,9 +422,9 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .idx-word-exm { margin: 0 0 10px; font-size: 13px; color: var(--ink-muted); }
   .idx-tts-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .idx-tts-row .btn { padding: 8px 12px; font-size: 12.5px; min-height: 40px; }
-  /* 전체목록 서브탭 · 문법 도감 · 단어 도감 (3개) */
+  /* 전체목록 서브탭 · 문법 목차 · 단어 도감 (3개) */
   .idx-subtabs {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
     background: var(--surface-sub); padding: 4px; border-radius: 14px; margin-bottom: 10px;
   }
   .idx-subtab {
@@ -709,6 +709,11 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 .gd-ex p{flex:1;margin:0;min-width:0}
 .gd-listen{flex:0 0 auto;min-height:44px;border:1px solid var(--line,#dbe3ee);border-radius:11px;background:var(--surface,#fff);color:var(--ink,#17233b);font-family:inherit;font-weight:800;cursor:pointer;padding:8px 11px}
 .gd-more{width:100%;min-height:48px;margin:6px 0 14px}
+
+/* fluentia-dict-merge-v6 */
+.gd-view-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--surface-sub,#eef2f7);padding:4px;border-radius:14px;margin-bottom:10px}
+.gd-view-btn{border:0;background:transparent;color:var(--ink-muted,#5b6b82);min-height:44px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.gd-view-btn.active{background:var(--surface,#fff);color:var(--ink,#17233b);box-shadow:var(--shadow,0 1px 4px rgba(0,0,0,.08))}
 </style>
 <!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
@@ -947,7 +952,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
   <section id="tab-quiz" class="hidden">
     <div class="quiz-mode-switch" id="quizModeSwitch" role="tablist" aria-label="퀴즈 방식">
       <button type="button" class="quiz-mode-btn active" data-qmode="daily" role="tab" aria-selected="true">📝 오늘의 퀴즈</button>
-      <button type="button" class="quiz-mode-btn" data-qmode="compare" role="tab" aria-selected="false">🔍 도감 비교 퀴즈</button>
+      <button type="button" class="quiz-mode-btn" data-qmode="compare" role="tab" aria-selected="false">🔍 비교 퀴즈</button>
     </div>
     <div id="quizDailyWrap">
       <div class="quiz-banner">
@@ -965,7 +970,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
       <div id="quizList"></div>
     </div>
     <div id="bankQuizWrap" class="hidden">
-      <p class="fav-head">📚 도감 비교 퀴즈 5문제 (Day와 무관 · 헷갈리는 문법 비교)</p>
+      <p class="fav-head">🔍 비교 퀴즈 5문제 (Day와 무관 · 헷갈리는 문법 비교)</p>
       <div class="quiz-head">
         <span class="quiz-score" id="bankQuizScore">맞힌 개수 0 / 5</span>
         <button type="button" class="btn" id="bankQuizResetBtn">🔄 새 문제 (초기화)</button>
@@ -986,7 +991,6 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
   <section id="tab-index" class="hidden">
     <div class="idx-subtabs" role="tablist" aria-label="전체목록 보기 방식">
       <button type="button" class="idx-subtab active" data-idxsub="days" role="tab" aria-selected="true">📅 순서별</button>
-      <button type="button" class="idx-subtab" data-idxsub="bank" role="tab" aria-selected="false">📚 문법 도감</button>
       <button type="button" class="idx-subtab" data-idxsub="words" role="tab" aria-selected="false">📖 단어 도감</button>
       <button type="button" class="idx-subtab" data-idxsub="dict" role="tab" aria-selected="false">📕 문법 사전</button>
     </div>
@@ -1002,6 +1006,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
       <p class="idx-summary" id="indexSummary"></p>
       <button class="idx-toggle-all hidden" id="indexToggleAllBtn" type="button">모두 펼치기</button>
     </div>
+    <div id="gdViewSwitch" class="gd-view-switch hidden" role="tablist"></div>
     <div id="indexList"></div>
     <div id="grammarBankList" class="hidden"></div>
     <div id="vocabBankList" class="hidden"></div>
@@ -1080,7 +1085,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v72-bed4efaedaea';
+const APP_VERSION = 'lang-study-v73-b0b3a7cb9de4';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -3706,7 +3711,7 @@ DATA.jp.quizPool = [
   { id: "jpq36", q: "「〜に則って」와 「〜に即して」의 차이로 맞는 것은?", choices: ["則って는 규칙을 그대로 따름, 即して는 실제 상황에 맞춤", "則って는 실제 상황에 맞춤, 即して는 규칙을 그대로 따름", "둘 다 기준에 비추어 판단한다", "則って는 방향, 即して는 판단"], ans: 0, exp: "「規程に則って」 = 규칙을 그대로 따름, 「実情に即して」 = 실제 상황에 맞춤. 則은 규칙(法則), 即은 실제에 맞추는 뜻이에요." }
 ];
 
-/* ---- 📚 필수 문법 도감 (전체목록 · 서브탭) ----
+/* ---- 📚 필수 문법 목차 (전체목록 · 서브탭) ----
  * t: 문법명 / level: 급수·수준 / desc: 한국어 뜻 한 줄 요약 / detail: 접속·구조, 헷갈리는 포인트, 기본 예문 2개
  */
 const GRAMMAR_BANK = {
@@ -5380,7 +5385,7 @@ function renderSent(opts) {
   syncListenUI();
 }
 
-/* ===== 개선: 즐겨찾기 · 도감 페이징/단일 아코디언 · 도감 비교 퀴즈 ===== */
+/* ===== 개선: 즐겨찾기 · 목차 페이징/단일 아코디언 · 비교 퀴즈 ===== */
 const BANK_PAGE_SIZE = 20;
 const bankPage = {}; const vocabPage = {};
 function favKey() { return 'fluentia_favs_' + (isEnLang(curLang) ? 'en' : curLang); }
@@ -5486,7 +5491,7 @@ function bankShuffle(arr) {
   }
   return a;
 }
-/* 도감 비교 퀴즈: 직전 5문제 인덱스를 뺀 나머지(15문제)에서 랜덤 5문제를 뽑고 보기 순서도 섞는다. */
+/* 비교 퀴즈: 직전 5문제 인덱스를 뺀 나머지(15문제)에서 랜덤 5문제를 뽑고 보기 순서도 섞는다. */
 function newBankQuizSet(lk) {
   const key = lk || bankLangKey();
   const pool = BANK_QUIZ[key] || [];
@@ -5519,7 +5524,7 @@ function renderBankQuiz() {
   if (score) score.textContent = `맞힌 개수 ${bankCorrect} / ${questions.length}`;
   questions.forEach((q, qi) => {
     const card = document.createElement('div'); card.className = 'card quiz-card';
-    const num = document.createElement('div'); num.className = 'quiz-num'; num.textContent = `도감 Q${qi + 1}`;
+    const num = document.createElement('div'); num.className = 'quiz-num'; num.textContent = `비교 Q${qi + 1}`;
     const qt = document.createElement('p'); qt.className = 'quiz-q'; qt.textContent = q.q;
     card.appendChild(num); card.appendChild(qt);
     const wrap = document.createElement('div'); wrap.className = 'quiz-choices';
@@ -5612,7 +5617,7 @@ function renderRecord() {
       const row = document.createElement('div'); row.className = 'review-item';
       const left = document.createElement('div'); left.style.minWidth = '0';
       const t = document.createElement('div'); t.style.cssText = 'font-size:16px;font-weight:700;line-height:1.65;';
-      const badge = document.createElement('span'); badge.className = 'fav-badge'; badge.style.cssText = 'margin:0 6px 0 0;'; badge.textContent = '도감';
+      const badge = document.createElement('span'); badge.className = 'fav-badge'; badge.style.cssText = 'margin:0 6px 0 0;'; badge.textContent = '문법';
       t.appendChild(badge); t.appendChild(document.createTextNode(f.title));
       const sub = document.createElement('div'); sub.style.cssText = 'font-size:14.5px;color:var(--ink-muted);line-height:1.65;'; sub.textContent = f.sub || '';
       left.appendChild(t); left.appendChild(sub); row.appendChild(left);
@@ -5797,12 +5802,12 @@ function indexWordMatches(w, q) {
   return [w.w, w.sub, w.m, w.ex, w.exm || ''].join(' ').toLowerCase().indexOf(q) >= 0;
 }
 
-/* ---- 📑 목록 서브탭: 📅 순서별 / 📚 문법 도감 / 📖 단어 도감 ---- */
+/* ---- 📑 목록 서브탭: 📅 순서별 / 📚 문법 목차 / 📖 단어 도감 ---- */
 let idxSub = 'days';
 const bankGroupOpen = {};              // 사용자가 직접 펼친 주제 그룹
 let bankSearchCollapsedGroups = {};   // 검색 중 사용자가 접은 주제 그룹
-const bankItemOpen = {};              // 사용자가 직접 펼친 도감 문법
-let bankSearchClosedItems = {};       // 검색 중 사용자가 접은 도감 문법
+const bankItemOpen = {};              // 사용자가 직접 펼친 목차 문법
+let bankSearchClosedItems = {};       // 검색 중 사용자가 접은 목차 문법
 let bankRenderedGroups = [];
 const vocabGroupOpen = {};            // 단어 도감: 사용자가 직접 펼친 급수 그룹
 let vocabSearchCollapsedGroups = {};  // 단어 도감: 검색 중 사용자가 접은 급수 그룹
@@ -5823,7 +5828,7 @@ function setIdxSub(sub) {
 }
 
 function syncIndexSubUI(active) {
-  const sub = (active === 'bank' || active === 'words' || active === 'dict') ? active : 'days';
+  const sub = active === 'bank' ? 'dict' : ((active === 'words' || active === 'dict') ? active : 'days');
   document.querySelectorAll('.idx-subtab').forEach(b => {
     const on = b.dataset.idxsub === sub;
     b.classList.toggle('active', on);
@@ -5833,12 +5838,14 @@ function syncIndexSubUI(active) {
   if (filterRow) filterRow.classList.toggle('hidden', sub !== 'days');
   const searchEl = document.getElementById('indexSearch');
   if (searchEl) {
-    const ph = sub === 'bank' ? '필수 문법·뜻·예문 검색...'
+    const ph = active === 'bank' ? '기초문법·뜻·예문 검색...'
       : sub === 'words' ? '필수 단어·읽기·뜻·예문 검색...'
+      : sub === 'dict' ? '문법·뜻·설명 검색...'
       : '문법·단어·뜻 검색...';
     if (searchEl.placeholder !== ph) searchEl.placeholder = ph;
-    const al = sub === 'bank' ? '필수 문법·뜻·예문 검색'
+    const al = active === 'bank' ? '기초문법·뜻·예문 검색'
       : sub === 'words' ? '필수 단어·읽기·뜻·예문 검색'
+      : sub === 'dict' ? '문법·뜻·설명 검색'
       : '문법·단어·뜻 검색';
     if (searchEl.getAttribute('aria-label') !== al) searchEl.setAttribute('aria-label', al);
   }
@@ -6200,7 +6207,7 @@ function renderGrammarBank(q) {
   if (sumEl) {
     if (!total) sumEl.textContent = '';
     else if (!searching) {
-      const langLabel = isEnLang(curLang) ? '영어 필수 문법' : '일본어 필수 문법';
+      const langLabel = isEnLang(curLang) ? '영어 기초문법 목차' : '일본어 기초문법 목차';
       sumEl.textContent = `${langLabel} ${total}개 · ${allGroups.length}개 주제`;
     } else {
       sumEl.textContent = `표시 ${shown}개 / 전체 ${total}개 (${groups.length}개 주제)`;
@@ -6439,7 +6446,7 @@ function renderVocabBank(q) {
   }
   if (searching) {
     const gramCount = bankMatchCount(q);
-    if (gramCount > 0) el.appendChild(makeIdxCrossHint('bank', `📚 문법 도감에서도 ${gramCount}개 찾았어요`, '눌러서 문법 도감 보기 →'));
+    if (gramCount > 0) el.appendChild(makeIdxCrossHint('bank', `📕 문법 사전 목차에서도 ${gramCount}개 찾았어요`, '눌러서 목차 보기 →'));
     const dayCount = dayMatchCount(q);
     if (dayCount > 0) el.appendChild(makeIdxCrossHint('days', `📅 순서별 목록에서도 ${dayCount}개 찾았어요`, '눌러서 순서별 목록 보기 →'));
   }
@@ -6748,7 +6755,7 @@ function renderIndex() {
   }
   if (searching) {
     const bankCount = bankMatchCount(q);
-    if (bankCount > 0) listEl.appendChild(makeIdxCrossHint('bank', `📚 필수 문법 도감에서도 ${bankCount}개 찾았어요`, '눌러서 도감 보기 →'));
+    if (bankCount > 0) listEl.appendChild(makeIdxCrossHint('bank', `📕 문법 사전 목차에서도 ${bankCount}개 찾았어요`, '눌러서 목차 보기 →'));
     const vocabCount = vocabMatchCount(q);
     if (vocabCount > 0) listEl.appendChild(makeIdxCrossHint('words', `📖 단어 도감에서도 ${vocabCount}개 찾았어요`, '눌러서 단어 도감 보기 →'));
   }
@@ -7519,7 +7526,7 @@ document.getElementById('bankQuizResetBtn').onclick = () => {
   });
   newBankQuizSet(bankLangKey());
   renderBankQuiz();
-  showToast('🔄 새 도감 비교 퀴즈 5문제를 불러왔어요');
+  showToast('🔄 새 비교 퀴즈 5문제를 불러왔어요');
 };
 document.getElementById('quizRetryBtn').onclick = () => { newQuizSet(curLang, { wrongOnly: true }); renderQuiz(); };
 
@@ -8314,7 +8321,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
 </style>
 <script>
 /* fluentia-wrongnote-v1: 오답노트 자동생성 + 해설 보강.
-   틀린 문제(오늘의 퀴즈 문법·동적, 도감 비교퀴즈)를 언어별 localStorage에 자동 기록.
+   틀린 문제(오늘의 퀴즈 문법·동적, 비교퀴즈)를 언어별 localStorage에 자동 기록.
    같은 문제는 횟수·최근일 갱신, 다시 맞히면 해결 표시. 기존 quiz_wrong_* 기록 마이그레이션. */
 (function () {
   var TH = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
@@ -8894,6 +8901,163 @@ if(TH){
     var first=tabs.querySelector('[data-gdsub="days"]');
     if(first){ first.classList.add('active'); first.style.background='var(--surface,#fff)'; first.style.color='var(--ink,#17233b)'; }
   }
+}
+})();
+</script>
+
+<script>
+/* fluentia-dict-merge-v6 */
+(function(){
+var TH = !document.querySelector('[data-idxsub="dict"]');
+var lastView = 'dict';           // 사전 안에서 마지막으로 본 보기 (dict=순서 사전, toc=목차)
+var thView = 'dict';
+var thOpen = {};
+window.__gdView = function(){ return TH ? thView : lastView; };
+function viewLabels(){
+  if(TH) return ['เรียงตามอักษรเกาหลี', 'สารบัญ'];
+  var jp = (typeof curLang!=='undefined' && curLang==='jp');
+  return [jp ? '가나순' : '알파벳순', '목차'];
+}
+function buildSwitch(active){
+  var sw = document.getElementById('gdViewSwitch'); if(!sw) return;
+  var labels = viewLabels();
+  sw.setAttribute('aria-label', TH ? 'มุมมองพจนานุกรมไวยากรณ์' : '문법 사전 보기 방식');
+  sw.innerHTML = '';
+  [['dict', labels[0]], ['toc', labels[1]]].forEach(function(pair){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gd-view-btn' + (active === pair[0] ? ' active' : '');
+    b.dataset.gdview = pair[0];
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', active === pair[0] ? 'true' : 'false');
+    b.textContent = pair[1];
+    b.onclick = function(){
+      if(TH){
+        if(thView === pair[0]) return;
+        thView = pair[0];
+        renderIndex();
+      } else {
+        lastView = pair[0];
+        setIdxSub(pair[0] === 'toc' ? 'bank' : 'dict');
+      }
+    };
+    sw.appendChild(b);
+  });
+  sw.classList.remove('hidden');
+}
+function hideSwitch(){
+  var sw = document.getElementById('gdViewSwitch');
+  if(sw) sw.classList.add('hidden');
+}
+if(!TH){
+  var origRenderIndex = renderIndex;
+  window.renderIndex = function(){
+    origRenderIndex();
+    if(typeof idxSub !== 'undefined' && (idxSub === 'dict' || idxSub === 'bank')){
+      if(idxSub === 'bank'){
+        lastView = 'toc';
+        var gd = document.getElementById('grammarDictList');
+        if(gd){ gd.classList.add('hidden'); gd.innerHTML = ''; }
+      }
+      buildSwitch(idxSub === 'bank' ? 'toc' : 'dict');
+    } else hideSwitch();
+  };
+  // 문법 사전 서브탭으로 돌아오면 마지막 보기(목차였으면 목차) 복원
+  var dictTab = document.querySelector('[data-idxsub="dict"]');
+  if(dictTab) dictTab.addEventListener('click', function(){
+    if(lastView === 'toc' && typeof idxSub !== 'undefined' && idxSub === 'dict') setIdxSub('bank');
+  });
+} else {
+  function thPlain(x){ return String(x==null?'':x).replace(/<[^>]+>/g,' '); }
+  function thNorm(x){ return thPlain(x).toLowerCase().replace(/[\s〜~～\-–—·.,!?'"“”‘’()\[\]\/]/g,''); }
+  function renderThToc(q){
+    var el = document.getElementById('grammarDictList'); if(!el) return;
+    var listEl = document.getElementById('indexList');
+    if(listEl) listEl.classList.add('hidden');
+    el.classList.remove('hidden'); el.innerHTML = '';
+    var tg = document.getElementById('indexToggleAllBtn'); if(tg) tg.classList.add('hidden');
+    var lvLabel = {beg:'ระดับต้น', mid:'ระดับกลาง', adv:'ระดับสูง'};
+    var nq = thNorm(q || '');
+    var total = 0, shown = 0;
+    var frag = document.createDocumentFragment();
+    Object.keys(DATA).forEach(function(lv){
+      var days = (DATA[lv] && DATA[lv].days) || {};
+      Object.keys(days).map(Number).sort(function(a,b){return a-b;}).forEach(function(dk){
+        var grams = (days[dk] && days[dk].grammars) || [];
+        var items = grams.filter(function(g){
+          total++;
+          if(!nq) return true;
+          return thNorm([g.grammar, g.desc].concat(g.detail || []).join(' ')).indexOf(nq) >= 0;
+        });
+        if(!items.length) return;
+        var h = document.createElement('p'); h.className = 'gd-head';
+        h.textContent = (lvLabel[lv] || lv) + ' · บทที่ ' + dk;
+        frag.appendChild(h);
+        items.forEach(function(g){
+          shown++;
+          var key = lv + '-' + dk + '-' + g.grammar;
+          var open = !!thOpen[key];
+          var wrap = document.createElement('div'); wrap.className = 'gd-item';
+          var row = document.createElement('button'); row.type = 'button'; row.className = 'gd-row';
+          row.setAttribute('aria-expanded', open ? 'true' : 'false');
+          var caret = document.createElement('span'); caret.textContent = open ? '▼' : '▶';
+          var main = document.createElement('span'); main.className = 'gd-main';
+          main.innerHTML = '<span class="gd-title"></span>' + (g.desc ? '<span class="gd-sub"></span>' : '');
+          main.querySelector('.gd-title').textContent = thPlain(g.grammar).trim();
+          if(g.desc) main.querySelector('.gd-sub').textContent = thPlain(g.desc);
+          row.appendChild(caret); row.appendChild(main);
+          var detail = document.createElement('div');
+          detail.className = 'gd-detail' + (open ? '' : ' hidden');
+          if(open){
+            var explain = [], examples = [];
+            (g.detail || []).forEach(function(x){
+              if(/ตัวอย่างพื้นฐาน/.test(thPlain(x))) examples.push(String(x).replace(/^\s*<strong>[^<]*<\/strong>\s*[:：]?\s*/, ''));
+              else explain.push(x);
+            });
+            if(explain.length){
+              var ul = document.createElement('ul');
+              explain.forEach(function(x){ var li = document.createElement('li'); li.innerHTML = x; ul.appendChild(li); });
+              detail.appendChild(ul);
+            }
+            examples.forEach(function(x){
+              String(x).split(/\s+\/\s+/).forEach(function(line){
+                line = thPlain(line).trim(); if(!line) return;
+                var box = document.createElement('div'); box.className = 'gd-ex';
+                var p = document.createElement('p'); p.textContent = line; box.appendChild(p);
+                var speak = line.replace(/\s*\([^)]*\)\s*$/, '').trim();
+                var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gd-listen';
+                btn.textContent = '🔊 ฟังเสียง';
+                btn.setAttribute('aria-label', 'ฟังเสียงตัวอย่าง');
+                btn.onclick = function(){
+                  if(typeof playItemAudio === 'function') playItemAudio('gd-none', speak, 'ko-KR', btn, btn.textContent);
+                };
+                box.appendChild(btn); detail.appendChild(box);
+              });
+            });
+          }
+          row.onclick = function(){ thOpen[key] = !thOpen[key]; renderIndex(); };
+          wrap.appendChild(row); wrap.appendChild(detail); frag.appendChild(wrap);
+        });
+      });
+    });
+    var sum = document.getElementById('indexSummary');
+    if(sum) sum.textContent = 'สารบัญไวยากรณ์ ' + shown + ' / ' + total + ' รายการ';
+    if(!shown){
+      var empty = document.createElement('div'); empty.className = 'empty-box';
+      empty.textContent = 'ไม่พบไวยากรณ์ที่ค้นหา';
+      el.appendChild(empty);
+    } else el.appendChild(frag);
+  }
+  var origDict = window.renderGrammarDict;
+  window.renderGrammarDict = function(q){
+    if(thView === 'toc'){ renderThToc(q); return; }
+    origDict(q);
+  };
+  var origRenderIndexTh = renderIndex;
+  window.renderIndex = function(){
+    origRenderIndexTh();
+    if(window.__gdMode) buildSwitch(thView); else hideSwitch();
+  };
 }
 })();
 </script>
