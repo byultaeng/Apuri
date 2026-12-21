@@ -641,6 +641,36 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .theme-btn .theme-dot { width:14px; height:14px; border-radius:50%; border:1px solid rgba(0,0,0,.18); flex:0 0 auto; }
   .theme-btn[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink); box-shadow:0 0 0 2px var(--accent-soft); }
   .theme-btn:focus-visible, .theme-settings summary:focus-visible { outline:none; box-shadow:0 0 0 3px var(--accent-soft); border-radius:12px; }
+
+  /* 설정창 + 공지사항 (sync 주입) */
+  .settings-btn { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; }
+  .settings-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .settings-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.45);
+    display: flex; align-items: flex-end; justify-content: center; }
+  .settings-overlay.hidden { display: none; }
+  .settings-sheet { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    background: var(--surface); color: var(--ink); border-radius: 20px 20px 0 0;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); }
+  @media (min-width: 620px) { .settings-overlay { align-items: center; } .settings-sheet { border-radius: 20px; } }
+  .settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .settings-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+  .settings-close { width: 40px; height: 40px; border: none; border-radius: 999px; background: var(--surface-sub);
+    color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer; }
+  .settings-sec { padding: 12px 0; border-top: 1px solid var(--line); }
+  .settings-sec h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+  .settings-sec p { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+  .settings-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .settings-opt { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .settings-opt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .settings-danger { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); color: #DC2626; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .notice-item { padding: 10px 0; border-top: 1px dashed var(--line); }
+  .notice-item:first-child { border-top: none; padding-top: 0; }
+  .notice-meta { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; }
+  .notice-title { margin: 2px 0 4px; font-size: 14.5px; font-weight: 800; }
+  .notice-body { margin: 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
 </style>
 <!-- PWA-INJECT-START -->
 <link rel="manifest" href="./manifest.json">
@@ -721,6 +751,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     <div class="brand">
       <h1>📚 영어 · 일본어 통합 공부</h1>
     </div>
+    <button type="button" class="settings-btn" id="settingsBtn" aria-label="설정 열기" aria-haspopup="dialog">⚙️</button>
   </div>
 
   <div class="update-banner hidden" id="updateBanner" role="status" aria-live="polite">
@@ -914,6 +945,18 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     <div id="grammarBankList" class="hidden"></div>
     <div id="vocabBankList" class="hidden"></div>
   </section>
+  <div class="settings-overlay hidden" id="settingsOverlay">
+    <div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-head">
+        <h2 id="settingsTitle">⚙️ 설정</h2>
+        <button type="button" class="settings-close" id="settingsCloseBtn" aria-label="설정 닫기">×</button>
+      </div>
+      <div class="settings-sec">
+        <h3>📢 공지사항</h3>
+        <div id="noticeList"><p>공지사항을 불러오는 중이에요…</p></div>
+        <p style="margin-top:8px">공지 작성은 운영자(뮤즈2·피스·뮤즈)만 할 수 있어요.</p>
+      </div>
+      <div class="settings-sec">
   <details class="theme-settings" id="themeSettings">
     <summary>🎨 테마<span class="theme-current" id="themeCurrentLabel">기본</span></summary>
     <div class="theme-row" role="group" aria-label="테마 선택">
@@ -925,6 +968,26 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
       <button type="button" class="theme-btn" data-theme-option="nature" aria-pressed="false"><span class="theme-dot" style="background:#9CCB86"></span>🌿 자연</button>
     </div>
   </details>
+      </div>
+      <div class="settings-sec">
+        <h3>글자 크기</h3>
+        <div class="settings-row" role="group" aria-label="글자 크기 선택">
+          <button type="button" class="settings-opt" data-font-size="normal" aria-pressed="false">보통</button>
+          <button type="button" class="settings-opt" data-font-size="large" aria-pressed="false">크게</button>
+        </div>
+      </div>
+      <div class="settings-sec">
+        <h3>학습 기록</h3>
+        <p>이 기기에 저장된 진도·퀴즈·즐겨찾기를 지웁니다. 테마와 글자 크기는 유지돼요.</p>
+        <div class="settings-row" style="margin-top:8px">
+          <button type="button" class="settings-danger" id="settingsResetBtn">학습 기록 초기화</button>
+        </div>
+      </div>
+      <div class="settings-sec">
+        <p id="settingsVersion"></p>
+      </div>
+    </div>
+  </div>
 
 </div>
 
@@ -7033,6 +7096,117 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showInstallBanner);
   else showInstallBanner();
+})();
+</script>
+
+<script>
+/* ---- 설정창 + 공지사항 (sync 주입). 공지는 notices.json 을 읽어 표시만 한다.
+   작성은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)만 파일 커밋으로 한다. ---- */
+(function () {
+  var overlay = document.getElementById('settingsOverlay');
+  var openBtn = document.getElementById('settingsBtn');
+  var closeBtn = document.getElementById('settingsCloseBtn');
+  if (!overlay || !openBtn) return;
+  var lastFocus = null;
+  var noticesLoaded = false;
+  function open() {
+    lastFocus = document.activeElement;
+    overlay.classList.remove('hidden');
+    var v = document.getElementById('settingsVersion');
+    if (v && typeof APP_VERSION !== 'undefined') v.textContent = '앱 버전 ' + APP_VERSION;
+    if (!noticesLoaded) { noticesLoaded = true; loadNotices(); }
+    if (closeBtn) closeBtn.focus();
+  }
+  function close() {
+    overlay.classList.add('hidden');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close();
+  });
+
+  function renderNotices(list) {
+    var box = document.getElementById('noticeList');
+    if (!box) return;
+    box.textContent = '';
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.textContent = '아직 공지사항이 없어요.';
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (n) {
+      var item = document.createElement('article');
+      item.className = 'notice-item';
+      var meta = document.createElement('div');
+      meta.className = 'notice-meta';
+      meta.textContent = [n.date, n.author].filter(Boolean).join(' · ');
+      var title = document.createElement('div');
+      title.className = 'notice-title';
+      title.textContent = n.title || '';
+      var body = document.createElement('p');
+      body.className = 'notice-body';
+      body.textContent = n.body || '';
+      item.appendChild(meta); item.appendChild(title); item.appendChild(body);
+      box.appendChild(item);
+    });
+  }
+  function loadNotices() {
+    var box = document.getElementById('noticeList');
+    if (box) box.textContent = '공지사항을 불러오는 중이에요…';
+    fetch('../notices.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var app = 'all';
+        var list = (data && Array.isArray(data.notices) ? data.notices : [])
+          .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === app); })
+          .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+        renderNotices(list);
+      })
+      .catch(function () {
+        if (box) box.textContent = '공지사항을 불러오지 못했어요. 네트워크를 확인해 주세요.';
+        noticesLoaded = false;
+      });
+  }
+
+  var FONT_KEY = 'fluentia_font_size';
+  var fontBtns = Array.prototype.slice.call(document.querySelectorAll('[data-font-size]'));
+  function applyFont(size) {
+    var wrap = document.getElementById('appRoot');
+    if (wrap) wrap.style.zoom = size === 'large' ? '1.12' : '';
+    fontBtns.forEach(function (b) {
+      var on = b.getAttribute('data-font-size') === size;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  var savedFont = 'normal';
+  try { if (localStorage.getItem(FONT_KEY) === 'large') savedFont = 'large'; } catch (e) {}
+  applyFont(savedFont);
+  fontBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var size = b.getAttribute('data-font-size');
+      try {
+        if (size === 'large') localStorage.setItem(FONT_KEY, 'large');
+        else localStorage.removeItem(FONT_KEY);
+      } catch (e) {}
+      applyFont(size);
+    });
+  });
+
+  var resetBtn = document.getElementById('settingsResetBtn');
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    if (!window.confirm('이 기기의 학습 기록(진도·퀴즈·즐겨찾기)을 모두 지울까요?')) return;
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (/^(lang_|quiz_|fluentia_favs_|fluentia_jp_level|fluentia_en_level)/.test(k)) localStorage.removeItem(k);
+      });
+    } catch (e) {}
+    location.reload();
+  });
 })();
 </script>
 </body>
