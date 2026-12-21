@@ -2877,6 +2877,47 @@ if(!TH){
     return s
 
 
+# fluentia-label-fix-v7: CEFR 표기 5단계 변환 + 사전 라벨 중복 제거 (멱등)
+def inject_label_fix(s):
+    """CEFR(A2/B1/B2/C1) 표시를 5단계 표기로 바꾸고 문법 사전 라벨 중복 제거. 멱등."""
+    if 'fluentia-label-fix-v7' in s:
+        return s
+    # 1) 목차·단어 도감 그룹명/배지: BANK_LEVEL_LABEL 영어 표기 교체
+    old_label = "en: { A2: 'A2 · 기초', B1: 'B1 · 초중급', B2: 'B2 · 중상급', C1: 'C1 · 고급' }"
+    if old_label in s:
+        s = s.replace(old_label,
+                      "en: { A1: '왕초보', A2: '입문', B1: '초급', B2: '중급', C1: '고급', C2: '고급' } /* fluentia-label-fix-v7 */",
+                      1)
+    # 2) 문법 사전 메타: 레벨 변환 + 토큰 중복 제거 (예: 입문 · 입문 문법 -> 입문, N5 · N5 문법 -> N5)
+    old_meta = "var meta=[it.levels.join(' · '), it.srcs.slice(0,3).join(' · ')].filter(Boolean).join(' · ');"
+    if old_meta in s:
+        new_meta = (
+            "var meta=(function(){/* fluentia-label-fix-v7 */"
+            "var conv={'A1':'왕초보','A2':'입문','B1':'초급','B2':'중급','C1':'고급','C2':'고급'};"
+            "var parts=[];"
+            "it.levels.concat(it.srcs.slice(0,3)).forEach(function(x){"
+            "String(x).split('·').forEach(function(t){"
+            "t=t.trim(); t=conv[t]||t;"
+            "var base=t.replace(/\\s+(문법|단어)$/,'');"
+            "if(base!==t && parts.indexOf(base)>=0) return;"
+            "if(t && parts.indexOf(t)<0) parts.push(t);"
+            "});});"
+            "return parts.join(' · ');})();"
+        )
+        s = s.replace(old_meta, new_meta, 1)
+    # 3) 사전 검색도 변환된 레벨명으로 찾히게
+    old_search = "return gdNorm([it.title,it.desc,it.levels.join(' ')].concat(it.detail||[]).join(' ')).indexOf(nq)>=0;"
+    if old_search in s:
+        s = s.replace(old_search,
+                      "return gdNorm([it.title,it.desc,it.levels.join(' '),it.levels.map(function(l){return {'A1':'왕초보','A2':'입문','B1':'초급','B2':'중급','C1':'고급'}[l]||l;}).join(' ')].concat(it.detail||[]).join(' ')).indexOf(nq)>=0;",
+                      1)
+    if 'fluentia-label-fix-v7' not in s:
+        # 태국어판 등 해당 코드가 없는 변형은 마커만 남겨 멱등 유지
+        assert '</body>' in s
+        s = s.replace('</body>', '<!-- fluentia-label-fix-v7 -->\n</body>', 1)
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -2888,6 +2929,7 @@ def inject_settings_extra(s):
     s = inject_wn_delete(s)
     s = inject_grammar_dict(s)
     s = inject_dict_merge(s)
+    s = inject_label_fix(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
