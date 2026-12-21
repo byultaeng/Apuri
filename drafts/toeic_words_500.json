@@ -1,0 +1,4502 @@
+[
+  {
+    "no": 1,
+    "word": "implement",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "시행하다, 실행하다",
+    "importance": "기출빈출",
+    "example": "The company plans to implement a new policy next month."
+  },
+  {
+    "no": 2,
+    "word": "strategy",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "전략",
+    "importance": "기출빈출",
+    "example": "We need a clear marketing strategy for the new product."
+  },
+  {
+    "no": 3,
+    "word": "objective",
+    "category": "비즈니스/경영",
+    "pos": "명사/형용사",
+    "meaning": "목표, 목적 / 객관적인",
+    "importance": "기출빈출",
+    "example": "Our main objective is to increase customer satisfaction."
+  },
+  {
+    "no": 4,
+    "word": "expand",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "확장하다, 확대하다",
+    "importance": "기출빈출",
+    "example": "The firm aims to expand its operations into Asia."
+  },
+  {
+    "no": 5,
+    "word": "merger",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "합병",
+    "importance": "고득점",
+    "example": "The merger between the two banks was approved."
+  },
+  {
+    "no": 6,
+    "word": "acquisition",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "인수, 습득",
+    "importance": "고득점",
+    "example": "The acquisition of the startup boosted our market share."
+  },
+  {
+    "no": 7,
+    "word": "revenue",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "수익, 매출",
+    "importance": "기출빈출",
+    "example": "Annual revenue rose by 15 percent this year."
+  },
+  {
+    "no": 8,
+    "word": "profit",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "이익, 수익",
+    "importance": "기출빈출",
+    "example": "Net profit exceeded our initial forecast."
+  },
+  {
+    "no": 9,
+    "word": "deficit",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "적자, 부족액",
+    "importance": "고득점",
+    "example": "The company managed to reduce its budget deficit."
+  },
+  {
+    "no": 10,
+    "word": "subsidiary",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "자회사",
+    "importance": "고득점",
+    "example": "Our Japanese subsidiary opened a new branch in Osaka."
+  },
+  {
+    "no": 11,
+    "word": "headquarters",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "본사, 본부",
+    "importance": "기출빈출",
+    "example": "The meeting will be held at the corporate headquarters."
+  },
+  {
+    "no": 12,
+    "word": "branch",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "지점, 분점",
+    "importance": "기출빈출",
+    "example": "Please visit our nearest branch for assistance."
+  },
+  {
+    "no": 13,
+    "word": "executive",
+    "category": "비즈니스/경영",
+    "pos": "명사/형용사",
+    "meaning": "임원, 경영진 / 경영의",
+    "importance": "기출빈출",
+    "example": "Senior executives attended the annual conference."
+  },
+  {
+    "no": 14,
+    "word": "negotiate",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "협상하다",
+    "importance": "기출빈출",
+    "example": "We will negotiate the terms of the contract tomorrow."
+  },
+  {
+    "no": 15,
+    "word": "agreement",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "계약, 합의",
+    "importance": "기출빈출",
+    "example": "Both parties signed the final agreement."
+  },
+  {
+    "no": 16,
+    "word": "contract",
+    "category": "비즈니스/경영",
+    "pos": "명사/동사",
+    "meaning": "계약서 / 계약하다",
+    "importance": "기출빈출",
+    "example": "The lease contract expires at the end of December."
+  },
+  {
+    "no": 17,
+    "word": "clause",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "조항",
+    "importance": "고득점",
+    "example": "Please review the confidentiality clause carefully."
+  },
+  {
+    "no": 18,
+    "word": "renew",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "갱신하다, 연장하다",
+    "importance": "기출빈출",
+    "example": "You must renew your membership before Friday."
+  },
+  {
+    "no": 19,
+    "word": "terminate",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "종료하다, 해지하다",
+    "importance": "기출빈출",
+    "example": "Either party may terminate the agreement with notice."
+  },
+  {
+    "no": 20,
+    "word": "expire",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "만료되다",
+    "importance": "기출빈출",
+    "example": "My credit card will expire next month."
+  },
+  {
+    "no": 21,
+    "word": "valid",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "유효한, 타당한",
+    "importance": "기출빈출",
+    "example": "This coupon is valid until the end of the week."
+  },
+  {
+    "no": 22,
+    "word": "mandatory",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "의무적인, 필수의",
+    "importance": "기출빈출",
+    "example": "Attendance at the safety training is mandatory."
+  },
+  {
+    "no": 23,
+    "word": "comply",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "준수하다, 따르다",
+    "importance": "기출빈출",
+    "example": "All factories must comply with environmental regulations."
+  },
+  {
+    "no": 24,
+    "word": "regulation",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "규정, 규제",
+    "importance": "기출빈출",
+    "example": "New safety regulations take effect on January 1."
+  },
+  {
+    "no": 25,
+    "word": "policy",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "정책, 방침",
+    "importance": "기출빈출",
+    "example": "Please read the company's refund policy."
+  },
+  {
+    "no": 26,
+    "word": "procedure",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "절차, 과정",
+    "importance": "기출빈출",
+    "example": "Follow the standard procedure for submitting claims."
+  },
+  {
+    "no": 27,
+    "word": "guideline",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "지침, 가이드라인",
+    "importance": "기출빈출",
+    "example": "The manual provides clear guidelines for employees."
+  },
+  {
+    "no": 28,
+    "word": "approve",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "승인하다, 찬성하다",
+    "importance": "기출빈출",
+    "example": "The board approved the proposed budget."
+  },
+  {
+    "no": 29,
+    "word": "reject",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "거절하다, 반려하다",
+    "importance": "기출빈출",
+    "example": "The committee decided to reject the initial offer."
+  },
+  {
+    "no": 30,
+    "word": "proposal",
+    "category": "비즈니스/경영",
+    "pos": "명사",
+    "meaning": "제안서, 제안",
+    "importance": "기출빈출",
+    "example": "Submit your project proposal by 5 P.M."
+  },
+  {
+    "no": 31,
+    "word": "evaluate",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "평가하다",
+    "importance": "기출빈출",
+    "example": "Managers will evaluate employee performance quarterly."
+  },
+  {
+    "no": 32,
+    "word": "assess",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "평가하다, 산정하다",
+    "importance": "고득점",
+    "example": "We need to assess the potential risks of this investment."
+  },
+  {
+    "no": 33,
+    "word": "revise",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "수정하다, 개정하다",
+    "importance": "기출빈출",
+    "example": "Please revise the report based on the client's feedback."
+  },
+  {
+    "no": 34,
+    "word": "modify",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "변경하다, 수정하다",
+    "importance": "기출빈출",
+    "example": "You can modify your reservation online."
+  },
+  {
+    "no": 35,
+    "word": "alter",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "바꾸다, 변경하다",
+    "importance": "기출빈출",
+    "example": "Bad weather may alter our flight schedule."
+  },
+  {
+    "no": 36,
+    "word": "conduct",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "수행하다, 실시하다",
+    "importance": "기출빈출",
+    "example": "We will conduct a customer survey next week."
+  },
+  {
+    "no": 37,
+    "word": "oversee",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "감독하다, 관리하다",
+    "importance": "기출빈출",
+    "example": "Ms. Kim will oversee the renovation project."
+  },
+  {
+    "no": 38,
+    "word": "supervise",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "감독하다, 지도하다",
+    "importance": "기출빈출",
+    "example": "He was hired to supervise the production line."
+  },
+  {
+    "no": 39,
+    "word": "collaborate",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "협력하다, 협업하다",
+    "importance": "기출빈출",
+    "example": "Our team will collaborate with the design department."
+  },
+  {
+    "no": 40,
+    "word": "cooperate",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "협조하다, 협력하다",
+    "importance": "기출빈출",
+    "example": "Thank you for cooperating with our investigation."
+  },
+  {
+    "no": 41,
+    "word": "coordinate",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "조율하다, 조정하다",
+    "importance": "기출빈출",
+    "example": "She will coordinate the travel arrangements for the team."
+  },
+  {
+    "no": 42,
+    "word": "delegate",
+    "category": "비즈니스/경영",
+    "pos": "동사/명사",
+    "meaning": "위임하다 / 대표자",
+    "importance": "고득점",
+    "example": "Effective managers know how to delegate tasks."
+  },
+  {
+    "no": 43,
+    "word": "assign",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "배정하다, 할당하다",
+    "importance": "기출빈출",
+    "example": "Each intern will be assigned a mentor."
+  },
+  {
+    "no": 44,
+    "word": "allocate",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "할당하다, 배분하다",
+    "importance": "고득점",
+    "example": "More funds were allocated to research and development."
+  },
+  {
+    "no": 45,
+    "word": "prioritize",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "우선순위를 매기다",
+    "importance": "기출빈출",
+    "example": "Please prioritize the urgent client requests."
+  },
+  {
+    "no": 46,
+    "word": "accomplish",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "성취하다, 완수하다",
+    "importance": "기출빈출",
+    "example": "We accomplished all our sales targets for Q3."
+  },
+  {
+    "no": 47,
+    "word": "achieve",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "달성하다, 이루다",
+    "importance": "기출빈출",
+    "example": "They worked hard to achieve high efficiency."
+  },
+  {
+    "no": 48,
+    "word": "efficient",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "효율적인",
+    "importance": "기출빈출",
+    "example": "The new software makes billing much more efficient."
+  },
+  {
+    "no": 49,
+    "word": "productive",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "생산적인",
+    "importance": "기출빈출",
+    "example": "We had a very productive meeting this morning."
+  },
+  {
+    "no": 50,
+    "word": "comprehensive",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "종합적인, 포괄적인",
+    "importance": "기출빈출",
+    "example": "The report offers a comprehensive analysis of the market."
+  },
+  {
+    "no": 51,
+    "word": "thorough",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "철저한, 빈틈없는",
+    "importance": "기출빈출",
+    "example": "Please conduct a thorough inspection of the equipment."
+  },
+  {
+    "no": 52,
+    "word": "accurate",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "정확한",
+    "importance": "기출빈출",
+    "example": "Ensure all figures in the spreadsheet are accurate."
+  },
+  {
+    "no": 53,
+    "word": "reliable",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "신뢰할 수 있는",
+    "importance": "기출빈출",
+    "example": "We need a reliable supplier for raw materials."
+  },
+  {
+    "no": 54,
+    "word": "consistent",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "일관된, 지속적인",
+    "importance": "기출빈출",
+    "example": "Quality must remain consistent across all batches."
+  },
+  {
+    "no": 55,
+    "word": "flexible",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "유연한, 융통성 있는",
+    "importance": "기출빈출",
+    "example": "The company offers flexible working hours."
+  },
+  {
+    "no": 56,
+    "word": "competitive",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "경쟁력 있는",
+    "importance": "기출빈출",
+    "example": "We offer competitive salaries and great benefits."
+  },
+  {
+    "no": 57,
+    "word": "substantial",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "상당한, 실질적인",
+    "importance": "기출빈출",
+    "example": "Sales saw a substantial increase last quarter."
+  },
+  {
+    "no": 58,
+    "word": "significant",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "중요한, 상당한",
+    "importance": "기출빈출",
+    "example": "There has been a significant drop in complaints."
+  },
+  {
+    "no": 59,
+    "word": "considerable",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "상당한, 많은",
+    "importance": "기출빈출",
+    "example": "The project required considerable time and effort."
+  },
+  {
+    "no": 60,
+    "word": "drastic",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "급격한, 과감한",
+    "importance": "고득점",
+    "example": "Drastic measures were taken to cut costs."
+  },
+  {
+    "no": 61,
+    "word": "urgent",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "긴급한, 시급한",
+    "importance": "기출빈출",
+    "example": "Please respond to this urgent email immediately."
+  },
+  {
+    "no": 62,
+    "word": "crucial",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "중대한, 필수적인",
+    "importance": "기출빈출",
+    "example": "Clear communication is crucial for teamwork."
+  },
+  {
+    "no": 63,
+    "word": "essential",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "필수적인, 본질적인",
+    "importance": "기출빈출",
+    "example": "Experience with Excel is essential for this role."
+  },
+  {
+    "no": 64,
+    "word": "vital",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "매우 중요한",
+    "importance": "기출빈출",
+    "example": "Customer feedback is vital to our growth."
+  },
+  {
+    "no": 65,
+    "word": "primary",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "주요한, 기본적인",
+    "importance": "기출빈출",
+    "example": "Our primary concern is employee safety."
+  },
+  {
+    "no": 66,
+    "word": "temporary",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "일시적인, 임시의",
+    "importance": "기출빈출",
+    "example": "The elevator is out of order for temporary repairs."
+  },
+  {
+    "no": 67,
+    "word": "permanent",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "영구적인, 정규의",
+    "importance": "기출빈출",
+    "example": "She was offered a permanent position after her internship."
+  },
+  {
+    "no": 68,
+    "word": "annual",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "연례의, 매년의",
+    "importance": "기출빈출",
+    "example": "The annual banquet will take place on Friday."
+  },
+  {
+    "no": 69,
+    "word": "quarterly",
+    "category": "비즈니스/경영",
+    "pos": "형용사/부사",
+    "meaning": "분기별의 / 분기마다",
+    "importance": "기출빈출",
+    "example": "Quarterly earnings reports are released next week."
+  },
+  {
+    "no": 70,
+    "word": "monthly",
+    "category": "비즈니스/경영",
+    "pos": "형용사/부사",
+    "meaning": "월간의 / 매월",
+    "importance": "기출빈출",
+    "example": "A monthly newsletter is sent to all subscribers."
+  },
+  {
+    "no": 71,
+    "word": "weekly",
+    "category": "비즈니스/경영",
+    "pos": "형용사/부사",
+    "meaning": "주간의 / 매주",
+    "importance": "기출빈출",
+    "example": "We hold a weekly status meeting every Monday."
+  },
+  {
+    "no": 72,
+    "word": "initial",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "초기의, 처음의",
+    "importance": "기출빈출",
+    "example": "The initial response to the product was positive."
+  },
+  {
+    "no": 73,
+    "word": "subsequent",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "그 다음의, 차후의",
+    "importance": "고득점",
+    "example": "Subsequent meetings will focus on implementation."
+  },
+  {
+    "no": 74,
+    "word": "prior",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "이전의, 사전의",
+    "importance": "기출빈출",
+    "example": "No prior experience is required for the workshop."
+  },
+  {
+    "no": 75,
+    "word": "consecutive",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "연속적인",
+    "importance": "고득점",
+    "example": "Sales grew for three consecutive quarters."
+  },
+  {
+    "no": 76,
+    "word": "upcoming",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "다가오는",
+    "importance": "기출빈출",
+    "example": "Prepare your slides for the upcoming presentation."
+  },
+  {
+    "no": 77,
+    "word": "imminent",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "임박한",
+    "importance": "고득점",
+    "example": "An announcement about the merger is imminent."
+  },
+  {
+    "no": 78,
+    "word": "tentative",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "임시의, 잠정적인",
+    "importance": "기출빈출",
+    "example": "We have a tentative schedule for the conference."
+  },
+  {
+    "no": 79,
+    "word": "prospective",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "장래의, 예비의",
+    "importance": "기출빈출",
+    "example": "We met with several prospective clients today."
+  },
+  {
+    "no": 80,
+    "word": "potential",
+    "category": "비즈니스/경영",
+    "pos": "형용사/명사",
+    "meaning": "잠재적인 / 가능성",
+    "importance": "기출빈출",
+    "example": "Explore potential markets in Southeast Asia."
+  },
+  {
+    "no": 81,
+    "word": "mutual",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "상호 간의, 공통의",
+    "importance": "기출빈출",
+    "example": "The deal will result in mutual benefits."
+  },
+  {
+    "no": 82,
+    "word": "confidential",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "기밀의, 비밀의",
+    "importance": "기출빈출",
+    "example": "All personnel files are strictly confidential."
+  },
+  {
+    "no": 83,
+    "word": "proprietary",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "독점의, 소유권이 있는",
+    "importance": "고득점",
+    "example": "They developed a proprietary software algorithm."
+  },
+  {
+    "no": 84,
+    "word": "redundant",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "불필요한, 중복되는",
+    "importance": "고득점",
+    "example": "We eliminated redundant steps in the workflow."
+  },
+  {
+    "no": 85,
+    "word": "obsolete",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "구식의, 쓸모없는",
+    "importance": "고득점",
+    "example": "Replace the obsolete machinery with modern units."
+  },
+  {
+    "no": 86,
+    "word": "innovative",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "혁신적인",
+    "importance": "기출빈출",
+    "example": "The company is known for its innovative designs."
+  },
+  {
+    "no": 87,
+    "word": "versatile",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "다재다능한, 다용도의",
+    "importance": "고득점",
+    "example": "This printer is a versatile machine for any office."
+  },
+  {
+    "no": 88,
+    "word": "lucrative",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "수익성이 좋은",
+    "importance": "고득점",
+    "example": "They secured a lucrative contract with the government."
+  },
+  {
+    "no": 89,
+    "word": "feasible",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "실행 가능한, 타당한",
+    "importance": "고득점",
+    "example": "The timeline seems feasible with extra staff."
+  },
+  {
+    "no": 90,
+    "word": "viable",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "실행 가능한, 성공 가능한",
+    "importance": "고득점",
+    "example": "Solar energy is a viable alternative to fossil fuels."
+  },
+  {
+    "no": 91,
+    "word": "eligible",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "자격이 있는",
+    "importance": "기출빈출",
+    "example": "Full-time employees are eligible for health benefits."
+  },
+  {
+    "no": 92,
+    "word": "qualified",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "자격을 갖춘",
+    "importance": "기출빈출",
+    "example": "We are seeking qualified applicants for the job."
+  },
+  {
+    "no": 93,
+    "word": "competent",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "유능한, 능숙한",
+    "importance": "기출빈출",
+    "example": "She is a highly competent project manager."
+  },
+  {
+    "no": 94,
+    "word": "proficient",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "능숙한, 숙달된",
+    "importance": "기출빈출",
+    "example": "Candidates must be proficient in English and Korean."
+  },
+  {
+    "no": 95,
+    "word": "adept",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "능숙한, 정통한",
+    "importance": "고득점",
+    "example": "He is adept at solving complex technical problems."
+  },
+  {
+    "no": 96,
+    "word": "committed",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "헌신적인, 전념하는",
+    "importance": "기출빈출",
+    "example": "We are committed to providing excellent service."
+  },
+  {
+    "no": 97,
+    "word": "dedicated",
+    "category": "비즈니스/경영",
+    "pos": "형용사",
+    "meaning": "헌신적인, 전담의",
+    "importance": "기출빈출",
+    "example": "Our dedicated team is ready to help you."
+  },
+  {
+    "no": 98,
+    "word": "entitle",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "자격을 주다",
+    "importance": "기출빈출",
+    "example": "This ticket entitles you to one free beverage."
+  },
+  {
+    "no": 99,
+    "word": "authorize",
+    "category": "비즈니스/경영",
+    "pos": "동사",
+    "meaning": "권한을 부여하다, 승인하다",
+    "importance": "기출빈출",
+    "example": "Only the director can authorize overtime pay."
+  },
+  {
+    "no": 100,
+    "word": "exempt",
+    "category": "비즈니스/경영",
+    "pos": "형용사/동사",
+    "meaning": "면제된 / 면제하다",
+    "importance": "고득점",
+    "example": "Non-profit organizations are exempt from sales tax."
+  },
+  {
+    "no": 101,
+    "word": "applicant",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "지원자",
+    "importance": "기출빈출",
+    "example": "Over fifty applicants applied for the position."
+  },
+  {
+    "no": 102,
+    "word": "candidate",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "후보자, 지원자",
+    "importance": "기출빈출",
+    "example": "We will interview three finalists for the candidate pool."
+  },
+  {
+    "no": 103,
+    "word": "resume",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "이력서",
+    "importance": "기출빈출",
+    "example": "Please attach your resume in PDF format."
+  },
+  {
+    "no": 104,
+    "word": "recruit",
+    "category": "인사/채용/사무",
+    "pos": "동사/명사",
+    "meaning": "채용하다 / 신입사원",
+    "importance": "기출빈출",
+    "example": "The firm plans to recruit ten new engineers."
+  },
+  {
+    "no": 105,
+    "word": "hire",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "고용하다",
+    "importance": "기출빈출",
+    "example": "We need to hire an experienced accountant."
+  },
+  {
+    "no": 106,
+    "word": "interview",
+    "category": "인사/채용/사무",
+    "pos": "명사/동사",
+    "meaning": "면접 / 면접하다",
+    "importance": "기출빈출",
+    "example": "Your job interview is scheduled for 2 P.M."
+  },
+  {
+    "no": 107,
+    "word": "vacancy",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "공석, 결원",
+    "importance": "기출빈출",
+    "example": "There is a vacancy in the marketing department."
+  },
+  {
+    "no": 108,
+    "word": "position",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "직책, 자리",
+    "importance": "기출빈출",
+    "example": "He applied for the sales manager position."
+  },
+  {
+    "no": 109,
+    "word": "credential",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "자격 증명서, 경력",
+    "importance": "고득점",
+    "example": "Please verify the applicant's academic credentials."
+  },
+  {
+    "no": 110,
+    "word": "reference",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "추천서, 신원보증인",
+    "importance": "기출빈출",
+    "example": "Provide two professional references with your application."
+  },
+  {
+    "no": 111,
+    "word": "background",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "배경, 경력",
+    "importance": "기출빈출",
+    "example": "She has a strong background in finance."
+  },
+  {
+    "no": 112,
+    "word": "qualification",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "자격, 자질",
+    "importance": "기출빈출",
+    "example": "Check the minimum qualifications before applying."
+  },
+  {
+    "no": 113,
+    "word": "benefit",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "복리후생, 혜택",
+    "importance": "기출빈출",
+    "example": "The job includes comprehensive medical benefits."
+  },
+  {
+    "no": 114,
+    "word": "compensation",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "보상, 급여",
+    "importance": "기출빈출",
+    "example": "The compensation package is very attractive."
+  },
+  {
+    "no": 115,
+    "word": "salary",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "급여, 연봉",
+    "importance": "기출빈출",
+    "example": "Salary is commensurate with experience."
+  },
+  {
+    "no": 116,
+    "word": "wage",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "임금, 시급",
+    "importance": "기출빈출",
+    "example": "Minimum wage increased at the start of the year."
+  },
+  {
+    "no": 117,
+    "word": "allowance",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "수당, 허용량",
+    "importance": "기출빈출",
+    "example": "Employees receive a monthly transportation allowance."
+  },
+  {
+    "no": 118,
+    "word": "bonus",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "상여금, 보너스",
+    "importance": "기출빈출",
+    "example": "Staff earned a year-end performance bonus."
+  },
+  {
+    "no": 119,
+    "word": "payroll",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "급여 대장, 급여 총액",
+    "importance": "기출빈출",
+    "example": "Submit your timesheet to payroll by Friday."
+  },
+  {
+    "no": 120,
+    "word": "pension",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "연금",
+    "importance": "고득점",
+    "example": "The company matches employee pension contributions."
+  },
+  {
+    "no": 121,
+    "word": "promotion",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "승진, 홍보",
+    "importance": "기출빈출",
+    "example": "Congratulations on your recent promotion!"
+  },
+  {
+    "no": 122,
+    "word": "transfer",
+    "category": "인사/채용/사무",
+    "pos": "동사/명사",
+    "meaning": "전근시키다, 이동하다 / 전근",
+    "importance": "기출빈출",
+    "example": "He requested a transfer to the Busan branch."
+  },
+  {
+    "no": 123,
+    "word": "resign",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "사임하다, 사직하다",
+    "importance": "기출빈출",
+    "example": "Mr. Park decided to resign from his post."
+  },
+  {
+    "no": 124,
+    "word": "retire",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "은퇴하다, 퇴직하다",
+    "importance": "기출빈출",
+    "example": "She plans to retire after 30 years of service."
+  },
+  {
+    "no": 125,
+    "word": "dismiss",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "해고하다, 일축하다",
+    "importance": "고득점",
+    "example": "The employee was dismissed for violating policy."
+  },
+  {
+    "no": 126,
+    "word": "layoff",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "일시 해고, 정리 해고",
+    "importance": "고득점",
+    "example": "The restructuring resulted in temporary layoffs."
+  },
+  {
+    "no": 127,
+    "word": "orientation",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "신입사원 교육, 오리엔테이션",
+    "importance": "기출빈출",
+    "example": "New hires must attend the orientation session."
+  },
+  {
+    "no": 128,
+    "word": "training",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "훈련, 교육",
+    "importance": "기출빈출",
+    "example": "Software training will be provided on site."
+  },
+  {
+    "no": 129,
+    "word": "workshop",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "워크숍, 강습회",
+    "importance": "기출빈출",
+    "example": "Sign up for the leadership workshop by Tuesday."
+  },
+  {
+    "no": 130,
+    "word": "seminar",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "세미나, 연구회",
+    "importance": "기출빈출",
+    "example": "The tax seminar drew over 200 attendees."
+  },
+  {
+    "no": 131,
+    "word": "mentorship",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "멘토링, 지도",
+    "importance": "고득점",
+    "example": "Our mentorship program supports junior staff."
+  },
+  {
+    "no": 132,
+    "word": "appraisal",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "평가, 감정",
+    "importance": "고득점",
+    "example": "Annual performance appraisals occur in December."
+  },
+  {
+    "no": 133,
+    "word": "morale",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "사기, 의욕",
+    "importance": "고득점",
+    "example": "Team outings helped boost employee morale."
+  },
+  {
+    "no": 134,
+    "word": "attendance",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "출석, 참석",
+    "importance": "기출빈출",
+    "example": "Perfect attendance is rewarded each quarter."
+  },
+  {
+    "no": 135,
+    "word": "absence",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "결근, 부재",
+    "importance": "기출빈출",
+    "example": "Report any unplanned absence to your supervisor."
+  },
+  {
+    "no": 136,
+    "word": "leave",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "휴가, 휴직",
+    "importance": "기출빈출",
+    "example": "She is currently on maternity leave."
+  },
+  {
+    "no": 137,
+    "word": "vacation",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "휴가",
+    "importance": "기출빈출",
+    "example": "I am taking a one-week vacation in August."
+  },
+  {
+    "no": 138,
+    "word": "sick leave",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "병가",
+    "importance": "기출빈출",
+    "example": "A doctor's note is needed for extended sick leave."
+  },
+  {
+    "no": 139,
+    "word": "overtime",
+    "category": "인사/채용/사무",
+    "pos": "명사/부사",
+    "meaning": "초과 근무 / 초과하여",
+    "importance": "기출빈출",
+    "example": "Employees are paid extra for working overtime."
+  },
+  {
+    "no": 140,
+    "word": "shift",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "교대 근무, 근무조",
+    "importance": "기출빈출",
+    "example": "He works the night shift at the plant."
+  },
+  {
+    "no": 141,
+    "word": "workforce",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "노동력, 전 직원",
+    "importance": "기출빈출",
+    "example": "The company has a diverse global workforce."
+  },
+  {
+    "no": 142,
+    "word": "personnel",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "인사과, 전 직원",
+    "importance": "기출빈출",
+    "example": "Contact the personnel department for ID badges."
+  },
+  {
+    "no": 143,
+    "word": "staff",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "직원들",
+    "importance": "기출빈출",
+    "example": "All staff members are invited to the dinner."
+  },
+  {
+    "no": 144,
+    "word": "colleague",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "동료",
+    "importance": "기출빈출",
+    "example": "I discussed the idea with my colleagues."
+  },
+  {
+    "no": 145,
+    "word": "supervisor",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "상사, 감독관",
+    "importance": "기출빈출",
+    "example": "Ask your supervisor to sign the form."
+  },
+  {
+    "no": 146,
+    "word": "subordinate",
+    "category": "인사/채용/사무",
+    "pos": "명사/형용사",
+    "meaning": "부하 직원 / 하위의",
+    "importance": "고득점",
+    "example": "Good leaders listen to their subordinates."
+  },
+  {
+    "no": 147,
+    "word": "intern",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "인턴",
+    "importance": "기출빈출",
+    "example": "We hired three summer interns for the IT team."
+  },
+  {
+    "no": 148,
+    "word": "department",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "부서",
+    "importance": "기출빈출",
+    "example": "Forward this invoice to the accounting department."
+  },
+  {
+    "no": 149,
+    "word": "division",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "사업부, 부서",
+    "importance": "기출빈출",
+    "example": "He leads the consumer electronics division."
+  },
+  {
+    "no": 150,
+    "word": "agenda",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "의제, 안건",
+    "importance": "기출빈출",
+    "example": "Item two on the agenda is budget allocation."
+  },
+  {
+    "no": 151,
+    "word": "minutes",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "회의록",
+    "importance": "기출빈출",
+    "example": "Please distribute the meeting minutes afterward."
+  },
+  {
+    "no": 152,
+    "word": "memo",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "사내 회람, 메모",
+    "importance": "기출빈출",
+    "example": "Read the memo regarding the parking lot closure."
+  },
+  {
+    "no": 153,
+    "word": "announcement",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "공지, 발표",
+    "importance": "기출빈출",
+    "example": "An important announcement will be posted online."
+  },
+  {
+    "no": 154,
+    "word": "bulletin",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "게시, 소식지",
+    "importance": "기출빈출",
+    "example": "Check the bulletin board for shift updates."
+  },
+  {
+    "no": 155,
+    "word": "correspondence",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "서신, 연락",
+    "importance": "기출빈출",
+    "example": "Keep all client correspondence on file."
+  },
+  {
+    "no": 156,
+    "word": "document",
+    "category": "인사/채용/사무",
+    "pos": "명사/동사",
+    "meaning": "문서 / 기록하다",
+    "importance": "기출빈출",
+    "example": "Please sign and return the attached document."
+  },
+  {
+    "no": 157,
+    "word": "attachment",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "첨부 파일",
+    "importance": "기출빈출",
+    "example": "I forgot to include the attachment in my email."
+  },
+  {
+    "no": 158,
+    "word": "folder",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "폴더, 서류철",
+    "importance": "기출빈출",
+    "example": "Store the signed contracts in the blue folder."
+  },
+  {
+    "no": 159,
+    "word": "archive",
+    "category": "인사/채용/사무",
+    "pos": "명사/동사",
+    "meaning": "기록 보관소 / 보관하다",
+    "importance": "고득점",
+    "example": "Old tax records are kept in the basement archive."
+  },
+  {
+    "no": 160,
+    "word": "stationery",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "문구류",
+    "importance": "기출빈출",
+    "example": "Order more stationery supplies from the vendor."
+  },
+  {
+    "no": 161,
+    "word": "photocopy",
+    "category": "인사/채용/사무",
+    "pos": "명사/동사",
+    "meaning": "복사본 / 복사하다",
+    "importance": "기출빈출",
+    "example": "Make ten photocopies of this handout."
+  },
+  {
+    "no": 162,
+    "word": "scanner",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "스캐너",
+    "importance": "기출빈출",
+    "example": "Use the scanner to digitize the receipts."
+  },
+  {
+    "no": 163,
+    "word": "printer",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "프린터",
+    "importance": "기출빈출",
+    "example": "The color printer on the third floor is jammed."
+  },
+  {
+    "no": 164,
+    "word": "cartridge",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "카트리지",
+    "importance": "기출빈출",
+    "example": "We need to replace the black toner cartridge."
+  },
+  {
+    "no": 165,
+    "word": "projector",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "프로젝터",
+    "importance": "기출빈출",
+    "example": "Test the projector before the clients arrive."
+  },
+  {
+    "no": 166,
+    "word": "headset",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "헤드셋",
+    "importance": "기출빈출",
+    "example": "Customer support agents use wireless headsets."
+  },
+  {
+    "no": 167,
+    "word": "workstation",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "업무용 자리, 워크스테이션",
+    "importance": "기출빈출",
+    "example": "Keep your workstation clean and organized."
+  },
+  {
+    "no": 168,
+    "word": "cubicle",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "칸막이 사무공간",
+    "importance": "기출빈출",
+    "example": "Her cubicle is located near the window."
+  },
+  {
+    "no": 169,
+    "word": "conference room",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "회의실",
+    "importance": "기출빈출",
+    "example": "Reserve Conference Room B for the presentation."
+  },
+  {
+    "no": 170,
+    "word": "reception",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "접수처, 환영회",
+    "importance": "기출빈출",
+    "example": "Visitors must sign in at the reception desk."
+  },
+  {
+    "no": 171,
+    "word": "lobby",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "로비",
+    "importance": "기출빈출",
+    "example": "Please wait in the lobby until I call you."
+  },
+  {
+    "no": 172,
+    "word": "directory",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "안내판, 전화번호부",
+    "importance": "기출빈출",
+    "example": "Look up her extension in the office directory."
+  },
+  {
+    "no": 173,
+    "word": "extension",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "내선 번호, 연장",
+    "importance": "기출빈출",
+    "example": "You can reach me at extension 402."
+  },
+  {
+    "no": 174,
+    "word": "voicemail",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "음성 사서함",
+    "importance": "기출빈출",
+    "example": "Leave a voicemail if I do not answer."
+  },
+  {
+    "no": 175,
+    "word": "switchboard",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "교환대",
+    "importance": "고득점",
+    "example": "The switchboard closes at 6 P.M. sharp."
+  },
+  {
+    "no": 176,
+    "word": "badge",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "출입증, 배지",
+    "importance": "기출빈출",
+    "example": "Wear your security badge at all times."
+  },
+  {
+    "no": 177,
+    "word": "access",
+    "category": "인사/채용/사무",
+    "pos": "명사/동사",
+    "meaning": "접근, 출입 / 접속하다",
+    "importance": "기출빈출",
+    "example": "Only authorized staff can access the server room."
+  },
+  {
+    "no": 178,
+    "word": "password",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "비밀번호",
+    "importance": "기출빈출",
+    "example": "Change your network password every 90 days."
+  },
+  {
+    "no": 179,
+    "word": "login",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "로그인",
+    "importance": "기출빈출",
+    "example": "Contact IT if you have trouble with your login."
+  },
+  {
+    "no": 180,
+    "word": "software",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "소프트웨어",
+    "importance": "기출빈출",
+    "example": "Install the latest software update tonight."
+  },
+  {
+    "no": 181,
+    "word": "hardware",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "하드웨어",
+    "importance": "기출빈출",
+    "example": "The IT team is upgrading our office hardware."
+  },
+  {
+    "no": 182,
+    "word": "database",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "데이터베이스",
+    "importance": "기출빈출",
+    "example": "Back up the customer database every evening."
+  },
+  {
+    "no": 183,
+    "word": "spreadsheet",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "스프레드시트",
+    "importance": "기출빈출",
+    "example": "Enter the monthly expenses into the spreadsheet."
+  },
+  {
+    "no": 184,
+    "word": "backup",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "백업",
+    "importance": "기출빈출",
+    "example": "Always keep a backup of important files."
+  },
+  {
+    "no": 185,
+    "word": "network",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "네트워크, 인맥",
+    "importance": "기출빈출",
+    "example": "The office Wi-Fi network is currently down."
+  },
+  {
+    "no": 186,
+    "word": "server",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "서버",
+    "importance": "기출빈출",
+    "example": "Scheduled server maintenance begins at midnight."
+  },
+  {
+    "no": 187,
+    "word": "outage",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "정전, 중단",
+    "importance": "기출빈출",
+    "example": "A power outage delayed our work this morning."
+  },
+  {
+    "no": 188,
+    "word": "glitch",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "결함, 오류",
+    "importance": "고득점",
+    "example": "A minor software glitch caused the error."
+  },
+  {
+    "no": 189,
+    "word": "troubleshoot",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "문제를 해결하다",
+    "importance": "기출빈출",
+    "example": "Tech support helped troubleshoot the connection."
+  },
+  {
+    "no": 190,
+    "word": "upgrade",
+    "category": "인사/채용/사무",
+    "pos": "동사/명사",
+    "meaning": "업그레이드하다 / 업그레이드",
+    "importance": "기출빈출",
+    "example": "We plan to upgrade all employee laptops."
+  },
+  {
+    "no": 191,
+    "word": "install",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "설치하다",
+    "importance": "기출빈출",
+    "example": "The technician will install the new router today."
+  },
+  {
+    "no": 192,
+    "word": "configure",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "설정하다, 구성하다",
+    "importance": "고득점",
+    "example": "Configure your email client using these settings."
+  },
+  {
+    "no": 193,
+    "word": "compatible",
+    "category": "인사/채용/사무",
+    "pos": "형용사",
+    "meaning": "호환되는",
+    "importance": "기출빈출",
+    "example": "This cable is compatible with both Mac and PC."
+  },
+  {
+    "no": 194,
+    "word": "manual",
+    "category": "인사/채용/사무",
+    "pos": "명사/형용사",
+    "meaning": "매뉴얼, 설명서 / 수동의",
+    "importance": "기출빈출",
+    "example": "Refer to the user manual for instructions."
+  },
+  {
+    "no": 195,
+    "word": "deadline",
+    "category": "인사/채용/사무",
+    "pos": "명사",
+    "meaning": "마감 기한",
+    "importance": "기출빈출",
+    "example": "Do not miss the Friday submission deadline."
+  },
+  {
+    "no": 196,
+    "word": "schedule",
+    "category": "인사/채용/사무",
+    "pos": "명사/동사",
+    "meaning": "일정 / 일정을 잡다",
+    "importance": "기출빈출",
+    "example": "Check your schedule for next Tuesday."
+  },
+  {
+    "no": 197,
+    "word": "postpone",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "연기하다, 미루다",
+    "importance": "기출빈출",
+    "example": "The meeting was postponed until next week."
+  },
+  {
+    "no": 198,
+    "word": "reschedule",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "일정을 변경하다",
+    "importance": "기출빈출",
+    "example": "I need to reschedule our lunch appointment."
+  },
+  {
+    "no": 199,
+    "word": "cancel",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "취소하다",
+    "importance": "기출빈출",
+    "example": "Please notify us if you must cancel your order."
+  },
+  {
+    "no": 200,
+    "word": "confirm",
+    "category": "인사/채용/사무",
+    "pos": "동사",
+    "meaning": "확인하다, 확정하다",
+    "importance": "기출빈출",
+    "example": "Call the hotel to confirm your reservation."
+  },
+  {
+    "no": 201,
+    "word": "budget",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "예산 / 예산을 짜다",
+    "importance": "기출빈출",
+    "example": "We must stay within the allocated budget."
+  },
+  {
+    "no": 202,
+    "word": "expense",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "비용, 경비",
+    "importance": "기출빈출",
+    "example": "Travel expenses will be reimbursed next month."
+  },
+  {
+    "no": 203,
+    "word": "reimburse",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "상환하다, 환급하다",
+    "importance": "기출빈출",
+    "example": "The company will reimburse your meal costs."
+  },
+  {
+    "no": 204,
+    "word": "invoice",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "송장, 청구서",
+    "importance": "기출빈출",
+    "example": "Please remit payment upon receipt of the invoice."
+  },
+  {
+    "no": 205,
+    "word": "receipt",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "영수증, 수령",
+    "importance": "기출빈출",
+    "example": "Save all receipts for your expense report."
+  },
+  {
+    "no": 206,
+    "word": "statement",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "명세서, 성명서",
+    "importance": "기출빈출",
+    "example": "Review your monthly bank statement carefully."
+  },
+  {
+    "no": 207,
+    "word": "balance",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "잔액, 균형",
+    "importance": "기출빈출",
+    "example": "Your remaining account balance is $500."
+  },
+  {
+    "no": 208,
+    "word": "transaction",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "거래, 매매",
+    "importance": "기출빈출",
+    "example": "Every online transaction is encrypted."
+  },
+  {
+    "no": 209,
+    "word": "payment",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "지불, 결제",
+    "importance": "기출빈출",
+    "example": "Payment is due within 30 days."
+  },
+  {
+    "no": 210,
+    "word": "installment",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "할부금, 분납",
+    "importance": "기출빈출",
+    "example": "You can pay in three monthly installments."
+  },
+  {
+    "no": 211,
+    "word": "deposit",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "보증금, 예금 / 입금하다",
+    "importance": "기출빈출",
+    "example": "A 20 percent deposit is required to book."
+  },
+  {
+    "no": 212,
+    "word": "withdrawal",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "인출, 철회",
+    "importance": "기출빈출",
+    "example": "There is a daily limit on ATM withdrawals."
+  },
+  {
+    "no": 213,
+    "word": "remit",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "송금하다, 지불하다",
+    "importance": "고득점",
+    "example": "Please remit the balance via wire transfer."
+  },
+  {
+    "no": 214,
+    "word": "refund",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "환불 / 환불하다",
+    "importance": "기출빈출",
+    "example": "Defective items qualify for a full refund."
+  },
+  {
+    "no": 215,
+    "word": "charge",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "요금 / 청구하다",
+    "importance": "기출빈출",
+    "example": "There is no extra charge for gift wrapping."
+  },
+  {
+    "no": 216,
+    "word": "fee",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "수수료, 요금",
+    "importance": "기출빈출",
+    "example": "A late fee will apply after the due date."
+  },
+  {
+    "no": 217,
+    "word": "fare",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "교통 요금, 운임",
+    "importance": "기출빈출",
+    "example": "Subway fares are scheduled to increase."
+  },
+  {
+    "no": 218,
+    "word": "quote",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "견적서 / 견적을 내다",
+    "importance": "기출빈출",
+    "example": "Request a price quote from three vendors."
+  },
+  {
+    "no": 219,
+    "word": "estimate",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "견적, 추정 / 추정하다",
+    "importance": "기출빈출",
+    "example": "The contractor gave us a repair estimate."
+  },
+  {
+    "no": 220,
+    "word": "audit",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "회계 감사 / 감사하다",
+    "importance": "기출빈출",
+    "example": "An external firm conducts our annual audit."
+  },
+  {
+    "no": 221,
+    "word": "accountant",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "회계사",
+    "importance": "기출빈출",
+    "example": "Our accountant prepared the tax documents."
+  },
+  {
+    "no": 222,
+    "word": "bookkeeping",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "부기, 회계 기장",
+    "importance": "고득점",
+    "example": "Accurate bookkeeping prevents tax errors."
+  },
+  {
+    "no": 223,
+    "word": "ledger",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "회계 장부, 원장",
+    "importance": "고득점",
+    "example": "Record all cash sales in the main ledger."
+  },
+  {
+    "no": 224,
+    "word": "asset",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "자산",
+    "importance": "기출빈출",
+    "example": "Real estate is one of the firm's largest assets."
+  },
+  {
+    "no": 225,
+    "word": "liability",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "부채, 책임",
+    "importance": "고득점",
+    "example": "The balance sheet lists both assets and liabilities."
+  },
+  {
+    "no": 226,
+    "word": "equity",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "자기자본, 지분",
+    "importance": "고득점",
+    "example": "He holds 10 percent equity in the company."
+  },
+  {
+    "no": 227,
+    "word": "capital",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "자본, 수도",
+    "importance": "기출빈출",
+    "example": "They raised venture capital to launch the app."
+  },
+  {
+    "no": 228,
+    "word": "investment",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "투자",
+    "importance": "기출빈출",
+    "example": "Investing in new machinery was a smart move."
+  },
+  {
+    "no": 229,
+    "word": "dividend",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "배당금",
+    "importance": "고득점",
+    "example": "Shareholders received a quarterly dividend."
+  },
+  {
+    "no": 230,
+    "word": "shareholder",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "주주",
+    "importance": "기출빈출",
+    "example": "The annual shareholder meeting is in March."
+  },
+  {
+    "no": 231,
+    "word": "stock",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "주식, 재고",
+    "importance": "기출빈출",
+    "example": "Tech stocks rallied after the earnings report."
+  },
+  {
+    "no": 232,
+    "word": "bond",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "채권",
+    "importance": "고득점",
+    "example": "Government bonds are considered low-risk."
+  },
+  {
+    "no": 233,
+    "word": "portfolio",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "포트폴리오",
+    "importance": "기출빈출",
+    "example": "Diversify your investment portfolio."
+  },
+  {
+    "no": 234,
+    "word": "yield",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "수익률, 산출량 / 내다",
+    "importance": "고득점",
+    "example": "The savings account offers a 4 percent yield."
+  },
+  {
+    "no": 235,
+    "word": "interest",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "이자, 관심",
+    "importance": "기출빈출",
+    "example": "The loan carries a fixed interest rate."
+  },
+  {
+    "no": 236,
+    "word": "loan",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "대출 / 빌려주다",
+    "importance": "기출빈출",
+    "example": "They secured a small business loan."
+  },
+  {
+    "no": 237,
+    "word": "mortgage",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "주택 담보 대출",
+    "importance": "고득점",
+    "example": "Lower rates made mortgages more affordable."
+  },
+  {
+    "no": 238,
+    "word": "debt",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "부채, 빚",
+    "importance": "기출빈출",
+    "example": "The company paid off its long-term debt."
+  },
+  {
+    "no": 239,
+    "word": "bankruptcy",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "파산",
+    "importance": "고득점",
+    "example": "The retailer filed for bankruptcy protection."
+  },
+  {
+    "no": 240,
+    "word": "inflation",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "인플레이션, 물가 상승",
+    "importance": "기출빈출",
+    "example": "Inflation has raised the cost of raw materials."
+  },
+  {
+    "no": 241,
+    "word": "recession",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "경기 침체",
+    "importance": "고득점",
+    "example": "Consumer spending slows during a recession."
+  },
+  {
+    "no": 242,
+    "word": "currency",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "통화, 화폐",
+    "importance": "기출빈출",
+    "example": "Exchange your currency before traveling."
+  },
+  {
+    "no": 243,
+    "word": "exchange rate",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "환율",
+    "importance": "기출빈출",
+    "example": "Check the current exchange rate for USD to KRW."
+  },
+  {
+    "no": 244,
+    "word": "tariff",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "관세",
+    "importance": "고득점",
+    "example": "New import tariffs affect steel prices."
+  },
+  {
+    "no": 245,
+    "word": "tax",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "세금",
+    "importance": "기출빈출",
+    "example": "Sales tax is not included in the listed price."
+  },
+  {
+    "no": 246,
+    "word": "deduction",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "공제, 차감",
+    "importance": "기출빈출",
+    "example": "Keep receipts to claim tax deductions."
+  },
+  {
+    "no": 247,
+    "word": "exemption",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "면제",
+    "importance": "고득점",
+    "example": "Apply for a tax exemption before the deadline."
+  },
+  {
+    "no": 248,
+    "word": "subsidy",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "보조금, 지원금",
+    "importance": "고득점",
+    "example": "The government offers subsidies for green energy."
+  },
+  {
+    "no": 249,
+    "word": "grant",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "보조금 / 승인하다",
+    "importance": "기출빈출",
+    "example": "The university received a research grant."
+  },
+  {
+    "no": 250,
+    "word": "funding",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "자금 지원",
+    "importance": "기출빈출",
+    "example": "The startup secured additional funding."
+  },
+  {
+    "no": 251,
+    "word": "fiscal",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "회계의, 재정의",
+    "importance": "기출빈출",
+    "example": "The fiscal year ends on March 31."
+  },
+  {
+    "no": 252,
+    "word": "financial",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "재무의, 금융의",
+    "importance": "기출빈출",
+    "example": "Consult a financial advisor before investing."
+  },
+  {
+    "no": 253,
+    "word": "monetary",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "통화의, 금전적인",
+    "importance": "고득점",
+    "example": "Monetary policy is set by the central bank."
+  },
+  {
+    "no": 254,
+    "word": "economic",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "경제의",
+    "importance": "기출빈출",
+    "example": "Economic growth is projected at 2.5 percent."
+  },
+  {
+    "no": 255,
+    "word": "economical",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "경제적인, 절약되는",
+    "importance": "기출빈출",
+    "example": "Hybrid cars are very economical on fuel."
+  },
+  {
+    "no": 256,
+    "word": "affordable",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "가격이 알맞은",
+    "importance": "기출빈출",
+    "example": "They sell affordable office furniture."
+  },
+  {
+    "no": 257,
+    "word": "cost-effective",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "비용 효율적인",
+    "importance": "기출빈출",
+    "example": "Email marketing is a cost-effective channel."
+  },
+  {
+    "no": 258,
+    "word": "profitable",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "수익성 있는",
+    "importance": "기출빈출",
+    "example": "The new product line became profitable quickly."
+  },
+  {
+    "no": 259,
+    "word": "overpriced",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "너무 비싼",
+    "importance": "기출빈출",
+    "example": "Some customers felt the device was overpriced."
+  },
+  {
+    "no": 260,
+    "word": "discount",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "할인 / 할인하다",
+    "importance": "기출빈출",
+    "example": "Members receive a 10 percent discount."
+  },
+  {
+    "no": 261,
+    "word": "rebate",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "환급금, 리베이트",
+    "importance": "기출빈출",
+    "example": "Submit the form to get a $50 mail-in rebate."
+  },
+  {
+    "no": 262,
+    "word": "coupon",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "쿠폰",
+    "importance": "기출빈출",
+    "example": "Present this coupon at the checkout counter."
+  },
+  {
+    "no": 263,
+    "word": "voucher",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "상품권, 바우처",
+    "importance": "기출빈출",
+    "example": "Use your travel voucher before December."
+  },
+  {
+    "no": 264,
+    "word": "clearance",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "재고 정리, 승인",
+    "importance": "기출빈출",
+    "example": "Everything in the clearance aisle is half off."
+  },
+  {
+    "no": 265,
+    "word": "margin",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "마진, 이윤",
+    "importance": "기출빈출",
+    "example": "Profit margins improved after cutting waste."
+  },
+  {
+    "no": 266,
+    "word": "overhead",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "간접비, 고정비",
+    "importance": "고득점",
+    "example": "Remote work helped reduce office overhead."
+  },
+  {
+    "no": 267,
+    "word": "forecast",
+    "category": "재무/회계/금융",
+    "pos": "명사/동사",
+    "meaning": "예측, 전망 / 예측하다",
+    "importance": "기출빈출",
+    "example": "The sales forecast looks promising for Q4."
+  },
+  {
+    "no": 268,
+    "word": "projection",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "예상, 추정치",
+    "importance": "기출빈출",
+    "example": "Revenue projections were revised upward."
+  },
+  {
+    "no": 269,
+    "word": "fluctuate",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "변동하다",
+    "importance": "기출빈출",
+    "example": "Oil prices tend to fluctuate rapidly."
+  },
+  {
+    "no": 270,
+    "word": "surge",
+    "category": "재무/회계/금융",
+    "pos": "동사/명사",
+    "meaning": "급증하다 / 급증",
+    "importance": "고득점",
+    "example": "Demand surged ahead of the holiday season."
+  },
+  {
+    "no": 271,
+    "word": "plummet",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "급락하다",
+    "importance": "고득점",
+    "example": "Shares plummeted following the missed target."
+  },
+  {
+    "no": 272,
+    "word": "stabilize",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "안정시키다",
+    "importance": "기출빈출",
+    "example": "Prices are expected to stabilize next quarter."
+  },
+  {
+    "no": 273,
+    "word": "surpass",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "능가하다, 초과하다",
+    "importance": "기출빈출",
+    "example": "Profits surpassed analyst expectations."
+  },
+  {
+    "no": 274,
+    "word": "exceed",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "초과하다, 넘다",
+    "importance": "기출빈출",
+    "example": "Expenses must not exceed $2,000."
+  },
+  {
+    "no": 275,
+    "word": "incur",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "초래하다, (비용을) 발생시키다",
+    "importance": "고득점",
+    "example": "Late payments will incur a 5% penalty."
+  },
+  {
+    "no": 276,
+    "word": "offset",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "상쇄하다",
+    "importance": "고득점",
+    "example": "Higher volume offset the lower unit price."
+  },
+  {
+    "no": 277,
+    "word": "accrue",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "발생하다, 누적되다",
+    "importance": "고득점",
+    "example": "Interest begins to accrue after 30 days."
+  },
+  {
+    "no": 278,
+    "word": "consolidate",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "통합하다, 합치다",
+    "importance": "고득점",
+    "example": "We consolidated our debts into one loan."
+  },
+  {
+    "no": 279,
+    "word": "liquidate",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "청산하다, 현금화하다",
+    "importance": "고득점",
+    "example": "The firm had to liquidate excess inventory."
+  },
+  {
+    "no": 280,
+    "word": "reconcile",
+    "category": "재무/회계/금융",
+    "pos": "동사",
+    "meaning": "대조하다, 조정하다",
+    "importance": "고득점",
+    "example": "Reconcile the bank statement with the ledger."
+  },
+  {
+    "no": 281,
+    "word": "discrepancy",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "불일치, 차이",
+    "importance": "고득점",
+    "example": "There is a discrepancy in the invoice total."
+  },
+  {
+    "no": 282,
+    "word": "shortage",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "부족, 결핍",
+    "importance": "기출빈출",
+    "example": "A chip shortage slowed production."
+  },
+  {
+    "no": 283,
+    "word": "surplus",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "흑자, 잉여",
+    "importance": "고득점",
+    "example": "The budget ended with a small surplus."
+  },
+  {
+    "no": 284,
+    "word": "account",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "계좌, 계정, 거래처",
+    "importance": "기출빈출",
+    "example": "Open a business checking account online."
+  },
+  {
+    "no": 285,
+    "word": "billing",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "청구, 대금 청구",
+    "importance": "기출빈출",
+    "example": "Contact billing regarding the duplicate charge."
+  },
+  {
+    "no": 286,
+    "word": "credit",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "신용, 외상, 학점",
+    "importance": "기출빈출",
+    "example": "We offer 30-day credit terms to clients."
+  },
+  {
+    "no": 287,
+    "word": "debit",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "직불, 차변",
+    "importance": "기출빈출",
+    "example": "You can pay with a debit or credit card."
+  },
+  {
+    "no": 288,
+    "word": "cheque",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "수표",
+    "importance": "기출빈출",
+    "example": "Make the cheque payable to Acme Corp."
+  },
+  {
+    "no": 289,
+    "word": "wire transfer",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "계좌 이체, 전신환",
+    "importance": "기출빈출",
+    "example": "International payments require a wire transfer."
+  },
+  {
+    "no": 290,
+    "word": "commission",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "수수료, 위원회",
+    "importance": "기출빈출",
+    "example": "Sales reps earn a 5% commission on deals."
+  },
+  {
+    "no": 291,
+    "word": "penalty",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "벌금, 위약금",
+    "importance": "기출빈출",
+    "example": "Early termination incurs a penalty fee."
+  },
+  {
+    "no": 292,
+    "word": "collateral",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "담보",
+    "importance": "고득점",
+    "example": "Equipment was used as collateral for the loan."
+  },
+  {
+    "no": 293,
+    "word": "appraisal",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "감정 평가",
+    "importance": "고득점",
+    "example": "The bank ordered an appraisal of the property."
+  },
+  {
+    "no": 294,
+    "word": "valuation",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "가치 평가",
+    "importance": "고득점",
+    "example": "The startup reached a $1 billion valuation."
+  },
+  {
+    "no": 295,
+    "word": "gross",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "총-, 총계의",
+    "importance": "기출빈출",
+    "example": "Gross revenue reached $10 million."
+  },
+  {
+    "no": 296,
+    "word": "net",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "순-, 순수한",
+    "importance": "기출빈출",
+    "example": "Net income rose 8 percent year-over-year."
+  },
+  {
+    "no": 297,
+    "word": "nominal",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "명목상의, 아주 적은",
+    "importance": "고득점",
+    "example": "A nominal fee applies for replacement cards."
+  },
+  {
+    "no": 298,
+    "word": "lucrative",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "수익성이 높은",
+    "importance": "고득점",
+    "example": "They entered a lucrative distribution deal."
+  },
+  {
+    "no": 299,
+    "word": "insolvent",
+    "category": "재무/회계/금융",
+    "pos": "형용사",
+    "meaning": "파산한, 지불 불능의",
+    "importance": "고득점",
+    "example": "The supplier became insolvent last month."
+  },
+  {
+    "no": 300,
+    "word": "auditor",
+    "category": "재무/회계/금융",
+    "pos": "명사",
+    "meaning": "회계 감사관",
+    "importance": "고득점",
+    "example": "The auditor requested copies of all contracts."
+  },
+  {
+    "no": 301,
+    "word": "campaign",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "캠페인, 운동",
+    "importance": "기출빈출",
+    "example": "Our social media campaign went viral."
+  },
+  {
+    "no": 302,
+    "word": "advertisement",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "광고",
+    "importance": "기출빈출",
+    "example": "Place an advertisement in the local paper."
+  },
+  {
+    "no": 303,
+    "word": "commercial",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/형용사",
+    "meaning": "방송 광고 / 상업적인",
+    "importance": "기출빈출",
+    "example": "The TV commercial aired during the game."
+  },
+  {
+    "no": 304,
+    "word": "brochure",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "안내 책자, 브로슈어",
+    "importance": "기출빈출",
+    "example": "Pick up a travel brochure at the desk."
+  },
+  {
+    "no": 305,
+    "word": "pamphlet",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "소책자, 팸플릿",
+    "importance": "기출빈출",
+    "example": "The pamphlet explains our warranty terms."
+  },
+  {
+    "no": 306,
+    "word": "catalog",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "카탈로그, 목록",
+    "importance": "기출빈출",
+    "example": "Browse our autumn product catalog online."
+  },
+  {
+    "no": 307,
+    "word": "flyer",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "전단지",
+    "importance": "기출빈출",
+    "example": "We distributed flyers near the subway station."
+  },
+  {
+    "no": 308,
+    "word": "launch",
+    "category": "마케팅/영업/CS",
+    "pos": "동사/명사",
+    "meaning": "출시하다 / 출시",
+    "importance": "기출빈출",
+    "example": "We will launch the new app in June."
+  },
+  {
+    "no": 309,
+    "word": "promote",
+    "category": "마케팅/영업/CS",
+    "pos": "동사",
+    "meaning": "홍보하다, 승진시키다",
+    "importance": "기출빈출",
+    "example": "Use influencers to promote the brand."
+  },
+  {
+    "no": 310,
+    "word": "publicize",
+    "category": "마케팅/영업/CS",
+    "pos": "동사",
+    "meaning": "알리다, 홍보하다",
+    "importance": "기출빈출",
+    "example": "We need to publicize the grand opening."
+  },
+  {
+    "no": 311,
+    "word": "endorse",
+    "category": "마케팅/영업/CS",
+    "pos": "동사",
+    "meaning": "보증하다, 홍보하다",
+    "importance": "고득점",
+    "example": "A famous athlete endorsed the running shoes."
+  },
+  {
+    "no": 312,
+    "word": "sponsor",
+    "category": "마케팅/영업/CS",
+    "pos": "동사/명사",
+    "meaning": "후원하다 / 후원사",
+    "importance": "기출빈출",
+    "example": "Our company will sponsor the charity run."
+  },
+  {
+    "no": 313,
+    "word": "target",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/동사",
+    "meaning": "목표, 대상 / 겨냥하다",
+    "importance": "기출빈출",
+    "example": "Our target audience is young professionals."
+  },
+  {
+    "no": 314,
+    "word": "audience",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "청중, 독자, 고객층",
+    "importance": "기출빈출",
+    "example": "The webinar reached a global audience."
+  },
+  {
+    "no": 315,
+    "word": "demographic",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "인구통계학적 집단",
+    "importance": "고득점",
+    "example": "We are expanding into a younger demographic."
+  },
+  {
+    "no": 316,
+    "word": "segment",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "부문, 층",
+    "importance": "고득점",
+    "example": "Luxury goods are our fastest-growing segment."
+  },
+  {
+    "no": 317,
+    "word": "survey",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/동사",
+    "meaning": "설문조사 / 조사하다",
+    "importance": "기출빈출",
+    "example": "Complete our short customer satisfaction survey."
+  },
+  {
+    "no": 318,
+    "word": "questionnaire",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "설문지",
+    "importance": "기출빈출",
+    "example": "Return the filled questionnaire by Friday."
+  },
+  {
+    "no": 319,
+    "word": "feedback",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "피드백, 의견",
+    "importance": "기출빈출",
+    "example": "We appreciate your honest feedback."
+  },
+  {
+    "no": 320,
+    "word": "review",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/동사",
+    "meaning": "후기, 검토 / 검토하다",
+    "importance": "기출빈출",
+    "example": "The product received rave reviews online."
+  },
+  {
+    "no": 321,
+    "word": "testimonial",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "추천글, 사용 후기",
+    "importance": "고득점",
+    "example": "Read customer testimonials on our homepage."
+  },
+  {
+    "no": 322,
+    "word": "satisfaction",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "만족, 만족도",
+    "importance": "기출빈출",
+    "example": "Customer satisfaction is our top priority."
+  },
+  {
+    "no": 323,
+    "word": "loyalty",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "충성도",
+    "importance": "기출빈출",
+    "example": "The points program builds brand loyalty."
+  },
+  {
+    "no": 324,
+    "word": "retention",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "유지, 보유",
+    "importance": "고득점",
+    "example": "Customer retention improved by 12 percent."
+  },
+  {
+    "no": 325,
+    "word": "awareness",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "인지도, 인식",
+    "importance": "기출빈출",
+    "example": "Ads helped raise brand awareness quickly."
+  },
+  {
+    "no": 326,
+    "word": "reputation",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "명성, 평판",
+    "importance": "기출빈출",
+    "example": "The hotel has a reputation for great service."
+  },
+  {
+    "no": 327,
+    "word": "competitor",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "경쟁사",
+    "importance": "기출빈출",
+    "example": "Monitor the pricing strategies of competitors."
+  },
+  {
+    "no": 328,
+    "word": "rival",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "경쟁자, 라이벌",
+    "importance": "기출빈출",
+    "example": "Our main rival released a similar phone."
+  },
+  {
+    "no": 329,
+    "word": "market share",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "시장 점유율",
+    "importance": "기출빈출",
+    "example": "Our market share grew to 22 percent."
+  },
+  {
+    "no": 330,
+    "word": "trend",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "추세, 유행",
+    "importance": "기출빈출",
+    "example": "Eco-friendly packaging is a growing trend."
+  },
+  {
+    "no": 331,
+    "word": "demand",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/동사",
+    "meaning": "수요 / 요구하다",
+    "importance": "기출빈출",
+    "example": "Demand for electric vehicles is rising."
+  },
+  {
+    "no": 332,
+    "word": "supply",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/동사",
+    "meaning": "공급 / 공급하다",
+    "importance": "기출빈출",
+    "example": "Supply could not keep up with orders."
+  },
+  {
+    "no": 333,
+    "word": "inventory",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "재고",
+    "importance": "기출빈출",
+    "example": "We conduct a physical inventory check monthly."
+  },
+  {
+    "no": 334,
+    "word": "stock",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "재고",
+    "importance": "기출빈출",
+    "example": "That item is currently out of stock."
+  },
+  {
+    "no": 335,
+    "word": "merchandise",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "상품, 물품",
+    "importance": "기출빈출",
+    "example": "All seasonal merchandise is now 30% off."
+  },
+  {
+    "no": 336,
+    "word": "commodity",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "상품, 원자재",
+    "importance": "고득점",
+    "example": "Coffee is a globally traded commodity."
+  },
+  {
+    "no": 337,
+    "word": "retailer",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "소매업체",
+    "importance": "기출빈출",
+    "example": "Major retailers stocked the new book."
+  },
+  {
+    "no": 338,
+    "word": "wholesaler",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "도매업체",
+    "importance": "기출빈출",
+    "example": "We purchase raw fabric from a wholesaler."
+  },
+  {
+    "no": 339,
+    "word": "vendor",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "판매업체, 공급업체",
+    "importance": "기출빈출",
+    "example": "Check the list of approved vendors."
+  },
+  {
+    "no": 340,
+    "word": "distributor",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "유통업체, 배급사",
+    "importance": "기출빈출",
+    "example": "They act as our exclusive distributor in Europe."
+  },
+  {
+    "no": 341,
+    "word": "consumer",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "소비자",
+    "importance": "기출빈출",
+    "example": "Consumers prefer simple checkout options."
+  },
+  {
+    "no": 342,
+    "word": "client",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "고객, 의뢰인",
+    "importance": "기출빈출",
+    "example": "We are meeting a major client for lunch."
+  },
+  {
+    "no": 343,
+    "word": "patron",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "단골손님, 후원자",
+    "importance": "고득점",
+    "example": "Regular patrons receive a free drink."
+  },
+  {
+    "no": 344,
+    "word": "inquiry",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "문의",
+    "importance": "기출빈출",
+    "example": "We respond to every inquiry within 24 hours."
+  },
+  {
+    "no": 345,
+    "word": "complaint",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "불만, 항의",
+    "importance": "기출빈출",
+    "example": "Handle customer complaints professionally."
+  },
+  {
+    "no": 346,
+    "word": "resolve",
+    "category": "마케팅/영업/CS",
+    "pos": "동사",
+    "meaning": "해결하다",
+    "importance": "기출빈출",
+    "example": "Our agent resolved the billing issue quickly."
+  },
+  {
+    "no": 347,
+    "word": "apologize",
+    "category": "마케팅/영업/CS",
+    "pos": "동사",
+    "meaning": "사과하다",
+    "importance": "기출빈출",
+    "example": "We apologize for any inconvenience caused."
+  },
+  {
+    "no": 348,
+    "word": "inconvenience",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "불편",
+    "importance": "기출빈출",
+    "example": "Sorry for the inconvenience during repairs."
+  },
+  {
+    "no": 349,
+    "word": "assist",
+    "category": "마케팅/영업/CS",
+    "pos": "동사",
+    "meaning": "돕다, 지원하다",
+    "importance": "기출빈출",
+    "example": "Let me know if I can assist you further."
+  },
+  {
+    "no": 350,
+    "word": "support",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/동사",
+    "meaning": "지원 / 지원하다",
+    "importance": "기출빈출",
+    "example": "Call technical support for setup help."
+  },
+  {
+    "no": 351,
+    "word": "warranty",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "보증서, 품질 보증",
+    "importance": "기출빈출",
+    "example": "The laptop includes a two-year warranty."
+  },
+  {
+    "no": 352,
+    "word": "guarantee",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/동사",
+    "meaning": "보장 / 보장하다",
+    "importance": "기출빈출",
+    "example": "We guarantee delivery within three business days."
+  },
+  {
+    "no": 353,
+    "word": "exchange",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/동사",
+    "meaning": "교환 / 교환하다",
+    "importance": "기출빈출",
+    "example": "You may exchange the shirt for a larger size."
+  },
+  {
+    "no": 354,
+    "word": "return",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/동사",
+    "meaning": "반품 / 반품하다",
+    "importance": "기출빈출",
+    "example": "Returns are accepted within 30 days."
+  },
+  {
+    "no": 355,
+    "word": "defective",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "결함이 있는",
+    "importance": "기출빈출",
+    "example": "Return any defective items for a replacement."
+  },
+  {
+    "no": 356,
+    "word": "damaged",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "손상된",
+    "importance": "기출빈출",
+    "example": "The package arrived slightly damaged."
+  },
+  {
+    "no": 357,
+    "word": "malfunction",
+    "category": "마케팅/영업/CS",
+    "pos": "명사/동사",
+    "meaning": "오작동 / 오작동하다",
+    "importance": "기출빈출",
+    "example": "Report any equipment malfunction immediately."
+  },
+  {
+    "no": 358,
+    "word": "replacement",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "교체품, 후임자",
+    "importance": "기출빈출",
+    "example": "We will send a free replacement tomorrow."
+  },
+  {
+    "no": 359,
+    "word": "subscription",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "구독",
+    "importance": "기출빈출",
+    "example": "Cancel your subscription at any time."
+  },
+  {
+    "no": 360,
+    "word": "membership",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "회원 자격",
+    "importance": "기출빈출",
+    "example": "Annual membership costs $60."
+  },
+  {
+    "no": 361,
+    "word": "exclusive",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "독점적인, 전용의",
+    "importance": "기출빈출",
+    "example": "Members enjoy exclusive access to sales."
+  },
+  {
+    "no": 362,
+    "word": "complimentary",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "무료의",
+    "importance": "기출빈출",
+    "example": "Guests receive a complimentary breakfast."
+  },
+  {
+    "no": 363,
+    "word": "sample",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "샘플, 견본",
+    "importance": "기출빈출",
+    "example": "Try a free sample at our booth."
+  },
+  {
+    "no": 364,
+    "word": "demonstration",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "시연, 설명",
+    "importance": "기출빈출",
+    "example": "Watch a live product demonstration at noon."
+  },
+  {
+    "no": 365,
+    "word": "exhibition",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "전시회",
+    "importance": "기출빈출",
+    "example": "Our booth is in Hall A at the exhibition."
+  },
+  {
+    "no": 366,
+    "word": "trade show",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "무역 박람회",
+    "importance": "기출빈출",
+    "example": "Meet us at the upcoming electronics trade show."
+  },
+  {
+    "no": 367,
+    "word": "booth",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "부스",
+    "importance": "기출빈출",
+    "example": "Stop by Booth 14 for a brochure."
+  },
+  {
+    "no": 368,
+    "word": "convention",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "컨벤션, 총회",
+    "importance": "기출빈출",
+    "example": "The convention center is downtown."
+  },
+  {
+    "no": 369,
+    "word": "venue",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "행사장, 장소",
+    "importance": "기출빈출",
+    "example": "We booked a larger venue for the event."
+  },
+  {
+    "no": 370,
+    "word": "attendance",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "참석자 수",
+    "importance": "기출빈출",
+    "example": "Attendance exceeded 500 people this year."
+  },
+  {
+    "no": 371,
+    "word": "register",
+    "category": "마케팅/영업/CS",
+    "pos": "동사",
+    "meaning": "등록하다",
+    "importance": "기출빈출",
+    "example": "Register online before May 10."
+  },
+  {
+    "no": 372,
+    "word": "rsvp",
+    "category": "마케팅/영업/CS",
+    "pos": "동사",
+    "meaning": "회신하다",
+    "importance": "기출빈출",
+    "example": "Please RSVP by Friday afternoon."
+  },
+  {
+    "no": 373,
+    "word": "invitation",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "초대장",
+    "importance": "기출빈출",
+    "example": "Formal invitations will be mailed next week."
+  },
+  {
+    "no": 374,
+    "word": "hospitality",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "환대, 접대",
+    "importance": "기출빈출",
+    "example": "Thank you for your warm hospitality."
+  },
+  {
+    "no": 375,
+    "word": "refreshment",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "다과, 음료",
+    "importance": "기출빈출",
+    "example": "Light refreshments will be served."
+  },
+  {
+    "no": 376,
+    "word": "catering",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "케이터링, 출장 연회",
+    "importance": "기출빈출",
+    "example": "We hired a local catering company."
+  },
+  {
+    "no": 377,
+    "word": "banquet",
+    "category": "마케팅/영업/CS",
+    "pos": "명사",
+    "meaning": "연회, 만찬",
+    "importance": "기출빈출",
+    "example": "The awards banquet starts at 7 P.M."
+  },
+  {
+    "no": 378,
+    "word": "accommodate",
+    "category": "마케팅/영업/CS",
+    "pos": "동사",
+    "meaning": "수용하다, 편의를 도모하다",
+    "importance": "기출빈출",
+    "example": "The hall can accommodate 300 guests."
+  },
+  {
+    "no": 379,
+    "word": "spacious",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "넓은, 여유로운",
+    "importance": "기출빈출",
+    "example": "The hotel offers spacious meeting rooms."
+  },
+  {
+    "no": 380,
+    "word": "convenient",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "편리한",
+    "importance": "기출빈출",
+    "example": "The store is in a convenient location."
+  },
+  {
+    "no": 381,
+    "word": "accessible",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "접근 가능한",
+    "importance": "기출빈출",
+    "example": "The building is wheelchair accessible."
+  },
+  {
+    "no": 382,
+    "word": "prompt",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사/동사",
+    "meaning": "신속한 / 촉구하다",
+    "importance": "기출빈출",
+    "example": "Thank you for your prompt reply."
+  },
+  {
+    "no": 383,
+    "word": "courteous",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "정중한, 친절한",
+    "importance": "기출빈출",
+    "example": "Our staff is always courteous and helpful."
+  },
+  {
+    "no": 384,
+    "word": "attentive",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "세심한, 주의를 기울이는",
+    "importance": "기출빈출",
+    "example": "The waiter was very attentive to our table."
+  },
+  {
+    "no": 385,
+    "word": "appealing",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "매력적인",
+    "importance": "기출빈출",
+    "example": "The packaging looks very appealing."
+  },
+  {
+    "no": 386,
+    "word": "innovative",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "혁신적인",
+    "importance": "기출빈출",
+    "example": "Customers love our innovative features."
+  },
+  {
+    "no": 387,
+    "word": "durable",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "내구성이 좋은",
+    "importance": "기출빈출",
+    "example": "These bags are lightweight yet durable."
+  },
+  {
+    "no": 388,
+    "word": "portable",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "휴대용의",
+    "importance": "기출빈출",
+    "example": "Bring a portable charger for your phone."
+  },
+  {
+    "no": 389,
+    "word": "lightweight",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "가벼운",
+    "importance": "기출빈출",
+    "example": "The jacket is waterproof and lightweight."
+  },
+  {
+    "no": 390,
+    "word": "waterproof",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "방수의",
+    "importance": "기출빈출",
+    "example": "Keep your documents in a waterproof pouch."
+  },
+  {
+    "no": 391,
+    "word": "eco-friendly",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "친환경적인",
+    "importance": "기출빈출",
+    "example": "We switched to eco-friendly paper cups."
+  },
+  {
+    "no": 392,
+    "word": "disposable",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "일회용의",
+    "importance": "기출빈출",
+    "example": "Avoid using disposable plastic utensils."
+  },
+  {
+    "no": 393,
+    "word": "customized",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "맞춤형의",
+    "importance": "기출빈출",
+    "example": "We offer customized gift boxes."
+  },
+  {
+    "no": 394,
+    "word": "tailored",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "맞춤형으로 제작된",
+    "importance": "기출빈출",
+    "example": "Services are tailored to your business needs."
+  },
+  {
+    "no": 395,
+    "word": "versatile",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "다용도의",
+    "importance": "고득점",
+    "example": "This blender is a versatile kitchen tool."
+  },
+  {
+    "no": 396,
+    "word": "premium",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "고급의, 프리미엄의",
+    "importance": "기출빈출",
+    "example": "We use only premium ingredients."
+  },
+  {
+    "no": 397,
+    "word": "authentic",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "진품의, 정통의",
+    "importance": "기출빈출",
+    "example": "Enjoy authentic Italian pasta here."
+  },
+  {
+    "no": 398,
+    "word": "genuine",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "진짜의, 진심 어린",
+    "importance": "기출빈출",
+    "example": "Buy only genuine replacement parts."
+  },
+  {
+    "no": 399,
+    "word": "distinctive",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "독특한, 구별되는",
+    "importance": "고득점",
+    "example": "The logo has a distinctive blue color."
+  },
+  {
+    "no": 400,
+    "word": "prominent",
+    "category": "마케팅/영업/CS",
+    "pos": "형용사",
+    "meaning": "두드러진, 유명한",
+    "importance": "고득점",
+    "example": "A prominent chef opened the restaurant."
+  },
+  {
+    "no": 401,
+    "word": "shipment",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "배송, 선적물",
+    "importance": "기출빈출",
+    "example": "Your shipment left our warehouse today."
+  },
+  {
+    "no": 402,
+    "word": "dispatch",
+    "category": "물류/제조/여행",
+    "pos": "동사/명사",
+    "meaning": "발송하다 / 발송",
+    "importance": "고득점",
+    "example": "Orders placed before noon are dispatched today."
+  },
+  {
+    "no": 403,
+    "word": "deliver",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "배달하다, 배송하다",
+    "importance": "기출빈출",
+    "example": "The courier will deliver the parcel by 5 P.M."
+  },
+  {
+    "no": 404,
+    "word": "freight",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "화물, 운송",
+    "importance": "기출빈출",
+    "example": "Freight charges depend on weight."
+  },
+  {
+    "no": 405,
+    "word": "cargo",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "화물",
+    "importance": "기출빈출",
+    "example": "The cargo ship arrived at the port."
+  },
+  {
+    "no": 406,
+    "word": "courier",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "택배 기사, 특송 업체",
+    "importance": "기출빈출",
+    "example": "Send the urgent contract by courier."
+  },
+  {
+    "no": 407,
+    "word": "parcel",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "소포, 꾸러미",
+    "importance": "기출빈출",
+    "example": "Sign the screen to receive your parcel."
+  },
+  {
+    "no": 408,
+    "word": "package",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "포장, 소포",
+    "importance": "기출빈출",
+    "example": "Handle the fragile package with care."
+  },
+  {
+    "no": 409,
+    "word": "fragile",
+    "category": "물류/제조/여행",
+    "pos": "형용사",
+    "meaning": "깨지기 쉬운",
+    "importance": "기출빈출",
+    "example": "Mark the box as fragile."
+  },
+  {
+    "no": 410,
+    "word": "perishable",
+    "category": "물류/제조/여행",
+    "pos": "형용사",
+    "meaning": "상하기 쉬운",
+    "importance": "고득점",
+    "example": "Keep perishable food refrigerated."
+  },
+  {
+    "no": 411,
+    "word": "warehouse",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "창고, 물류센터",
+    "importance": "기출빈출",
+    "example": "The goods are stored in our Seoul warehouse."
+  },
+  {
+    "no": 412,
+    "word": "storage",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "보관, 저장",
+    "importance": "기출빈출",
+    "example": "Rent a storage unit for excess files."
+  },
+  {
+    "no": 413,
+    "word": "customs",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "세관",
+    "importance": "기출빈출",
+    "example": "The shipment was delayed at customs."
+  },
+  {
+    "no": 414,
+    "word": "clearance",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "통관, 승인",
+    "importance": "기출빈출",
+    "example": "Customs clearance takes 1 to 2 days."
+  },
+  {
+    "no": 415,
+    "word": "export",
+    "category": "물류/제조/여행",
+    "pos": "동사/명사",
+    "meaning": "수출하다 / 수출",
+    "importance": "기출빈출",
+    "example": "We export electronics to 30 countries."
+  },
+  {
+    "no": 416,
+    "word": "import",
+    "category": "물류/제조/여행",
+    "pos": "동사/명사",
+    "meaning": "수입하다 / 수입",
+    "importance": "기출빈출",
+    "example": "Import duties apply to luxury watches."
+  },
+  {
+    "no": 417,
+    "word": "logistics",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "물류",
+    "importance": "기출빈출",
+    "example": "Good logistics reduce delivery times."
+  },
+  {
+    "no": 418,
+    "word": "tracking",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "추적, 배송조회",
+    "importance": "기출빈출",
+    "example": "Use your tracking number online."
+  },
+  {
+    "no": 419,
+    "word": "destination",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "목적지",
+    "importance": "기출빈출",
+    "example": "Confirm the final delivery destination."
+  },
+  {
+    "no": 420,
+    "word": "origin",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "출발지, 원산지",
+    "importance": "기출빈출",
+    "example": "State the country of origin on the label."
+  },
+  {
+    "no": 421,
+    "word": "route",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "경로, 노선",
+    "importance": "기출빈출",
+    "example": "Drivers take the fastest route to the airport."
+  },
+  {
+    "no": 422,
+    "word": "transit",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "운송, 환승",
+    "importance": "기출빈출",
+    "example": "The item was lost in transit."
+  },
+  {
+    "no": 423,
+    "word": "manufacture",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "제조하다",
+    "importance": "기출빈출",
+    "example": "We manufacture automotive parts in Cheonan."
+  },
+  {
+    "no": 424,
+    "word": "assemble",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "조립하다",
+    "importance": "기출빈출",
+    "example": "Workers assemble the frames on Line 2."
+  },
+  {
+    "no": 425,
+    "word": "inspect",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "검사하다, 점검하다",
+    "importance": "기출빈출",
+    "example": "Inspect each batch before packing."
+  },
+  {
+    "no": 426,
+    "word": "inspection",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "검사, 점검",
+    "importance": "기출빈출",
+    "example": "Pass the final safety inspection."
+  },
+  {
+    "no": 427,
+    "word": "defect",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "결함, 불량",
+    "importance": "기출빈출",
+    "example": "Zero defects is our quality goal."
+  },
+  {
+    "no": 428,
+    "word": "tolerance",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "허용 오차",
+    "importance": "고득점",
+    "example": "The print registration stays within tolerance."
+  },
+  {
+    "no": 429,
+    "word": "calibration",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "교정, 보정",
+    "importance": "고득점",
+    "example": "Machine calibration occurs every Monday."
+  },
+  {
+    "no": 430,
+    "word": "maintenance",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "유지보수, 정비",
+    "importance": "기출빈출",
+    "example": "Scheduled maintenance starts at 8 A.M."
+  },
+  {
+    "no": 431,
+    "word": "repair",
+    "category": "물류/제조/여행",
+    "pos": "동사/명사",
+    "meaning": "수리하다 / 수리",
+    "importance": "기출빈출",
+    "example": "Call a technician to repair the press."
+  },
+  {
+    "no": 432,
+    "word": "renovate",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "개보수하다, 리모델링하다",
+    "importance": "기출빈출",
+    "example": "We plan to renovate the break room."
+  },
+  {
+    "no": 433,
+    "word": "demolish",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "철거하다",
+    "importance": "고득점",
+    "example": "The old factory will be demolished."
+  },
+  {
+    "no": 434,
+    "word": "construct",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "건설하다",
+    "importance": "기출빈출",
+    "example": "They will construct a new annex building."
+  },
+  {
+    "no": 435,
+    "word": "facility",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "시설, 공장",
+    "importance": "기출빈출",
+    "example": "The production facility runs 24 hours."
+  },
+  {
+    "no": 436,
+    "word": "equipment",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "장비, 설비",
+    "importance": "기출빈출",
+    "example": "Wear protective gear near heavy equipment."
+  },
+  {
+    "no": 437,
+    "word": "machinery",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "기계류",
+    "importance": "기출빈출",
+    "example": "Regular oiling keeps machinery running."
+  },
+  {
+    "no": 438,
+    "word": "component",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "부품, 구성 요소",
+    "importance": "기출빈출",
+    "example": "Order spare components in advance."
+  },
+  {
+    "no": 439,
+    "word": "raw material",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "원자재",
+    "importance": "기출빈출",
+    "example": "Raw material prices increased this quarter."
+  },
+  {
+    "no": 440,
+    "word": "batch",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "묶음, 배치(생산 단위)",
+    "importance": "기출빈출",
+    "example": "Test one sample from every batch."
+  },
+  {
+    "no": 441,
+    "word": "capacity",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "수용력, 생산 능력",
+    "importance": "기출빈출",
+    "example": "The plant is operating at full capacity."
+  },
+  {
+    "no": 442,
+    "word": "output",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "생산량, 산출",
+    "importance": "기출빈출",
+    "example": "Monthly output reached 50,000 units."
+  },
+  {
+    "no": 443,
+    "word": "efficiency",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "효율성",
+    "importance": "기출빈출",
+    "example": "Automation improved line efficiency."
+  },
+  {
+    "no": 444,
+    "word": "safety",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "안전",
+    "importance": "기출빈출",
+    "example": "Follow all workplace safety rules."
+  },
+  {
+    "no": 445,
+    "word": "hazard",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "위험 요소",
+    "importance": "기출빈출",
+    "example": "Report any fire hazard right away."
+  },
+  {
+    "no": 446,
+    "word": "precaution",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "예방 조치",
+    "importance": "고득점",
+    "example": "Take precautions when handling chemicals."
+  },
+  {
+    "no": 447,
+    "word": "protective",
+    "category": "물류/제조/여행",
+    "pos": "형용사",
+    "meaning": "보호하는",
+    "importance": "기출빈출",
+    "example": "Safety goggles are mandatory protective gear."
+  },
+  {
+    "no": 448,
+    "word": "compliance",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "준수",
+    "importance": "고득점",
+    "example": "Ensure compliance with ISO standards."
+  },
+  {
+    "no": 449,
+    "word": "itinerary",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "여행 일정표",
+    "importance": "기출빈출",
+    "example": "Send me your flight itinerary."
+  },
+  {
+    "no": 450,
+    "word": "departure",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "출발",
+    "importance": "기출빈출",
+    "example": "Check the departure board for gate info."
+  },
+  {
+    "no": 451,
+    "word": "arrival",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "도착",
+    "importance": "기출빈출",
+    "example": "Arrival time is 3:45 P.M."
+  },
+  {
+    "no": 452,
+    "word": "delay",
+    "category": "물류/제조/여행",
+    "pos": "명사/동사",
+    "meaning": "지연 / 지연시키다",
+    "importance": "기출빈출",
+    "example": "Fog caused a two-hour flight delay."
+  },
+  {
+    "no": 453,
+    "word": "boarding",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "탑승",
+    "importance": "기출빈출",
+    "example": "Boarding begins 30 minutes prior."
+  },
+  {
+    "no": 454,
+    "word": "layover",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "경유, 대기 시간",
+    "importance": "기출빈출",
+    "example": "I have a three-hour layover in Tokyo."
+  },
+  {
+    "no": 455,
+    "word": "round-trip",
+    "category": "물류/제조/여행",
+    "pos": "형용사/명사",
+    "meaning": "왕복의 / 왕복권",
+    "importance": "기출빈출",
+    "example": "Book a round-trip ticket to Sendai."
+  },
+  {
+    "no": 456,
+    "word": "one-way",
+    "category": "물류/제조/여행",
+    "pos": "형용사",
+    "meaning": "편도의",
+    "importance": "기출빈출",
+    "example": "One-way fares are cheaper on Tuesdays."
+  },
+  {
+    "no": 457,
+    "word": "luggage",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "수하물, 짐",
+    "importance": "기출빈출",
+    "example": "Do not leave your luggage unattended."
+  },
+  {
+    "no": 458,
+    "word": "baggage",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "수하물",
+    "importance": "기출빈출",
+    "example": "Pick up your bags at Baggage Claim 3."
+  },
+  {
+    "no": 459,
+    "word": "carry-on",
+    "category": "물류/제조/여행",
+    "pos": "명사/형용사",
+    "meaning": "기내 반입 수하물",
+    "importance": "기출빈출",
+    "example": "Only one carry-on bag is allowed."
+  },
+  {
+    "no": 460,
+    "word": "passport",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "여권",
+    "importance": "기출빈출",
+    "example": "Check your passport expiration date."
+  },
+  {
+    "no": 461,
+    "word": "visa",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "비자, 사증",
+    "importance": "기출빈출",
+    "example": "Verify if you need a business visa."
+  },
+  {
+    "no": 462,
+    "word": "reservation",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "예약",
+    "importance": "기출빈출",
+    "example": "I have a reservation under Min."
+  },
+  {
+    "no": 463,
+    "word": "accommodation",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "숙박 시설",
+    "importance": "기출빈출",
+    "example": "Hotel accommodation is included."
+  },
+  {
+    "no": 464,
+    "word": "check-in",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "체크인",
+    "importance": "기출빈출",
+    "example": "Check-in starts at 3 P.M."
+  },
+  {
+    "no": 465,
+    "word": "check-out",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "체크아웃",
+    "importance": "기출빈출",
+    "example": "Late check-out incurs a small fee."
+  },
+  {
+    "no": 466,
+    "word": "concierge",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "컨시어지, 안내원",
+    "importance": "고득점",
+    "example": "Ask the concierge for restaurant tips."
+  },
+  {
+    "no": 467,
+    "word": "amenity",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "편의 시설",
+    "importance": "기출빈출",
+    "example": "Amenities include a gym and pool."
+  },
+  {
+    "no": 468,
+    "word": "shuttle",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "셔틀버스",
+    "importance": "기출빈출",
+    "example": "A free shuttle runs to the airport."
+  },
+  {
+    "no": 469,
+    "word": "commute",
+    "category": "물류/제조/여행",
+    "pos": "동사/명사",
+    "meaning": "통근하다 / 통근",
+    "importance": "기출빈출",
+    "example": "My daily commute takes 40 minutes."
+  },
+  {
+    "no": 470,
+    "word": "detour",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "우회로",
+    "importance": "고득점",
+    "example": "Roadwork forced a brief detour."
+  },
+  {
+    "no": 471,
+    "word": "congestion",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "교통 체증",
+    "importance": "기출빈출",
+    "example": "Expect heavy congestion during rush hour."
+  },
+  {
+    "no": 472,
+    "word": "intersection",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "교차로",
+    "importance": "기출빈출",
+    "example": "Turn left at the next intersection."
+  },
+  {
+    "no": 473,
+    "word": "pedestrian",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "보행자",
+    "importance": "기출빈출",
+    "example": "Yield to pedestrians in the crosswalk."
+  },
+  {
+    "no": 474,
+    "word": "parking permit",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "주차 허가증",
+    "importance": "기출빈출",
+    "example": "Display your parking permit on the dash."
+  },
+  {
+    "no": 475,
+    "word": "terminal",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "터미널",
+    "importance": "기출빈출",
+    "example": "International flights use Terminal 2."
+  },
+  {
+    "no": 476,
+    "word": "platform",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "승강장",
+    "importance": "기출빈출",
+    "example": "The express train leaves from Platform 4."
+  },
+  {
+    "no": 477,
+    "word": "refund",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "환불",
+    "importance": "기출빈출",
+    "example": "Cancelled trains qualify for a full refund."
+  },
+  {
+    "no": 478,
+    "word": "excursion",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "짧은 여행, 소풍",
+    "importance": "고득점",
+    "example": "We booked a weekend excursion to Kobe."
+  },
+  {
+    "no": 479,
+    "word": "scenic",
+    "category": "물류/제조/여행",
+    "pos": "형용사",
+    "meaning": "경치가 좋은",
+    "importance": "기출빈출",
+    "example": "Take the scenic route along the coast."
+  },
+  {
+    "no": 480,
+    "word": "downtown",
+    "category": "물류/제조/여행",
+    "pos": "명사/부사",
+    "meaning": "시내, 도심",
+    "importance": "기출빈출",
+    "example": "The office is located downtown."
+  },
+  {
+    "no": 481,
+    "word": "suburb",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "교외, 외곽",
+    "importance": "기출빈출",
+    "example": "Many employees live in the suburbs."
+  },
+  {
+    "no": 482,
+    "word": "adjacent",
+    "category": "물류/제조/여행",
+    "pos": "형용사",
+    "meaning": "인접한, 바로 옆의",
+    "importance": "기출빈출",
+    "example": "The hotel is adjacent to the station."
+  },
+  {
+    "no": 483,
+    "word": "vicinity",
+    "category": "물류/제조/여행",
+    "pos": "명사",
+    "meaning": "인근, 부근",
+    "importance": "고득점",
+    "example": "There are many cafes in the vicinity."
+  },
+  {
+    "no": 484,
+    "word": "accessible",
+    "category": "물류/제조/여행",
+    "pos": "형용사",
+    "meaning": "접근하기 쉬운",
+    "importance": "기출빈출",
+    "example": "The mall is accessible by subway."
+  },
+  {
+    "no": 485,
+    "word": "isolated",
+    "category": "물류/제조/여행",
+    "pos": "형용사",
+    "meaning": "고립된, 외딴",
+    "importance": "기출빈출",
+    "example": "The resort is in an isolated area."
+  },
+  {
+    "no": 486,
+    "word": "crowded",
+    "category": "물류/제조/여행",
+    "pos": "형용사",
+    "meaning": "붐비는",
+    "importance": "기출빈출",
+    "example": "Trains are crowded at 8 A.M."
+  },
+  {
+    "no": 487,
+    "word": "uninterrupted",
+    "category": "물류/제조/여행",
+    "pos": "형용사",
+    "meaning": "중단 없는",
+    "importance": "기출빈출",
+    "example": "Enjoy uninterrupted Wi-Fi on board."
+  },
+  {
+    "no": 488,
+    "word": "exceed",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "초과하다",
+    "importance": "기출빈출",
+    "example": "Baggage must not exceed 23 kilograms."
+  },
+  {
+    "no": 489,
+    "word": "prohibit",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "금지하다",
+    "importance": "기출빈출",
+    "example": "Smoking is strictly prohibited indoors."
+  },
+  {
+    "no": 490,
+    "word": "restrict",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "제한하다",
+    "importance": "기출빈출",
+    "example": "Parking is restricted to residents."
+  },
+  {
+    "no": 491,
+    "word": "permit",
+    "category": "물류/제조/여행",
+    "pos": "동사/명사",
+    "meaning": "허가하다 / 허가증",
+    "importance": "기출빈출",
+    "example": "Photography is not permitted inside."
+  },
+  {
+    "no": 492,
+    "word": "verify",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "확인하다, 검증하다",
+    "importance": "기출빈출",
+    "example": "Verify your gate number before boarding."
+  },
+  {
+    "no": 493,
+    "word": "notify",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "알리다, 통보하다",
+    "importance": "기출빈출",
+    "example": "We will notify you of any changes."
+  },
+  {
+    "no": 494,
+    "word": "advise",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "조언하다, 알리다",
+    "importance": "기출빈출",
+    "example": "Passengers are advised to arrive early."
+  },
+  {
+    "no": 495,
+    "word": "remind",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "상기시키다",
+    "importance": "기출빈출",
+    "example": "Remind guests to keep their tickets."
+  },
+  {
+    "no": 496,
+    "word": "request",
+    "category": "물류/제조/여행",
+    "pos": "동사/명사",
+    "meaning": "요청하다 / 요청",
+    "importance": "기출빈출",
+    "example": "Request a window seat at check-in."
+  },
+  {
+    "no": 497,
+    "word": "require",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "요구하다, 필요로 하다",
+    "importance": "기출빈출",
+    "example": "Entry requires a valid ID card."
+  },
+  {
+    "no": 498,
+    "word": "ensure",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "보장하다, 확실히 하다",
+    "importance": "기출빈출",
+    "example": "Ensure all windows are locked."
+  },
+  {
+    "no": 499,
+    "word": "obtain",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "얻다, 획득하다",
+    "importance": "기출빈출",
+    "example": "Obtain a receipt from the driver."
+  },
+  {
+    "no": 500,
+    "word": "utilize",
+    "category": "물류/제조/여행",
+    "pos": "동사",
+    "meaning": "활용하다, 이용하다",
+    "importance": "기출빈출",
+    "example": "Utilize the overhead bins for bags."
+  }
+]
