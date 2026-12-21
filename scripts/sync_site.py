@@ -793,6 +793,8 @@ def inject_settings(s, app_key, notices_url):
     공지 URL·앱 키 자리표시자만 치환하고, 없는 템플릿(hanmal_template.html)에는 통째로 주입한다.
     """
     if 'id="settingsOverlay"' in s:
+        # 공지 작성 안내 문구는 표시하지 않는다(원본에 남아 있어도 제거).
+        s = re.sub(r' *<p style="margin-top:8px">[^<]*운영자[^<]*</p>\n', '', s)
         s = _sub_once(re.escape("'__NOTICES_URL__'"),
                       lambda m: "'" + notices_url + "'", s, "공지 URL")
         s = _sub_once(re.escape("'__APP_KEY__'"),
@@ -817,7 +819,6 @@ def inject_settings(s, app_key, notices_url):
         '      <div class="settings-sec">\n'
         '        <h3>📢 공지사항</h3>\n'
         '        <div id="noticeList"><p>공지사항을 불러오는 중이에요…</p></div>\n'
-        '        <p style="margin-top:8px">공지 작성은 운영자(뮤즈2·피스·뮤즈)만 할 수 있어요.</p>\n'
         '      </div>\n'
         '      <div class="settings-sec">\n'
         + m.group(0) +
