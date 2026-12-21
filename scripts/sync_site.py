@@ -603,6 +603,216 @@ __GA__
 """
 
 
+
+# ---- 설정창 + 공지사항 (sync 주입: 원본 mini-apps/lang-study 를 건드리지 않고 생성물에만 넣는다) ----
+# 공지 데이터는 docs/notices.json 한 파일. 작성 권한은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)로 통제되며,
+# 앱 안에는 입력칸을 두지 않는다(정적 페이지에서는 작성자 인증이 불가능하기 때문).
+# 운영자는 notices.json 의 notices 배열 맨 앞에 {id, date, title, body, author, audience?} 를 추가해 커밋한다.
+# audience 를 생략하면 전 앱, "en"/"jp"/"th"/"all" 이면 해당 앱에만 표시된다.
+SETTINGS_CSS = """
+  /* 설정창 + 공지사항 (sync 주입) */
+  .settings-btn { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 20px; cursor: pointer; }
+  .settings-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .settings-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.45);
+    display: flex; align-items: flex-end; justify-content: center; }
+  .settings-overlay.hidden { display: none; }
+  .settings-sheet { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    background: var(--surface); color: var(--ink); border-radius: 20px 20px 0 0;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); }
+  @media (min-width: 620px) { .settings-overlay { align-items: center; } .settings-sheet { border-radius: 20px; } }
+  .settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .settings-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+  .settings-close { width: 40px; height: 40px; border: none; border-radius: 999px; background: var(--surface-sub);
+    color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer; }
+  .settings-sec { padding: 12px 0; border-top: 1px solid var(--line); }
+  .settings-sec h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; }
+  .settings-sec p { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+  .settings-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .settings-opt { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .settings-opt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .settings-danger { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); color: #DC2626; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .notice-item { padding: 10px 0; border-top: 1px dashed var(--line); }
+  .notice-item:first-child { border-top: none; padding-top: 0; }
+  .notice-meta { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; }
+  .notice-title { margin: 2px 0 4px; font-size: 14.5px; font-weight: 800; }
+  .notice-body { margin: 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+"""
+
+SETTINGS_JS = """
+<script>
+/* ---- 설정창 + 공지사항 (sync 주입). 공지는 notices.json 을 읽어 표시만 한다.
+   작성은 저장소 쓰기 권한자(뮤즈2·피스·뮤즈)만 파일 커밋으로 한다. ---- */
+(function () {
+  var overlay = document.getElementById('settingsOverlay');
+  var openBtn = document.getElementById('settingsBtn');
+  var closeBtn = document.getElementById('settingsCloseBtn');
+  if (!overlay || !openBtn) return;
+  var lastFocus = null;
+  var noticesLoaded = false;
+  function open() {
+    lastFocus = document.activeElement;
+    overlay.classList.remove('hidden');
+    var v = document.getElementById('settingsVersion');
+    if (v && typeof APP_VERSION !== 'undefined') v.textContent = '앱 버전 ' + APP_VERSION;
+    if (!noticesLoaded) { noticesLoaded = true; loadNotices(); }
+    if (closeBtn) closeBtn.focus();
+  }
+  function close() {
+    overlay.classList.add('hidden');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close();
+  });
+
+  function renderNotices(list) {
+    var box = document.getElementById('noticeList');
+    if (!box) return;
+    box.textContent = '';
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.textContent = '아직 공지사항이 없어요.';
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (n) {
+      var item = document.createElement('article');
+      item.className = 'notice-item';
+      var meta = document.createElement('div');
+      meta.className = 'notice-meta';
+      meta.textContent = [n.date, n.author].filter(Boolean).join(' · ');
+      var title = document.createElement('div');
+      title.className = 'notice-title';
+      title.textContent = n.title || '';
+      var body = document.createElement('p');
+      body.className = 'notice-body';
+      body.textContent = n.body || '';
+      item.appendChild(meta); item.appendChild(title); item.appendChild(body);
+      box.appendChild(item);
+    });
+  }
+  function loadNotices() {
+    var box = document.getElementById('noticeList');
+    if (box) box.textContent = '공지사항을 불러오는 중이에요…';
+    fetch('__NOTICES_URL__?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var app = '__APP_KEY__';
+        var list = (data && Array.isArray(data.notices) ? data.notices : [])
+          .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === app); })
+          .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+        renderNotices(list);
+      })
+      .catch(function () {
+        if (box) box.textContent = '공지사항을 불러오지 못했어요. 네트워크를 확인해 주세요.';
+        noticesLoaded = false;
+      });
+  }
+
+  var FONT_KEY = 'fluentia_font_size';
+  var fontBtns = Array.prototype.slice.call(document.querySelectorAll('[data-font-size]'));
+  function applyFont(size) {
+    var wrap = document.getElementById('appRoot');
+    if (wrap) wrap.style.zoom = size === 'large' ? '1.12' : '';
+    fontBtns.forEach(function (b) {
+      var on = b.getAttribute('data-font-size') === size;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  var savedFont = 'normal';
+  try { if (localStorage.getItem(FONT_KEY) === 'large') savedFont = 'large'; } catch (e) {}
+  applyFont(savedFont);
+  fontBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var size = b.getAttribute('data-font-size');
+      try {
+        if (size === 'large') localStorage.setItem(FONT_KEY, 'large');
+        else localStorage.removeItem(FONT_KEY);
+      } catch (e) {}
+      applyFont(size);
+    });
+  });
+
+  var resetBtn = document.getElementById('settingsResetBtn');
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    if (!window.confirm('이 기기의 학습 기록(진도·퀴즈·즐겨찾기)을 모두 지울까요?')) return;
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (/^(lang_|quiz_|fluentia_favs_|fluentia_jp_level|fluentia_en_level)/.test(k)) localStorage.removeItem(k);
+      });
+    } catch (e) {}
+    location.reload();
+  });
+})();
+</script>
+"""
+
+
+def inject_settings(s, app_key, notices_url):
+    """설정창(테마 이동+글자 크기+기록 초기화+버전)과 공지 목록을 생성물에 주입한다.
+
+    기존 테마 <details id="themeSettings"> 블록은 ID 그대로 설정창 안으로 옮기므로
+    기존 테마 JS 는 무수정으로 동작한다. 이미 주입된 HTML 에는 다시 넣지 않는다.
+    """
+    if 'id="settingsOverlay"' in s:
+        return s
+    s = _sub_once(r"</style>", lambda m: SETTINGS_CSS + "</style>", s, "설정창 CSS")
+    s = _sub_once(
+        r'(<div class="brand">\s*<h1>[^<]*</h1>(?:\s*<p>[^<]*</p>)?\s*</div>)',
+        lambda m: m.group(1) + '\n    <button type="button" class="settings-btn" id="settingsBtn"'
+                               ' aria-label="설정 열기" aria-haspopup="dialog">⚙️</button>',
+        s, "설정 버튼")
+    m = re.search(r'  <details class="theme-settings" id="themeSettings">.*?\n  </details>\n', s, re.S)
+    if not m:
+        raise RuntimeError("설정창 주입 실패: themeSettings 블록을 찾지 못했습니다")
+    overlay = (
+        '  <div class="settings-overlay hidden" id="settingsOverlay">\n'
+        '    <div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">\n'
+        '      <div class="settings-head">\n'
+        '        <h2 id="settingsTitle">⚙️ 설정</h2>\n'
+        '        <button type="button" class="settings-close" id="settingsCloseBtn" aria-label="설정 닫기">×</button>\n'
+        '      </div>\n'
+        '      <div class="settings-sec">\n'
+        '        <h3>📢 공지사항</h3>\n'
+        '        <div id="noticeList"><p>공지사항을 불러오는 중이에요…</p></div>\n'
+        '        <p style="margin-top:8px">공지 작성은 운영자(뮤즈2·피스·뮤즈)만 할 수 있어요.</p>\n'
+        '      </div>\n'
+        '      <div class="settings-sec">\n'
+        + m.group(0) +
+        '      </div>\n'
+        '      <div class="settings-sec">\n'
+        '        <h3>글자 크기</h3>\n'
+        '        <div class="settings-row" role="group" aria-label="글자 크기 선택">\n'
+        '          <button type="button" class="settings-opt" data-font-size="normal" aria-pressed="false">보통</button>\n'
+        '          <button type="button" class="settings-opt" data-font-size="large" aria-pressed="false">크게</button>\n'
+        '        </div>\n'
+        '      </div>\n'
+        '      <div class="settings-sec">\n'
+        '        <h3>학습 기록</h3>\n'
+        '        <p>이 기기에 저장된 진도·퀴즈·즐겨찾기를 지웁니다. 테마와 글자 크기는 유지돼요.</p>\n'
+        '        <div class="settings-row" style="margin-top:8px">\n'
+        '          <button type="button" class="settings-danger" id="settingsResetBtn">학습 기록 초기화</button>\n'
+        '        </div>\n'
+        '      </div>\n'
+        '      <div class="settings-sec">\n'
+        '        <p id="settingsVersion"></p>\n'
+        '      </div>\n'
+        '    </div>\n'
+        '  </div>\n'
+    )
+    s = s[:m.start()] + overlay + s[m.end():]
+    js = SETTINGS_JS.replace("__NOTICES_URL__", notices_url).replace("__APP_KEY__", app_key)
+    s = _sub_once(r"</body>\s*</html>\s*$", lambda _m: js + "</body>\n</html>\n", s, "설정창 JS")
+    return s
+
+
 def build_hub_html(version):
     """docs/index.html — 언어 선택 허브. 통합앱 대신 EN·JP 바로가기와 APK 안내만 둔다."""
     html = HUB_TEMPLATE
@@ -622,6 +832,7 @@ def build_apk_fluentia_html(source_text, version):
                          lambda m: "<title>%s</title>" % APP_NAME, stripped, "<title>")
     stripped = inject_version(stripped, version, False)
     # apk-src 원본은 manifest·SW 등록 없이 GA 만 넣는다. docs/all 은 build_all_html 이 따로 만든다.
+    stripped = inject_settings(stripped, "all", "https://byultaeng.github.io/Apuri/notices.json")
     return stripped.replace("</head>", GA_BLOCK + "</head>", 1)
 
 
@@ -646,6 +857,7 @@ def build_all_html(source_text, version):
         raise RuntimeError("통합 앱 변환 실패: ../ 로 바꾸지 못한 audio/ 경로가 있습니다")
     s = _sub_once(r"/\\/\(en\|jp\)\\/", lambda m: r"/\/(en|jp|all)\/", s, "뱅크 JSON 경로")
     s = inject_version(s, version, True)
+    s = inject_settings(s, "all", "../notices.json")
     if "</head>" not in s:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
     return s.replace("</head>", variant_pwa_block(ALL_CFG) + "</head>", 1)
@@ -1009,6 +1221,7 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
 
     # 8) 전용 PWA 태그 주입 (APP_VERSION·version.json 경로는 하위 디렉터리 기준으로)
     s = inject_version(s, version, True)
+    s = inject_settings(s, lang, "../notices.json")
     # 8.5) EN·JP 전용 웹앱 진입 스플래시 (아이콘 + 로딩 약 1초)
     s = inject_splash(s, cfg)
     if "</head>" not in s:
@@ -1066,6 +1279,7 @@ def build_kr_html(template_text, hanmal, version):
     if "</head>" not in s:
         raise RuntimeError("hanmal_template.html 에 </head> 태그가 없습니다")
     s = inject_version(s, version, True)
+    s = inject_settings(s, "th", "https://byultaeng.github.io/Apuri/notices.json")
     return s.replace("</head>", variant_pwa_block(KR_CFG) + "</head>", 1)
 
 

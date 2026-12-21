@@ -4,7 +4,7 @@
  * - 공개 웹앱은 /Apuri/ 허브와 /Apuri/en/, /Apuri/jp/ 두 앱만 둔다(/kr/ 제거).
  * 캐시 버전은 배포 시 필요하면 바꿔도 되고, HTML 은 항상 네트워크를 먼저 본다.
  */
-const CACHE_NAME = 'lang-study-v49';
+const CACHE_NAME = 'lang-study-v50';
 const CORE_ASSETS = ['./', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // 버전 확인 파일(version.json)은 절대 캐시하지 않고 항상 네트워크에서 새로 받는다.
-  if (url.pathname.endsWith('/version.json')) {
+  if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('/notices.json')) {
     event.respondWith(
       fetch(req, { cache: 'no-store' }).catch(function () {
         return new Response('{"version":""}', {
