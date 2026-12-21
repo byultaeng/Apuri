@@ -1090,7 +1090,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v68-41595efce88d';
+const APP_VERSION = 'lang-study-v69-e2c5e60b347d';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -5083,12 +5083,22 @@ function renderBankQuiz() {
     q.choices.forEach((c, ci) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-choice'; b.textContent = c;
       if (typeof chosen === 'number') {
-        b.disabled = true;
         if (ci === q.ans) b.classList.add('correct');
         else if (ci === chosen) b.classList.add('wrong');
-      } else {
-        b.onclick = () => { bankQuizAnswers[curLang + qi] = ci; if (window.wnRecord) wnRecord(bankLangKey(), q, ci); renderBankQuiz(); };
       }
+      b.setAttribute('aria-pressed', typeof chosen === 'number' && ci === chosen ? 'true' : 'false');
+      b.onclick = () => {
+        var _sk = 'bank|' + bankLangKey() + '|' + ((set.indices || []).join(','));
+        if (bankQuizAnswers[curLang + qi] === ci) {
+          delete bankQuizAnswers[curLang + qi];
+          if (window.qrReset) qrReset(bankLangKey(), q, _sk, false);
+        } else {
+          bankQuizAnswers[curLang + qi] = ci;
+          if (window.qrRecord) qrRecord(bankLangKey(), q, ci, _sk, false);
+          else if (window.wnRecord) wnRecord(bankLangKey(), q, ci);
+        }
+        renderBankQuiz();
+      };
       wrap.appendChild(b);
     });
     card.appendChild(wrap);
@@ -5097,6 +5107,12 @@ function renderBankQuiz() {
       exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
       exp.textContent = (chosen === q.ans ? '⭕ 정답! 해설: ' : `❌ 오답 · 정답: ${q.choices[q.ans]} — 해설: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));
       card.appendChild(exp);
+      const _hint = document.createElement('p');
+      _hint.className = 'quiz-retry-hint';
+      _hint.textContent = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0
+        ? 'แตะตัวเลือกเดิมอีกครั้งเพื่อยกเลิก · แตะตัวเลือกอื่นเพื่อเปลี่ยนคำตอบ'
+        : '같은 보기를 다시 누르면 취소 · 다른 보기를 누르면 답이 바뀌어요';
+      card.appendChild(_hint);
     }
     el.appendChild(card);
   });
@@ -7505,12 +7521,11 @@ function renderQuiz() {
       b.className = 'quiz-choice';
       b.textContent = q.choices[origIdx];
       if (answered) {
-        b.disabled = true;
         if (origIdx === q.ans) b.classList.add('correct');
         else if (origIdx === chosen) b.classList.add('wrong');
-      } else {
-        b.onclick = () => answerQuiz(qid, origIdx);
       }
+      b.setAttribute('aria-pressed', answered && origIdx === chosen ? 'true' : 'false');
+      b.onclick = () => answerQuiz(qid, origIdx);
       choicesWrap.appendChild(b);
     });
     card.appendChild(choicesWrap);
@@ -7519,6 +7534,12 @@ function renderQuiz() {
       exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
       exp.textContent = (chosen === q.ans ? '⭕ 정답! 해설: ' : `❌ 오답 · 정답: ${q.choices[q.ans]} — 해설: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));
       card.appendChild(exp);
+      const _hint = document.createElement('p');
+      _hint.className = 'quiz-retry-hint';
+      _hint.textContent = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0
+        ? 'แตะตัวเลือกเดิมอีกครั้งเพื่อยกเลิก · แตะตัวเลือกอื่นเพื่อเปลี่ยนคำตอบ'
+        : '같은 보기를 다시 누르면 취소 · 다른 보기를 누르면 답이 바뀌어요';
+      card.appendChild(_hint);
     }
     listEl.appendChild(card);
   });
@@ -7533,11 +7554,19 @@ function answerQuiz(qid, origIdx) {
   const st = loadQuizState(lang);
   if (!st || st.ids.indexOf(qid) < 0) return;
   const q = quizItemsById(lang, st)[qid];
-  st.answers[qid] = origIdx;
-  saveQuizState(lang, st);
-  try { localStorage.setItem('quiz_' + lang + '_' + qid, String(origIdx)); } catch (e) {}
-  if (q && !q.dyn) recordQuizResult(lang, qid, origIdx === q.ans);
-  if (q && window.wnRecord) wnRecord(lang, q, origIdx);
+  var _sk = 'daily|' + lang + '|' + (st.day || '') + '|' + st.ids.join(',');
+  if (st.answers[qid] === origIdx) {
+    delete st.answers[qid];
+    saveQuizState(lang, st);
+    try { localStorage.removeItem('quiz_' + lang + '_' + qid); } catch (e) {}
+    if (q && window.qrReset) qrReset(lang, q, _sk, !q.dyn);
+  } else {
+    st.answers[qid] = origIdx;
+    saveQuizState(lang, st);
+    try { localStorage.setItem('quiz_' + lang + '_' + qid, String(origIdx)); } catch (e) {}
+    if (q && window.qrRecord) qrRecord(lang, q, origIdx, _sk, !q.dyn);
+    else if (q) { if (!q.dyn) recordQuizResult(lang, qid, origIdx === q.ans); if (window.wnRecord) wnRecord(lang, q, origIdx); }
+  }
   renderQuiz();
 }
 
@@ -8562,6 +8591,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     }
     return TH ? ('คำตอบที่ถูกคือ «' + ans + '»') : ('정답은 「' + ans + '」이에요.');
   };
+  window.wnRender = renderNote;
   window.wnRecord = function (lang, q, chosen) {
     if (!q || !q.id || typeof chosen !== 'number') return;
     var nl = normLang(lang);
@@ -8729,6 +8759,85 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+</script>
+
+<style>
+/* fluentia-quiz-retry-v1 */
+.quiz-retry-hint{font-size:12.5px;color:var(--ink-muted,#6b7280);margin:8px 2px 0;line-height:1.5}
+#quizList .quiz-choice:not(:disabled),#bankQuizCards .quiz-choice:not(:disabled){cursor:pointer}
+</style>
+<script>
+/* fluentia-quiz-retry-v1: 답한 보기 재클릭=취소, 다른 보기 클릭=답 변경.
+   점수는 답 상태로 계산돼 최종 답 기준. 오답노트·틀린문제 기록은
+   세션 첫 답 전 스냅샷으로 되돌린 뒤 최종 답만 다시 기록해 중복 방지. */
+(function () {
+  var TH = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  var sessions = {};
+  function normLang(lang) {
+    lang = String(lang || '');
+    if (TH) return 'th';
+    if (lang === 'jp' || /^n[1-5]$/.test(lang)) return 'jp';
+    return 'en';
+  }
+  function noteKey(lang) { return 'fluentia_wrongnote_' + normLang(lang); }
+  function loadNote(lang) {
+    try {
+      var arr = JSON.parse(localStorage.getItem(noteKey(lang)) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveNote(lang, arr) {
+    try { localStorage.setItem(noteKey(lang), JSON.stringify(arr.slice(0, 300))); } catch (e) {}
+  }
+  function snapshot(lang, q, trackWrong) {
+    var arr = loadNote(lang);
+    var idx = -1;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === q.id) { idx = i; break; }
+    var snap = {
+      entry: idx >= 0 ? JSON.parse(JSON.stringify(arr[idx])) : null,
+      index: idx,
+      wasWrong: false
+    };
+    if (trackWrong && typeof loadWrongQuizIds === 'function') {
+      try { snap.wasWrong = loadWrongQuizIds(lang).indexOf(q.id) >= 0; } catch (e) {}
+    }
+    return snap;
+  }
+  function restore(lang, q, snap, trackWrong) {
+    var arr = loadNote(lang).filter(function (e) { return e.id !== q.id; });
+    if (snap.entry) arr.splice(Math.min(Math.max(snap.index, 0), arr.length), 0, snap.entry);
+    saveNote(lang, arr);
+    if (trackWrong && typeof recordQuizResult === 'function') {
+      recordQuizResult(lang, q.id, !snap.wasWrong);
+    }
+    if (typeof window.wnRender === 'function') window.wnRender();
+  }
+  window.qrRecord = function (lang, q, chosen, sessionKey, trackWrong) {
+    if (!q || !q.id) return;
+    var key = String(sessionKey || '') + '|' + normLang(lang) + '|' + q.id;
+    var sess = sessions[key];
+    if (!sess) {
+      sess = sessions[key] = { snap: snapshot(lang, q, trackWrong), trackWrong: !!trackWrong };
+    } else if (!(chosen === q.ans && !sess.snap.entry)) {
+      /* 최종 정답이고 기존 기록이 없으면, 이번에 틀렸던 기록은 해결 표시로 남긴다.
+         그 외에는 스냅샷으로 되돌린 뒤 최종 답만 기록해 횟수 중복을 막는다. */
+      restore(lang, q, sess.snap, sess.trackWrong);
+    }
+    if (trackWrong && typeof recordQuizResult === 'function') {
+      recordQuizResult(lang, q.id, chosen === q.ans);
+    }
+    if (typeof window.wnRecord === 'function') window.wnRecord(lang, q, chosen);
+  };
+  window.qrReset = function (lang, q, sessionKey, trackWrong) {
+    if (!q || !q.id) return;
+    var key = String(sessionKey || '') + '|' + normLang(lang) + '|' + q.id;
+    var sess = sessions[key];
+    if (sess) {
+      restore(lang, q, sess.snap, sess.trackWrong);
+      delete sessions[key];
+    }
+  };
 })();
 </script>
 </body>
