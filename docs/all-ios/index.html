@@ -341,6 +341,14 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   }
   .quiz-exp.ok { border-left: 3px solid var(--ok); }
   .quiz-exp.bad { border-left: 3px solid var(--bad); }
+  .quiz-listen-btn {
+    margin-top: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+    padding: 9px 13px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer;
+    min-height: 40px; font-family: inherit;
+  }
+  .quiz-listen-btn:active { filter: brightness(0.97); }
+  .quiz-listen-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+
   /* 틀린 퀴즈 다시 풀기 안내 바 · 복습함 연결 */
   .quiz-retry-bar, .quiz-wrong-review {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -1125,7 +1133,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v85-087f03f72da8';
+const APP_VERSION = 'lang-study-v86-quiz-listen';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -7473,6 +7481,53 @@ function newBankQuizSet(lk) {
   bankQuizSet[key] = { indices: picked, items, levelKey: info.key, levelLabel: info.label, sameCount: same.length, total: pool.length };
   return bankQuizSet[key];
 }
+/* fluentia-quiz-listen-v1: 해설에서 정답 문장 바로 듣기.
+   새 오디오 파일 없이, 맞는 기존 클립이 있으면 재사용하고 없으면 기기 음성으로 읽는다. */
+function quizListenText(q) {
+  if (!q) return '';
+  var strip = function (x) {
+    var s = String(x == null ? '' : x).trim();
+    if (typeof dynStripExMeaning === 'function') s = dynStripExMeaning(s);
+    return s.replace(/\s+/g, ' ').trim();
+  };
+  if (q.wnEx) return strip(q.wnEx);
+  var answer = String((q.choices && q.choices[q.ans]) || '').trim();
+  var question = String(q.q || '').trim();
+  if (question.indexOf('___') >= 0) {
+    var lines = question.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var sentence = lines.filter(function (x) { return x.indexOf('___') >= 0; }).pop() || question;
+    return strip(sentence.replace(/___/g, answer).replace(/\s*\([^)]*\)\s*$/, ''));
+  }
+  if (q.wnWord) return strip(q.wnWord);
+  return strip(answer);
+}
+function quizListenLang() {
+  var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  if (th) return 'ko-KR';
+  if (typeof isEnLang === 'function' && isEnLang(curLang)) return 'en-US';
+  if (curLang === 'jp' || /^n[1-5]$/.test(String(curLang || ''))) return 'ja-JP';
+  return (DATA[curLang] && DATA[curLang].ttsLang) || 'en-US';
+}
+function appendQuizListenBtn(card, q) {
+  var text = quizListenText(q);
+  if (!text) return;
+  var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  var label = th ? '🔊 ฟังประโยคคำตอบ' : '🔊 정답 문장 듣기';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'quiz-listen-btn';
+  btn.textContent = label;
+  btn.setAttribute('aria-label', label + ': ' + text);
+  btn.onclick = function () {
+    var lang = quizListenLang();
+    var clipId = '';
+    if (typeof gdAudioClipId === 'function') {
+      clipId = gdAudioClipId(lang === 'ja-JP' ? 'jp' : 'en', text) || '';
+    }
+    playItemAudio(clipId, text, lang, btn, label);
+  };
+  card.appendChild(btn);
+}
 function renderBankQuiz() {
   const el = document.getElementById('bankQuizCards');
   if (!el) return;
@@ -7531,6 +7586,7 @@ function renderBankQuiz() {
       exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
       exp.textContent = (chosen === q.ans ? '⭕ 정답! 해설: ' : `❌ 오답 · 정답: ${q.choices[q.ans]} — 해설: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));
       card.appendChild(exp);
+      appendQuizListenBtn(card, q);
       const _hint = document.createElement('p');
       _hint.className = 'quiz-retry-hint';
       _hint.textContent = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0
@@ -10000,6 +10056,7 @@ function renderQuiz() {
       exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
       exp.textContent = (chosen === q.ans ? '⭕ 정답! 해설: ' : `❌ 오답 · 정답: ${q.choices[q.ans]} — 해설: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));
       card.appendChild(exp);
+      appendQuizListenBtn(card, q);
       const _hint = document.createElement('p');
       _hint.className = 'quiz-retry-hint';
       _hint.textContent = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0
