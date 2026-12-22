@@ -1189,7 +1189,8 @@ function getDayWordList() {
   });
   const curReview = dayWords.filter(w => getState(w.id) === 'review');
   const curRest = dayWords.filter(w => getState(w.id) !== 'review');
-  return [...reviewQueue, ...curReview, ...curRest];
+  // '다시 보기' 단어는 최근에 표시한 순서(맨 앞이 가장 최근)로 모은다.
+  return [...sortReviewNewest([...reviewQueue, ...curReview]), ...curRest];
 }
 
 function getReviewWordList(lang) {
@@ -1199,7 +1200,7 @@ function getReviewWordList(lang) {
       if (getState(w.id) === 'review') out.push({ ...w, fromReview: true, originDay: dk });
     });
   });
-  return out;
+  return sortReviewNewest(out);
 }
 
 function getWordList() {
@@ -1233,10 +1234,39 @@ function updateWordFilterUI() {
 
 function stateKey(id) { return KR_STORAGE_PREFIX + 'state_' + id; }
 function getState(id) { return localStorage.getItem(stateKey(id)) || ''; }
+function reviewTsMap() {
+  try {
+    const m = JSON.parse(localStorage.getItem(KR_STORAGE_PREFIX + 'review_ts_v1') || '{}');
+    return (m && typeof m === 'object') ? m : {};
+  } catch (e) { return {}; }
+}
+function saveReviewTsMap(m) {
+  try { localStorage.setItem(KR_STORAGE_PREFIX + 'review_ts_v1', JSON.stringify(m)); } catch (e) {}
+}
+function reviewTsOf(id) {
+  const t = reviewTsMap()[id];
+  return typeof t === 'number' ? t : 0;
+}
+function markReviewTs(id) {
+  if (!id) return;
+  const m = reviewTsMap();
+  m[id] = Date.now();
+  saveReviewTsMap(m);
+}
+function clearReviewTs(id) {
+  const m = reviewTsMap();
+  if (Object.prototype.hasOwnProperty.call(m, id)) { delete m[id]; saveReviewTsMap(m); }
+}
+function sortReviewNewest(list) {
+  return list.map((w, i) => ({ w, i, ts: reviewTsOf(w.id) }))
+    .sort((a, b) => (b.ts - a.ts) || (a.i - b.i))
+    .map(x => x.w);
+}
 function setState(id, val) {
   const k = stateKey(id);
   if (val) localStorage.setItem(k, val);
   else localStorage.removeItem(k);
+  if (val === 'review') markReviewTs(id); else clearReviewTs(id);
   markAttendance();
   updateDayProgress();
 }
@@ -1356,6 +1386,7 @@ function renderWord() {
   document.getElementById('flashMeaning').textContent = `${w.sub} — ${w.m}`;
   document.getElementById('flashEx').textContent = w.ex;
   document.getElementById('flashAnswer').classList.add('hidden');
+  if (typeof saveLastPosition === 'function') saveLastPosition();
 }
 
 function renderSent(opts) {
@@ -1433,6 +1464,7 @@ function renderSent(opts) {
   document.getElementById('sentAnsBox').classList.toggle('hidden', !opts.play);
   updateDayProgress();
   syncListenUI();
+  if (typeof saveLastPosition === 'function') saveLastPosition();
 }
 
 function renderRecord() {
@@ -1448,6 +1480,7 @@ function renderRecord() {
       if (getState(s.id) === 'review') items.push({ id: s.id, t: s.t, s: s.ko, speak: s.t });
     });
   });
+  items.sort((a, b) => reviewTsOf(b.id) - reviewTsOf(a.id));
   if (!items.length) {
     rev.innerHTML = '<p style="font-size:13.5px; color:var(--ink-muted); margin:0;">ยังไม่มีรายการในกล่องทบทวน</p>';
   } else {
@@ -2367,6 +2400,7 @@ function switchTab(t) {
   if (t === 'words') renderWord();
   if (t === 'quiz') renderQuiz();
   if (t === 'index') renderIndex();
+  if (typeof saveLastPosition === 'function') saveLastPosition();
 }
 
 /* ---- level switch (ระดับต้น / ระดับกลาง / ระดับสูง) ---- */
@@ -2520,10 +2554,52 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.onclick = () => switchTab(btn.dataset.tab);
 });
 
+/* fluentia-resume-v2: 마지막 학습 위치 이어하기 (탭까지 복원) */
+var FLUENTIA_POSITION_KEY = KR_STORAGE_PREFIX + 'last_position_v2_th';
+var FLUENTIA_RESUME_TABS = ['words', 'study', 'quiz', 'record', 'index'];
+var resumeReady = false;
+function saveLastPosition() {
+  if (!resumeReady) return;
+  try {
+    localStorage.setItem(FLUENTIA_POSITION_KEY, JSON.stringify({
+      lang: curLang, day: curDay, wordIdx: wordIdx, sentIdx: sentIdx,
+      tab: (typeof activeTabName === 'function') ? activeTabName() : 'study',
+      quizMode: (typeof quizMode !== 'undefined') ? quizMode : 'daily',
+      wordFilter: (typeof wordFilter !== 'undefined') ? wordFilter : 'all',
+      ts: Date.now()
+    }));
+  } catch (e) {}
+}
+function restoreLastPosition() {
+  var pos = null;
+  try { pos = JSON.parse(localStorage.getItem(FLUENTIA_POSITION_KEY) || 'null'); } catch (e) {}
+  if (!pos || !DATA[pos.lang]) return 'study';
+  curLang = pos.lang;
+  curDay = isValidDay(curLang, pos.day) ? Number(pos.day) : getLastDay(curLang);
+  var dayObj = DATA[curLang].days[curDay] || {};
+  var wordLen = (dayObj.words || []).length;
+  var sentLen = (dayObj.sents || []).length;
+  wordIdx = wordLen ? Math.min(Math.max(0, Number(pos.wordIdx) || 0), wordLen - 1) : 0;
+  sentIdx = sentLen ? Math.min(Math.max(0, Number(pos.sentIdx) || 0), sentLen - 1) : 0;
+  if (pos.wordFilter === 'detail' || pos.wordFilter === 'all') wordFilter = pos.wordFilter;
+  if (typeof quizMode !== 'undefined') quizMode = pos.quizMode === 'compare' ? 'compare' : 'daily';
+  try { localStorage.setItem(KR_STORAGE_PREFIX + 'level', curLang); } catch (e) {}
+  if (typeof updateLevelBar === 'function') updateLevelBar();
+  return FLUENTIA_RESUME_TABS.indexOf(pos.tab) >= 0 ? pos.tab : 'study';
+}
+
+var __resumeTab = (typeof restoreLastPosition === 'function') ? restoreLastPosition() : 'study';
 renderDays();
 renderWord();
 renderSent();
 updateDayProgress();
+resumeReady = true;
+switchTab(__resumeTab);
+saveLastPosition();
+window.addEventListener('pagehide', saveLastPosition);
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'hidden') saveLastPosition();
+});
 
 /* ---- 새 버전 감지 · 업데이트 배너 ----
  * 웹앱(GitHub Pages)에서만 동작한다. 빌드 시 sync_site.py 가 APP_VERSION 을 실제 버전으로 바꾸고

@@ -3084,6 +3084,7 @@ def build_apk_fluentia_html(source_text, version):
     """통합 Fluentia APK 에 넣을 HTML. docs/ 에는 두지 않고 apk-src/fluentia/index.html 에만 쓴다."""
     stripped = INJECT_RE.sub("", source_text)
     stripped = BANKS_INLINE_RE.sub("", stripped)
+    stripped = inject_pos_scope(stripped, "all")
     if "</head>" not in stripped:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
     stripped = _sub_once(r"<title>[^<]*</title>",
@@ -3108,6 +3109,7 @@ def build_all_html(source_text, version):
     """통합 Fluentia 웹앱(docs/all/index.html). APK(Fluentia.apk)가 실시간으로 불러온다."""
     s = INJECT_RE.sub("", source_text)
     s = BANKS_INLINE_RE.sub("", s)
+    s = inject_pos_scope(s, "all")
     s = _sub_once(r"<title>[^<]*</title>", lambda m: "<title>%s</title>" % APP_NAME, s, "<title>")
     # 한 단계 하위 경로(/Apuri/all/) 기준: 오디오·뱅크 JSON·version.json 을 한 단계 위로
     s = re.sub(r"(['\"`])audio/", lambda m: m.group(1) + "../audio/", s)
@@ -3174,6 +3176,21 @@ def _sub_once(pattern, repl, text, what):
     out, n = re.subn(pattern, repl, text, count=1)
     if n != 1:
         raise RuntimeError("전용 앱 변환 실패: %s 패턴을 찾지 못했습니다 (%s)" % (what, pattern))
+    return out
+
+
+POS_SCOPE_TOKEN = "'__FLUENTIA_APP_SCOPE__'"
+
+
+def inject_pos_scope(s, scope):
+    """마지막 학습 위치 저장 키(fluentia_last_position_v2_<앱>)의 앱 범위를 심는다.
+
+    /all/·/en/·/jp/·/th/ 는 같은 origin 의 localStorage 를 공유하므로, 키를 앱별로 나눠
+    다른 앱에 다녀와도 보던 탭까지 복원되게 한다(fluentia-resume-v2).
+    """
+    out = _sub_once(re.escape(POS_SCOPE_TOKEN), lambda m: "'%s'" % scope, s, "위치 복원 앱 범위")
+    if "__FLUENTIA_APP_SCOPE__" in out:
+        raise RuntimeError("위치 복원 앱 범위 자리표시자가 남아 있습니다")
     return out
 
 
@@ -3449,6 +3466,7 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
     other = "jp" if lang == "en" else "en"
     s = INJECT_RE.sub("", source_text)
     s = BANKS_INLINE_RE.sub("", s)
+    s = inject_pos_scope(s, lang)
 
     # 1) 제목·헤더 (h1에 이미 그 앱 이름이 크게 들어가므로 부제는 앱별 문구로 바꾼다)
     s = _sub_once(r"<title>[^<]*</title>", lambda m: "<title>%s</title>" % cfg["title"], s, "<title>")

@@ -1114,7 +1114,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v89-day9-audio';
+const APP_VERSION = 'lang-study-v90-4080c43106d1';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -15977,7 +15977,8 @@ function getDayWordList() {
   });
   const curReview = dayWords.filter(w => getState(w.id) === 'review');
   const curRest = dayWords.filter(w => getState(w.id) !== 'review');
-  return [...reviewQueue, ...curReview, ...curRest];
+  // 다른 Day 포함 모든 '다시 보기' 단어를 최근에 표시한 순서(맨 앞이 가장 최근)로 모은다.
+  return [...sortReviewNewest([...reviewQueue, ...curReview]), ...curRest];
 }
 
 function getReviewWordList(lang) {
@@ -15987,7 +15988,7 @@ function getReviewWordList(lang) {
       if (getState(w.id) === 'review') out.push({ ...w, fromReview: true, originDay: dk });
     });
   });
-  return out;
+  return sortReviewNewest(out);
 }
 
 function getWordList() {
@@ -16022,8 +16023,38 @@ function getState(id) { return localStorage.getItem('lang_' + id) || ''; }
 function setState(id, val) {
   if (val) localStorage.setItem('lang_' + id, val);
   else localStorage.removeItem('lang_' + id);
+  if (val === 'review') markReviewTs(id); else clearReviewTs(id);
   markAttendance();
   updateDayProgress();
+}
+function reviewTsMap() {
+  try {
+    const m = JSON.parse(localStorage.getItem('fluentia_review_ts_v1') || '{}');
+    return (m && typeof m === 'object') ? m : {};
+  } catch (e) { return {}; }
+}
+function saveReviewTsMap(m) {
+  try { localStorage.setItem('fluentia_review_ts_v1', JSON.stringify(m)); } catch (e) {}
+}
+function reviewTsOf(id) {
+  const t = reviewTsMap()[id];
+  return typeof t === 'number' ? t : 0;
+}
+function markReviewTs(id) {
+  if (!id) return;
+  const m = reviewTsMap();
+  m[id] = Date.now();
+  saveReviewTsMap(m);
+}
+function clearReviewTs(id) {
+  const m = reviewTsMap();
+  if (Object.prototype.hasOwnProperty.call(m, id)) { delete m[id]; saveReviewTsMap(m); }
+}
+function sortReviewNewest(list) {
+  // '다시 보기'로 표시한 시각(최신)이 맨 앞. 시각 정보가 없는 기존 데이터는 원래 순서를 유지한다.
+  return list.map((w, i) => ({ w, i, ts: reviewTsOf(w.id) }))
+    .sort((a, b) => (b.ts - a.ts) || (a.i - b.i))
+    .map(x => x.w);
 }
 function updateDayProgress() {
   updateReviewFirstBanner();
@@ -16559,24 +16590,41 @@ function appendQuizHint(card, q, scope, rerender, markOut) {
   };
   card.appendChild(btn);
 }
-/* fluentia-resume-v1: 마지막 학습 위치 이어하기 */
+/* fluentia-resume-v2: 마지막 학습 위치 이어하기 — 앱별 저장 키 분리 + 보던 탭·목록 서브탭까지 복원 */
+var FLUENTIA_POS_SCOPE = 'all';
+var FLUENTIA_POSITION_KEY = 'fluentia_last_position_v2_' + FLUENTIA_POS_SCOPE;
+var FLUENTIA_LEGACY_POSITION_KEY = 'fluentia_last_position_v1';
+var FLUENTIA_RESUME_TABS = ['words', 'study', 'quiz', 'record', 'index'];
+var FLUENTIA_RESUME_SUBS = ['days', 'words', 'dict', 'bank'];
 var resumeReady = false;
 function saveLastPosition() {
   if (!resumeReady) return;
   try {
-    localStorage.setItem('fluentia_last_position_v1', JSON.stringify({
+    localStorage.setItem(FLUENTIA_POSITION_KEY, JSON.stringify({
+      scope: FLUENTIA_POS_SCOPE,
       lang: curLang, day: curDay, wordIdx: wordIdx, sentIdx: sentIdx,
       tab: (typeof activeTabName === 'function') ? activeTabName() : 'study',
       quizMode: (typeof quizMode !== 'undefined') ? quizMode : 'daily',
       wordFilter: (typeof wordFilter !== 'undefined') ? wordFilter : 'all',
+      idxSub: (typeof idxSub !== 'undefined') ? idxSub : 'days',
       ts: Date.now()
     }));
   } catch (e) {}
 }
-function restoreLastPosition() {
+function loadLastPosition() {
   var pos = null;
-  try { pos = JSON.parse(localStorage.getItem('fluentia_last_position_v1') || 'null'); } catch (e) {}
-  if (!pos || !DATA[pos.lang]) return 'study';
+  try { pos = JSON.parse(localStorage.getItem(FLUENTIA_POSITION_KEY) || 'null'); } catch (e) {}
+  if (pos && pos.lang && DATA[pos.lang]) return pos;
+  if (pos) return null;
+  // 이전 v1 키는 앱 구분이 없어 같은 origin 의 /all/·/en/·/jp/·/th/ 가 서로 덮어썼다.
+  // 지금 앱 DATA 에 있는 언어일 때만(= 이 앱에서 저장한 위치일 때만) 한 번 옮겨 온다.
+  var legacy = null;
+  try { legacy = JSON.parse(localStorage.getItem(FLUENTIA_LEGACY_POSITION_KEY) || 'null'); } catch (e) {}
+  return (legacy && legacy.lang && DATA[legacy.lang]) ? legacy : null;
+}
+function restoreLastPosition() {
+  var pos = loadLastPosition();
+  if (!pos) return 'study';
   curLang = pos.lang;
   curDay = isValidDay(curLang, pos.day) ? Number(pos.day) : getLastDay(curLang);
   var dayObj = DATA[curLang].days[curDay] || {};
@@ -16586,6 +16634,7 @@ function restoreLastPosition() {
   sentIdx = sentLen ? Math.min(Math.max(0, Number(pos.sentIdx) || 0), sentLen - 1) : 0;
   if (pos.wordFilter === 'detail' || pos.wordFilter === 'all') wordFilter = pos.wordFilter;
   if (typeof quizMode !== 'undefined') quizMode = pos.quizMode === 'compare' ? 'compare' : 'daily';
+  if (typeof idxSub !== 'undefined' && FLUENTIA_RESUME_SUBS.indexOf(pos.idxSub) >= 0) idxSub = pos.idxSub;
   var jpMode = !(typeof isEnLang === 'function' && isEnLang(curLang));
   var root = document.getElementById('appRoot');
   if (root) root.classList.toggle('jp-mode', jpMode);
@@ -16603,7 +16652,7 @@ function restoreLastPosition() {
   } catch (e) {}
   if (typeof updateEnLevelBar === 'function') updateEnLevelBar();
   if (typeof updateLevelBar === 'function') updateLevelBar();
-  return ['words', 'study', 'quiz', 'record', 'index'].indexOf(pos.tab) >= 0 ? pos.tab : 'study';
+  return FLUENTIA_RESUME_TABS.indexOf(pos.tab) >= 0 ? pos.tab : 'study';
 }
 
 function renderBankQuiz() {
@@ -16717,6 +16766,7 @@ function renderRecord() {
       });
     });
   });
+  items.sort((a, b) => reviewTsOf(b.id) - reviewTsOf(a.id));
   const wrongQuiz = loadWrongQuizIds(curLang);
   rev.innerHTML = '';
   const todayLine = document.createElement('p');
@@ -16940,6 +16990,7 @@ function setIdxSub(sub) {
   vocabSearchCollapsedGroups = {};
   vocabSearchClosedItems = {};
   renderIndex();
+  if (typeof saveLastPosition === 'function') saveLastPosition();
 }
 
 function syncIndexSubUI(active) {
@@ -18792,12 +18843,17 @@ function isEnLang(lang) { return lang === 'enz' || lang === 'eni' || lang === 'e
 
 /* ---- 동적 단어 퀴즈 (fluentia-dynamic-quiz-v1): 단어→뜻 / 뜻→단어 / 예문 빈칸 ---- */
 function dynNorm(x) { return String(x == null ? '' : x).trim().toLowerCase(); }
+/* 기계적 조합·자리표시 예문(예: 「바다 방법」, 「場所」を使った自然な例文です。)은 퀴즈 풀에서 뺀다. */
+function dynTemplateEx(ex) {
+  const s = String(ex || '');
+  return /日常会話でよく使う/.test(s) || /自然な例文です/.test(s);
+}
 function dynWordPool(lang) {
   const out = []; const seen = new Set();
   const days = (DATA[lang] && DATA[lang].days) || {};
   /* #970 4번: 같은 레벨·품사·범주 오답을 고를 수 있게 단어 메타데이터(level/pos/cat)를 보존한다. */
   const dayLevel = { enz: 'A2', eni: 'A2', en: 'B1', enm: 'B2', ena: 'C1', n5: 'N5', n4: 'N4', n3: 'N3', n2: 'N2', jp: 'N1' }[lang] || '';
-  Object.values(days).forEach(d => {
+  Object.entries(days).forEach(([dk, d]) => {
     (d.words || []).forEach(w => {
       if (!w || !w.w || !w.m) return;
       const k = dynNorm(w.w) + '|' + dynNorm(w.m);
@@ -18806,23 +18862,25 @@ function dynWordPool(lang) {
       out.push(Object.assign({}, w, {
         level: w.level || dayLevel,
         pos: w.pos || '',
-        cat: w.cat || ''
+        cat: w.cat || '',
+        _day: Number(dk) || 0
       }));
     });
   });
   /* fluentia-wordbank-v1: 단어 도감 단어도 동적 퀴즈 풀에 포함(현재 레벨 급수만) */
   try {
     const bankLevels = { enz: ['A2'], eni: ['A2', 'B1'], en: ['B1', 'B2'], enm: ['B2', 'C1'], ena: ['C1'],
-      n5: ['N5'], n4: ['N4'], n3: ['N3'], n2: ['N2'], n1: ['N1'], jp: ['N5', 'N4', 'N3', 'N2', 'N1'] }[lang];
+      n5: ['N5'], n4: ['N4'], n3: ['N3'], n2: ['N2'], n1: ['N1'], jp: ['N1'] }[lang];
     const bankLang = (lang === 'jp' || /^n[1-5]$/.test(lang)) ? 'jp'
       : (['enz', 'eni', 'en', 'enm', 'ena'].indexOf(lang) >= 0 ? 'en' : null);
     if (bankLevels && bankLang && typeof BANK_VOCAB !== 'undefined') {
       (BANK_VOCAB[bankLang] || []).forEach((w, i) => {
         if (!w || !w.w || !w.m || bankLevels.indexOf(w.level) < 0) return;
+        if (dynTemplateEx(w.ex)) return;
         const k = dynNorm(w.w) + '|' + dynNorm(w.m);
         if (seen.has(k)) return;
         seen.add(k);
-        out.push({ id: 'bank_' + bankLang + '_' + i, w: w.w, m: w.m, ex: w.ex || '', level: w.level || '', pos: w.pos || '', cat: w.cat || '' });
+        out.push({ id: 'bank_' + bankLang + '_' + i, w: w.w, m: w.m, ex: w.ex || '', level: w.level || '', pos: w.pos || '', cat: w.cat || '', _day: 0 });
       });
     }
   } catch (e) {}
@@ -18913,8 +18971,24 @@ function dynMakeQuestions(lang, count) {
   if (pool.length < 4 || count <= 0) return [];
   const th = (lang === 'beg' || lang === 'mid' || lang === 'adv');
   const recent = new Set(dynLoadRecent(lang));
-  const ordered = shuffleArr(pool.filter(w => !recent.has(w.id)))
-    .concat(shuffleArr(pool.filter(w => recent.has(w.id))));
+  let ordered;
+  if (lang === 'jp') {
+    // 일본어 N1: 학습 중인 Day 단어 → 지난 Day 단어 → N1 단어장(실제 단어) 순으로 우선 출제한다.
+    const rank = w => (w._day === curDay ? 0 : (w._day ? 1 : 2));
+    const skipRecent = pool.filter(w => !recent.has(w.id));
+    const onlyRecent = pool.filter(w => recent.has(w.id));
+    ordered = [].concat(
+      shuffleArr(skipRecent.filter(w => rank(w) === 0)),
+      shuffleArr(skipRecent.filter(w => rank(w) === 1)),
+      shuffleArr(skipRecent.filter(w => rank(w) === 2)),
+      shuffleArr(onlyRecent.filter(w => rank(w) === 0)),
+      shuffleArr(onlyRecent.filter(w => rank(w) === 1)),
+      shuffleArr(onlyRecent.filter(w => rank(w) === 2))
+    );
+  } else {
+    ordered = shuffleArr(pool.filter(w => !recent.has(w.id)))
+      .concat(shuffleArr(pool.filter(w => recent.has(w.id))));
+  }
   const types = shuffleArr(['w2m', 'm2w', 'blank']);
   const out = []; const used = new Set();
   for (const word of ordered) {
