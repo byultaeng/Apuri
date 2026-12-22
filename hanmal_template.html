@@ -326,6 +326,14 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   }
   .quiz-exp.ok { border-left: 3px solid var(--ok); }
   .quiz-exp.bad { border-left: 3px solid var(--bad); }
+  .quiz-listen-btn {
+    margin-top: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+    padding: 9px 13px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer;
+    min-height: 40px; font-family: inherit;
+  }
+  .quiz-listen-btn:active { filter: brightness(0.97); }
+  .quiz-listen-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+
   .quiz-mode-switch {
     display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
     background: var(--surface-sub); padding: 4px; border-radius: 14px; margin-bottom: 12px;
@@ -586,7 +594,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 </style>
 <script>
 /* fluentia-day-rename-v1 */
-var DAY_TOPICS = {"enz": ["자기소개·빈도", "원하다·필요하다", "묻고 답하기", "하루 일과", "장소·위치", "할 수 있다·상태", "과거·지난 일", "미래·제안·초대"], "eni": ["의무·계획·부탁", "과거 습관·경험", "목적·이유", "비교·선호", "충고·금지·추측", "존재·수량·묻기", "현재완료·이미/아직", "수동태·되어야 한다"], "en": ["예정·임박·계획", "익숙함·과거 습관", "의무·금지·충고", "가능성·추측", "선호·습관·목적", "양보·대조", "-ing vs to부정사", "too vs enough"], "enm": ["~하자마자·비로소", "조건 표현", "수동·사역·필요", "관계대명사", "과거 조동사", "제안·요구 that절", "가정·조건·결과", "양보·대조·상관접속사"], "ena": ["강조구문", "부정·only 도치", "분사구문", "명사절·양보", "미래완료·과거의 미래", "가정법·소망", "양보·우려·관계부사", "조건·비교·성향"], "n5": ["조사 は·が·に·で·を", "진행·형용사·시간", "형용사 활용·허가·부탁", "희망·비교·이동 목적", "수량·가격·권유", "존재·전후·방향", "나열 조사 と·や·か", "형용사 부사형·변화"], "n4": ["시도·준비·동시 동작", "완료·양태·쉬움/어려움", "목적·조건·막 ~한 참", "경험·설명·가정", "충고·의무·추측", "이유·역접·의지", "추측 표현 비교", "수동·사역·사역수동"], "n3": ["결심·당연·기준", "한정·원인 평가", "기간·부분 부정·반복", "대상·이후·대신/반면", "동시·경향·~답다", "비례·조건·겸사", "당연·충고·금지", "次第 표현 비교"], "n2": ["어쩔 수 없음·양보·변화", "불가능·확신·정반대", "역접·동반·가능성", "우려·범위·계기", "어려움·한정·필연", "무관·대응·관련", "앞서서 표현 비교", "なり·だの·やら"], "jp": ["わけ 표현", "かねる·ようがない", "부정 조건·어쩔 수 없음", "확신·한정·최선", "진행·대조·역접", "동반·변화·따름", "기준에 따라", "ずくめ·だらけ·まみれ·めく"], "beg": ["หัวข้อ·ประธาน·คำว่า เป็น", "สถานที่·อดีต·อยาก", "กรรม·ขอร้อง·ห้าม", "เชื่อมประโยค·ก็/เท่านั้น·จาก-ถึง", "กับ·ไม่/ทำไม่ได้·ต้อง/ได้", "อนาคต·ความตั้งใจ·สัญญา", "เคยทำ·ระหว่าง·ก่อน-หลัง", "ความรู้สึก·สิ่งที่พบ·การยืนยัน"], "mid": ["นิสัย·เหตุผล·ดูเหมือน", "เพราะ·ถ้าในอดีต·น่าลอง/เกือบ", "ไม่ต้องพูดถึง·ตรงข้าม·เพื่อให้", "ก็จริงแต่·อาจจะ·หลังจาก", "กลัวว่า·ไม่มีทาง·ระหว่าง", "สังเกตแล้ว·เหตุที่พบ·มากเท่าที่", "แกล้งทำ·จบลง·ยิ่งกว่านั้น", "พอลองดู·ทำไปเรื่อย·ยังดีกว่า"], "adv": ["ขึ้นอยู่กับ·ถือว่า·ไม่เพียงแต่", "เหตุไม่คาดคิด·โอกาส·ถึงขั้น", "สมมติในอดีต·ถึงแม้", "มักจะ·ในขณะที่·จำเป็น", "ทำบ้างไม่ทำบ้าง·ธรรมดา·แม้ว่า", "สุดขีด·แน่นอน·ไม่ต้องพูดถึง", "ดูราว·เจตนา·คาดว่า", "แนวโน้ม·แม้จะ·เพียงเท่านั้น"]};
+var DAY_TOPICS = {"enz": ["자기소개·빈도", "원하다·필요하다", "묻고 답하기", "하루 일과", "장소·위치", "할 수 있다·상태", "과거·지난 일", "미래·제안·초대", "many·much·some·any"], "eni": ["의무·계획·부탁", "과거 습관·경험", "목적·이유", "비교·선호", "충고·금지·추측", "존재·수량·묻기", "현재완료·이미/아직", "수동태·되어야 한다", "another·other·each·every"], "en": ["예정·임박·계획", "익숙함·과거 습관", "의무·금지·충고", "가능성·추측", "선호·습관·목적", "양보·대조", "-ing vs to부정사", "too vs enough", "say·tell·speak·talk"], "enm": ["~하자마자·비로소", "조건 표현", "수동·사역·필요", "관계대명사", "과거 조동사", "제안·요구 that절", "가정·조건·결과", "양보·대조·상관접속사", "by·until·during·while"], "ena": ["강조구문", "부정·only 도치", "분사구문", "명사절·양보", "미래완료·과거의 미래", "가정법·소망", "양보·우려·관계부사", "조건·비교·성향", "but for·were it not for"], "n5": ["조사 は·が·に·で·を", "진행·형용사·시간", "형용사 활용·허가·부탁", "희망·비교·이동 목적", "수량·가격·권유", "존재·전후·방향", "나열 조사 と·や·か", "형용사 부사형·변화", "だけ·しか·ばかり"], "n4": ["시도·준비·동시 동작", "완료·양태·쉬움/어려움", "목적·조건·막 ~한 참", "경험·설명·가정", "충고·의무·추측", "이유·역접·의지", "추측 표현 비교", "수동·사역·사역수동", "てあげる·てくれる·てもらう"], "n3": ["결심·당연·기준", "한정·원인 평가", "기간·부분 부정·반복", "대상·이후·대신/반면", "동시·경향·~답다", "비례·조건·겸사", "당연·충고·금지", "次第 표현 비교", "ことにする·ことになる"], "n2": ["어쩔 수 없음·양보·변화", "불가능·확신·정반대", "역접·동반·가능성", "우려·범위·계기", "어려움·한정·필연", "무관·대응·관련", "앞서서 표현 비교", "なり·だの·やら", "限り·限りでは·に限り"], "jp": ["わけ 표현", "かねる·ようがない", "부정 조건·어쩔 수 없음", "확신·한정·최선", "진행·대조·역접", "동반·변화·따름", "기준에 따라", "ずくめ·だらけ·まみれ·めく", "んばかり·とばかりに"], "beg": ["หัวข้อ·ประธาน·คำว่า เป็น", "สถานที่·อดีต·อยาก", "กรรม·ขอร้อง·ห้าม", "เชื่อมประโยค·ก็/เท่านั้น·จาก-ถึง", "กับ·ไม่/ทำไม่ได้·ต้อง/ได้", "อนาคต·ความตั้งใจ·สัญญา", "เคยทำ·ระหว่าง·ก่อน-หลัง", "ความรู้สึก·สิ่งที่พบ·การยืนยัน", "เงื่อนไข·ตอนที่·ระหว่างทำ"], "mid": ["นิสัย·เหตุผล·ดูเหมือน", "เพราะ·ถ้าในอดีต·น่าลอง/เกือบ", "ไม่ต้องพูดถึง·ตรงข้าม·เพื่อให้", "ก็จริงแต่·อาจจะ·หลังจาก", "กลัวว่า·ไม่มีทาง·ระหว่าง", "สังเกตแล้ว·เหตุที่พบ·มากเท่าที่", "แกล้งทำ·จบลง·ยิ่งกว่านั้น", "พอลองดู·ทำไปเรื่อย·ยังดีกว่า", "ถือโอกาส·ระหว่างทาง·จังหวะที่"], "adv": ["ขึ้นอยู่กับ·ถือว่า·ไม่เพียงแต่", "เหตุไม่คาดคิด·โอกาส·ถึงขั้น", "สมมติในอดีต·ถึงแม้", "มักจะ·ในขณะที่·จำเป็น", "ทำบ้างไม่ทำบ้าง·ธรรมดา·แม้ว่า", "สุดขีด·แน่นอน·ไม่ต้องพูดถึง", "ดูราว·เจตนา·คาดว่า", "แนวโน้ม·แม้จะ·เพียงเท่านั้น", "ในเมื่อ·ถ้าจะทำ·ตราบเท่าที่"]};
 function dayLabel(lang, d) {
   var t = (DAY_TOPICS[lang] || [])[Number(d) - 1] || '';
   return String(d).padStart(2, '0') + (t ? ' ' + t : '');
@@ -2056,6 +2064,53 @@ function newQuizSet() {
   return st;
 }
 
+/* fluentia-quiz-listen-v1: 해설에서 정답 문장 바로 듣기.
+   새 오디오 파일 없이, 맞는 기존 클립이 있으면 재사용하고 없으면 기기 음성으로 읽는다. */
+function quizListenText(q) {
+  if (!q) return '';
+  var strip = function (x) {
+    var s = String(x == null ? '' : x).trim();
+    if (typeof dynStripExMeaning === 'function') s = dynStripExMeaning(s);
+    return s.replace(/\s+/g, ' ').trim();
+  };
+  if (q.wnEx) return strip(q.wnEx);
+  var answer = String((q.choices && q.choices[q.ans]) || '').trim();
+  var question = String(q.q || '').trim();
+  if (question.indexOf('___') >= 0) {
+    var lines = question.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var sentence = lines.filter(function (x) { return x.indexOf('___') >= 0; }).pop() || question;
+    return strip(sentence.replace(/___/g, answer).replace(/\s*\([^)]*\)\s*$/, ''));
+  }
+  if (q.wnWord) return strip(q.wnWord);
+  return strip(answer);
+}
+function quizListenLang() {
+  var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  if (th) return 'ko-KR';
+  if (typeof isEnLang === 'function' && isEnLang(curLang)) return 'en-US';
+  if (curLang === 'jp' || /^n[1-5]$/.test(String(curLang || ''))) return 'ja-JP';
+  return (DATA[curLang] && DATA[curLang].ttsLang) || 'en-US';
+}
+function appendQuizListenBtn(card, q) {
+  var text = quizListenText(q);
+  if (!text) return;
+  var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  var label = th ? '🔊 ฟังประโยคคำตอบ' : '🔊 정답 문장 듣기';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'quiz-listen-btn';
+  btn.textContent = label;
+  btn.setAttribute('aria-label', label + ': ' + text);
+  btn.onclick = function () {
+    var lang = quizListenLang();
+    var clipId = '';
+    if (typeof gdAudioClipId === 'function') {
+      clipId = gdAudioClipId(lang === 'ja-JP' ? 'jp' : 'en', text) || '';
+    }
+    playItemAudio(clipId, text, lang, btn, label);
+  };
+  card.appendChild(btn);
+}
 function renderQuiz() {
   let st = loadQuizState();
   if (!st) st = newQuizSet();
@@ -2100,6 +2155,7 @@ function renderQuiz() {
       exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
       exp.textContent = (chosen === q.ans ? '⭕ ถูกต้อง! คำอธิบาย: ' : `❌ ผิด · คำตอบที่ถูก: ${q.choices[q.ans]} — คำอธิบาย: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));
       card.appendChild(exp);
+      appendQuizListenBtn(card, q);
       const _hint = document.createElement('p');
       _hint.className = 'quiz-retry-hint';
       _hint.textContent = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0
@@ -2253,6 +2309,7 @@ function renderBankQuiz() {
       exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
       exp.textContent = (chosen === q.ans ? '⭕ ถูกต้อง! คำอธิบาย: ' : `❌ ผิด · คำตอบที่ถูก: ${q.choices[q.ans]} — คำอธิบาย: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));
       card.appendChild(exp);
+      appendQuizListenBtn(card, q);
       const _hint = document.createElement('p');
       _hint.className = 'quiz-retry-hint';
       _hint.textContent = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0
