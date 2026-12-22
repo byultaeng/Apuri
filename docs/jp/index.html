@@ -1135,8 +1135,24 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v91-1afecf4a2108';
+const APP_VERSION = 'lang-study-v92-fix970';
 const AUDIO_CLIPS = {
+  qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
+  qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
+  qlx_en_e38c3c2bd4f2a397: ['../audio/en_us_fix970_1.mp3', 6.500, 9.660],
+  qlx_en_84d97de80a30db26: ['../audio/en_us_fix970_1.mp3', 9.850, 13.090],
+  qlx_en_fb49855bbe26022f: ['../audio/en_us_fix970_1.mp3', 13.280, 16.720],
+  qlx_en_1ec6aef0828922ce: ['../audio/en_us_fix970_1.mp3', 16.910, 19.310],
+  qlx_en_9c3870f05f0f13f2: ['../audio/en_us_fix970_1.mp3', 19.500, 22.140],
+  qlx_en_58263e5060f00a66: ['../audio/en_us_fix970_1.mp3', 22.330, 25.250],
+  qlx_en_f4cd3f9f58c58d07_gb: ['../audio/en_gb_fix970_1.mp3', 0.000, 3.480],
+  qlx_en_6e4be17a52a815c0_gb: ['../audio/en_gb_fix970_1.mp3', 3.670, 6.710],
+  qlx_en_e38c3c2bd4f2a397_gb: ['../audio/en_gb_fix970_1.mp3', 6.900, 10.140],
+  qlx_en_84d97de80a30db26_gb: ['../audio/en_gb_fix970_1.mp3', 10.330, 13.810],
+  qlx_en_fb49855bbe26022f_gb: ['../audio/en_gb_fix970_1.mp3', 14.000, 17.360],
+  qlx_en_1ec6aef0828922ce_gb: ['../audio/en_gb_fix970_1.mp3', 17.550, 20.270],
+  qlx_en_9c3870f05f0f13f2_gb: ['../audio/en_gb_fix970_1.mp3', 20.460, 22.980],
+  qlx_en_58263e5060f00a66_gb: ['../audio/en_gb_fix970_1.mp3', 23.170, 25.810],
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
   ew103: ['../audio/en_words_d1.mp3', 3.744, 4.732],
@@ -14278,7 +14294,7 @@ const DATA = {
           { id: 'ew156', w: 'estimate', sub: '명사/동사', pos: '명사/동사', m: '견적, 추정 / 추정하다', ex: 'The contractor gave us a repair estimate.', exm: '시공업체가 수리 견적을 내줬어요.' },
           { id: 'ew157', w: 'accountant', sub: '명사', pos: '명사', m: '회계사', ex: 'Our accountant prepared the tax documents.', exm: '우리 회계사가 세금 서류를 준비했어요.' },
           { id: 'ew158', w: 'asset', sub: '명사', pos: '명사', m: '자산', ex: "Real estate is one of the firm's largest assets.", exm: '부동산은 그 회사의 가장 큰 자산 중 하나예요.' },
-          { id: 'ew159', w: 'investment', sub: '명사', pos: '명사', m: '투자', ex: 'Investing in new machinery was a smart move.', exm: '새 기계에 투자한 것은 현명한 선택이었어요.' },
+          { id: 'ew159', w: 'investment', sub: '명사', pos: '명사', m: '투자', ex: 'This investment will pay off in a few years.', exm: '이 투자는 몇 년 안에 성과를 낼 거예요.' },
           { id: 'ew160', w: 'shareholder', sub: '명사', pos: '명사', m: '주주', ex: 'The annual shareholder meeting is in March.', exm: '연례 주주 총회는 3월에 열려요.' }
         ],
         sents: [
@@ -14458,15 +14474,15 @@ const DATA = {
         ],
         words: [
           { id: 'ew181', w: 'consecutive', sub: '형용사', pos: '형용사', m: '연속적인', ex: 'The team worked consecutive shifts last week.', exm: '그 팀은 지난주에 연속 교대 근무를 했어요.' },
-          { id: 'ew182', w: 'upgrade', sub: '동사/명사', pos: '동사/명사', m: '업그레이드하다 / 업그레이드', ex: 'The vendor said the upgrade was prompt.', exm: '그 판매업체는 업그레이드가 신속했다고 말했어요.' },
-          { id: 'ew183', w: 'economic', sub: '형용사', pos: '형용사', m: '경제의', ex: 'The report covers consecutive economic changes.', exm: '그 보고서는 연속된 경제 변화를 다뤄요.' },
-          { id: 'ew184', w: 'vendor', sub: '명사', pos: '명사', m: '판매업체, 공급업체', ex: 'She will speak to the vendor about the premium model.', exm: '그녀는 판매업체와 프리미엄 모델에 대해 이야기할 거예요.' },
-          { id: 'ew185', w: 'distributor', sub: '명사', pos: '명사', m: '유통업체, 배급사', ex: 'The distributor told the team about the defective batch.', exm: '그 유통업체는 팀에게 결함 있는 배치에 대해 말했어요.' },
+          { id: 'ew182', w: 'upgrade', sub: '동사/명사', pos: '동사/명사', m: '업그레이드하다 / 업그레이드', ex: 'I need to upgrade my phone soon.', exm: '곧 휴대폰을 업그레이드해야 해요.' },
+          { id: 'ew183', w: 'economic', sub: '형용사', pos: '형용사', m: '경제의', ex: 'The economic situation is getting better.', exm: '경제 상황이 나아지고 있어요.' },
+          { id: 'ew184', w: 'vendor', sub: '명사', pos: '명사', m: '판매업체, 공급업체', ex: 'We found a new vendor for office supplies.', exm: '사무용품을 공급할 새 업체를 찾았어요.' },
+          { id: 'ew185', w: 'distributor', sub: '명사', pos: '명사', m: '유통업체, 배급사', ex: 'The distributor delivers to stores every morning.', exm: '그 유통업체는 매일 아침 가게에 배송해요.' },
           { id: 'ew186', w: 'defective', sub: '형용사', pos: '형용사', m: '결함이 있는', ex: 'Please ask the distributor to check the defective box.', exm: '유통업체에 결함 있는 박스를 확인해 달라고 부탁해 주세요.' },
           { id: 'ew187', w: 'prompt', sub: '형용사', pos: '형용사', m: '신속한', ex: 'The vendor gives prompt replies to every order.', exm: '그 판매업체는 모든 주문에 신속하게 답해요.' },
           { id: 'ew188', w: 'customized', sub: '형용사', pos: '형용사', m: '맞춤형의', ex: 'The manager asked for customized parts.', exm: '매니저는 맞춤형 부품을 요청했어요.' },
           { id: 'ew189', w: 'premium', sub: '형용사', pos: '형용사', m: '고급의, 프리미엄의', ex: 'She talks with customers about the premium plan.', exm: '그녀는 고객들과 프리미엄 요금제에 대해 이야기해요.' },
-          { id: 'ew190', w: 'genuine', sub: '형용사', pos: '형용사', m: '진품의, 진짜의', ex: 'Please ask the vendor to send a genuine sample.', exm: '판매업체에 진품 샘플을 보내 달라고 부탁해 주세요.' }
+          { id: 'ew190', w: 'genuine', sub: '형용사', pos: '형용사', m: '진품의, 진짜의', ex: 'She gave me a genuine smile.', exm: '그녀는 진심 어린 미소를 지어 줬어요.' }
         ],
         sents: [
           { id: "es57", g: 0, ko: "그 판매업체는 업그레이드가 신속했다고 말했고, 우리에게 프리미엄 요금제에 대해 알려 주었어요.", t: "The vendor said the upgrade was prompt, and he told us about the premium plan.", r: "" },
