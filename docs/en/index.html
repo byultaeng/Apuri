@@ -303,12 +303,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .toast-msg.show { opacity: 1; }
-  /* #970 3·5·8번: 첫 화면 동적 개수(2줄) · 복습 배지/별 · 비교 퀴즈 레벨 안내 */
-  .day-count-summary {
-    margin: -2px 0 10px; padding: 8px 12px; border-radius: 12px;
-    background: var(--surface-sub); color: var(--ink-muted);
-    font-size: 12.5px; font-weight: 700; line-height: 1.55; white-space: pre-line;
-  }
+  /* #970 5·8번: 복습 배지/별 · 비교 퀴즈 레벨 안내 */
   .word-chip { position: relative; display: flex; min-width: 0; }
   .word-chip .word-list-btn { flex: 1 1 auto; min-width: 0; padding-right: 38px; }
   .word-chip-fav {
@@ -883,8 +878,6 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
     <button class="tab-btn" data-tab="record">🔁 복습</button>
   </div>
 
-  <p class="day-count-summary" id="dayCountSummary" aria-live="polite"></p>
-
     <button type="button" class="review-first hidden" id="reviewFirstBanner" aria-label="복습 먼저: 다시 볼 단어 카드로 이동">
       <span class="rf-icon" aria-hidden="true">🔁</span>
       <span class="rf-text">
@@ -1124,7 +1117,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v80-64866528b118';
+const APP_VERSION = 'lang-study-v81-dbcf4d6e51a4';
 const AUDIO_CLIPS = {
   ew101: ['../audio/en_words_d1.mp3', 0.000, 0.782],
   ew102: ['../audio/en_words_d1.mp3', 1.744, 2.758],
@@ -5665,26 +5658,6 @@ function updateWordFilterUI() {
   allBtn.classList.toggle('active', wordFilter !== 'detail');
   revBtn.classList.toggle('active', wordFilter === 'detail');
 }
-function getTodayQuizCount() {
-  try {
-    if (typeof loadQuizState === 'function' && typeof quizDayKey === 'function') {
-      const st = loadQuizState(curLang);
-      if (st && st.day === quizDayKey() && Array.isArray(st.ids) && st.ids.length) return st.ids.length;
-    }
-  } catch (e) {}
-  return 10;
-}
-function updateDayCountSummary() {
-  const el = document.getElementById('dayCountSummary');
-  if (!el) return;
-  const d = DATA[curLang] && DATA[curLang].days && DATA[curLang].days[curDay];
-  if (!d) { el.textContent = ''; return; }
-  const wc = getWordCounts();
-  const line1 = `🔤 단어 ${wc.today}${wc.review ? ` (+복습 ${wc.review})` : ''} · 📘 문법 ${(d.grammars || []).length}`;
-  const line2 = `✍️ 문장 ${(d.sents || []).length} · 🧩 퀴즈 ${getTodayQuizCount()}`;
-  el.textContent = line1 + '\n' + line2;
-}
-
 function getState(id) { return localStorage.getItem('lang_' + id) || ''; }
 function setState(id, val) {
   if (val) localStorage.setItem('lang_' + id, val);
@@ -5694,7 +5667,6 @@ function setState(id, val) {
 }
 function updateDayProgress() {
   updateReviewFirstBanner();
-  if (typeof updateDayCountSummary === 'function') updateDayCountSummary();
 }
 function todayStr() {
   const d = new Date();
@@ -8639,7 +8611,6 @@ function renderQuiz() {
   updateQuizRetryBar();
   renderBankQuiz();
   applyQuizMode();
-  if (typeof updateDayCountSummary === 'function') updateDayCountSummary();
 }
 
 function answerQuiz(qid, origIdx) {
