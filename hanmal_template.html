@@ -349,6 +349,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .quiz-mode-btn:active { opacity: 0.75; }
   .quiz-mode-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
   .kr-mode .quiz-mode-btn:focus-visible { box-shadow: 0 0 0 2px var(--kr-soft); }
+  .quiz-mode-btn[data-qmode="review"] { grid-column: 1 / -1; }
   .bank-quiz-title { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--ink-muted); }
   .toast-msg {
     position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); bottom: auto; transform: translateX(-50%);
@@ -759,6 +760,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
     <div class="quiz-mode-switch" id="quizModeSwitch" role="tablist" aria-label="ประเภทแบบทดสอบ">
       <button type="button" class="quiz-mode-btn active" data-qmode="daily" role="tab" aria-selected="true">📝 แบบทดสอบประจำวัน</button>
       <button type="button" class="quiz-mode-btn" data-qmode="compare" role="tab" aria-selected="false">🔍 แบบทดสอบเปรียบเทียบ</button>
+      <button type="button" class="quiz-mode-btn" data-qmode="review" role="tab" aria-selected="false">🔁 แบบทดสอบทบทวน</button>
     </div>
     <div id="quizDailyWrap">
       <div class="quiz-banner">
@@ -778,6 +780,17 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
         <button type="button" class="btn" id="bankQuizResetBtn">🔄 ชุดใหม่ (เริ่มใหม่)</button>
       </div>
       <div id="bankQuizCards"></div>
+    </div>
+    <div id="reviewQuizWrap" class="hidden">
+      <div class="quiz-banner">
+        <p class="qb-title" id="reviewQuizTitle">🔁 แบบทดสอบทบทวน</p>
+        <p class="qb-sub" id="reviewQuizSub">รวมเฉพาะคำที่กด «ทบทวน» · สูงสุด 10 ข้อ · เลือกความหมาย 4 ตัวเลือก</p>
+      </div>
+      <div class="quiz-head">
+        <span class="quiz-score" id="reviewQuizScore">ตอบถูก 0 / 0</span>
+        <button type="button" class="btn" id="reviewQuizResetBtn">🔄 ชุดใหม่ (เริ่มใหม่)</button>
+      </div>
+      <div id="reviewQuizList"></div>
     </div>
   </section>
 
@@ -1470,10 +1483,10 @@ function renderSent(opts) {
 function renderRecord() {
   const rev = document.getElementById('reviewList');
   const items = [];
-  Object.values(DATA[curLang].days).forEach(d => {
+  Object.entries(DATA[curLang].days).forEach(([dk, d]) => {
     d.words.forEach(w => {
       if (getState(w.id) === 'review') {
-        items.push({ id: w.id, t: w.w, s: `${w.sub} — ${w.m}`, speak: w.w });
+        items.push({ id: w.id, t: w.w, s: `${w.sub} — ${w.m}`, speak: w.w, word: true, day: Number(dk) || 0 });
       }
     });
     d.sents.forEach(s => {
@@ -1481,10 +1494,22 @@ function renderRecord() {
     });
   });
   items.sort((a, b) => reviewTsOf(b.id) - reviewTsOf(a.id));
+  rev.innerHTML = '';
+  const revQuizWords = getReviewWordList(curLang);
+  const rqBtn = document.createElement('button');
+  rqBtn.type = 'button';
+  rqBtn.className = 'btn primary';
+  rqBtn.id = 'reviewQuizStartBtn';
+  rqBtn.style.cssText = 'width:100%; margin-bottom:12px;';
+  rqBtn.textContent = `🔁 แบบทดสอบทบทวน (${revQuizWords.length} คำ)`;
+  rqBtn.onclick = () => { if (openReviewQuiz()) switchTab('quiz'); };
+  rev.appendChild(rqBtn);
   if (!items.length) {
-    rev.innerHTML = '<p style="font-size:13.5px; color:var(--ink-muted); margin:0;">ยังไม่มีรายการในกล่องทบทวน</p>';
+    const empty = document.createElement('p');
+    empty.style.cssText = 'font-size:13.5px; color:var(--ink-muted); margin:0;';
+    empty.textContent = 'ยังไม่มีรายการในกล่องทบทวน';
+    rev.appendChild(empty);
   } else {
-    rev.innerHTML = '';
     items.forEach(it => {
       const row = document.createElement('div');
       row.className = 'review-item';
@@ -1497,6 +1522,7 @@ function renderRecord() {
       playBtn.setAttribute('aria-label', 'ฟังเสียง');
       playBtn.onclick = () => {
         playItemAudio(it.id, it.speak, DATA[curLang].ttsLang, playBtn, '🔊');
+        if (it.word) gaWordAudioPlay(curLang, it.day);
       };
       const btn = document.createElement('button');
       btn.className = 'btn ok'; btn.style.padding = '5px 9px'; btn.style.fontSize = '12px';
@@ -1824,7 +1850,7 @@ function renderIndex() {
         b.type = 'button';
         b.className = 'btn';
         b.textContent = '🔊 ฟังเสียง';
-        b.onclick = () => playItemAudio(w.id, w.w, DATA[curLang].ttsLang, b, '🔊 ฟังเสียง');
+        b.onclick = () => { playItemAudio(w.id, w.w, DATA[curLang].ttsLang, b, '🔊 ฟังเสียง'); gaWordAudioPlay(curLang, dk); };
         btns.appendChild(b);
         detail.appendChild(btns);
         row.onclick = () => {
@@ -2201,6 +2227,7 @@ function renderQuiz() {
   document.getElementById('quizScore').textContent = `ตอบถูก ${correct} / ${st.ids.length}`;
   renderBankQuiz();
   applyQuizMode();
+  if (quizMode === 'review' && typeof renderReviewQuiz === 'function') renderReviewQuiz();
 }
 
 function answerQuiz(qid, origIdx) {
@@ -2219,7 +2246,217 @@ function answerQuiz(qid, origIdx) {
     else if (_wq && window.wnRecord) wnRecord('th', _wq, origIdx);
   }
   renderQuiz();
+  const _doneSt = loadQuizState();
+  if (_doneSt && _doneSt.ids.length && _doneSt.ids.every(id => typeof _doneSt.answers[id] === 'number')) {
+    gaQuizComplete('th', 'daily', quizStateKey() + '|' + _doneSt.ids.join(','), gaQuizScore(_doneSt), _doneSt.ids.length);
+  }
 }
+
+/* ---- 다시 보기 퀴즈 (fluentia-review-quiz-v1): 'ทบทวน' 단어만 모아 뜻 고르기 4지선다 ---- */
+function reviewQuizStateKey(lang) { return KR_STORAGE_PREFIX + 'quiz_review_' + lang; }
+function reviewQuizSig(words) { return (words || []).map(w => w.id).join(','); }
+function saveReviewQuizState(lang, st) {
+  try { localStorage.setItem(reviewQuizStateKey(lang), JSON.stringify(st)); } catch (e) {}
+}
+function loadReviewQuizState(lang) {
+  try {
+    const raw = localStorage.getItem(reviewQuizStateKey(lang));
+    if (!raw) return null;
+    const st = JSON.parse(raw);
+    if (!st || !Array.isArray(st.items) || !st.items.length || !Array.isArray(st.ids) || st.ids.length !== st.items.length) return null;
+    if (!Array.isArray(st.orders) || st.orders.length !== st.items.length) return null;
+    for (let i = 0; i < st.items.length; i++) {
+      const q = st.items[i];
+      const ord = st.orders[i];
+      if (!q || !Array.isArray(q.choices) || !Array.isArray(ord) || ord.length !== q.choices.length) return null;
+    }
+    if (!st.answers || typeof st.answers !== 'object') st.answers = {};
+    return st;
+  } catch (e) { return null; }
+}
+function reviewQuizDone(st) {
+  return !!(st && st.ids && st.ids.length && st.ids.every(id => typeof st.answers[id] === 'number'));
+}
+function reviewQuizQuestions(lang, words) {
+  const pool = dynWordPool(lang);
+  const out = []; const used = new Set();
+  shuffleArr(words).forEach(word => {
+    if (out.length >= 10) return;
+    if (!word || !word.id || !word.w || !word.m || used.has(word.id)) return;
+    const answerText = String(word.m).trim();
+    if (!answerText) return;
+    const ranked = shuffleArr(pool)
+      .map(cand => ({ cand, score: dynSimilarityScore(word, cand) }))
+      .sort((a, b) => b.score - a.score);
+    const seenChoice = new Set([dynNorm(answerText)]);
+    const distractors = [];
+    ranked.forEach(({ cand }) => {
+      if (distractors.length >= 3) return;
+      if (cand.id === word.id) return;
+      if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) return;
+      const text = String(cand.m || '').trim();
+      if (!text || seenChoice.has(dynNorm(text)) || dynChoiceOverlaps(text, answerText)) return;
+      seenChoice.add(dynNorm(text)); distractors.push(text);
+    });
+    if (distractors.length < 3) {
+      ranked.forEach(({ cand }) => {
+        if (distractors.length >= 3) return;
+        if (cand.id === word.id) return;
+        const text = String(cand.m || '').trim();
+        if (!text || seenChoice.has(dynNorm(text))) return;
+        seenChoice.add(dynNorm(text)); distractors.push(text);
+      });
+    }
+    if (distractors.length < 3) return;
+    const choices = shuffleArr([answerText].concat(distractors));
+    let exp = word.w + ' = ' + word.m;
+    if (word.ex) exp += ' · ' + word.ex;
+    out.push({
+      id: 'rev_' + lang + '_' + word.id + '_w2m',
+      q: '「' + word.w + '」 แปลว่าอะไร?',
+      choices: choices, ans: choices.indexOf(answerText), exp: exp,
+      rev: 1, wordId: word.id, wnWord: word.w, wnMeaning: word.m,
+      wnPos: word.pos || '', wnEx: word.ex || ''
+    });
+    used.add(word.id);
+  });
+  return out;
+}
+function newReviewQuizSet(lang, words) {
+  const list = words || getReviewWordList(lang);
+  const items = reviewQuizQuestions(lang, list);
+  if (!items.length) return null;
+  const st = {
+    sig: reviewQuizSig(list),
+    items: items,
+    ids: items.map(q => q.id),
+    orders: items.map(q => shuffleArr(q.choices.map((_, i) => i))),
+    answers: {}
+  };
+  saveReviewQuizState(lang, st);
+  return st;
+}
+function openReviewQuiz() {
+  const lang = curLang;
+  const words = getReviewWordList(lang);
+  if (words.length < 2) {
+    showToast('ต้องมีคำที่กด «ทบทวน» อย่างน้อย 2 คำ');
+    return false;
+  }
+  const prev = loadReviewQuizState(lang);
+  const sig = reviewQuizSig(words);
+  if (prev && prev.sig === sig && !reviewQuizDone(prev)) {
+    quizMode = 'review';
+    renderReviewQuiz();
+    applyQuizMode();
+    return true;
+  }
+  const fresh = newReviewQuizSet(lang, words);
+  if (!fresh) {
+    showToast('ต้องมีคำที่กด «ทบทวน» อย่างน้อย 2 คำ');
+    return false;
+  }
+  quizMode = 'review';
+  renderReviewQuiz();
+  applyQuizMode();
+  gaEvent('review_quiz_start', { lang: gaBaseLang(lang), count: fresh.ids.length });
+  return true;
+}
+function renderReviewQuiz() {
+  const lang = curLang;
+  const listEl = document.getElementById('reviewQuizList');
+  if (!listEl) return;
+  const st = loadReviewQuizState(lang);
+  const scoreEl = document.getElementById('reviewQuizScore');
+  listEl.innerHTML = '';
+  if (!st) {
+    if (scoreEl) scoreEl.textContent = 'ตอบถูก 0 / 0';
+    const p = document.createElement('p');
+    p.style.cssText = 'font-size:13.5px; color:var(--ink-muted); margin:0;';
+    p.textContent = 'ต้องมีคำที่กด «ทบทวน» อย่างน้อย 2 คำ';
+    listEl.appendChild(p);
+    return;
+  }
+  const byId = {};
+  st.items.forEach(q => { byId[q.id] = q; });
+  let correct = 0;
+  st.ids.forEach((qid, qi) => {
+    const q = byId[qid];
+    if (!q) return;
+    const order = st.orders[qi];
+    const chosen = st.answers[qid];
+    const answered = typeof chosen === 'number' && chosen >= 0 && chosen < q.choices.length;
+    if (answered && chosen === q.ans) correct++;
+    const card = document.createElement('div');
+    card.className = 'card quiz-card';
+    const num = document.createElement('div');
+    num.className = 'quiz-num';
+    num.textContent = `ข้อ ${qi + 1} · 🔁 ทบทวน`;
+    const qText = document.createElement('p');
+    qText.className = 'quiz-q';
+    qText.textContent = q.q;
+    card.appendChild(num);
+    card.appendChild(qText);
+    const choicesWrap = document.createElement('div');
+    choicesWrap.className = 'quiz-choices';
+    order.forEach(origIdx => {
+      const b = document.createElement('button');
+      b.className = 'quiz-choice';
+      b.textContent = q.choices[origIdx];
+      if (answered) {
+        if (origIdx === q.ans) b.classList.add('correct');
+        else if (origIdx === chosen) b.classList.add('wrong');
+      }
+      b.setAttribute('aria-pressed', answered && origIdx === chosen ? 'true' : 'false');
+      b.onclick = () => answerReviewQuiz(qid, origIdx);
+      choicesWrap.appendChild(b);
+    });
+    card.appendChild(choicesWrap);
+    if (answered) {
+      const exp = document.createElement('p');
+      exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
+      exp.textContent = (chosen === q.ans ? '⭕ ถูกต้อง! คำอธิบาย: ' : `❌ ผิด · คำตอบที่ถูก: ${q.choices[q.ans]} — คำอธิบาย: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));
+      card.appendChild(exp);
+      appendQuizListenBtn(card, q);
+      const _hint = document.createElement('p');
+      _hint.className = 'quiz-retry-hint';
+      _hint.textContent = 'แตะตัวเลือกเดิมอีกครั้งเพื่อยกเลิก · แตะตัวเลือกอื่นเพื่อเปลี่ยนคำตอบ';
+      card.appendChild(_hint);
+    }
+    listEl.appendChild(card);
+  });
+  if (scoreEl) scoreEl.textContent = `ตอบถูก ${correct} / ${st.ids.length}`;
+}
+function answerReviewQuiz(qid, origIdx) {
+  const lang = curLang;
+  const st = loadReviewQuizState(lang);
+  if (!st || st.ids.indexOf(qid) < 0) return;
+  const q = st.items.find(x => x && x.id === qid);
+  const sk = 'review|' + lang + '|' + st.ids.join(',');
+  if (st.answers[qid] === origIdx) {
+    delete st.answers[qid];
+    saveReviewQuizState(lang, st);
+    if (q && window.qrReset) qrReset(lang, q, sk, false);
+  } else {
+    st.answers[qid] = origIdx;
+    saveReviewQuizState(lang, st);
+    if (q && window.qrRecord) qrRecord(lang, q, origIdx, sk, false);
+    else if (q && window.wnRecord) wnRecord(lang, q, origIdx);
+  }
+  renderReviewQuiz();
+  if (reviewQuizDone(st)) {
+    gaQuizComplete('th', 'review', st.ids.join(','), gaQuizScore(st), st.ids.length);
+  }
+}
+document.getElementById('reviewQuizResetBtn').onclick = () => {
+  const lang = curLang;
+  const words = getReviewWordList(lang);
+  if (words.length < 2) { showToast('ต้องมีคำที่กด «ทบทวน» อย่างน้อย 2 คำ'); return; }
+  const fresh = newReviewQuizSet(lang, words);
+  if (!fresh) { showToast('ต้องมีคำที่กด «ทบทวน» อย่างน้อย 2 คำ'); return; }
+  renderReviewQuiz();
+  gaEvent('review_quiz_start', { lang: gaBaseLang(lang), count: fresh.ids.length });
+};
 
 /* ---- แบบทดสอบเปรียบเทียบ (비교 퀴즈): 20문제 중 직전 5문제 제외 랜덤 5문제 + 보기 셔플 ---- */
 const BANK_QUIZ = {
@@ -2268,6 +2505,47 @@ function hideToast() {
   if (appToastTimer) { clearTimeout(appToastTimer); appToastTimer = null; }
   const t = document.getElementById('appToast');
   if (t) t.classList.remove('show');
+}
+/* ---- GA4 학습 이벤트 (fluentia-ga-events-v1). gtag 는 GitHub Pages 빌드에만 심긴다.
+   gtag 미로드(오프라인·차단)에서도 에러 없이 무시하고, 개인정보 없이
+   lang·level·day·quiz_type·score·total·count 만 보낸다. ---- */
+function gaEvent(name, params) {
+  try {
+    if (typeof gtag !== 'function') return;
+    gtag('event', name, params || {});
+  } catch (e) {}
+}
+function gaBaseLang(lang) {
+  lang = String(lang || '');
+  if (lang === 'th' || lang === 'beg' || lang === 'mid' || lang === 'adv') return 'th';
+  if (lang === 'jp' || /^n[1-5]$/.test(lang)) return 'jp';
+  return 'en';
+}
+function gaLevelOf(lang) {
+  const enMap = { enz: 'starter', eni: 'intro', en: 'beginner', enm: 'intermediate', ena: 'advanced' };
+  if (enMap[lang]) return enMap[lang];
+  if (/^n[1-5]$/.test(lang)) return String(lang).toUpperCase();
+  if (lang === 'jp') return 'N1';
+  if (lang === 'th' || lang === 'beg' || lang === 'mid' || lang === 'adv') return lang === 'th' ? String(curLang || 'beg') : lang;
+  return String(lang || '');
+}
+function gaWordAudioPlay(lang, day) {
+  gaEvent('word_audio_play', { lang: gaBaseLang(lang), level: gaLevelOf(lang), day: Number(day) || 0 });
+}
+const __gaQuizCompleteSent = {};
+function gaQuizComplete(lang, quizType, key, score, total) {
+  const k = String(quizType || '') + '|' + String(lang || '') + '|' + String(key || '');
+  if (__gaQuizCompleteSent[k]) return;
+  __gaQuizCompleteSent[k] = true;
+  gaEvent('quiz_complete', { lang: gaBaseLang(lang), quiz_type: String(quizType || ''), score: Number(score) || 0, total: Number(total) || 0 });
+}
+function gaQuizScore(st) {
+  let correct = 0;
+  (st.ids || []).forEach(id => {
+    const q = (st.items || []).find(x => x && x.id === id);
+    if (q && st.answers && st.answers[id] === q.ans) correct++;
+  });
+  return correct;
 }
 function bankLangKey() { return 'th'; }
 function bankShuffle(arr) {
@@ -2333,6 +2611,10 @@ function renderBankQuiz() {
           else if (window.wnRecord) wnRecord(bankLangKey(), q, ci);
         }
         renderBankQuiz();
+        if (questions.length && questions.every((qq, i) => typeof bankQuizAnswers[curLang + i] === 'number')) {
+          const _bScore = questions.filter((qq, i) => bankQuizAnswers[curLang + i] === qq.ans).length;
+          gaQuizComplete('th', 'compare', (set.indices || []).join(','), _bScore, questions.length);
+        }
       };
       wrap.appendChild(b);
     });
@@ -2357,8 +2639,10 @@ let quizMode = 'daily';
 function applyQuizMode() {
   const daily = document.getElementById('quizDailyWrap');
   const bank = document.getElementById('bankQuizWrap');
+  const review = document.getElementById('reviewQuizWrap');
   if (daily) daily.classList.toggle('hidden', quizMode !== 'daily');
   if (bank) bank.classList.toggle('hidden', quizMode !== 'compare');
+  if (review) review.classList.toggle('hidden', quizMode !== 'review');
   document.querySelectorAll('#quizModeSwitch .quiz-mode-btn').forEach(b => {
     const on = b.dataset.qmode === quizMode;
     b.classList.toggle('active', on);
@@ -2371,7 +2655,13 @@ function setQuizMode(m) {
   applyQuizMode();
 }
 document.querySelectorAll('#quizModeSwitch .quiz-mode-btn').forEach(b => {
-  b.onclick = () => setQuizMode(b.dataset.qmode);
+  b.onclick = () => {
+    if (b.dataset.qmode === 'review') {
+      if (openReviewQuiz() && typeof saveLastPosition === 'function') saveLastPosition();
+      return;
+    }
+    setQuizMode(b.dataset.qmode);
+  };
 });
 
 function activeTabName() {
@@ -2443,6 +2733,7 @@ document.getElementById('wordTtsBtn').onclick = () => {
   const w = getWordList()[wordIdx];
   if (!w) return;
   playItemAudio(w.id, w.w, DATA[curLang].ttsLang, document.getElementById('wordTtsBtn'), '🔊 ฟังเสียง');
+  gaWordAudioPlay(curLang, (w.originDay || curDay));
 };
 document.getElementById('wordRevBtn').onclick = () => {
   const list = getWordList();
@@ -2582,7 +2873,7 @@ function restoreLastPosition() {
   wordIdx = wordLen ? Math.min(Math.max(0, Number(pos.wordIdx) || 0), wordLen - 1) : 0;
   sentIdx = sentLen ? Math.min(Math.max(0, Number(pos.sentIdx) || 0), sentLen - 1) : 0;
   if (pos.wordFilter === 'detail' || pos.wordFilter === 'all') wordFilter = pos.wordFilter;
-  if (typeof quizMode !== 'undefined') quizMode = pos.quizMode === 'compare' ? 'compare' : 'daily';
+  if (typeof quizMode !== 'undefined') quizMode = (pos.quizMode === 'compare' || pos.quizMode === 'review') ? pos.quizMode : 'daily';
   try { localStorage.setItem(KR_STORAGE_PREFIX + 'level', curLang); } catch (e) {}
   if (typeof updateLevelBar === 'function') updateLevelBar();
   return FLUENTIA_RESUME_TABS.indexOf(pos.tab) >= 0 ? pos.tab : 'study';
@@ -3040,7 +3331,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     return !!(bar && !bar.classList.contains('hidden'));
   }
   function quizInProgress() { /* fluentia-bank-toggle-fix-v3: 보이는 퀴즈만 판정 */
-    var wraps = [document.getElementById('quizDailyWrap'), document.getElementById('bankQuizWrap')];
+    var wraps = [document.getElementById('quizDailyWrap'), document.getElementById('bankQuizWrap'), document.getElementById('reviewQuizWrap')];
     for (var w = 0; w < wraps.length; w++) {
       var wrap = wraps[w];
       if (!wrap || wrap.classList.contains('hidden') || wrap.offsetParent === null) continue;

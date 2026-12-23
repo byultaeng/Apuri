@@ -590,6 +590,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .quiz-mode-btn:active { opacity: 0.75; }
   .quiz-mode-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
   .jp-mode .quiz-mode-btn:focus-visible { box-shadow: 0 0 0 2px var(--jp-soft); }
+  .quiz-mode-btn[data-qmode="review"] { grid-column: 1 / -1; }
 
 
   /* Fluentia EN 난이도 선택 바 (왕초보·입문·초급·중급·고급, 44px 터치 영역) */
@@ -1026,6 +1027,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
     <div class="quiz-mode-switch" id="quizModeSwitch" role="tablist" aria-label="퀴즈 방식">
       <button type="button" class="quiz-mode-btn active" data-qmode="daily" role="tab" aria-selected="true">📝 오늘의 퀴즈</button>
       <button type="button" class="quiz-mode-btn" data-qmode="compare" role="tab" aria-selected="false">🔍 비교 퀴즈</button>
+      <button type="button" class="quiz-mode-btn" data-qmode="review" role="tab" aria-selected="false">🔁 다시 보기 퀴즈</button>
     </div>
     <div id="quizDailyWrap">
       <div class="quiz-banner">
@@ -1050,6 +1052,17 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
         <button type="button" class="btn" id="bankQuizResetBtn">🔄 새 문제 (초기화)</button>
       </div>
       <div id="bankQuizCards"></div>
+    </div>
+    <div id="reviewQuizWrap" class="hidden">
+      <div class="quiz-banner">
+        <p class="qb-title" id="reviewQuizTitle">🔁 다시 보기 퀴즈</p>
+        <p class="qb-sub" id="reviewQuizSub">'다시 보기'로 표시한 단어만 모아 빠르게 풀어요 · 최대 10문제 · 뜻 고르기 4지선다</p>
+      </div>
+      <div class="quiz-head">
+        <span class="quiz-score" id="reviewQuizScore">맞힌 개수 0 / 0</span>
+        <button type="button" class="btn" id="reviewQuizResetBtn">🔄 새 문제 (초기화)</button>
+      </div>
+      <div id="reviewQuizList"></div>
     </div>
   </section>
 
@@ -1166,7 +1179,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v93-bd6108ebb84a';
+const APP_VERSION = 'lang-study-v94-8b191d9b4e78';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -16489,6 +16502,47 @@ function hideToast() {
   const t = document.getElementById('appToast');
   if (t) t.classList.remove('show');
 }
+/* ---- GA4 학습 이벤트 (fluentia-ga-events-v1). gtag 는 GitHub Pages 빌드에만 심긴다.
+   gtag 미로드(오프라인·차단)에서도 에러 없이 무시하고, 개인정보 없이
+   lang·level·day·quiz_type·score·total·count 만 보낸다. ---- */
+function gaEvent(name, params) {
+  try {
+    if (typeof gtag !== 'function') return;
+    gtag('event', name, params || {});
+  } catch (e) {}
+}
+function gaBaseLang(lang) {
+  lang = String(lang || '');
+  if (lang === 'beg' || lang === 'mid' || lang === 'adv') return 'th';
+  if (lang === 'jp' || /^n[1-5]$/.test(lang)) return 'jp';
+  return 'en';
+}
+function gaLevelOf(lang) {
+  const enMap = { enz: 'starter', eni: 'intro', en: 'beginner', enm: 'intermediate', ena: 'advanced' };
+  if (enMap[lang]) return enMap[lang];
+  if (/^n[1-5]$/.test(lang)) return String(lang).toUpperCase();
+  if (lang === 'jp') return 'N1';
+  if (lang === 'beg' || lang === 'mid' || lang === 'adv') return lang;
+  return String(lang || '');
+}
+function gaWordAudioPlay(lang, day) {
+  gaEvent('word_audio_play', { lang: gaBaseLang(lang), level: gaLevelOf(lang), day: Number(day) || 0 });
+}
+const __gaQuizCompleteSent = {};
+function gaQuizComplete(lang, quizType, key, score, total) {
+  const k = String(quizType || '') + '|' + String(lang || '') + '|' + String(key || '');
+  if (__gaQuizCompleteSent[k]) return;
+  __gaQuizCompleteSent[k] = true;
+  gaEvent('quiz_complete', { lang: gaBaseLang(lang), quiz_type: String(quizType || ''), score: Number(score) || 0, total: Number(total) || 0 });
+}
+function gaQuizScore(st) {
+  let correct = 0;
+  (st.ids || []).forEach(id => {
+    const q = (st.items || []).find(x => x && x.id === id);
+    if (q && st.answers && st.answers[id] === q.ans) correct++;
+  });
+  return correct;
+}
 function bankShuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -16706,7 +16760,7 @@ function restoreLastPosition() {
   wordIdx = wordLen ? Math.min(Math.max(0, Number(pos.wordIdx) || 0), wordLen - 1) : 0;
   sentIdx = sentLen ? Math.min(Math.max(0, Number(pos.sentIdx) || 0), sentLen - 1) : 0;
   if (pos.wordFilter === 'detail' || pos.wordFilter === 'all') wordFilter = pos.wordFilter;
-  if (typeof quizMode !== 'undefined') quizMode = pos.quizMode === 'compare' ? 'compare' : 'daily';
+  if (typeof quizMode !== 'undefined') quizMode = (pos.quizMode === 'compare' || pos.quizMode === 'review') ? pos.quizMode : 'daily';
   if (typeof idxSub !== 'undefined' && FLUENTIA_RESUME_SUBS.indexOf(pos.idxSub) >= 0) idxSub = pos.idxSub;
   var jpMode = !(typeof isEnLang === 'function' && isEnLang(curLang));
   var root = document.getElementById('appRoot');
@@ -16777,6 +16831,10 @@ function renderBankQuiz() {
           else if (window.wnRecord) wnRecord(bankLangKey(), q, ci);
         }
         renderBankQuiz();
+        if (questions.length && questions.every((qq, i) => typeof bankQuizAnswers[curLang + i] === 'number')) {
+          const _bScore = questions.filter((qq, i) => bankQuizAnswers[curLang + i] === qq.ans).length;
+          gaQuizComplete(bankLangKey(), 'compare', (set.indices || []).join(','), _bScore, questions.length);
+        }
       };
       wrap.appendChild(b);
     });
@@ -16806,8 +16864,10 @@ let quizMode = 'daily';
 function applyQuizMode() {
   const daily = document.getElementById('quizDailyWrap');
   const bank = document.getElementById('bankQuizWrap');
+  const review = document.getElementById('reviewQuizWrap');
   if (daily) daily.classList.toggle('hidden', quizMode !== 'daily');
   if (bank) bank.classList.toggle('hidden', quizMode !== 'compare');
+  if (review) review.classList.toggle('hidden', quizMode !== 'review');
   document.querySelectorAll('#quizModeSwitch .quiz-mode-btn').forEach(b => {
     const on = b.dataset.qmode === quizMode;
     b.classList.toggle('active', on);
@@ -16821,17 +16881,23 @@ function setQuizMode(m) {
   if (typeof saveLastPosition === 'function') saveLastPosition();
 }
 document.querySelectorAll('#quizModeSwitch .quiz-mode-btn').forEach(b => {
-  b.onclick = () => setQuizMode(b.dataset.qmode);
+  b.onclick = () => {
+    if (b.dataset.qmode === 'review') {
+      if (openReviewQuiz() && typeof saveLastPosition === 'function') saveLastPosition();
+      return;
+    }
+    setQuizMode(b.dataset.qmode);
+  };
 });
 
 function renderRecord() {
   const rev = document.getElementById('reviewList');
   const items = [];
   ['enz', 'eni', 'en', 'enm', 'ena'].forEach(lang => {
-    Object.values(DATA[lang].days).forEach(d => {
+    Object.entries(DATA[lang].days).forEach(([dk, d]) => {
       d.words.forEach(w => {
         if (getState(w.id) === 'review') {
-          items.push({ id: w.id, t: w.w, s: w.m, lang, speak: lang === 'jp' ? (w.sub || w.w) : w.w });
+          items.push({ id: w.id, t: w.w, s: w.m, lang, speak: lang === 'jp' ? (w.sub || w.w) : w.w, word: true, day: Number(dk) || 0 });
         }
       });
       d.sents.forEach(s => {
@@ -16846,6 +16912,15 @@ function renderRecord() {
   todayLine.className = 'today-review-line';
   todayLine.textContent = `오늘 복습 ${items.length + wrongQuiz.length}개`;
   rev.appendChild(todayLine);
+  const revQuizWords = getReviewWordList(curLang);
+  const rqBtn = document.createElement('button');
+  rqBtn.type = 'button';
+  rqBtn.className = 'btn primary';
+  rqBtn.id = 'reviewQuizStartBtn';
+  rqBtn.style.cssText = 'width:100%; margin-bottom:12px;';
+  rqBtn.textContent = `🔁 다시 보기 퀴즈 (${revQuizWords.length}개)`;
+  rqBtn.onclick = () => { if (openReviewQuiz()) switchTab('quiz'); };
+  rev.appendChild(rqBtn);
   const favs = loadFavs();
   if (favs.length) {
     const fh = document.createElement('p'); fh.className = 'fav-head';
@@ -16897,6 +16972,7 @@ function renderRecord() {
       playBtn.setAttribute('aria-label', '발음 듣기');
       playBtn.onclick = () => {
         playItemAudio(it.id, it.speak, isEnLang(it.lang) ? 'en-US' : 'ja-JP', playBtn, '🔊');
+        if (it.word) gaWordAudioPlay(it.lang, it.day);
       };
       const btn = document.createElement('button');
       btn.className = 'btn ok'; btn.style.padding = '5px 9px'; btn.style.fontSize = '12px';
@@ -17586,6 +17662,7 @@ function renderVocabBank(q) {
           if (typeof playItemAudio === 'function') {
             playItemAudio('bank_' + bankLangKey() + '_' + item.w, item.w,
               bankLangKey() === 'jp' ? 'ja-JP' : 'en-US', speakBtn, '🔊 듣기');
+            gaWordAudioPlay(curLang, curDay);
           }
         };
         detail.appendChild(speakBtn);
@@ -17938,12 +18015,12 @@ function renderIndex() {
           us.type = 'button';
           us.className = 'btn';
           us.textContent = '🇺🇸 미국식';
-          us.onclick = () => playItemAudio(w.id, w.w, 'en-US', us, '🇺🇸 미국식');
+          us.onclick = () => { playItemAudio(w.id, w.w, 'en-US', us, '🇺🇸 미국식'); gaWordAudioPlay(curLang, dk); };
           const gb = document.createElement('button');
           gb.type = 'button';
           gb.className = 'btn';
           gb.textContent = '🇬🇧 영국식';
-          gb.onclick = () => playItemAudio(w.id + '_gb', w.w, 'en-GB', gb, '🇬🇧 영국식');
+          gb.onclick = () => { playItemAudio(w.id + '_gb', w.w, 'en-GB', gb, '🇬🇧 영국식'); gaWordAudioPlay(curLang, dk); };
           btns.appendChild(us);
           btns.appendChild(gb);
         } else {
@@ -17951,7 +18028,7 @@ function renderIndex() {
           b.type = 'button';
           b.className = 'btn';
           b.textContent = '🔊 발음';
-          b.onclick = () => playItemAudio(w.id, w.sub || w.w, DATA[curLang].ttsLang, b, '🔊 발음');
+          b.onclick = () => { playItemAudio(w.id, w.sub || w.w, DATA[curLang].ttsLang, b, '🔊 발음'); gaWordAudioPlay(curLang, dk); };
           btns.appendChild(b);
         }
         detail.appendChild(btns);
@@ -19307,6 +19384,7 @@ function renderQuiz() {
   updateQuizRetryBar();
   renderBankQuiz();
   applyQuizMode();
+  if (quizMode === 'review' && typeof renderReviewQuiz === 'function') renderReviewQuiz();
 }
 
 function answerQuiz(qid, origIdx) {
@@ -19328,7 +19406,223 @@ function answerQuiz(qid, origIdx) {
     else if (q) { if (!q.dyn) recordQuizResult(lang, qid, origIdx === q.ans); if (window.wnRecord) wnRecord(lang, q, origIdx); }
   }
   renderQuiz();
+  const _doneSt = loadQuizState(lang);
+  if (_doneSt && _doneSt.ids.length && _doneSt.ids.every(id => typeof _doneSt.answers[id] === 'number')) {
+    gaQuizComplete(lang, 'daily', (_doneSt.day || '') + '|' + _doneSt.ids.join(','), gaQuizScore(_doneSt), _doneSt.ids.length);
+  }
 }
+
+/* ---- 다시 보기 퀴즈 (fluentia-review-quiz-v1): '다시 보기' 단어만 모아 뜻 고르기 4지선다 ---- */
+function reviewQuizStateKey(lang) { return 'quiz_review_state_' + lang; }
+function reviewQuizSig(words) { return (words || []).map(w => w.id).join(','); }
+function saveReviewQuizState(lang, st) {
+  try { localStorage.setItem(reviewQuizStateKey(lang), JSON.stringify(st)); } catch (e) {}
+}
+function loadReviewQuizState(lang) {
+  try {
+    const raw = localStorage.getItem(reviewQuizStateKey(lang));
+    if (!raw) return null;
+    const st = JSON.parse(raw);
+    if (!st || !Array.isArray(st.items) || !st.items.length || !Array.isArray(st.ids) || st.ids.length !== st.items.length) return null;
+    if (!Array.isArray(st.orders) || st.orders.length !== st.items.length) return null;
+    for (let i = 0; i < st.items.length; i++) {
+      const q = st.items[i];
+      const ord = st.orders[i];
+      if (!q || !Array.isArray(q.choices) || !Array.isArray(ord) || ord.length !== q.choices.length) return null;
+    }
+    if (!st.answers || typeof st.answers !== 'object') st.answers = {};
+    return st;
+  } catch (e) { return null; }
+}
+function reviewQuizDone(st) {
+  return !!(st && st.ids && st.ids.length && st.ids.every(id => typeof st.answers[id] === 'number'));
+}
+function reviewQuizQuestions(lang, words) {
+  const pool = dynWordPool(lang);
+  const out = []; const used = new Set();
+  shuffleArr(words).forEach(word => {
+    if (out.length >= 10) return;
+    if (!word || !word.id || !word.w || !word.m || used.has(word.id)) return;
+    const answerText = String(word.m).trim();
+    if (!answerText) return;
+    const ranked = shuffleArr(pool)
+      .map(cand => ({ cand, score: dynSimilarityScore(word, cand) }))
+      .sort((a, b) => b.score - a.score);
+    const seenChoice = new Set([dynNorm(answerText)]);
+    const distractors = [];
+    ranked.forEach(({ cand }) => {
+      if (distractors.length >= 3) return;
+      if (cand.id === word.id) return;
+      if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) return;
+      const text = String(cand.m || '').trim();
+      if (!text || seenChoice.has(dynNorm(text)) || dynChoiceOverlaps(text, answerText)) return;
+      seenChoice.add(dynNorm(text)); distractors.push(text);
+    });
+    if (distractors.length < 3) {
+      ranked.forEach(({ cand }) => {
+        if (distractors.length >= 3) return;
+        if (cand.id === word.id) return;
+        const text = String(cand.m || '').trim();
+        if (!text || seenChoice.has(dynNorm(text))) return;
+        seenChoice.add(dynNorm(text)); distractors.push(text);
+      });
+    }
+    if (distractors.length < 3) return;
+    const choices = shuffleArr([answerText].concat(distractors));
+    let exp = word.w + ' = ' + word.m;
+    if (word.ex) exp += ' · ' + word.ex + (word.exm ? ' (' + word.exm + ')' : '');
+    out.push({
+      id: 'rev_' + lang + '_' + word.id + '_w2m',
+      q: '「' + word.w + '」의 뜻은?',
+      choices: choices, ans: choices.indexOf(answerText), exp: exp,
+      rev: 1, wordId: word.id, wnWord: word.w, wnMeaning: word.m,
+      wnPos: word.pos || '', wnEx: word.ex || ''
+    });
+    used.add(word.id);
+  });
+  return out;
+}
+function newReviewQuizSet(lang, words) {
+  const list = words || getReviewWordList(lang);
+  const items = reviewQuizQuestions(lang, list);
+  if (!items.length) return null;
+  const st = {
+    sig: reviewQuizSig(list),
+    items: items,
+    ids: items.map(q => q.id),
+    orders: items.map(q => shuffleArr(q.choices.map((_, i) => i))),
+    answers: {}
+  };
+  saveReviewQuizState(lang, st);
+  return st;
+}
+function openReviewQuiz() {
+  const lang = curLang;
+  const words = getReviewWordList(lang);
+  if (words.length < 2) {
+    showToast('🔁 다시 보기 단어가 2개 이상이면 풀 수 있어요');
+    return false;
+  }
+  const prev = loadReviewQuizState(lang);
+  const sig = reviewQuizSig(words);
+  if (prev && prev.sig === sig && !reviewQuizDone(prev)) {
+    quizMode = 'review';
+    renderReviewQuiz();
+    applyQuizMode();
+    return true;
+  }
+  const fresh = newReviewQuizSet(lang, words);
+  if (!fresh) {
+    showToast('🔁 다시 보기 단어가 2개 이상이면 풀 수 있어요');
+    return false;
+  }
+  quizMode = 'review';
+  renderReviewQuiz();
+  applyQuizMode();
+  gaEvent('review_quiz_start', { lang: gaBaseLang(lang), count: fresh.ids.length });
+  return true;
+}
+function renderReviewQuiz() {
+  const lang = curLang;
+  const listEl = document.getElementById('reviewQuizList');
+  if (!listEl) return;
+  const st = loadReviewQuizState(lang);
+  const scoreEl = document.getElementById('reviewQuizScore');
+  listEl.innerHTML = '';
+  if (!st) {
+    if (scoreEl) scoreEl.textContent = '맞힌 개수 0 / 0';
+    const p = document.createElement('p');
+    p.style.cssText = 'font-size:13.5px; color:var(--ink-muted); margin:0;';
+    p.textContent = '🔁 다시 보기 단어가 2개 이상이면 풀 수 있어요';
+    listEl.appendChild(p);
+    return;
+  }
+  const byId = {};
+  st.items.forEach(q => { byId[q.id] = q; });
+  let correct = 0;
+  st.ids.forEach((qid, qi) => {
+    const q = byId[qid];
+    if (!q) return;
+    const order = st.orders[qi];
+    const chosen = st.answers[qid];
+    const answered = typeof chosen === 'number' && chosen >= 0 && chosen < q.choices.length;
+    if (answered && chosen === q.ans) correct++;
+    const card = document.createElement('div');
+    card.className = 'card quiz-card';
+    const num = document.createElement('div');
+    num.className = 'quiz-num';
+    num.textContent = `Q${qi + 1} · 🔁 다시 보기`;
+    const qText = document.createElement('p');
+    qText.className = 'quiz-q';
+    qText.textContent = q.q;
+    card.appendChild(num);
+    card.appendChild(qText);
+    const choicesWrap = document.createElement('div');
+    choicesWrap.className = 'quiz-choices';
+    order.forEach(origIdx => {
+      const b = document.createElement('button');
+      b.className = 'quiz-choice';
+      b.textContent = q.choices[origIdx];
+      if (answered) {
+        if (origIdx === q.ans) b.classList.add('correct');
+        else if (origIdx === chosen) b.classList.add('wrong');
+      }
+      b.setAttribute('aria-pressed', answered && origIdx === chosen ? 'true' : 'false');
+      b.onclick = () => answerReviewQuiz(qid, origIdx);
+      choicesWrap.appendChild(b);
+    });
+    card.appendChild(choicesWrap);
+    if (!answered) {
+      appendQuizHint(card, q, 'review', renderReviewQuiz, function (outIdx) {
+        const pos = order.indexOf(outIdx);
+        if (pos >= 0 && choicesWrap.children[pos]) choicesWrap.children[pos].classList.add('hint-out');
+      });
+    }
+    if (answered) {
+      const exp = document.createElement('p');
+      exp.className = 'quiz-exp ' + (chosen === q.ans ? 'ok' : 'bad');
+      exp.textContent = (chosen === q.ans ? '⭕ 정답! 해설: ' : `❌ 오답 · 정답: ${q.choices[q.ans]} — 해설: `) + (q.exp || (window.wnExp ? wnExp(q) : ''));
+      card.appendChild(exp);
+      appendQuizListenBtn(card, q);
+      const _hint = document.createElement('p');
+      _hint.className = 'quiz-retry-hint';
+      _hint.textContent = '같은 보기를 다시 누르면 취소 · 다른 보기를 누르면 답이 바뀌어요';
+      card.appendChild(_hint);
+    }
+    listEl.appendChild(card);
+  });
+  if (scoreEl) scoreEl.textContent = `맞힌 개수 ${correct} / ${st.ids.length}`;
+}
+function answerReviewQuiz(qid, origIdx) {
+  const lang = curLang;
+  const st = loadReviewQuizState(lang);
+  if (!st || st.ids.indexOf(qid) < 0) return;
+  const q = st.items.find(x => x && x.id === qid);
+  const sk = 'review|' + lang + '|' + st.ids.join(',');
+  if (st.answers[qid] === origIdx) {
+    delete st.answers[qid];
+    saveReviewQuizState(lang, st);
+    if (q && window.qrReset) qrReset(lang, q, sk, false);
+  } else {
+    st.answers[qid] = origIdx;
+    saveReviewQuizState(lang, st);
+    if (q && window.qrRecord) qrRecord(lang, q, origIdx, sk, false);
+    else if (q && window.wnRecord) wnRecord(lang, q, origIdx);
+  }
+  renderReviewQuiz();
+  if (reviewQuizDone(st)) {
+    gaQuizComplete(lang, 'review', st.ids.join(','), gaQuizScore(st), st.ids.length);
+  }
+}
+document.getElementById('reviewQuizResetBtn').onclick = () => {
+  const lang = curLang;
+  const words = getReviewWordList(lang);
+  if (words.length < 2) { showToast('🔁 다시 보기 단어가 2개 이상이면 풀 수 있어요'); return; }
+  const fresh = newReviewQuizSet(lang, words);
+  if (!fresh) { showToast('🔁 다시 보기 단어가 2개 이상이면 풀 수 있어요'); return; }
+  renderReviewQuiz();
+  gaEvent('review_quiz_start', { lang: gaBaseLang(lang), count: fresh.ids.length });
+};
 
 function activeTabName() {
   if (!document.getElementById('tab-words').classList.contains('hidden')) return 'words';
@@ -19382,11 +19676,13 @@ document.getElementById('wordTtsBtn').onclick = () => {
   const w = getWordList()[wordIdx];
   const isEn = isEnLang(curLang);
   playItemAudio(w.id, isEn ? w.w : w.sub, DATA[curLang].ttsLang, document.getElementById('wordTtsBtn'), isEn ? '🇺🇸 미국식' : '🔊 발음');
+  gaWordAudioPlay(curLang, (w && (w.originDay || curDay)) || curDay);
 };
 document.getElementById('wordTtsGbBtn').onclick = () => {
   if (!isEnLang(curLang)) return;
   const w = getWordList()[wordIdx];
   playItemAudio(w.id + '_gb', w.w, 'en-GB', document.getElementById('wordTtsGbBtn'), '🇬🇧 영국식');
+  gaWordAudioPlay(curLang, (w && (w.originDay || curDay)) || curDay);
 };
 document.getElementById('wordRevBtn').onclick = () => {
   const list = getWordList();
@@ -20075,7 +20371,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     return !!(bar && !bar.classList.contains('hidden'));
   }
   function quizInProgress() { /* fluentia-bank-toggle-fix-v3: 보이는 퀴즈만 판정 */
-    var wraps = [document.getElementById('quizDailyWrap'), document.getElementById('bankQuizWrap')];
+    var wraps = [document.getElementById('quizDailyWrap'), document.getElementById('bankQuizWrap'), document.getElementById('reviewQuizWrap')];
     for (var w = 0; w < wraps.length; w++) {
       var wrap = wraps[w];
       if (!wrap || wrap.classList.contains('hidden') || wrap.offsetParent === null) continue;

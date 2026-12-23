@@ -449,7 +449,7 @@ HUB_TEMPLATE = """<!DOCTYPE html>
 <meta name="application-name" content="Fluentia">
 <meta name="apple-mobile-web-app-title" content="Fluentia">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="매일 오전 6시에 새 Day가 추가되는 언어 학습 앱 Fluentia. 영어 Fluentia EN과 일본어 Fluentia JP로 바로 시작하세요.">
+<meta name="description" content="Day 1~9 · 매일 오전 6시에 새 Day가 추가되는 언어 학습 앱 Fluentia. 영어 Fluentia EN과 일본어 Fluentia JP를 웹에서 바로 열거나 안드로이드 APK로 내려받으세요.">
 __SW_WATCH__
 __GA__
 <style>
@@ -465,6 +465,7 @@ __GA__
     --en-ink: #1E40AF;
     --jp: #2563EB;
     --jp-soft: #DBEAFE;
+    --jp-ink: #1E40AF;
     --th: #0D9488;
     --th-soft: #CCFBF1;
     --shadow: 0 2px 10px rgba(27, 26, 23, 0.06);
@@ -482,6 +483,7 @@ __GA__
       --en-ink: #BFDBFE;
       --jp: #60A5FA;
       --jp-soft: #1E3A5F;
+      --jp-ink: #BFDBFE;
       --th: #2DD4BF;
       --th-soft: #134E4A;
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
@@ -513,21 +515,16 @@ __GA__
   .card {
     display: flex; flex-direction: column; gap: 8px;
     background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
-    padding: 18px 18px 16px; color: inherit; text-decoration: none; box-shadow: var(--shadow);
-    transition: transform 0.12s ease, border-color 0.12s ease;
+    padding: 18px 18px 16px; box-shadow: var(--shadow);
   }
-  .card:active { transform: scale(0.99); }
-  .card:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--en-soft); }
   .card-en:hover { border-color: var(--en); }
   .card-jp:hover { border-color: var(--jp); }
-  .card-en:focus-visible { box-shadow: 0 0 0 3px var(--en-soft); }
-  .card-jp:focus-visible { box-shadow: 0 0 0 3px var(--jp-soft); }
   .badge {
     align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
     padding: 4px 9px; border-radius: 999px;
   }
   .card-en .badge { background: var(--en-soft); color: var(--en-ink); }
-  .card-jp .badge { background: var(--jp-soft); color: var(--jp); }
+  .card-jp .badge { background: var(--jp-soft); color: var(--jp-ink); }
   .card h2 { margin: 2px 0 0; font-size: 21px; font-weight: 800; }
   .card .desc { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
   .feats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
@@ -535,11 +532,18 @@ __GA__
     font-size: 11.5px; font-weight: 700; padding: 4px 8px; border-radius: 9px;
     background: var(--surface-sub); color: var(--ink-muted);
   }
-  .cta {
-    margin-top: 8px; font-size: 14.5px; font-weight: 800;
+  .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  @media (min-width: 420px) { .actions { flex-direction: row; } }
+  .action {
+    flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 44px; padding: 8px 12px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+    font-size: 14px; font-weight: 800; text-decoration: none; text-align: center;
   }
-  .card-en .cta { color: var(--en); }
-  .card-jp .cta { color: var(--jp); }
+  .action:active { background: var(--surface-sub); }
+  .card-en .action.primary { background: var(--en-soft); border-color: var(--en); color: var(--en-ink); }
+  .card-jp .action.primary { background: var(--jp-soft); border-color: var(--jp); color: var(--jp-ink); }
+  .action:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--en-soft); }
   .apk {
     background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
     padding: 16px 16px 14px; box-shadow: var(--shadow);
@@ -564,43 +568,70 @@ __GA__
     <img class="logo" src="./icons/icon-192.png" alt="Fluentia" width="58" height="58">
     <div>
       <h1>Fluentia</h1>
-      <p>매일 오전 6시, 새로운 Day가 추가되는 언어 학습 앱</p>
+      <p>Day 1~9 · 매일 오전 6시, 새로운 Day가 추가되는 언어 학습 앱</p>
     </div>
   </header>
 
   <section class="cards" aria-label="언어 선택">
-    <a class="card card-en" href="./en/">
+    <div class="card card-en">
       <span class="badge">ENGLISH</span>
       <h2>Fluentia EN</h2>
-      <p class="desc">영어 전용 학습 앱. 매일 새 Day가 추가되고 단어·문법·문장·퀴즈로 복습까지 이어집니다.</p>
-      <ul class="feats"><li>단어 10</li><li>문법 3~5</li><li>문장 6~10</li><li>퀴즈 10</li><li>복습함</li></ul>
-      <span class="cta">Fluentia EN 바로가기 →</span>
-    </a>
-    <a class="card card-jp" href="./jp/">
+      <p class="desc">영어 전용 학습 앱. 왕초보~고급 5단계 · Day 1~9에서 단어·문법·문장·퀴즈로 공부하고, '다시 보기' 단어만 모아 푸는 퀴즈로 복습해요.</p>
+      <ul class="feats"><li>단어 10</li><li>문법 3~5</li><li>문장 6~10</li><li>퀴즈 10</li><li>복습함</li><li>다시 보기 퀴즈</li></ul>
+      <div class="actions">
+        <a class="action primary" href="./en/" data-ga-kind="app" data-ga-app="en">웹에서 바로 열기 →</a>
+        <a class="action" href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-EN.apk" data-ga-kind="apk" data-ga-app="en">📱 APK 내려받기</a>
+      </div>
+    </div>
+    <div class="card card-jp">
       <span class="badge">日本語 · JLPT N5~N1</span>
       <h2>Fluentia JP</h2>
-      <p class="desc">일본어 전용 학습 앱. N5·N4·N3·N2·N1 급수별 Day로 단어·문법·문장·퀴즈를 공부합니다.</p>
-      <ul class="feats"><li>N5~N1 급수</li><li>단어 10</li><li>문법 3~5</li><li>문장 6~10</li><li>퀴즈 10</li></ul>
-      <span class="cta">Fluentia JP 바로가기 →</span>
-    </a>
+      <p class="desc">일본어 전용 학습 앱. N5·N4·N3·N2·N1 급수별 Day 1~9에서 단어·문법·문장·퀴즈로 공부하고, '다시 보기' 단어만 모아 푸는 퀴즈로 복습해요.</p>
+      <ul class="feats"><li>N5~N1 급수</li><li>단어 10</li><li>문법 3~5</li><li>문장 6~10</li><li>퀴즈 10</li><li>복습함</li><li>다시 보기 퀴즈</li></ul>
+      <div class="actions">
+        <a class="action primary" href="./jp/" data-ga-kind="app" data-ga-app="jp">웹에서 바로 열기 →</a>
+        <a class="action" href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-JP.apk" data-ga-kind="apk" data-ga-app="jp">📱 APK 내려받기</a>
+      </div>
+    </div>
   </section>
 
   <section class="apk" aria-label="안드로이드 앱 다운로드">
-    <h3>📱 안드로이드 앱 (APK)</h3>
+    <h3>📱 안드로이드 앱 (APK) 4종</h3>
     <p>앱을 열면 최신 웹앱을 실시간으로 불러옵니다. 인터넷 연결이 필요합니다.</p>
     <div class="dl-grid">
-      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia.apk"><b>Fluentia</b><span>영어·일본어 통합</span></a>
-      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-EN.apk"><b>Fluentia EN</b><span>영어 전용</span></a>
-      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-JP.apk"><b>Fluentia JP</b><span>일본어 전용 (N5~N1)</span></a>
-      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-TH.apk"><b>Fluentia TH</b><span>태국인용 한국어 학습</span></a>
+      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia.apk" data-ga-kind="apk" data-ga-app="all"><b>Fluentia</b><span>영어·일본어 통합</span></a>
+      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-EN.apk" data-ga-kind="apk" data-ga-app="en"><b>Fluentia EN</b><span>영어 전용</span></a>
+      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-JP.apk" data-ga-kind="apk" data-ga-app="jp"><b>Fluentia JP</b><span>일본어 전용 (N5~N1)</span></a>
+      <a href="https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-TH.apk" data-ga-kind="apk" data-ga-app="th"><b>Fluentia TH</b><span>태국인용 한국어 학습</span></a>
     </div>
   </section>
 
   <footer>학습 기록은 이 기기에만 저장됩니다.</footer>
 </main>
+<script>
+  /* 허브 클릭 GA4 이벤트: 웹 열기 = hub_app_open, APK 내려받기 = hub_apk_click (app만 전송, gtag 미로드 시 무시) */
+  (function () {
+    function hubGa(name, app) {
+      try {
+        if (typeof gtag !== 'function') return;
+        gtag('event', name, { app: app || '' });
+      } catch (e) {}
+    }
+    var links = document.querySelectorAll('[data-ga-kind]');
+    for (var i = 0; i < links.length; i++) {
+      (function (el) {
+        el.addEventListener('click', function () {
+          var kind = el.getAttribute('data-ga-kind');
+          var app = el.getAttribute('data-ga-app') || '';
+          if (kind === 'apk') hubGa('hub_apk_click', app);
+          else if (kind === 'app') hubGa('hub_app_open', app);
+        });
+      })(links[i]);
+    }
+  })();
+</script>
 </body>
-</html>
-"""
+</html>"""
 
 
 
