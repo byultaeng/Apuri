@@ -16658,14 +16658,17 @@ function qeNotes(th) {
     seen.push(o);
     if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) stack.push(o[i]); continue; }
     // 단어: 단어 <-> 뜻 양방향
-    if (typeof o.w === 'string' && typeof o.m === 'string') {
-      put(weak, o.w, o.m); put(weak, o.m, o.w);
+    if (typeof o.w === 'string' && typeof o.m === 'string' && qeNorm(o.w).length > 2) {
+      put(weak, o.w, o.m); if (qeNorm(o.m).length > 2) put(weak, o.m, o.w);
     }
-    if (!th) {
+    {
       var title = (typeof o.grammar === 'string' && o.grammar) || (typeof o.t === 'string' && o.t) || '';
       if (title && typeof o.desc === 'string') {
         put(weak, title, o.desc);
-        title.split('/').forEach(function (part) { put(weak, part, o.desc); put(weak, part.split('+')[0], o.desc); });
+        title.split(/\/| vs /).forEach(function (part) {
+          put(weak, part, o.desc);
+          part.split('+').forEach(function (seg) { put(weak, seg.replace(/^-/, ''), o.desc); });
+        });
       }
       if (Array.isArray(o.detail)) {
         o.detail.forEach(function (line) {
@@ -16675,7 +16678,8 @@ function qeNotes(th) {
           var re = /([^\s\/()（）:：]{2,40})\(([^()（）]{2,70})\)/g, m;
           while ((m = re.exec(text)) !== null) {
             var note = m[2].split(/[:：]/)[0].trim();
-            if (/[가-힣]/.test(note) && !/^(예|N[1-5]|A[12]|B[12]|C[12])/.test(note)) put(strong, m[1], note);
+            var langOk = th ? /[\u0E00-\u0E7F]/.test(note) : /[가-힣]/.test(note);
+            if (langOk && !/^(예|N[1-5]|A[12]|B[12]|C[12])/.test(note)) put(strong, m[1], note);
           }
         });
       }
@@ -16690,8 +16694,17 @@ function qeNotes(th) {
 }
 function qeNote(choice, th) {
   var map = qeNotes(th), key = qeNorm(choice);
-  if (!key) return '';
+  if (!key || key.length <= 2) return ''; // 조사·접속 한두 글자는 동음이의 항목을 집기 쉬워 설명을 붙이지 않는다
   if (map[key]) return map[key];
+  var variants = [
+    key.replace(/^(is|are|was|were|am)/, 'be'),
+    key.replace(/ません$/, 'ない').replace(/ました$/, 'た').replace(/です$/, 'だ'),
+    key.replace(/(ing|ed|es|s)$/, ''),
+    key.replace(/^-/, '')
+  ];
+  for (var vi = 0; vi < variants.length; vi++) {
+    if (variants[vi] && variants[vi] !== key && map[variants[vi]]) return map[variants[vi]];
+  }
   // 부분 일치는 엉뚱한 항목을 집을 수 있어, 앞부분이 맞는 항목을 먼저 본다
   var tiers = [[], [], []];
   Object.keys(map).forEach(function (k) {
@@ -16736,6 +16749,7 @@ function quizExplainHtml(q, chosen) {
     if (q.wnWord && q.wnMeaning) {
       if (qeNorm(ans) === qeNorm(q.wnMeaning) || qeNorm(ans) === qeNorm(q.wnWord)) ansNote = q.wnWord + ' = ' + q.wnMeaning;
     }
+    if (mineNote && mineNote === ansNote) { mineNote = ''; ansNote = ''; }
     var parts = [];
     if (mineNote && qeNorm(mineNote) !== qeNorm(mine)) {
       parts.push((th ? 'คำตอบของฉัน ' : '내 답 ') + '「' + qeEsc(mine) + '」 = ' + qeEsc(mineNote));
