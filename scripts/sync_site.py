@@ -3002,6 +3002,200 @@ def inject_bug_sweep(s):
     return s
 
 
+# fluentia-quiz-explain-listen-v28: 퀴즈 해설 단계화 + 정답 듣기 재생 수정 (멱등)
+QUIZ_EXPLAIN_JS = r'''
+/* fluentia-quiz-explain-listen-v28: 해설을 왜 틀렸는지 한 줄 + 내 답/정답 차이 + 쉬운 예문으로 나눠 보여준다. */
+function qeEsc(x) {
+  return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function quizExplainHtml(q, chosen) {
+  var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  var ans = String((q.choices && q.choices[q.ans]) || '');
+  var mine = (typeof chosen === 'number' && q.choices) ? String(q.choices[chosen] || '') : '';
+  var ok = chosen === q.ans;
+  var raw = String(q.exp || (window.wnExp ? wnExp(q) : '') || '').trim();
+  // 동적 단어 문제 해설(단어 = 뜻 · 예문)은 뜻과 예문으로 나눈다
+  var example = '';
+  if (q.wnEx) example = String(q.wnEx).trim();
+  if (!example && typeof quizListenText === 'function') {
+    var lt = quizListenText(q);
+    if (lt && lt !== ans && (lt.indexOf(' ') >= 0 || lt.length > ans.length + 3)) example = lt;
+  }
+  if (example && raw.indexOf(example) >= 0) raw = raw.split(example).join('').replace(/[·\s]+$/, '').trim();
+  var lines = [];
+  var head = ok
+    ? (th ? '⭕ ถูกต้อง! คำตอบคือ «' + qeEsc(ans) + '»' : '⭕ 정답이에요! 정답은 「' + qeEsc(ans) + '」예요.')
+    : (th ? '❌ น่าเสียดาย คำตอบที่ถูกคือ «' + qeEsc(ans) + '»' : '❌ 아쉬워요. 정답은 「' + qeEsc(ans) + '」예요.');
+  lines.push('<span class="qe-head">' + head + '</span>');
+  if (raw) {
+    var whyLabel = ok ? (th ? '💡 ทำไมถึงถูก: ' : '💡 왜 맞을까요? ') : (th ? '💡 ทำไมถึงผิด: ' : '💡 왜 틀렸을까요? ');
+    lines.push('<span class="qe-line">' + whyLabel + qeEsc(raw) + '</span>');
+  }
+  if (!ok && mine && mine !== ans) {
+    var diff;
+    if (q.wnWord && q.wnMeaning) {
+      diff = th
+        ? '🔍 คำตอบของฉัน «' + qeEsc(mine) + '» / คำตอบที่ถูก «' + qeEsc(ans) + '» — ' + qeEsc(q.wnWord) + ' แปลว่า ' + qeEsc(q.wnMeaning)
+        : '🔍 내 답 「' + qeEsc(mine) + '」 vs 정답 「' + qeEsc(ans) + '」 — ' + qeEsc(q.wnWord) + '의 뜻은 「' + qeEsc(q.wnMeaning) + '」이에요.';
+    } else {
+      diff = th
+        ? '🔍 คำตอบของฉัน «' + qeEsc(mine) + '» / คำตอบที่ถูก «' + qeEsc(ans) + '» — ในข้อนี้ต้องใช้ «' + qeEsc(ans) + '»'
+        : '🔍 내 답 「' + qeEsc(mine) + '」 vs 정답 「' + qeEsc(ans) + '」 — 이 문제에서는 「' + qeEsc(ans) + '」가 맞아요.';
+    }
+    lines.push('<span class="qe-line">' + diff + '</span>');
+  }
+  if (example) {
+    lines.push('<span class="qe-line">' + (th ? '📌 ตัวอย่างง่าย ๆ: ' : '📌 쉬운 예문: ') + qeEsc(example) + '</span>');
+  }
+  return lines.join('');
+}
+'''
+
+QUIZ_EXPLAIN_CSS = """
+/* fluentia-quiz-explain-listen-v28 */
+.quiz-exp .qe-head{display:block;font-weight:800;margin-bottom:4px}
+.quiz-exp .qe-line{display:block;margin-top:3px}
+"""
+
+def inject_quiz_explain_listen_v28(s):
+    """퀴즈 해설 단계화 + 정답 듣기(스프라이트 구간 탐색 무한 반복) 수정(멱등).
+
+    듣기 버그: playItemAudio 가 구간 시작점으로 seek 한 뒤, currentTime 이
+    아직 시작점보다 앞이면 20ms 마다 다시 seek 하며 muted 를 풀지 않아
+    소리가 나지 않고 '재생 중...' 에 멈췄다. seek 완료 뒤에만 재생하고,
+    일정 시간 안에 구간에 닿지 못하면 기기 음성으로 읽도록 바꾼다.
+    전체 듣기(listenAll)도 같은 반복이 있어 함께 고친다.
+    """
+    if "fluentia-quiz-explain-listen-v28" in s:
+        return s
+    # 1) 해설 CSS + 단계화 함수
+    assert "</style>" in s
+    s = s.replace("</style>", QUIZ_EXPLAIN_CSS + "</style>", 1)
+    anchor = "function appendQuizListenBtn(card, q) {"
+    assert anchor in s, "appendQuizListenBtn 앵커 없음"
+    s = s.replace(anchor, QUIZ_EXPLAIN_JS + "\n" + anchor, 1)
+    # 2) 해설 표시 3곳(오늘의 퀴즈·비교퀴즈·다시 보기) 교체
+    pat = re.compile(
+        r"exp\.textContent = \(chosen === q\.ans \? '⭕ [^']*' : `❌ [^`]*`\)"
+        r" \+ \(q\.exp \|\| \(window\.wnExp \? wnExp\(q\) : ''\)\);")
+    s, n = pat.subn("exp.innerHTML = quizExplainHtml(q, chosen);", s)
+    assert n == 3, "해설 표시 교체 %d곳 (3곳이어야 함)" % n
+    # 3) playItemAudio 교체
+    start = s.index("function playItemAudio(id, fallbackText, lang, btn, label) {")
+    end = s.index("\n}\n", start) + 3
+    old = s[start:end]
+    playing = "🔊 กำลังเล่น..." if "กำลังเล่น" in old else "🔊 재생 중..."
+    new = """function playItemAudio(id, fallbackText, lang, btn, label) {
+  /* fluentia-quiz-explain-listen-v28 */
+  stopAudio();
+  stopListenAll();
+  btn.textContent = '%s';
+  curAudioBtn = btn;
+  curAudioLabel = label;
+  const clip = AUDIO_CLIPS[id];
+  if (!clip) {
+    stopAudio();
+    speakFallback(fallbackText, lang);
+    return;
+  }
+  const start = clip[1];
+  // qlx 스프라이트는 구간 끝 직전에 짧은 잡음이 섞인 클립이 있어 조금 일찍 멈춘다.
+  const end = clip[2] - (String(id).indexOf('qlx_') === 0 ? 0.12 : 0);
+  const audio = new Audio();
+  audio.preload = 'auto';
+  curAudio = audio;
+  let settled = false;
+  const fallback = () => {
+    if (settled || curAudio !== audio) return;
+    settled = true;
+    stopAudio();
+    speakFallback(fallbackText, lang);
+  };
+  const finish = () => {
+    if (settled || curAudio !== audio) return;
+    settled = true;
+    stopAudio();
+  };
+  audio.onended = finish;
+  audio.onerror = fallback;
+  // 구간 탐색이 끝나기 전에는 재생하지 않는다. 예전 코드는 재생하면서
+  // 20ms 마다 다시 seek 해 muted 상태로 멈춰 소리가 나지 않았다.
+  let seekTries = 0;
+  const begin = () => {
+    if (settled || curAudio !== audio) return;
+    try {
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(fallback);
+    } catch (e) { fallback(); }
+  };
+  const seekThenPlay = () => {
+    if (settled || curAudio !== audio) return;
+    if (start <= 0.02) { begin(); return; }
+    let done = false;
+    const onSeeked = () => {
+      if (done) return;
+      // seek 가 구간에 닿지 않았으면 엉뚱한 구간을 틀지 않고 재시도/폴백한다.
+      if (audio.currentTime < start - 0.4) {
+        if (++seekTries < 2) { seekThenPlay(); return; }
+        done = true; fallback(); return;
+      }
+      done = true; begin();
+    };
+    audio.addEventListener('seeked', onSeeked, { once: true });
+    try { audio.currentTime = start; } catch (e) {}
+    // seeked 가 안 오면 잠시 뒤 현재 위치를 보고 판단한다(최대 2회 재시도).
+    setTimeout(() => {
+      if (done || settled || curAudio !== audio) return;
+      if (audio.currentTime >= start - 0.4) { onSeeked(); return; }
+      if (++seekTries < 2) { seekThenPlay(); return; }
+      done = true;
+      fallback();
+    }, 900);
+  };
+  audio.src = clip[0];
+  if (audio.readyState >= 1) seekThenPlay();
+  else audio.addEventListener('loadedmetadata', seekThenPlay, { once: true });
+  // 메타데이터 자체가 안 오면 기기 음성으로 읽는다.
+  setTimeout(() => { if (!settled && curAudio === audio && audio.paused && audio.readyState < 1) fallback(); }, 3500);
+  curAudioTimer = setInterval(() => {
+    if (settled || curAudio !== audio) return;
+    if (!audio.paused && (audio.currentTime >= end || audio.ended)) finish();
+  }, 50);
+}
+""" % playing
+    s = s[:start] + new + s[end:]
+    # 4) 전체 듣기(listenAll)의 같은 seek 반복 제거: 구간에 못 닿으면 음성 폴백으로 넘어간다
+    la_old = """    if (!seeked && audio.readyState >= 1) seekToStart();
+    if (seeked && start > 0.02 && audio.currentTime < start - 0.4) {
+      seeked = false;
+      audio.muted = true;
+      seekToStart();
+      return;
+    }"""
+    la_new = """    if (!seeked && audio.readyState >= 1) seekToStart();
+    if (seeked && start > 0.02 && audio.currentTime < start - 0.4) {
+      /* fluentia-quiz-explain-listen-v28: seek 반복 대신 잠시 기다렸다가 폴백 */
+      if (!audio.__qeSeekWait) audio.__qeSeekWait = Date.now();
+      if (Date.now() - audio.__qeSeekWait > 1800) { audio.__qeSeekWait = 0; fallback(); }
+      return;
+    }
+    audio.__qeSeekWait = 0;"""
+    if la_old in s:
+        s = s.replace(la_old, la_new, 1)
+    # 5) 기기 음성 폴백: cancel 직후 speak 하면 일부 기기에서 소리가 안 나 잠시 띄운다
+    sf_old = """    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);"""
+    sf_new = """    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); /* fluentia-quiz-explain-listen-v28 */"""
+    if sf_old in s:
+        s = s.replace(sf_old, sf_new, 1)
+        s = s.replace("    window.speechSynthesis.speak(u);",
+                      "    setTimeout(() => { try { window.speechSynthesis.speak(u); } catch (e) {} }, 60);", 1)
+    assert "fluentia-quiz-explain-listen-v28" in s
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -3015,6 +3209,7 @@ def inject_settings_extra(s):
     s = inject_dict_merge(s)
     s = inject_label_fix(s)
     s = inject_bug_sweep(s)
+    s = inject_quiz_explain_listen_v28(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
