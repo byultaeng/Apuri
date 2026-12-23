@@ -1153,7 +1153,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v95-8b191d9b4e78';
+const APP_VERSION = 'lang-study-v96-8b191d9b4e78';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -16629,13 +16629,91 @@ function qeEsc(x) {
   return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+/* fluentia-quiz-explain-diff-v29: 내 답/정답 비교 줄은 반복 문구가 아니라 각 표현의 뜻·쓰임 차이를 보여준다. */
+function qeNorm(x) {
+  return String(x == null ? '' : x).replace(/[〜~～\s]/g, '')
+    .replace(/\((?:N[1-5]|A[12]|B[12]|C[12]|초급|중급|고급|핵심)\)$/, '')
+    .replace(/[。.]$/, '').toLowerCase();
+}
+function qeCleanNote(x) {
+  return String(x == null ? '' : x).replace(/<[^>]+>/g, '')
+    .replace(/["“”]/g, '').replace(/\s+/g, ' ').trim();
+}
+function qeNotes(th) {
+  if (window.__qeNotes && window.__qeNotesTh === th) return window.__qeNotes;
+  var strong = {}, weak = {};
+  function put(map, key, note) {
+    var k = qeNorm(key), n = qeCleanNote(note);
+    if (k.length >= 2 && n && n.length <= 80 && !map[k]) map[k] = n;
+  }
+  var roots = [];
+  try { if (typeof DATA !== 'undefined') roots.push(DATA); } catch (e) {}
+  try { if (typeof GRAMMAR_BANK !== 'undefined') roots.push(GRAMMAR_BANK); } catch (e) {}
+  try { if (typeof BANK_VOCAB !== 'undefined') roots.push(BANK_VOCAB); } catch (e) {}
+  try { if (typeof VOCAB !== 'undefined') roots.push(VOCAB); } catch (e) {}
+  var seen = [], stack = roots.slice(), guard = 0;
+  while (stack.length && guard++ < 200000) {
+    var o = stack.pop();
+    if (!o || typeof o !== 'object' || seen.indexOf(o) >= 0) continue;
+    seen.push(o);
+    if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) stack.push(o[i]); continue; }
+    // 단어: 단어 <-> 뜻 양방향
+    if (typeof o.w === 'string' && typeof o.m === 'string') {
+      put(weak, o.w, o.m); put(weak, o.m, o.w);
+    }
+    if (!th) {
+      var title = (typeof o.grammar === 'string' && o.grammar) || (typeof o.t === 'string' && o.t) || '';
+      if (title && typeof o.desc === 'string') {
+        put(weak, title, o.desc);
+        title.split('/').forEach(function (part) { put(weak, part, o.desc); put(weak, part.split('+')[0], o.desc); });
+      }
+      if (Array.isArray(o.detail)) {
+        o.detail.forEach(function (line) {
+          if (typeof line !== 'string') return;
+          var text = qeCleanNote(line);
+          // 헷갈리는 포인트: 〜표현(뜻·쓰임: 예문) / 표현(뜻) 형태에서 보기별 설명을 뽑는다
+          var re = /([^\s\/()（）:：]{2,40})\(([^()（）]{2,70})\)/g, m;
+          while ((m = re.exec(text)) !== null) {
+            var note = m[2].split(/[:：]/)[0].trim();
+            if (/[가-힣]/.test(note) && !/^(예|N[1-5]|A[12]|B[12]|C[12])/.test(note)) put(strong, m[1], note);
+          }
+        });
+      }
+    }
+    for (var k in o) { if (o[k] && typeof o[k] === 'object') stack.push(o[k]); }
+  }
+  var map = {};
+  Object.keys(weak).forEach(function (k) { map[k] = weak[k]; });
+  Object.keys(strong).forEach(function (k) { map[k] = strong[k]; });
+  window.__qeNotes = map; window.__qeNotesTh = th;
+  return map;
+}
+function qeNote(choice, th) {
+  var map = qeNotes(th), key = qeNorm(choice);
+  if (!key) return '';
+  if (map[key]) return map[key];
+  // 부분 일치는 엉뚱한 항목을 집을 수 있어, 앞부분이 맞는 항목을 먼저 본다
+  var tiers = [[], [], []];
+  Object.keys(map).forEach(function (k) {
+    if (k.length < 3) return;
+    if (k.indexOf(key) === 0) tiers[0].push(k);
+    else if (key.indexOf(k) === 0) tiers[1].push(k);
+    else if (key.indexOf(k) >= 0 && k.length >= key.length * 0.6) tiers[2].push(k);
+  });
+  for (var t = 0; t < tiers.length; t++) {
+    if (tiers[t].length) {
+      tiers[t].sort(function (a, b) { return a.length - b.length; });
+      return map[tiers[t][0]];
+    }
+  }
+  return '';
+}
 function quizExplainHtml(q, chosen) {
   var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
   var ans = String((q.choices && q.choices[q.ans]) || '');
   var mine = (typeof chosen === 'number' && q.choices) ? String(q.choices[chosen] || '') : '';
   var ok = chosen === q.ans;
   var raw = String(q.exp || (window.wnExp ? wnExp(q) : '') || '').trim();
-  // 동적 단어 문제 해설(단어 = 뜻 · 예문)은 뜻과 예문으로 나눈다
   var example = '';
   if (q.wnEx) example = String(q.wnEx).trim();
   if (!example && typeof quizListenText === 'function') {
@@ -16653,24 +16731,25 @@ function quizExplainHtml(q, chosen) {
     lines.push('<span class="qe-line">' + whyLabel + qeEsc(raw) + '</span>');
   }
   if (!ok && mine && mine !== ans) {
-    var diff;
+    // 비교 줄은 각 표현이 실제로 무슨 뜻/쓰임인지가 있을 때만 쓴다. 없으면 반복 문구를 만들지 않는다.
+    var mineNote = qeNote(mine, th), ansNote = qeNote(ans, th);
     if (q.wnWord && q.wnMeaning) {
-      diff = th
-        ? '🔍 คำตอบของฉัน «' + qeEsc(mine) + '» / คำตอบที่ถูก «' + qeEsc(ans) + '» — ' + qeEsc(q.wnWord) + ' แปลว่า ' + qeEsc(q.wnMeaning)
-        : '🔍 내 답 「' + qeEsc(mine) + '」 vs 정답 「' + qeEsc(ans) + '」 — ' + qeEsc(q.wnWord) + '의 뜻은 「' + qeEsc(q.wnMeaning) + '」이에요.';
-    } else {
-      diff = th
-        ? '🔍 คำตอบของฉัน «' + qeEsc(mine) + '» / คำตอบที่ถูก «' + qeEsc(ans) + '» — ในข้อนี้ต้องใช้ «' + qeEsc(ans) + '»'
-        : '🔍 내 답 「' + qeEsc(mine) + '」 vs 정답 「' + qeEsc(ans) + '」 — 이 문제에서는 「' + qeEsc(ans) + '」가 맞아요.';
+      if (qeNorm(ans) === qeNorm(q.wnMeaning) || qeNorm(ans) === qeNorm(q.wnWord)) ansNote = q.wnWord + ' = ' + q.wnMeaning;
     }
-    lines.push('<span class="qe-line">' + diff + '</span>');
+    var parts = [];
+    if (mineNote && qeNorm(mineNote) !== qeNorm(mine)) {
+      parts.push((th ? 'คำตอบของฉัน ' : '내 답 ') + '「' + qeEsc(mine) + '」 = ' + qeEsc(mineNote));
+    }
+    if (ansNote && qeNorm(ansNote) !== qeNorm(ans) && ansNote !== mineNote) {
+      parts.push((th ? 'คำตอบที่ถูก ' : '정답 ') + '「' + qeEsc(ans) + '」 = ' + qeEsc(ansNote));
+    }
+    if (parts.length) lines.push('<span class="qe-line">🔍 ' + parts.join(' · ') + '</span>');
   }
   if (example) {
     lines.push('<span class="qe-line">' + (th ? '📌 ตัวอย่างง่าย ๆ: ' : '📌 쉬운 예문: ') + qeEsc(example) + '</span>');
   }
   return lines.join('');
 }
-
 function appendQuizListenBtn(card, q) {
   var text = quizListenText(q);
   if (!text) return;
