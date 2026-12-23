@@ -3009,13 +3009,91 @@ function qeEsc(x) {
   return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+/* fluentia-quiz-explain-diff-v29: 내 답/정답 비교 줄은 반복 문구가 아니라 각 표현의 뜻·쓰임 차이를 보여준다. */
+function qeNorm(x) {
+  return String(x == null ? '' : x).replace(/[〜~～\s]/g, '')
+    .replace(/\((?:N[1-5]|A[12]|B[12]|C[12]|초급|중급|고급|핵심)\)$/, '')
+    .replace(/[。.]$/, '').toLowerCase();
+}
+function qeCleanNote(x) {
+  return String(x == null ? '' : x).replace(/<[^>]+>/g, '')
+    .replace(/["“”]/g, '').replace(/\s+/g, ' ').trim();
+}
+function qeNotes(th) {
+  if (window.__qeNotes && window.__qeNotesTh === th) return window.__qeNotes;
+  var strong = {}, weak = {};
+  function put(map, key, note) {
+    var k = qeNorm(key), n = qeCleanNote(note);
+    if (k.length >= 2 && n && n.length <= 80 && !map[k]) map[k] = n;
+  }
+  var roots = [];
+  try { if (typeof DATA !== 'undefined') roots.push(DATA); } catch (e) {}
+  try { if (typeof GRAMMAR_BANK !== 'undefined') roots.push(GRAMMAR_BANK); } catch (e) {}
+  try { if (typeof BANK_VOCAB !== 'undefined') roots.push(BANK_VOCAB); } catch (e) {}
+  try { if (typeof VOCAB !== 'undefined') roots.push(VOCAB); } catch (e) {}
+  var seen = [], stack = roots.slice(), guard = 0;
+  while (stack.length && guard++ < 200000) {
+    var o = stack.pop();
+    if (!o || typeof o !== 'object' || seen.indexOf(o) >= 0) continue;
+    seen.push(o);
+    if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) stack.push(o[i]); continue; }
+    // 단어: 단어 <-> 뜻 양방향
+    if (typeof o.w === 'string' && typeof o.m === 'string') {
+      put(weak, o.w, o.m); put(weak, o.m, o.w);
+    }
+    if (!th) {
+      var title = (typeof o.grammar === 'string' && o.grammar) || (typeof o.t === 'string' && o.t) || '';
+      if (title && typeof o.desc === 'string') {
+        put(weak, title, o.desc);
+        title.split('/').forEach(function (part) { put(weak, part, o.desc); put(weak, part.split('+')[0], o.desc); });
+      }
+      if (Array.isArray(o.detail)) {
+        o.detail.forEach(function (line) {
+          if (typeof line !== 'string') return;
+          var text = qeCleanNote(line);
+          // 헷갈리는 포인트: 〜표현(뜻·쓰임: 예문) / 표현(뜻) 형태에서 보기별 설명을 뽑는다
+          var re = /([^\s\/()（）:：]{2,40})\(([^()（）]{2,70})\)/g, m;
+          while ((m = re.exec(text)) !== null) {
+            var note = m[2].split(/[:：]/)[0].trim();
+            if (/[가-힣]/.test(note) && !/^(예|N[1-5]|A[12]|B[12]|C[12])/.test(note)) put(strong, m[1], note);
+          }
+        });
+      }
+    }
+    for (var k in o) { if (o[k] && typeof o[k] === 'object') stack.push(o[k]); }
+  }
+  var map = {};
+  Object.keys(weak).forEach(function (k) { map[k] = weak[k]; });
+  Object.keys(strong).forEach(function (k) { map[k] = strong[k]; });
+  window.__qeNotes = map; window.__qeNotesTh = th;
+  return map;
+}
+function qeNote(choice, th) {
+  var map = qeNotes(th), key = qeNorm(choice);
+  if (!key) return '';
+  if (map[key]) return map[key];
+  // 부분 일치는 엉뚱한 항목을 집을 수 있어, 앞부분이 맞는 항목을 먼저 본다
+  var tiers = [[], [], []];
+  Object.keys(map).forEach(function (k) {
+    if (k.length < 3) return;
+    if (k.indexOf(key) === 0) tiers[0].push(k);
+    else if (key.indexOf(k) === 0) tiers[1].push(k);
+    else if (key.indexOf(k) >= 0 && k.length >= key.length * 0.6) tiers[2].push(k);
+  });
+  for (var t = 0; t < tiers.length; t++) {
+    if (tiers[t].length) {
+      tiers[t].sort(function (a, b) { return a.length - b.length; });
+      return map[tiers[t][0]];
+    }
+  }
+  return '';
+}
 function quizExplainHtml(q, chosen) {
   var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
   var ans = String((q.choices && q.choices[q.ans]) || '');
   var mine = (typeof chosen === 'number' && q.choices) ? String(q.choices[chosen] || '') : '';
   var ok = chosen === q.ans;
   var raw = String(q.exp || (window.wnExp ? wnExp(q) : '') || '').trim();
-  // 동적 단어 문제 해설(단어 = 뜻 · 예문)은 뜻과 예문으로 나눈다
   var example = '';
   if (q.wnEx) example = String(q.wnEx).trim();
   if (!example && typeof quizListenText === 'function') {
@@ -3033,17 +3111,19 @@ function quizExplainHtml(q, chosen) {
     lines.push('<span class="qe-line">' + whyLabel + qeEsc(raw) + '</span>');
   }
   if (!ok && mine && mine !== ans) {
-    var diff;
+    // 비교 줄은 각 표현이 실제로 무슨 뜻/쓰임인지가 있을 때만 쓴다. 없으면 반복 문구를 만들지 않는다.
+    var mineNote = qeNote(mine, th), ansNote = qeNote(ans, th);
     if (q.wnWord && q.wnMeaning) {
-      diff = th
-        ? '🔍 คำตอบของฉัน «' + qeEsc(mine) + '» / คำตอบที่ถูก «' + qeEsc(ans) + '» — ' + qeEsc(q.wnWord) + ' แปลว่า ' + qeEsc(q.wnMeaning)
-        : '🔍 내 답 「' + qeEsc(mine) + '」 vs 정답 「' + qeEsc(ans) + '」 — ' + qeEsc(q.wnWord) + '의 뜻은 「' + qeEsc(q.wnMeaning) + '」이에요.';
-    } else {
-      diff = th
-        ? '🔍 คำตอบของฉัน «' + qeEsc(mine) + '» / คำตอบที่ถูก «' + qeEsc(ans) + '» — ในข้อนี้ต้องใช้ «' + qeEsc(ans) + '»'
-        : '🔍 내 답 「' + qeEsc(mine) + '」 vs 정답 「' + qeEsc(ans) + '」 — 이 문제에서는 「' + qeEsc(ans) + '」가 맞아요.';
+      if (qeNorm(ans) === qeNorm(q.wnMeaning) || qeNorm(ans) === qeNorm(q.wnWord)) ansNote = q.wnWord + ' = ' + q.wnMeaning;
     }
-    lines.push('<span class="qe-line">' + diff + '</span>');
+    var parts = [];
+    if (mineNote && qeNorm(mineNote) !== qeNorm(mine)) {
+      parts.push((th ? 'คำตอบของฉัน ' : '내 답 ') + '「' + qeEsc(mine) + '」 = ' + qeEsc(mineNote));
+    }
+    if (ansNote && qeNorm(ansNote) !== qeNorm(ans) && ansNote !== mineNote) {
+      parts.push((th ? 'คำตอบที่ถูก ' : '정답 ') + '「' + qeEsc(ans) + '」 = ' + qeEsc(ansNote));
+    }
+    if (parts.length) lines.push('<span class="qe-line">🔍 ' + parts.join(' · ') + '</span>');
   }
   if (example) {
     lines.push('<span class="qe-line">' + (th ? '📌 ตัวอย่างง่าย ๆ: ' : '📌 쉬운 예문: ') + qeEsc(example) + '</span>');
@@ -3196,6 +3276,147 @@ def inject_quiz_explain_listen_v28(s):
     return s
 
 
+QUIZ_EXPLAIN_DIFF_JS = r'''
+/* fluentia-quiz-explain-diff-v29: 내 답/정답 비교 줄은 반복 문구가 아니라 각 표현의 뜻·쓰임 차이를 보여준다. */
+function qeNorm(x) {
+  return String(x == null ? '' : x).replace(/[〜~～\s]/g, '')
+    .replace(/\((?:N[1-5]|A[12]|B[12]|C[12]|초급|중급|고급|핵심)\)$/, '')
+    .replace(/[。.]$/, '').toLowerCase();
+}
+function qeCleanNote(x) {
+  return String(x == null ? '' : x).replace(/<[^>]+>/g, '')
+    .replace(/["“”]/g, '').replace(/\s+/g, ' ').trim();
+}
+function qeNotes(th) {
+  if (window.__qeNotes && window.__qeNotesTh === th) return window.__qeNotes;
+  var strong = {}, weak = {};
+  function put(map, key, note) {
+    var k = qeNorm(key), n = qeCleanNote(note);
+    if (k.length >= 2 && n && n.length <= 80 && !map[k]) map[k] = n;
+  }
+  var roots = [];
+  try { if (typeof DATA !== 'undefined') roots.push(DATA); } catch (e) {}
+  try { if (typeof GRAMMAR_BANK !== 'undefined') roots.push(GRAMMAR_BANK); } catch (e) {}
+  try { if (typeof BANK_VOCAB !== 'undefined') roots.push(BANK_VOCAB); } catch (e) {}
+  try { if (typeof VOCAB !== 'undefined') roots.push(VOCAB); } catch (e) {}
+  var seen = [], stack = roots.slice(), guard = 0;
+  while (stack.length && guard++ < 200000) {
+    var o = stack.pop();
+    if (!o || typeof o !== 'object' || seen.indexOf(o) >= 0) continue;
+    seen.push(o);
+    if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) stack.push(o[i]); continue; }
+    // 단어: 단어 <-> 뜻 양방향
+    if (typeof o.w === 'string' && typeof o.m === 'string') {
+      put(weak, o.w, o.m); put(weak, o.m, o.w);
+    }
+    if (!th) {
+      var title = (typeof o.grammar === 'string' && o.grammar) || (typeof o.t === 'string' && o.t) || '';
+      if (title && typeof o.desc === 'string') {
+        put(weak, title, o.desc);
+        title.split('/').forEach(function (part) { put(weak, part, o.desc); put(weak, part.split('+')[0], o.desc); });
+      }
+      if (Array.isArray(o.detail)) {
+        o.detail.forEach(function (line) {
+          if (typeof line !== 'string') return;
+          var text = qeCleanNote(line);
+          // 헷갈리는 포인트: 〜표현(뜻·쓰임: 예문) / 표현(뜻) 형태에서 보기별 설명을 뽑는다
+          var re = /([^\s\/()（）:：]{2,40})\(([^()（）]{2,70})\)/g, m;
+          while ((m = re.exec(text)) !== null) {
+            var note = m[2].split(/[:：]/)[0].trim();
+            if (/[가-힣]/.test(note) && !/^(예|N[1-5]|A[12]|B[12]|C[12])/.test(note)) put(strong, m[1], note);
+          }
+        });
+      }
+    }
+    for (var k in o) { if (o[k] && typeof o[k] === 'object') stack.push(o[k]); }
+  }
+  var map = {};
+  Object.keys(weak).forEach(function (k) { map[k] = weak[k]; });
+  Object.keys(strong).forEach(function (k) { map[k] = strong[k]; });
+  window.__qeNotes = map; window.__qeNotesTh = th;
+  return map;
+}
+function qeNote(choice, th) {
+  var map = qeNotes(th), key = qeNorm(choice);
+  if (!key) return '';
+  if (map[key]) return map[key];
+  // 부분 일치는 엉뚱한 항목을 집을 수 있어, 앞부분이 맞는 항목을 먼저 본다
+  var tiers = [[], [], []];
+  Object.keys(map).forEach(function (k) {
+    if (k.length < 3) return;
+    if (k.indexOf(key) === 0) tiers[0].push(k);
+    else if (key.indexOf(k) === 0) tiers[1].push(k);
+    else if (key.indexOf(k) >= 0 && k.length >= key.length * 0.6) tiers[2].push(k);
+  });
+  for (var t = 0; t < tiers.length; t++) {
+    if (tiers[t].length) {
+      tiers[t].sort(function (a, b) { return a.length - b.length; });
+      return map[tiers[t][0]];
+    }
+  }
+  return '';
+}
+function quizExplainHtml(q, chosen) {
+  var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  var ans = String((q.choices && q.choices[q.ans]) || '');
+  var mine = (typeof chosen === 'number' && q.choices) ? String(q.choices[chosen] || '') : '';
+  var ok = chosen === q.ans;
+  var raw = String(q.exp || (window.wnExp ? wnExp(q) : '') || '').trim();
+  var example = '';
+  if (q.wnEx) example = String(q.wnEx).trim();
+  if (!example && typeof quizListenText === 'function') {
+    var lt = quizListenText(q);
+    if (lt && lt !== ans && (lt.indexOf(' ') >= 0 || lt.length > ans.length + 3)) example = lt;
+  }
+  if (example && raw.indexOf(example) >= 0) raw = raw.split(example).join('').replace(/[·\s]+$/, '').trim();
+  var lines = [];
+  var head = ok
+    ? (th ? '⭕ ถูกต้อง! คำตอบคือ «' + qeEsc(ans) + '»' : '⭕ 정답이에요! 정답은 「' + qeEsc(ans) + '」예요.')
+    : (th ? '❌ น่าเสียดาย คำตอบที่ถูกคือ «' + qeEsc(ans) + '»' : '❌ 아쉬워요. 정답은 「' + qeEsc(ans) + '」예요.');
+  lines.push('<span class="qe-head">' + head + '</span>');
+  if (raw) {
+    var whyLabel = ok ? (th ? '💡 ทำไมถึงถูก: ' : '💡 왜 맞을까요? ') : (th ? '💡 ทำไมถึงผิด: ' : '💡 왜 틀렸을까요? ');
+    lines.push('<span class="qe-line">' + whyLabel + qeEsc(raw) + '</span>');
+  }
+  if (!ok && mine && mine !== ans) {
+    // 비교 줄은 각 표현이 실제로 무슨 뜻/쓰임인지가 있을 때만 쓴다. 없으면 반복 문구를 만들지 않는다.
+    var mineNote = qeNote(mine, th), ansNote = qeNote(ans, th);
+    if (q.wnWord && q.wnMeaning) {
+      if (qeNorm(ans) === qeNorm(q.wnMeaning) || qeNorm(ans) === qeNorm(q.wnWord)) ansNote = q.wnWord + ' = ' + q.wnMeaning;
+    }
+    var parts = [];
+    if (mineNote && qeNorm(mineNote) !== qeNorm(mine)) {
+      parts.push((th ? 'คำตอบของฉัน ' : '내 답 ') + '「' + qeEsc(mine) + '」 = ' + qeEsc(mineNote));
+    }
+    if (ansNote && qeNorm(ansNote) !== qeNorm(ans) && ansNote !== mineNote) {
+      parts.push((th ? 'คำตอบที่ถูก ' : '정답 ') + '「' + qeEsc(ans) + '」 = ' + qeEsc(ansNote));
+    }
+    if (parts.length) lines.push('<span class="qe-line">🔍 ' + parts.join(' · ') + '</span>');
+  }
+  if (example) {
+    lines.push('<span class="qe-line">' + (th ? '📌 ตัวอย่างง่าย ๆ: ' : '📌 쉬운 예문: ') + qeEsc(example) + '</span>');
+  }
+  return lines.join('');
+}
+'''
+
+def inject_quiz_explain_diff_v29(s):
+    """해설 비교 줄을 표현별 뜻·쓰임 차이로 교체(멱등).
+
+    v28 비교 줄은 데이터에서 설명을 찾지 못하면 "이 문제에서는 ○○가 맞아요"라는
+    반복 문구였다. 문법 detail의 헷갈리는 포인트·desc와 단어 뜻에서 내 답/정답
+    각각의 뜻·쓰임을 찾아 보여주고, 찾지 못하면 비교 줄 자체를 만들지 않는다.
+    """
+    if "fluentia-quiz-explain-diff-v29" in s:
+        return s
+    start = s.index("function quizExplainHtml(q, chosen) {")
+    end = s.index("\nfunction appendQuizListenBtn", start)
+    s = s[:start] + QUIZ_EXPLAIN_DIFF_JS.strip() + "\n" + s[end+1:]
+    assert "fluentia-quiz-explain-diff-v29" in s
+    assert "이 문제에서는" not in s.split("function quizExplainHtml")[1].split("appendQuizListenBtn")[0]
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -3210,6 +3431,7 @@ def inject_settings_extra(s):
     s = inject_label_fix(s)
     s = inject_bug_sweep(s)
     s = inject_quiz_explain_listen_v28(s)
+    s = inject_quiz_explain_diff_v29(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
