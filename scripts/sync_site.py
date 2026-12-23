@@ -3103,12 +3103,34 @@ def inject_settings(s, app_key, notices_url):
 
 
 def build_hub_html(version):
-    """docs/index.html — 언어 선택 허브. 통합앱 대신 EN·JP 바로가기와 APK 안내만 둔다."""
-    html = HUB_TEMPLATE
-    html = html.replace("__GA__", GA_BLOCK.rstrip("\n"))
-    html = html.replace("__SW_WATCH__", SW_WATCH_JS % {"sw": "./sw.js"})
-    html = html.replace("__APP_VERSION__", version)
-    return html
+    """docs/index.html — /Apuri/ 허브 대신 /Apuri/jp/ 로 바로 이동하는 리다이렉트 HTML.
+
+    b0e1313 에서 허브를 리다이렉트로 바꾼 뒤에도 다음 동기화가 예전 허브로 덮어쓰지 않도록
+    반환 문자열을 docs/index.html 과 완전히 동일하게 고정한다. version 인자는 호출부 호환용.
+    """
+    return """<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluentia JP로 이동 중…</title>
+<link rel="canonical" href="https://byultaeng.github.io/Apuri/jp/">
+<meta http-equiv="refresh" content="0; url=./jp/">
+<script>
+  // 허브 없이 /Apuri/jp/로 바로 이동. 기존 UTM 쿼리스트링과 해시는 그대로 보존한다.
+  location.replace('./jp/' + location.search + location.hash);
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #F6F4EE; color: #1B1A17; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; }
+  a { color: #2563EB; font-weight: 800; font-size: 16px; text-decoration: underline; }
+</style>
+</head>
+<body>
+<p><a href="./jp/">Fluentia JP로 이동하기</a></p>
+</body>
+</html>
+"""
 
 
 def build_apk_fluentia_html(source_text, version):
