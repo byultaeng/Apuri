@@ -8045,6 +8045,86 @@
       22.167,
       24.6
     ],
+    "begw81": [
+      "audio/hanmal_beg_words_d9.mp3",
+      0.0,
+      0.609
+    ],
+    "begw82": [
+      "audio/hanmal_beg_words_d9.mp3",
+      1.2,
+      1.977
+    ],
+    "begw83": [
+      "audio/hanmal_beg_words_d9.mp3",
+      2.529,
+      3.419
+    ],
+    "begw84": [
+      "audio/hanmal_beg_words_d9.mp3",
+      4.102,
+      4.771
+    ],
+    "begw85": [
+      "audio/hanmal_beg_words_d9.mp3",
+      5.402,
+      6.343
+    ],
+    "begw86": [
+      "audio/hanmal_beg_words_d9.mp3",
+      6.955,
+      8.013
+    ],
+    "begw87": [
+      "audio/hanmal_beg_words_d9.mp3",
+      8.505,
+      9.457
+    ],
+    "begw88": [
+      "audio/hanmal_beg_words_d9.mp3",
+      9.909,
+      10.929
+    ],
+    "begw89": [
+      "audio/hanmal_beg_words_d9.mp3",
+      11.345,
+      12.405
+    ],
+    "begw90": [
+      "audio/hanmal_beg_words_d9.mp3",
+      12.852,
+      13.38
+    ],
+    "begs49": [
+      "audio/hanmal_beg_sents_d9.mp3",
+      0.0,
+      2.834
+    ],
+    "begs50": [
+      "audio/hanmal_beg_sents_d9.mp3",
+      4.369,
+      7.072
+    ],
+    "begs51": [
+      "audio/hanmal_beg_sents_d9.mp3",
+      8.613,
+      10.48
+    ],
+    "begs52": [
+      "audio/hanmal_beg_sents_d9.mp3",
+      12.023,
+      15.347
+    ],
+    "begs53": [
+      "audio/hanmal_beg_sents_d9.mp3",
+      17.585,
+      20.035
+    ],
+    "begs54": [
+      "audio/hanmal_beg_sents_d9.mp3",
+      21.574,
+      23.8
+    ],
     "midw51": [
       "audio/hanmal_mid_words_d6.mp3",
       0.0,
@@ -8285,6 +8365,86 @@
       25.489,
       28.54
     ],
+    "midw81": [
+      "audio/hanmal_mid_words_d9.mp3",
+      0.0,
+      0.778
+    ],
+    "midw82": [
+      "audio/hanmal_mid_words_d9.mp3",
+      1.235,
+      1.94
+    ],
+    "midw83": [
+      "audio/hanmal_mid_words_d9.mp3",
+      2.461,
+      3.114
+    ],
+    "midw84": [
+      "audio/hanmal_mid_words_d9.mp3",
+      3.794,
+      4.451
+    ],
+    "midw85": [
+      "audio/hanmal_mid_words_d9.mp3",
+      5.018,
+      5.888
+    ],
+    "midw86": [
+      "audio/hanmal_mid_words_d9.mp3",
+      6.279,
+      7.14
+    ],
+    "midw87": [
+      "audio/hanmal_mid_words_d9.mp3",
+      7.635,
+      8.327
+    ],
+    "midw88": [
+      "audio/hanmal_mid_words_d9.mp3",
+      8.856,
+      9.652
+    ],
+    "midw89": [
+      "audio/hanmal_mid_words_d9.mp3",
+      10.121,
+      10.961
+    ],
+    "midw90": [
+      "audio/hanmal_mid_words_d9.mp3",
+      11.343,
+      11.84
+    ],
+    "mids49": [
+      "audio/hanmal_mid_sents_d9.mp3",
+      0.0,
+      3.077
+    ],
+    "mids50": [
+      "audio/hanmal_mid_sents_d9.mp3",
+      4.615,
+      7.552
+    ],
+    "mids51": [
+      "audio/hanmal_mid_sents_d9.mp3",
+      9.092,
+      11.743
+    ],
+    "mids52": [
+      "audio/hanmal_mid_sents_d9.mp3",
+      13.299,
+      16.681
+    ],
+    "mids53": [
+      "audio/hanmal_mid_sents_d9.mp3",
+      18.264,
+      21.33
+    ],
+    "mids54": [
+      "audio/hanmal_mid_sents_d9.mp3",
+      22.887,
+      25.27
+    ],
     "advw51": [
       "audio/hanmal_adv_words_d6.mp3",
       0.0,
@@ -8524,6 +8684,86 @@
       "audio/hanmal_adv_sents_d8.mp3",
       25.505,
       28.37
+    ],
+    "advw81": [
+      "audio/hanmal_adv_words_d9.mp3",
+      0.0,
+      0.762
+    ],
+    "advw82": [
+      "audio/hanmal_adv_words_d9.mp3",
+      1.592,
+      2.351
+    ],
+    "advw83": [
+      "audio/hanmal_adv_words_d9.mp3",
+      3.248,
+      4.007
+    ],
+    "advw84": [
+      "audio/hanmal_adv_words_d9.mp3",
+      4.782,
+      5.878
+    ],
+    "advw85": [
+      "audio/hanmal_adv_words_d9.mp3",
+      6.58,
+      7.546
+    ],
+    "advw86": [
+      "audio/hanmal_adv_words_d9.mp3",
+      8.287,
+      9.276
+    ],
+    "advw87": [
+      "audio/hanmal_adv_words_d9.mp3",
+      9.943,
+      10.657
+    ],
+    "advw88": [
+      "audio/hanmal_adv_words_d9.mp3",
+      11.391,
+      12.631
+    ],
+    "advw89": [
+      "audio/hanmal_adv_words_d9.mp3",
+      12.789,
+      13.524
+    ],
+    "advw90": [
+      "audio/hanmal_adv_words_d9.mp3",
+      13.923,
+      14.51
+    ],
+    "advs49": [
+      "audio/hanmal_adv_sents_d9.mp3",
+      0.0,
+      3.071
+    ],
+    "advs50": [
+      "audio/hanmal_adv_sents_d9.mp3",
+      4.611,
+      7.889
+    ],
+    "advs51": [
+      "audio/hanmal_adv_sents_d9.mp3",
+      9.422,
+      12.336
+    ],
+    "advs52": [
+      "audio/hanmal_adv_sents_d9.mp3",
+      13.869,
+      17.181
+    ],
+    "advs53": [
+      "audio/hanmal_adv_sents_d9.mp3",
+      18.719,
+      21.472
+    ],
+    "advs54": [
+      "audio/hanmal_adv_sents_d9.mp3",
+      23.01,
+      26.1
     ]
   }
 }
