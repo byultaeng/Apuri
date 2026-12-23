@@ -1183,7 +1183,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v98-40c70a23e683';
+const APP_VERSION = 'lang-study-v99-ae0a6e8f7066';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -17060,7 +17060,8 @@ function appendQuizListenBtn(card, q) {
   card.appendChild(btn);
 }
 
-/* fluentia-quiz-hint-v1: 정답 보기 전 힌트 단계 (1단계 단서, 2단계 오답 1개 제외) */
+/* fluentia-quiz-hint-v2: 문제 문장을 그대로 반복하던 단어 빈칸 힌트를 뜻·문맥 힌트(힌트 1),
+   첫 글자·글자 수 힌트(힌트 2)로 단계화한다. 정답 단어는 직접 노출하지 않는다. */
 function quizHintKey(q, scope) {
   return scope + '|' + curLang + '|' + (q.id || q.q || '') + '|' + (q.choices || []).join('|');
 }
@@ -17070,25 +17071,103 @@ function quizHintLevels() {
     return (a && typeof a === 'object') ? a : {};
   } catch (e) { return {}; }
 }
-function quizHintClue(q) {
-  if (q.dyn || q.wnWord) {
-    var parts = [];
-    if (q.wnPos) parts.push('품사는 ' + q.wnPos + '예요.');
-    if (q.wnEx) {
-      var ex = String(q.wnEx).replace(/\s*[（(][^（()）]*[)）]\s*$/, '').trim();
-      if (q.wnWord && ex.indexOf(q.wnWord) >= 0) ex = ex.split(q.wnWord).join('___');
-      if (ex) parts.push('예문: ' + ex);
-    }
-    if (!parts.length && q.wnWord) parts.push('단어는 ' + String(q.wnWord).length + '글자예요.');
-    return parts.join(' ');
+function quizHintIsWord(q) { return !!(q && (q.dyn || q.wnWord || q.rev)); }
+function quizHintType(q) {
+  if (!quizHintIsWord(q)) return 'grammar';
+  var s = String((q && q.q) || '');
+  if (s.indexOf('___') >= 0) return 'blank';
+  if (s.indexOf('에 해당하는 단어는?') >= 0) return 'm2w';
+  return 'w2m';
+}
+function quizHintWordMeta(q) {
+  var w = q && q.wnWord ? String(q.wnWord).trim() : '';
+  var m = q && q.wnMeaning ? String(q.wnMeaning).trim() : '';
+  var pos = q && q.wnPos ? String(q.wnPos).trim() : '';
+  var ex = q && q.wnEx ? String(q.wnEx).trim() : '';
+  var exm = q && q.wnExm ? String(q.wnExm).trim() : '';
+  if ((!w || !m || !pos || !ex || !exm) && q && q.wordId) {
+    try {
+      if (!window.__qhPoolCache) window.__qhPoolCache = {};
+      var pool = window.__qhPoolCache[curLang];
+      if (!pool) {
+        pool = (typeof dynWordPool === 'function') ? dynWordPool(curLang) : [];
+        window.__qhPoolCache[curLang] = pool;
+      }
+      for (var i = 0; i < pool.length; i++) {
+        var pw = pool[i];
+        if (!pw || pw.id !== q.wordId) continue;
+        if (!w) w = String(pw.w || '').trim();
+        if (!m) m = String(pw.m || '').trim();
+        if (!pos) pos = String(pw.pos || '').trim();
+        if (!ex) ex = String(pw.ex || '').trim();
+        if (!exm) exm = String(pw.exm || '').trim();
+        break;
+      }
+    } catch (e) {}
   }
-  var ans = String((q.choices && q.choices[q.ans]) || '').trim();
+  if (!exm && ex && typeof dynExMeaning === 'function') exm = dynExMeaning({ ex: ex });
+  var exClean = ex ? ((typeof dynStripExMeaning === 'function') ? dynStripExMeaning(ex) : ex.replace(/\s*[（(][^（()）]*[)）]\s*$/, '').trim()) : '';
+  return { w: w, m: m, pos: pos, ex: ex, exClean: exClean, exm: String(exm || '').trim() };
+}
+function quizHintFirstLen(ans, label, unit) {
+  var a = String(ans == null ? '' : ans).trim();
+  var cp = a.replace(/\s+/g, '');
+  if (cp.length < 2) return '';
+  var head = (label || '정답은') + " '" + cp.charAt(0) + "'로 시작";
+  if (/\s/.test(a) || /[,/·]/.test(a)) return head + '하고, 공백을 빼면 ' + cp.length + (unit || '글자') + '예요.';
+  return head + '하는 ' + cp.length + (unit || '글자') + '예요.';
+}
+function quizHintClue(q) {
+  if (!q) return '보기의 차이를 비교해 보세요.';
+  if (quizHintIsWord(q)) {
+    var meta = quizHintWordMeta(q);
+    var type = quizHintType(q);
+    if (type === 'blank') {
+      // 힌트 1: 한국어 문장 뜻 — 정답 단어는 직접 보여주지 않는다.
+      if (meta.exm) {
+        return meta.pos ? ('문장 뜻: ' + meta.exm + ' (' + meta.pos + ')') : ('문장 뜻: ' + meta.exm);
+      }
+      if (meta.m) {
+        return '빈칸에 들어갈 말은 「' + meta.m + '」 같은 뜻' + (meta.pos ? '의 ' + meta.pos : '') + '예요.';
+      }
+      return '빈칸 앞뒤 단어와 어울리는 단어를 골라보세요.';
+    }
+    if (type === 'm2w') {
+      // 힌트 1: 예문의 한국어 뜻(문맥) + 품사. 뜻이 부족하면 빈칸 처리한 예문을 보여 준다.
+      var mp = [];
+      if (meta.pos) mp.push('품사는 ' + meta.pos + '예요.');
+      if (meta.exm) mp.push('문장 뜻: ' + meta.exm);
+      if (!meta.exm && meta.exClean) {
+        var blanked = (typeof dynBlankText === 'function') ? dynBlankText({ w: meta.w, ex: meta.ex }) : null;
+        if (blanked && typeof dynStripExMeaning === 'function') blanked = dynStripExMeaning(blanked);
+        if (blanked && blanked.trim()) mp.push('예문: ' + blanked.trim());
+      }
+      if (mp.length) return mp.join(' ');
+      return '뜻에 해당하는 단어의 품사와 철자를 확인해 보세요.';
+    }
+    // w2m / 다시 보기: 힌트 1 = 품사 + 예문(단어가 이미 문제에 있으므로 예문은 그대로 보여 준다)
+    var wp = [];
+    if (meta.pos) wp.push('품사는 ' + meta.pos + '예요.');
+    if (meta.exClean) wp.push('예문: ' + meta.exClean);
+    if (wp.length) return wp.join(' ');
+    return '보기 뜻들의 차이를 비교해 보세요.';
+  }
+  var choices = q.choices || [];
+  var ans = String(choices[q.ans] || '').trim();
   var compact = ans.replace(/\s+/g, '');
   if (compact.length >= 3) {
-    return '정답은 \'' + compact.charAt(0) + '\'로 시작하고, 공백을 빼면 ' + compact.length + '글자예요.';
+    return "정답은 '" + compact.charAt(0) + "'로 시작하고, 공백을 빼면 " + compact.length + '글자예요.';
   }
   if (String(q.q || '').indexOf('___') >= 0) return '빈칸 앞뒤 단어와 어울리는 형태를 골라보세요.';
   return '보기들의 형태 차이를 비교해 보세요.';
+}
+function quizHintClue2(q) {
+  // 힌트 2: 단어 퀴즈의 첫 글자·글자 수 힌트 (문법·비교 퀴즈는 오답 1개 제외만 붙인다)
+  if (!quizHintIsWord(q)) return '';
+  var choices = q.choices || [];
+  var ans = String(choices[q.ans] || '').trim();
+  if (quizHintType(q) === 'w2m') return quizHintFirstLen(ans, '뜻은', '글자');
+  return quizHintFirstLen(ans, '정답은', '글자 단어');
 }
 function appendQuizHint(card, q, scope, rerender, markOut) {
   var key = quizHintKey(q, scope);
@@ -17102,11 +17181,14 @@ function appendQuizHint(card, q, scope, rerender, markOut) {
   }
   if (level >= 2) {
     var outIdx = (q.choices || []).findIndex(function (_, i) { return i !== q.ans; });
-    if (outIdx >= 0) {
-      if (typeof markOut === 'function') markOut(outIdx);
+    var extra = quizHintClue2(q);
+    if (extra || outIdx >= 0) {
+      if (outIdx >= 0 && typeof markOut === 'function') markOut(outIdx);
+      var text2 = '💡 힌트 2: ' + extra;
+      if (outIdx >= 0) text2 += (extra ? ' ' : '') + "'" + q.choices[outIdx] + "'은(는) 정답이 아니에요.";
       var hint2 = document.createElement('p');
       hint2.className = 'quiz-hint';
-      hint2.textContent = '💡 힌트 2: \'' + q.choices[outIdx] + '\'은(는) 정답이 아니에요.';
+      hint2.textContent = text2;
       card.appendChild(hint2);
     }
   }
@@ -19593,7 +19675,7 @@ function dynMakeQuestions(lang, count) {
     }
     out.push({
       id: 'dyn_' + lang + '_' + word.id + '_' + type, q: q, choices: choices,
-      ans: choices.indexOf(answerText), exp: exp, dyn: 1, wordId: word.id, wnWord: word.w, wnMeaning: word.m, wnPos: word.pos || '', wnEx: word.ex || ''
+      ans: choices.indexOf(answerText), exp: exp, dyn: 1, wordId: word.id, wnWord: word.w, wnMeaning: word.m, wnPos: word.pos || '', wnEx: word.ex || '', wnExm: word.exm || ''
     });
     used.add(word.id);
   }
@@ -19885,7 +19967,7 @@ function reviewQuizQuestions(lang, words) {
       q: '「' + word.w + '」의 뜻은?',
       choices: choices, ans: choices.indexOf(answerText), exp: exp,
       rev: 1, wordId: word.id, wnWord: word.w, wnMeaning: word.m,
-      wnPos: word.pos || '', wnEx: word.ex || ''
+      wnPos: word.pos || '', wnEx: word.ex || '', wnExm: word.exm || ''
     });
     used.add(word.id);
   });
