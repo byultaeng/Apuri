@@ -20897,9 +20897,12 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
   switchTab = function (t) {
     if (t === 'news' && !newsAvailable()) t = 'study';
     var sec = newsTabEl();
+    var wasNews = !!(sec && !sec.classList.contains('hidden'));
     if (sec) sec.classList.toggle('hidden', t !== 'news');
     updateNewsTabVisibility();
     _origSwitchTab(t);
+    /* 뉴스에서 다른 탭(특히 문법=study: 원래 switchTab 은 study 전환 때 오디오를 멈추지 않음)으로 나가면 뉴스 오디오 정지 */
+    if (wasNews && t !== 'news') { try { stopAudio(); } catch (e) {} }
     var row = document.getElementById('dayRow');
     if (row) row.classList.toggle('hidden', t === 'news');
     if (t === 'news') renderNews();
