@@ -56,6 +56,10 @@ HANMAL_TEMPLATE = os.path.join(ROOT, "hanmal_template.html")
 HANMAL_JSON = os.path.join(ROOT, "hanmal_levels.json")
 HANMAL_AUDIO_SRC = os.path.join(ROOT, "hanmal_audio")
 HANMAL_LEVEL_ORDER = ["beg", "mid", "adv"]
+# v34 Day 10 오디오: EN(US/GB) 200 + JP N1 20 클립(스프라이트 3개·클립 JSON). 피클 미니앱 원본은 건드리지 않고
+# sync_site 가 docs/audio 로 복사하고 배포본 AUDIO_CLIPS 에 주입한다.
+D10_AUDIO_SRC = os.path.join(ROOT, "d10_audio")
+D10_CLIPS_JSON = os.path.join(D10_AUDIO_SRC, "d10_clips.json")
 APK_SRC_DIR = os.path.join(ROOT, "apk-src")
 APK_FLUENTIA_HTML = os.path.join(APK_SRC_DIR, "fluentia", "index.html")
 APK_TH_HTML = os.path.join(APK_SRC_DIR, "th", "index.html")
@@ -423,6 +427,20 @@ def source_hash():
                 h.update(name.encode("utf-8"))
                 h.update(b":")
                 h.update(hashlib.sha256(f.read()).digest())
+    h.update(b"\0d10\0")
+    d10names = []
+    if os.path.isdir(D10_AUDIO_SRC):
+        d10names = sorted(n for n in os.listdir(D10_AUDIO_SRC) if n.lower().endswith(".mp3"))
+        for name in d10names:
+            p = os.path.join(D10_AUDIO_SRC, name)
+            with open(p, "rb") as f:
+                h.update(name.encode("utf-8"))
+                h.update(b":")
+                h.update(hashlib.sha256(f.read()).digest())
+    if os.path.isfile(D10_CLIPS_JSON):
+        with open(D10_CLIPS_JSON, "rb") as f:
+            h.update(b"clips:")
+            h.update(f.read())
     # 뱅크 JSON(검수 완료 데이터)도 지문에 넣어, 데이터가 바뀌면 배포 버전이 올라가게 한다.
     h.update(b"\0banks\0")
     for name in ("fluentia_jp_banks.json", "fluentia_en_banks.json"):
@@ -432,7 +450,7 @@ def source_hash():
                 h.update(name.encode("utf-8"))
                 h.update(b":")
                 h.update(hashlib.sha256(f.read()).digest())
-    return h.hexdigest(), names, knames, hnames
+    return h.hexdigest(), names, knames, hnames, d10names
 
 
 HUB_TEMPLATE = """<!DOCTYPE html>
@@ -3751,6 +3769,53 @@ def inject_quiz_explain_v33(s):
     return s
 
 
+def _load_d10_clips():
+    """d10_audio/d10_clips.json 의 Day 10 EN 200 + JP N1 20 클립(순서 유지)."""
+    global _D10_CLIPS_CACHE
+    if _D10_CLIPS_CACHE is None:
+        if not os.path.isfile(D10_CLIPS_JSON):
+            raise RuntimeError("Day 10 오디오 클립 목록이 없습니다: %s" % D10_CLIPS_JSON)
+        with open(D10_CLIPS_JSON, "r", encoding="utf-8") as f:
+            _D10_CLIPS_CACHE = json.load(f)["clips"]
+    return _D10_CLIPS_CACHE
+
+
+_D10_CLIPS_CACHE = None
+
+
+def inject_day10_audio_clips(s):
+    """v34: Day 10 신규 오디오(EN US/GB 200 + JP N1 20클립)를 AUDIO_CLIPS 블록 끝에 잇는다(멱등).
+
+    피클 미니앱 원본은 건드리지 않고 배포본(EN·JP·통합·아이폰·APK)에만 주입한다.
+    JP N5~N2 80클립은 fluentia_jp_levels.json audioClips 로 docs/jp·jp-ios 에 병합되고,
+    TH 60클립은 hanmal_levels.json audioClips 로 docs/th·th-ios·apk-src/th 에 들어간다.
+    """
+    clips = _load_d10_clips()
+    if "const HANMAL_LEVELS = " in s:
+        # Fluentia TH(태국인용 한국어)는 자체 오디오 클립(hanmal_levels.json audioClips)만 쓴다.
+        return s
+    m = re.search(r"const AUDIO_CLIPS = \{\n(.*?)\n\};", s, re.S)
+    if not m:
+        raise RuntimeError("Day 10 오디오 주입 실패: AUDIO_CLIPS 블록을 찾지 못했습니다")
+    block = m.group(1)
+    prefix = "../audio/" if "['../audio/" in s else "audio/"
+    have = set(mm.group(1) for mm in re.finditer(r"^\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*:", block, re.M))
+    lines = []
+    for key, v in clips.items():
+        if key in have:
+            continue
+        path, a, b = v[0], float(v[1]), float(v[2])
+        if path.startswith("audio/") and prefix != "audio/":
+            path = prefix + path[len("audio/"):]
+        lines.append("  %s: ['%s', %.3f, %.3f]," % (key, path, a, b))
+    if not lines:
+        return s
+    body = block.rstrip()
+    if not body.endswith(","):
+        body += ","
+    return s[:m.start(1)] + body + "\n" + "\n".join(lines) + s[m.end(1):]
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -3768,6 +3833,7 @@ def inject_settings_extra(s):
     s = inject_quiz_explain_diff_v29(s)
     s = inject_quiz_explain_data_v31(s)
     s = inject_quiz_explain_v33(s)
+    s = inject_day10_audio_clips(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
@@ -4537,7 +4603,7 @@ def main():
         sys.stderr.write("Hanmal 데이터(hanmal_template.html / hanmal_levels.json / hanmal_audio/)를 찾을 수 없습니다\n")
         return 2
 
-    cur_hash, audio_names, fluentia_jp_audio_names, hanmal_audio_names = source_hash()
+    cur_hash, audio_names, fluentia_jp_audio_names, hanmal_audio_names, d10_audio_names = source_hash()
     prev_hash = ""
     if os.path.isfile(HASH_FILE):
         with open(HASH_FILE, "r", encoding="utf-8") as f:
@@ -4621,10 +4687,11 @@ def main():
 
     os.makedirs(DOCS_AUDIO, exist_ok=True)
     # EN·JP·통합·TH 웹앱이 쓰는 오디오를 모두 docs/audio/ 에 둔다(APK 실시간 로딩용).
-    want = set(audio_names) | set(fluentia_jp_audio_names) | set(hanmal_audio_names)
+    want = set(audio_names) | set(fluentia_jp_audio_names) | set(hanmal_audio_names) | set(d10_audio_names)
     audio_jobs = ([(SRC_AUDIO, name) for name in audio_names]
                   + [(FLUENTIA_JP_AUDIO_SRC, name) for name in fluentia_jp_audio_names]
-                  + [(HANMAL_AUDIO_SRC, name) for name in hanmal_audio_names])
+                  + [(HANMAL_AUDIO_SRC, name) for name in hanmal_audio_names]
+                  + [(D10_AUDIO_SRC, name) for name in d10_audio_names])
     for src_dir, name in audio_jobs:
         src = os.path.join(src_dir, name)
         dst = os.path.join(DOCS_AUDIO, name)
