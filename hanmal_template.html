@@ -557,6 +557,10 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .notice-meta { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; }
   .notice-title { margin: 2px 0 4px; font-size: 14.5px; font-weight: 800; }
   .notice-body { margin: 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+  .notice-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .notice-tab { flex: 1 1 0; min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .notice-tab.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 
 /* fluentia-grammar-dict-v5 */
 .gd-bar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -828,6 +832,10 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
       </div>
       <div class="settings-sec">
         <h3>📢 ประกาศ</h3>
+        <div class="notice-tabs" role="tablist" aria-label="ประเภทประกาศ">
+          <button type="button" class="notice-tab active" role="tab" aria-selected="true" data-notice-cat="guide">ข้อมูล</button>
+          <button type="button" class="notice-tab" role="tab" aria-selected="false" data-notice-cat="update">อัปเดต</button>
+        </div>
         <div id="noticeList"><p>กำลังโหลดประกาศ…</p></div>
       </div>
       <div class="settings-sec">
@@ -3068,13 +3076,25 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close();
   });
 
-  function renderNotices(list) {
+  var noticeCat = 'guide';
+  var noticeAll = [];
+  var noticeTabBtns = Array.prototype.slice.call(document.querySelectorAll('[data-notice-cat]'));
+  function noticeCatOf(n) { return (n && n.category === 'update') ? 'update' : 'guide'; }
+  function paintNoticeTabs() {
+    noticeTabBtns.forEach(function (b) {
+      var on = b.getAttribute('data-notice-cat') === noticeCat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function renderNoticeList() {
     var box = document.getElementById('noticeList');
     if (!box) return;
+    var list = noticeAll.filter(function (n) { return noticeCatOf(n) === noticeCat; });
     box.textContent = '';
     if (!list.length) {
       var empty = document.createElement('p');
-      empty.textContent = 'ยังไม่มีประกาศ';
+      empty.textContent = noticeCat === 'update' ? 'ยังไม่มีอัปเดต' : 'ยังไม่มีข้อมูล';
       box.appendChild(empty);
       return;
     }
@@ -3094,10 +3114,30 @@ window.fluentiaCheckForUpdate = checkForUpdate;
       box.appendChild(item);
     });
   }
+  noticeTabBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      noticeCat = b.getAttribute('data-notice-cat') === 'update' ? 'update' : 'guide';
+      paintNoticeTabs();
+      renderNoticeList();
+    });
+  });
+  function renderNotices(list) {
+    noticeAll = list || [];
+    var hasGuide = noticeAll.some(function (n) { return noticeCatOf(n) === 'guide'; });
+    var hasUpdate = noticeAll.some(function (n) { return noticeCatOf(n) === 'update'; });
+    if (noticeCat === 'guide' && !hasGuide && hasUpdate) noticeCat = 'update';
+    else if (noticeCat === 'update' && !hasUpdate && hasGuide) noticeCat = 'guide';
+    paintNoticeTabs();
+    renderNoticeList();
+  }
   function pickNotices(data) {
     return (data && Array.isArray(data.notices) ? data.notices : [])
-      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all')); })
-      .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === NOTICE_APP_KEY || (n.audience === 'en' && NOTICE_APP_KEY === 'all')); })
+      .sort(function (a, b) {
+        var pa = (a && a.pinned) ? 1 : 0, pb = (b && b.pinned) ? 1 : 0;
+        if (pa !== pb) return pb - pa;
+        return String(b.date || '').localeCompare(String(a.date || ''));
+      });
   }
   function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
   function loadNotices() {

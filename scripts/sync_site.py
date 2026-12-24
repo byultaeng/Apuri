@@ -785,8 +785,9 @@ __GA__
 # ---- 설정창 + 공지사항 (원본 mini-apps/lang-study 에 역반영된 설정창을 생성물에 맞춰 준다) ----
 # 공지 데이터는 docs/notices.json 한 파일. 작성 권한은 저장소 쓰기 권한자(라스·피스·뮤즈)로 통제되며,
 # 앱 안에는 입력칸을 두지 않는다(정적 페이지에서는 작성자 인증이 불가능하기 때문).
-# 운영자는 notices.json 의 notices 배열 맨 앞에 {id, date, title, body, audience?} (작성자는 표시하지 않음) 를 추가해 커밋한다.
+# 운영자는 notices.json 의 notices 배열에 {id, date, title, body, audience?, pinned?} (작성자는 표시하지 않음) 를 추가해 커밋한다.
 # audience 를 생략하면 전 앱, "en"/"jp"/"th"/"all" 이면 해당 앱에만 표시된다.
+# pinned: true 인 공지는 날짜와 관계없이 맨 위에 고정되고, 나머지는 최신순(날짜 내림차순)으로 그 아래에 쌓인다.
 # 원본에는 설정창이 __NOTICES_URL__·__APP_KEY__ 자리표시자와 함께 들어 있고, 여기서 대상별 값만 치환한다.
 # 설정창이 없는 템플릿(hanmal_template.html)에는 아래 상수로 그대로 주입한다.
 SETTINGS_CSS = """  /* 설정창 + 공지사항 */
@@ -819,6 +820,10 @@ SETTINGS_CSS = """  /* 설정창 + 공지사항 */
   .notice-meta { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; }
   .notice-title { margin: 2px 0 4px; font-size: 14.5px; font-weight: 800; }
   .notice-body { margin: 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+  .notice-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .notice-tab { flex: 1 1 0; min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .notice-tab.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 """
 
 SETTINGS_JS = """<script>
@@ -859,13 +864,25 @@ SETTINGS_JS = """<script>
     if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close();
   });
 
-  function renderNotices(list) {
+  var noticeCat = 'guide';
+  var noticeAll = [];
+  var noticeTabBtns = Array.prototype.slice.call(document.querySelectorAll('[data-notice-cat]'));
+  function noticeCatOf(n) { return (n && n.category === 'update') ? 'update' : 'guide'; }
+  function paintNoticeTabs() {
+    noticeTabBtns.forEach(function (b) {
+      var on = b.getAttribute('data-notice-cat') === noticeCat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function renderNoticeList() {
     var box = document.getElementById('noticeList');
     if (!box) return;
+    var list = noticeAll.filter(function (n) { return noticeCatOf(n) === noticeCat; });
     box.textContent = '';
     if (!list.length) {
       var empty = document.createElement('p');
-      empty.textContent = '아직 공지사항이 없어요.';
+      empty.textContent = noticeCat === 'update' ? '아직 업데이트 소식이 없어요.' : '아직 안내가 없어요.';
       box.appendChild(empty);
       return;
     }
@@ -885,10 +902,30 @@ SETTINGS_JS = """<script>
       box.appendChild(item);
     });
   }
+  noticeTabBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      noticeCat = b.getAttribute('data-notice-cat') === 'update' ? 'update' : 'guide';
+      paintNoticeTabs();
+      renderNoticeList();
+    });
+  });
+  function renderNotices(list) {
+    noticeAll = list || [];
+    var hasGuide = noticeAll.some(function (n) { return noticeCatOf(n) === 'guide'; });
+    var hasUpdate = noticeAll.some(function (n) { return noticeCatOf(n) === 'update'; });
+    if (noticeCat === 'guide' && !hasGuide && hasUpdate) noticeCat = 'update';
+    else if (noticeCat === 'update' && !hasUpdate && hasGuide) noticeCat = 'guide';
+    paintNoticeTabs();
+    renderNoticeList();
+  }
   function pickNotices(data) {
     return (data && Array.isArray(data.notices) ? data.notices : [])
       .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all')); })
-      .sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+      .sort(function (a, b) {
+        var pa = (a && a.pinned) ? 1 : 0, pb = (b && b.pinned) ? 1 : 0;
+        if (pa !== pb) return pb - pa;
+        return String(b.date || '').localeCompare(String(a.date || ''));
+      });
   }
   function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
   function loadNotices() {
@@ -1619,6 +1656,11 @@ _TH_SETTINGS_PAIRS = [
     ('<h3>📢 공지사항</h3>', '<h3>📢 ประกาศ</h3>'),
     ('<div id="noticeList"><p>공지사항을 불러오는 중이에요…</p></div>',
      '<div id="noticeList"><p>กำลังโหลดประกาศ…</p></div>'),
+    ('aria-label="공지 분류"', 'aria-label="ประเภทประกาศ"'),
+    ('data-notice-cat="guide">안내</button>', 'data-notice-cat="guide">ข้อมูล</button>'),
+    ('data-notice-cat="update">업데이트</button>', 'data-notice-cat="update">อัปเดต</button>'),
+    ("empty.textContent = noticeCat === 'update' ? '아직 업데이트 소식이 없어요.' : '아직 안내가 없어요.';",
+     "empty.textContent = noticeCat === 'update' ? 'ยังไม่มีอัปเดต' : 'ยังไม่มีข้อมูล';"),
     ("empty.textContent = '아직 공지사항이 없어요.';", "empty.textContent = 'ยังไม่มีประกาศ';"),
     ("box.textContent = '공지사항을 불러오는 중이에요…';", "box.textContent = 'กำลังโหลดประกาศ…';"),
     ("box.textContent = '공지사항을 불러오지 못했어요. 네트워크를 확인해 주세요.';",
@@ -3976,6 +4018,16 @@ def inject_settings_extra(s):
                   "return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all'));")
     s = s.replace("fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)",
                   "fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)")
+    # 공지 정렬: pinned 공지(영어 단계 분류 기준)를 맨 위 고정, 나머지는 최신순 (멱등)
+    old_notice_sort = ".sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });"
+    if old_notice_sort in s:
+        s = s.replace(old_notice_sort,
+                      ".sort(function (a, b) {\n"
+                      "        var pa = (a && a.pinned) ? 1 : 0, pb = (b && b.pinned) ? 1 : 0;\n"
+                      "        if (pa !== pb) return pb - pa;\n"
+                      "        return String(b.date || '').localeCompare(String(a.date || ''));\n"
+                      "      });")
+    s = inject_notice_tabs(s)
     if "settingsExtraSec" in s:
         return inject_notice_close(inject_th_settings(s))
     anchor = '      <div class="settings-sec">\n        <h3>학습 기록</h3>'
@@ -3984,6 +4036,118 @@ def inject_settings_extra(s):
     s = s.replace(anchor, SETTINGS_EXTRA_HTML + anchor, 1)
     s = _sub_once(r"</body>", lambda m: SETTINGS_EXTRA_JS + "</body>", s, "설정 추가 JS")
     return inject_notice_close(inject_th_settings(s))
+
+
+_NOTICE_TABS_CSS = """  .notice-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .notice-tab { flex: 1 1 0; min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .notice-tab.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+"""
+_NOTICE_TABS_HTML = ('        <div class="notice-tabs" role="tablist" aria-label="공지 분류">\n'
+                     '          <button type="button" class="notice-tab active" role="tab" aria-selected="true" data-notice-cat="guide">안내</button>\n'
+                     '          <button type="button" class="notice-tab" role="tab" aria-selected="false" data-notice-cat="update">업데이트</button>\n'
+                     '        </div>\n'
+                     '        <div id="noticeList"><p>공지사항을 불러오는 중이에요…</p></div>')
+_NOTICE_TABS_JS = """  var noticeCat = 'guide';
+  var noticeAll = [];
+  var noticeTabBtns = Array.prototype.slice.call(document.querySelectorAll('[data-notice-cat]'));
+  function noticeCatOf(n) { return (n && n.category === 'update') ? 'update' : 'guide'; }
+  function paintNoticeTabs() {
+    noticeTabBtns.forEach(function (b) {
+      var on = b.getAttribute('data-notice-cat') === noticeCat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function renderNoticeList() {
+    var box = document.getElementById('noticeList');
+    if (!box) return;
+    var list = noticeAll.filter(function (n) { return noticeCatOf(n) === noticeCat; });
+    box.textContent = '';
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.textContent = noticeCat === 'update' ? '아직 업데이트 소식이 없어요.' : '아직 안내가 없어요.';
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (n) {
+      var item = document.createElement('article');
+      item.className = 'notice-item';
+      var meta = document.createElement('div');
+      meta.className = 'notice-meta';
+      meta.textContent = n.date || '';
+      var title = document.createElement('div');
+      title.className = 'notice-title';
+      title.textContent = n.title || '';
+      var body = document.createElement('p');
+      body.className = 'notice-body';
+      body.textContent = n.body || '';
+      item.appendChild(meta); item.appendChild(title); item.appendChild(body);
+      box.appendChild(item);
+    });
+  }
+  noticeTabBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      noticeCat = b.getAttribute('data-notice-cat') === 'update' ? 'update' : 'guide';
+      paintNoticeTabs();
+      renderNoticeList();
+    });
+  });
+  function renderNotices(list) {
+    noticeAll = list || [];
+    var hasGuide = noticeAll.some(function (n) { return noticeCatOf(n) === 'guide'; });
+    var hasUpdate = noticeAll.some(function (n) { return noticeCatOf(n) === 'update'; });
+    if (noticeCat === 'guide' && !hasGuide && hasUpdate) noticeCat = 'update';
+    else if (noticeCat === 'update' && !hasUpdate && hasGuide) noticeCat = 'guide';
+    paintNoticeTabs();
+    renderNoticeList();
+  }
+  function pickNotices(data) {
+    return (data && Array.isArray(data.notices) ? data.notices : [])
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all')); })
+      .sort(function (a, b) {
+        var pa = (a && a.pinned) ? 1 : 0, pb = (b && b.pinned) ? 1 : 0;
+        if (pa !== pb) return pb - pa;
+        return String(b.date || '').localeCompare(String(a.date || ''));
+      });
+  }
+  function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
+  function loadNotices() {
+    var box = document.getElementById('noticeList');
+    if (box) box.textContent = '공지사항을 불러오는 중이에요…';
+    if (!NOTICES_URL || NOTICES_URL.indexOf('__') === 0) { renderNotices(inlineNotices()); return; }
+    fetch(NOTICES_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) { renderNotices(pickNotices(data)); })
+      .catch(function () {
+        var fallback = inlineNotices();
+        if (fallback.length) { renderNotices(fallback); return; }
+        if (box) box.textContent = '공지사항을 불러오지 못했어요. 네트워크를 확인해 주세요.';
+        noticesLoaded = false;
+      });
+  }
+"""
+
+
+def inject_notice_tabs(s):
+    """공지사항 [안내]/[업데이트] 2탭 UI(멱등).
+
+    notices.json 의 category("guide"/"update", 없으면 guide)로 나눠 보여 준다.
+    JP 처럼 안내가 없으면 자동으로 업데이트 탭을 고른다.
+    """
+    if 'data-notice-cat="guide"' in s:
+        return s
+    anchor = "  .notice-body { margin: 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }\n"
+    if '.notice-tabs {' not in s and anchor in s:
+        s = s.replace(anchor, anchor + _NOTICE_TABS_CSS, 1)
+    old_div = '        <div id="noticeList"><p>공지사항을 불러오는 중이에요…</p></div>'
+    if old_div in s:
+        s = s.replace(old_div, _NOTICE_TABS_HTML, 1)
+    a = s.find("  function renderNotices(list) {")
+    b = s.find("\n  var FONT_KEY = 'fluentia_font_size';", a) if a >= 0 else -1
+    if a >= 0 and b > a:
+        s = s[:a] + _NOTICE_TABS_JS + s[b:]
+    return s
 
 def inject_settings(s, app_key, notices_url):
     """설정창(테마 이동+글자 크기+기록 초기화+버전)과 공지 목록을 생성물에 주입한다.
@@ -4019,6 +4183,10 @@ def inject_settings(s, app_key, notices_url):
         '      </div>\n'
         '      <div class="settings-sec">\n'
         '        <h3>📢 공지사항</h3>\n'
+        '        <div class="notice-tabs" role="tablist" aria-label="공지 분류">\n'
+        '          <button type="button" class="notice-tab active" role="tab" aria-selected="true" data-notice-cat="guide">안내</button>\n'
+        '          <button type="button" class="notice-tab" role="tab" aria-selected="false" data-notice-cat="update">업데이트</button>\n'
+        '        </div>\n'
         '        <div id="noticeList"><p>공지사항을 불러오는 중이에요…</p></div>\n'
         '      </div>\n'
         '      <div class="settings-sec">\n'
