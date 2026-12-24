@@ -3550,6 +3550,173 @@ function quizListenText(q) {
     assert "fluentia-quiz-explain-data-v31" in s
     return s
 
+# fluentia-quiz-explain-dedup-v33: 퀴즈 해설·쉬운 예문 중복 전수 수정 (멱등)
+QUIZ_EXPLAIN_V33_JS = r'''
+/* fluentia-quiz-explain-dedup-v33: 해설(왜 맞을까요/왜 틀렸을까요) 속에 같은 예문이 또 나오던 문제를 전수 수정한다.
+   - 예문 문장(문장부호·괄호 모양·공백 차이는 무시)을 해설에서 걷어 내고 쉬운 예문에 한 번만 보여 준다.
+   - 예문의 번역(괄호 속 뜻)이 해설에 고아 괄호로 남지 않게 쉬운 예문 쪽에 붙인다.
+   - 쉬운 예문에 문제 지시문(에 맞는 조합은? 등)이 섞이지 않게 채운 문장만 뽑는다. */
+function qe33Loose(x) {
+  return String(x == null ? '' : x)
+    .replace(/[\s\u3000。．\.、，,·・:：;；!！?？「」『』"'“”（）()\[\]【】〜~～\-—–\/]+/g, '')
+    .toLowerCase();
+}
+function qe33Parts(example) {
+  var s = String(example == null ? '' : example).trim();
+  var m = s.match(/^(.*?)[\s\u3000]*[（(]([^（()）]*)[)）]\s*$/);
+  if (m && m[1].trim()) return { core: m[1].trim(), trans: m[2].trim(), paren: true };
+  return { core: s, trans: '', paren: false };
+}
+function qe33HasBlank(s) { return /___|（[\s　]*）/.test(String(s || '')); }
+function qe33QuotedWithBlank(question) {
+  var qs = String(question || '');
+  var pairs = [['「', '」'], ['『', '』'], ['«', '»'], ['"', '"'], ['“', '”']];
+  var best = '';
+  for (var i = 0; i < pairs.length; i++) {
+    var o = pairs[i][0], c = pairs[i][1], pos = 0;
+    while (true) {
+      var a = qs.indexOf(o, pos);
+      if (a < 0) break;
+      var b = qs.indexOf(c, a + 1);
+      if (b < 0) break;
+      var inner = qs.slice(a + 1, b);
+      if (qe33HasBlank(inner)) best = inner;
+      pos = b + 1;
+    }
+  }
+  return best;
+}
+function qe33FillBlanks(sentence, answer) {
+  var blanks = (sentence.match(/___|（[\s　]*）/g) || []).length;
+  var parts = String(answer == null ? '' : answer).split(/\s*\/\s*/);
+  var i = 0;
+  return sentence.replace(/___|（[\s　]*）/g, function () {
+    if (parts.length === blanks) return parts[i++];
+    return String(answer == null ? '' : answer);
+  });
+}
+function qe33CleanExample(q, ans, example) {
+  var s = String(example == null ? '' : example).trim();
+  if (!s || (q && q.wnEx)) return s;
+  var question = String((q && q.q) || '').trim();
+  var inner = qe33QuotedWithBlank(question);
+  if (inner) {
+    s = qe33FillBlanks(inner, ans).replace(/\s+/g, ' ').trim();
+  } else {
+    s = s.replace(/[가-힣\s]{2,}(?:것은|조합은|접속은|형태는|조사는|말은|표현은|뜻은)\s*[?？]\s*$/, '').trim();
+  }
+  return s;
+}
+function qe33Dedup(raw, example, exm) {
+  var out = String(raw == null ? '' : raw).trim();
+  var ex = String(example == null ? '' : example).trim();
+  if (!ex) return { raw: out, example: ex };
+  var info = qe33Parts(ex);
+  var core = info.core;
+  var trans = info.trans || String(exm == null ? '' : exm).trim();
+  var nCore = qe33Loose(core);
+  var nTrans = qe33Loose(trans);
+  var display = ex;
+  var removed = false;
+  if (nCore) {
+    var segs = out.split(/\s*·\s*/);
+    if (segs.length > 1) {
+      var keep = [];
+      for (var i = 0; i < segs.length; i++) {
+        var seg = String(segs[i]).trim();
+        var ns = qe33Loose(seg);
+        var pureEx = false;
+        if (ns.indexOf(nCore) >= 0) {
+          var s2 = seg.replace(/[\s\u3000]*[（(][^（()）]*[)）]\s*$/, '').trim();
+          pureEx = (qe33Loose(s2) === nCore);
+        }
+        var trSeg = !!(nTrans && ns === nTrans && ns !== nCore);
+        if (seg && (pureEx || trSeg)) { removed = true; continue; }
+        keep.push(seg);
+      }
+      if (removed) out = keep.join(' · ').replace(/^[·\s]+|[·\s]+$/g, '').trim();
+    }
+    if (!removed) {
+      var reQuote = /[「『]([^」』]{1,160})[」』]\s*(?:[=＝:：]\s*[^.。!?！？\n]*[.。]?)?[.。]?/g;
+      out = out.replace(reQuote, function (all, inner) {
+        var ni = qe33Loose(inner);
+        if (ni === nCore || ni.indexOf(nCore) >= 0) { removed = true; return ''; }
+        return all;
+      });
+      if (removed) out = out.replace(/[ \t]+/g, ' ').replace(/\s+([.。])/g, '$1').trim();
+    }
+  }
+  if (nCore && qe33Loose(out).indexOf(nCore) >= 0) return { raw: out, example: '' };
+  if (!info.paren && trans) display = core + ' (' + trans + ')';
+  return { raw: out, example: display };
+}
+function quizExplainHtml(q, chosen) {
+  var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  var ans = String((q.choices && q.choices[q.ans]) || '');
+  var mine = (typeof chosen === 'number' && q.choices) ? String(q.choices[chosen] || '') : '';
+  var ok = chosen === q.ans;
+  var raw = String(q.exp || (window.wnExp ? wnExp(q) : '') || '').trim();
+  var example = '';
+  if (q.wnEx) example = String(q.wnEx).trim();
+  if (!example && typeof quizListenText === 'function' && qe33HasBlank(q.q)) {
+    var lt = quizListenText(q);
+    if (lt && lt !== ans && (lt.indexOf(' ') >= 0 || lt.length > ans.length + 3)) example = lt;
+  }
+  example = qe33CleanExample(q, ans, example);
+  var dd = qe33Dedup(raw, example, q.wnExm || '');
+  raw = dd.raw; example = dd.example;
+  var lines = [];
+  var head = ok
+    ? (th ? '⭕ ถูกต้อง! คำตอบคือ «' + qeEsc(ans) + '»' : '⭕ 정답이에요! 정답은 「' + qeEsc(ans) + '」예요.')
+    : (th ? '❌ น่าเสียดาย คำตอบที่ถูกคือ «' + qeEsc(ans) + '»' : '❌ 아쉬워요. 정답은 「' + qeEsc(ans) + '」예요.');
+  lines.push('<span class="qe-head">' + head + '</span>');
+  if (raw) {
+    var whyLabel = ok ? (th ? '💡 ทำไมถึงถูก: ' : '💡 왜 맞을까요? ') : (th ? '💡 ทำไมถึงผิด: ' : '💡 왜 틀렸을까요? ');
+    lines.push('<span class="qe-line">' + whyLabel + qeEsc(raw) + '</span>');
+  }
+  if (!ok && mine && mine !== ans) {
+    // 비교 줄은 각 표현이 실제로 무슨 뜻/쓰임인지가 있을 때만 쓴다. 없으면 반복 문구를 만들지 않는다.
+    var mineNote = qeNote(mine, th), ansNote = qeNote(ans, th);
+    if (q.wnWord && q.wnMeaning) {
+      if (qeNorm(ans) === qeNorm(q.wnMeaning) || qeNorm(ans) === qeNorm(q.wnWord)) ansNote = q.wnWord + ' = ' + q.wnMeaning;
+    }
+    if (mineNote && mineNote === ansNote) { mineNote = ''; }
+    var rawKey = qe33Loose(raw);
+    var parts = [];
+    if (mineNote && qeNorm(mineNote) !== qeNorm(mine)) {
+      parts.push((th ? 'คำตอบของฉัน ' : '내 답 ') + '「' + qeEsc(mine) + '」 = ' + qeEsc(mineNote));
+    }
+    if (ansNote && qeNorm(ansNote) !== qeNorm(ans) && ansNote !== mineNote && !(rawKey && qe33Loose(ansNote) && rawKey.indexOf(qe33Loose(ansNote)) >= 0)) {
+      parts.push((th ? 'คำตอบที่ถูก ' : '정답 ') + '「' + qeEsc(ans) + '」 = ' + qeEsc(ansNote));
+    }
+    if (parts.length) lines.push('<span class="qe-line">🔍 ' + parts.join(' · ') + '</span>');
+  }
+  if (example) {
+    lines.push('<span class="qe-line">' + (th ? '📌 ตัวอย่างง่าย ๆ: ' : '📌 쉬운 예문: ') + qeEsc(example) + '</span>');
+  }
+  return lines.join('');
+}
+'''
+
+def inject_quiz_explain_v33(s):
+    """해설(왜 맞을까요/왜 틀렸을까요)에 이미 들어 있는 예문을 걷어 내고 쉬운 예문에 한 번만 보이게 한다(멱등).
+
+    v29 의 예문 제거는 원문 부분 문자열이 정확히 같을 때만 동작해, 괄호 모양·공백·문장부호가 다르면
+    같은 예문이 해설과 쉬운 예문에 두 번 나왔고(예: JP 동적 단어 퀴즈), EN 동적·다시 보기의
+    해설에는 번역 괄호만 고아로 남았다. 문장부호·공백을 무시하고 비교해 해설에서 예문을 걷어 내고,
+    예문의 번역은 쉬운 예문 쪽으로 옮긴다. 문제 지시문이 쉬운 예문에 섞이지 않게 채운 문장만 뽑고,
+    빈칸 없는 문항(정답이 곧 선택지 문구인 경우)은 쉬운 예문 줄을 만들지 않는다.
+    """
+    if "fluentia-quiz-explain-dedup-v33" in s:
+        return s
+    start = s.index("function quizExplainHtml(q, chosen) {")
+    endmark = "\n  return lines.join('');\n}\n"
+    end = s.index(endmark, start) + len(endmark)
+    s = s[:start] + QUIZ_EXPLAIN_V33_JS.strip() + "\n" + s[end:]
+    assert "fluentia-quiz-explain-dedup-v33" in s
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -3566,6 +3733,7 @@ def inject_settings_extra(s):
     s = inject_quiz_explain_listen_v28(s)
     s = inject_quiz_explain_diff_v29(s)
     s = inject_quiz_explain_data_v31(s)
+    s = inject_quiz_explain_v33(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)

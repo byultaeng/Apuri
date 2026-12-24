@@ -1161,7 +1161,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v99-ae0a6e8f7066';
+const APP_VERSION = 'lang-study-v100-ae0a6e8f7066';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -16899,6 +16899,104 @@ function qeNoteBase(choice, th) {
   }
   return '';
 }
+/* fluentia-quiz-explain-dedup-v33: 해설(왜 맞을까요/왜 틀렸을까요) 속에 같은 예문이 또 나오던 문제를 전수 수정한다.
+   - 예문 문장(문장부호·괄호 모양·공백 차이는 무시)을 해설에서 걷어 내고 쉬운 예문에 한 번만 보여 준다.
+   - 예문의 번역(괄호 속 뜻)이 해설에 고아 괄호로 남지 않게 쉬운 예문 쪽에 붙인다.
+   - 쉬운 예문에 문제 지시문(에 맞는 조합은? 등)이 섞이지 않게 채운 문장만 뽑는다. */
+function qe33Loose(x) {
+  return String(x == null ? '' : x)
+    .replace(/[\s\u3000。．\.、，,·・:：;；!！?？「」『』"'“”（）()\[\]【】〜~～\-—–\/]+/g, '')
+    .toLowerCase();
+}
+function qe33Parts(example) {
+  var s = String(example == null ? '' : example).trim();
+  var m = s.match(/^(.*?)[\s\u3000]*[（(]([^（()）]*)[)）]\s*$/);
+  if (m && m[1].trim()) return { core: m[1].trim(), trans: m[2].trim(), paren: true };
+  return { core: s, trans: '', paren: false };
+}
+function qe33HasBlank(s) { return /___|（[\s　]*）/.test(String(s || '')); }
+function qe33QuotedWithBlank(question) {
+  var qs = String(question || '');
+  var pairs = [['「', '」'], ['『', '』'], ['«', '»'], ['"', '"'], ['“', '”']];
+  var best = '';
+  for (var i = 0; i < pairs.length; i++) {
+    var o = pairs[i][0], c = pairs[i][1], pos = 0;
+    while (true) {
+      var a = qs.indexOf(o, pos);
+      if (a < 0) break;
+      var b = qs.indexOf(c, a + 1);
+      if (b < 0) break;
+      var inner = qs.slice(a + 1, b);
+      if (qe33HasBlank(inner)) best = inner;
+      pos = b + 1;
+    }
+  }
+  return best;
+}
+function qe33FillBlanks(sentence, answer) {
+  var blanks = (sentence.match(/___|（[\s　]*）/g) || []).length;
+  var parts = String(answer == null ? '' : answer).split(/\s*\/\s*/);
+  var i = 0;
+  return sentence.replace(/___|（[\s　]*）/g, function () {
+    if (parts.length === blanks) return parts[i++];
+    return String(answer == null ? '' : answer);
+  });
+}
+function qe33CleanExample(q, ans, example) {
+  var s = String(example == null ? '' : example).trim();
+  if (!s || (q && q.wnEx)) return s;
+  var question = String((q && q.q) || '').trim();
+  var inner = qe33QuotedWithBlank(question);
+  if (inner) {
+    s = qe33FillBlanks(inner, ans).replace(/\s+/g, ' ').trim();
+  } else {
+    s = s.replace(/[가-힣\s]{2,}(?:것은|조합은|접속은|형태는|조사는|말은|표현은|뜻은)\s*[?？]\s*$/, '').trim();
+  }
+  return s;
+}
+function qe33Dedup(raw, example, exm) {
+  var out = String(raw == null ? '' : raw).trim();
+  var ex = String(example == null ? '' : example).trim();
+  if (!ex) return { raw: out, example: ex };
+  var info = qe33Parts(ex);
+  var core = info.core;
+  var trans = info.trans || String(exm == null ? '' : exm).trim();
+  var nCore = qe33Loose(core);
+  var nTrans = qe33Loose(trans);
+  var display = ex;
+  var removed = false;
+  if (nCore) {
+    var segs = out.split(/\s*·\s*/);
+    if (segs.length > 1) {
+      var keep = [];
+      for (var i = 0; i < segs.length; i++) {
+        var seg = String(segs[i]).trim();
+        var ns = qe33Loose(seg);
+        var pureEx = false;
+        if (ns.indexOf(nCore) >= 0) {
+          var s2 = seg.replace(/[\s\u3000]*[（(][^（()）]*[)）]\s*$/, '').trim();
+          pureEx = (qe33Loose(s2) === nCore);
+        }
+        var trSeg = !!(nTrans && ns === nTrans && ns !== nCore);
+        if (seg && (pureEx || trSeg)) { removed = true; continue; }
+        keep.push(seg);
+      }
+      if (removed) out = keep.join(' · ').replace(/^[·\s]+|[·\s]+$/g, '').trim();
+    }
+    if (!removed) {
+      var reQuote = /[「『]([^」』]{1,160})[」』]\s*(?:[=＝:：]\s*[^.。!?！？\n]*[.。]?)?[.。]?/g;
+      out = out.replace(reQuote, function (all, inner) {
+        var ni = qe33Loose(inner);
+        if (ni === nCore || ni.indexOf(nCore) >= 0) { removed = true; return ''; }
+        return all;
+      });
+      if (removed) out = out.replace(/[ \t]+/g, ' ').replace(/\s+([.。])/g, '$1').trim();
+    }
+  }
+  if (nCore && qe33Loose(out).indexOf(nCore) >= 0) return { raw: out, example: '' };
+  if (!info.paren && trans) display = core + ' (' + trans + ')';
+  return { raw: out, example: display };
+}
 function quizExplainHtml(q, chosen) {
   var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
   var ans = String((q.choices && q.choices[q.ans]) || '');
@@ -16907,11 +17005,13 @@ function quizExplainHtml(q, chosen) {
   var raw = String(q.exp || (window.wnExp ? wnExp(q) : '') || '').trim();
   var example = '';
   if (q.wnEx) example = String(q.wnEx).trim();
-  if (!example && typeof quizListenText === 'function') {
+  if (!example && typeof quizListenText === 'function' && qe33HasBlank(q.q)) {
     var lt = quizListenText(q);
     if (lt && lt !== ans && (lt.indexOf(' ') >= 0 || lt.length > ans.length + 3)) example = lt;
   }
-  if (example && raw.indexOf(example) >= 0) raw = raw.split(example).join('').replace(/[·\s]+$/, '').trim();
+  example = qe33CleanExample(q, ans, example);
+  var dd = qe33Dedup(raw, example, q.wnExm || '');
+  raw = dd.raw; example = dd.example;
   var lines = [];
   var head = ok
     ? (th ? '⭕ ถูกต้อง! คำตอบคือ «' + qeEsc(ans) + '»' : '⭕ 정답이에요! 정답은 「' + qeEsc(ans) + '」예요.')
@@ -16928,11 +17028,12 @@ function quizExplainHtml(q, chosen) {
       if (qeNorm(ans) === qeNorm(q.wnMeaning) || qeNorm(ans) === qeNorm(q.wnWord)) ansNote = q.wnWord + ' = ' + q.wnMeaning;
     }
     if (mineNote && mineNote === ansNote) { mineNote = ''; }
+    var rawKey = qe33Loose(raw);
     var parts = [];
     if (mineNote && qeNorm(mineNote) !== qeNorm(mine)) {
       parts.push((th ? 'คำตอบของฉัน ' : '내 답 ') + '「' + qeEsc(mine) + '」 = ' + qeEsc(mineNote));
     }
-    if (ansNote && qeNorm(ansNote) !== qeNorm(ans) && ansNote !== mineNote) {
+    if (ansNote && qeNorm(ansNote) !== qeNorm(ans) && ansNote !== mineNote && !(rawKey && qe33Loose(ansNote) && rawKey.indexOf(qe33Loose(ansNote)) >= 0)) {
       parts.push((th ? 'คำตอบที่ถูก ' : '정답 ') + '「' + qeEsc(ans) + '」 = ' + qeEsc(ansNote));
     }
     if (parts.length) lines.push('<span class="qe-line">🔍 ' + parts.join(' · ') + '</span>');
