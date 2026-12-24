@@ -1,0 +1,3365 @@
+{
+ "note": "v39 퀴즈 정답 문장 듣기 보완: 기존 qlx 클립 별칭 키 + 누락 문장 신규 생성 클립.",
+ "counts": {
+  "total": 671,
+  "alias": 203,
+  "generated": 468
+ },
+ "clips": {
+  "qlx_en_be240838885c463e": [
+   "audio/en_quizfix39_1.mp3",
+   0.0,
+   1.289
+  ],
+  "qlx_en_215c52f95713aaed": [
+   "audio/en_quizfix39_1.mp3",
+   1.559,
+   3.129
+  ],
+  "qlx_en_57829278ceda5b9a": [
+   "audio/en_quizfix39_1.mp3",
+   3.399,
+   5.179
+  ],
+  "qlx_en_fcaf4c3d9514a861": [
+   "audio/en_quizfix39_1.mp3",
+   5.449,
+   6.579
+  ],
+  "qlx_en_53ea038b6ef417e3": [
+   "audio/en_quizfix39_1.mp3",
+   6.849,
+   7.869
+  ],
+  "qlx_en_18e53a0b4033b343": [
+   "audio/en_quizfix39_1.mp3",
+   8.139,
+   9.389
+  ],
+  "qlx_en_5225fe0c5fcfe4b2": [
+   "audio/en_quizfix39_1.mp3",
+   9.659,
+   11.219
+  ],
+  "qlx_en_6442ce2210fea680": [
+   "audio/en_quizfix39_1.mp3",
+   11.489,
+   13.489
+  ],
+  "qlx_en_69bae2eb030286bb": [
+   "audio/en_quizfix39_1.mp3",
+   13.759,
+   15.169
+  ],
+  "qlx_en_22692a83d7ea0fe7": [
+   "audio/en_quizfix39_1.mp3",
+   15.439,
+   17.389
+  ],
+  "qlx_en_01b5f9c4badeb4de": [
+   "audio/en_quizfix39_1.mp3",
+   17.659,
+   19.869
+  ],
+  "qlx_en_0f0ea790e90b3a2e": [
+   "audio/en_quizfix39_1.mp3",
+   20.139,
+   22.759
+  ],
+  "qlx_en_ac29dd58a8fd2c8a": [
+   "audio/en_quizfix39_1.mp3",
+   23.029,
+   24.799
+  ],
+  "qlx_en_1b077f0fb546103f": [
+   "audio/en_quizfix39_1.mp3",
+   25.069,
+   27.429
+  ],
+  "qlx_en_5be4f0ff3a9d9f37": [
+   "audio/en_quizfix39_1.mp3",
+   27.699,
+   31.019
+  ],
+  "qlx_en_ea3828fabfdfaf28": [
+   "audio/en_quizfix39_1.mp3",
+   31.289,
+   33.019
+  ],
+  "qlx_en_77569d720edf9c70": [
+   "audio/en_quizfix39_1.mp3",
+   33.289,
+   34.919
+  ],
+  "qlx_en_8d8cb37e48fce720": [
+   "audio/en_quizfix39_1.mp3",
+   35.189,
+   36.859
+  ],
+  "qlx_en_96819567d8a424ef": [
+   "audio/en_quizfix39_1.mp3",
+   37.129,
+   39.179
+  ],
+  "qlx_en_54f9273990ba553d": [
+   "audio/en_quizfix39_1.mp3",
+   39.449,
+   42.059
+  ],
+  "qlx_en_5bcc2b81c294ded9": [
+   "audio/en_quizfix39_1.mp3",
+   42.329,
+   43.879
+  ],
+  "qlx_en_51157d8f6d9c50db": [
+   "audio/en_quizfix39_1.mp3",
+   44.149,
+   45.659
+  ],
+  "qlx_en_1875fafaf4a6b14c": [
+   "audio/en_quizfix39_1.mp3",
+   45.929,
+   48.109
+  ],
+  "qlx_en_d122c95fcba667fb": [
+   "audio/en_quizfix39_1.mp3",
+   48.379,
+   50.599
+  ],
+  "qlx_en_131f2ceb944b0e07": [
+   "audio/en_quizfix39_1.mp3",
+   50.869,
+   52.959
+  ],
+  "qlx_en_75457f97d41ac587": [
+   "audio/en_quizfix39_1.mp3",
+   53.229,
+   55.269
+  ],
+  "qlx_en_53e1e6c4f41224de": [
+   "audio/en_quizfix39_1.mp3",
+   55.539,
+   58.069
+  ],
+  "qlx_en_d5b60ff3314f9dff": [
+   "audio/en_quizfix39_1.mp3",
+   58.339,
+   60.199
+  ],
+  "qlx_en_d6fd03b11503f8c5": [
+   "audio/en_quizfix39_1.mp3",
+   60.469,
+   62.309
+  ],
+  "qlx_en_1209647e76671b4c": [
+   "audio/en_quizfix39_1.mp3",
+   62.579,
+   64.429
+  ],
+  "qlx_en_b6d642ac35c9163a": [
+   "audio/en_quizfix39_1.mp3",
+   64.699,
+   66.659
+  ],
+  "qlx_en_b4c88048374d857a": [
+   "audio/en_quizfix39_1.mp3",
+   66.929,
+   68.979
+  ],
+  "qlx_en_0595f41b5c0dbd0b": [
+   "audio/en_quizfix39_1.mp3",
+   69.249,
+   72.549
+  ],
+  "qlx_en_ae022ce4dac79b3a": [
+   "audio/en_quizfix39_1.mp3",
+   72.819,
+   76.139
+  ],
+  "qlx_en_042ce410d3416ec6": [
+   "audio/en_quizfix39_1.mp3",
+   76.409,
+   79.469
+  ],
+  "qlx_en_caf6464545fc3215": [
+   "audio/en_quizfix39_1.mp3",
+   79.739,
+   81.739
+  ],
+  "qlx_en_661dc60cb043a952": [
+   "audio/en_quizfix39_1.mp3",
+   82.009,
+   84.719
+  ],
+  "qlx_en_3291ec85f1c2a265": [
+   "audio/en_quizfix39_1.mp3",
+   84.989,
+   87.459
+  ],
+  "qlx_en_4df3c0d01ae3e0e6": [
+   "audio/en_quizfix39_1.mp3",
+   87.729,
+   89.969
+  ],
+  "qlx_en_21c1e7ce037f5638": [
+   "audio/en_quizfix39_1.mp3",
+   90.239,
+   93.189
+  ],
+  "qlx_en_fb42b97ab6775000": [
+   "audio/en_quizfix39_1.mp3",
+   93.459,
+   95.119
+  ],
+  "qlx_en_e307173a0b16ba40": [
+   "audio/en_quizfix39_1.mp3",
+   95.389,
+   97.189
+  ],
+  "qlx_en_12b5f63522214545": [
+   "audio/en_quizfix39_1.mp3",
+   97.459,
+   100.289
+  ],
+  "qlx_en_85378ffecee9fb6c": [
+   "audio/en_quizfix39_1.mp3",
+   100.559,
+   103.719
+  ],
+  "qlx_en_20bda0bbea6518cb": [
+   "audio/en_quizfix39_1.mp3",
+   103.989,
+   106.199
+  ],
+  "qlx_en_46b589114ee494ed": [
+   "audio/en_quizfix39_1.mp3",
+   106.469,
+   109.379
+  ],
+  "qlx_en_301a2d23c67d383f": [
+   "audio/en_quizfix39_1.mp3",
+   109.649,
+   112.149
+  ],
+  "qlx_en_3b0b9dcab4979698": [
+   "audio/en_quizfix39_1.mp3",
+   112.419,
+   115.069
+  ],
+  "qlx_en_05c5b19d07efda29": [
+   "audio/en_quizfix39_1.mp3",
+   115.339,
+   117.679
+  ],
+  "qlx_en_1d7e5e10a199face": [
+   "audio/en_quizfix39_1.mp3",
+   117.949,
+   120.489
+  ],
+  "qlx_en_ee837961bf07a161": [
+   "audio/en_quizfix39_1.mp3",
+   120.759,
+   122.669
+  ],
+  "qlx_en_5aef114eec23ec00": [
+   "audio/en_quizfix39_1.mp3",
+   122.939,
+   125.329
+  ],
+  "qlx_en_2ce50b4f6acd97db": [
+   "audio/en_quizfix39_1.mp3",
+   125.599,
+   128.579
+  ],
+  "qlx_en_06bac44e49340acc": [
+   "audio/en_quizfix39_1.mp3",
+   128.849,
+   131.919
+  ],
+  "qlx_en_090a68ae848829fc": [
+   "audio/en_quizfix39_1.mp3",
+   132.189,
+   135.269
+  ],
+  "qlx_en_46f97b292417d085": [
+   "audio/en_quizfix39_1.mp3",
+   135.539,
+   138.579
+  ],
+  "qlx_en_886c7344b7a0a002": [
+   "audio/en_quizfix39_1.mp3",
+   138.849,
+   141.219
+  ],
+  "qlx_en_96f16ab0e5cf7b4a": [
+   "audio/en_quizfix39_1.mp3",
+   141.489,
+   143.589
+  ],
+  "qlx_en_eccee8a05628f022": [
+   "audio/en_quizfix39_1.mp3",
+   143.859,
+   145.629
+  ],
+  "qlx_en_b3d6047637341268": [
+   "audio/en_quizfix39_1.mp3",
+   145.899,
+   148.199
+  ],
+  "qlx_en_5a9ea13ba0f119a7": [
+   "audio/en_quizfix39_1.mp3",
+   148.469,
+   150.229
+  ],
+  "qlx_en_a77b6236996bc458": [
+   "audio/en_quizfix39_1.mp3",
+   150.499,
+   153.609
+  ],
+  "qlx_en_611b65110fc89e1d": [
+   "audio/en_quizfix39_1.mp3",
+   153.879,
+   156.039
+  ],
+  "qlx_en_46ffbbbd3ca66f6d": [
+   "audio/en_quizfix39_1.mp3",
+   156.309,
+   158.329
+  ],
+  "qlx_en_5816abb6c1534ae0": [
+   "audio/en_quizfix39_1.mp3",
+   158.599,
+   161.579
+  ],
+  "qlx_en_81e2620ed488c778": [
+   "audio/en_quizfix39_1.mp3",
+   161.849,
+   164.299
+  ],
+  "qlx_en_069e589322b8b0cf": [
+   "audio/en_quizfix39_1.mp3",
+   164.569,
+   168.189
+  ],
+  "qlx_en_181c4f4fabd6ac87": [
+   "audio/en_quizfix39_1.mp3",
+   168.459,
+   171.429
+  ],
+  "qlx_en_1900fbae37227af4": [
+   "audio/en_quizfix39_1.mp3",
+   171.699,
+   176.479
+  ],
+  "qlx_en_0f66db1db29276a5": [
+   "audio/en_quizfix39_1.mp3",
+   176.749,
+   179.109
+  ],
+  "qlx_en_e89d2d58039e803a": [
+   "audio/en_quizfix39_1.mp3",
+   179.379,
+   181.729
+  ],
+  "qlx_en_ff87863d730cd105": [
+   "audio/en_quizfix39_1.mp3",
+   181.999,
+   184.959
+  ],
+  "qlx_en_55b0178a13bab6c0": [
+   "audio/en_quizfix39_1.mp3",
+   185.229,
+   188.869
+  ],
+  "qlx_en_0d9511a2c3938278": [
+   "audio/en_quizfix39_1.mp3",
+   189.139,
+   192.579
+  ],
+  "qlx_en_f9c1bb8b8d1a7e07": [
+   "audio/en_quizfix39_1.mp3",
+   192.849,
+   196.479
+  ],
+  "qlx_en_3c9e48687acc02da": [
+   "audio/en_quizfix39_1.mp3",
+   196.749,
+   200.559
+  ],
+  "qlx_en_1f6877b736e17f03": [
+   "audio/en_quizfix39_1.mp3",
+   200.829,
+   204.359
+  ],
+  "qlx_en_acca2e9c5150b27a": [
+   "audio/en_quizfix39_1.mp3",
+   204.629,
+   208.299
+  ],
+  "qlx_en_fa5662a34f31be2b": [
+   "audio/en_quizfix39_1.mp3",
+   208.569,
+   211.419
+  ],
+  "qlx_en_9176f9cdb02638c5": [
+   "audio/en_quizfix39_1.mp3",
+   211.689,
+   214.419
+  ],
+  "qlx_en_25d321535ba754ef": [
+   "audio/en_quizfix39_1.mp3",
+   214.689,
+   217.539
+  ],
+  "qlx_en_4dc80cf25effe65c": [
+   "audio/en_quizfix39_1.mp3",
+   217.809,
+   219.729
+  ],
+  "qlx_en_27d0e9e8e037383a": [
+   "audio/en_quizfix39_1.mp3",
+   219.999,
+   222.979
+  ],
+  "qlx_en_7a911105bd29e935": [
+   "audio/en_quizfix39_1.mp3",
+   223.249,
+   225.739
+  ],
+  "qlx_en_7d1e96fdae132655": [
+   "audio/en_quizfix39_1.mp3",
+   226.009,
+   228.409
+  ],
+  "qlx_en_a51cd45fa54fc8a7": [
+   "audio/en_quizfix39_1.mp3",
+   228.679,
+   231.629
+  ],
+  "qlx_en_41d053d05c986bae": [
+   "audio/en_quizfix39_1.mp3",
+   231.899,
+   235.289
+  ],
+  "qlx_en_d31fde08129a939a": [
+   "audio/en_quizfix39_1.mp3",
+   235.559,
+   238.119
+  ],
+  "qlx_en_ee8c379a2b8198bc": [
+   "audio/en_quizfix39_1.mp3",
+   238.389,
+   241.609
+  ],
+  "qlx_en_40a2c19e8a4d4ab8": [
+   "audio/en_quizfix39_1.mp3",
+   241.879,
+   244.989
+  ],
+  "qlx_en_0f345b21c65b734d": [
+   "audio/en_quizfix39_1.mp3",
+   245.259,
+   247.389
+  ],
+  "qlx_en_b22f997cd5c9bf0e": [
+   "audio/en_quizfix39_1.mp3",
+   247.659,
+   249.719
+  ],
+  "qlx_en_16b76710e1edecb2": [
+   "audio/en_quizfix39_1.mp3",
+   249.989,
+   253.559
+  ],
+  "qlx_en_223b437a8d058c04": [
+   "audio/en_quizfix39_1.mp3",
+   253.829,
+   256.709
+  ],
+  "qlx_en_74f11714e7a4e6ce": [
+   "audio/en_quizfix39_1.mp3",
+   256.979,
+   260.569
+  ],
+  "qlx_en_07eaee21df6a5375": [
+   "audio/en_quizfix39_1.mp3",
+   260.839,
+   264.919
+  ],
+  "qlx_en_e72d85b16f68a7e1": [
+   "audio/en_quizfix39_1.mp3",
+   265.189,
+   269.409
+  ],
+  "qlx_en_b617c635d6bbd06d": [
+   "audio/en_quizfix39_1.mp3",
+   269.679,
+   273.369
+  ],
+  "qlx_en_d490637d7b1d0815": [
+   "audio/en_quizfix39_1.mp3",
+   273.639,
+   277.629
+  ],
+  "qlx_en_74fa7fa1354adc79": [
+   "audio/en_quizfix39_1.mp3",
+   277.899,
+   281.289
+  ],
+  "qlx_en_4d7f0908a1f0bc62": [
+   "audio/en_quizfix39_1.mp3",
+   281.559,
+   285.289
+  ],
+  "qlx_en_d4683a79c5d1cf21": [
+   "audio/en_quizfix39_1.mp3",
+   285.559,
+   289.429
+  ],
+  "qlx_en_1866a5f6436eccf4": [
+   "audio/en_quizfix39_1.mp3",
+   289.699,
+   293.249
+  ],
+  "qlx_en_114b237476142d72": [
+   "audio/en_quizfix39_1.mp3",
+   293.519,
+   296.169
+  ],
+  "qlx_en_ebf25c2f030eee97": [
+   "audio/en_quizfix39_1.mp3",
+   296.439,
+   299.499
+  ],
+  "qlx_en_9ea1ddb82a065e5e": [
+   "audio/en_quizfix39_1.mp3",
+   299.769,
+   303.569
+  ],
+  "qlx_en_cae5b8523a7fd264": [
+   "audio/en_quizfix39_1.mp3",
+   303.839,
+   307.319
+  ],
+  "qlx_en_fa3d7d44fdd59806": [
+   "audio/en_quizfix39_1.mp3",
+   307.589,
+   310.429
+  ],
+  "qlx_en_51113733425c6a1b": [
+   "audio/en_quizfix39_1.mp3",
+   310.699,
+   312.879
+  ],
+  "qlx_en_034a58ef4369f9fb": [
+   "audio/en_quizfix39_1.mp3",
+   313.149,
+   315.209
+  ],
+  "qlx_en_3df8e1bbb055e6e3": [
+   "audio/en_quizfix39_1.mp3",
+   315.479,
+   317.519
+  ],
+  "qlx_en_3dccc76cba5118f6": [
+   "audio/en_quizfix39_1.mp3",
+   317.789,
+   320.029
+  ],
+  "qlx_en_4337bb5a215524a8": [
+   "audio/en_quizfix39_1.mp3",
+   320.299,
+   322.129
+  ],
+  "qlx_en_c83c8ef9d04e4f65": [
+   "audio/en_quizfix39_1.mp3",
+   322.399,
+   324.689
+  ],
+  "qlx_en_a5c9a74a55708e40": [
+   "audio/en_quizfix39_1.mp3",
+   324.959,
+   327.229
+  ],
+  "qlx_en_196976f2dfdbb8bc": [
+   "audio/en_quizfix39_1.mp3",
+   327.499,
+   329.379
+  ],
+  "qlx_en_5436a97aa6a6641c": [
+   "audio/en_quizfix39_1.mp3",
+   329.649,
+   331.519
+  ],
+  "qlx_en_a19dbc9bca2245c7": [
+   "audio/en_quizfix39_1.mp3",
+   331.789,
+   333.529
+  ],
+  "qlx_en_c1608f1709b1fbfb": [
+   "audio/en_quizfix39_1.mp3",
+   333.799,
+   335.799
+  ],
+  "qlx_en_fb1e58df4cce38ab": [
+   "audio/en_quizfix39_1.mp3",
+   336.069,
+   337.749
+  ],
+  "qlx_en_d472c812bf53255c": [
+   "audio/en_quizfix39_1.mp3",
+   338.019,
+   340.009
+  ],
+  "qlx_en_e18476f85eda1dc6": [
+   "audio/en_quizfix39_1.mp3",
+   340.279,
+   342.539
+  ],
+  "qlx_en_c2c8d4bbda998867": [
+   "audio/en_quizfix39_1.mp3",
+   342.809,
+   345.119
+  ],
+  "qlx_en_37eebc4893f156a2": [
+   "audio/en_quizfix39_1.mp3",
+   345.389,
+   347.329
+  ],
+  "qlx_en_8b4f08048127447a": [
+   "audio/en_quizfix39_1.mp3",
+   347.599,
+   350.279
+  ],
+  "qlx_en_b1cefb650e2c8ad9": [
+   "audio/en_quizfix39_1.mp3",
+   350.549,
+   352.359
+  ],
+  "qlx_en_df88a8af27ee460f": [
+   "audio/en_quizfix39_1.mp3",
+   352.629,
+   354.629
+  ],
+  "qlx_en_f808f54e43e2ce78": [
+   "audio/en_quizfix39_1.mp3",
+   354.899,
+   356.389
+  ],
+  "qlx_en_059cd5fd2a0c9cdd": [
+   "audio/en_quizfix39_1.mp3",
+   356.659,
+   358.239
+  ],
+  "qlx_en_ca39c4cb6cd16e77": [
+   "audio/en_quizfix39_1.mp3",
+   358.509,
+   359.859
+  ],
+  "qlx_en_1ef0d0e1dec8f689": [
+   "audio/en_quizfix39_1.mp3",
+   360.129,
+   361.999
+  ],
+  "qlx_en_3d16bc0237a915b0": [
+   "audio/en_quizfix39_1.mp3",
+   362.269,
+   364.499
+  ],
+  "qlx_en_e8bd094ac3a2bf68": [
+   "audio/en_quizfix39_1.mp3",
+   364.769,
+   366.499
+  ],
+  "qlx_en_c80418abe3d6d303": [
+   "audio/en_quizfix39_1.mp3",
+   366.769,
+   368.689
+  ],
+  "qlx_en_27c814c665fd3374": [
+   "audio/en_quizfix39_1.mp3",
+   368.959,
+   371.229
+  ],
+  "qlx_en_e7a8367566430e65": [
+   "audio/en_quizfix39_1.mp3",
+   371.499,
+   374.279
+  ],
+  "qlx_en_188ec0da92c09a8c": [
+   "audio/en_quizfix39_1.mp3",
+   374.549,
+   376.459
+  ],
+  "qlx_en_691307b7698ced47": [
+   "audio/en_quizfix39_1.mp3",
+   376.729,
+   379.679
+  ],
+  "qlx_en_3b3a0626d4bcb3fc": [
+   "audio/en_quizfix39_1.mp3",
+   379.949,
+   382.259
+  ],
+  "qlx_en_0b53cbaf26a6dc07": [
+   "audio/en_quizfix39_1.mp3",
+   382.529,
+   385.369
+  ],
+  "qlx_en_7aefb0bc304fa606": [
+   "audio/en_quizfix39_1.mp3",
+   385.639,
+   388.529
+  ],
+  "qlx_en_a9ffdca2c188b0f8": [
+   "audio/en_quizfix39_1.mp3",
+   388.799,
+   391.359
+  ],
+  "qlx_en_de2c5560aaef5132": [
+   "audio/en_quizfix39_1.mp3",
+   391.629,
+   394.139
+  ],
+  "qlx_en_7a5758f8fb632ec2": [
+   "audio/en_quizfix39_1.mp3",
+   394.409,
+   396.829
+  ],
+  "qlx_en_107843ca2d931d90": [
+   "audio/en_quizfix39_1.mp3",
+   397.099,
+   399.079
+  ],
+  "qlx_en_22b925205760629e": [
+   "audio/en_quizfix39_1.mp3",
+   399.349,
+   400.949
+  ],
+  "qlx_en_e514fd5bd459843b": [
+   "audio/en_quizfix39_1.mp3",
+   401.219,
+   403.369
+  ],
+  "qlx_en_891d00fa04540294": [
+   "audio/en_quizfix39_1.mp3",
+   403.639,
+   405.269
+  ],
+  "qlx_en_476a28662717da10": [
+   "audio/en_quizfix39_1.mp3",
+   405.539,
+   407.359
+  ],
+  "qlx_en_2957231c2a9de476": [
+   "audio/en_quizfix39_1.mp3",
+   407.629,
+   409.829
+  ],
+  "qlx_en_37aa389b245a4b6b": [
+   "audio/en_quizfix39_1.mp3",
+   410.099,
+   411.919
+  ],
+  "qlx_en_b76676fa34aa190c": [
+   "audio/en_quizfix39_1.mp3",
+   412.189,
+   414.179
+  ],
+  "qlx_en_330c9a48c951ed5e": [
+   "audio/en_quizfix39_1.mp3",
+   414.449,
+   416.869
+  ],
+  "qlx_en_54208fa4fda8b6b6": [
+   "audio/en_quizfix39_1.mp3",
+   417.139,
+   419.799
+  ],
+  "qlx_en_3d259cbbd5a68bbf": [
+   "audio/en_quizfix39_1.mp3",
+   420.069,
+   422.369
+  ],
+  "qlx_en_16e91d80045eb5ce": [
+   "audio/en_quizfix39_1.mp3",
+   422.639,
+   424.529
+  ],
+  "qlx_en_bc45e63971039285": [
+   "audio/en_quizfix39_1.mp3",
+   424.799,
+   426.569
+  ],
+  "qlx_en_3589c9a4379c3e32": [
+   "audio/en_quizfix39_1.mp3",
+   426.839,
+   429.059
+  ],
+  "qlx_en_15b903c34293721b": [
+   "audio/en_quizfix39_1.mp3",
+   429.329,
+   431.739
+  ],
+  "qlx_en_ac4ddc00c79b3246": [
+   "audio/en_quizfix39_1.mp3",
+   432.009,
+   433.629
+  ],
+  "qlx_en_560c1805f4cd94d9": [
+   "audio/en_quizfix39_1.mp3",
+   433.899,
+   435.829
+  ],
+  "qlx_en_6cbc11299904a05d": [
+   "audio/en_quizfix39_1.mp3",
+   436.099,
+   437.629
+  ],
+  "qlx_en_528e3ae456571f86": [
+   "audio/en_quizfix39_1.mp3",
+   437.899,
+   439.599
+  ],
+  "qlx_en_d87de7c27d7ac808": [
+   "audio/en_quizfix39_1.mp3",
+   439.869,
+   441.899
+  ],
+  "qlx_en_f5378bee6c860aac": [
+   "audio/en_quizfix39_1.mp3",
+   442.169,
+   443.719
+  ],
+  "qlx_en_96692aaf48527317": [
+   "audio/en_quizfix39_1.mp3",
+   443.989,
+   446.709
+  ],
+  "qlx_en_a956781c1581d7b2": [
+   "audio/en_quizfix39_1.mp3",
+   446.979,
+   449.599
+  ],
+  "qlx_en_b465466c9ea960ea": [
+   "audio/en_quizfix39_1.mp3",
+   449.869,
+   452.949
+  ],
+  "qlx_en_eb08f81a229163d0": [
+   "audio/en_quizfix39_1.mp3",
+   453.219,
+   456.439
+  ],
+  "qlx_en_3ddcab97bd24b21b": [
+   "audio/en_quizfix39_1.mp3",
+   456.709,
+   459.389
+  ],
+  "qlx_en_a65a942f63476e8b": [
+   "audio/en_quizfix39_1.mp3",
+   459.659,
+   462.469
+  ],
+  "qlx_en_76a7693c9ac005ba": [
+   "audio/en_quizfix39_1.mp3",
+   462.739,
+   465.499
+  ],
+  "qlx_en_f5f622032777a1f3": [
+   "audio/en_quizfix39_1.mp3",
+   465.769,
+   468.109
+  ],
+  "qlx_en_c78ff09239b8dd74": [
+   "audio/en_quizfix39_1.mp3",
+   468.379,
+   470.659
+  ],
+  "qlx_en_75849e203f0d48d6": [
+   "audio/en_quizfix39_1.mp3",
+   470.929,
+   472.899
+  ],
+  "qlx_en_240b5a6ee71cb3d0": [
+   "audio/en_quizfix39_1.mp3",
+   473.169,
+   475.069
+  ],
+  "qlx_en_d3156cef2d421ba3": [
+   "audio/en_quizfix39_1.mp3",
+   475.339,
+   478.249
+  ],
+  "qlx_en_baeea86ff8dcbc87": [
+   "audio/en_quizfix39_1.mp3",
+   478.519,
+   481.219
+  ],
+  "qlx_en_bcdb32477b646acf": [
+   "audio/en_quizfix39_1.mp3",
+   481.489,
+   484.049
+  ],
+  "qlx_en_52c87b1d3baac1e5": [
+   "audio/en_quizfix39_1.mp3",
+   484.319,
+   486.349
+  ],
+  "qlx_en_4d243da339e4975b": [
+   "audio/en_quizfix39_1.mp3",
+   486.619,
+   489.309
+  ],
+  "qlx_en_6b99ffc7571ce18b": [
+   "audio/en_quizfix39_1.mp3",
+   489.579,
+   492.369
+  ],
+  "qlx_en_e9e3fece3a7a5bf8": [
+   "audio/en_quizfix39_1.mp3",
+   492.639,
+   495.299
+  ],
+  "qlx_en_e4a1edb1f644a141": [
+   "audio/en_quizfix39_1.mp3",
+   495.569,
+   498.379
+  ],
+  "qlx_en_3063ed5b00d50bf3": [
+   "audio/en_quizfix39_1.mp3",
+   498.649,
+   501.209
+  ],
+  "qlx_en_511f76505e5f064a": [
+   "audio/en_quizfix39_1.mp3",
+   501.479,
+   504.039
+  ],
+  "qlx_en_7193b58bf21fb3d3": [
+   "audio/en_quizfix39_1.mp3",
+   504.309,
+   506.749
+  ],
+  "qlx_en_27cf9de8e72469fa": [
+   "audio/en_quizfix39_1.mp3",
+   507.019,
+   509.179
+  ],
+  "qlx_en_850d69da750ef964": [
+   "audio/en_quizfix39_1.mp3",
+   509.449,
+   512.579
+  ],
+  "qlx_en_5670adefdf6418af": [
+   "audio/en_quizfix39_1.mp3",
+   512.849,
+   515.659
+  ],
+  "qlx_en_597568484c7ba176": [
+   "audio/en_quizfix39_1.mp3",
+   515.929,
+   518.629
+  ],
+  "qlx_en_774bcf3cf86edce2": [
+   "audio/en_quizfix39_1.mp3",
+   518.899,
+   521.289
+  ],
+  "qlx_en_75103601070ee6f5": [
+   "audio/en_quizfix39_1.mp3",
+   521.559,
+   523.749
+  ],
+  "qlx_en_1cb215c064273106": [
+   "audio/en_quizfix39_1.mp3",
+   524.019,
+   526.149
+  ],
+  "qlx_en_63c65e94943b576a": [
+   "audio/en_quizfix39_1.mp3",
+   526.419,
+   528.489
+  ],
+  "qlx_en_25fa5f04748a2b26": [
+   "audio/en_quizfix39_1.mp3",
+   528.759,
+   530.929
+  ],
+  "qlx_en_392d00bc033b9496": [
+   "audio/en_quizfix39_1.mp3",
+   531.199,
+   534.279
+  ],
+  "qlx_en_af8436cd73994ed5": [
+   "audio/en_quizfix39_1.mp3",
+   534.549,
+   536.709
+  ],
+  "qlx_en_cfdbd4d30f187b27": [
+   "audio/en_quizfix39_1.mp3",
+   536.979,
+   539.139
+  ],
+  "qlx_en_88831f4ad7b52a14": [
+   "audio/en_quizfix39_1.mp3",
+   539.409,
+   542.009
+  ],
+  "qlx_en_09c950f306fa629b": [
+   "audio/en_quizfix39_1.mp3",
+   542.279,
+   544.149
+  ],
+  "qlx_en_374b740e9531fc14": [
+   "audio/en_quizfix39_1.mp3",
+   544.419,
+   546.359
+  ],
+  "qlx_en_3c125a399b6e274d": [
+   "audio/en_quizfix39_1.mp3",
+   546.629,
+   548.679
+  ],
+  "qlx_en_dd8e8ed4283ccf4a": [
+   "audio/en_quizfix39_1.mp3",
+   548.949,
+   550.739
+  ],
+  "qlx_en_f7dfff8668381394": [
+   "audio/en_quizfix39_1.mp3",
+   551.009,
+   552.459
+  ],
+  "qlx_en_431415fde3d5f0c9": [
+   "audio/en_quizfix39_1.mp3",
+   552.729,
+   554.599
+  ],
+  "qlx_en_5eacc71e9d5c6454": [
+   "audio/en_quizfix39_1.mp3",
+   554.869,
+   556.929
+  ],
+  "qlx_en_eed53e024fca2858": [
+   "audio/en_quizfix39_1.mp3",
+   557.199,
+   559.459
+  ],
+  "qlx_en_dee1ed353219b8b5": [
+   "audio/en_quizfix39_1.mp3",
+   559.729,
+   562.009
+  ],
+  "qlx_en_9370a91cd7d34c9e": [
+   "audio/en_quizfix39_1.mp3",
+   562.279,
+   564.649
+  ],
+  "qlx_en_577661869a730060": [
+   "audio/en_quizfix39_1.mp3",
+   564.919,
+   569.569
+  ],
+  "qlx_en_90c4f4052b365529": [
+   "audio/en_quizfix39_1.mp3",
+   569.839,
+   573.639
+  ],
+  "qlx_en_47561a829acb43d4": [
+   "audio/en_quizfix39_1.mp3",
+   573.909,
+   576.209
+  ],
+  "qlx_en_995419daff951220": [
+   "audio/en_quizfix39_1.mp3",
+   576.479,
+   580.959
+  ],
+  "qlx_en_0d3d0063295b5f73": [
+   "audio/en_quizfix39_1.mp3",
+   581.229,
+   583.419
+  ],
+  "qlx_en_7ddecafd58fe5045": [
+   "audio/en_quizfix39_1.mp3",
+   583.689,
+   586.159
+  ],
+  "qlx_en_bae72db782259627": [
+   "audio/en_quizfix39_1.mp3",
+   586.429,
+   588.959
+  ],
+  "qlx_en_2a37f1b7f6c25243": [
+   "audio/en_quizfix39_1.mp3",
+   589.229,
+   594.019
+  ],
+  "qlx_en_6bea35c07b6a66b6": [
+   "audio/en_quizfix39_1.mp3",
+   594.289,
+   597.219
+  ],
+  "qlx_en_05de90724ec9e8b0": [
+   "audio/en_quizfix39_1.mp3",
+   597.489,
+   599.979
+  ],
+  "qlx_en_d68cd16fdb88e557": [
+   "audio/en_quizfix39_1.mp3",
+   600.249,
+   602.669
+  ],
+  "qlx_en_9f365d0160eac9fd": [
+   "audio/en_quizfix39_1.mp3",
+   602.939,
+   604.939
+  ],
+  "qlx_en_2031bbe78bbdc08b": [
+   "audio/en_quizfix39_1.mp3",
+   605.209,
+   608.169
+  ],
+  "qlx_en_3c87b6eb23a5363f": [
+   "audio/en_quizfix39_1.mp3",
+   608.439,
+   610.819
+  ],
+  "qlx_en_0c268465512c84e9": [
+   "audio/en_quizfix39_1.mp3",
+   611.089,
+   613.759
+  ],
+  "qlx_en_48daa1b688e7e060": [
+   "audio/en_quizfix39_1.mp3",
+   614.029,
+   616.549
+  ],
+  "qlx_en_abb3ec0c88211e9a": [
+   "audio/en_quizfix39_1.mp3",
+   616.819,
+   619.169
+  ],
+  "qlx_en_ca9e975db10b5671": [
+   "audio/en_quizfix39_1.mp3",
+   619.439,
+   621.419
+  ],
+  "qlx_en_c7bf2da7471d31a3": [
+   "audio/en_quizfix39_1.mp3",
+   621.689,
+   623.349
+  ],
+  "qlx_en_af8a0f996133550d": [
+   "audio/en_quizfix39_1.mp3",
+   623.619,
+   626.029
+  ],
+  "qlx_en_58ba53721be72c2c": [
+   "audio/en_quizfix39_1.mp3",
+   626.299,
+   628.819
+  ],
+  "qlx_en_529439fcc8954992": [
+   "audio/en_quizfix39_1.mp3",
+   629.089,
+   631.259
+  ],
+  "qlx_en_aff713c07ca43e2e": [
+   "audio/en_quizfix39_1.mp3",
+   631.529,
+   634.279
+  ],
+  "qlx_en_295d437fdec44653": [
+   "audio/en_quizfix39_1.mp3",
+   634.549,
+   636.719
+  ],
+  "qlx_en_7d886ae2f18f64a8": [
+   "audio/en_quizfix39_1.mp3",
+   636.989,
+   639.539
+  ],
+  "qlx_en_56a87b54f669d726": [
+   "audio/en_quizfix39_1.mp3",
+   639.809,
+   641.839
+  ],
+  "qlx_en_a4941929f26c7d2d": [
+   "audio/en_quizfix39_1.mp3",
+   642.109,
+   644.409
+  ],
+  "qlx_en_3f081d0f45178b6b": [
+   "audio/en_quizfix39_1.mp3",
+   644.679,
+   647.029
+  ],
+  "qlx_en_5b21aed59622c449": [
+   "audio/en_quizfix39_1.mp3",
+   647.299,
+   649.529
+  ],
+  "qlx_en_6cc318964b428eb8": [
+   "audio/en_quizfix39_1.mp3",
+   649.799,
+   651.929
+  ],
+  "qlx_jp_a1bf6a2cb6ab239e": [
+   "audio/jp_quizfix39_1.mp3",
+   0.0,
+   1.798
+  ],
+  "qlx_jp_983e12e81cf828c2": [
+   "audio/jp_quizfix39_1.mp3",
+   2.068,
+   3.658
+  ],
+  "qlx_jp_7dabe43b7197096b": [
+   "audio/jp_quizfix39_1.mp3",
+   3.928,
+   5.878
+  ],
+  "qlx_jp_198cb026521dcb50": [
+   "audio/jp_quizfix39_1.mp3",
+   6.148,
+   8.318
+  ],
+  "qlx_jp_da10bf2ed3512b28": [
+   "audio/jp_quizfix39_1.mp3",
+   8.588,
+   10.998
+  ],
+  "qlx_jp_f7c6421868537c4a": [
+   "audio/jp_quizfix39_1.mp3",
+   11.268,
+   13.218
+  ],
+  "qlx_jp_f9abdd2992a0f831": [
+   "audio/jp_quizfix39_1.mp3",
+   13.488,
+   14.988
+  ],
+  "qlx_jp_357bed94ae274bd6": [
+   "audio/jp_quizfix39_1.mp3",
+   15.258,
+   16.948
+  ],
+  "qlx_jp_1385f54e1b237f90": [
+   "audio/jp_quizfix39_1.mp3",
+   17.218,
+   19.368
+  ],
+  "qlx_jp_a551a5db0d16c07b": [
+   "audio/jp_quizfix39_1.mp3",
+   19.638,
+   21.138
+  ],
+  "qlx_jp_e1013c142fe78e32": [
+   "audio/jp_quizfix39_1.mp3",
+   21.408,
+   23.968
+  ],
+  "qlx_jp_aa37d2d42e4d150a": [
+   "audio/jp_quizfix39_1.mp3",
+   24.238,
+   26.498
+  ],
+  "qlx_jp_671e3e895bd1c039": [
+   "audio/jp_quizfix39_1.mp3",
+   26.768,
+   29.378
+  ],
+  "qlx_jp_07476e7e5963b01c": [
+   "audio/jp_quizfix39_1.mp3",
+   29.648,
+   32.108
+  ],
+  "qlx_jp_65ee75f3d415951f": [
+   "audio/jp_quizfix39_1.mp3",
+   32.378,
+   34.928
+  ],
+  "qlx_jp_6f82899279f713d0": [
+   "audio/jp_quizfix39_1.mp3",
+   35.198,
+   38.178
+  ],
+  "qlx_jp_48d26d4a62273c24": [
+   "audio/jp_quizfix39_1.mp3",
+   38.448,
+   41.428
+  ],
+  "qlx_jp_92dea9ebdb1d4f9f": [
+   "audio/jp_quizfix39_1.mp3",
+   41.698,
+   44.928
+  ],
+  "qlx_jp_e463330d1990aa3d": [
+   "audio/jp_quizfix39_1.mp3",
+   45.198,
+   48.588
+  ],
+  "qlx_jp_d1d43ed7a706f3f7": [
+   "audio/jp_quizfix39_1.mp3",
+   48.858,
+   50.778
+  ],
+  "qlx_jp_e3023e98efa08d42": [
+   "audio/jp_quizfix39_1.mp3",
+   51.048,
+   54.168
+  ],
+  "qlx_jp_d2e3725a3f8d199c": [
+   "audio/jp_quizfix39_1.mp3",
+   54.438,
+   57.148
+  ],
+  "qlx_jp_7d5f85eeba886f5c": [
+   "audio/jp_quizfix39_1.mp3",
+   57.418,
+   60.968
+  ],
+  "qlx_jp_157c81761f29fe20": [
+   "audio/jp_quizfix39_1.mp3",
+   61.238,
+   63.918
+  ],
+  "qlx_jp_782f554359522bbf": [
+   "audio/jp_quizfix39_1.mp3",
+   64.188,
+   66.478
+  ],
+  "qlx_jp_4749714ada38049c": [
+   "audio/jp_quizfix39_1.mp3",
+   66.748,
+   68.958
+  ],
+  "qlx_jp_97f195c22219e818": [
+   "audio/jp_quizfix39_1.mp3",
+   69.228,
+   70.888
+  ],
+  "qlx_jp_64ab437d5790e3d5": [
+   "audio/jp_quizfix39_1.mp3",
+   71.158,
+   74.038
+  ],
+  "qlx_jp_3ff2ab4d5a3fd69d": [
+   "audio/jp_quizfix39_1.mp3",
+   74.308,
+   77.368
+  ],
+  "qlx_jp_a940093984cc3231": [
+   "audio/jp_quizfix39_1.mp3",
+   77.638,
+   79.978
+  ],
+  "qlx_jp_430731716036d38d": [
+   "audio/jp_quizfix39_1.mp3",
+   80.248,
+   84.738
+  ],
+  "qlx_jp_bc4d0f162a8ffb94": [
+   "audio/jp_quizfix39_1.mp3",
+   85.008,
+   89.478
+  ],
+  "qlx_jp_a10cd9fc63a2e88a": [
+   "audio/jp_quizfix39_1.mp3",
+   89.748,
+   93.458
+  ],
+  "qlx_jp_d412bb06e4293118": [
+   "audio/jp_quizfix39_1.mp3",
+   93.728,
+   98.158
+  ],
+  "qlx_jp_e298ed1056c8f62a": [
+   "audio/jp_quizfix39_1.mp3",
+   98.428,
+   101.338
+  ],
+  "qlx_jp_ff525748c915645a": [
+   "audio/jp_quizfix39_1.mp3",
+   101.608,
+   105.208
+  ],
+  "qlx_jp_32f1c984d6dc7622": [
+   "audio/jp_quizfix39_1.mp3",
+   105.478,
+   108.378
+  ],
+  "qlx_jp_0d7bbf375b1a0847": [
+   "audio/jp_quizfix39_1.mp3",
+   108.648,
+   111.608
+  ],
+  "qlx_jp_b3a8bb5073a7339a": [
+   "audio/jp_quizfix39_1.mp3",
+   111.878,
+   116.508
+  ],
+  "qlx_jp_0a821760756aaa36": [
+   "audio/jp_quizfix39_1.mp3",
+   116.778,
+   119.338
+  ],
+  "qlx_jp_cd95f9b8feef8606": [
+   "audio/jp_quizfix39_1.mp3",
+   119.608,
+   122.668
+  ],
+  "qlx_jp_9700502ab6dae6ec": [
+   "audio/jp_quizfix39_1.mp3",
+   122.938,
+   125.008
+  ],
+  "qlx_jp_f61c956701797707": [
+   "audio/jp_quizfix39_1.mp3",
+   125.278,
+   128.348
+  ],
+  "qlx_jp_0b90532d9eacb769": [
+   "audio/jp_quizfix39_1.mp3",
+   128.618,
+   132.908
+  ],
+  "qlx_jp_e44060a65eb58250": [
+   "audio/jp_quizfix39_1.mp3",
+   133.178,
+   136.218
+  ],
+  "qlx_jp_737c1cd9787aac8d": [
+   "audio/jp_quizfix39_1.mp3",
+   136.488,
+   140.288
+  ],
+  "qlx_jp_6d515e46427c44b4": [
+   "audio/jp_quizfix39_1.mp3",
+   140.558,
+   144.178
+  ],
+  "qlx_jp_e88ab0b822ea1d26": [
+   "audio/jp_quizfix39_1.mp3",
+   144.448,
+   148.428
+  ],
+  "qlx_jp_23962a4784dc6307": [
+   "audio/jp_quizfix39_1.mp3",
+   148.698,
+   151.858
+  ],
+  "qlx_jp_200945595dcb4a19": [
+   "audio/jp_quizfix39_1.mp3",
+   152.128,
+   154.868
+  ],
+  "qlx_jp_418ce2c7405bd237": [
+   "audio/jp_quizfix39_1.mp3",
+   155.138,
+   158.188
+  ],
+  "qlx_jp_c8df09e6abdcf050": [
+   "audio/jp_quizfix39_1.mp3",
+   158.458,
+   161.168
+  ],
+  "qlx_jp_32b8bca1fcc840d1": [
+   "audio/jp_quizfix39_1.mp3",
+   161.438,
+   164.648
+  ],
+  "qlx_jp_bcc78eaca059119a": [
+   "audio/jp_quizfix39_1.mp3",
+   164.918,
+   167.618
+  ],
+  "qlx_jp_92a0d6ff2ae0babb": [
+   "audio/jp_quizfix39_1.mp3",
+   167.888,
+   170.128
+  ],
+  "qlx_jp_fff93f3be5732543": [
+   "audio/jp_quizfix39_1.mp3",
+   170.398,
+   173.258
+  ],
+  "qlx_jp_bc259f55f7af6ae9": [
+   "audio/jp_quizfix39_1.mp3",
+   173.528,
+   176.818
+  ],
+  "qlx_jp_e104e0e813a32ece": [
+   "audio/jp_quizfix39_1.mp3",
+   177.088,
+   181.028
+  ],
+  "qlx_jp_48d0ec044f33bffa": [
+   "audio/jp_quizfix39_1.mp3",
+   181.298,
+   183.948
+  ],
+  "qlx_jp_780e0a36009cba00": [
+   "audio/jp_quizfix39_1.mp3",
+   184.218,
+   187.478
+  ],
+  "qlx_jp_5eadd8b329bce6cf": [
+   "audio/jp_quizfix39_1.mp3",
+   187.748,
+   191.238
+  ],
+  "qlx_jp_be98839749b2f13f": [
+   "audio/jp_quizfix39_1.mp3",
+   191.508,
+   194.988
+  ],
+  "qlx_jp_86655d7ead05e254": [
+   "audio/jp_quizfix39_1.mp3",
+   195.258,
+   198.168
+  ],
+  "qlx_jp_b3e6e58e6e7babe4": [
+   "audio/jp_quizfix39_1.mp3",
+   198.438,
+   202.568
+  ],
+  "qlx_jp_a5181190fed93516": [
+   "audio/jp_quizfix39_1.mp3",
+   202.838,
+   205.968
+  ],
+  "qlx_jp_522af655001d8f21": [
+   "audio/jp_quizfix39_1.mp3",
+   206.238,
+   210.538
+  ],
+  "qlx_jp_4cfc02081b19931a": [
+   "audio/jp_quizfix39_1.mp3",
+   210.808,
+   213.488
+  ],
+  "qlx_jp_88d2630b70dba13f": [
+   "audio/jp_quizfix39_1.mp3",
+   213.758,
+   216.378
+  ],
+  "qlx_jp_ddc490f35831e6f7": [
+   "audio/jp_quizfix39_1.mp3",
+   216.648,
+   220.338
+  ],
+  "qlx_jp_ac0600a2cd374744": [
+   "audio/jp_quizfix39_1.mp3",
+   220.608,
+   222.868
+  ],
+  "qlx_jp_c868e3ca288f3fb8": [
+   "audio/jp_quizfix39_1.mp3",
+   223.138,
+   225.408
+  ],
+  "qlx_jp_4b3a97a08a921aba": [
+   "audio/jp_quizfix39_1.mp3",
+   225.678,
+   229.468
+  ],
+  "qlx_jp_7e35b8d61f2978b8": [
+   "audio/jp_quizfix39_1.mp3",
+   229.738,
+   232.398
+  ],
+  "qlx_jp_5deaed589565ac2e": [
+   "audio/jp_quizfix39_1.mp3",
+   232.668,
+   236.958
+  ],
+  "qlx_jp_ddf6049acc55bdb0": [
+   "audio/jp_quizfix39_1.mp3",
+   237.228,
+   240.608
+  ],
+  "qlx_jp_749e1f84f4a46bca": [
+   "audio/jp_quizfix39_1.mp3",
+   240.878,
+   242.428
+  ],
+  "qlx_jp_9d2cc3e58aba2f9d": [
+   "audio/jp_quizfix39_1.mp3",
+   242.698,
+   244.128
+  ],
+  "qlx_jp_63d267c910c44b01": [
+   "audio/jp_quizfix39_1.mp3",
+   244.398,
+   246.308
+  ],
+  "qlx_jp_ddae1e63d8fb1e7b": [
+   "audio/jp_quizfix39_1.mp3",
+   246.578,
+   248.678
+  ],
+  "qlx_jp_0e28ffa64c636988": [
+   "audio/jp_quizfix39_1.mp3",
+   248.948,
+   251.048
+  ],
+  "qlx_jp_af59c51f4b36dfa7": [
+   "audio/jp_quizfix39_1.mp3",
+   251.318,
+   254.398
+  ],
+  "qlx_jp_7ea309f4392a4e0e": [
+   "audio/jp_quizfix39_1.mp3",
+   254.668,
+   256.758
+  ],
+  "qlx_jp_0742ca92b0764068": [
+   "audio/jp_quizfix39_1.mp3",
+   257.028,
+   258.838
+  ],
+  "qlx_jp_d1c15da3b8830f6b": [
+   "audio/jp_quizfix39_1.mp3",
+   259.108,
+   260.998
+  ],
+  "qlx_jp_3e9b7da87e83e352": [
+   "audio/jp_quizfix39_1.mp3",
+   261.268,
+   263.328
+  ],
+  "qlx_jp_e43ec076fdbcb9cc": [
+   "audio/jp_quizfix39_1.mp3",
+   263.598,
+   265.838
+  ],
+  "qlx_jp_da95c2d72dc7b7a3": [
+   "audio/jp_quizfix39_1.mp3",
+   266.108,
+   268.328
+  ],
+  "qlx_jp_d1fde4650a0a7aa1": [
+   "audio/jp_quizfix39_1.mp3",
+   268.598,
+   270.668
+  ],
+  "qlx_jp_9e9047688a172c16": [
+   "audio/jp_quizfix39_1.mp3",
+   270.938,
+   273.248
+  ],
+  "qlx_jp_5309310fa5f5b29f": [
+   "audio/jp_quizfix39_1.mp3",
+   273.518,
+   275.948
+  ],
+  "qlx_jp_93979f6d1f8ef451": [
+   "audio/jp_quizfix39_1.mp3",
+   276.218,
+   278.778
+  ],
+  "qlx_jp_1cb86e340e7f5bb2": [
+   "audio/jp_quizfix39_1.mp3",
+   279.048,
+   280.938
+  ],
+  "qlx_jp_86abdb3b4fa0db7b": [
+   "audio/jp_quizfix39_1.mp3",
+   281.208,
+   282.458
+  ],
+  "qlx_jp_96b4780f674e99a7": [
+   "audio/jp_quizfix39_1.mp3",
+   282.728,
+   284.668
+  ],
+  "qlx_jp_c60f784ab5d077f0": [
+   "audio/jp_quizfix39_1.mp3",
+   284.938,
+   286.828
+  ],
+  "qlx_jp_bd57fccd7b76934d": [
+   "audio/jp_quizfix39_1.mp3",
+   287.098,
+   288.968
+  ],
+  "qlx_jp_bff8a72cf2fb7e36": [
+   "audio/jp_quizfix39_1.mp3",
+   289.238,
+   291.238
+  ],
+  "qlx_jp_037103401cec0c1e": [
+   "audio/jp_quizfix39_1.mp3",
+   291.508,
+   293.988
+  ],
+  "qlx_jp_80c2de7150bec1a1": [
+   "audio/jp_quizfix39_1.mp3",
+   294.258,
+   296.308
+  ],
+  "qlx_jp_e7640aa742a228c3": [
+   "audio/jp_quizfix39_1.mp3",
+   296.578,
+   298.438
+  ],
+  "qlx_jp_a24c4c594572e73d": [
+   "audio/jp_quizfix39_1.mp3",
+   298.708,
+   300.068
+  ],
+  "qlx_jp_362c56717b53d7d9": [
+   "audio/jp_quizfix39_1.mp3",
+   300.338,
+   301.808
+  ],
+  "qlx_jp_000c981db2517b79": [
+   "audio/jp_quizfix39_1.mp3",
+   302.078,
+   303.518
+  ],
+  "qlx_jp_c284a6baa9416cac": [
+   "audio/jp_quizfix39_1.mp3",
+   303.788,
+   305.458
+  ],
+  "qlx_jp_19dcd09d345203f9": [
+   "audio/jp_quizfix39_1.mp3",
+   305.728,
+   307.438
+  ],
+  "qlx_jp_c6fb4bccf7669f96": [
+   "audio/jp_quizfix39_1.mp3",
+   307.708,
+   309.598
+  ],
+  "qlx_jp_ecfcba57de32dd8f": [
+   "audio/jp_quizfix39_1.mp3",
+   309.868,
+   311.608
+  ],
+  "qlx_jp_6b96044006e94aaa": [
+   "audio/jp_quizfix39_1.mp3",
+   311.878,
+   313.208
+  ],
+  "qlx_jp_daddade1d9c1dd45": [
+   "audio/jp_quizfix39_1.mp3",
+   313.478,
+   315.818
+  ],
+  "qlx_jp_64af9452b2e94dc4": [
+   "audio/jp_quizfix39_1.mp3",
+   316.088,
+   318.928
+  ],
+  "qlx_jp_c941a3c364f57bbb": [
+   "audio/jp_quizfix39_1.mp3",
+   319.198,
+   321.538
+  ],
+  "qlx_jp_9365918dafc3658d": [
+   "audio/jp_quizfix39_1.mp3",
+   321.808,
+   323.878
+  ],
+  "qlx_jp_50741d3d2e337689": [
+   "audio/jp_quizfix39_1.mp3",
+   324.148,
+   326.028
+  ],
+  "qlx_jp_fe6227565d33add4": [
+   "audio/jp_quizfix39_1.mp3",
+   326.298,
+   328.228
+  ],
+  "qlx_jp_234a0a04d3356d4e": [
+   "audio/jp_quizfix39_1.mp3",
+   328.498,
+   330.478
+  ],
+  "qlx_jp_be7c70343d8c724a": [
+   "audio/jp_quizfix39_1.mp3",
+   330.748,
+   332.698
+  ],
+  "qlx_jp_96bb7eac9b1ce926": [
+   "audio/jp_quizfix39_1.mp3",
+   332.968,
+   335.108
+  ],
+  "qlx_jp_480f39880218224a": [
+   "audio/jp_quizfix39_1.mp3",
+   335.378,
+   337.688
+  ],
+  "qlx_jp_4b52151ab0d3b930": [
+   "audio/jp_quizfix39_1.mp3",
+   337.958,
+   340.328
+  ],
+  "qlx_jp_09b4d925b95734c1": [
+   "audio/jp_quizfix39_1.mp3",
+   340.598,
+   342.078
+  ],
+  "qlx_jp_9a34ff17e7cdceb7": [
+   "audio/jp_quizfix39_1.mp3",
+   342.348,
+   344.478
+  ],
+  "qlx_jp_d9e691cc3cdf7b8a": [
+   "audio/jp_quizfix39_1.mp3",
+   344.748,
+   346.648
+  ],
+  "qlx_jp_fba100c93cc6f549": [
+   "audio/jp_quizfix39_1.mp3",
+   346.918,
+   348.468
+  ],
+  "qlx_jp_1057605d578d6b49": [
+   "audio/jp_quizfix39_1.mp3",
+   348.738,
+   350.428
+  ],
+  "qlx_jp_ac0d3e8ded5fc9dd": [
+   "audio/jp_quizfix39_1.mp3",
+   350.698,
+   352.268
+  ],
+  "qlx_jp_d907a4d04030a1d6": [
+   "audio/jp_quizfix39_1.mp3",
+   352.538,
+   354.448
+  ],
+  "qlx_jp_a6239c3cfa19cb52": [
+   "audio/jp_quizfix39_1.mp3",
+   354.718,
+   357.138
+  ],
+  "qlx_jp_d58081369f1f08d8": [
+   "audio/jp_quizfix39_1.mp3",
+   357.408,
+   359.188
+  ],
+  "qlx_jp_05cc808eddb046f4": [
+   "audio/jp_quizfix39_1.mp3",
+   359.458,
+   360.928
+  ],
+  "qlx_jp_cdaa072e44c716a4": [
+   "audio/jp_quizfix39_1.mp3",
+   361.198,
+   362.718
+  ],
+  "qlx_jp_ecc828af541524ff": [
+   "audio/jp_quizfix39_1.mp3",
+   362.988,
+   365.118
+  ],
+  "qlx_jp_a78e98adf94d8c21": [
+   "audio/jp_quizfix39_1.mp3",
+   365.388,
+   367.068
+  ],
+  "qlx_jp_b2f16de14fecbc1d": [
+   "audio/jp_quizfix39_1.mp3",
+   367.338,
+   369.178
+  ],
+  "qlx_jp_70be89a07db0303e": [
+   "audio/jp_quizfix39_1.mp3",
+   369.448,
+   371.418
+  ],
+  "qlx_jp_04ae48d25c944d2c": [
+   "audio/jp_quizfix39_1.mp3",
+   371.688,
+   373.158
+  ],
+  "qlx_jp_c4a1b9a18672cd21": [
+   "audio/jp_quizfix39_1.mp3",
+   373.428,
+   374.978
+  ],
+  "qlx_jp_801a5e07848db7f3": [
+   "audio/jp_quizfix39_1.mp3",
+   375.248,
+   377.348
+  ],
+  "qlx_jp_a0aa6526266ed63c": [
+   "audio/jp_quizfix39_1.mp3",
+   377.618,
+   379.238
+  ],
+  "qlx_jp_14d2aab238a7872c": [
+   "audio/jp_quizfix39_1.mp3",
+   379.508,
+   381.478
+  ],
+  "qlx_jp_1975a7018c64394d": [
+   "audio/jp_quizfix39_1.mp3",
+   381.748,
+   383.508
+  ],
+  "qlx_jp_d76e872e4227aea0": [
+   "audio/jp_quizfix39_1.mp3",
+   383.778,
+   386.058
+  ],
+  "qlx_jp_70cebe2efa5fcb04": [
+   "audio/jp_quizfix39_1.mp3",
+   386.328,
+   388.548
+  ],
+  "qlx_jp_336e0cfb8de8b1df": [
+   "audio/jp_quizfix39_1.mp3",
+   388.818,
+   390.878
+  ],
+  "qlx_jp_e9da59726a87a650": [
+   "audio/jp_quizfix39_1.mp3",
+   391.148,
+   392.988
+  ],
+  "qlx_jp_3172d4816378a7f9": [
+   "audio/jp_quizfix39_1.mp3",
+   393.258,
+   395.348
+  ],
+  "qlx_jp_2541c652360313c4": [
+   "audio/jp_quizfix39_1.mp3",
+   395.618,
+   397.518
+  ],
+  "qlx_jp_485583c3148dac37": [
+   "audio/jp_quizfix39_1.mp3",
+   397.788,
+   399.718
+  ],
+  "qlx_jp_2ef40fec50ac6cd6": [
+   "audio/jp_quizfix39_1.mp3",
+   399.988,
+   402.058
+  ],
+  "qlx_jp_aeb074a624b0fb50": [
+   "audio/jp_quizfix39_1.mp3",
+   402.328,
+   404.658
+  ],
+  "qlx_jp_5855023442d77c56": [
+   "audio/jp_quizfix39_1.mp3",
+   404.928,
+   407.128
+  ],
+  "qlx_jp_62de310cca71888e": [
+   "audio/jp_quizfix39_1.mp3",
+   407.398,
+   409.228
+  ],
+  "qlx_jp_330e266eecc3c540": [
+   "audio/jp_quizfix39_1.mp3",
+   409.498,
+   411.478
+  ],
+  "qlx_jp_e05a925469e74636": [
+   "audio/jp_quizfix39_1.mp3",
+   411.748,
+   413.768
+  ],
+  "qlx_jp_f2f2a3f9465e41bd": [
+   "audio/jp_quizfix39_1.mp3",
+   414.038,
+   416.378
+  ],
+  "qlx_jp_acbcbb0d51261c99": [
+   "audio/jp_quizfix39_1.mp3",
+   416.648,
+   418.878
+  ],
+  "qlx_jp_b92a60171bcb7113": [
+   "audio/jp_quizfix39_1.mp3",
+   419.148,
+   421.588
+  ],
+  "qlx_jp_09870bd1299f41dd": [
+   "audio/jp_quizfix39_1.mp3",
+   421.858,
+   424.478
+  ],
+  "qlx_jp_bcb5d3d12e9e05dd": [
+   "audio/jp_quizfix39_1.mp3",
+   424.748,
+   427.028
+  ],
+  "qlx_jp_558b69ff22b4a5e7": [
+   "audio/jp_quizfix39_1.mp3",
+   427.298,
+   429.438
+  ],
+  "qlx_jp_bac805e955636fb1": [
+   "audio/jp_quizfix39_1.mp3",
+   429.708,
+   431.618
+  ],
+  "qlx_jp_b8bed41c8db47192": [
+   "audio/jp_quizfix39_1.mp3",
+   431.888,
+   433.758
+  ],
+  "qlx_jp_4a195bcd963b1e69": [
+   "audio/jp_quizfix39_1.mp3",
+   434.028,
+   436.098
+  ],
+  "qlx_jp_0fcfe5e47b78e82e": [
+   "audio/jp_quizfix39_1.mp3",
+   436.368,
+   437.888
+  ],
+  "qlx_jp_d773cf68f7e645ea": [
+   "audio/jp_quizfix39_1.mp3",
+   438.158,
+   439.728
+  ],
+  "qlx_jp_f9bf5d0ae9bd9a2c": [
+   "audio/jp_quizfix39_1.mp3",
+   439.998,
+   442.188
+  ],
+  "qlx_jp_72260eea94253db8": [
+   "audio/jp_quizfix39_1.mp3",
+   442.458,
+   443.768
+  ],
+  "qlx_jp_7efaa8674146dd9f": [
+   "audio/jp_quizfix39_1.mp3",
+   444.038,
+   446.288
+  ],
+  "qlx_jp_7f3b0a35b5170771": [
+   "audio/jp_quizfix39_1.mp3",
+   446.558,
+   448.388
+  ],
+  "qlx_jp_7c7daa122a51c69c": [
+   "audio/jp_quizfix39_1.mp3",
+   448.658,
+   451.218
+  ],
+  "qlx_jp_c6290dc1ff5c9785": [
+   "audio/jp_quizfix39_1.mp3",
+   451.488,
+   453.558
+  ],
+  "qlx_jp_7fafd70d4635bd49": [
+   "audio/jp_quizfix39_1.mp3",
+   453.828,
+   455.618
+  ],
+  "qlx_jp_8c77f68097decc6e": [
+   "audio/jp_quizfix39_1.mp3",
+   455.888,
+   457.848
+  ],
+  "qlx_jp_47ea7f12aa5ba5dc": [
+   "audio/jp_quizfix39_1.mp3",
+   458.118,
+   460.528
+  ],
+  "qlx_jp_597923a3b03681ab": [
+   "audio/jp_quizfix39_1.mp3",
+   460.798,
+   463.278
+  ],
+  "qlx_jp_c4eab48d70f0f191": [
+   "audio/jp_quizfix39_1.mp3",
+   463.548,
+   465.628
+  ],
+  "qlx_jp_1d814c697bc596e9": [
+   "audio/jp_quizfix39_1.mp3",
+   465.898,
+   468.238
+  ],
+  "qlx_jp_7ec7595f4f19edaf": [
+   "audio/jp_quizfix39_1.mp3",
+   468.508,
+   470.598
+  ],
+  "qlx_jp_d09aaf822cedbe94": [
+   "audio/jp_quizfix39_1.mp3",
+   470.868,
+   472.538
+  ],
+  "qlx_jp_bd79c464ee339f3a": [
+   "audio/jp_quizfix39_1.mp3",
+   472.808,
+   474.538
+  ],
+  "qlx_jp_9a60d5f973b2925d": [
+   "audio/jp_quizfix39_1.mp3",
+   474.808,
+   476.868
+  ],
+  "qlx_jp_624db5601ae765fe": [
+   "audio/jp_quizfix39_1.mp3",
+   477.138,
+   479.688
+  ],
+  "qlx_jp_002bfaac9869a46e": [
+   "audio/jp_quizfix39_1.mp3",
+   479.958,
+   481.718
+  ],
+  "qlx_jp_b8176ba8a8fddb92": [
+   "audio/jp_quizfix39_1.mp3",
+   481.988,
+   483.838
+  ],
+  "qlx_jp_ea96e5b4f3b07bfe": [
+   "audio/jp_quizfix39_1.mp3",
+   484.108,
+   485.768
+  ],
+  "qlx_jp_992be9782d4e177e": [
+   "audio/jp_quizfix39_1.mp3",
+   486.038,
+   487.848
+  ],
+  "qlx_jp_96b7f174818bb1ea": [
+   "audio/jp_quizfix39_1.mp3",
+   488.118,
+   489.818
+  ],
+  "qlx_jp_3ae01ce9abecdc15": [
+   "audio/jp_quizfix39_1.mp3",
+   490.088,
+   491.938
+  ],
+  "qlx_jp_f5065c2b31b0cadb": [
+   "audio/jp_quizfix39_1.mp3",
+   492.208,
+   494.058
+  ],
+  "qlx_jp_970af7cd0aea7dd1": [
+   "audio/jp_quizfix39_1.mp3",
+   494.328,
+   496.398
+  ],
+  "qlx_jp_970686a96664ea51": [
+   "audio/jp_quizfix39_1.mp3",
+   496.668,
+   498.718
+  ],
+  "qlx_jp_d387450b23d46467": [
+   "audio/jp_quizfix39_1.mp3",
+   498.988,
+   501.138
+  ],
+  "qlx_jp_9e00082114650b45": [
+   "audio/jp_quizfix39_1.mp3",
+   501.408,
+   503.568
+  ],
+  "qlx_jp_ea99fde20dd84254": [
+   "audio/jp_quizfix39_1.mp3",
+   503.838,
+   505.818
+  ],
+  "qlx_jp_e4512c645b6e5aee": [
+   "audio/jp_quizfix39_1.mp3",
+   506.088,
+   508.048
+  ],
+  "qlx_jp_a34447733c573ff7": [
+   "audio/jp_quizfix39_1.mp3",
+   508.318,
+   510.528
+  ],
+  "qlx_jp_0dd89474d3445c6a": [
+   "audio/jp_quizfix39_1.mp3",
+   510.798,
+   512.638
+  ],
+  "qlx_jp_8d7fa1c1107cec79": [
+   "audio/jp_quizfix39_1.mp3",
+   512.908,
+   515.158
+  ],
+  "qlx_jp_77b903987dea7e0a": [
+   "audio/jp_quizfix39_1.mp3",
+   515.428,
+   517.028
+  ],
+  "qlx_jp_f4198f35dc9373cd": [
+   "audio/jp_quizfix39_1.mp3",
+   517.298,
+   519.928
+  ],
+  "qlx_jp_0663ce608ae9368a": [
+   "audio/jp_quizfix39_1.mp3",
+   520.198,
+   522.688
+  ],
+  "qlx_jp_5a75beb885f5958a": [
+   "audio/jp_quizfix39_1.mp3",
+   522.958,
+   525.208
+  ],
+  "qlx_jp_53c86e6705a26947": [
+   "audio/jp_quizfix39_1.mp3",
+   525.478,
+   527.858
+  ],
+  "qlx_jp_ddae7d36917acba4": [
+   "audio/jp_quizfix39_1.mp3",
+   528.128,
+   531.168
+  ],
+  "qlx_jp_83f1029650418830": [
+   "audio/jp_quizfix39_1.mp3",
+   531.438,
+   533.448
+  ],
+  "qlx_jp_d5451a5a4e68b324": [
+   "audio/jp_quizfix39_1.mp3",
+   533.718,
+   535.768
+  ],
+  "qlx_jp_6f607bcf7ac7caaf": [
+   "audio/jp_quizfix39_1.mp3",
+   536.038,
+   537.858
+  ],
+  "qlx_jp_b71111590adac421": [
+   "audio/jp_quizfix39_1.mp3",
+   538.128,
+   539.978
+  ],
+  "qlx_jp_f4d20dbd86522831": [
+   "audio/jp_quizfix39_1.mp3",
+   540.248,
+   542.148
+  ],
+  "qlx_jp_3a6798a56fe29a69": [
+   "audio/jp_quizfix39_1.mp3",
+   542.418,
+   545.038
+  ],
+  "qlx_jp_1070305a035be6c4": [
+   "audio/jp_quizfix39_1.mp3",
+   545.308,
+   547.328
+  ],
+  "qlx_jp_900e9e7631f330a4": [
+   "audio/jp_quizfix39_1.mp3",
+   547.598,
+   549.538
+  ],
+  "qlx_jp_4edc489c656af0fa": [
+   "audio/jp_quizfix39_1.mp3",
+   549.808,
+   552.138
+  ],
+  "qlx_jp_f8feb4370e14b3cf": [
+   "audio/jp_quizfix39_1.mp3",
+   552.408,
+   554.678
+  ],
+  "qlx_jp_1d44b93ce591a906": [
+   "audio/jp_quizfix39_1.mp3",
+   554.948,
+   557.478
+  ],
+  "qlx_jp_a924e8e28f29a43c": [
+   "audio/jp_quizfix39_1.mp3",
+   557.748,
+   560.048
+  ],
+  "qlx_jp_d352d38a29d96be0": [
+   "audio/jp_quizfix39_1.mp3",
+   560.318,
+   562.538
+  ],
+  "qlx_jp_e6c551e0cc532baa": [
+   "audio/jp_quizfix39_1.mp3",
+   562.808,
+   564.768
+  ],
+  "qlx_jp_47e3aa94dcdd29aa": [
+   "audio/jp_quizfix39_1.mp3",
+   565.038,
+   567.168
+  ],
+  "qlx_jp_1026994cde1d7216": [
+   "audio/jp_quizfix39_1.mp3",
+   567.438,
+   569.958
+  ],
+  "qlx_jp_baa7f71a8e2eff3c": [
+   "audio/jp_quizfix39_1.mp3",
+   570.228,
+   572.038
+  ],
+  "qlx_jp_a8003e47932efd2b": [
+   "audio/jp_quizfix39_1.mp3",
+   572.308,
+   574.708
+  ],
+  "qlx_jp_ba6f6b82a4641d38": [
+   "audio/jp_quizfix39_1.mp3",
+   574.978,
+   577.228
+  ],
+  "qlx_jp_3ef986608424de32": [
+   "audio/jp_quizfix39_1.mp3",
+   577.498,
+   579.398
+  ],
+  "qlx_jp_3ccacf04e0609356": [
+   "audio/jp_quizfix39_1.mp3",
+   579.668,
+   581.618
+  ],
+  "qlx_jp_078bc8019d292fc9": [
+   "audio/jp_quizfix39_1.mp3",
+   581.888,
+   583.808
+  ],
+  "qlx_jp_0f1f2a5303a906e3": [
+   "audio/jp_quizfix39_1.mp3",
+   584.078,
+   586.098
+  ],
+  "qlx_jp_53e961d68b4cdc44": [
+   "audio/jp_quizfix39_1.mp3",
+   586.368,
+   588.408
+  ],
+  "qlx_jp_27b7c4f6f5b44248": [
+   "audio/jp_quizfix39_1.mp3",
+   588.678,
+   591.128
+  ],
+  "qlx_en_3f6e271b5703d95b": [
+   "audio/qlx_en_big_5.mp3",
+   840.772,
+   846.532
+  ],
+  "qlx_en_e6c14e07f54447d7": [
+   "audio/qlx_en_big_5.mp3",
+   846.722,
+   852.882
+  ],
+  "qlx_jp_f80ffd938636da03": [
+   "audio/qlx_jp_big_7.mp3",
+   973.278,
+   975.518
+  ],
+  "qlx_jp_ec227bc30f2ca6bf": [
+   "audio/qlx_jp_big_7.mp3",
+   975.708,
+   978.268
+  ],
+  "qlx_jp_175a7365fb46f24d": [
+   "audio/qlx_jp_big_7.mp3",
+   978.458,
+   980.618
+  ],
+  "qlx_jp_6308520950acec8d": [
+   "audio/qlx_jp_big_7.mp3",
+   980.808,
+   983.088
+  ],
+  "qlx_jp_25fa59b4538cc37a": [
+   "audio/qlx_jp_big_7.mp3",
+   983.278,
+   987.558
+  ],
+  "qlx_jp_711e71899a9a12dd": [
+   "audio/qlx_jp_big_7.mp3",
+   987.748,
+   991.428
+  ],
+  "qlx_jp_dbb87468ab795d12": [
+   "audio/qlx_jp_big_7.mp3",
+   991.618,
+   994.018
+  ],
+  "qlx_jp_f57839b67e255e6c": [
+   "audio/qlx_jp_big_7.mp3",
+   999.238,
+   1001.278
+  ],
+  "qlx_jp_da2b6771912a4f45": [
+   "audio/qlx_jp_big_7.mp3",
+   1003.698,
+   1007.938
+  ],
+  "qlx_jp_130bc96d9c08a159": [
+   "audio/qlx_jp_big_7.mp3",
+   1008.128,
+   1010.608
+  ],
+  "qlx_jp_71cff6ae1eaf618c": [
+   "audio/qlx_jp_big_7.mp3",
+   1010.798,
+   1013.358
+  ],
+  "qlx_jp_73c7a9b45d9650ee": [
+   "audio/qlx_jp_big_7.mp3",
+   1013.548,
+   1015.948
+  ],
+  "qlx_jp_316be7c92197bc31": [
+   "audio/qlx_jp_big_7.mp3",
+   1023.678,
+   1025.798
+  ],
+  "qlx_jp_0bbd7c1c351eb7ae": [
+   "audio/qlx_jp_big_7.mp3",
+   1025.988,
+   1028.468
+  ],
+  "qlx_jp_3f61106e735f0cf4": [
+   "audio/qlx_jp_big_7.mp3",
+   1028.658,
+   1030.738
+  ],
+  "qlx_jp_dbca1fe7733c98bf": [
+   "audio/qlx_jp_big_7.mp3",
+   1030.928,
+   1033.688
+  ],
+  "qlx_jp_df051bab7adb373b": [
+   "audio/qlx_jp_big_7.mp3",
+   1033.878,
+   1036.358
+  ],
+  "qlx_jp_773c92bcec42b136": [
+   "audio/qlx_jp_big_7.mp3",
+   1041.758,
+   1044.718
+  ],
+  "qlx_jp_29f847714b440c25": [
+   "audio/qlx_jp_big_7.mp3",
+   1044.93,
+   1047.53
+  ],
+  "qlx_jp_6c49de25a2780bc9": [
+   "audio/qlx_jp_big_7.mp3",
+   1047.72,
+   1050.52
+  ],
+  "qlx_jp_a8ecf1f4ad8d86ea": [
+   "audio/qlx_jp_big_7.mp3",
+   1050.71,
+   1053.15
+  ],
+  "qlx_jp_a4ef3e87dd57cd93": [
+   "audio/qlx_jp_big_7.mp3",
+   1053.34,
+   1055.82
+  ],
+  "qlx_jp_03fe20e3c87d751b": [
+   "audio/qlx_jp_big_7.mp3",
+   1056.01,
+   1059.05
+  ],
+  "qlx_jp_4d1cf73f55b12c8b": [
+   "audio/qlx_jp_big_7.mp3",
+   1073.62,
+   1076.02
+  ],
+  "qlx_jp_99c471906f87856e": [
+   "audio/qlx_jp_big_7.mp3",
+   1082.46,
+   1086.1
+  ],
+  "qlx_jp_5210f3f1dd3ec4d9": [
+   "audio/qlx_jp_big_7.mp3",
+   1086.29,
+   1089.73
+  ],
+  "qlx_jp_46af28d33b129c23": [
+   "audio/qlx_jp_big_7.mp3",
+   1089.92,
+   1092.96
+  ],
+  "qlx_jp_189c8ea048e2d8ea": [
+   "audio/qlx_jp_big_7.mp3",
+   1093.15,
+   1095.91
+  ],
+  "qlx_jp_30de3cc552ccfbed": [
+   "audio/qlx_jp_big_7.mp3",
+   1105.3,
+   1107.86
+  ],
+  "qlx_jp_b0dc666cde76b6ae": [
+   "audio/qlx_jp_big_7.mp3",
+   1108.05,
+   1111.61
+  ],
+  "qlx_jp_6c684ceca374900e": [
+   "audio/qlx_jp_big_7.mp3",
+   1117.19,
+   1119.67
+  ],
+  "qlx_jp_83e3512cc3e07d66": [
+   "audio/qlx_jp_big_7.mp3",
+   1119.86,
+   1122.38
+  ],
+  "qlx_jp_cb497d1ea46cc644": [
+   "audio/qlx_jp_big_7.mp3",
+   1122.57,
+   1125.49
+  ],
+  "qlx_jp_9a96d7a9aac5c9c5": [
+   "audio/qlx_jp_big_7.mp3",
+   1125.68,
+   1128.48
+  ],
+  "qlx_jp_761e8e3b404bf4c7": [
+   "audio/qlx_jp_big_8.mp3",
+   125.942,
+   128.102
+  ],
+  "qlx_jp_d46712b3fd642973": [
+   "audio/qlx_jp_big_8.mp3",
+   128.292,
+   131.652
+  ],
+  "qlx_jp_68bfdcf0f05d0006": [
+   "audio/qlx_jp_big_8.mp3",
+   131.842,
+   134.922
+  ],
+  "qlx_jp_bb6a661f34d8973b": [
+   "audio/qlx_jp_big_8.mp3",
+   135.112,
+   138.712
+  ],
+  "qlx_jp_ba2be45354eb31c7": [
+   "audio/qlx_jp_big_8.mp3",
+   138.902,
+   141.462
+  ],
+  "qlx_jp_5f3c65770e512dd3": [
+   "audio/qlx_jp_big_8.mp3",
+   141.652,
+   145.892
+  ],
+  "qlx_jp_6b8e13a7a4a3cc7b": [
+   "audio/qlx_jp_big_8.mp3",
+   151.272,
+   154.232
+  ],
+  "qlx_jp_8f2d2c2334fa104f": [
+   "audio/qlx_jp_big_8.mp3",
+   157.092,
+   159.572
+  ],
+  "qlx_jp_18045223c2d184e7": [
+   "audio/qlx_jp_big_8.mp3",
+   159.762,
+   162.602
+  ],
+  "qlx_jp_2680e0ba13f9b824": [
+   "audio/qlx_jp_big_8.mp3",
+   162.792,
+   166.192
+  ],
+  "qlx_jp_6447e9da9dea8f48": [
+   "audio/qlx_jp_big_8.mp3",
+   166.382,
+   169.222
+  ],
+  "qlx_jp_cc5250cd2839cad9": [
+   "audio/qlx_jp_big_8.mp3",
+   169.412,
+   171.852
+  ],
+  "qlx_jp_b5522f7c96a36de2": [
+   "audio/qlx_jp_big_8.mp3",
+   174.542,
+   178.702
+  ],
+  "qlx_jp_2a53e7abd21dc81b": [
+   "audio/qlx_jp_big_8.mp3",
+   178.892,
+   182.052
+  ],
+  "qlx_jp_3b2d558058c6303a": [
+   "audio/qlx_jp_big_8.mp3",
+   182.242,
+   185.002
+  ],
+  "qlx_jp_c7fdc472647db7e0": [
+   "audio/qlx_jp_big_8.mp3",
+   185.192,
+   187.992
+  ],
+  "qlx_jp_ec977fccc285b0de": [
+   "audio/qlx_jp_big_8.mp3",
+   188.182,
+   190.422
+  ],
+  "qlx_jp_5955446b50b0ae83": [
+   "audio/qlx_jp_big_8.mp3",
+   190.612,
+   193.332
+  ],
+  "qlx_jp_082ac1d2ff850c44": [
+   "audio/qlx_jp_big_8.mp3",
+   199.782,
+   201.782
+  ],
+  "qlx_jp_66ac19534a3efc6f": [
+   "audio/qlx_jp_big_8.mp3",
+   201.972,
+   204.852
+  ],
+  "qlx_jp_9a9eb9b00bcc1486": [
+   "audio/qlx_jp_big_8.mp3",
+   205.042,
+   206.442
+  ],
+  "qlx_jp_85055531dee3d2d1": [
+   "audio/qlx_jp_big_8.mp3",
+   206.632,
+   209.552
+  ],
+  "qlx_jp_b272b2d12788586d": [
+   "audio/qlx_jp_big_8.mp3",
+   209.742,
+   213.182
+  ],
+  "qlx_jp_2524c687a570d39b": [
+   "audio/qlx_jp_big_8.mp3",
+   213.372,
+   216.492
+  ],
+  "qlx_jp_45ced47aeccf1010": [
+   "audio/qlx_jp_big_8.mp3",
+   223.222,
+   226.622
+  ],
+  "qlx_jp_ecee739de3906709": [
+   "audio/qlx_jp_big_8.mp3",
+   226.812,
+   229.892
+  ],
+  "qlx_jp_e6332d1d86cb0a59": [
+   "audio/qlx_jp_big_8.mp3",
+   230.082,
+   233.042
+  ],
+  "qlx_jp_43bc37852df8270d": [
+   "audio/qlx_jp_big_8.mp3",
+   233.232,
+   235.592
+  ],
+  "qlx_jp_cfa06f8b915e754f": [
+   "audio/qlx_jp_big_8.mp3",
+   235.782,
+   238.462
+  ],
+  "qlx_jp_6fa86e4d91b27479": [
+   "audio/qlx_jp_big_8.mp3",
+   238.652,
+   240.612
+  ],
+  "qlx_jp_73860f99d68402b1": [
+   "audio/qlx_jp_big_8.mp3",
+   245.582,
+   248.702
+  ],
+  "qlx_jp_805d0665153b4341": [
+   "audio/qlx_jp_big_8.mp3",
+   248.892,
+   251.772
+  ],
+  "qlx_jp_f6bd27465be11370": [
+   "audio/qlx_jp_big_8.mp3",
+   251.962,
+   255.442
+  ],
+  "qlx_jp_ab6e6ac18f268655": [
+   "audio/qlx_jp_big_8.mp3",
+   255.632,
+   259.192
+  ],
+  "qlx_jp_75c8464c25e2bdfa": [
+   "audio/qlx_jp_big_8.mp3",
+   259.404,
+   262.004
+  ],
+  "qlx_jp_a7d66923824406fb": [
+   "audio/qlx_jp_big_8.mp3",
+   262.194,
+   265.194
+  ],
+  "qlx_jp_76a0c43d89634c05": [
+   "audio/qlx_jp_big_8.mp3",
+   267.644,
+   271.644
+  ],
+  "qlx_jp_25fba6f47b847336": [
+   "audio/qlx_jp_big_8.mp3",
+   271.834,
+   276.034
+  ],
+  "qlx_jp_5ef391b36de3a623": [
+   "audio/qlx_jp_big_8.mp3",
+   280.614,
+   283.334
+  ],
+  "qlx_jp_1658be034d01087b": [
+   "audio/qlx_jp_big_8.mp3",
+   283.524,
+   286.524
+  ],
+  "qlx_jp_672f31208fcb4612": [
+   "audio/qlx_jp_big_8.mp3",
+   286.714,
+   290.354
+  ],
+  "qlx_jp_a08673c39edaca4b": [
+   "audio/qlx_jp_big_8.mp3",
+   497.936,
+   501.216
+  ],
+  "qlx_jp_515550c4d378485a": [
+   "audio/qlx_jp_big_8.mp3",
+   501.406,
+   504.486
+  ],
+  "qlx_jp_285d67961c3a1bb0": [
+   "audio/qlx_jp_big_8.mp3",
+   504.676,
+   508.956
+  ],
+  "qlx_jp_120d46350437f171": [
+   "audio/qlx_jp_big_8.mp3",
+   509.146,
+   511.706
+  ],
+  "qlx_jp_82f047b3b1110637": [
+   "audio/qlx_jp_big_8.mp3",
+   511.896,
+   515.616
+  ],
+  "qlx_jp_66a118629b09c7ec": [
+   "audio/qlx_jp_big_8.mp3",
+   521.836,
+   524.956
+  ],
+  "qlx_jp_7c8993ed46337fd5": [
+   "audio/qlx_jp_big_8.mp3",
+   525.168,
+   527.968
+  ],
+  "qlx_jp_133351eaa5a2d820": [
+   "audio/qlx_jp_big_8.mp3",
+   528.158,
+   530.158
+  ],
+  "qlx_jp_f94e536d88419bf1": [
+   "audio/qlx_jp_big_8.mp3",
+   530.348,
+   533.788
+  ],
+  "qlx_jp_5f32bbd5efb8b02d": [
+   "audio/qlx_jp_big_8.mp3",
+   535.768,
+   539.328
+  ],
+  "qlx_jp_baa81cc8b2aecca6": [
+   "audio/qlx_jp_big_8.mp3",
+   539.518,
+   542.638
+  ],
+  "qlx_jp_8bda722253ae21c8": [
+   "audio/qlx_jp_big_8.mp3",
+   549.048,
+   552.088
+  ],
+  "qlx_jp_b0a97ab14a9ec555": [
+   "audio/qlx_jp_big_8.mp3",
+   552.278,
+   555.558
+  ],
+  "qlx_jp_a08ecbfa9e34fc40": [
+   "audio/qlx_jp_big_8.mp3",
+   555.748,
+   558.828
+  ],
+  "qlx_jp_cc8b13e0afca2fc2": [
+   "audio/qlx_jp_big_8.mp3",
+   559.018,
+   562.338
+  ],
+  "qlx_jp_1cee0ff5f785c009": [
+   "audio/qlx_jp_big_8.mp3",
+   562.528,
+   566.048
+  ],
+  "qlx_jp_9192cc0d9c2cabe5": [
+   "audio/qlx_jp_big_8.mp3",
+   566.238,
+   569.518
+  ],
+  "qlx_jp_cf7afa425cf9ebc4": [
+   "audio/qlx_jp_big_8.mp3",
+   577.608,
+   581.088
+  ],
+  "qlx_jp_e0cd37dc2a5ed6b6": [
+   "audio/qlx_jp_big_8.mp3",
+   581.278,
+   584.198
+  ],
+  "qlx_jp_dc7b884cae09a4a6": [
+   "audio/qlx_jp_big_8.mp3",
+   584.388,
+   587.788
+  ],
+  "qlx_jp_cfe2ac5432df7712": [
+   "audio/qlx_jp_big_8.mp3",
+   587.978,
+   590.498
+  ],
+  "qlx_jp_21347a6079711d7e": [
+   "audio/qlx_jp_big_8.mp3",
+   590.688,
+   593.368
+  ],
+  "qlx_jp_93d032ecebd1c0ba": [
+   "audio/qlx_jp_big_8.mp3",
+   593.558,
+   597.278
+  ],
+  "qlx_jp_daad841172de5b79": [
+   "audio/qlx_jp_big_8.mp3",
+   603.888,
+   607.208
+  ],
+  "qlx_jp_e5b1b641834170d1": [
+   "audio/qlx_jp_big_8.mp3",
+   607.398,
+   610.798
+  ],
+  "qlx_jp_16b4a63be0e1cfeb": [
+   "audio/qlx_jp_big_8.mp3",
+   610.988,
+   613.908
+  ],
+  "qlx_jp_2677fff5db7d847d": [
+   "audio/qlx_jp_big_8.mp3",
+   614.098,
+   616.658
+  ],
+  "qlx_jp_5395fb1754e32c2f": [
+   "audio/qlx_jp_big_8.mp3",
+   616.848,
+   620.088
+  ],
+  "qlx_jp_dac0bac90da1bc35": [
+   "audio/qlx_jp_big_8.mp3",
+   620.278,
+   623.198
+  ],
+  "qlx_jp_d5383e33a0de0dcb": [
+   "audio/qlx_jp_big_8.mp3",
+   631.688,
+   634.888
+  ],
+  "qlx_jp_d6e9a70ee2ce28c8": [
+   "audio/qlx_jp_big_8.mp3",
+   635.078,
+   638.438
+  ],
+  "qlx_jp_b6cecd7667444684": [
+   "audio/qlx_jp_big_8.mp3",
+   638.628,
+   644.068
+  ],
+  "qlx_jp_1aa74332234d7f20": [
+   "audio/qlx_jp_big_8.mp3",
+   644.258,
+   647.698
+  ],
+  "qlx_jp_1fe6eceed3c8bdec": [
+   "audio/qlx_jp_big_8.mp3",
+   647.888,
+   651.088
+  ],
+  "qlx_jp_21cc03970dcc1a33": [
+   "audio/qlx_jp_big_8.mp3",
+   657.208,
+   661.728
+  ],
+  "qlx_jp_85dd0ef71d28f3bb": [
+   "audio/qlx_jp_big_8.mp3",
+   661.918,
+   666.198
+  ],
+  "qlx_jp_e3dc798fd84098cb": [
+   "audio/qlx_jp_big_8.mp3",
+   672.258,
+   675.178
+  ],
+  "qlx_jp_f4df57dcf46ab292": [
+   "audio/qlx_jp_big_8.mp3",
+   675.368,
+   679.048
+  ],
+  "qlx_jp_8907c2a96028d5c9": [
+   "audio/qlx_jp_big_8.mp3",
+   679.238,
+   682.918
+  ],
+  "qlx_jp_29ebcbd104a54add": [
+   "audio/qlx_jp_big_8.mp3",
+   897.732,
+   902.252
+  ],
+  "qlx_jp_2ea5df10405a8b82": [
+   "audio/qlx_jp_big_8.mp3",
+   902.442,
+   905.802
+  ],
+  "qlx_jp_7a36ec574f6bfc47": [
+   "audio/qlx_jp_big_8.mp3",
+   905.992,
+   910.552
+  ],
+  "qlx_jp_3e6d0fcc74ae118e": [
+   "audio/qlx_jp_big_8.mp3",
+   910.742,
+   913.502
+  ],
+  "qlx_jp_29d3c1a162d7ab61": [
+   "audio/qlx_jp_big_8.mp3",
+   913.692,
+   918.092
+  ],
+  "qlx_jp_4c01e389c5a48d7d": [
+   "audio/qlx_jp_big_8.mp3",
+   926.302,
+   929.542
+  ],
+  "qlx_jp_81acc6f8c162aed2": [
+   "audio/qlx_jp_big_8.mp3",
+   929.732,
+   933.012
+  ],
+  "qlx_jp_e279a8326a62fd24": [
+   "audio/qlx_jp_big_8.mp3",
+   933.202,
+   935.762
+  ],
+  "qlx_jp_18c54549ce83494d": [
+   "audio/qlx_jp_big_8.mp3",
+   935.952,
+   939.952
+  ],
+  "qlx_jp_0c7bc249a32a2599": [
+   "audio/qlx_jp_big_8.mp3",
+   940.142,
+   942.702
+  ],
+  "qlx_jp_9c508363a515c743": [
+   "audio/qlx_jp_big_8.mp3",
+   942.892,
+   946.052
+  ],
+  "qlx_jp_fca1c3cbef76f0a7": [
+   "audio/qlx_jp_big_8.mp3",
+   946.242,
+   949.842
+  ],
+  "qlx_jp_5bff295fc126e837": [
+   "audio/qlx_jp_big_8.mp3",
+   955.612,
+   959.252
+  ],
+  "qlx_jp_7d008dc9ef57fc21": [
+   "audio/qlx_jp_big_8.mp3",
+   959.442,
+   963.402
+  ],
+  "qlx_jp_6dc81048ad1c057a": [
+   "audio/qlx_jp_big_8.mp3",
+   963.592,
+   965.832
+  ],
+  "qlx_jp_cdc5ef6f7e8bf16b": [
+   "audio/qlx_jp_big_8.mp3",
+   966.022,
+   967.822
+  ],
+  "qlx_jp_f26cc998dba38c66": [
+   "audio/qlx_jp_big_8.mp3",
+   968.012,
+   972.052
+  ],
+  "qlx_jp_de9fdf201dd0fe4a": [
+   "audio/qlx_jp_big_8.mp3",
+   978.004,
+   980.364
+  ],
+  "qlx_jp_4f5c239a1fd79060": [
+   "audio/qlx_jp_big_8.mp3",
+   980.554,
+   983.434
+  ],
+  "qlx_jp_1b44fab773cbc6a7": [
+   "audio/qlx_jp_big_8.mp3",
+   983.624,
+   987.544
+  ],
+  "qlx_jp_4d200773684cc88f": [
+   "audio/qlx_jp_big_8.mp3",
+   987.734,
+   990.734
+  ],
+  "qlx_jp_a8ad37038249ba63": [
+   "audio/qlx_jp_big_8.mp3",
+   990.924,
+   995.084
+  ],
+  "qlx_jp_dcbc919ca44856f2": [
+   "audio/qlx_jp_big_8.mp3",
+   995.274,
+   999.194
+  ],
+  "qlx_jp_bc679299fbb30ca5": [
+   "audio/qlx_jp_big_8.mp3",
+   1006.764,
+   1009.644
+  ],
+  "qlx_jp_97dbebbb6d1971c3": [
+   "audio/qlx_jp_big_8.mp3",
+   1009.834,
+   1011.914
+  ],
+  "qlx_jp_0f2ed558b38ad872": [
+   "audio/qlx_jp_big_8.mp3",
+   1012.104,
+   1015.384
+  ],
+  "qlx_jp_fd1c4bd6c758bf0c": [
+   "audio/qlx_jp_big_8.mp3",
+   1015.574,
+   1019.614
+  ],
+  "qlx_jp_9cf07083c0c0ca77": [
+   "audio/qlx_jp_big_8.mp3",
+   1019.804,
+   1023.164
+  ],
+  "qlx_jp_4512c1e898ebdb56": [
+   "audio/qlx_jp_big_8.mp3",
+   1023.354,
+   1026.074
+  ],
+  "qlx_jp_1e6d01649f113c1e": [
+   "audio/qlx_jp_big_8.mp3",
+   1035.844,
+   1039.324
+  ],
+  "qlx_jp_64507eb72af22e2f": [
+   "audio/qlx_jp_big_8.mp3",
+   1039.514,
+   1043.794
+  ],
+  "qlx_jp_1627304356ab65fb": [
+   "audio/qlx_jp_big_8.mp3",
+   1043.984,
+   1047.264
+  ],
+  "qlx_jp_11c38680a66af806": [
+   "audio/qlx_jp_big_8.mp3",
+   1047.454,
+   1051.854
+  ],
+  "qlx_jp_727c883d11992449": [
+   "audio/qlx_jp_big_8.mp3",
+   1052.044,
+   1056.764
+  ],
+  "qlx_jp_c4f2de5d445d0135": [
+   "audio/qlx_jp_big_8.mp3",
+   1065.684,
+   1070.164
+  ],
+  "qlx_jp_f2af582bd926c627": [
+   "audio/qlx_jp_big_8.mp3",
+   1070.354,
+   1075.114
+  ],
+  "qlx_jp_977c3beca037de4e": [
+   "audio/qlx_jp_big_8.mp3",
+   1080.534,
+   1085.854
+  ],
+  "qlx_jp_acfdb02b2833234f": [
+   "audio/qlx_jp_big_8.mp3",
+   1086.044,
+   1092.524
+  ],
+  "qlx_jp_8dfe9c74b9cb1cd2": [
+   "audio/qlx_jp_big_8.mp3",
+   1092.714,
+   1098.794
+  ],
+  "qlx_jp_8f969cfe1884a784": [
+   "audio/qlx_jp_big_1.mp3",
+   0.0,
+   4.64
+  ],
+  "qlx_jp_2bc5bfb9e20d7f29": [
+   "audio/qlx_jp_big_1.mp3",
+   4.83,
+   7.55
+  ],
+  "qlx_jp_3023b3f7af27ce53": [
+   "audio/qlx_jp_big_1.mp3",
+   7.74,
+   12.74
+  ],
+  "qlx_jp_ae16145d1a897609": [
+   "audio/qlx_jp_big_1.mp3",
+   12.93,
+   17.09
+  ],
+  "qlx_jp_82915c696808d2c9": [
+   "audio/qlx_jp_big_1.mp3",
+   17.28,
+   19.52
+  ],
+  "qlx_jp_905b4d6ac4669544": [
+   "audio/qlx_jp_big_1.mp3",
+   19.71,
+   24.79
+  ],
+  "qlx_jp_bef800c795ba4a3b": [
+   "audio/qlx_jp_big_1.mp3",
+   24.98,
+   29.5
+  ],
+  "qlx_jp_08339a2878c858e2": [
+   "audio/qlx_jp_big_1.mp3",
+   29.69,
+   33.21
+  ],
+  "qlx_jp_e9e569f480a3bc72": [
+   "audio/qlx_jp_big_1.mp3",
+   33.4,
+   36.8
+  ],
+  "qlx_jp_5e09232ce589e09a": [
+   "audio/qlx_jp_big_1.mp3",
+   36.99,
+   41.47
+  ],
+  "qlx_jp_8d47cd986ef895f6": [
+   "audio/qlx_jp_big_1.mp3",
+   41.66,
+   45.78
+  ],
+  "qlx_jp_c04b681678bddb68": [
+   "audio/qlx_jp_big_1.mp3",
+   45.97,
+   51.49
+  ],
+  "qlx_jp_bddaf946b02c1a20": [
+   "audio/qlx_jp_big_1.mp3",
+   51.68,
+   56.64
+  ],
+  "qlx_jp_8757dcfa059b29ac": [
+   "audio/qlx_jp_big_1.mp3",
+   56.83,
+   62.71
+  ],
+  "qlx_jp_19fad71ac47c62c0": [
+   "audio/qlx_jp_big_1.mp3",
+   62.9,
+   67.78
+  ],
+  "qlx_jp_eb2f82b6ff1b5f80": [
+   "audio/qlx_jp_big_1.mp3",
+   67.97,
+   73.53
+  ],
+  "qlx_jp_0c83886a926bd2b8": [
+   "audio/qlx_jp_big_1.mp3",
+   73.72,
+   78.84
+  ],
+  "qlx_jp_9853b07cf491c96e": [
+   "audio/qlx_jp_big_1.mp3",
+   79.03,
+   83.83
+  ],
+  "qlx_jp_72186201acc795dd": [
+   "audio/qlx_jp_big_1.mp3",
+   84.02,
+   87.62
+  ],
+  "qlx_jp_ae8520c4566810de": [
+   "audio/qlx_jp_big_1.mp3",
+   87.81,
+   90.77
+  ],
+  "qlx_jp_9f9956f12e1de389": [
+   "audio/qlx_jp_big_1.mp3",
+   90.96,
+   92.04
+  ],
+  "qlx_jp_7427fdb9a69ad999": [
+   "audio/qlx_jp_big_1.mp3",
+   92.23,
+   93.67
+  ],
+  "qlx_jp_848c1c5be5216ceb": [
+   "audio/qlx_jp_big_1.mp3",
+   95.25,
+   96.57
+  ],
+  "qlx_jp_9a730d78885a36ae": [
+   "audio/qlx_jp_big_1.mp3",
+   96.76,
+   98.0
+  ],
+  "qlx_jp_6229cfc1588d43a5": [
+   "audio/qlx_jp_big_1.mp3",
+   98.19,
+   102.31
+  ],
+  "qlx_jp_2c3b778304c2581b": [
+   "audio/qlx_jp_big_1.mp3",
+   102.5,
+   105.86
+  ],
+  "qlx_jp_b50f8351c0709491": [
+   "audio/qlx_jp_big_1.mp3",
+   106.05,
+   109.25
+  ],
+  "qlx_jp_ce359a9d8313ed05": [
+   "audio/qlx_jp_big_1.mp3",
+   109.44,
+   112.8
+  ],
+  "qlx_jp_064a2c2b0a818b1f": [
+   "audio/qlx_jp_big_1.mp3",
+   118.74,
+   122.14
+  ],
+  "qlx_jp_eda321caa3955a44": [
+   "audio/qlx_jp_big_1.mp3",
+   122.33,
+   126.45
+  ],
+  "qlx_jp_b84018d28be9a398": [
+   "audio/qlx_jp_big_1.mp3",
+   126.64,
+   130.2
+  ],
+  "qlx_jp_dbf9031ac7f61b20": [
+   "audio/qlx_jp_big_1.mp3",
+   130.39,
+   134.67
+  ],
+  "qlx_jp_46aefaa0debb0666": [
+   "audio/qlx_jp_big_7.mp3",
+   945.678,
+   946.518
+  ],
+  "qlx_jp_c8f36de2dc68685c": [
+   "audio/qlx_jp_big_7.mp3",
+   946.708,
+   947.508
+  ],
+  "qlx_jp_10ef88ccbd70d4ae": [
+   "audio/qlx_jp_big_7.mp3",
+   947.698,
+   948.538
+  ],
+  "qlx_jp_ecb197d5e36fbda9": [
+   "audio/qlx_jp_big_7.mp3",
+   948.728,
+   949.888
+  ],
+  "qlx_jp_d4351bd285d83158": [
+   "audio/qlx_jp_big_7.mp3",
+   950.078,
+   950.598
+  ],
+  "qlx_jp_359b686613d68b58": [
+   "audio/qlx_jp_big_7.mp3",
+   954.138,
+   955.058
+  ],
+  "qlx_jp_0a64934944bb00e1": [
+   "audio/qlx_jp_big_7.mp3",
+   955.248,
+   956.168
+  ],
+  "qlx_jp_7f33caf20466b338": [
+   "audio/qlx_jp_big_7.mp3",
+   956.358,
+   957.078
+  ],
+  "qlx_jp_311d97fb0bc2b1d3": [
+   "audio/qlx_jp_big_7.mp3",
+   957.268,
+   958.228
+  ],
+  "qlx_jp_e6999aab8f9ee2f3": [
+   "audio/qlx_jp_big_7.mp3",
+   958.418,
+   959.578
+  ],
+  "qlx_jp_118b1f63b4d560eb": [
+   "audio/qlx_jp_big_7.mp3",
+   959.768,
+   960.928
+  ],
+  "qlx_jp_785a75b55b4fe2a9": [
+   "audio/qlx_jp_big_7.mp3",
+   963.908,
+   964.868
+  ],
+  "qlx_jp_4f0e05e46beaec82": [
+   "audio/qlx_jp_big_7.mp3",
+   965.058,
+   966.138
+  ],
+  "qlx_jp_1b63c8ddcab06379": [
+   "audio/qlx_jp_big_7.mp3",
+   968.198,
+   969.238
+  ],
+  "qlx_jp_63d5e2988cc70dd2": [
+   "audio/qlx_jp_big_7.mp3",
+   969.428,
+   970.148
+  ],
+  "qlx_jp_37394948b123c452": [
+   "audio/qlx_jp_big_7.mp3",
+   970.338,
+   971.498
+  ]
+ }
+}

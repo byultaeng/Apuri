@@ -60,6 +60,16 @@ HANMAL_LEVEL_ORDER = ["beg", "mid", "adv"]
 # sync_site 가 docs/audio 로 복사하고 배포본 AUDIO_CLIPS 에 주입한다.
 D10_AUDIO_SRC = os.path.join(ROOT, "d10_audio")
 D10_CLIPS_JSON = os.path.join(D10_AUDIO_SRC, "d10_clips.json")
+# v39 Day 11: 콘텐츠(day11_content.json) + 오디오(d11_audio/). 피클 미니앱 원본은 건드리지 않고
+# sync_site 가 배포본에 Day 11(EN 5단계·JP N1) 데이터와 EN 200+JP N1 20 클립을 주입한다.
+# (JP N5~N2 는 fluentia_jp_levels.json 에 반영)
+DAY11_JSON = os.path.join(ROOT, "day11_content.json")
+D11_AUDIO_SRC = os.path.join(ROOT, "d11_audio")
+D11_CLIPS_JSON = os.path.join(D11_AUDIO_SRC, "d11_clips.json")
+# v39 퀴즈 정답 문장 듣기 보완: 퀴즈 해설의 '정답 문장 듣기'가 v31 문장 정규화 이후
+# 기존 qlx 키와 어긋나 무음이 되던 문제를 별칭 키 + 누락 클립으로 메운다.
+QUIZFIX_AUDIO_SRC = os.path.join(ROOT, "quizfix_audio")
+QUIZFIX_CLIPS_JSON = os.path.join(QUIZFIX_AUDIO_SRC, "quizfix_clips.json")
 # v35 📰 뉴스 탭: NHK 실제 뉴스 레벨별 재작성 데이터(jp_news.json) + 뉴스 오디오 스프라이트
 # (jp_news_audio/jp_news_20261225.mp3 · jp_news_clips.json). sync_site 가 docs/audio 로 복사하고
 # docs/jp·jp-ios 는 N5~N1, docs/all·all-ios·apk-src/fluentia 는 일본어 선택(N1) 시 뉴스 탭을 보여 준다.
@@ -496,7 +506,38 @@ def source_hash():
         with open(EN_NEWS_CLIPS_JSON, "rb") as f:
             h.update(b"clips:")
             h.update(f.read())
-    return h.hexdigest(), names, knames, hnames, d10names, jpnews_names, ennews_names
+    h.update(b"\0d11\0")
+    d11names = []
+    if os.path.isfile(DAY11_JSON):
+        with open(DAY11_JSON, "rb") as f:
+            h.update(f.read())
+    if os.path.isdir(D11_AUDIO_SRC):
+        d11names = sorted(n for n in os.listdir(D11_AUDIO_SRC) if n.lower().endswith(".mp3"))
+        for name in d11names:
+            p = os.path.join(D11_AUDIO_SRC, name)
+            with open(p, "rb") as f:
+                h.update(name.encode("utf-8"))
+                h.update(b":")
+                h.update(hashlib.sha256(f.read()).digest())
+    if os.path.isfile(D11_CLIPS_JSON):
+        with open(D11_CLIPS_JSON, "rb") as f:
+            h.update(b"clips:")
+            h.update(f.read())
+    h.update(b"\0quizfix\0")
+    quizfixnames = []
+    if os.path.isdir(QUIZFIX_AUDIO_SRC):
+        quizfixnames = sorted(n for n in os.listdir(QUIZFIX_AUDIO_SRC) if n.lower().endswith(".mp3"))
+        for name in quizfixnames:
+            p = os.path.join(QUIZFIX_AUDIO_SRC, name)
+            with open(p, "rb") as f:
+                h.update(name.encode("utf-8"))
+                h.update(b":")
+                h.update(hashlib.sha256(f.read()).digest())
+    if os.path.isfile(QUIZFIX_CLIPS_JSON):
+        with open(QUIZFIX_CLIPS_JSON, "rb") as f:
+            h.update(b"clips:")
+            h.update(f.read())
+    return h.hexdigest(), names, knames, hnames, d10names, jpnews_names, ennews_names, d11names, quizfixnames
 
 
 _NEWS_MOD = None
@@ -875,6 +916,7 @@ SETTINGS_JS = """<script>
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
   }
+  /* fluentia-notice-accordion-v1: 업데이트 탭은 날짜 + 제목 링크만 접어 보여 주고, 제목을 누르면 본문이 펼쳐진다. 안내 탭은 그대로 펼쳐 둔다. */
   function renderNoticeList() {
     var box = document.getElementById('noticeList');
     if (!box) return;
@@ -892,13 +934,29 @@ SETTINGS_JS = """<script>
       var meta = document.createElement('div');
       meta.className = 'notice-meta';
       meta.textContent = n.date || '';
-      var title = document.createElement('div');
-      title.className = 'notice-title';
-      title.textContent = n.title || '';
       var body = document.createElement('p');
       body.className = 'notice-body';
       body.textContent = n.body || '';
-      item.appendChild(meta); item.appendChild(title); item.appendChild(body);
+      if (noticeCat === 'update') {
+        item.className += ' collapsed';
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'notice-title notice-toggle';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = n.title || '';
+        toggle.addEventListener('click', function () {
+          var open = !item.classList.contains('open');
+          item.classList.toggle('open', open);
+          item.classList.toggle('collapsed', !open);
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        item.appendChild(meta); item.appendChild(toggle); item.appendChild(body);
+      } else {
+        var title = document.createElement('div');
+        title.className = 'notice-title';
+        title.textContent = n.title || '';
+        item.appendChild(meta); item.appendChild(title); item.appendChild(body);
+      }
       box.appendChild(item);
     });
   }
@@ -1502,6 +1560,27 @@ function dayLabel(lang, d) {
 }
 </script>
 """
+
+# v39 Day 11 주제를 DAY_TOPICS(파이썬 dict)와 DAY_RENAME_HEAD(JS)에 반영한다. TH(업데이트 중단)는 그대로 둔다.
+DAY11_TOPICS = {
+    "enz": "at·on·in·What·Who",
+    "eni": "if·late·by·make·spend",
+    "en": "arrive·get on·in time",
+    "enm": "put off·carry out·look into",
+    "ena": "in that·entitled to·in light of",
+    "n5": "ない·ました·から·けど",
+    "n4": "ようになる·てほしい·かどうか",
+    "n3": "に反して·をはじめ·くらいなら",
+    "n2": "とはいえ·からこそ·余儀なく",
+    "jp": "や否や·だに·まじき",
+}
+for _k, _v in DAY11_TOPICS.items():
+    if _v not in DAY_TOPICS[_k]:
+        DAY_TOPICS[_k].append(_v)
+DAY_RENAME_HEAD = re.sub(
+    r"var DAY_TOPICS = \{.*?\};",
+    lambda _m: "var DAY_TOPICS = " + json.dumps(DAY_TOPICS, ensure_ascii=False) + ";",
+    DAY_RENAME_HEAD, count=1)
 
 DAY_RENAME_REPS = [
     # EN/JP/통합
@@ -3987,6 +4066,212 @@ def inject_day10_audio_clips(s):
     return s[:m.start(1)] + body + "\n" + "\n".join(lines) + s[m.end(1):]
 
 
+_D11_CLIPS_CACHE = None
+
+
+def _load_d11_clips():
+    """d11_audio/d11_clips.json 의 Day 11 EN 200 + JP N1 20 클립(순서 유지)."""
+    global _D11_CLIPS_CACHE
+    if _D11_CLIPS_CACHE is None:
+        if not os.path.isfile(D11_CLIPS_JSON):
+            raise RuntimeError("Day 11 오디오 클립 목록이 없습니다: %s" % D11_CLIPS_JSON)
+        with open(D11_CLIPS_JSON, "r", encoding="utf-8") as f:
+            _D11_CLIPS_CACHE = json.load(f)["clips"]
+    return _D11_CLIPS_CACHE
+
+
+def _append_audio_clips(s, clips, label):
+    """AUDIO_CLIPS 블록 끝에 없는 키만 잇는다(멱등). TH 앱은 자체 클립만 쓴다."""
+    if "const HANMAL_LEVELS = " in s:
+        return s
+    m = re.search(r"const AUDIO_CLIPS = \{\n(.*?)\n\};", s, re.S)
+    if not m:
+        raise RuntimeError("%s 오디오 주입 실패: AUDIO_CLIPS 블록을 찾지 못했습니다" % label)
+    block = m.group(1)
+    prefix = "../audio/" if "['../audio/" in s else "audio/"
+    have = set(mm.group(1) for mm in re.finditer(r"^\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*:", block, re.M))
+    lines = []
+    for key, v in clips.items():
+        if key in have:
+            continue
+        path, a, b = v[0], float(v[1]), float(v[2])
+        if path.startswith("audio/") and prefix != "audio/":
+            path = prefix + path[len("audio/"):]
+        lines.append("  %s: ['%s', %.3f, %.3f]," % (key, path, a, b))
+    if not lines:
+        return s
+    body = block.rstrip()
+    if not body.endswith(","):
+        body += ","
+    return s[:m.start(1)] + body + "\n" + "\n".join(lines) + s[m.end(1):]
+
+
+def inject_day11_audio_clips(s):
+    """v39: Day 11 신규 오디오(EN US/GB 200 + JP N1 20클립)를 AUDIO_CLIPS 끝에 잇는다(멱등)."""
+    return _append_audio_clips(s, _load_d11_clips(), "Day 11")
+
+
+_QUIZFIX_CLIPS_CACHE = None
+
+
+def _load_quizfix_clips():
+    global _QUIZFIX_CLIPS_CACHE
+    if _QUIZFIX_CLIPS_CACHE is None:
+        if not os.path.isfile(QUIZFIX_CLIPS_JSON):
+            return {}
+        with open(QUIZFIX_CLIPS_JSON, "r", encoding="utf-8") as f:
+            _QUIZFIX_CLIPS_CACHE = json.load(f)["clips"]
+    return _QUIZFIX_CLIPS_CACHE
+
+
+def inject_quizfix_audio_clips(s):
+    """v39: 퀴즈 '정답 문장 듣기'용 qlx 키(별칭 + 누락 클립)를 AUDIO_CLIPS 에 주입한다(멱등)."""
+    return _append_audio_clips(s, _load_quizfix_clips(), "퀴즈 듣기 보완")
+
+
+_DAY11_CACHE = None
+
+
+def _load_day11():
+    global _DAY11_CACHE
+    if _DAY11_CACHE is None:
+        if not os.path.isfile(DAY11_JSON):
+            raise RuntimeError("Day 11 콘텐츠가 없습니다: %s" % DAY11_JSON)
+        with open(DAY11_JSON, "r", encoding="utf-8") as f:
+            _DAY11_CACHE = json.load(f)
+    return _DAY11_CACHE
+
+
+def _find_matching(s, start, open_ch, close_ch):
+    """s[start] == open_ch 인 배열/객체 리터럴의 닫는 위치(문자열 인식)."""
+    depth = 0
+    inq = None
+    esc = False
+    i = start
+    while i < len(s):
+        c = s[i]
+        if esc:
+            esc = False
+        elif inq:
+            if c == "\\":
+                esc = True
+            elif c == inq:
+                inq = None
+        else:
+            if c in "'\"":
+                inq = c
+            elif c == open_ch:
+                depth += 1
+            elif c == close_ch:
+                depth -= 1
+                if depth == 0:
+                    return i
+        i += 1
+    raise RuntimeError("matching bracket not found at %d" % start)
+
+
+def _js_append_array_items(s, marker, items, check_token, label):
+    """'marker' 뒤의 배열 리터럴 끝에 items(객체 리스트)를 JSON 으로 이어 붙인다."""
+    if check_token in s:
+        return s
+    if marker not in s:
+        raise RuntimeError("Day 11 주입 실패: %s 배열을 찾지 못했습니다" % label)
+    i = s.index(marker) + len(marker)
+    while s[i] not in "[{":
+        i += 1
+    if s[i] != "[":
+        raise RuntimeError("Day 11 주입 실패: %s 가 배열이 아닙니다" % label)
+    j = _find_matching(s, i, "[", "]")
+    body = s[i + 1:j].rstrip()
+    add = ",\n".join("  " + json.dumps(it, ensure_ascii=False) for it in items)
+    if body.strip():
+        ins = body + ",\n" + add + "\n"
+    else:
+        ins = "\n" + add + "\n"
+    return s[:i + 1] + ins + s[j:]
+
+
+def _js_insert_day(s, seg_start, seg_end, day_num, day_obj, label):
+    """JS 객체 리터럴(DATA.en / DATA.jp)의 days 블록 끝(마지막 day 뒤)에 day_num 을 끼운다."""
+    if '"id": "%s"' % (day_obj["words"][0]["id"]) in s[seg_start:seg_end] or "'id': '%s'" % day_obj["words"][0]["id"] in s[seg_start:seg_end]:
+        return s
+    seg = s[seg_start:seg_end]
+    k = seg.rfind("\n      %d: {" % (day_num - 1))
+    if k < 0:
+        raise RuntimeError("Day 11 주입 실패: %s %d일 블록을 찾지 못했습니다" % (label, day_num - 1))
+    ob = seg_start + k + len("\n      %d: " % (day_num - 1))
+    if s[ob] != "{":
+        raise RuntimeError("Day 11 주입 실패: %s 블록 시작이 객체가 아닙니다" % label)
+    oe = _find_matching(s, ob, "{", "}")
+    ins = ",\n      %d: %s" % (day_num, json.dumps(day_obj, ensure_ascii=False))
+    return s[:oe + 1] + ins + s[oe + 1:]
+
+
+def _patch_en_json_level(s, tok_start, tok_end, day_obj, label):
+    i = s.index(tok_start) + len(tok_start)
+    j = s.index(tok_end, i)
+    obj = json.loads(s[i:j])
+    if "11" in obj["days"]:
+        return s
+    if list(obj["days"].keys()) != [str(x) for x in range(1, 11)]:
+        raise RuntimeError("Day 11 주입 실패: %s 일차 구성이 예상과 다릅니다: %s" % (label, list(obj["days"].keys())))
+    obj["days"]["11"] = day_obj
+    return s[:i] + json.dumps(obj, ensure_ascii=False) + s[j:]
+
+
+def inject_day11_content(s):
+    """v39: Day 11 콘텐츠(EN 5단계 + JP N1)를 배포본에 주입한다(멱등). TH는 건드리지 않는다.
+
+    - EN: FLUENTIA_EN_LEVELS(intermediate·advanced) · FLUENTIA_EN_INTRO · FLUENTIA_EN_STARTER JSON 의
+      days['11'] 추가, DATA.en 의 days 11 추가, 5개 레벨 quizPool 끝에 Day 11 퀴즈 추가.
+    - JP: DATA.jp 의 days 11 + quizPool 끝에 Day 11 퀴즈 추가.
+      (JP N5~N2 는 fluentia_jp_levels.json 에 반영되어 apply_fluentia_jp_levels 로 들어온다)
+    """
+    if "const HANMAL_LEVELS = " in s:
+        return s
+    doc = _load_day11()
+    en = doc["en"]
+    jp = doc["jp"]["N1"]
+    if "const FLUENTIA_EN_STARTER" in s:
+        i = s.index("const FLUENTIA_EN_LEVELS = ") + len("const FLUENTIA_EN_LEVELS = ")
+        j = s.index(";\nconst FLUENTIA_EN_LEVEL_TO_LANG", i)
+        lvobj = json.loads(s[i:j])
+        if "11" not in lvobj["intermediate"]["days"]:
+            if list(lvobj.keys()) != ["intermediate", "advanced"]:
+                raise RuntimeError("Day 11 주입 실패: EN LEVELS 구성이 예상과 다릅니다: %s" % list(lvobj.keys()))
+            lvobj["intermediate"]["days"]["11"] = en["levels"]["enm"]
+            lvobj["advanced"]["days"]["11"] = en["levels"]["ena"]
+            s = s[:i] + json.dumps(lvobj, ensure_ascii=False) + s[j:]
+        s = _patch_en_json_level(s, "const FLUENTIA_EN_INTRO = ", ";\nDATA.eni = FLUENTIA_EN_INTRO",
+                                 en["levels"]["eni"], "EN INTRO")
+        s = _patch_en_json_level(s, "const FLUENTIA_EN_STARTER = ", ";\nDATA.enz = FLUENTIA_EN_STARTER",
+                                 en["levels"]["enz"], "EN STARTER")
+        es = s.index("\n  en: {")
+        ee = s.index("\n  jp: {", es)
+        s = _js_insert_day(s, es, ee, 11, en["levels"]["en"], "DATA.en")
+        for lv in ("enz", "eni", "en", "enm", "ena"):
+            s = _js_append_array_items(s, "DATA.%s.quizPool = " % lv, en["quizzes"][lv],
+                                       "\"%s\"" % en["quizzes"][lv][0]["id"], "EN %s quizPool" % lv)
+    if "\n  jp: {\n    ttsLang: 'ja-JP'," in s and "if (DATA.jp) delete DATA.jp;" not in s:
+        es = s.index("\n  jp: {")
+        ee = s.index("\n  }\n};\n", es)
+        s = _js_insert_day(s, es, ee, 11, jp["day"], "DATA.jp")
+        s = _js_append_array_items(s, "DATA.jp.quizPool = ", jp["quiz"],
+                                   "\"%s\"" % jp["quiz"][0]["id"], "JP N1 quizPool")
+    # DAY_TOPICS(배포본의 var DAY_TOPICS)에 Day 11 주제를 추가한다(EN·JP 키만; TH 키는 그대로).
+    m = re.search(r"var DAY_TOPICS = (\{.*?\});", s)
+    if m:
+        dt = json.loads(m.group(1))
+        changed = False
+        for k, v in doc["topics"].items():
+            if k in dt and v not in dt[k]:
+                dt[k].append(v)
+                changed = True
+        if changed:
+            s = s[:m.start(1)] + json.dumps(dt, ensure_ascii=False) + s[m.end(1):]
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -4005,6 +4290,9 @@ def inject_settings_extra(s):
     s = inject_quiz_explain_data_v31(s)
     s = inject_quiz_explain_v33(s)
     s = inject_day10_audio_clips(s)
+    s = inject_day11_audio_clips(s)
+    s = inject_quizfix_audio_clips(s)
+    s = inject_day11_content(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
@@ -4045,6 +4333,12 @@ _NOTICE_TABS_CSS = """  .notice-tabs { display: flex; gap: 6px; margin-bottom: 8
   .notice-tab { flex: 1 1 0; min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line);
     background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
   .notice-tab.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  /* fluentia-notice-accordion-v1: 업데이트 탭은 제목 링크를 눌러 본문을 펼친다 */
+  .notice-item.collapsed .notice-body { display: none; }
+  .notice-title.notice-toggle { display: block; width: 100%; margin: 2px 0 0; padding: 0; border: 0; background: none;
+    text-align: left; font: inherit; font-size: 14.5px; font-weight: 800; color: var(--accent); text-decoration: underline;
+    text-underline-offset: 2px; cursor: pointer; }
+  .notice-item.open .notice-title.notice-toggle { margin-bottom: 4px; }
 """
 _NOTICE_TABS_HTML = ('        <div class="notice-tabs" role="tablist" aria-label="공지 분류">\n'
                      '          <button type="button" class="notice-tab active" role="tab" aria-selected="true" data-notice-cat="guide">안내</button>\n'
@@ -4062,6 +4356,7 @@ _NOTICE_TABS_JS = """  var noticeCat = 'guide';
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
   }
+  /* fluentia-notice-accordion-v1: 업데이트 탭은 날짜 + 제목 링크만 접어 보여 주고, 제목을 누르면 본문이 펼쳐진다. 안내 탭은 그대로 펼쳐 둔다. */
   function renderNoticeList() {
     var box = document.getElementById('noticeList');
     if (!box) return;
@@ -4079,13 +4374,29 @@ _NOTICE_TABS_JS = """  var noticeCat = 'guide';
       var meta = document.createElement('div');
       meta.className = 'notice-meta';
       meta.textContent = n.date || '';
-      var title = document.createElement('div');
-      title.className = 'notice-title';
-      title.textContent = n.title || '';
       var body = document.createElement('p');
       body.className = 'notice-body';
       body.textContent = n.body || '';
-      item.appendChild(meta); item.appendChild(title); item.appendChild(body);
+      if (noticeCat === 'update') {
+        item.className += ' collapsed';
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'notice-title notice-toggle';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = n.title || '';
+        toggle.addEventListener('click', function () {
+          var open = !item.classList.contains('open');
+          item.classList.toggle('open', open);
+          item.classList.toggle('collapsed', !open);
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        item.appendChild(meta); item.appendChild(toggle); item.appendChild(body);
+      } else {
+        var title = document.createElement('div');
+        title.className = 'notice-title';
+        title.textContent = n.title || '';
+        item.appendChild(meta); item.appendChild(title); item.appendChild(body);
+      }
       box.appendChild(item);
     });
   }
@@ -4913,7 +5224,7 @@ def main():
         sys.stderr.write("Hanmal 데이터(hanmal_template.html / hanmal_levels.json / hanmal_audio/)를 찾을 수 없습니다\n")
         return 2
 
-    cur_hash, audio_names, fluentia_jp_audio_names, hanmal_audio_names, d10_audio_names, jp_news_audio_names, en_news_audio_names = source_hash()
+    cur_hash, audio_names, fluentia_jp_audio_names, hanmal_audio_names, d10_audio_names, jp_news_audio_names, en_news_audio_names, d11_audio_names, quizfix_audio_names = source_hash()
     prev_hash = ""
     if os.path.isfile(HASH_FILE):
         with open(HASH_FILE, "r", encoding="utf-8") as f:
@@ -4997,13 +5308,16 @@ def main():
 
     os.makedirs(DOCS_AUDIO, exist_ok=True)
     # EN·JP·통합·TH 웹앱이 쓰는 오디오를 모두 docs/audio/ 에 둔다(APK 실시간 로딩용).
-    want = set(audio_names) | set(fluentia_jp_audio_names) | set(hanmal_audio_names) | set(d10_audio_names) | set(jp_news_audio_names) | set(en_news_audio_names)
+    want = (set(audio_names) | set(fluentia_jp_audio_names) | set(hanmal_audio_names) | set(d10_audio_names)
+            | set(jp_news_audio_names) | set(en_news_audio_names) | set(d11_audio_names) | set(quizfix_audio_names))
     audio_jobs = ([(SRC_AUDIO, name) for name in audio_names]
                   + [(FLUENTIA_JP_AUDIO_SRC, name) for name in fluentia_jp_audio_names]
                   + [(HANMAL_AUDIO_SRC, name) for name in hanmal_audio_names]
                   + [(D10_AUDIO_SRC, name) for name in d10_audio_names]
                   + [(NEWS_AUDIO_SRC, name) for name in jp_news_audio_names]
-                  + [(EN_NEWS_AUDIO_SRC, name) for name in en_news_audio_names])
+                  + [(EN_NEWS_AUDIO_SRC, name) for name in en_news_audio_names]
+                  + [(D11_AUDIO_SRC, name) for name in d11_audio_names]
+                  + [(QUIZFIX_AUDIO_SRC, name) for name in quizfix_audio_names])
     for src_dir, name in audio_jobs:
         src = os.path.join(src_dir, name)
         dst = os.path.join(DOCS_AUDIO, name)
