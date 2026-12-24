@@ -3711,25 +3711,22 @@ function quizExplainHtml(q, chosen) {
   }
   return lines.join('');
 }
-/* 도감 데이터가 비동기로 도착한 뒤, 이미 그려 둔 해설 카드의 오답 비교 줄이 비어 있으면 한 번 다시 그린다. */
+/* 도감 데이터(영어·일본어 두 파일)가 비동기로 도착할 때마다, 이미 그려 둔 해설 카드의
+   오답 비교 줄 뜻이 비어 있으면 다시 그려서 채운다. */
 (function () {
-  var tries = 0;
+  var tries = 0, renders = 0;
   function qe33AfterBankLoad() {
     tries++;
     try {
-      var hasAnswered = document.querySelector && document.querySelector('#quizList .quiz-exp, #bankQuizCards .quiz-exp, #reviewQuizList .quiz-exp');
-      if (hasAnswered && typeof renderQuiz === 'function') {
-        var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
-        var before = window.__qe33Sig;
-        qe33RefreshNotesCache(th);
-        if (before !== undefined && before !== window.__qe33Sig && !window.__qe33RerenderDone) {
-          window.__qe33RerenderDone = true;
-          renderQuiz();
-          return;
-        }
+      var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+      var before = window.__qe33Sig;
+      qe33RefreshNotesCache(th);
+      if (before !== undefined && before !== window.__qe33Sig && renders < 4) {
+        var hasAnswered = document.querySelector && document.querySelector('#quizList .quiz-exp, #bankQuizCards .quiz-exp, #reviewQuizList .quiz-exp');
+        if (hasAnswered && typeof renderQuiz === 'function') { renders++; renderQuiz(); }
       }
     } catch (e) {}
-    if (tries < 30 && !window.__qe33RerenderDone) setTimeout(qe33AfterBankLoad, 400);
+    if (tries < 30) setTimeout(qe33AfterBankLoad, 400);
   }
   setTimeout(qe33AfterBankLoad, 400);
 })();
