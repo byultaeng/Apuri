@@ -643,6 +643,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   #tab-news.hide-script .news-script-hint { display: block; }
   .news-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .news-actions .btn { flex: 1 1 140px; min-height: 44px; padding: 9px 12px; font-size: 14px; font-weight: 800; border-radius: 12px; }
+  .news-actions .btn.news-restart-btn { flex: 0 0 auto; min-width: 92px; padding: 8px 10px; font-size: 13px; font-weight: 800; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
   .news-ko { margin: 4px 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--surface-sub); border: 1px solid var(--line); }
   .news-ko-title { font-weight: 800; font-size: 15px; margin-bottom: 6px; }
   .news-ko-body { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink); }
@@ -20890,6 +20891,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
       html += '<p class="news-script-hint">🎧 스크립트가 숨겨져 있어요 · 위 "스크립트 보기"로 확인</p>';
       html += '<div class="news-actions">'
         + '<button type="button" class="btn primary news-audio-btn" data-news-audio="' + escHtml(it.audioKey) + '">🔊 뉴스 듣기</button>'
+        + '<button type="button" class="btn news-restart-btn" data-news-restart="' + escHtml(it.audioKey) + '" aria-label="처음부터 재생">⏮ 처음부터</button>'
         + '<button type="button" class="btn news-ko-btn" data-news-ko="' + i + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? '🇰🇷 해석 숨기기' : '🇰🇷 해석 보기') + '</button>'
         + '</div>';
       html += '<div class="news-ko' + (open ? '' : ' hidden') + '" id="newsKo' + i + '">'
@@ -20995,6 +20997,31 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
   var newsListEl = document.getElementById('newsList');
   if (newsListEl) newsListEl.addEventListener('click', function (ev) {
     var target = ev.target;
+    var restartBtn = target && target.closest ? target.closest('[data-news-restart]') : null;
+    if (restartBtn) {
+      /* v37: ⏮ 처음부터 — 같은 카드가 재생·일시정지 중이면 클립 시작 지점으로 되돌려 즉시 재생, 아니면 그 카드 처음부터 */
+      var rkey = restartBtn.getAttribute('data-news-restart');
+      var rAudioBtn = document.querySelector('[data-news-audio="' + rkey + '"]');
+      if (typeof curAudio !== 'undefined' && curAudio && typeof curAudioBtn !== 'undefined' && curAudioBtn && curAudioBtn === rAudioBtn) {
+        var rclip = (typeof AUDIO_CLIPS !== 'undefined') ? AUDIO_CLIPS[rkey] : null;
+        var rStart = rclip ? rclip[1] : 0;
+        try { curAudio.currentTime = rStart; } catch (e) {}
+        try { curAudio.playbackRate = newsRate(); } catch (e) {}
+        try {
+          var rp = curAudio.play();
+          if (rp && typeof rp.catch === 'function') rp.catch(function () {});
+        } catch (e) {}
+        if (rAudioBtn) rAudioBtn.textContent = '🔊 재생 중...';
+        return;
+      }
+      var rit = findNewsItem(rkey);
+      if (rit && typeof playItemAudio === 'function') {
+        var risEn = newsLang() === 'en';
+        playItemAudio(rkey, risEn ? (rit.title + '. ' + rit.body) : (rit.title + '。' + rit.body), risEn ? 'en-US' : 'ja-JP', rAudioBtn || restartBtn, '🔊 뉴스 듣기');
+        try { if (typeof curAudio !== 'undefined' && curAudio) curAudio.playbackRate = newsRate(); } catch (e) {}
+      }
+      return;
+    }
     var audioBtn = target && target.closest ? target.closest('[data-news-audio]') : null;
     if (audioBtn) {
       var key = audioBtn.getAttribute('data-news-audio');
