@@ -1,0 +1,63 @@
+{
+ "date": "2026-12-25",
+ "sprite": "en_news_20261225.mp3",
+ "voice": "Kore",
+ "pitch": {
+  "semitones": 1.5,
+  "ratio": 1.09,
+  "filter": "asetrate=24000*1.09,aresample=24000,atempo=0.91743"
+ },
+ "note": "Fluentia EN 📰 뉴스 2026-12-25 (왕초보~고급 × 2건). sync_site.py 가 AUDIO_CLIPS 에 주입한다.",
+ "clips": {
+  "enews_20261225_starter_1": [
+   "audio/en_news_20261225.mp3",
+   0.0,
+   13.003
+  ],
+  "enews_20261225_starter_2": [
+   "audio/en_news_20261225.mp3",
+   13.273,
+   25.555
+  ],
+  "enews_20261225_intro_1": [
+   "audio/en_news_20261225.mp3",
+   25.826,
+   41.838
+  ],
+  "enews_20261225_intro_2": [
+   "audio/en_news_20261225.mp3",
+   42.108,
+   63.604
+  ],
+  "enews_20261225_beginner_1": [
+   "audio/en_news_20261225.mp3",
+   63.874,
+   88.864
+  ],
+  "enews_20261225_beginner_2": [
+   "audio/en_news_20261225.mp3",
+   89.134,
+   120.936
+  ],
+  "enews_20261225_intermediate_1": [
+   "audio/en_news_20261225.mp3",
+   121.206,
+   161.152
+  ],
+  "enews_20261225_intermediate_2": [
+   "audio/en_news_20261225.mp3",
+   161.422,
+   204.678
+  ],
+  "enews_20261225_advanced_1": [
+   "audio/en_news_20261225.mp3",
+   204.948,
+   255.324
+  ],
+  "enews_20261225_advanced_2": [
+   "audio/en_news_20261225.mp3",
+   255.594,
+   320.382
+  ]
+ }
+}

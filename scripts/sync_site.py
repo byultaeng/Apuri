@@ -66,6 +66,12 @@ D10_CLIPS_JSON = os.path.join(D10_AUDIO_SRC, "d10_clips.json")
 NEWS_JSON = os.path.join(ROOT, "jp_news.json")
 NEWS_AUDIO_SRC = os.path.join(ROOT, "jp_news_audio")
 NEWS_CLIPS_JSON = os.path.join(NEWS_AUDIO_SRC, "jp_news_clips.json")
+# v37 📰 영어 뉴스 탭: BBC 실제 뉴스 5단계 재작성(en_news.json) + 뉴스 오디오 스프라이트
+# (en_news_audio/en_news_20261225.mp3 · en_news_clips.json). docs/en·en-ios 는 영어 5단계,
+# docs/all·all-ios·apk-src/fluentia 는 일본어 선택 시 JP 뉴스(N1), 영어 선택 시 EN 뉴스(현재 영어 급수)를 보여 준다.
+EN_NEWS_JSON = os.path.join(ROOT, "en_news.json")
+EN_NEWS_AUDIO_SRC = os.path.join(ROOT, "en_news_audio")
+EN_NEWS_CLIPS_JSON = os.path.join(EN_NEWS_AUDIO_SRC, "en_news_clips.json")
 APK_SRC_DIR = os.path.join(ROOT, "apk-src")
 APK_FLUENTIA_HTML = os.path.join(APK_SRC_DIR, "fluentia", "index.html")
 APK_TH_HTML = os.path.join(APK_SRC_DIR, "th", "index.html")
@@ -473,7 +479,24 @@ def source_hash():
         with open(NEWS_CLIPS_JSON, "rb") as f:
             h.update(b"clips:")
             h.update(f.read())
-    return h.hexdigest(), names, knames, hnames, d10names, jpnews_names
+    h.update(b"\0ennews\0")
+    ennews_names = []
+    if os.path.isfile(EN_NEWS_JSON):
+        with open(EN_NEWS_JSON, "rb") as f:
+            h.update(f.read())
+    if os.path.isdir(EN_NEWS_AUDIO_SRC):
+        ennews_names = sorted(n for n in os.listdir(EN_NEWS_AUDIO_SRC) if n.lower().endswith(".mp3"))
+        for name in ennews_names:
+            p = os.path.join(EN_NEWS_AUDIO_SRC, name)
+            with open(p, "rb") as f:
+                h.update(name.encode("utf-8"))
+                h.update(b":")
+                h.update(hashlib.sha256(f.read()).digest())
+    if os.path.isfile(EN_NEWS_CLIPS_JSON):
+        with open(EN_NEWS_CLIPS_JSON, "rb") as f:
+            h.update(b"clips:")
+            h.update(f.read())
+    return h.hexdigest(), names, knames, hnames, d10names, jpnews_names, ennews_names
 
 
 _NEWS_MOD = None
@@ -500,6 +523,63 @@ def apply_jp_news_html(s, mode, audio_prefix):
     news = mod.load_news(ROOT)
     clips = mod.load_news_clips(ROOT)
     return mod.apply_jp_news(s, news, clips, mode, audio_prefix)
+
+
+_EN_NEWS_MOD = None
+
+
+def _en_news_module():
+    """scripts/en_news_inject.py 모듈 (영어·통합 뉴스 탭 CSS·HTML·JS·AUDIO_CLIPS 주입)."""
+    global _EN_NEWS_MOD
+    if _EN_NEWS_MOD is None:
+        import importlib.util
+        path = os.path.join(ROOT, "scripts", "en_news_inject.py")
+        spec = importlib.util.spec_from_file_location("en_news_inject", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _EN_NEWS_MOD = mod
+    return _EN_NEWS_MOD
+
+
+def apply_en_news_html(s, mode, audio_prefix):
+    """v37: 📰 뉴스 탭을 주입한다. mode 'en' → 영어 전용, 'all' → 통합(JP·EN 공용)."""
+    if not os.path.isfile(EN_NEWS_JSON) or not os.path.isfile(EN_NEWS_CLIPS_JSON):
+        raise RuntimeError("영어 뉴스 데이터(en_news.json / en_news_audio/en_news_clips.json)가 없습니다")
+    mod = _en_news_module()
+    en_news = mod.load_news(ROOT)
+    en_clips = mod.load_news_clips(ROOT)
+    if mode == "all":
+        jp_mod = _jp_news_module()
+        if not os.path.isfile(NEWS_JSON) or not os.path.isfile(NEWS_CLIPS_JSON):
+            raise RuntimeError("뉴스 데이터(jp_news.json / jp_news_audio/jp_news_clips.json)가 없습니다")
+        jp_news = jp_mod.load_news(ROOT)
+        jp_clips = jp_mod.load_news_clips(ROOT)
+        return mod.apply_news_all(s, jp_news, jp_clips, en_news, en_clips, audio_prefix)
+    return mod.apply_en_news(s, en_news, en_clips, mode, audio_prefix)
+
+
+TAB_REORDER_ORDER = ["words", "study", "quiz", "record", "index"]
+
+
+def reorder_tabs_news_last(s):
+    """v37: 하단 탭 바 DOM 순서를 단어·문법·퀴즈·복습·목록 으로 맞춘다(뉴스는 뒤에서 복습 다음에 끼움).
+
+    모든 하위 앱(EN·JP·ALL·TH)이 '목록'을 맨 오른쪽에 두도록 순서를 통일한다.
+    탭 id·클릭 이벤트·마지막 탭 복원은 그대로 두고 DOM 순서만 바꾼다.
+    """
+    m = re.search(r'(  <div class="tabs[^"]*">\n)((?:    <button class="tab-btn[^\n]*data-tab="[a-z]+"[^\n]*\n)+)(  </div>\n)', s)
+    if not m:
+        raise RuntimeError("탭 바 재정렬 실패: 탭 블록을 찾지 못했습니다")
+    lines = m.group(2).rstrip("\n").split("\n")
+    by_tab = {}
+    for ln in lines:
+        mm = re.search(r'data-tab="([a-z]+)"', ln)
+        if mm:
+            by_tab[mm.group(1)] = ln
+    if set(by_tab) != set(TAB_REORDER_ORDER):
+        raise RuntimeError("탭 바 재정렬 실패: 예상과 다른 탭 구성 %s" % sorted(by_tab))
+    new_block = m.group(1) + "\n".join(by_tab[t] for t in TAB_REORDER_ORDER) + "\n" + m.group(3)
+    return s[:m.start()] + new_block + s[m.end():]
 
 
 HUB_TEMPLATE = """<!DOCTYPE html>
@@ -4006,6 +4086,7 @@ def build_apk_fluentia_html(source_text, version):
     stripped = INJECT_RE.sub("", source_text)
     stripped = BANKS_INLINE_RE.sub("", stripped)
     stripped = inject_pos_scope(stripped, "all")
+    stripped = reorder_tabs_news_last(stripped)
     if "</head>" not in stripped:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
     stripped = _sub_once(r"<title>[^<]*</title>",
@@ -4013,7 +4094,7 @@ def build_apk_fluentia_html(source_text, version):
     stripped = inject_version(stripped, version, False)
     # apk-src 원본은 manifest·SW 등록 없이 GA 만 넣는다. docs/all 은 build_all_html 이 따로 만든다.
     stripped = inject_settings(stripped, "all", "https://byultaeng.github.io/Apuri/notices.json")
-    stripped = apply_jp_news_html(stripped, "all", "audio/")
+    stripped = apply_en_news_html(stripped, "all", "audio/")
     return stripped.replace("</head>", GA_BLOCK + "</head>", 1)
 
 
@@ -4032,6 +4113,7 @@ def build_all_html(source_text, version):
     s = INJECT_RE.sub("", source_text)
     s = BANKS_INLINE_RE.sub("", s)
     s = inject_pos_scope(s, "all")
+    s = reorder_tabs_news_last(s)
     s = _sub_once(r"<title>[^<]*</title>", lambda m: "<title>%s</title>" % APP_NAME, s, "<title>")
     # 한 단계 하위 경로(/Apuri/all/) 기준: 오디오·뱅크 JSON·version.json 을 한 단계 위로
     s = re.sub(r"(['\"`])audio/", lambda m: m.group(1) + "../audio/", s)
@@ -4040,7 +4122,7 @@ def build_all_html(source_text, version):
     s = _sub_once(r"/\\/\(en\|jp\)\\/", lambda m: r"/\/(en|jp|all)\/", s, "뱅크 JSON 경로")
     s = inject_version(s, version, True)
     s = inject_settings(s, "all", "../notices.json")
-    s = apply_jp_news_html(s, "all", "../audio/")
+    s = apply_en_news_html(s, "all", "../audio/")
     if "</head>" not in s:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
     return s.replace("</head>", variant_pwa_block(ALL_CFG) + "</head>", 1)
@@ -4390,6 +4472,7 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
     s = INJECT_RE.sub("", source_text)
     s = BANKS_INLINE_RE.sub("", s)
     s = inject_pos_scope(s, lang)
+    s = reorder_tabs_news_last(s)  # v37: 단어·문법·퀴즈·복습·목록(+뉴스) 순으로 통일
 
     # 1) 제목·헤더 (h1에 이미 그 앱 이름이 크게 들어가므로 부제는 앱별 문구로 바꾼다)
     s = _sub_once(r"<title>[^<]*</title>", lambda m: "<title>%s</title>" % cfg["title"], s, "<title>")
@@ -4438,6 +4521,9 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
         s = apply_fluentia_jp_levels(s, fluentia_jp)
         # v35 📰 뉴스 탭 (레벨별 3건, 뒤에서 audio/ → ../audio/ 경로 변환됨)
         s = apply_jp_news_html(s, "jp", "audio/")
+    else:
+        # v37 📰 영어 뉴스 탭 (왕초보~고급 2건, 뒤에서 audio/ → ../audio/ 경로 변환됨)
+        s = apply_en_news_html(s, "en", "audio/")
 
     # 7) 오디오 경로: 한 단계 위 ../audio/ 로
     s = re.sub(r"(['\"`])audio/", lambda m: m.group(1) + "../audio/", s)
@@ -4656,7 +4742,7 @@ def main():
         sys.stderr.write("Hanmal 데이터(hanmal_template.html / hanmal_levels.json / hanmal_audio/)를 찾을 수 없습니다\n")
         return 2
 
-    cur_hash, audio_names, fluentia_jp_audio_names, hanmal_audio_names, d10_audio_names, jp_news_audio_names = source_hash()
+    cur_hash, audio_names, fluentia_jp_audio_names, hanmal_audio_names, d10_audio_names, jp_news_audio_names, en_news_audio_names = source_hash()
     prev_hash = ""
     if os.path.isfile(HASH_FILE):
         with open(HASH_FILE, "r", encoding="utf-8") as f:
@@ -4740,12 +4826,13 @@ def main():
 
     os.makedirs(DOCS_AUDIO, exist_ok=True)
     # EN·JP·통합·TH 웹앱이 쓰는 오디오를 모두 docs/audio/ 에 둔다(APK 실시간 로딩용).
-    want = set(audio_names) | set(fluentia_jp_audio_names) | set(hanmal_audio_names) | set(d10_audio_names) | set(jp_news_audio_names)
+    want = set(audio_names) | set(fluentia_jp_audio_names) | set(hanmal_audio_names) | set(d10_audio_names) | set(jp_news_audio_names) | set(en_news_audio_names)
     audio_jobs = ([(SRC_AUDIO, name) for name in audio_names]
                   + [(FLUENTIA_JP_AUDIO_SRC, name) for name in fluentia_jp_audio_names]
                   + [(HANMAL_AUDIO_SRC, name) for name in hanmal_audio_names]
                   + [(D10_AUDIO_SRC, name) for name in d10_audio_names]
-                  + [(NEWS_AUDIO_SRC, name) for name in jp_news_audio_names])
+                  + [(NEWS_AUDIO_SRC, name) for name in jp_news_audio_names]
+                  + [(EN_NEWS_AUDIO_SRC, name) for name in en_news_audio_names])
     for src_dir, name in audio_jobs:
         src = os.path.join(src_dir, name)
         dst = os.path.join(DOCS_AUDIO, name)
