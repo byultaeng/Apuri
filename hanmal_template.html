@@ -3132,7 +3132,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   }
   function pickNotices(data) {
     return (data && Array.isArray(data.notices) ? data.notices : [])
-      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === NOTICE_APP_KEY || (n.audience === 'en' && NOTICE_APP_KEY === 'all')); })
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all')); })
       .sort(function (a, b) {
         var pa = (a && a.pinned) ? 1 : 0, pb = (b && b.pinned) ? 1 : 0;
         if (pa !== pb) return pb - pa;
