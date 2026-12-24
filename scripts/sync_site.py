@@ -920,7 +920,7 @@ SETTINGS_JS = """<script>
   }
   function pickNotices(data) {
     return (data && Array.isArray(data.notices) ? data.notices : [])
-      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all')); })
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || APP_KEY === 'all' || n.audience === APP_KEY); })
       .sort(function (a, b) {
         var pa = (a && a.pinned) ? 1 : 0, pb = (b && b.pinned) ? 1 : 0;
         if (pa !== pb) return pb - pa;
@@ -4014,8 +4014,11 @@ def inject_settings_extra(s):
                   "meta.textContent = n.date || '';")
     s = s.replace(" }", " }")
     s = s.replace("(라스·피스·뮤즈)", "(라스·피스·뮤즈)")
+    # 옛 공지 필터(영어만 통합 앱에 허용)를 언어별 공지를 모두 보여 주는 필터로 바꾼다(멱등).
     s = s.replace("return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all'));",
-                  "return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all'));")
+                  "return n && (!n.audience || n.audience === 'all' || APP_KEY === 'all' || n.audience === APP_KEY);")
+    s = s.replace("return n && (!n.audience || n.audience === 'all' || n.audience === NOTICE_APP_KEY || (n.audience === 'en' && NOTICE_APP_KEY === 'all'));",
+                  "return n && (!n.audience || n.audience === 'all' || NOTICE_APP_KEY === 'all' || n.audience === NOTICE_APP_KEY);")
     s = s.replace("fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)",
                   "fluentia_jp_level|fluentia_en_level|fluentia_today_count|fluentia_daily_goal)")
     # 공지 정렬: pinned 공지(영어 단계 분류 기준)를 맨 위 고정, 나머지는 최신순 (멱등)
@@ -4104,7 +4107,7 @@ _NOTICE_TABS_JS = """  var noticeCat = 'guide';
   }
   function pickNotices(data) {
     return (data && Array.isArray(data.notices) ? data.notices : [])
-      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || n.audience === APP_KEY || (n.audience === 'en' && APP_KEY === 'all')); })
+      .filter(function (n) { return n && (!n.audience || n.audience === 'all' || APP_KEY === 'all' || n.audience === APP_KEY); })
       .sort(function (a, b) {
         var pa = (a && a.pinned) ? 1 : 0, pb = (b && b.pinned) ? 1 : 0;
         if (pa !== pb) return pb - pa;
