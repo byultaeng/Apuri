@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Fluentia JP 📰 뉴스 탭 주입 (v35).
+"""Fluentia JP 📰 뉴스 탭 주입 (v36).
 
 - `docs/jp/`·`docs/jp-ios/` (mode 'jp'): 6탭(단어·문법·퀴즈·목록·복습·뉴스), 레벨(N5~N1)별 뉴스 3건.
 - `docs/all/`·`docs/all-ios/`·`apk-src/fluentia/` (mode 'all'): 일본어 선택(curLang === 'jp', N1)일 때만
@@ -15,7 +15,7 @@ NEWS_JSON_NAME = "jp_news.json"
 NEWS_AUDIO_DIR = "jp_news_audio"
 NEWS_CLIPS_JSON_NAME = "jp_news_clips.json"
 
-NEWS_CSS = """  /* 📰 뉴스 탭 (Fluentia JP v35) — 6탭 한 줄 + 뉴스 카드·후리가나·해석·배속 */
+NEWS_CSS = """  /* 📰 뉴스 탭 (Fluentia JP v36) — 6탭 한 줄 + 뉴스 카드·후리가나·해석·배속·스크립트 숨김 */
   .tabs.tabs-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
   .tabs.tabs-6 .tab-btn { font-size: clamp(10.5px, 2.95vw, 12.5px); letter-spacing: -0.45px; padding: 8px 0; }
   @media (max-width: 350px) {
@@ -42,6 +42,9 @@ NEWS_CSS = """  /* 📰 뉴스 탭 (Fluentia JP v35) — 6탭 한 줄 + 뉴스 �
   .news-body { font-size: 15.5px; line-height: 2.05; letter-spacing: 0.01em; margin: 0 0 10px; }
   .news-body ruby, .news-title ruby { ruby-position: over; }
   #tab-news.hide-furi rt { display: none; }
+  #tab-news.hide-script .news-body { display: none; }
+  .news-script-hint { display: none; margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; background: var(--surface-sub); border: 1px dashed var(--line); font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--ink-muted); }
+  #tab-news.hide-script .news-script-hint { display: block; }
   .news-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .news-actions .btn { flex: 1 1 140px; min-height: 44px; padding: 9px 12px; font-size: 14px; font-weight: 800; border-radius: 12px; }
   .news-ko { margin: 4px 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--surface-sub); border: 1px solid var(--line); }
@@ -68,6 +71,7 @@ NEWS_SECTION_HTML = """  <!-- TAB 6: 📰 NEWS (NHK 실제 뉴스 레벨별 재�
       </div>
       <div class="news-tools">
         <button type="button" class="filter-btn news-tool-btn active" id="newsFuriBtn" aria-pressed="true">🈶 후리가나 숨기기</button>
+        <button type="button" class="filter-btn news-tool-btn" id="newsScriptBtn" aria-pressed="false">📜 스크립트 숨기기</button>
         <button type="button" class="filter-btn news-tool-btn" id="newsKoAllBtn" aria-pressed="false">🇰🇷 해석 모두 보기</button>
         <div class="news-rate" role="group" aria-label="뉴스 듣기 속도">
           <span class="news-rate-label">속도</span>
@@ -85,16 +89,19 @@ NEWS_SECTION_HTML = """  <!-- TAB 6: 📰 NEWS (NHK 실제 뉴스 레벨별 재�
 """
 
 NEWS_JS = r"""
-/* ---- 📰 Fluentia JP 뉴스 탭: NHK 실제 뉴스 레벨별 재작성 (v35) ---- */
+/* ---- 📰 Fluentia JP 뉴스 탭: NHK 실제 뉴스 레벨별 재작성 (v36) ---- */
 (function () {
   var JP_NEWS = __JP_NEWS_DATA__;
   var NEWS_ALL_MODE = __NEWS_ALL_MODE__;
   var FURI_KEY = 'fluentia_jp_news_furigana';
+  var SCRIPT_KEY = 'fluentia_jp_news_script_hidden';
   var RATE_KEY_NEWS = 'fluentia_audio_rate';
   var newsDate = (JP_NEWS.dates && JP_NEWS.dates[0]) || '';
   var newsKoOpen = {};
   var newsFuriOn = true;
+  var newsScriptHidden = false;
   try { newsFuriOn = localStorage.getItem(FURI_KEY) !== '0'; } catch (e) {}
+  try { newsScriptHidden = localStorage.getItem(SCRIPT_KEY) === '1'; } catch (e) {}
 
   function newsTabEl() { return document.getElementById('tab-news'); }
   function newsAvailable() {
@@ -138,6 +145,17 @@ NEWS_JS = r"""
       btn.textContent = newsFuriOn ? '🈶 후리가나 숨기기' : '🈶 후리가나 보기';
       btn.setAttribute('aria-pressed', newsFuriOn ? 'true' : 'false');
       btn.classList.toggle('active', newsFuriOn);
+    }
+  }
+  function applyScriptHidden() {
+    var el = newsTabEl();
+    if (!el) return;
+    el.classList.toggle('hide-script', newsScriptHidden);
+    var btn = document.getElementById('newsScriptBtn');
+    if (btn) {
+      btn.textContent = newsScriptHidden ? '📜 스크립트 보기' : '📜 스크립트 숨기기';
+      btn.setAttribute('aria-pressed', newsScriptHidden ? 'true' : 'false');
+      btn.classList.toggle('active', newsScriptHidden);
     }
   }
   function updateNewsTabVisibility() {
@@ -193,6 +211,7 @@ NEWS_JS = r"""
         + '</div>';
       html += '<h3 class="news-title">' + it.titleHtml + '</h3>';
       html += '<p class="news-body">' + it.bodyHtml + '</p>';
+      html += '<p class="news-script-hint">🎧 스크립트가 숨겨져 있어요 · 위 \'스크립트 보기\'로 확인</p>';
       html += '<div class="news-actions">'
         + '<button type="button" class="btn primary news-audio-btn" data-news-audio="' + escHtml(it.audioKey) + '">🔊 뉴스 듣기</button>'
         + '<button type="button" class="btn news-ko-btn" data-news-ko="' + i + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? '🇰🇷 해석 숨기기' : '🇰🇷 해석 보기') + '</button>'
@@ -212,6 +231,7 @@ NEWS_JS = r"""
     }
     list.innerHTML = html;
     applyFurigana();
+    applyScriptHidden();
     updateKoAllBtn();
     markNewsRate();
   }
@@ -277,6 +297,12 @@ NEWS_JS = r"""
     try { localStorage.setItem(FURI_KEY, newsFuriOn ? '1' : '0'); } catch (e) {}
     applyFurigana();
   });
+  var scriptBtn = document.getElementById('newsScriptBtn');
+  if (scriptBtn) scriptBtn.addEventListener('click', function () {
+    newsScriptHidden = !newsScriptHidden;
+    try { localStorage.setItem(SCRIPT_KEY, newsScriptHidden ? '1' : '0'); } catch (e) {}
+    applyScriptHidden();
+  });
   var koAllBtn = document.getElementById('newsKoAllBtn');
   if (koAllBtn) koAllBtn.addEventListener('click', function () {
     var items = newsItems();
@@ -286,6 +312,7 @@ NEWS_JS = r"""
   });
   var dateSel = document.getElementById('newsDateSelect');
   if (dateSel) dateSel.addEventListener('change', function () {
+    try { stopAudio(); } catch (e) {}
     newsDate = dateSel.value;
     renderNews();
   });
@@ -295,6 +322,21 @@ NEWS_JS = r"""
     var audioBtn = target && target.closest ? target.closest('[data-news-audio]') : null;
     if (audioBtn) {
       var key = audioBtn.getAttribute('data-news-audio');
+      /* v36: 재생 중 같은 카드 버튼을 다시 누르면 그 위치에서 일시정지, 다시 누르면 이어 재생 */
+      if (typeof curAudio !== 'undefined' && curAudio && typeof curAudioBtn !== 'undefined' && curAudioBtn === audioBtn) {
+        if (!curAudio.paused) {
+          try { curAudio.pause(); } catch (e) {}
+          audioBtn.textContent = '▶️ 이어 듣기';
+          return;
+        }
+        audioBtn.textContent = '🔊 재생 중...';
+        try { curAudio.playbackRate = newsRate(); } catch (e) {}
+        try {
+          var resumeP = curAudio.play();
+          if (resumeP && typeof resumeP.catch === 'function') resumeP.catch(function () {});
+        } catch (e) {}
+        return;
+      }
       var it = findNewsItem(key);
       if (it && typeof playItemAudio === 'function') {
         playItemAudio(key, it.title + '。' + it.body, 'ja-JP', audioBtn, '🔊 뉴스 듣기');
@@ -308,6 +350,7 @@ NEWS_JS = r"""
 
   updateNewsTabVisibility();
   applyFurigana();
+  applyScriptHidden();
   markNewsRate();
 })();
 """
