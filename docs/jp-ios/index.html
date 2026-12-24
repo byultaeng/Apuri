@@ -17452,6 +17452,20 @@ function qe33Loose(x) {
     .replace(/[\s\u3000。．\.、，,·・:：;；!！?？「」『』"'“”（）()\[\]【】〜~～\-—–\/]+/g, '')
     .toLowerCase();
 }
+function qe33RefreshNotesCache(th) {
+  /* 도감 데이터(BANK_VOCAB·GRAMMAR_BANK)는 페이지 로드 뒤 비동기로 채워진다.
+     그 전에 qeNotes()·qeWordMap() 캐시가 만들어지면 오답 비교 줄의 뜻이 비어 버려,
+     데이터 크기가 바뀐 뒤 첫 호출에서 캐시를 한 번 비워 다시 만들게 한다. */
+  var n = 0;
+  try { if (typeof DATA !== 'undefined' && DATA) n += Object.keys(DATA).length * 1000; } catch (e) {}
+  try { if (typeof BANK_VOCAB !== 'undefined' && BANK_VOCAB) n += (BANK_VOCAB.en ? BANK_VOCAB.en.length : 0) + (BANK_VOCAB.jp ? BANK_VOCAB.jp.length : 0); } catch (e) {}
+  try { if (typeof GRAMMAR_BANK !== 'undefined' && GRAMMAR_BANK) n += (GRAMMAR_BANK.en ? GRAMMAR_BANK.en.length : 0) + (GRAMMAR_BANK.jp ? GRAMMAR_BANK.jp.length : 0); } catch (e) {}
+  var sig = (th ? 'th|' : 'ko|') + n;
+  if (window.__qe33Sig !== sig) {
+    if (window.__qe33Sig !== undefined) { window.__qeNotes = null; window.__qeWords = null; }
+    window.__qe33Sig = sig;
+  }
+}
 function qe33Parts(example) {
   var s = String(example == null ? '' : example).trim();
   var m = s.match(/^(.*?)[\s\u3000]*[（(]([^（()）]*)[)）]\s*$/);
@@ -17543,6 +17557,7 @@ function qe33Dedup(raw, example, exm) {
 }
 function quizExplainHtml(q, chosen) {
   var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+  qe33RefreshNotesCache(th);
   var ans = String((q.choices && q.choices[q.ans]) || '');
   var mine = (typeof chosen === 'number' && q.choices) ? String(q.choices[chosen] || '') : '';
   var ok = chosen === q.ans;
