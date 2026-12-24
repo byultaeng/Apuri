@@ -608,7 +608,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .level-btn:active { background: var(--surface-sub); }
   .level-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: var(--shadow); }
   .level-btn:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  /* 📰 뉴스 탭 (Fluentia EN·ALL v37) — 6탭 한 줄 + 영어 뉴스 카드·해석·배속·스크립트 숨김 */
+  /* 📰 뉴스 탭 (Fluentia EN·ALL v37) — 6탭 한 줄 + 영어 뉴스 카드·카드별 스크립트/해석/배속 */
   #tab-news { --nv: var(--accent); --nv-soft: var(--accent-soft); --nv-ink: var(--accent-ink); }
   #tab-news.news-jp { --nv: var(--jp); --nv-soft: var(--jp-soft); --nv-ink: var(--jp); }
   .tabs.tabs-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
@@ -624,8 +624,9 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .news-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
   .news-tools .filter-btn { flex: 0 0 auto; min-height: 38px; padding: 6px 11px; font-size: 12.5px; }
   .news-rate { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+  .news-card-rate { margin: 0 0 10px; margin-left: 0; }
   .news-rate-label { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; margin-right: 2px; }
-  .news-rate-btn { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-muted); border-radius: 999px; padding: 6px 9px; min-height: 36px; font-size: 12px; font-weight: 800; font-family: inherit; cursor: pointer; line-height: 1; }
+  .news-rate-btn { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-muted); border-radius: 999px; padding: 6px 11px; min-height: 36px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; line-height: 1; }
   .news-rate-btn.active { border-color: var(--nv); background: var(--nv-soft); color: var(--nv); }
   .news-date-select { margin-top: 8px; width: 100%; min-height: 40px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 10px; font-family: inherit; font-size: 13.5px; font-weight: 700; background: var(--surface); color: var(--ink); }
   .news-card { padding: 16px; }
@@ -638,9 +639,9 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   #tab-news.news-en .news-body { line-height: 1.8; letter-spacing: 0; }
   .news-body ruby, .news-title ruby { ruby-position: over; }
   #tab-news.hide-furi rt { display: none; }
-  #tab-news.hide-script .news-body { display: none; }
+  .news-card.script-closed .news-body { display: none; }
   .news-script-hint { display: none; margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; background: var(--surface-sub); border: 1px dashed var(--line); font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--ink-muted); }
-  #tab-news.hide-script .news-script-hint { display: block; }
+  .news-card.script-closed .news-script-hint { display: block; }
   .news-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .news-actions .btn { flex: 1 1 140px; min-height: 44px; padding: 9px 12px; font-size: 14px; font-weight: 800; border-radius: 12px; }
   .news-actions .btn.news-restart-btn { flex: 0 0 auto; min-width: 92px; padding: 8px 10px; font-size: 13px; font-weight: 800; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
@@ -1053,14 +1054,6 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
       </div>
       <div class="news-tools">
         <button type="button" class="filter-btn news-tool-btn active" id="newsFuriBtn" aria-pressed="true">🈶 후리가나 숨기기</button>
-        <button type="button" class="filter-btn news-tool-btn" id="newsScriptBtn" aria-pressed="false">📜 스크립트 숨기기</button>
-        <button type="button" class="filter-btn news-tool-btn" id="newsKoAllBtn" aria-pressed="false">🇰🇷 해석 모두 보기</button>
-        <div class="news-rate" role="group" aria-label="뉴스 듣기 속도">
-          <span class="news-rate-label">속도</span>
-          <button type="button" class="news-rate-btn" data-audio-rate="0.8" aria-pressed="false">0.8x</button>
-          <button type="button" class="news-rate-btn" data-audio-rate="1" aria-pressed="false">1.0x</button>
-          <button type="button" class="news-rate-btn" data-audio-rate="1.2" aria-pressed="false">1.2x</button>
-        </div>
       </div>
       <select id="newsDateSelect" class="news-date-select hidden" aria-label="뉴스 날짜 선택"></select>
     </div>
@@ -20725,8 +20718,6 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
   var EN_NEWS = {"date":"2026-12-25","note":"Fluentia EN 📰 뉴스 탭 — 2026-12-25 실제 BBC News 2건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님).","dates":["2026-12-25"],"byDate":{"2026-12-25":{"starter":[{"id":"a","audioKey":"enews_20261225_starter_1","date":"2026-12-25","tag":"과학","emoji":"🔭","source":"BBC News","url":"https://www.bbc.co.uk/news/articles/cr200g58l81yo","sourceTitle":"Nasa shares image of 'Christmas Tree' star cluster on holiday eve","sourceTime":"2026-12-24 23:22 KST","level":"왕초보","levelKey":"starter","title":"A Christmas Tree in Space","body":"Nasa showed a new picture of space. The picture looks like a Christmas tree. It is a group of young stars about 2,500 light-years from Earth.","koTitle":"우주에 나타난 크리스마스트리","koBody":"나사가 우주의 새 사진을 보여 줬습니다. 사진은 크리스마스트리처럼 보입니다. 지구에서 약 2,500광년 떨어진 어린 별들의 무리입니다.","words":[{"w":"Nasa","r":"n. /ˈnɑːsə/","m":"미국 항공우주국"},{"w":"space","r":"n. /speɪs/","m":"우주"},{"w":"star","r":"n. /stɑː(r)/","m":"별"},{"w":"Earth","r":"n. /ɜːθ/","m":"지구"}]},{"id":"b","audioKey":"enews_20261225_starter_2","date":"2026-12-25","tag":"날씨","emoji":"🌡️","source":"BBC Weather","url":"https://www.bbc.co.uk/weather/articles/cknvvj7e4g8jo","sourceTitle":"Exceptionally mild Christmas puts century-old record at risk","sourceTime":"2026-12-24 22:22 KST","level":"왕초보","levelKey":"starter","title":"A Very Warm Christmas in the UK","body":"This Christmas Day will be very warm in the UK. The temperature will be about 12 to 14 degrees. That is much warmer than usual for December.","koTitle":"영국에 아주 따뜻한 크리스마스","koBody":"올해 크리스마스는 영국에서 아주 따뜻할 것입니다. 기온은 약 12~14도가 될 것입니다. 12월치고는 평소보다 훨씬 따뜻합니다.","words":[{"w":"warm","r":"adj. /wɔːm/","m":"따뜻한"},{"w":"temperature","r":"n. /ˈtemprətʃə(r)/","m":"기온, 온도"},{"w":"degree","r":"n. /dɪˈɡriː/","m":"도"},{"w":"usual","r":"adj. /ˈjuːʒuəl/","m":"보통의, 평소의"}]}],"intro":[{"id":"a","audioKey":"enews_20261225_intro_1","date":"2026-12-25","tag":"과학","emoji":"🔭","source":"BBC News","url":"https://www.bbc.co.uk/news/articles/cr200g58l81yo","sourceTitle":"Nasa shares image of 'Christmas Tree' star cluster on holiday eve","sourceTime":"2026-12-24 23:22 KST","level":"입문","levelKey":"intro","title":"Nasa Shares a 'Christmas Tree' Made of Stars","body":"Nasa shared a picture of a group of young stars. The stars are blue and pink, so the group looks like a Christmas tree. It is in space, about 2,500 light-years from Earth.","koTitle":"나사, 별들로 만든 '크리스마스트리' 공개","koBody":"나사가 어린 별들의 무리 사진을 공개했습니다. 별들은 파란색과 분홍색이라서 그 무리는 크리스마스트리처럼 보입니다. 지구에서 약 2,500광년 떨어진 우주에 있습니다.","words":[{"w":"share","r":"v. /ʃeə(r)/","m":"공개하다, 나누다"},{"w":"group","r":"n. /ɡruːp/","m":"무리, 집단"},{"w":"pink","r":"adj. /pɪŋk/","m":"분홍색의"},{"w":"light-year","r":"n. /ˈlaɪt jɪə(r)/","m":"광년"}]},{"id":"b","audioKey":"enews_20261225_intro_2","date":"2026-12-25","tag":"날씨","emoji":"🌡️","source":"BBC Weather","url":"https://www.bbc.co.uk/weather/articles/cknvvj7e4g8jo","sourceTitle":"Exceptionally mild Christmas puts century-old record at risk","sourceTime":"2026-12-24 22:22 KST","level":"입문","levelKey":"intro","title":"UK May Have Its Warmest Christmas Day","body":"Christmas Day in the UK will be much warmer than usual this year. Temperatures will reach 12 to 14 degrees in many places, and Northern Ireland already had its warmest Christmas Eve on record. The old record for Christmas Day in the UK was 15.6 degrees, set in 1920.","koTitle":"영국, 역대 가장 따뜻한 크리스마스 될 수도","koBody":"올해 영국의 크리스마스는 평소보다 훨씬 따뜻할 것입니다. 많은 지역에서 기온이 12~14도까지 오르고, 북아일랜드는 이미 크리스마스 이브 최고 기록을 세웠습니다. 영국의 기존 크리스마스 최고 기온 기록은 1920년에 세운 15.6도입니다.","words":[{"w":"reach","r":"v. /riːtʃ/","m":"도달하다, 이르다"},{"w":"record","r":"n. /ˈrekɔːd/","m":"기록"},{"w":"set","r":"v. /set/","m":"세우다, 기록하다"},{"w":"place","r":"n. /pleɪs/","m":"곳, 지역"}]}],"beginner":[{"id":"a","audioKey":"enews_20261225_beginner_1","date":"2026-12-25","tag":"과학","emoji":"🔭","source":"BBC News","url":"https://www.bbc.co.uk/news/articles/cr200g58l81yo","sourceTitle":"Nasa shares image of 'Christmas Tree' star cluster on holiday eve","sourceTime":"2026-12-24 23:22 KST","level":"초급","levelKey":"beginner","title":"Nasa's Telescope Shows a Starry Christmas Tree","body":"Nasa has shown a new image of NGC 2264, a group of young stars that looks like a Christmas tree. The stars shine in blue and pink, like lights on a tree. A space telescope called Chandra found X-rays from these stars, and Nasa turned them into colours we can see. The group is about 2,500 light-years away from Earth.","koTitle":"나사 망원경이 포착한 별빛 크리스마스트리","koBody":"나사가 크리스마스트리처럼 보이는 어린 별들의 무리 NGC 2264의 새 사진을 공개했습니다. 별들은 나무의 불빛처럼 파란색과 분홍색으로 빛납니다. 찬드라라는 우주 망원경이 이 별들의 엑스선을 찾아냈고, 나사는 이를 눈으로 볼 수 있는 색으로 바꿨습니다. 이 무리는 지구에서 약 2,500광년 떨어져 있습니다.","words":[{"w":"telescope","r":"n. /ˈtelɪskəʊp/","m":"망원경"},{"w":"image","r":"n. /ˈɪmɪdʒ/","m":"이미지, 사진"},{"w":"X-ray","r":"n. /ˈeks reɪ/","m":"엑스선"},{"w":"shine","r":"v. /ʃaɪn/","m":"빛나다"},{"w":"away","r":"adv. /əˈweɪ/","m":"떨어져"}]},{"id":"b","audioKey":"enews_20261225_beginner_2","date":"2026-12-25","tag":"날씨","emoji":"🌡️","source":"BBC Weather","url":"https://www.bbc.co.uk/weather/articles/cknvvj7e4g8jo","sourceTitle":"Exceptionally mild Christmas puts century-old record at risk","sourceTime":"2026-12-24 22:22 KST","level":"초급","levelKey":"beginner","title":"Mild Weather Puts a 100-Year-Old UK Record at Risk","body":"The UK could see one of its warmest Christmas Days ever this year, with many places reaching 12 to 14 degrees, above the normal 7 to 10 degrees for December. Northern Ireland already had its warmest Christmas Eve on record, with 15 degrees. The highest Christmas Day temperature in the UK was 15.6 degrees in 1920. Forecasters say Christmas night could also be a record-breaker.","koTitle":"포근한 날씨에 100년 된 영국 기록 위협","koBody":"올해 영국은 역대 가장 따뜻한 크리스마스 중 하나를 맞을 수 있습니다. 많은 지역이 12~14도로 12월 평년 기온인 7~10도를 웃돕니다. 북아일랜드는 이미 15도로 크리스마스 이브 최고 기록을 세웠습니다. 영국의 크리스마스 최고 기온 기록은 1920년의 15.6도입니다. 기상 당국은 크리스마스 밤도 기록을 깰 수 있다고 봅니다.","words":[{"w":"mild","r":"adj. /maɪld/","m":"온화한, 포근한"},{"w":"normal","r":"adj. /ˈnɔːml/","m":"평년의, 보통의"},{"w":"forecaster","r":"n. /ˈfɔːkɑːstə(r)/","m":"예보관"},{"w":"record-breaker","r":"n. /ˈrekɔːd breɪkə(r)/","m":"기록을 깨는 사람·것"}]}],"intermediate":[{"id":"a","audioKey":"enews_20261225_intermediate_1","date":"2026-12-25","tag":"과학","emoji":"🔭","source":"BBC News","url":"https://www.bbc.co.uk/news/articles/cr200g58l81yo","sourceTitle":"Nasa shares image of 'Christmas Tree' star cluster on holiday eve","sourceTime":"2026-12-24 23:22 KST","level":"중급","levelKey":"intermediate","title":"Nasa Marks Christmas with an Image of the 'Christmas Tree' Star Cluster","body":"Nasa has released an image of a young star cluster that looks like a glowing Christmas tree about 2,500 light-years from Earth. The formation of gas, dust and stars sits in a region called NGC 2264 in the constellation Monoceros. Much of its light is invisible to the human eye, so the agency used X-ray data from its Chandra Observatory and a 'false colour' method to reveal the tree shape. Some of the stars, which are only one to five million years old, brighten and dim over time.","koTitle":"나사, '크리스마스트리' 성단 사진으로 성탄 맞이","koBody":"나사가 지구에서 약 2,500광년 떨어진 곳에서 빛나는 크리스마스트리처럼 보이는 어린 성단의 사진을 공개했습니다. 가스와 먼지, 별들로 이뤄진 이 집단은 외뿔소자리의 NGC 2264 지역에 있습니다. 이 빛의 상당 부분은 사람 눈에 보이지 않아, 나사는 찬드라 우주망원경의 엑스선 자료와 '가색(假色)' 기법으로 나무 모양을 드러냈습니다. 나이가 100만~500만 살에 불과한 일부 별들은 시간에 따라 밝아졌다 어두워지기를 반복합니다.","words":[{"w":"cluster","r":"n. /ˈklʌstə(r)/","m":"성단, 무리"},{"w":"release","r":"v. /rɪˈliːs/","m":"공개하다, 발표하다"},{"w":"constellation","r":"n. /ˌkɒnstəˈleɪʃn/","m":"별자리"},{"w":"reveal","r":"v. /rɪˈviːl/","m":"드러내다"},{"w":"dim","r":"v. /dɪm/","m":"어두워지다"}]},{"id":"b","audioKey":"enews_20261225_intermediate_2","date":"2026-12-25","tag":"날씨","emoji":"🌡️","source":"BBC Weather","url":"https://www.bbc.co.uk/weather/articles/cknvvj7e4g8jo","sourceTitle":"Exceptionally mild Christmas puts century-old record at risk","sourceTime":"2026-12-24 22:22 KST","level":"중급","levelKey":"intermediate","title":"UK Could Break Its Warmest Christmas Day Record","body":"Forecasters expect an unusually mild Christmas across the UK, with temperatures widely reaching 12 to 14 degrees, well above the December average of 7 to 10 degrees. Northern Ireland has already set a new record, with 15 degrees at Murlough on Christmas Eve, and the UK's warmest Christmas Day mark of 15.6 degrees, recorded in Devon in 1920, could fall this year. Most of Christmas Day will be cloudy and breezy, with some rain in Northern Ireland and Scotland. The RNLI has advised people to be careful if they plan to swim on Christmas Day because of strong winds, large waves and high tides.","koTitle":"영국, 크리스마스 최고 기온 기록 깰 수도","koBody":"기상 당국은 영국 전역이 12~14도로 12월 평년 기온 7~10도를 크게 웃도는, 이례적으로 포근한 크리스마스가 될 것으로 보고 있습니다. 북아일랜드는 이미 크리스마스 이브에 멀라프에서 15도를 기록해 새 기록을 세웠고, 1920년 데번에서 기록한 크리스마스 최고 기온 15.6도도 올해 깨질 수 있습니다. 크리스마스 당일은 대체로 흐리고 바람이 부는 가운데 북아일랜드와 스코틀랜드에는 비가 오겠습니다. 영국왕립해양구조협회(RNLI)는 강풍과 높은 파도, 만조 때문에 크리스마스에 수영을 계획한 사람들에게 조심하라고 당부했습니다.","words":[{"w":"unusually","r":"adv. /ʌnˈjuːʒuəli/","m":"이례적으로, 유난히"},{"w":"average","r":"n. /ˈævərɪdʒ/","m":"평균"},{"w":"mark","r":"n. /mɑːk/","m":"기록, 수치"},{"w":"tide","r":"n. /taɪd/","m":"조수, 만조"},{"w":"advise","r":"v. /ədˈvaɪz/","m":"조언하다, 당부하다"}]}],"advanced":[{"id":"a","audioKey":"enews_20261225_advanced_1","date":"2026-12-25","tag":"과학","emoji":"🔭","source":"BBC News","url":"https://www.bbc.co.uk/news/articles/cr200g58l81yo","sourceTitle":"Nasa shares image of 'Christmas Tree' star cluster on holiday eve","sourceTime":"2026-12-24 23:22 KST","level":"고급","levelKey":"advanced","title":"Nasa's Chandra Observatory Reveals a Festive Star Cluster for Christmas","body":"Nasa has marked the holidays with a newly processed view of NGC 2264, a young star cluster some 2,500 light-years away whose gas and dust trace a shape that resembles a Christmas tree. Much of its light lies outside the visible range, so the agency combined data from the orbiting Chandra X-ray Observatory with a false-colour method that maps those wavelengths into colours the eye can see. The bright, ornament-like points in the image are stars aged between one and five million years, and some change brightness in patterns that offer clues to their structure. Researchers note that this twinkling is too faint and slow to make useful holiday lights. Nasa, which publishes a new image each day, said its Christmas Day picture would feature a 'snow angel'.","koTitle":"나사의 찬드라 우주망원경, 성탄 맞아 축제 같은 성단 사진 공개","koBody":"나사가 성탄 시즌을 맞아 지구에서 약 2,500광년 떨어진 어린 성단 NGC 2264를 새로 처리한 사진을 내놓았습니다. 가스와 먼지가 크리스마스트리를 닮은 윤곽을 그리는 이 성단은 빛의 상당 부분이 가시광선 바깥에 있어, 나사는 궤도를 도는 찬드라 엑스선 천문대의 자료와 보이지 않는 파장을 눈에 보이는 색으로 바꾸는 가색 기법을 함께 사용했습니다. 사진 속 장식처럼 밝은 점들은 나이가 100만~500만 살인 별들이며, 일부는 밝기가 변하는 패턴으로 별의 구조에 대한 단서를 줍니다. 연구자들은 이 반짝임이 너무 희미하고 느려서 실제 축제 조명으로 쓰기에는 적합하지 않다고 설명합니다. 매일 새 사진을 발표하는 나사는 성탄절 사진으로 '눈 천사'를 공개하겠다고 밝혔습니다.","words":[{"w":"resemble","r":"v. /rɪˈzembl/","m":"닮다"},{"w":"orbit","r":"v. /ˈɔːbɪt/","m":"궤도를 돌다"},{"w":"wavelength","r":"n. /ˈweɪvleŋθ/","m":"파장"},{"w":"faint","r":"adj. /feɪnt/","m":"희미한"},{"w":"clue","r":"n. /kluː/","m":"단서, 힌트"}]},{"id":"b","audioKey":"enews_20261225_advanced_2","date":"2026-12-25","tag":"날씨","emoji":"🌡️","source":"BBC Weather","url":"https://www.bbc.co.uk/weather/articles/cknvvj7e4g8jo","sourceTitle":"Exceptionally mild Christmas puts century-old record at risk","sourceTime":"2026-12-24 22:22 KST","level":"고급","levelKey":"advanced","title":"Warm Christmas Could Break a Century-Old UK Record","body":"Britain is heading into an exceptionally mild Christmas, with daytime readings expected to reach 12 to 14C, several degrees above the December average of 7 to 10C. Northern Ireland has already recorded its warmest Christmas Eve, hitting 15C at Murlough and surpassing the 14.4C mark set at Strabane in 2024, while the UK-wide Christmas Day record of 15.6C, set in Killerton, Devon in 1920, is now under threat. Forecasters also say the mild air could rewrite the record for the warmest Christmas night, currently 12.4C from 2023. The unusual conditions close out a year marked by a damaging winter storm, record heat, drought and wildfires across the country. With strong winds and spring tides linked to the Christmas Eve supermoon expected, the RNLI has urged anyone taking part in a Christmas Day swim to take extra care.","koTitle":"포근한 크리스마스, 100년 된 영국 기온 기록 위협","koBody":"영국이 낮 기온이 12~14도까지 오르며 12월 평년인 7~10도보다 몇 도나 높은 이례적으로 포근한 크리스마스를 맞고 있습니다. 북아일랜드는 이미 멀라프에서 15도를 기록해 2024년 스트러베인에서 세운 14.4도를 넘어서며 가장 따뜻한 크리스마스 이브를 기록했고, 1920년 데번 킬러턴에서 나온 영국 크리스마스 최고 기온 15.6도 역시 위협받고 있습니다. 기상 당국은 포근한 공기가 2023년의 12.4도인 크리스마스 밤 최고 기온 기록마저 갈아치울 수 있다고 내다봅니다. 이런 이례적인 날씨는 파괴적인 겨울 폭풍과 기록적 폭염, 가뭄, 산불로 얼룩진 한 해를 마무리하는 모습입니다. 크리스마스 이브 슈퍼문과 관련된 만조와 강풍이 예상되는 가운데, RNLI는 크리스마스 당일 수영에 참가하는 사람들에게 각별히 조심하라고 촉구했습니다.","words":[{"w":"exceptionally","r":"adv. /ɪkˈsepʃənəli/","m":"이례적으로, 매우"},{"w":"surpass","r":"v. /səˈpɑːs/","m":"넘어서다"},{"w":"under threat","r":"phr. /ˌʌndə ˈθret/","m":"위협받는"},{"w":"spring tide","r":"n. /ˌsprɪŋ ˈtaɪd/","m":"대조(大潮), 사리"},{"w":"urge","r":"v. /ɜːdʒ/","m":"촉구하다"}]}]}}};
   var NEWS_ALL_MODE = true;
   var FURI_KEY = 'fluentia_jp_news_furigana';
-  var SCRIPT_KEY_JP = 'fluentia_jp_news_script_hidden';
-  var SCRIPT_KEY_EN = 'fluentia_en_news_script_hidden';
   var RATE_KEY_NEWS = 'fluentia_audio_rate';
   var EN_LEVEL_LABEL = { starter: '왕초보', intro: '입문', beginner: '초급', intermediate: '중급', advanced: '고급' };
   var JP_LEVEL_LABEL = { N5: 'N5', N4: 'N4', N3: 'N3', N2: 'N2', N1: 'N1' };
@@ -20735,12 +20726,10 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     en: (EN_NEWS && EN_NEWS.dates && EN_NEWS.dates[0]) || ''
   };
   var newsKoOpen = {};
+  var newsScriptOpen = {};
   var newsFuriOn = true;
-  var newsScriptHidden = { jp: false, en: false };
   var newsLangRendered = '';
   try { newsFuriOn = localStorage.getItem(FURI_KEY) !== '0'; } catch (e) {}
-  try { newsScriptHidden.jp = localStorage.getItem(SCRIPT_KEY_JP) === '1'; } catch (e) {}
-  try { newsScriptHidden.en = localStorage.getItem(SCRIPT_KEY_EN) === '1'; } catch (e) {}
 
   function newsTabEl() { return document.getElementById('tab-news'); }
   function newsHas(lang) { return lang === 'en' ? !!EN_NEWS : !!JP_NEWS; }
@@ -20783,8 +20772,9 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     return (r === 0.8 || r === 1.2) ? r : 1;
   }
   function markNewsRate() {
+    /* 카드별 배속 버튼 + 설정창 배속 버튼 모두 같은 fluentia_audio_rate 값으로 동기화 */
     var r = newsRate();
-    var btns = document.querySelectorAll('.news-rate-btn[data-audio-rate]');
+    var btns = document.querySelectorAll('[data-audio-rate]');
     for (var i = 0; i < btns.length; i++) {
       var on = parseFloat(btns[i].getAttribute('data-audio-rate')) === r;
       btns[i].classList.toggle('active', on);
@@ -20802,34 +20792,12 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
       btn.classList.toggle('active', newsFuriOn);
     }
   }
-  function applyScriptHidden() {
-    var el = newsTabEl();
-    if (!el) return;
-    var hidden = !!newsScriptHidden[newsLang()];
-    el.classList.toggle('hide-script', hidden);
-    var btn = document.getElementById('newsScriptBtn');
-    if (btn) {
-      btn.textContent = hidden ? '📜 스크립트 보기' : '📜 스크립트 숨기기';
-      btn.setAttribute('aria-pressed', hidden ? 'true' : 'false');
-      btn.classList.toggle('active', hidden);
-    }
-  }
   function updateNewsTabVisibility() {
     var btn = document.getElementById('tabNewsBtn');
     var bar = document.querySelector('.tabs');
     var avail = newsAvailable();
     if (btn) btn.classList.toggle('hidden', !avail);
     if (bar) bar.classList.toggle('tabs-6', avail);
-  }
-  function updateKoAllBtn() {
-    var btn = document.getElementById('newsKoAllBtn');
-    if (!btn) return;
-    var items = newsItems();
-    var allOpen = items.length > 0;
-    for (var i = 0; i < items.length; i++) { if (!newsKoOpen[items[i].audioKey]) { allOpen = false; break; } }
-    btn.textContent = allOpen ? '🇰🇷 해석 모두 숨기기' : '🇰🇷 해석 모두 보기';
-    btn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
-    btn.classList.toggle('active', allOpen);
   }
   function renderNews() {
     var list = document.getElementById('newsList');
@@ -20878,9 +20846,10 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       var open = !!newsKoOpen[it.audioKey];
+      var scriptOpen = !!newsScriptOpen[it.audioKey];
       var titleHtml = lang === 'en' ? escHtml(it.title) : (it.titleHtml || escHtml(it.title));
       var bodyHtml = lang === 'en' ? escHtml(it.body) : (it.bodyHtml || escHtml(it.body));
-      html += '<article class="card news-card" data-news-idx="' + i + '">';
+      html += '<article class="card news-card' + (scriptOpen ? '' : ' script-closed') + '" data-news-idx="' + i + '" data-news-key="' + escHtml(it.audioKey) + '">';
       html += '<div class="news-meta">'
         + '<span class="tag news-tag"><span aria-hidden="true">' + escHtml(it.emoji) + '</span> ' + escHtml(it.tag) + '</span>'
         + '<span class="news-lvl">' + escHtml(it.level) + '</span>'
@@ -20888,11 +20857,18 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
         + '</div>';
       html += '<h3 class="news-title">' + titleHtml + '</h3>';
       html += '<p class="news-body">' + bodyHtml + '</p>';
-      html += '<p class="news-script-hint">🎧 스크립트가 숨겨져 있어요 · 위 "스크립트 보기"로 확인</p>';
+      html += '<p class="news-script-hint">🎧 스크립트가 숨겨져 있어요 · 아래 "📜 스크립트 보기" 버튼으로 확인</p>';
       html += '<div class="news-actions">'
         + '<button type="button" class="btn primary news-audio-btn" data-news-audio="' + escHtml(it.audioKey) + '">🔊 뉴스 듣기</button>'
         + '<button type="button" class="btn news-restart-btn" data-news-restart="' + escHtml(it.audioKey) + '" aria-label="처음부터 재생">⏮ 처음부터</button>'
+        + '<button type="button" class="btn news-script-btn" data-news-script="' + escHtml(it.audioKey) + '" aria-expanded="' + (scriptOpen ? 'true' : 'false') + '">' + (scriptOpen ? '📜 스크립트 숨기기' : '📜 스크립트 보기') + '</button>'
         + '<button type="button" class="btn news-ko-btn" data-news-ko="' + i + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? '🇰🇷 해석 숨기기' : '🇰🇷 해석 보기') + '</button>'
+        + '</div>';
+      html += '<div class="news-rate news-card-rate" role="group" aria-label="이 뉴스 듣기 속도">'
+        + '<span class="news-rate-label">속도</span>'
+        + '<button type="button" class="news-rate-btn" data-audio-rate="0.8" aria-pressed="false">0.8x</button>'
+        + '<button type="button" class="news-rate-btn" data-audio-rate="1" aria-pressed="false">1.0x</button>'
+        + '<button type="button" class="news-rate-btn" data-audio-rate="1.2" aria-pressed="false">1.2x</button>'
         + '</div>';
       html += '<div class="news-ko' + (open ? '' : ' hidden') + '" id="newsKo' + i + '">'
         + '<div class="news-ko-title">' + escHtml(it.koTitle) + '</div>'
@@ -20908,8 +20884,6 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
       html += '</article>';
     }
     list.innerHTML = html;
-    applyScriptHidden();
-    updateKoAllBtn();
     markNewsRate();
   }
   function findNewsItem(key) {
@@ -20928,21 +20902,6 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     }
     var items = newsItems();
     if (items[idx]) newsKoOpen[items[idx].audioKey] = show;
-    updateKoAllBtn();
-  }
-  function setAllKo(open) {
-    var items = newsItems();
-    for (var i = 0; i < items.length; i++) {
-      newsKoOpen[items[i].audioKey] = open;
-      var panel = document.getElementById('newsKo' + i);
-      if (panel) panel.classList.toggle('hidden', !open);
-      var btn = document.querySelector('[data-news-ko="' + i + '"]');
-      if (btn) {
-        btn.textContent = open ? '🇰🇷 해석 숨기기' : '🇰🇷 해석 보기';
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-    }
-    updateKoAllBtn();
   }
 
   try { if (typeof FLUENTIA_RESUME_TABS !== 'undefined' && FLUENTIA_RESUME_TABS.indexOf('news') < 0) FLUENTIA_RESUME_TABS.push('news'); } catch (e) {}
@@ -20974,20 +20933,6 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     try { localStorage.setItem(FURI_KEY, newsFuriOn ? '1' : '0'); } catch (e) {}
     applyFurigana();
   });
-  var scriptBtn = document.getElementById('newsScriptBtn');
-  if (scriptBtn) scriptBtn.addEventListener('click', function () {
-    var lang = newsLang();
-    newsScriptHidden[lang] = !newsScriptHidden[lang];
-    try { localStorage.setItem(lang === 'en' ? SCRIPT_KEY_EN : SCRIPT_KEY_JP, newsScriptHidden[lang] ? '1' : '0'); } catch (e) {}
-    applyScriptHidden();
-  });
-  var koAllBtn = document.getElementById('newsKoAllBtn');
-  if (koAllBtn) koAllBtn.addEventListener('click', function () {
-    var items = newsItems();
-    var allOpen = items.length > 0;
-    for (var i = 0; i < items.length; i++) { if (!newsKoOpen[items[i].audioKey]) { allOpen = false; break; } }
-    setAllKo(!allOpen);
-  });
   var dateSel = document.getElementById('newsDateSelect');
   if (dateSel) dateSel.addEventListener('change', function () {
     try { stopAudio(); } catch (e) {}
@@ -20997,6 +20942,29 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
   var newsListEl = document.getElementById('newsList');
   if (newsListEl) newsListEl.addEventListener('click', function (ev) {
     var target = ev.target;
+    /* 카드별 배속 버튼: fluentia_audio_rate 에 저장 + 재생 중이면 즉시 반영 + 모든 카드·설정 버튼 active 동기화 */
+    var rateBtn = target && target.closest ? target.closest('.news-rate-btn[data-audio-rate]') : null;
+    if (rateBtn) {
+      try { localStorage.setItem(RATE_KEY_NEWS, rateBtn.getAttribute('data-audio-rate')); } catch (e) {}
+      var rr = newsRate();
+      try { if (typeof curAudio !== 'undefined' && curAudio) curAudio.playbackRate = rr; } catch (e) {}
+      try { if (typeof laAudio !== 'undefined' && laAudio) laAudio.playbackRate = rr; } catch (e) {}
+      markNewsRate();
+      return;
+    }
+    /* 카드별 스크립트 보기/숨기기 (기본 숨김) */
+    var scriptBtn = target && target.closest ? target.closest('[data-news-script]') : null;
+    if (scriptBtn) {
+      var skey = scriptBtn.getAttribute('data-news-script');
+      var card = scriptBtn.closest('.news-card');
+      if (card) {
+        var closed = card.classList.toggle('script-closed');
+        newsScriptOpen[skey] = !closed;
+        scriptBtn.textContent = closed ? '📜 스크립트 보기' : '📜 스크립트 숨기기';
+        scriptBtn.setAttribute('aria-expanded', closed ? 'false' : 'true');
+      }
+      return;
+    }
     var restartBtn = target && target.closest ? target.closest('[data-news-restart]') : null;
     if (restartBtn) {
       /* v37: ⏮ 처음부터 — 같은 카드가 재생·일시정지 중이면 클립 시작 지점으로 되돌려 즉시 재생, 아니면 그 카드 처음부터 */
@@ -21054,7 +21022,6 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
 
   updateNewsTabVisibility();
   applyFurigana();
-  applyScriptHidden();
   markNewsRate();
 })();
 

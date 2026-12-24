@@ -29,8 +29,9 @@ NEWS_CSS = """  /* 📰 뉴스 탭 (Fluentia JP v36) — 6탭 한 줄 + 뉴스 �
   .news-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
   .news-tools .filter-btn { flex: 0 0 auto; min-height: 38px; padding: 6px 11px; font-size: 12.5px; }
   .news-rate { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+  .news-card-rate { margin: 0 0 10px; margin-left: 0; }
   .news-rate-label { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; margin-right: 2px; }
-  .news-rate-btn { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-muted); border-radius: 999px; padding: 6px 9px; min-height: 36px; font-size: 12px; font-weight: 800; font-family: inherit; cursor: pointer; line-height: 1; }
+  .news-rate-btn { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-muted); border-radius: 999px; padding: 6px 11px; min-height: 36px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; line-height: 1; }
   .news-rate-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); }
   .news-date-select { margin-top: 8px; width: 100%; min-height: 40px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 10px; font-family: inherit; font-size: 13.5px; font-weight: 700; background: var(--surface); color: var(--ink); }
   .news-card { padding: 16px; }
@@ -42,9 +43,9 @@ NEWS_CSS = """  /* 📰 뉴스 탭 (Fluentia JP v36) — 6탭 한 줄 + 뉴스 �
   .news-body { font-size: 15.5px; line-height: 2.05; letter-spacing: 0.01em; margin: 0 0 10px; }
   .news-body ruby, .news-title ruby { ruby-position: over; }
   #tab-news.hide-furi rt { display: none; }
-  #tab-news.hide-script .news-body { display: none; }
+  .news-card.script-closed .news-body { display: none; }
   .news-script-hint { display: none; margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; background: var(--surface-sub); border: 1px dashed var(--line); font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--ink-muted); }
-  #tab-news.hide-script .news-script-hint { display: block; }
+  .news-card.script-closed .news-script-hint { display: block; }
   .news-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .news-actions .btn { flex: 1 1 140px; min-height: 44px; padding: 9px 12px; font-size: 14px; font-weight: 800; border-radius: 12px; }
   .news-actions .btn.news-restart-btn { flex: 0 0 auto; min-width: 92px; padding: 8px 10px; font-size: 13px; font-weight: 800; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
@@ -72,14 +73,6 @@ NEWS_SECTION_HTML = """  <!-- TAB 6: 📰 NEWS (NHK 실제 뉴스 레벨별 재�
       </div>
       <div class="news-tools">
         <button type="button" class="filter-btn news-tool-btn active" id="newsFuriBtn" aria-pressed="true">🈶 후리가나 숨기기</button>
-        <button type="button" class="filter-btn news-tool-btn" id="newsScriptBtn" aria-pressed="false">📜 스크립트 숨기기</button>
-        <button type="button" class="filter-btn news-tool-btn" id="newsKoAllBtn" aria-pressed="false">🇰🇷 해석 모두 보기</button>
-        <div class="news-rate" role="group" aria-label="뉴스 듣기 속도">
-          <span class="news-rate-label">속도</span>
-          <button type="button" class="news-rate-btn" data-audio-rate="0.8" aria-pressed="false">0.8x</button>
-          <button type="button" class="news-rate-btn" data-audio-rate="1" aria-pressed="false">1.0x</button>
-          <button type="button" class="news-rate-btn" data-audio-rate="1.2" aria-pressed="false">1.2x</button>
-        </div>
       </div>
       <select id="newsDateSelect" class="news-date-select hidden" aria-label="뉴스 날짜 선택"></select>
     </div>
@@ -95,14 +88,12 @@ NEWS_JS = r"""
   var JP_NEWS = __JP_NEWS_DATA__;
   var NEWS_ALL_MODE = __NEWS_ALL_MODE__;
   var FURI_KEY = 'fluentia_jp_news_furigana';
-  var SCRIPT_KEY = 'fluentia_jp_news_script_hidden';
   var RATE_KEY_NEWS = 'fluentia_audio_rate';
   var newsDate = (JP_NEWS.dates && JP_NEWS.dates[0]) || '';
   var newsKoOpen = {};
+  var newsScriptOpen = {};
   var newsFuriOn = true;
-  var newsScriptHidden = false;
   try { newsFuriOn = localStorage.getItem(FURI_KEY) !== '0'; } catch (e) {}
-  try { newsScriptHidden = localStorage.getItem(SCRIPT_KEY) === '1'; } catch (e) {}
 
   function newsTabEl() { return document.getElementById('tab-news'); }
   function newsAvailable() {
@@ -129,8 +120,9 @@ NEWS_JS = r"""
     return (r === 0.8 || r === 1.2) ? r : 1;
   }
   function markNewsRate() {
+    /* 카드별 배속 버튼 + 설정창 배속 버튼 모두 같은 fluentia_audio_rate 값으로 동기화 */
     var r = newsRate();
-    var btns = document.querySelectorAll('.news-rate-btn[data-audio-rate]');
+    var btns = document.querySelectorAll('[data-audio-rate]');
     for (var i = 0; i < btns.length; i++) {
       var on = parseFloat(btns[i].getAttribute('data-audio-rate')) === r;
       btns[i].classList.toggle('active', on);
@@ -148,33 +140,12 @@ NEWS_JS = r"""
       btn.classList.toggle('active', newsFuriOn);
     }
   }
-  function applyScriptHidden() {
-    var el = newsTabEl();
-    if (!el) return;
-    el.classList.toggle('hide-script', newsScriptHidden);
-    var btn = document.getElementById('newsScriptBtn');
-    if (btn) {
-      btn.textContent = newsScriptHidden ? '📜 스크립트 보기' : '📜 스크립트 숨기기';
-      btn.setAttribute('aria-pressed', newsScriptHidden ? 'true' : 'false');
-      btn.classList.toggle('active', newsScriptHidden);
-    }
-  }
   function updateNewsTabVisibility() {
     var btn = document.getElementById('tabNewsBtn');
     var bar = document.querySelector('.tabs');
     var avail = newsAvailable();
     if (btn) btn.classList.toggle('hidden', !avail);
     if (bar) bar.classList.toggle('tabs-6', NEWS_ALL_MODE ? avail : true);
-  }
-  function updateKoAllBtn() {
-    var btn = document.getElementById('newsKoAllBtn');
-    if (!btn) return;
-    var items = newsItems();
-    var allOpen = items.length > 0;
-    for (var i = 0; i < items.length; i++) { if (!newsKoOpen[items[i].audioKey]) { allOpen = false; break; } }
-    btn.textContent = allOpen ? '🇰🇷 해석 모두 숨기기' : '🇰🇷 해석 모두 보기';
-    btn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
-    btn.classList.toggle('active', allOpen);
   }
   function renderNews() {
     var list = document.getElementById('newsList');
@@ -204,7 +175,8 @@ NEWS_JS = r"""
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       var open = !!newsKoOpen[it.audioKey];
-      html += '<article class="card news-card" data-news-idx="' + i + '">';
+      var scriptOpen = !!newsScriptOpen[it.audioKey];
+      html += '<article class="card news-card' + (scriptOpen ? '' : ' script-closed') + '" data-news-idx="' + i + '">';
       html += '<div class="news-meta">'
         + '<span class="tag news-tag"><span aria-hidden="true">' + escHtml(it.emoji) + '</span> ' + escHtml(it.tag) + '</span>'
         + '<span class="news-lvl">' + escHtml(it.level) + '</span>'
@@ -212,11 +184,18 @@ NEWS_JS = r"""
         + '</div>';
       html += '<h3 class="news-title">' + it.titleHtml + '</h3>';
       html += '<p class="news-body">' + it.bodyHtml + '</p>';
-      html += '<p class="news-script-hint">🎧 스크립트가 숨겨져 있어요 · 위 \'스크립트 보기\'로 확인</p>';
+      html += '<p class="news-script-hint">🎧 스크립트가 숨겨져 있어요 · 아래 "📜 스크립트 보기" 버튼으로 확인</p>';
       html += '<div class="news-actions">'
         + '<button type="button" class="btn primary news-audio-btn" data-news-audio="' + escHtml(it.audioKey) + '">🔊 뉴스 듣기</button>'
         + '<button type="button" class="btn news-restart-btn" data-news-restart="' + escHtml(it.audioKey) + '" aria-label="처음부터 재생">⏮ 처음부터</button>'
+        + '<button type="button" class="btn news-script-btn" data-news-script="' + escHtml(it.audioKey) + '" aria-expanded="' + (scriptOpen ? 'true' : 'false') + '">' + (scriptOpen ? '📜 스크립트 숨기기' : '📜 스크립트 보기') + '</button>'
         + '<button type="button" class="btn news-ko-btn" data-news-ko="' + i + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? '🇰🇷 해석 숨기기' : '🇰🇷 해석 보기') + '</button>'
+        + '</div>';
+      html += '<div class="news-rate news-card-rate" role="group" aria-label="이 뉴스 듣기 속도">'
+        + '<span class="news-rate-label">속도</span>'
+        + '<button type="button" class="news-rate-btn" data-audio-rate="0.8" aria-pressed="false">0.8x</button>'
+        + '<button type="button" class="news-rate-btn" data-audio-rate="1" aria-pressed="false">1.0x</button>'
+        + '<button type="button" class="news-rate-btn" data-audio-rate="1.2" aria-pressed="false">1.2x</button>'
         + '</div>';
       html += '<div class="news-ko' + (open ? '' : ' hidden') + '" id="newsKo' + i + '">'
         + '<div class="news-ko-title">' + escHtml(it.koTitle) + '</div>'
@@ -233,8 +212,6 @@ NEWS_JS = r"""
     }
     list.innerHTML = html;
     applyFurigana();
-    applyScriptHidden();
-    updateKoAllBtn();
     markNewsRate();
   }
   function findNewsItem(key) {
@@ -253,21 +230,6 @@ NEWS_JS = r"""
     }
     var items = newsItems();
     if (items[idx]) newsKoOpen[items[idx].audioKey] = show;
-    updateKoAllBtn();
-  }
-  function setAllKo(open) {
-    var items = newsItems();
-    for (var i = 0; i < items.length; i++) {
-      newsKoOpen[items[i].audioKey] = open;
-      var panel = document.getElementById('newsKo' + i);
-      if (panel) panel.classList.toggle('hidden', !open);
-      var btn = document.querySelector('[data-news-ko="' + i + '"]');
-      if (btn) {
-        btn.textContent = open ? '🇰🇷 해석 숨기기' : '🇰🇷 해석 보기';
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-    }
-    updateKoAllBtn();
   }
 
   try { if (typeof FLUENTIA_RESUME_TABS !== 'undefined' && FLUENTIA_RESUME_TABS.indexOf('news') < 0) FLUENTIA_RESUME_TABS.push('news'); } catch (e) {}
@@ -299,19 +261,6 @@ NEWS_JS = r"""
     try { localStorage.setItem(FURI_KEY, newsFuriOn ? '1' : '0'); } catch (e) {}
     applyFurigana();
   });
-  var scriptBtn = document.getElementById('newsScriptBtn');
-  if (scriptBtn) scriptBtn.addEventListener('click', function () {
-    newsScriptHidden = !newsScriptHidden;
-    try { localStorage.setItem(SCRIPT_KEY, newsScriptHidden ? '1' : '0'); } catch (e) {}
-    applyScriptHidden();
-  });
-  var koAllBtn = document.getElementById('newsKoAllBtn');
-  if (koAllBtn) koAllBtn.addEventListener('click', function () {
-    var items = newsItems();
-    var allOpen = items.length > 0;
-    for (var i = 0; i < items.length; i++) { if (!newsKoOpen[items[i].audioKey]) { allOpen = false; break; } }
-    setAllKo(!allOpen);
-  });
   var dateSel = document.getElementById('newsDateSelect');
   if (dateSel) dateSel.addEventListener('change', function () {
     try { stopAudio(); } catch (e) {}
@@ -321,6 +270,29 @@ NEWS_JS = r"""
   var newsListEl = document.getElementById('newsList');
   if (newsListEl) newsListEl.addEventListener('click', function (ev) {
     var target = ev.target;
+    /* 카드별 배속 버튼: fluentia_audio_rate 에 저장 + 재생 중이면 즉시 반영 + 모든 카드·설정 버튼 active 동기화 */
+    var rateBtn = target && target.closest ? target.closest('.news-rate-btn[data-audio-rate]') : null;
+    if (rateBtn) {
+      try { localStorage.setItem(RATE_KEY_NEWS, rateBtn.getAttribute('data-audio-rate')); } catch (e) {}
+      var rr = newsRate();
+      try { if (typeof curAudio !== 'undefined' && curAudio) curAudio.playbackRate = rr; } catch (e) {}
+      try { if (typeof laAudio !== 'undefined' && laAudio) laAudio.playbackRate = rr; } catch (e) {}
+      markNewsRate();
+      return;
+    }
+    /* 카드별 스크립트 보기/숨기기 (기본 숨김) */
+    var scriptBtn = target && target.closest ? target.closest('[data-news-script]') : null;
+    if (scriptBtn) {
+      var skey = scriptBtn.getAttribute('data-news-script');
+      var card = scriptBtn.closest('.news-card');
+      if (card) {
+        var closed = card.classList.toggle('script-closed');
+        newsScriptOpen[skey] = !closed;
+        scriptBtn.textContent = closed ? '📜 스크립트 보기' : '📜 스크립트 숨기기';
+        scriptBtn.setAttribute('aria-expanded', closed ? 'false' : 'true');
+      }
+      return;
+    }
     var restartBtn = target && target.closest ? target.closest('[data-news-restart]') : null;
     if (restartBtn) {
       /* v37: ⏮ 처음부터 — 같은 카드가 재생·일시정지 중이면 클립 시작 지점으로 되돌려 즉시 재생, 아니면 그 카드 처음부터 */
@@ -376,7 +348,6 @@ NEWS_JS = r"""
 
   updateNewsTabVisibility();
   applyFurigana();
-  applyScriptHidden();
   markNewsRate();
 })();
 """
