@@ -2908,6 +2908,28 @@ function quizExplainHtml(q, chosen) {
   }
   return lines.join('');
 }
+/* 도감 데이터가 비동기로 도착한 뒤, 이미 그려 둔 해설 카드의 오답 비교 줄이 비어 있으면 한 번 다시 그린다. */
+(function () {
+  var tries = 0;
+  function qe33AfterBankLoad() {
+    tries++;
+    try {
+      var hasAnswered = document.querySelector && document.querySelector('#quizList .quiz-exp, #bankQuizCards .quiz-exp, #reviewQuizList .quiz-exp');
+      if (hasAnswered && typeof renderQuiz === 'function') {
+        var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
+        var before = window.__qe33Sig;
+        qe33RefreshNotesCache(th);
+        if (before !== undefined && before !== window.__qe33Sig && !window.__qe33RerenderDone) {
+          window.__qe33RerenderDone = true;
+          renderQuiz();
+          return;
+        }
+      }
+    } catch (e) {}
+    if (tries < 30 && !window.__qe33RerenderDone) setTimeout(qe33AfterBankLoad, 400);
+  }
+  setTimeout(qe33AfterBankLoad, 400);
+})();
 
 
 /* fluentia-quiz-explain-data-v31: 설명이 없어 비교 줄이 생략되던 보기를 전수 보완한 데이터.
