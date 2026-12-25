@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'android-app/**'
+      - 'android-4apps/**'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
@@ -29,35 +29,42 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build debug APK
-        working-directory: android-app
-        run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Build APKs
+        working-directory: android-4apps
+        run: gradle assembleFluentiaDebug assembleEnglishDebug assembleJapaneseDebug assembleThaiDebug --no-daemon --stacktrace
 
-      - name: Prepare APK asset
+      - name: Prepare APK assets
         run: |
-          cp android-app/app/build/outputs/apk/debug/app-debug.apk lang-study.apk
-          ls -lh lang-study.apk
-          sha256sum lang-study.apk
+          set -e
+          cp android-4apps/app/build/outputs/apk/fluentia/debug/app-fluentia-debug.apk Fluentia.apk
+          cp android-4apps/app/build/outputs/apk/english/debug/app-english-debug.apk Fluentia-EN.apk
+          cp android-4apps/app/build/outputs/apk/japanese/debug/app-japanese-debug.apk Fluentia-JP.apk
+          cp android-4apps/app/build/outputs/apk/thai/debug/app-thai-debug.apk Fluentia-TH.apk
+          ls -lh Fluentia*.apk
+          sha256sum Fluentia*.apk
 
       - name: Upload to 'latest' release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          NOTES=$(cat <<'EOF'
-          영어·일본어 통합 공부 안드로이드 설치 파일입니다.
+          NOTES=$(cat <<'NOTES'
+          Fluentia 안드로이드 APK입니다. 앱은 GitHub Pages에 올라간 웹앱을 실시간으로 불러오는 껍데기 앱이라 **인터넷 연결이 필요**합니다. 새 Day와 기능은 재설치 없이 자동으로 반영됩니다. 서로 다른 앱 ID라서 한 폰에 동시에 설치할 수 있습니다.
 
-          - 앱은 GitHub Pages에 올라간 웹앱을 그대로 여는 껍데기 앱이라, 한 번 설치하면 매일 오전 6시 새 Day 업데이트가 재설치 없이 자동 반영됩니다.
-          - 웹앱 주소: https://byultaeng.github.io/Apuri/
-          - 안드로이드 설치: 아래 `lang-study.apk` 파일을 내려받아 설치 (설정에서 '출처를 알 수 없는 앱 설치' 허용 필요)
+          | 파일 | 앱 | 여는 곳 |
+          | --- | --- | --- |
+          | `Fluentia.apk` | Fluentia | https://byultaeng.github.io/Apuri/all/ |
+          | `Fluentia-EN.apk` | Fluentia EN | https://byultaeng.github.io/Apuri/en/ |
+          | `Fluentia-JP.apk` | Fluentia JP | https://byultaeng.github.io/Apuri/jp/ |
 
-          다운로드: https://github.com/byultaeng/Apuri/releases/latest/download/lang-study.apk
-          EOF
+          - 웹앱: https://byultaeng.github.io/Apuri/
+          - 안드로이드 설치: 아래 APK 파일을 내려받아 설치 (설정에서 '출처를 알 수 없는 앱 설치' 허용 필요)
+          NOTES
           )
           if ! gh release view latest -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create latest -R "$GITHUB_REPOSITORY" \
-              --title "영어·일본어 공부 최신 APK" \
+              --title "Fluentia 최신 APK" \
               --notes "$NOTES"
           fi
-          gh release upload latest lang-study.apk -R "$GITHUB_REPOSITORY" --clobber
-          gh release edit latest -R "$GITHUB_REPOSITORY" --title "영어·일본어 공부 최신 APK" --notes "$NOTES" --draft=false --prerelease=false
+          gh release upload latest Fluentia.apk Fluentia-EN.apk Fluentia-JP.apk Fluentia-TH.apk -R "$GITHUB_REPOSITORY" --clobber
+          gh release edit latest -R "$GITHUB_REPOSITORY" --title "Fluentia 최신 APK" --notes "$NOTES" --draft=false --prerelease=false
