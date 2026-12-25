@@ -1,10 +1,443 @@
 {
- "date": "2026-12-25",
- "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-25 실제 BBC News 2건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님).",
+ "date": "2026-12-26",
+ "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-26 실제 BBC News 2건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님).",
  "dates": [
+  "2026-12-26",
   "2026-12-25"
  ],
  "byDate": {
+  "2026-12-26": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261226_starter_1",
+     "date": "2026-12-26",
+     "tag": "날씨",
+     "emoji": "❄️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+     "sourceTitle": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+     "sourceTime": "2026-12-25 22:26 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Storms Hit the US on Christmas Day",
+     "body": "Winter storms brought strong winds, snow and rain to the US on Christmas Day. About 203,000 homes lost power, mostly on the East Coast. More than 1,800 flights were delayed.",
+     "koTitle": "성탄절, 미국을 강타한 겨울 폭풍",
+     "koBody": "성탄절인 오늘 겨울 폭풍이 강한 바람과 눈, 비를 몰고 미국을 강타했습니다. 주로 동부 해안에서 약 20만 3천 가구가 전기가 끊겼고, 1,800편 넘는 항공편이 지연됐습니다.",
+     "words": [
+      {
+       "w": "storm",
+       "r": "n. /stɔːm/",
+       "m": "폭풍"
+      },
+      {
+       "w": "outage",
+       "r": "n. /ˈaʊtɪdʒ/",
+       "m": "정전"
+      },
+      {
+       "w": "delay",
+       "r": "v. /dɪˈleɪ/",
+       "m": "지연시키다"
+      },
+      {
+       "w": "mostly",
+       "r": "adv. /ˈməʊstli/",
+       "m": "주로"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261226_starter_2",
+     "date": "2026-12-26",
+     "tag": "문화·음악",
+     "emoji": "🎄",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqy778zkn448o",
+     "sourceTitle": "Wham's Last Christmas makes history as the 75th Christmas number one",
+     "sourceTime": "2026-12-26 00:00 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Wham!'s 'Last Christmas' Makes UK Chart History",
+     "body": "Wham!'s song 'Last Christmas' is the UK's Christmas number one song this year. It is the first song to take the top spot three times. The song came out in 1984, and George Michael died ten years ago.",
+     "koTitle": "왬!의 'Last Christmas', 영국 차트 역사를 쓰다",
+     "koBody": "왬!의 노래 'Last Christmas'가 올해 영국 크리스마스 1위 곡이 됐습니다. 같은 곡으로 세 번이나 1위에 오른 첫 노래입니다. 이 노래는 1984년에 나왔고, 조지 마이클은 10년 전에 세상을 떠났습니다.",
+     "words": [
+      {
+       "w": "chart",
+       "r": "n. /tʃɑːt/",
+       "m": "차트, 순위표"
+      },
+      {
+       "w": "top spot",
+       "r": "n.",
+       "m": "1위"
+      },
+      {
+       "w": "come out",
+       "r": "phr. v.",
+       "m": "발매되다"
+      },
+      {
+       "w": "history",
+       "r": "n. /ˈhɪstri/",
+       "m": "역사"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261226_intro_1",
+     "date": "2026-12-26",
+     "tag": "날씨",
+     "emoji": "❄️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+     "sourceTitle": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+     "sourceTime": "2026-12-25 22:26 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Winter Storms Disrupt Christmas Travel Across the US",
+     "body": "Winter storms with strong winds, snow and rain hit the US on Christmas Day. About 203,000 customers lost power, mainly on the East Coast, and more than 1,800 flights were delayed. In Maine alone, more than 107,000 homes were without power.",
+     "koTitle": "미국 성탄절 여행길 흔든 겨울 폭풍",
+     "koBody": "성탄절에 강풍과 눈, 비를 동반한 겨울 폭풍이 미국을 덮쳤습니다. 주로 동부 해안에서 약 20만 3천 고객의 전기가 끊겼고 1,800편 넘는 항공편이 지연됐습니다. 메인주에서만 10만 7천 가구 넘게 전기가 끊긴 상태입니다.",
+     "words": [
+      {
+       "w": "disrupt",
+       "r": "v. /dɪsˈrʌpt/",
+       "m": "혼란시키다, 차질을 빚게 하다"
+      },
+      {
+       "w": "customer",
+       "r": "n. /ˈkʌstəmə(r)/",
+       "m": "고객, 이용자"
+      },
+      {
+       "w": "mainly",
+       "r": "adv. /ˈmeɪnli/",
+       "m": "주로"
+      },
+      {
+       "w": "without power",
+       "r": "phr.",
+       "m": "전기가 끊긴"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261226_intro_2",
+     "date": "2026-12-26",
+     "tag": "문화·음악",
+     "emoji": "🎄",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqy778zkn448o",
+     "sourceTitle": "Wham's Last Christmas makes history as the 75th Christmas number one",
+     "sourceTime": "2026-12-26 00:00 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Wham! Takes the UK Christmas Number One for a Third Time",
+     "body": "Wham!'s 'Last Christmas' is the UK's Christmas number one for 2026. It is the first song to reach the top spot three times with the same recording, after 2023 and 2024. The song was streamed 19.8 million times in the last seven days, on the 10th anniversary of George Michael's death.",
+     "koTitle": "왬!, 세 번째 영국 크리스마스 1위",
+     "koBody": "왬!의 'Last Christmas'가 2026년 영국 크리스마스 1위에 올랐습니다. 2023년과 2024년에 이어 같은 녹음으로 세 번 1위에 오른 첫 노래입니다. 조지 마이클이 세상을 떠난 지 10주기가 되는 해, 지난 7일 동안 1,980만 회 스트리밍됐습니다.",
+     "words": [
+      {
+       "w": "recording",
+       "r": "n. /rɪˈkɔːdɪŋ/",
+       "m": "녹음"
+      },
+      {
+       "w": "stream",
+       "r": "v. /striːm/",
+       "m": "스트리밍하다"
+      },
+      {
+       "w": "anniversary",
+       "r": "n. /ˌænɪˈvɜːsəri/",
+       "m": "기념일"
+      },
+      {
+       "w": "reach",
+       "r": "v. /riːtʃ/",
+       "m": "도달하다"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261226_beginner_1",
+     "date": "2026-12-26",
+     "tag": "날씨",
+     "emoji": "❄️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+     "sourceTitle": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+     "sourceTime": "2026-12-25 22:26 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Storms Cut Power and Delay Flights Across the US on Christmas Day",
+     "body": "Winter storms brought gusty winds, snow and rain to much of the US on Christmas Day, leaving about 203,000 customers without power, mostly on the East Coast. More than 1,800 flights were delayed and about 360 were cancelled, according to FlightAware. In Maine, more than 107,000 homes lost power, and snow was expected in cities including New York and Boston. A Delta plane with 190 passengers slid off a taxiway in Minneapolis, but no one was hurt.",
+     "koTitle": "성탄절 미국 덮친 폭풍, 전기 끊기고 항공편 지연",
+     "koBody": "성탄절에 돌풍과 눈, 비를 몰고 온 겨울 폭풍이 미국 곳곳을 덮쳐 주로 동부 해안에서 약 20만 3천 고객의 전기가 끊겼습니다. 항공편 추적 업체 플라이트어웨어에 따르면 1,800편 넘게 지연되고 약 360편이 취소됐습니다. 메인주에서는 10만 7천 가구 넘게 전기가 끊겼고 뉴욕과 보스턴 등에는 눈이 예상됐습니다. 승객 190명을 태운 델타 여객기는 미니애폴리스에서 활주로를 벗어났지만 다친 사람은 없었습니다.",
+     "words": [
+      {
+       "w": "gusty",
+       "r": "adj. /ˈɡʌsti/",
+       "m": "돌풍이 부는"
+      },
+      {
+       "w": "cancel",
+       "r": "v. /ˈkænsl/",
+       "m": "취소하다"
+      },
+      {
+       "w": "expect",
+       "r": "v. /ɪkˈspekt/",
+       "m": "예상하다"
+      },
+      {
+       "w": "slide off",
+       "r": "phr. v.",
+       "m": "미끄러져 벗어나다"
+      },
+      {
+       "w": "passenger",
+       "r": "n. /ˈpæsɪndʒə(r)/",
+       "m": "승객"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261226_beginner_2",
+     "date": "2026-12-26",
+     "tag": "문화·음악",
+     "emoji": "🎄",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqy778zkn448o",
+     "sourceTitle": "Wham's Last Christmas makes history as the 75th Christmas number one",
+     "sourceTime": "2026-12-26 00:00 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Wham!'s 'Last Christmas' Becomes the First Song to Top the UK Christmas Chart Three Times",
+     "body": "Wham!'s 1984 song 'Last Christmas' has become the first song to be UK Christmas number one on three separate occasions with the same recording, in 2023, 2024 and 2026. It was streamed 19.8 million times in the last seven days, almost 30% ahead of Elton John's 'Step Into Christmas' with CMAT. Fans wanted the song to win again to mark the 10th anniversary of George Michael's death on Christmas Day 2016. The charts company said it is now the UK's most-streamed Christmas song of all time, with 662.7 million streams.",
+     "koTitle": "왬! 'Last Christmas', 세 번 정상 오른 첫 곡",
+     "koBody": "왬!의 1984년 곡 'Last Christmas'가 2023년, 2024년, 2026년 같은 녹음으로 세 차례 영국 크리스마스 1위에 오른 첫 노래가 됐습니다. 지난 7일 동안 1,980만 회 스트리밍돼 엘튼 존과 CMAT의 'Step Into Christmas'를 거의 30% 앞섰습니다. 팬들은 2016년 성탄절에 세상을 떠난 조지 마이클의 10주기를 기념해 이 곡이 다시 1위에 오르길 바랐습니다. 차트 운영사는 이 곡이 누적 스트리밍 6억 6,270만 회로 영국에서 가장 많이 스트리밍된 크리스마스 노래가 됐다고 밝혔습니다.",
+     "words": [
+      {
+       "w": "occasion",
+       "r": "n. /əˈkeɪʒn/",
+       "m": "경우, 차례"
+      },
+      {
+       "w": "mark",
+       "r": "v. /mɑːk/",
+       "m": "기념하다"
+      },
+      {
+       "w": "ahead of",
+       "r": "phr.",
+       "m": "~보다 앞서"
+      },
+      {
+       "w": "all-time",
+       "r": "adj.",
+       "m": "역대의"
+      },
+      {
+       "w": "fan",
+       "r": "n. /fæn/",
+       "m": "팬"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261226_intermediate_1",
+     "date": "2026-12-26",
+     "tag": "날씨",
+     "emoji": "❄️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+     "sourceTitle": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+     "sourceTime": "2026-12-25 22:26 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "US Storms Leave 200,000 Without Power and Disrupt Holiday Travel",
+     "body": "Winter storms swept across parts of the US on Christmas Day, bringing gusty winds, snow and rain that left about 203,000 customers without power as of Friday afternoon, mainly on the East Coast. FlightAware reported more than 1,800 delayed flights and about 360 cancellations, after nearly 800 flights were cancelled on Christmas Eve. Maine was the worst hit, with more than 107,000 customers without power, while officials warned residents to keep phones charged and torches at hand. A Delta aircraft carrying 190 passengers slid off a taxiway at Minneapolis-St Paul Airport during blizzard conditions, though no injuries were reported.",
+     "koTitle": "미국 폭풍으로 20만 가구 정전·연휴 여행 차질",
+     "koBody": "성탄절 미국 곳곳을 휩쓴 겨울 폭풍이 돌풍과 눈, 비를 몰고 와 금요일 오후 기준 주로 동부 해안에서 약 20만 3천 고객의 전기가 끊겼습니다. 플라이트어웨어는 성탄 전날 거의 800편이 취소된 데 이어 1,800편 넘게 지연되고 약 360편이 취소됐다고 밝혔습니다. 메인주가 가장 큰 타격을 받아 10만 7천 고객 넘게 전기가 끊겼고, 당국은 주민들에게 휴대전화를 충전하고 손전등을 챙겨 두라고 당부했습니다. 승객 190명을 태운 델타 여객기는 눈보라 속에 미니애폴리스-세인트폴 공항에서 활주로를 벗어났으나 부상자는 없었습니다.",
+     "words": [
+      {
+       "w": "sweep across",
+       "r": "phr. v.",
+       "m": "휩쓸다"
+      },
+      {
+       "w": "cancellation",
+       "r": "n. /ˌkænsəˈleɪʃn/",
+       "m": "취소"
+      },
+      {
+       "w": "resident",
+       "r": "n. /ˈrezɪdənt/",
+       "m": "주민"
+      },
+      {
+       "w": "blizzard",
+       "r": "n. /ˈblɪzəd/",
+       "m": "눈보라"
+      },
+      {
+       "w": "injury",
+       "r": "n. /ˈɪndʒəri/",
+       "m": "부상"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261226_intermediate_2",
+     "date": "2026-12-26",
+     "tag": "문화·음악",
+     "emoji": "🎄",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqy778zkn448o",
+     "sourceTitle": "Wham's Last Christmas makes history as the 75th Christmas number one",
+     "sourceTime": "2026-12-26 00:00 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Wham!'s 'Last Christmas' Wins UK Christmas Number One for a Record Third Time",
+     "body": "Wham!'s 'Last Christmas' has become the first song ever to be crowned the UK's Christmas number one on three separate occasions, with 19.8 million streams over the past seven days. The Official Charts Company said streams and purchases were almost 30% ahead of its nearest rival, Elton John's 'Step Into Christmas', which was re-released with new vocals from Irish singer CMAT. Fans pushed for the song to return to number one to mark the 10th anniversary of George Michael's death on Christmas Day 2016, and Sony Music released a limited-edition, snowflake sequin-filled 12-inch vinyl. The company also revealed that 'Last Christmas' is the UK's most-streamed Christmas song of all time, with 662.7 million streams.",
+     "koTitle": "왬! 'Last Christmas', 기록적인 세 번째 영국 크리스마스 1위",
+     "koBody": "왬!의 'Last Christmas'가 지난 7일 동안 1,980만 회 스트리밍되며 세 차례 영국 크리스마스 1위에 오른 첫 노래가 됐습니다. 영국 공식 차트 회사는 스트리밍과 판매량이 가장 가까운 경쟁곡인 엘튼 존의 'Step Into Christmas'를 거의 30% 앞섰다고 밝혔습니다. 이 곡은 아일랜드 가수 CMAT의 보컬을 새로 넣어 재발매됐습니다. 팬들은 2016년 성탄절에 세상을 떠난 조지 마이클의 10주기를 기념해 다시 1위에 오르도록 힘을 모았고, 소니뮤직은 눈송이 장식이 박힌 한정판 12인치 바이닐을 냈습니다. 차트 회사는 또 이 곡이 누적 6억 6,270만 회 스트리밍으로 영국 역대 최다 스트리밍 크리스마스 노래라고 밝혔습니다.",
+     "words": [
+      {
+       "w": "crown",
+       "r": "v. /kraʊn/",
+       "m": "1위에 올리다"
+      },
+      {
+       "w": "rival",
+       "r": "n. /ˈraɪvl/",
+       "m": "경쟁 상대"
+      },
+      {
+       "w": "re-release",
+       "r": "v. /ˌriːrɪˈliːs/",
+       "m": "재발매하다"
+      },
+      {
+       "w": "limited-edition",
+       "r": "adj.",
+       "m": "한정판의"
+      },
+      {
+       "w": "reveal",
+       "r": "v. /rɪˈviːl/",
+       "m": "밝히다"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261226_advanced_1",
+     "date": "2026-12-26",
+     "tag": "날씨",
+     "emoji": "❄️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno",
+     "sourceTitle": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+     "sourceTime": "2026-12-25 22:26 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Winter Storms Disrupt Christmas Across the US, Leaving Over 200,000 Without Power",
+     "body": "A band of winter storms moved across the Great Lakes and the eastern United States on Christmas Day, delivering gusty winds, heavy rain and snow that knocked out power to roughly 203,000 customers by 12:30 EST, according to the tracking site Poweroutage.us. FlightAware counted more than 1,800 delayed flights and about 360 cancellations on Friday alone, following nearly 800 cancellations on Christmas Eve during what the Federal Aviation Administration had expected to be the busiest holiday travel season in 20 years. Maine accounted for more than 107,000 of the outages, while flood warnings remained in effect from New York to coastal California and Environment Canada issued orange-level alerts for several provinces. A Delta Air Lines jet carrying 190 passengers slid off a taxiway at Minneapolis-St Paul Airport amid blizzard conditions, with no injuries reported, and the National Weather Service warned that strong thunderstorms would persist through the holiday.",
+     "koTitle": "겨울 폭풍, 성탄절 미국 덮쳐 20만 가구 넘게 정전",
+     "koBody": "성탄절 오대호와 미국 동부를 지난 겨울 폭풍이 돌풍과 폭우, 눈을 몰고 와 추적 사이트 파워아웃티지US에 따르면 동부시간 낮 12시 30분 기준 약 20만 3천 고객의 전기가 끊겼습니다. 플라이트어웨어는 연방항공청이 20년 만에 가장 붐비는 연휴 여행철로 예상했던 이번 시기에 성탄 전날 거의 800편이 취소된 데 이어 금요일 하루만 1,800편 넘게 지연되고 약 360편이 취소됐다고 집계했습니다. 정전의 10만 7천 건 넘게 메인주에 집중됐고, 뉴욕에서 캘리포니아 해안까지 홍수 경보가 이어졌으며 캐나다 환경부는 여러 주에 주황색 경보를 발령했습니다. 승객 190명을 태운 델타항공 여객기는 눈보라 속에 미니애폴리스-세인트폴 공항에서 활주로를 벗어났으나 부상자는 없었고, 미국 국립기상청은 성탄 연휴 내내 강한 뇌우가 계속될 것이라고 경고했습니다.",
+     "words": [
+      {
+       "w": "knock out",
+       "r": "phr. v.",
+       "m": "전기를 끊다"
+      },
+      {
+       "w": "tracking site",
+       "r": "n. phr.",
+       "m": "추적 사이트"
+      },
+      {
+       "w": "outage",
+       "r": "n. /ˈaʊtɪdʒ/",
+       "m": "정전"
+      },
+      {
+       "w": "persist",
+       "r": "v. /pəˈsɪst/",
+       "m": "계속되다"
+      },
+      {
+       "w": "amid",
+       "r": "prep. /əˈmɪd/",
+       "m": "~한 가운데"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261226_advanced_2",
+     "date": "2026-12-26",
+     "tag": "문화·음악",
+     "emoji": "🎄",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqy778zkn448o",
+     "sourceTitle": "Wham's Last Christmas makes history as the 75th Christmas number one",
+     "sourceTime": "2026-12-26 00:00 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Wham!'s 'Last Christmas' Becomes the First Song to Top the UK Christmas Chart Three Times",
+     "body": "Wham!'s 'Last Christmas' has become the first recording in the 75-year history of the UK's Christmas chart to reach number one on three separate occasions, having previously topped the list in 2023 and 2024 and now in 2026 after 19.8 million streams in a single week. The Official Charts Company said its streams and purchases finished almost 30% ahead of the nearest competitor, Elton John's 'Step Into Christmas' as reworked with Irish artist CMAT, a result helped by a fan-led push marking the 10th anniversary of George Michael's death on Christmas Day 2016 and by a limited-edition, snowflake sequin-filled 12-inch vinyl from Sony Music. The charts body also confirmed that the 1984 track is now the UK's most-streamed Christmas song of all time, with 662.7 million streams, surpassing Mariah Carey's 'All I Want For Christmas Is You'. Andrew Ridgeley, who was Michael's partner in Wham!, said it was heartwarming to know the song is so well loved, and noted that George would have been delighted to break another record. Proceeds from sales go to charitable causes through the George Michael Fund.",
+     "koTitle": "왬! 'Last Christmas', 세 번 정상 오른 첫 곡으로 차트 새 역사",
+     "koBody": "왬!의 'Last Christmas'가 75년 영국 크리스마스 차트 역사상 세 차례 1위에 오른 첫 녹음이 됐습니다. 2023년과 2024년 정상에 오른 데 이어, 2026년에는 한 주 만에 1,980만 회 스트리밍되며 다시 1위를 차지했습니다. 영국 공식 차트 회사는 스트리밍과 판매량이 가장 가까운 경쟁곡인 아일랜드 가수 CMAT와 새로 작업한 엘튼 존의 'Step Into Christmas'를 거의 30% 앞섰다고 밝혔습니다. 여기에는 2016년 성탄절에 세상을 떠난 조지 마이클의 10주기를 기념한 팬 주도 캠페인과 소니뮤직의 눈송이 장식 한정판 12인치 바이닐이 힘을 보탰습니다. 차트 운영 기구는 또 이 1984년 곡이 누적 6억 6,270만 회 스트리밍으로 머라이어 캐리의 'All I Want For Christmas Is You'를 넘어 영국 역대 최다 스트리밍 크리스마스 노래가 됐다고 확인했습니다. 마이클의 왬! 동료 앤드루 리즐리 씨는 이 곡이 이토록 사랑받는다는 게 가슴 뭉클하다며, 조지가 또 하나의 기록을 깬 걸 보고 기뻐했을 것이라고 말했습니다. 판매 수익금은 조지 마이클 기금을 통해 자선 사업에 쓰입니다.",
+     "words": [
+      {
+       "w": "previously",
+       "r": "adv. /ˈpriːviəsli/",
+       "m": "이전에"
+      },
+      {
+       "w": "competitor",
+       "r": "n. /kəmˈpetɪtə(r)/",
+       "m": "경쟁자"
+      },
+      {
+       "w": "surpass",
+       "r": "v. /səˈpɑːs/",
+       "m": "넘어서다"
+      },
+      {
+       "w": "proceeds",
+       "r": "n. /ˈprəʊsiːdz/",
+       "m": "수익금"
+      },
+      {
+       "w": "charitable",
+       "r": "adj. /ˈtʃærətəbl/",
+       "m": "자선의"
+      }
+     ]
+    }
+   ]
+  },
   "2026-12-25": {
    "starter": [
     {

@@ -1,0 +1,1687 @@
+{
+ "day": 12,
+ "date": "2026-12-26",
+ "note": "Fluentia Day 12 EN 5단계 + JP N1 콘텐츠. JP N5~N2는 fluentia_jp_levels.json에 반영. sync_site.py가 배포본 HTML에 주입한다.",
+ "en": {
+  "levels": {
+   "enz": {
+    "grammars": [
+     {
+      "grammar": "wear vs put on",
+      "desc": "\"입고 있다 vs 입다\" (wear는 입은 상태, put on은 입는 동작)",
+      "detail": [
+       "<strong>형태</strong>: wear + 옷·안경·신발 (wear a coat, wear glasses) / put on + 옷·안경·신발 (put on a coat)",
+       "<strong>뜻</strong>: wear는 이미 입고 있는 상태, put on은 몸에 걸치는 동작이에요.",
+       "<strong>헷갈리는 포인트</strong>: I wear glasses.(안경을 쓰고 있어요: 상태) / Put on your hat.(모자를 쓰세요: 동작) — 지금 걸치고 있으면 wear, 입는 순간이면 put on이에요.",
+       "<strong>기본 예문</strong>: She wears a blue coat. (그녀는 파란 코트를 입고 있어요.) / Put on your shoes. (신발을 신으세요.)"
+      ]
+     },
+     {
+      "grammar": "look at vs watch",
+      "desc": "\"~을 보다 vs ~을 지켜보다\" (look at은 시선을 두다, watch는 움직이는 것을 지켜보다)",
+      "detail": [
+       "<strong>형태</strong>: look at + 명사 (look at the mirror) / watch + 명사·-ing (watch the game)",
+       "<strong>뜻</strong>: look at은 눈을 돌려 보는 것, watch는 시간을 두고 움직임을 지켜보는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Look at this hat.(이 모자 좀 봐요: 시선) / I watch TV in the evening.(저녁에 TV를 봐요: 지켜봄) — 가만히 있는 사물은 look at, 움직이는 화면·사람은 watch예요.",
+       "<strong>기본 예문</strong>: Look at the mirror. (거울을 보세요.) / We watch the game on TV. (우리는 TV로 경기를 봐요.)"
+      ]
+     },
+     {
+      "grammar": "listen to vs hear",
+      "desc": "\"귀 기울여 듣다 vs 들리다\" (listen to는 내가 주의해서 듣기, hear는 소리가 귀에 들어오기)",
+      "detail": [
+       "<strong>형태</strong>: listen to + 명사 (listen to music) / hear + 명사 (hear a sound)",
+       "<strong>뜻</strong>: listen to는 귀를 기울여 듣는 것, hear는 소리가 자연스레 들리는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I listen to the radio.(라디오를 들어요: 주의) / I can hear the rain.(비 소리가 들려요: 결과) — 내가 골라 들으면 listen to예요.",
+       "<strong>기본 예문</strong>: I listen to music every morning. (저는 매일 아침 음악을 들어요.) / Can you hear the bell? (종소리가 들려요?)"
+      ]
+     },
+     {
+      "grammar": "take off vs turn off",
+      "desc": "\"벗다 vs 끄다\" (take off는 몸에 걸친 것을 벗기, turn off는 전원·불을 끄기)",
+      "detail": [
+       "<strong>형태</strong>: take off + 옷·신발·모자 (take off your hat) / turn off + 기계·불·수도 (turn off the light)",
+       "<strong>뜻</strong>: take off는 입고 있던 것을 벗는 것, turn off는 작동하던 것을 멈추는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Take off your coat.(코트를 벗으세요: 몸) / Turn off the light.(불을 끄세요: 전원) — off가 같아도 몸에서 떼면 take off예요.",
+       "<strong>기본 예문</strong>: Take off your hat inside. (실내에서는 모자를 벗으세요.) / Please turn off the light. (불을 꺼 주세요.)"
+      ]
+     },
+     {
+      "grammar": "Excuse me vs Sorry",
+      "desc": "\"실례합니다 vs 미안해요\" (말을 걸 때는 Excuse me, 잘못했을 때는 Sorry)",
+      "detail": [
+       "<strong>형태</strong>: Excuse me (말을 걸기 전·지나갈 때) / Sorry (사과·유감)",
+       "<strong>뜻</strong>: Excuse me는 정중하게 말을 걸거나 비킬 때, Sorry는 잘못을 사과할 때 써요.",
+       "<strong>헷갈리는 포인트</strong>: Excuse me, where is the soap?(실례지만 비누가 어디예요?) / Sorry, I dropped your brush.(미안해요, 빗을 떨어뜨렸어요) — 사과면 Sorry예요.",
+       "<strong>기본 예문</strong>: Excuse me, is this bag yours? (실례합니다, 이 가방이 당신 건가요?) / Sorry, I am late. (미안해요, 늦었어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enzw111",
+      "w": "shirt",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "셔츠",
+      "ex": "I wear a white shirt.",
+      "exm": "저는 흰 셔츠를 입어요."
+     },
+     {
+      "id": "enzw112",
+      "w": "coat",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "코트",
+      "ex": "Put on your coat.",
+      "exm": "코트를 입으세요."
+     },
+     {
+      "id": "enzw113",
+      "w": "shoes",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "신발",
+      "ex": "These shoes are new.",
+      "exm": "이 신발은 새것이에요."
+     },
+     {
+      "id": "enzw114",
+      "w": "hat",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "모자",
+      "ex": "Take off your hat.",
+      "exm": "모자를 벗으세요."
+     },
+     {
+      "id": "enzw115",
+      "w": "glasses",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "안경",
+      "ex": "I wear glasses at night.",
+      "exm": "저는 밤에 안경을 써요."
+     },
+     {
+      "id": "enzw116",
+      "w": "bag",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "가방",
+      "ex": "This bag is heavy.",
+      "exm": "이 가방은 무거워요."
+     },
+     {
+      "id": "enzw117",
+      "w": "towel",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "수건",
+      "ex": "Where is my towel?",
+      "exm": "제 수건은 어디에 있어요?"
+     },
+     {
+      "id": "enzw118",
+      "w": "soap",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "비누",
+      "ex": "Wash your hands with soap.",
+      "exm": "비누로 손을 씻으세요."
+     },
+     {
+      "id": "enzw119",
+      "w": "brush",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "빗, 솔",
+      "ex": "I use this brush every morning.",
+      "exm": "저는 매일 아침 이 빗을 써요."
+     },
+     {
+      "id": "enzw120",
+      "w": "mirror",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "거울",
+      "ex": "Look at the mirror.",
+      "exm": "거울을 보세요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enzs75",
+      "g": 0,
+      "ko": "저는 아침에 셔츠와 코트를 입어요.",
+      "t": "I put on a shirt and a coat in the morning.",
+      "r": ""
+     },
+     {
+      "id": "enzs76",
+      "g": 0,
+      "ko": "그녀는 밤에 안경과 모자를 써요.",
+      "t": "She wears glasses and a hat at night.",
+      "r": ""
+     },
+     {
+      "id": "enzs77",
+      "g": 1,
+      "ko": "거울을 보고 가방을 보여 주세요.",
+      "t": "Look at the mirror and show me the bag.",
+      "r": ""
+     },
+     {
+      "id": "enzs78",
+      "g": 1,
+      "ko": "가방을 지켜보고, 비누로 손을 씻으세요.",
+      "t": "Watch the bag and wash your hands with soap.",
+      "r": ""
+     },
+     {
+      "id": "enzs79",
+      "g": 2,
+      "ko": "저는 아침에 음악을 들으면서 머리를 빗어요.",
+      "t": "I listen to music and brush my hair in the morning.",
+      "r": ""
+     },
+     {
+      "id": "enzs80",
+      "g": 2,
+      "ko": "제 말 들려요? 저는 수건을 들고 욕실에 있어요.",
+      "t": "Can you hear me? I am in the bathroom with a towel.",
+      "r": ""
+     },
+     {
+      "id": "enzs81",
+      "g": 3,
+      "ko": "문 앞에서 신발을 벗으세요.",
+      "t": "Take off your shoes at the door.",
+      "r": ""
+     },
+     {
+      "id": "enzs82",
+      "g": 3,
+      "ko": "불을 끄고 모자를 쓰세요.",
+      "t": "Turn off the light and put on your hat.",
+      "r": ""
+     },
+     {
+      "id": "enzs83",
+      "g": 4,
+      "ko": "실례합니다, 비누가 어디에 있어요?",
+      "t": "Excuse me, where is the soap?",
+      "r": ""
+     },
+     {
+      "id": "enzs84",
+      "g": 4,
+      "ko": "미안해요, 당신의 빗을 떨어뜨렸어요.",
+      "t": "Sorry, I dropped your brush.",
+      "r": ""
+     }
+    ]
+   },
+   "eni": {
+    "grammars": [
+     {
+      "grammar": "take vs bring",
+      "desc": "\"가져가다 vs 가져오다\" (take는 듣는 사람에게서 멀어지게, bring은 가까이 오게)",
+      "detail": [
+       "<strong>형태</strong>: take + 물건 + to + 장소 / bring + 물건 + to + 장소·사람",
+       "<strong>뜻</strong>: take는 여기서 다른 곳으로 가져가는 것, bring은 다른 곳에서 여기로 가져오는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Take this charger to the office.(사무실로 가져가세요: 멀어짐) / Bring me the charger.(충전기를 가져오세요: 이쪽) — 말하는 사람 쪽으로 오면 bring이에요.",
+       "<strong>기본 예문</strong>: Take your charger to the office. (충전기를 사무실로 가져가세요.) / Bring your laptop here. (노트북을 여기로 가져오세요.)"
+      ]
+     },
+     {
+      "grammar": "look for vs find",
+      "desc": "\"찾고 있다 vs 찾다·발견하다\" (look for는 찾는 과정, find는 찾은 결과)",
+      "detail": [
+       "<strong>형태</strong>: look for + 명사 (look for the remote) / find + 명사 (find the remote)",
+       "<strong>뜻</strong>: look for는 아직 못 찾고 찾아보는 것, find는 찾아서 손에 넣는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I am looking for my wallet.(지갑을 찾고 있어요: 과정) / I found my wallet.(지갑을 찾았어요: 결과) — 아직 못 찾았으면 look for예요.",
+       "<strong>기본 예문</strong>: I am looking for the remote. (리모컨을 찾고 있어요.) / I found my key under the shelf. (선반 밑에서 열쇠를 찾았어요.)"
+      ]
+     },
+     {
+      "grammar": "turn on vs turn off",
+      "desc": "\"켜다 vs 끄다\" (turn on은 전원을 켜기, turn off는 전원을 끄기)",
+      "detail": [
+       "<strong>형태</strong>: turn on + 기계·불 (turn on the lamp) / turn off + 기계·불 (turn off the lamp)",
+       "<strong>뜻</strong>: turn on은 작동하게 하는 것, turn off는 멈추게 하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Turn on the lamp.(램프를 켜세요) / Turn off the charger.(충전기를 끄세요) — on이면 켜기, off면 끄기예요.",
+       "<strong>기본 예문</strong>: Turn on the lamp, please. (램프를 켜 주세요.) / Turn off the screen. (화면을 꺼 주세요.)"
+      ]
+     },
+     {
+      "grammar": "turn up vs turn down",
+      "desc": "\"크게 하다 vs 작게 하다\" (소리·온도를 올리기 vs 내리기)",
+      "detail": [
+       "<strong>형태</strong>: turn up + 소리·온도 (turn up the volume) / turn down + 소리·온도 (turn down the volume)",
+       "<strong>뜻</strong>: turn up은 소리나 온도를 높이는 것, turn down은 낮추는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Turn up the volume.(볼륨을 올려요) / Turn down the volume.(볼륨을 줄여요) — 위로 올리면 up, 아래로 내리면 down이에요.",
+       "<strong>기본 예문</strong>: Please turn up the volume. (볼륨을 좀 올려 주세요.) / Turn down the volume at night. (밤에는 볼륨을 줄이세요.)"
+      ]
+     },
+     {
+      "grammar": "call vs call back",
+      "desc": "\"전화하다 vs 다시 전화하다\" (call은 전화 걸기, call back은 나중에 다시 걸기)",
+      "detail": [
+       "<strong>형태</strong>: call + 사람 (call the manager) / call + 사람 + back (call the manager back)",
+       "<strong>뜻</strong>: call은 전화를 거는 것, call back은 끊긴 전화나 못 받은 전화에 다시 거는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Call me in ten minutes.(10분 뒤에 전화해요) / I will call you back.(다시 걸게요) — 다시 거는 것이면 back을 붙여요.",
+       "<strong>기본 예문</strong>: Can you call the manager? (관리자에게 전화해 줄 수 있어요?) / I will call you back after lunch. (점심 후에 다시 전화할게요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "eniw111",
+      "w": "remote",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "리모컨",
+      "ex": "Where is the remote?",
+      "exm": "리모컨이 어디에 있어요?"
+     },
+     {
+      "id": "eniw112",
+      "w": "button",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "버튼",
+      "ex": "Press the red button.",
+      "exm": "빨간 버튼을 누르세요."
+     },
+     {
+      "id": "eniw113",
+      "w": "volume",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "볼륨, 음량",
+      "ex": "Turn up the volume.",
+      "exm": "볼륨을 올리세요."
+     },
+     {
+      "id": "eniw114",
+      "w": "lamp",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "램프, 스탠드",
+      "ex": "Turn on the lamp.",
+      "exm": "램프를 켜세요."
+     },
+     {
+      "id": "eniw115",
+      "w": "charger",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "충전기",
+      "ex": "Bring me the charger.",
+      "exm": "충전기를 가져다주세요."
+     },
+     {
+      "id": "eniw116",
+      "w": "screen",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "화면",
+      "ex": "The screen is small.",
+      "exm": "화면이 작아요."
+     },
+     {
+      "id": "eniw117",
+      "w": "battery",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "배터리",
+      "ex": "The battery is low.",
+      "exm": "배터리가 얼마 없어요."
+     },
+     {
+      "id": "eniw118",
+      "w": "drawer",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "서랍",
+      "ex": "Put it in the drawer.",
+      "exm": "그것을 서랍에 넣으세요."
+     },
+     {
+      "id": "eniw119",
+      "w": "shelf",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "선반",
+      "ex": "The wallet is on the shelf.",
+      "exm": "지갑은 선반 위에 있어요."
+     },
+     {
+      "id": "eniw120",
+      "w": "wallet",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "지갑",
+      "ex": "I am looking for my wallet.",
+      "exm": "저는 지갑을 찾고 있어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enis75",
+      "g": 0,
+      "ko": "충전기를 사무실로 가져가세요.",
+      "t": "Take your charger to the office.",
+      "r": ""
+     },
+     {
+      "id": "enis76",
+      "g": 0,
+      "ko": "선반 위의 지갑을 가져다주세요.",
+      "t": "Bring me the wallet on the shelf.",
+      "r": ""
+     },
+     {
+      "id": "enis77",
+      "g": 1,
+      "ko": "저는 리모컨을 찾고 있어요.",
+      "t": "I am looking for the remote.",
+      "r": ""
+     },
+     {
+      "id": "enis78",
+      "g": 1,
+      "ko": "서랍에서 지갑을 찾았어요.",
+      "t": "I found my wallet in the drawer.",
+      "r": ""
+     },
+     {
+      "id": "enis79",
+      "g": 2,
+      "ko": "램프와 화면을 켜세요.",
+      "t": "Turn on the lamp and the screen.",
+      "r": ""
+     },
+     {
+      "id": "enis80",
+      "g": 2,
+      "ko": "램프를 끄고 배터리를 확인하세요.",
+      "t": "Turn off the lamp and check the battery.",
+      "r": ""
+     },
+     {
+      "id": "enis81",
+      "g": 3,
+      "ko": "볼륨을 올려 주세요.",
+      "t": "Please turn up the volume.",
+      "r": ""
+     },
+     {
+      "id": "enis82",
+      "g": 3,
+      "ko": "볼륨을 줄이고 버튼을 누르세요.",
+      "t": "Turn down the volume and press the button.",
+      "r": ""
+     },
+     {
+      "id": "enis83",
+      "g": 4,
+      "ko": "관리자에게 전화하고 리모컨을 가져오세요.",
+      "t": "Call the manager and bring the remote.",
+      "r": ""
+     },
+     {
+      "id": "enis84",
+      "g": 4,
+      "ko": "배터리를 확인한 뒤에 다시 전화할게요.",
+      "t": "I will call you back after I check the battery.",
+      "r": ""
+     }
+    ]
+   },
+   "en": {
+    "grammars": [
+     {
+      "grammar": "hard vs hardly",
+      "desc": "\"열심히·열심인 vs 거의 ~않다\" (hard는 열심히, hardly는 거의 ~않다)",
+      "detail": [
+       "<strong>형태</strong>: hard (부사: work hard, 형용사: a hard test) / hardly + 동사 (hardly speak)",
+       "<strong>뜻</strong>: hard는 \"열심히·단단한\", hardly는 \"거의 ~않다\"라는 부정의 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: She works hard.(열심히 일해요: 긍정) / She hardly works.(거의 일하지 않아요: 부정) — -ly가 붙으면 반대 뜻이 돼요.",
+       "<strong>기본 예문</strong>: We practiced hard for the test. (우리는 시험을 위해 열심히 연습했어요.) / He hardly spoke in the meeting. (그는 회의에서 거의 말하지 않았어요.)"
+      ]
+     },
+     {
+      "grammar": "near vs nearly",
+      "desc": "\"가까이 vs 거의\" (near는 장소·거리, nearly는 수량·시간의 거의)",
+      "detail": [
+       "<strong>형태</strong>: near + 장소·명사 (sit near the door) / nearly + 숫자·동사·형용사 (nearly ten, nearly finished)",
+       "<strong>뜻</strong>: near는 \"가까이\", nearly는 \"거의\"예요.",
+       "<strong>헷갈리는 포인트</strong>: Sit near me.(내 옆에 앉아요: 장소) / It is nearly nine.(거의 9시예요: 정도) — 시간·숫자 앞이면 nearly예요.",
+       "<strong>기본 예문</strong>: The station is near our office. (역은 우리 사무실 가까이 있어요.) / We are nearly ready. (우리는 거의 다 됐어요.)"
+      ]
+     },
+     {
+      "grammar": "most vs almost",
+      "desc": "\"대부분의 vs 거의\" (most는 명사 앞 한정, almost는 정도·수량)",
+      "detail": [
+       "<strong>형태</strong>: most + 명사 (most people) / almost + 숫자·every·동사 (almost every day, almost ten)",
+       "<strong>뜻</strong>: most는 \"대부분의\"라는 한정, almost는 \"거의\"라는 정도예요.",
+       "<strong>헷갈리는 포인트</strong>: Most people like it.(대부분의 사람이 좋아해요) / Almost every person likes it.(거의 모든 사람이 좋아해요) — 명사만 단독으로 받으면 most예요.",
+       "<strong>기본 예문</strong>: Most students passed the test. (대부분의 학생이 시험에 합격했어요.) / I almost forgot my choice. (저는 제 선택을 거의 잊을 뻔했어요.)"
+      ]
+     },
+     {
+      "grammar": "interesting vs interested",
+      "desc": "\"흥미로운 vs 흥미를 느끼는\" (사물·상황은 -ing, 사람의 감정은 -ed)",
+      "detail": [
+       "<strong>형태</strong>: interesting + 사물·일 (an interesting result) / interested + 사람 (be interested in + 명사)",
+       "<strong>뜻</strong>: interesting은 대상이 흥미롭다는 것, interested는 사람이 흥미를 느낀다는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The result is interesting.(그 결과는 흥미로워요) / I am interested in the result.(저는 그 결과에 관심이 있어요) — 느끼는 사람이 주어면 -ed예요.",
+       "<strong>기본 예문</strong>: This book is interesting. (이 책은 흥미로워요.) / I am interested in your choice. (저는 당신의 선택에 관심이 있어요.)"
+      ]
+     },
+     {
+      "grammar": "let vs make",
+      "desc": "\"하게 두다 vs 억지로 시키다\" (let은 허락, make는 강제)",
+      "detail": [
+       "<strong>형태</strong>: let + 사람 + 동사원형 (let me try) / make + 사람 + 동사원형 (make me practice)",
+       "<strong>뜻</strong>: let은 하도록 허락하는 것, make는 하도록 시키는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Let me practice.(연습하게 해 주세요: 허락) / The coach made us practice.(코치가 연습시켰어요: 강제) — 상대가 자발적으로 하면 let이에요.",
+       "<strong>기본 예문</strong>: Let me show you my skill. (제 실력을 보여 줄게요.) / The test made me nervous. (그 시험은 저를 긴장하게 했어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "ew211",
+      "w": "skill",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "실력, 기술",
+      "ex": "Her skill is growing.",
+      "exm": "그녀의 실력이 늘고 있어요."
+     },
+     {
+      "id": "ew212",
+      "w": "practice",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "연습",
+      "ex": "Practice makes perfect.",
+      "exm": "연습이 완벽을 만들어요."
+     },
+     {
+      "id": "ew213",
+      "w": "effort",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "노력",
+      "ex": "He made a big effort.",
+      "exm": "그는 큰 노력을 했어요."
+     },
+     {
+      "id": "ew214",
+      "w": "result",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "결과",
+      "ex": "The result was good.",
+      "exm": "결과는 좋았어요."
+     },
+     {
+      "id": "ew215",
+      "w": "boring",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "지루한",
+      "ex": "The class was boring.",
+      "exm": "수업이 지루했어요."
+     },
+     {
+      "id": "ew216",
+      "w": "surprised",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "놀란",
+      "ex": "I was surprised.",
+      "exm": "저는 놀랐어요."
+     },
+     {
+      "id": "ew217",
+      "w": "excited",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "신이 난, 들뜬",
+      "ex": "We are excited.",
+      "exm": "우리는 신이 나요."
+     },
+     {
+      "id": "ew218",
+      "w": "nervous",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "긴장한",
+      "ex": "She feels nervous.",
+      "exm": "그녀는 긴장했어요."
+     },
+     {
+      "id": "ew219",
+      "w": "choice",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "선택",
+      "ex": "That is a good choice.",
+      "exm": "그것은 좋은 선택이에요."
+     },
+     {
+      "id": "ew220",
+      "w": "freedom",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "자유",
+      "ex": "I want more freedom.",
+      "exm": "저는 더 많은 자유를 원해요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "es83",
+      "g": 0,
+      "ko": "그녀는 열심히 연습해서 실력이 늘었어요.",
+      "t": "She practiced hard, so her skill grew.",
+      "r": ""
+     },
+     {
+      "id": "es84",
+      "g": 0,
+      "ko": "그는 처음에는 거의 노력하지 않았어요.",
+      "t": "He hardly made an effort in the beginning.",
+      "r": ""
+     },
+     {
+      "id": "es85",
+      "g": 1,
+      "ko": "결과가 거의 준비됐으니 제 옆에 앉으세요.",
+      "t": "The result is nearly ready, so sit near me.",
+      "r": ""
+     },
+     {
+      "id": "es86",
+      "g": 1,
+      "ko": "거의 정오이고 선택은 아직 열려 있어요.",
+      "t": "It is nearly noon, and the choice is still open.",
+      "r": ""
+     },
+     {
+      "id": "es87",
+      "g": 2,
+      "ko": "대부분의 사람은 시험 전에 긴장해요.",
+      "t": "Most people feel nervous before a test.",
+      "r": ""
+     },
+     {
+      "id": "es88",
+      "g": 2,
+      "ko": "수업이 지루해서 저는 거의 잠들 뻔했어요.",
+      "t": "I almost slept because the class was boring.",
+      "r": ""
+     },
+     {
+      "id": "es89",
+      "g": 3,
+      "ko": "그 결과는 흥미로워서 저는 신이 나요.",
+      "t": "The result is interesting, so I am excited.",
+      "r": ""
+     },
+     {
+      "id": "es90",
+      "g": 3,
+      "ko": "저는 관심이 있고, 제 친구는 놀랐어요.",
+      "t": "I am interested, and my friend is surprised.",
+      "r": ""
+     },
+     {
+      "id": "es91",
+      "g": 4,
+      "ko": "제 실력을 매일 연습하게 해 주세요.",
+      "t": "Let me practice my skill every day.",
+      "r": ""
+     },
+     {
+      "id": "es92",
+      "g": 4,
+      "ko": "선생님은 우리에게 연습하게 하셨지만, 선택의 자유는 주셨어요.",
+      "t": "The teacher made us practice, but she gave us freedom in our choice.",
+      "r": ""
+     }
+    ]
+   },
+   "enm": {
+    "grammars": [
+     {
+      "grammar": "figure out vs find out",
+      "desc": "\"생각해 내다 vs 알아내다\" (figure out은 머리로 풀기, find out은 조사·정보로 알기)",
+      "detail": [
+       "<strong>형태</strong>: figure out + 명사·의문사절 (figure out the cause) / find out + 명사·의문사절 (find out the truth)",
+       "<strong>뜻</strong>: figure out은 머리를 써서 풀어내는 것, find out은 알아보고 정보를 얻는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I figured out the issue.(문제를 풀어냈어요: 생각·계산) / I found out about the delay.(지연을 알게 됐어요: 정보) — 정보를 알아내면 find out이에요.",
+       "<strong>기본 예문</strong>: We figured out the issue in the system. (우리는 시스템의 문제를 풀어냈어요.) / We found out that the supplier was late. (우리는 공급업체가 늦었다는 걸 알게 됐어요.)"
+      ]
+     },
+     {
+      "grammar": "turn out vs turn down",
+      "desc": "\"밝혀지다 vs 거절하다\" (turn out은 결과가 ~로 드러나다, turn down은 제안을 거절)",
+      "detail": [
+       "<strong>형태</strong>: turn out (to be + 명사·형용사 / that절) / turn down + 제안·요청 (turn down the offer)",
+       "<strong>뜻</strong>: turn out은 나중에 결과가 드러나는 것, turn down은 요청을 거절하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The plan turned out well.(계획이 잘 드러났어요) / They turned down our request.(우리 요청을 거절했어요) — 결과면 turn out, 거절이면 turn down이에요.",
+       "<strong>기본 예문</strong>: The new system turned out to be useful. (새 시스템은 유용한 것으로 드러났어요.) / The client turned down our proposal. (고객이 우리 제안을 거절했어요.)"
+      ]
+     },
+     {
+      "grammar": "set up vs set off",
+      "desc": "\"설정하다·세우다 vs 출발하다\" (set up은 설치·준비, set off는 출발·유발)",
+      "detail": [
+       "<strong>형태</strong>: set up + 시스템·일정 (set up a meeting) / set off + for + 장소 (set off for work)",
+       "<strong>뜻</strong>: set up은 무언가를 준비·설치하는 것, set off는 출발하거나 일을 일으키는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: We set up a call.(통화를 잡았어요) / We set off at seven.(7시에 출발했어요) — 자리를 만들면 set up, 길을 나서면 set off예요.",
+       "<strong>기본 예문</strong>: Can you set up a meeting with the supplier? (공급업체와 회의를 잡아 줄 수 있어요?) / We set off early to avoid traffic. (교통을 피하려고 일찍 출발했어요.)"
+      ]
+     },
+     {
+      "grammar": "run out of vs run into",
+      "desc": "\"다 써서 없다 vs 우연히 만나다\" (run out of는 부족·소진, run into는 우연·문제)",
+      "detail": [
+       "<strong>형태</strong>: run out of + 명사 (run out of time) / run into + 사람·문제 (run into a crisis)",
+       "<strong>뜻</strong>: run out of는 다 써서 없어지는 것, run into는 우연히 만나거나 문제를 겪는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: We ran out of time.(시간이 다 됐어요) / We ran into a problem.(문제를 만났어요) — 부족이면 out of예요.",
+       "<strong>기본 예문</strong>: We ran out of paper before the deadline. (마감 전에 종이가 떨어졌어요.) / I ran into the manager at the station. (역에서 매니저를 우연히 만났어요.)"
+      ]
+     },
+     {
+      "grammar": "deal with vs cope with",
+      "desc": "\"처리하다 vs 견뎌 내다\" (deal with는 문제를 다루기, cope with는 힘든 일을 견디기)",
+      "detail": [
+       "<strong>형태</strong>: deal with + 문제·상황 (deal with an issue) / cope with + 압박·어려움 (cope with stress)",
+       "<strong>뜻</strong>: deal with는 문제를 다루고 해결하는 것, cope with는 힘든 상황에 적응·대처하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: She dealt with the issue.(문제를 처리했어요) / She coped with the crisis.(위기를 견뎌 냈어요) — 해결 쪽이면 deal with예요.",
+       "<strong>기본 예문</strong>: I will deal with the issue today. (오늘 그 문제를 처리할게요.) / The team coped with the crisis well. (팀은 위기를 잘 견뎌 냈어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enmw111",
+      "w": "issue",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "문제, 사안",
+      "ex": "We fixed the issue.",
+      "exm": "우리는 그 문제를 해결했어요."
+     },
+     {
+      "id": "enmw112",
+      "w": "crisis",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "위기",
+      "ex": "The crisis is over.",
+      "exm": "위기는 끝났어요."
+     },
+     {
+      "id": "enmw113",
+      "w": "supplier",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "공급업체",
+      "ex": "The supplier sent the parts.",
+      "exm": "공급업체가 부품을 보냈어요."
+     },
+     {
+      "id": "enmw114",
+      "w": "monitor",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "모니터",
+      "ex": "The monitor is off.",
+      "exm": "모니터가 꺼져 있어요."
+     },
+     {
+      "id": "enmw115",
+      "w": "task",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "업무, 과제",
+      "ex": "This task is urgent.",
+      "exm": "이 업무는 급해요."
+     },
+     {
+      "id": "enmw116",
+      "w": "process",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "절차, 과정",
+      "ex": "The process is simple.",
+      "exm": "그 절차는 간단해요."
+     },
+     {
+      "id": "enmw117",
+      "w": "data",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "데이터, 자료",
+      "ex": "Check the data again.",
+      "exm": "데이터를 다시 확인하세요."
+     },
+     {
+      "id": "enmw118",
+      "w": "report",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "보고서",
+      "ex": "I sent the report.",
+      "exm": "보고서를 보냈어요."
+     },
+     {
+      "id": "enmw119",
+      "w": "risk",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "위험, 리스크",
+      "ex": "The risk is small.",
+      "exm": "위험은 작아요."
+     },
+     {
+      "id": "enmw120",
+      "w": "cost",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "비용",
+      "ex": "The cost is too high.",
+      "exm": "비용이 너무 높아요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enms75",
+      "g": 0,
+      "ko": "우리는 문제를 풀어내고 절차를 설정했어요.",
+      "t": "We figured out the issue and set up the process.",
+      "r": ""
+     },
+     {
+      "id": "enms76",
+      "g": 0,
+      "ko": "저는 공급업체가 위기에 있다는 걸 알게 됐어요.",
+      "t": "I found out that the supplier was in a crisis.",
+      "r": ""
+     },
+     {
+      "id": "enms77",
+      "g": 1,
+      "ko": "새 보고서는 유용한 것으로 드러났어요.",
+      "t": "The new report turned out to be useful.",
+      "r": ""
+     },
+     {
+      "id": "enms78",
+      "g": 1,
+      "ko": "고객은 비용 계획을 거절했어요.",
+      "t": "The client turned down the cost plan.",
+      "r": ""
+     },
+     {
+      "id": "enms79",
+      "g": 2,
+      "ko": "출발하기 전에 모니터를 설정하세요.",
+      "t": "Set up the monitor before we set off.",
+      "r": ""
+     },
+     {
+      "id": "enms80",
+      "g": 2,
+      "ko": "그 업무는 새로운 위험을 일으켰어요.",
+      "t": "The task set off a new risk.",
+      "r": ""
+     },
+     {
+      "id": "enms81",
+      "g": 3,
+      "ko": "마감 전에 데이터가 떨어졌어요.",
+      "t": "We ran out of data before the deadline.",
+      "r": ""
+     },
+     {
+      "id": "enms82",
+      "g": 3,
+      "ko": "전시회에서 공급업체를 우연히 만났어요.",
+      "t": "We ran into the supplier at the exhibition.",
+      "r": ""
+     },
+     {
+      "id": "enms83",
+      "g": 4,
+      "ko": "제가 그 업무를 처리하고 보고서를 보낼게요.",
+      "t": "I will deal with the task and send the report.",
+      "r": ""
+     },
+     {
+      "id": "enms84",
+      "g": 4,
+      "ko": "이 위기의 비용을 견뎌 내기는 어려워요.",
+      "t": "It is hard to cope with the cost of this crisis.",
+      "r": ""
+     }
+    ]
+   },
+   "ena": {
+    "grammars": [
+     {
+      "grammar": "comprise vs consist of",
+      "desc": "\"~로 구성되다 vs ~로 이뤄져 있다\" (comprise는 뒤에 구성 요소, consist of는 전체가 요소로 이뤄짐)",
+      "detail": [
+       "<strong>형태</strong>: A comprises B and C / A consists of B and C (둘 다 뒤에 구성 요소가 오며, comprise는 of 없이 바로 목적어)",
+       "<strong>뜻</strong>: 둘 다 \"~로 구성되다\"예요. comprise는 전체를 앞에 두고 요소를 목적어로 바로 받고, consist of는 전체가 요소들로 이뤄져 있음을 나타내요.",
+       "<strong>헷갈리는 포인트</strong>: The team comprises five members.(팀은 5명으로 구성) / The team consists of five members.(5명으로 이뤄짐) — of를 쓰려면 consist of, comprise는 of 없이 바로 목적어예요.",
+       "<strong>기본 예문</strong>: The policy comprises three provisions. (그 정책은 세 조항으로 구성돼요.) / The budget consists of two separate funds. (예산은 두 개의 별도 기금으로 이뤄져 있어요.)"
+      ]
+     },
+     {
+      "grammar": "precede vs proceed",
+      "desc": "\"앞서다 vs 진행하다\" (precede는 시간·순서상 앞섬, proceed는 계속 나아감)",
+      "detail": [
+       "<strong>형태</strong>: precede + 명사 (precede the decision) / proceed with + 명사·proceed to + 동사 (proceed with the sale)",
+       "<strong>뜻</strong>: precede는 앞에 오는 것, proceed는 하던 일을 계속 진행하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The review preceded the sale.(검토가 매각에 앞섰어요) / We will proceed with the sale.(매각을 진행할게요) — 앞이면 precede, 나아가면 proceed예요.",
+       "<strong>기본 예문</strong>: A full audit preceded the merger. (합병에 앞서 전면 감사가 있었어요.) / We decided to proceed with the sale. (우리는 매각을 진행하기로 했어요.)"
+      ]
+     },
+     {
+      "grammar": "affect vs effect",
+      "desc": "\"영향을 주다 vs 영향\" (affect는 동사, effect는 명사)",
+      "detail": [
+       "<strong>형태</strong>: affect + 목적어 (affect the outcome) / effect + 명사 (have an effect on the outcome)",
+       "<strong>뜻</strong>: affect는 \"영향을 주다\"라는 동사, effect는 \"영향·결과\"라는 명사예요.",
+       "<strong>헷갈리는 포인트</strong>: The delay affected the outcome.(지연이 결과에 영향을 줬어요) / The delay had an effect on the outcome.(지연이 결과에 영향을 미쳤어요) — 자리에 따라 동사·명사가 갈려요.",
+       "<strong>기본 예문</strong>: The new tariff will affect the price. (새 관세는 가격에 영향을 줄 거예요.) / The change had a small effect on the yield. (그 변화는 수익률에 작은 영향을 미쳤어요.)"
+      ]
+     },
+     {
+      "grammar": "fewer vs less",
+      "desc": "\"더 적은(셀 수 있음) vs 더 적은(양·정도)\" (fewer는 복수 명사, less는 셀 수 없는 명사)",
+      "detail": [
+       "<strong>형태</strong>: fewer + 복수 명사 (fewer workers) / less + 불가산 명사 (less demand)",
+       "<strong>뜻</strong>: 둘 다 \"더 적은\"이지만 fewer는 숫자로 셀 수 있는 명사, less는 양·정도에 써요.",
+       "<strong>헷갈리는 포인트</strong>: Fewer employees attended.(참석 직원이 더 적었어요) / Less money was spent.(돈이 더 적게 쓰였어요) — 셀 수 있으면 fewer예요.",
+       "<strong>기본 예문</strong>: We hired fewer people this quarter. (이번 분기에는 사람을 덜 뽑았어요.) / We spent less capital than planned. (계획보다 자본을 덜 썼어요.)"
+      ]
+     },
+     {
+      "grammar": "by virtue of vs by means of",
+      "desc": "\"~덕분에·자격으로 vs ~을 통해·수단으로\" (이유·자격 vs 수단)",
+      "detail": [
+       "<strong>형태</strong>: by virtue of + 명사 (by virtue of the mandate) / by means of + 명사 (by means of the audit)",
+       "<strong>뜻</strong>: by virtue of는 자격·이유 때문에, by means of는 수단·방법으로예요.",
+       "<strong>헷갈리는 포인트</strong>: She acted by virtue of her mandate.(권한 덕분에 행동) / We checked it by means of an audit.(감사라는 수단으로 확인) — 이유면 virtue, 수단이면 means예요.",
+       "<strong>기본 예문</strong>: She signed the provision by virtue of her mandate. (그녀는 권한에 따라 그 조항에 서명했어요.) / We verified the ledger by means of an audit. (우리는 감사로 장부를 확인했어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enaw111",
+      "w": "outcome",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "결과, 성과",
+      "ex": "The outcome was clear.",
+      "exm": "결과는 분명했어요."
+     },
+     {
+      "id": "enaw112",
+      "w": "amendment",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "수정안, 개정",
+      "ex": "The board approved the amendment.",
+      "exm": "이사회가 수정안을 승인했어요."
+     },
+     {
+      "id": "enaw113",
+      "w": "statute",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "법령, 법규",
+      "ex": "The statute takes effect next month.",
+      "exm": "그 법령은 다음 달에 발효돼요."
+     },
+     {
+      "id": "enaw114",
+      "w": "disclosure",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "공개, 공시",
+      "ex": "The disclosure was delayed.",
+      "exm": "공시가 늦어졌어요."
+     },
+     {
+      "id": "enaw115",
+      "w": "waiver",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "면제, 권리 포기",
+      "ex": "She signed a waiver.",
+      "exm": "그녀는 권리 포기서에 서명했어요."
+     },
+     {
+      "id": "enaw116",
+      "w": "indemnity",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "배상, 면책",
+      "ex": "The contract covers indemnity.",
+      "exm": "계약은 배상까지 다뤄요."
+     },
+     {
+      "id": "enaw117",
+      "w": "beneficiary",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "수혜자, 수익자",
+      "ex": "She is the main beneficiary.",
+      "exm": "그녀가 주요 수혜자예요."
+     },
+     {
+      "id": "enaw118",
+      "w": "forfeiture",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "몰수, 상실",
+      "ex": "The forfeiture was announced.",
+      "exm": "몰수가 발표됐어요."
+     },
+     {
+      "id": "enaw119",
+      "w": "jurisdiction",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "관할권",
+      "ex": "This case is outside our jurisdiction.",
+      "exm": "이 사건은 우리 관할 밖이에요."
+     },
+     {
+      "id": "enaw120",
+      "w": "precedent",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "선례, 판례",
+      "ex": "The ruling set a precedent.",
+      "exm": "그 판결은 선례를 남겼어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enas75",
+      "g": 0,
+      "ko": "그 수정안은 세 조항과 하나의 면제로 구성돼 있어요.",
+      "t": "The amendment comprises three provisions and one waiver.",
+      "r": ""
+     },
+     {
+      "id": "enas76",
+      "g": 0,
+      "ko": "새 법령이 결과의 공개에 앞섰어요.",
+      "t": "The new statute preceded the disclosure of the outcome.",
+      "r": ""
+     },
+     {
+      "id": "enas77",
+      "g": 1,
+      "ko": "그 공개는 모든 수혜자의 결과에 영향을 줬어요.",
+      "t": "The disclosure affected the outcome for every beneficiary.",
+      "r": ""
+     },
+     {
+      "id": "enas78",
+      "g": 1,
+      "ko": "청구가 더 적어서 배상에 작은 영향을 미쳤어요.",
+      "t": "Fewer claims had an effect on the indemnity.",
+      "r": ""
+     },
+     {
+      "id": "enas79",
+      "g": 2,
+      "ko": "그녀는 관할권 덕분에 수정안에 서명했어요.",
+      "t": "By virtue of her jurisdiction, she signed the amendment.",
+      "r": ""
+     },
+     {
+      "id": "enas80",
+      "g": 2,
+      "ko": "그 법령을 통해 이사회는 선례를 확인했어요.",
+      "t": "By means of the statute, the board checked the precedent.",
+      "r": ""
+     },
+     {
+      "id": "enas81",
+      "g": 3,
+      "ko": "그 몰수는 최종 결과에 앞섰어요.",
+      "t": "The forfeiture preceded the final outcome.",
+      "r": ""
+     },
+     {
+      "id": "enas82",
+      "g": 3,
+      "ko": "그 면제는 수혜자에게 작은 영향을 미쳤어요.",
+      "t": "The waiver had little effect on the beneficiary.",
+      "r": ""
+     },
+     {
+      "id": "enas83",
+      "g": 4,
+      "ko": "우리는 예전보다 더 적은 배상으로 진행했어요.",
+      "t": "We proceeded with less indemnity than before.",
+      "r": ""
+     },
+     {
+      "id": "enas84",
+      "g": 4,
+      "ko": "그 선례는 두 부분으로 이뤄져 있고 모든 법령에 영향을 줘요.",
+      "t": "The precedent comprises two parts and affects every statute.",
+      "r": ""
+     }
+    ]
+   }
+  },
+  "quizzes": {
+   "enz": [
+    {
+     "id": "enzq38",
+     "q": "Please ___ your coat.",
+     "choices": [
+      "put on",
+      "wear",
+      "listen",
+      "look"
+     ],
+     "ans": 0,
+     "exp": "입는 동작은 put on이에요."
+    },
+    {
+     "id": "enzq39",
+     "q": "___ the mirror.",
+     "choices": [
+      "Look at",
+      "Watch",
+      "Listen to",
+      "Hear"
+     ],
+     "ans": 0,
+     "exp": "가만히 있는 사물을 볼 때는 look at이에요."
+    },
+    {
+     "id": "enzq40",
+     "q": "I ___ music in the morning.",
+     "choices": [
+      "listen to",
+      "hear",
+      "look at",
+      "watch"
+     ],
+     "ans": 0,
+     "exp": "귀 기울여 듣는 것은 listen to예요."
+    },
+    {
+     "id": "enzq41",
+     "q": "Please ___ the light.",
+     "choices": [
+      "turn off",
+      "take off",
+      "put on",
+      "listen to"
+     ],
+     "ans": 0,
+     "exp": "전원을 끌 때는 turn off예요."
+    },
+    {
+     "id": "enzq42",
+     "q": "___ me, is this seat free?",
+     "choices": [
+      "Excuse",
+      "Sorry",
+      "Thank",
+      "Listen"
+     ],
+     "ans": 0,
+     "exp": "말을 걸 때는 Excuse me예요."
+    }
+   ],
+   "eni": [
+    {
+     "id": "eniq38",
+     "q": "Please ___ me the charger.",
+     "choices": [
+      "bring",
+      "take",
+      "turn",
+      "look"
+     ],
+     "ans": 0,
+     "exp": "말하는 사람 쪽으로 가져오는 것은 bring이에요."
+    },
+    {
+     "id": "eniq39",
+     "q": "I am ___ my wallet.",
+     "choices": [
+      "looking for",
+      "finding",
+      "turning on",
+      "calling back"
+     ],
+     "ans": 0,
+     "exp": "찾는 과정은 look for예요. (진행형 looking for)"
+    },
+    {
+     "id": "eniq40",
+     "q": "___ on the lamp, please.",
+     "choices": [
+      "Turn",
+      "Take",
+      "Bring",
+      "Find"
+     ],
+     "ans": 0,
+     "exp": "전원을 켜는 것은 turn on이에요."
+    },
+    {
+     "id": "eniq41",
+     "q": "Can you turn ___ the volume? It is too quiet.",
+     "choices": [
+      "up",
+      "down",
+      "on",
+      "off"
+     ],
+     "ans": 0,
+     "exp": "소리를 키우는 것은 turn up이에요."
+    },
+    {
+     "id": "eniq42",
+     "q": "Give me five minutes. I will call you ___.",
+     "choices": [
+      "back",
+      "on",
+      "up",
+      "down"
+     ],
+     "ans": 0,
+     "exp": "다시 전화하는 것은 call back이에요."
+    }
+   ],
+   "en": [
+    {
+     "id": "enq57",
+     "q": "She works ___, so she is tired.",
+     "choices": [
+      "hard",
+      "hardly",
+      "near",
+      "almost"
+     ],
+     "ans": 0,
+     "exp": "'열심히'는 hard예요. hardly는 '거의 ~않다'예요."
+    },
+    {
+     "id": "enq58",
+     "q": "It is ___ ten o'clock.",
+     "choices": [
+      "nearly",
+      "near",
+      "most",
+      "hard"
+     ],
+     "ans": 0,
+     "exp": "시간 앞 '거의'는 nearly예요."
+    },
+    {
+     "id": "enq59",
+     "q": "___ people were surprised.",
+     "choices": [
+      "Most",
+      "Almost",
+      "Nearly",
+      "Hardly"
+     ],
+     "ans": 0,
+     "exp": "명사 앞 '대부분의'는 Most예요."
+    },
+    {
+     "id": "enq60",
+     "q": "I am ___ in this book.",
+     "choices": [
+      "interested",
+      "interesting",
+      "excited",
+      "boring"
+     ],
+     "ans": 0,
+     "exp": "사람이 흥미를 느끼는 것은 interested예요."
+    },
+    {
+     "id": "enq61",
+     "q": "The coach made me ___ every day.",
+     "choices": [
+      "practice",
+      "practicing",
+      "to practice",
+      "practiced"
+     ],
+     "ans": 0,
+     "exp": "make + 목적어 + 동사원형이에요."
+    }
+   ],
+   "enm": [
+    {
+     "id": "enmq44",
+     "q": "It took an hour to ___ the puzzle.",
+     "choices": [
+      "figure out",
+      "find out",
+      "set up",
+      "turn down"
+     ],
+     "ans": 0,
+     "exp": "머리로 풀어내는 것은 figure out이에요."
+    },
+    {
+     "id": "enmq45",
+     "q": "The plan ___ to be a success.",
+     "choices": [
+      "turned out",
+      "turned down",
+      "set off",
+      "ran out"
+     ],
+     "ans": 0,
+     "exp": "결과가 ~로 드러난 것은 turn out이에요."
+    },
+    {
+     "id": "enmq46",
+     "q": "We need to ___ a meeting for the new task.",
+     "choices": [
+      "set up",
+      "set off",
+      "turn out",
+      "run into"
+     ],
+     "ans": 0,
+     "exp": "회의·일정을 잡는 것은 set up이에요."
+    },
+    {
+     "id": "enmq47",
+     "q": "We have ___ time, so let's hurry.",
+     "choices": [
+      "run out of",
+      "run into",
+      "set up",
+      "deal with"
+     ],
+     "ans": 0,
+     "exp": "다 써서 없어지는 것은 run out of예요."
+    },
+    {
+     "id": "enmq48",
+     "q": "She learned to ___ the pressure of the crisis.",
+     "choices": [
+      "cope with",
+      "deal with",
+      "run into",
+      "set off"
+     ],
+     "ans": 0,
+     "exp": "힘든 압박을 견디는 것은 cope with예요."
+    }
+   ],
+   "ena": [
+    {
+     "id": "enaq42",
+     "q": "The committee ___ ten members.",
+     "choices": [
+      "comprises",
+      "consists",
+      "proceeds",
+      "precedes"
+     ],
+     "ans": 0,
+     "exp": "of 없이 바로 목적어를 받으면 comprises예요."
+    },
+    {
+     "id": "enaq43",
+     "q": "A full review ___ the final decision.",
+     "choices": [
+      "preceded",
+      "proceeded",
+      "affected",
+      "comprised"
+     ],
+     "ans": 0,
+     "exp": "앞섰다는 preceded예요. proceeded는 진행했어요."
+    },
+    {
+     "id": "enaq44",
+     "q": "The new rule ___ the outcome.",
+     "choices": [
+      "affected",
+      "effected",
+      "preceded",
+      "proceeded"
+     ],
+     "ans": 0,
+     "exp": "동사 자리에는 affected예요. effect는 명사예요."
+    },
+    {
+     "id": "enaq45",
+     "q": "We spent ___ money this year.",
+     "choices": [
+      "less",
+      "fewer",
+      "least",
+      "little"
+     ],
+     "ans": 0,
+     "exp": "셀 수 없는 money에는 less예요."
+    },
+    {
+     "id": "enaq46",
+     "q": "She acted ___ her mandate.",
+     "choices": [
+      "by virtue of",
+      "by means of",
+      "in light of",
+      "on behalf of"
+     ],
+     "ans": 0,
+     "exp": "자격·이유를 나타내면 by virtue of예요."
+    }
+   ]
+  }
+ },
+ "jp": {
+  "N1": {
+   "day": {
+    "grammars": [
+     {
+      "grammar": "〜ともなく vs 〜ともなしに (N1)",
+      "desc": "\"무심코 ~하다 vs 무심코 ~하다\" (무의식적 동작: ともなく는 의문사와, ともなしに는 동사와 잘 어울림)",
+      "detail": [
+       "<strong>접속</strong>: 의문사(どこ·誰·いつ) + ともなく / 동사 사전형 + ともなしに (見るともなしに)",
+       "<strong>뜻</strong>: 둘 다 \\\"특별한 의도 없이\\\"라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: どこからともなく歌が聞こえた(어디선가 노랫소리가 들렸다) / テレビを見るともなしに見ていた(무심코 TV를 보고 있었다) — 동사 뒤에는 ともなしに가 자연스러워요.",
+       "<strong>기본 예문</strong>: 誰ともなく、その提案に賛成した。（누구랄 것도 없이 그 제안에 찬성했다.） / テレビを見るともなしに見ていた。（TV를 무심코 보고 있었다.）"
+      ]
+     },
+     {
+      "grammar": "〜ともあろうものが vs 〜といえども (N1)",
+      "desc": "\"~인 주제에 vs ~라 할지라도\" (신분에 어울리지 않는 비난 vs 양보)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + ともあろうものが / 명사·보통형 + といえども",
+       "<strong>뜻</strong>: ともあろうものが는 높은 지위의 사람이 그것에 어울리지 않는 짓을 했을 때의 비난, といえども는 \\\"~라도\\\"라는 양보예요.",
+       "<strong>헷갈리는 포인트</strong>: 責任者ともあろうものが、なぜ黙っていた(책임자라는 사람이 왜 가만히) / 専門家といえども、間違えることはある(전문가라도 틀릴 수 있다) — 비난이면 ともあろうものが예요.",
+       "<strong>기본 예문</strong>: 責任者ともあろうものが、報告を怠るとは。（책임자라는 사람이 보고를 게을리하다니.） / 専門家といえども、判断を誤ることはある。（전문가라도 판단을 그르칠 수 있다.）"
+      ]
+     },
+     {
+      "grammar": "〜の至り vs 〜の極み (N1)",
+      "desc": "\"~하기 그지없음 (감정) vs ~의 극치\" (감정의 절정: 至り는 격식·감사·결의, 極み는 상태의 꼭대기)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + の至り (光栄の至り) / 명사 + の極み (疲労の極み)",
+       "<strong>뜻</strong>: 둘 다 \\\"~하기 그지없다\\\"라는 최고 수준이에요.",
+       "<strong>헷갈리는 포인트</strong>: 光栄の至り(영광 그지없다: 감정) / 疲労の極み(피로의 극치: 상태) — 감사·결의의 감정에는 至り, 상태의 꼭대기에는 極み예요.",
+       "<strong>기본 예문</strong>: お招きいただき、光栄の至りです。（초대해 주셔서 영광 그지없습니다.） / 連日の残業で、疲労の極みに達した。（연일 잔업으로 피로가 극에 달했다.）"
+      ]
+     },
+     {
+      "grammar": "〜に足る vs 〜に足らない (N1)",
+      "desc": "\"~할 가치가 있다 vs ~할 가치가 없다\" (긍정 vs 부정: 足る는 신뢰·가치, 足らない는 하찮음)",
+      "detail": [
+       "<strong>접속</strong>: 명사·동사 사전형 + に足る / 명사·동사 사전형 + に足らない (足りない도 가능)",
+       "<strong>뜻</strong>: に足る는 \\\"~할 만하다·~할 가치가 있다\\\", に足らない는 \\\"~할 가치가 없다\\\"예요.",
+       "<strong>헷갈리는 포인트</strong>: 信頼するに足る人物(신뢰할 만한 인물) / 取るに足らない違い(사소한 차이) — 가치가 없으면 に足らない예요.",
+       "<strong>기본 예문</strong>: 彼は信頼するに足る証拠を出した。（그는 신뢰할 만한 증거를 내놓았다.） / それは取るに足らない誤りだ。（그것은 사소한 오류다.）"
+      ]
+     },
+     {
+      "grammar": "〜かたわら vs 〜そばから (N1)",
+      "desc": "\"~하는 한편 vs ~하자마자\" (본업과 병행 vs 해도 해도 다시)",
+      "detail": [
+       "<strong>접속</strong>: 동사 사전형·명사 + の + かたわら / 동사 て형·ます형 + そばから",
+       "<strong>뜻</strong>: かたわら는 본업을 하면서 다른 일도 함께, そばから는 ~하는 족족 다시 라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: 働くかたわら、研究を続けた(일하면서 연구를 계속) / 片付けるそばから、また散らかる(치우는 족족 또 어질러짐) — 두 가지를 병행하면 かたわら예요.",
+       "<strong>기본 예문</strong>: 彼は工場で働くかたわら、資格の勉強をしている。（그는 공장에서 일하면서 자격 공부를 하고 있다.） / 教えるそばから、忘れてしまう。（가르치는 족족 잊어버린다.）"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "jw111",
+      "w": "様相",
+      "sub": "ようそう",
+      "m": "양상",
+      "ex": "事態の様相が変わった。（사태의 양상이 바뀌었다.）"
+     },
+     {
+      "id": "jw112",
+      "w": "帰趨",
+      "sub": "きすう",
+      "m": "귀추",
+      "ex": "交渉の帰趨が注目される。（협상의 귀추가 주목된다.）"
+     },
+     {
+      "id": "jw113",
+      "w": "顕著",
+      "sub": "けんちょ",
+      "m": "현저함",
+      "ex": "効果は顕著に現れた。（효과는 현저하게 나타났다.）"
+     },
+     {
+      "id": "jw114",
+      "w": "不可欠",
+      "sub": "ふかけつ",
+      "m": "불가결, 없어서는 안 됨",
+      "ex": "現場の経験は不可欠だ。（현장 경험은 없어서는 안 된다.）"
+     },
+     {
+      "id": "jw115",
+      "w": "緻密",
+      "sub": "ちみつ",
+      "m": "치밀함",
+      "ex": "緻密な計画が必要だ。（치밀한 계획이 필요하다.）"
+     },
+     {
+      "id": "jw116",
+      "w": "巧妙",
+      "sub": "こうみょう",
+      "m": "교묘함",
+      "ex": "巧妙な手口に注意しよう。（교묘한 수법에 주의하자.）"
+     },
+     {
+      "id": "jw117",
+      "w": "板挟み",
+      "sub": "いたばさみ",
+      "m": "양쪽 사이에서 난처함",
+      "ex": "上司と部下の板挟みになった。（상사와 부하 사이에서 난처해졌다.）"
+     },
+     {
+      "id": "jw118",
+      "w": "苦慮",
+      "sub": "くりょ",
+      "m": "고심, 어려워함",
+      "ex": "対応に苦慮している。（대응에 고심하고 있다.）"
+     },
+     {
+      "id": "jw119",
+      "w": "念頭",
+      "sub": "ねんとう",
+      "m": "염두",
+      "ex": "安全を念頭に置く。（안전을 염두에 둔다.）"
+     },
+     {
+      "id": "jw120",
+      "w": "杞憂",
+      "sub": "きゆう",
+      "m": "기우",
+      "ex": "それは杞憂に終わった。（그것은 기우로 끝났다.）"
+     }
+    ],
+    "sents": [
+     {
+      "id": "js80",
+      "g": 0,
+      "ko": "누구랄 것도 없이 그 귀추가 화제가 됐어요.",
+      "t": "誰ともなく、その帰趨が話題になった。",
+      "r": "だれともなく、そのきすうがわだいになった。"
+     },
+     {
+      "id": "js81",
+      "g": 0,
+      "ko": "무심코 TV를 보다가 사태의 양상에 놀랐어요.",
+      "t": "テレビを見るともなしに見て、事態の様相に驚いた。",
+      "r": "てれびをみるともなしにみて、じたいのようそうにおどろいた。"
+     },
+     {
+      "id": "js82",
+      "g": 1,
+      "ko": "책임자라는 사람이 안전을 염두에 두지 않았어요.",
+      "t": "責任者ともあろうものが、安全を念頭に置かなかった。",
+      "r": "せきにんしゃともあろうものが、あんぜんをねんとうにおかなかった。"
+     },
+     {
+      "id": "js83",
+      "g": 1,
+      "ko": "전문가라도 교묘한 수법에는 고심해요.",
+      "t": "専門家といえども、巧妙な手口には苦慮する。",
+      "r": "せんもんかといえども、こうみょうなてぐちにはくりょする。"
+     },
+     {
+      "id": "js84",
+      "g": 2,
+      "ko": "치밀한 준비를 할 수 있었던 것은 영광 그지없어요.",
+      "t": "緻密な準備ができたことは、光栄の至りだ。",
+      "r": "ちみつなじゅんびができたことは、こうえいのいたりだ。"
+     },
+     {
+      "id": "js85",
+      "g": 2,
+      "ko": "양쪽 사이에서 난처해져 피로가 극에 달했어요.",
+      "t": "板挟みで、疲労の極みに達した。",
+      "r": "いたばさみで、ひろうのきわみにたっした。"
+     },
+     {
+      "id": "js86",
+      "g": 3,
+      "ko": "그 효과는 현저해서 신뢰할 만한 데이터예요.",
+      "t": "その効果は顕著で、信頼するに足るデータだ。",
+      "r": "そのこうかはけんちょで、しんらいするにたるでーたは。"
+     },
+     {
+      "id": "js87",
+      "g": 3,
+      "ko": "현장 경험은 없어서는 안 되지만 사소한 실수도 있어요.",
+      "t": "現場の経験は不可欠だが、取るに足らないミスもある。",
+      "r": "げんばのけいけんはふかけつだが、とるにたらないみすもある。"
+     },
+     {
+      "id": "js88",
+      "g": 4,
+      "ko": "그는 일하면서 치밀한 연구를 계속하고 있어요.",
+      "t": "彼は働くかたわら、緻密な研究を続けている。",
+      "r": "かれははたらくかたわら、ちみつなけんきゅうをつづけている。"
+     },
+     {
+      "id": "js89",
+      "g": 4,
+      "ko": "확인하는 족족 새로운 문제가 발견돼요. 기우로 끝나지 않아요.",
+      "t": "確認するそばから、新しい問題が見つかる。杞憂では済まない。",
+      "r": "かくにんするそばから、あたらしいもんだいがみつかる。きゆうではすまない。"
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "jpq57",
+     "q": "「どこから___、歌声が聞こえてきた。」 (어디선가)",
+     "choices": [
+      "ともなく",
+      "ともなしに",
+      "ともあろう",
+      "といえども"
+     ],
+     "ans": 0,
+     "exp": "의문사 + ともなく = 어디선가. 「どこからともなく」."
+    },
+    {
+     "id": "jpq58",
+     "q": "「責任者___ものが、報告を怠るとは。」 (책임자라는 사람이)",
+     "choices": [
+      "ともあろう",
+      "といえども",
+      "かたわら",
+      "そばから"
+     ],
+     "ans": 0,
+     "exp": "신분에 어울리지 않는 비난은 ともあろうものが예요."
+    },
+    {
+     "id": "jpq59",
+     "q": "「お招きいただき、光栄の___です。」 (영광 그지없다)",
+     "choices": [
+      "至り",
+      "極み",
+      "念頭",
+      "杞憂"
+     ],
+     "ans": 0,
+     "exp": "감사·결의의 감정에는 の至り예요."
+    },
+    {
+     "id": "jpq60",
+     "q": "「それは取るに___ない誤りだ。」 (사소한)",
+     "choices": [
+      "足ら",
+      "当た",
+      "堪え",
+      "及ば"
+     ],
+     "ans": 0,
+     "exp": "'~할 가치가 없다'는 に足らない예요."
+    },
+    {
+     "id": "jpq61",
+     "q": "「彼は働く___、資格の勉強をしている。」 (일하면서)",
+     "choices": [
+      "かたわら",
+      "そばから",
+      "ともなく",
+      "がてら"
+     ],
+     "ans": 0,
+     "exp": "본업과 병행하는 것은 かたわら예요."
+    }
+   ]
+  }
+ },
+ "topics": {
+  "enz": "wear·look at·listen to",
+  "eni": "take·bring·look for·turn on",
+  "en": "hard·nearly·most·interested",
+  "enm": "figure out·turn down·set up",
+  "ena": "comprise·precede·affect",
+  "n5": "ができる·のが上手·たり",
+  "n4": "させてください·し〜し·そうな",
+  "n3": "うちは·かと思ったら·ことなく",
+  "n2": "とあって·あげく·はともかく",
+  "jp": "ともなく·の至り·に足る"
+ }
+}
