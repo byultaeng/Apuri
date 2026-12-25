@@ -441,11 +441,13 @@ OG_SLUG_TO_KEY = {
 }
 
 
-def og_meta_block(slug):
-    """og:* · twitter:* 메타 태그 블록. slug 는 jp/en/all 또는 jp-ios/en-ios/all-ios."""
+def og_meta_block(slug, page_url=None):
+    """og:* · twitter:* 메타 태그 블록. slug 는 jp/en/all 또는 jp-ios/en-ios/all-ios.
+    page_url 을 주면 og:url 만 그 주소로 바꾼다(루트 /Apuri/ 는 OG-META 의 jp 문구·이미지를 그대로 쓴다)."""
     key = OG_SLUG_TO_KEY[slug]
     meta = OG_META[key]
-    page_url = "%s/%s/" % (OG_SITE_URL, slug)
+    if page_url is None:
+        page_url = "%s/%s/" % (OG_SITE_URL, slug)
     image_url = "%s/assets/%s?v=%s" % (OG_SITE_URL, meta["image"], OG_IMAGE_VERSION)
     e = lambda v: html.escape(v, quote=True)
     lines = [
@@ -4601,6 +4603,7 @@ def build_hub_html(version):
 
     b0e1313 에서 허브를 리다이렉트로 바꾼 뒤에도 다음 동기화가 예전 허브로 덮어쓰지 않도록
     반환 문자열을 docs/index.html 과 완전히 동일하게 고정한다. version 인자는 호출부 호환용.
+    루트 주소(https://byultaeng.github.io/Apuri/)를 공유해도 미리보기가 뜨도록 JP OG 메타(og-jp.png)를 넣는다.
     """
     return """<!DOCTYPE html>
 <html lang="ko">
@@ -4609,7 +4612,7 @@ def build_hub_html(version):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fluentia JP로 이동 중…</title>
 <link rel="canonical" href="https://byultaeng.github.io/Apuri/jp/">
-<meta http-equiv="refresh" content="0; url=./jp/">
+""" + og_meta_block("jp", OG_SITE_URL + "/") + """<meta http-equiv="refresh" content="0; url=./jp/">
 <script>
   // 허브 없이 /Apuri/jp/로 바로 이동. 기존 UTM 쿼리스트링과 해시는 그대로 보존한다.
   location.replace('./jp/' + location.search + location.hash);
@@ -4669,6 +4672,8 @@ def build_all_html(source_text, version):
     s = inject_version(s, version, True)
     s = inject_settings(s, "all", "../notices.json")
     s = apply_en_news_html(s, "all", "../audio/")
+    # 통합 웹앱 첫 화면(스플래시) — EN·JP 와 같은 스타일, 인디고 톤
+    s = inject_splash(s, ALL_CFG)
     if "</head>" not in s:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
     return s.replace("</head>", variant_pwa_block(ALL_CFG) + og_meta_block("all") + "</head>", 1)
@@ -4840,39 +4845,109 @@ renderSent();
 updateDayProgress();
 """
 
-# 진입 스플래시 (EN·JP 전용 웹앱에만 넣는다. APK 가 불러오는 all·TH 와 미니앱 원본에는 넣지 않음) — fe50003 역반영
+# 첫 화면(스플래시) — Fluentia EN · JP · 통합(all) 웹앱과 대응 *-ios 에만 넣는다.
+# (TH 와 미니앱 원본·apk-src 에는 넣지 않는다)
+# 앱을 열 때 1회 약 0.95초 보였다가 0.3초 페이드아웃으로 사라지고, 화면 아무 곳이나 탭하면 바로 닫힌다.
+# 같은 탭에서의 단순 새로고침은 sessionStorage 플래그로 건너뛰고, 앱을 새로 열 때는 다시 보인다.
 SPLASH_CSS = """
-  /* 진입 스플래시: 아이콘 + 로딩 표시, 약 1초 뒤 사라진다 */
-  #splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .35s ease}
-  #splash.hide{opacity:0;pointer-events:none}
-  #splash img{width:112px;height:112px;border-radius:26px}
-  #splash .splash-name{font-size:26px;font-weight:800;color:var(--ink)}
-  #splash .splash-spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--accent);animation:splashSpin .8s linear infinite}
-  #splash .splash-dots{font-size:20px;font-weight:700;color:var(--ink-muted);letter-spacing:4px}
-  #splash .splash-dots span{animation:splashDot 1.2s infinite}
-  #splash .splash-dots span:nth-child(2){animation-delay:.2s}
-  #splash .splash-dots span:nth-child(3){animation-delay:.4s}
-  @keyframes splashSpin{to{transform:rotate(360deg)}}
-  @keyframes splashDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  /* 첫 화면(스플래시): 앱을 열 때 잠깐 뜨는 브랜드 화면 — 약 0.95초 뒤 0.3초 페이드아웃, 화면을 탭하면 즉시 닫힘 */
+  #splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(165deg,var(--sp-bg1) 0%,var(--sp-bg2) 100%);font-family:inherit;color:#1B1A17;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;opacity:1;transition:opacity .3s ease}
+  #splash::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,var(--sp-glow) 0%,rgba(255,255,255,0) 62%);pointer-events:none}
+  #splash.splash-out{opacity:0;pointer-events:none}
+  #splash .splash-inner{position:relative;display:flex;flex-direction:column;align-items:center;animation:splashIn .5s ease both}
+  #splash .splash-icon{display:block;width:108px;height:108px;border-radius:26px;box-shadow:0 16px 34px var(--sp-shadow),0 4px 10px rgba(27,26,23,.10)}
+  #splash .splash-name{margin-top:22px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--sp-accent)}
+  #splash .splash-point{color:#E11D48}
+  #splash .splash-sub{margin-top:10px;font-size:14px;font-weight:600;line-height:1.45;letter-spacing:.01em;color:#5F5A51;word-break:keep-all}
+  #splash .splash-bar{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));width:112px;height:4px;margin-left:-56px;border-radius:999px;background:var(--sp-track);overflow:hidden}
+  #splash .splash-bar i{display:block;width:42%;height:100%;border-radius:999px;background:var(--sp-accent);animation:splashSlide 1.05s cubic-bezier(.45,0,.55,1) infinite}
+  @keyframes splashIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes splashSlide{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
+  @media (prefers-reduced-motion: reduce){
+    #splash{transition:none}
+    #splash .splash-inner{animation:none}
+    #splash .splash-bar i{animation:none;width:100%;transform:none;opacity:.7}
+  }
 """
 
-SPLASH_HTML = """<div id="splash" role="status" aria-label="불러오는 중">
-  <img src="../icons/icon-192.png" alt="%(title)s 아이콘">
-  <div class="splash-name">%(title)s</div>
-  <div class="splash-spin"></div>
-  <div class="splash-dots"><span>●</span><span>●</span><span>●</span></div>
+SPLASH_VARIANTS = {
+    "jp": {
+        "name_html": "Fluentia JP",
+        "sub": "매일 NHK 뉴스 청해 · JLPT N5~N1",
+        "bg1": "#FFFBFB", "bg2": "#F6EEEA", "accent": "#E11D48",
+        "glow": "rgba(225,29,72,.10)", "shadow": "rgba(225,29,72,.22)", "track": "rgba(225,29,72,.16)",
+    },
+    "en": {
+        "name_html": "Fluentia EN",
+        "sub": "매일 BBC 뉴스 리스닝 · 5단계 레벨",
+        "bg1": "#FAFCFF", "bg2": "#EDF0F4", "accent": "#2563EB",
+        "glow": "rgba(37,99,235,.10)", "shadow": "rgba(37,99,235,.22)", "track": "rgba(37,99,235,.16)",
+    },
+    "all": {
+        "name_html": 'Fluentia<span class="splash-point">.</span>',
+        "sub": "영어 · 일본어 매일 뉴스 듣기 &amp; 복습",
+        "bg1": "#FCFBFF", "bg2": "#F0EEF5", "accent": "#4338CA",
+        "glow": "rgba(67,56,202,.10)", "shadow": "rgba(67,56,202,.22)", "track": "rgba(67,56,202,.16)",
+    },
+}
+
+SPLASH_HTML = """<div id="splash" role="status" aria-label="__LABEL__" style="__VARS__">
+  <div class="splash-inner">
+    <img class="splash-icon" src="../icons/icon-512.png" alt="" width="108" height="108">
+    <div class="splash-name">__NAME__</div>
+    <div class="splash-sub">__SUB__</div>
+  </div>
+  <div class="splash-bar" aria-hidden="true"><i></i></div>
 </div>
 <script>
-(function(){var t=Date.now();function hide(){var el=document.getElementById('splash');if(!el)return;var w=Math.max(0,2000-(Date.now()-t));setTimeout(function(){el.classList.add('hide');setTimeout(function(){el.remove();},400);},w);}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,3000);})();
+(function(){
+  var el=document.getElementById('splash');
+  if(!el)return;
+  var KEY='fluentia_splash_seen___KEY___v1';
+  var seen=false,reload=false;
+  try{seen=sessionStorage.getItem(KEY)==='1';}catch(e){}
+  try{var n=performance.getEntriesByType('navigation')[0];reload=!!n&&n.type==='reload';}catch(e){}
+  if(seen||reload){try{sessionStorage.setItem(KEY,'1');}catch(e){} if(el.parentNode)el.parentNode.removeChild(el); return;}
+  try{sessionStorage.setItem(KEY,'1');}catch(e){}
+  var reduce=false;
+  try{reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
+  var done=false,timer=0;
+  function dismiss(){
+    if(done)return;done=true;clearTimeout(timer);
+    el.removeEventListener('pointerdown',dismiss);
+    el.removeEventListener('click',dismiss);
+    el.removeEventListener('keydown',onKey);
+    if(reduce){if(el.parentNode)el.parentNode.removeChild(el);return;}
+    el.classList.add('splash-out');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},340);
+  }
+  function onKey(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();dismiss();}}
+  el.addEventListener('pointerdown',dismiss);
+  el.addEventListener('click',dismiss);
+  el.addEventListener('keydown',onKey);
+  timer=setTimeout(dismiss, reduce?700:950);
+})();
 </script>
 """
 
 
 def inject_splash(s, cfg):
-    """EN·JP 전용 웹앱 진입 스플래시: 스타일과 본문 주입."""
+    """Fluentia EN·JP·통합(all) 웹앱 첫 화면(스플래시): 스타일과 본문 주입. *-ios 는 같은 생성물에서 파생된다."""
+    lang = cfg["lang"]
+    if lang not in SPLASH_VARIANTS:
+        raise RuntimeError("스플래시 설정이 없는 앱입니다: %s" % lang)
+    meta = SPLASH_VARIANTS[lang]
     # 테마 CSS 앞에 넣어 순서를 뮤즈 배포본(스플래시 → 테마)과 같게 둔다.
     s = _sub_once(r"\n  /\* ===== 테마", lambda m: SPLASH_CSS + m.group(0), s, "스플래시 CSS")
-    return _sub_once(r"(<body[^>]*>\n)", lambda m: m.group(1) + SPLASH_HTML % {"title": cfg["title"]}, s, "스플래시 HTML")
+    vars_css = ("--sp-bg1:%(bg1)s;--sp-bg2:%(bg2)s;--sp-accent:%(accent)s;--sp-glow:%(glow)s;"
+                "--sp-shadow:%(shadow)s;--sp-track:%(track)s" % meta)
+    block = (SPLASH_HTML
+             .replace("__LABEL__", "%s 시작 중" % cfg["title"])
+             .replace("__VARS__", vars_css)
+             .replace("__NAME__", meta["name_html"])
+             .replace("__SUB__", meta["sub"])
+             .replace("___KEY___", "_" + lang + "_"))
+    return _sub_once(r"(<body[^>]*>\n)", lambda m: m.group(1) + block, s, "스플래시 HTML")
 
 
 def strip_fluentia_en_levels(s):

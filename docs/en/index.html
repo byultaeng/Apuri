@@ -717,18 +717,24 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
     .card { padding: 16px; }
     .nav-row .btn { min-width: 88px; }
   }
-  /* 진입 스플래시: 아이콘 + 로딩 표시, 약 1초 뒤 사라진다 */
-  #splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .35s ease}
-  #splash.hide{opacity:0;pointer-events:none}
-  #splash img{width:112px;height:112px;border-radius:26px}
-  #splash .splash-name{font-size:26px;font-weight:800;color:var(--ink)}
-  #splash .splash-spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--accent);animation:splashSpin .8s linear infinite}
-  #splash .splash-dots{font-size:20px;font-weight:700;color:var(--ink-muted);letter-spacing:4px}
-  #splash .splash-dots span{animation:splashDot 1.2s infinite}
-  #splash .splash-dots span:nth-child(2){animation-delay:.2s}
-  #splash .splash-dots span:nth-child(3){animation-delay:.4s}
-  @keyframes splashSpin{to{transform:rotate(360deg)}}
-  @keyframes splashDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  /* 첫 화면(스플래시): 앱을 열 때 잠깐 뜨는 브랜드 화면 — 약 0.95초 뒤 0.3초 페이드아웃, 화면을 탭하면 즉시 닫힘 */
+  #splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(165deg,var(--sp-bg1) 0%,var(--sp-bg2) 100%);font-family:inherit;color:#1B1A17;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;opacity:1;transition:opacity .3s ease}
+  #splash::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,var(--sp-glow) 0%,rgba(255,255,255,0) 62%);pointer-events:none}
+  #splash.splash-out{opacity:0;pointer-events:none}
+  #splash .splash-inner{position:relative;display:flex;flex-direction:column;align-items:center;animation:splashIn .5s ease both}
+  #splash .splash-icon{display:block;width:108px;height:108px;border-radius:26px;box-shadow:0 16px 34px var(--sp-shadow),0 4px 10px rgba(27,26,23,.10)}
+  #splash .splash-name{margin-top:22px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--sp-accent)}
+  #splash .splash-point{color:#E11D48}
+  #splash .splash-sub{margin-top:10px;font-size:14px;font-weight:600;line-height:1.45;letter-spacing:.01em;color:#5F5A51;word-break:keep-all}
+  #splash .splash-bar{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));width:112px;height:4px;margin-left:-56px;border-radius:999px;background:var(--sp-track);overflow:hidden}
+  #splash .splash-bar i{display:block;width:42%;height:100%;border-radius:999px;background:var(--sp-accent);animation:splashSlide 1.05s cubic-bezier(.45,0,.55,1) infinite}
+  @keyframes splashIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes splashSlide{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
+  @media (prefers-reduced-motion: reduce){
+    #splash{transition:none}
+    #splash .splash-inner{animation:none}
+    #splash .splash-bar i{animation:none;width:100%;transform:none;opacity:.7}
+  }
 
   /* ===== 테마 (겨울·봄·여름·가을·자연) — 가독성 우선, 본문 대비 유지 ===== */
   html[data-theme="snow"] { --bg:#EDF3FA; --surface:#FFFFFF; --surface-sub:#DFEBF7; --ink:#16202B; --ink-muted:#43576B; --line:#C4D9EC; --accent:#1D6FB8; --accent-soft:#D6EAF8; --accent-ink:#124E82; --jp:#BE123C; --jp-soft:#FFE4E6; --kr:#0F766E; --kr-soft:#CCFBF1; --shadow:0 2px 10px rgba(22,32,43,.08); }
@@ -926,14 +932,42 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 <!-- OG-META-END -->
 </head>
 <body>
-<div id="splash" role="status" aria-label="불러오는 중">
-  <img src="../icons/icon-192.png" alt="Fluentia EN 아이콘">
-  <div class="splash-name">Fluentia EN</div>
-  <div class="splash-spin"></div>
-  <div class="splash-dots"><span>●</span><span>●</span><span>●</span></div>
+<div id="splash" role="status" aria-label="Fluentia EN 시작 중" style="--sp-bg1:#FAFCFF;--sp-bg2:#EDF0F4;--sp-accent:#2563EB;--sp-glow:rgba(37,99,235,.10);--sp-shadow:rgba(37,99,235,.22);--sp-track:rgba(37,99,235,.16)">
+  <div class="splash-inner">
+    <img class="splash-icon" src="../icons/icon-512.png" alt="" width="108" height="108">
+    <div class="splash-name">Fluentia EN</div>
+    <div class="splash-sub">매일 BBC 뉴스 리스닝 · 5단계 레벨</div>
+  </div>
+  <div class="splash-bar" aria-hidden="true"><i></i></div>
 </div>
 <script>
-(function(){var t=Date.now();function hide(){var el=document.getElementById('splash');if(!el)return;var w=Math.max(0,2000-(Date.now()-t));setTimeout(function(){el.classList.add('hide');setTimeout(function(){el.remove();},400);},w);}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,3000);})();
+(function(){
+  var el=document.getElementById('splash');
+  if(!el)return;
+  var KEY='fluentia_splash_seen_en_v1';
+  var seen=false,reload=false;
+  try{seen=sessionStorage.getItem(KEY)==='1';}catch(e){}
+  try{var n=performance.getEntriesByType('navigation')[0];reload=!!n&&n.type==='reload';}catch(e){}
+  if(seen||reload){try{sessionStorage.setItem(KEY,'1');}catch(e){} if(el.parentNode)el.parentNode.removeChild(el); return;}
+  try{sessionStorage.setItem(KEY,'1');}catch(e){}
+  var reduce=false;
+  try{reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
+  var done=false,timer=0;
+  function dismiss(){
+    if(done)return;done=true;clearTimeout(timer);
+    el.removeEventListener('pointerdown',dismiss);
+    el.removeEventListener('click',dismiss);
+    el.removeEventListener('keydown',onKey);
+    if(reduce){if(el.parentNode)el.parentNode.removeChild(el);return;}
+    el.classList.add('splash-out');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},340);
+  }
+  function onKey(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();dismiss();}}
+  el.addEventListener('pointerdown',dismiss);
+  el.addEventListener('click',dismiss);
+  el.addEventListener('keydown',onKey);
+  timer=setTimeout(dismiss, reduce?700:950);
+})();
 </script>
 <div class="wrap" id="appRoot">
   <div class="top-bar">
@@ -1249,7 +1283,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v108-4feb621cafd4';
+const APP_VERSION = 'lang-study-v109-4feb621cafd4';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
