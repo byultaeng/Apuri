@@ -73,6 +73,9 @@ D11_CLIPS_JSON = os.path.join(D11_AUDIO_SRC, "d11_clips.json")
 DAY12_JSON = os.path.join(ROOT, "day12_content.json")
 D12_AUDIO_SRC = os.path.join(ROOT, "d12_audio")
 D12_CLIPS_JSON = os.path.join(D12_AUDIO_SRC, "d12_clips.json")
+# v46 단어 난이도 교체분 오디오(v45_audio/): add=새 bank_* 키, replace=교체된 단어 id 클립 값(JP·EN US/GB)
+V45_AUDIO_SRC = os.path.join(ROOT, "v45_audio")
+V45_CLIPS_JSON = os.path.join(V45_AUDIO_SRC, "v45_clips.json")
 # v39 퀴즈 정답 문장 듣기 보완: 퀴즈 해설의 '정답 문장 듣기'가 v31 문장 정규화 이후
 # 기존 qlx 키와 어긋나 무음이 되던 문제를 별칭 키 + 누락 클립으로 메운다.
 QUIZFIX_AUDIO_SRC = os.path.join(ROOT, "quizfix_audio")
@@ -626,7 +629,21 @@ def source_hash():
         with open(QUIZFIX_CLIPS_JSON, "rb") as f:
             h.update(b"clips:")
             h.update(f.read())
-    return h.hexdigest(), names, knames, hnames, d10names, jpnews_names, ennews_names, d11names, quizfixnames, d12names
+    h.update(b"\0v45\0")
+    v45names = []
+    if os.path.isdir(V45_AUDIO_SRC):
+        v45names = sorted(n for n in os.listdir(V45_AUDIO_SRC) if n.lower().endswith(".mp3"))
+        for name in v45names:
+            p = os.path.join(V45_AUDIO_SRC, name)
+            with open(p, "rb") as f:
+                h.update(name.encode("utf-8"))
+                h.update(b":")
+                h.update(hashlib.sha256(f.read()).digest())
+    if os.path.isfile(V45_CLIPS_JSON):
+        with open(V45_CLIPS_JSON, "rb") as f:
+            h.update(b"clips:")
+            h.update(f.read())
+    return h.hexdigest(), names, knames, hnames, d10names, jpnews_names, ennews_names, d11names, quizfixnames, d12names, v45names
 
 
 _NEWS_MOD = None
@@ -4404,6 +4421,69 @@ def inject_day12_audio_clips(s):
     return _append_audio_clips(s, _load_d12_clips(), "Day 12")
 
 
+_V45_CLIPS_CACHE = None
+
+
+def _load_v45_clips():
+    """v45_audio/v45_clips.json: v46 단어 난이도 교체분 오디오(add·replace)."""
+    global _V45_CLIPS_CACHE
+    if _V45_CLIPS_CACHE is None:
+        if not os.path.isfile(V45_CLIPS_JSON):
+            _V45_CLIPS_CACHE = {"add": {}, "replace": {}}
+        else:
+            with open(V45_CLIPS_JSON, "r", encoding="utf-8") as f:
+                _V45_CLIPS_CACHE = json.load(f)
+    return _V45_CLIPS_CACHE
+
+
+def _v45_clip_key(k):
+    if re.match(r"^[A-Za-z_$][A-Za-z0-9_$]*$", k):
+        return k
+    return "'" + k.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def inject_v45_audio_clips(s):
+    """v46: 단어 난이도 교체분 오디오를 반영한다(멱등).
+    replace 키는 기존 줄의 경로·구간만 바꾸고(키 손실 0), add 키는 AUDIO_CLIPS 끝에 새 줄로 잇는다."""
+    if "const HANMAL_LEVELS = " in s:
+        return s
+    data = _load_v45_clips()
+    if not data.get("add") and not data.get("replace"):
+        return s
+    m = re.search(r"const AUDIO_CLIPS = \{\n(.*?)\n\};", s, re.S)
+    if not m:
+        raise RuntimeError("v46 오디오 주입 실패: AUDIO_CLIPS 블록을 찾지 못했습니다")
+    block = m.group(1)
+    prefix = "../audio/" if "['../audio/" in s else "audio/"
+
+    def clip_expr(v):
+        path, a, b = v[0], float(v[1]), float(v[2])
+        if path.startswith("audio/") and prefix != "audio/":
+            path = prefix + path[len("audio/"):]
+        return "['%s', %.3f, %.3f]" % (path, a, b)
+
+    extra_add = {}
+    for key, v in data.get("replace", {}).items():
+        pat = re.compile(r"(^[ \t]*" + re.escape(key) + r":\s*)\[[^\]]*\]", re.M)
+        if pat.search(block):
+            block = pat.sub(lambda mm, v=v: mm.group(1) + clip_expr(v), block, count=1)
+        else:
+            extra_add[key] = v
+    have = set(x.group(1) for x in re.finditer(r"^\s*'([^']+)'\s*:", block, re.M))
+    have |= set(x.group(1) for x in re.finditer(r"^\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*:", block, re.M))
+    lines = []
+    for key, v in list(data.get("add", {}).items()) + list(extra_add.items()):
+        if key in have:
+            continue
+        lines.append("  %s: %s," % (_v45_clip_key(key), clip_expr(v)))
+    if lines:
+        body = block.rstrip()
+        if not body.endswith(","):
+            body += ","
+        block = body + "\n" + "\n".join(lines)
+    return s[:m.start(1)] + block + s[m.end(1):]
+
+
 _DAY12_CACHE = None
 
 
@@ -4503,6 +4583,7 @@ def inject_settings_extra(s):
     s = inject_day10_audio_clips(s)
     s = inject_day11_audio_clips(s)
     s = inject_day12_audio_clips(s)
+    s = inject_v45_audio_clips(s)
     s = inject_quizfix_audio_clips(s)
     s = inject_day11_content(s)
     s = inject_day12_content(s)
@@ -5522,7 +5603,7 @@ def main():
         sys.stderr.write("Hanmal 데이터(hanmal_template.html / hanmal_levels.json / hanmal_audio/)를 찾을 수 없습니다\n")
         return 2
 
-    cur_hash, audio_names, fluentia_jp_audio_names, hanmal_audio_names, d10_audio_names, jp_news_audio_names, en_news_audio_names, d11_audio_names, quizfix_audio_names, d12_audio_names = source_hash()
+    cur_hash, audio_names, fluentia_jp_audio_names, hanmal_audio_names, d10_audio_names, jp_news_audio_names, en_news_audio_names, d11_audio_names, quizfix_audio_names, d12_audio_names, v45_audio_names = source_hash()
     prev_hash = ""
     if os.path.isfile(HASH_FILE):
         with open(HASH_FILE, "r", encoding="utf-8") as f:
@@ -5608,7 +5689,7 @@ def main():
     # EN·JP·통합·TH 웹앱이 쓰는 오디오를 모두 docs/audio/ 에 둔다(APK 실시간 로딩용).
     want = (set(audio_names) | set(fluentia_jp_audio_names) | set(hanmal_audio_names) | set(d10_audio_names)
             | set(jp_news_audio_names) | set(en_news_audio_names) | set(d11_audio_names) | set(quizfix_audio_names)
-            | set(d12_audio_names))
+            | set(d12_audio_names) | set(v45_audio_names))
     audio_jobs = ([(SRC_AUDIO, name) for name in audio_names]
                   + [(FLUENTIA_JP_AUDIO_SRC, name) for name in fluentia_jp_audio_names]
                   + [(HANMAL_AUDIO_SRC, name) for name in hanmal_audio_names]
@@ -5617,7 +5698,8 @@ def main():
                   + [(EN_NEWS_AUDIO_SRC, name) for name in en_news_audio_names]
                   + [(D11_AUDIO_SRC, name) for name in d11_audio_names]
                   + [(QUIZFIX_AUDIO_SRC, name) for name in quizfix_audio_names]
-                  + [(D12_AUDIO_SRC, name) for name in d12_audio_names])
+                  + [(D12_AUDIO_SRC, name) for name in d12_audio_names]
+                  + [(V45_AUDIO_SRC, name) for name in v45_audio_names])
     for src_dir, name in audio_jobs:
         src = os.path.join(src_dir, name)
         dst = os.path.join(DOCS_AUDIO, name)

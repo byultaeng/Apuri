@@ -750,57 +750,57 @@
      },
      {
       "id": "enmw115",
-      "w": "task",
+      "w": "stakeholder",
       "sub": "명사",
       "pos": "명사",
-      "m": "업무, 과제",
-      "ex": "This task is urgent.",
-      "exm": "이 업무는 급해요."
+      "m": "이해관계자",
+      "ex": "Inform every stakeholder before the launch.",
+      "exm": "출시 전에 모든 이해관계자에게 알리세요."
      },
      {
       "id": "enmw116",
-      "w": "process",
+      "w": "succession",
       "sub": "명사",
       "pos": "명사",
-      "m": "절차, 과정",
-      "ex": "The process is simple.",
-      "exm": "그 절차는 간단해요."
+      "m": "승계, 후계",
+      "ex": "Succession planning starts early at this firm.",
+      "exm": "이 회사는 승계 계획을 일찍 시작해요."
      },
      {
       "id": "enmw117",
-      "w": "data",
+      "w": "deliverable",
       "sub": "명사",
       "pos": "명사",
-      "m": "데이터, 자료",
-      "ex": "Check the data again.",
-      "exm": "데이터를 다시 확인하세요."
+      "m": "성과물, 납품물",
+      "ex": "Each milestone has a clear deliverable.",
+      "exm": "각 단계마다 명확한 성과물이 있어요."
      },
      {
       "id": "enmw118",
-      "w": "report",
+      "w": "audit trail",
       "sub": "명사",
       "pos": "명사",
-      "m": "보고서",
-      "ex": "I sent the report.",
-      "exm": "보고서를 보냈어요."
+      "m": "감사 추적 기록",
+      "ex": "Keep an audit trail for every payment.",
+      "exm": "모든 지급에 감사 추적 기록을 남기세요."
      },
      {
       "id": "enmw119",
-      "w": "risk",
+      "w": "mitigation",
       "sub": "명사",
       "pos": "명사",
-      "m": "위험, 리스크",
-      "ex": "The risk is small.",
-      "exm": "위험은 작아요."
+      "m": "완화, 경감",
+      "ex": "Risk mitigation is part of every project plan.",
+      "exm": "위험 완화는 모든 프로젝트 계획의 일부예요."
      },
      {
       "id": "enmw120",
-      "w": "cost",
+      "w": "overrun",
       "sub": "명사",
       "pos": "명사",
-      "m": "비용",
-      "ex": "The cost is too high.",
-      "exm": "비용이 너무 높아요."
+      "m": "초과 지출",
+      "ex": "The project suffered a serious budget overrun.",
+      "exm": "프로젝트가 심각한 예산 초과를 겪었어요."
      }
     ],
     "sents": [

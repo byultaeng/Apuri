@@ -1,0 +1,477 @@
+{
+ "note": "v46 단어 난이도 교체분 여성 TTS(JP ja-jp-assistant-1 · EN US Aoede · EN GB en-gb-assistant-3). add=새 키, replace=기존 단어 클립 값 교체.",
+ "add": {
+  "bank_jp_鳥瞰": [
+   "audio/v45_jp_1.mp3",
+   0.0,
+   0.616
+  ],
+  "bank_jp_俯瞰": [
+   "audio/v45_jp_1.mp3",
+   1.406,
+   1.897
+  ],
+  "bank_jp_乖離": [
+   "audio/v45_jp_1.mp3",
+   2.8,
+   3.299
+  ],
+  "bank_jp_逡巡": [
+   "audio/v45_jp_1.mp3",
+   4.126,
+   4.851
+  ],
+  "bank_jp_示唆": [
+   "audio/v45_jp_1.mp3",
+   5.636,
+   6.138
+  ],
+  "bank_jp_助長": [
+   "audio/v45_jp_1.mp3",
+   6.972,
+   7.518
+  ],
+  "bank_jp_矯正": [
+   "audio/v45_jp_1.mp3",
+   8.329,
+   8.991
+  ],
+  "bank_jp_払拭": [
+   "audio/v45_jp_1.mp3",
+   9.791,
+   10.434
+  ],
+  "bank_jp_踏襲": [
+   "audio/v45_jp_1.mp3",
+   11.257,
+   11.97
+  ],
+  "bank_jp_遡及": [
+   "audio/v45_jp_1.mp3",
+   12.663,
+   13.25
+  ],
+  "bank_jp_斟酌": [
+   "audio/v45_jp_2.mp3",
+   0.0,
+   0.836
+  ],
+  "bank_jp_鑑みる": [
+   "audio/v45_jp_2.mp3",
+   1.567,
+   2.328
+  ],
+  "bank_jp_払底": [
+   "audio/v45_jp_2.mp3",
+   3.094,
+   3.818
+  ],
+  "bank_jp_逼迫": [
+   "audio/v45_jp_2.mp3",
+   4.438,
+   5.169
+  ],
+  "bank_jp_是認": [
+   "audio/v45_jp_2.mp3",
+   5.883,
+   6.445
+  ],
+  "bank_jp_看過": [
+   "audio/v45_jp_2.mp3",
+   7.156,
+   7.701
+  ],
+  "bank_jp_閑却": [
+   "audio/v45_jp_2.mp3",
+   8.413,
+   9.135
+  ],
+  "bank_jp_等閑": [
+   "audio/v45_jp_2.mp3",
+   9.879,
+   10.562
+  ],
+  "bank_jp_疎か": [
+   "audio/v45_jp_2.mp3",
+   11.291,
+   11.899
+  ],
+  "bank_jp_省察": [
+   "audio/v45_jp_2.mp3",
+   12.603,
+   13.47
+  ],
+  "bank_jp_内省": [
+   "audio/v45_jp_3.mp3",
+   0.0,
+   0.779
+  ],
+  "bank_jp_画策": [
+   "audio/v45_jp_3.mp3",
+   1.552,
+   2.293
+  ],
+  "bank_jp_目論む": [
+   "audio/v45_jp_3.mp3",
+   3.06,
+   3.736
+  ],
+  "bank_jp_企図": [
+   "audio/v45_jp_3.mp3",
+   4.486,
+   4.863
+  ],
+  "bank_jp_顧みる": [
+   "audio/v45_jp_3.mp3",
+   5.603,
+   6.349
+  ],
+  "bank_jp_変遷": [
+   "audio/v45_jp_3.mp3",
+   7.126,
+   7.837
+  ],
+  "bank_jp_動向": [
+   "audio/v45_jp_3.mp3",
+   8.542,
+   9.308
+  ],
+  "bank_jp_需給": [
+   "audio/v45_jp_3.mp3",
+   9.992,
+   10.677
+  ],
+  "bank_jp_基盤": [
+   "audio/v45_jp_3.mp3",
+   11.282,
+   11.84
+  ],
+  "bank_jp_枠組み": [
+   "audio/v45_jp_3.mp3",
+   12.523,
+   13.15
+  ],
+  "bank_jp_折り合い": [
+   "audio/v45_jp_4.mp3",
+   0.0,
+   0.637
+  ],
+  "bank_jp_見送り": [
+   "audio/v45_jp_4.mp3",
+   1.344,
+   2.085
+  ],
+  "bank_jp_持ち越し": [
+   "audio/v45_jp_4.mp3",
+   2.806,
+   3.596
+  ],
+  "bank_jp_兼ね合い": [
+   "audio/v45_jp_4.mp3",
+   4.308,
+   4.965
+  ],
+  "bank_jp_打ち切り": [
+   "audio/v45_jp_4.mp3",
+   5.699,
+   6.374
+  ],
+  "bank_jp_得意先": [
+   "audio/v45_jp_4.mp3",
+   7.114,
+   7.965
+  ],
+  "bank_jp_発注": [
+   "audio/v45_jp_4.mp3",
+   8.662,
+   9.429
+  ],
+  "bank_jp_納品": [
+   "audio/v45_jp_4.mp3",
+   10.141,
+   10.885
+  ],
+  "bank_jp_仕入れ": [
+   "audio/v45_jp_4.mp3",
+   11.557,
+   12.212
+  ],
+  "bank_jp_歩合": [
+   "audio/v45_jp_4.mp3",
+   12.954,
+   13.55
+  ],
+  "bank_jp_割賦": [
+   "audio/v45_jp_5.mp3",
+   0.0,
+   0.581
+  ],
+  "bank_jp_元金": [
+   "audio/v45_jp_5.mp3",
+   1.499,
+   2.233
+  ],
+  "bank_jp_融資": [
+   "audio/v45_jp_5.mp3",
+   3.059,
+   3.677
+  ],
+  "bank_jp_資金繰り": [
+   "audio/v45_jp_5.mp3",
+   4.483,
+   5.337
+  ],
+  "bank_jp_損益": [
+   "audio/v45_jp_5.mp3",
+   6.149,
+   6.943
+  ],
+  "bank_jp_採算": [
+   "audio/v45_jp_5.mp3",
+   7.722,
+   8.531
+  ],
+  "bank_jp_見積書": [
+   "audio/v45_jp_5.mp3",
+   9.25,
+   10.112
+  ],
+  "bank_jp_請求書": [
+   "audio/v45_jp_5.mp3",
+   10.783,
+   11.807
+  ],
+  "bank_jp_領収証": [
+   "audio/v45_jp_5.mp3",
+   12.511,
+   13.408
+  ],
+  "bank_jp_契約書": [
+   "audio/v45_jp_5.mp3",
+   14.1,
+   14.93
+  ],
+  "bank_jp_稟議": [
+   "audio/v45_jp_6.mp3",
+   0.0,
+   0.463
+  ],
+  "bank_jp_擦り合わせ": [
+   "audio/v45_jp_6.mp3",
+   1.15,
+   2.05
+  ],
+  "bank_jp_駆け引き": [
+   "audio/v45_jp_6.mp3",
+   2.739,
+   3.435
+  ],
+  "bank_jp_検収": [
+   "audio/v45_jp_6.mp3",
+   4.117,
+   4.83
+  ],
+  "bank_jp_与信": [
+   "audio/v45_jp_6.mp3",
+   5.489,
+   6.019
+  ],
+  "bank_en_amenable": [
+   "audio/v45_en_us_1.mp3",
+   0.0,
+   0.585
+  ],
+  "bank_en_contentious": [
+   "audio/v45_en_us_1.mp3",
+   1.159,
+   2.184
+  ],
+  "bank_en_scathing": [
+   "audio/v45_en_us_1.mp3",
+   2.757,
+   3.551
+  ],
+  "bank_en_nascent": [
+   "audio/v45_en_us_1.mp3",
+   4.442,
+   5.138
+  ],
+  "bank_en_prudent": [
+   "audio/v45_en_us_1.mp3",
+   5.881,
+   6.48
+  ],
+  "bank_en_unwarranted": [
+   "audio/v45_en_us_1.mp3",
+   7.315,
+   8.156
+  ],
+  "bank_en_tangible": [
+   "audio/v45_en_us_1.mp3",
+   8.926,
+   9.549
+  ]
+ },
+ "replace": {
+  "jw5": [
+   "audio/v45_jp_6.mp3",
+   6.674,
+   7.217
+  ],
+  "jw8": [
+   "audio/v45_jp_6.mp3",
+   7.922,
+   8.427
+  ],
+  "jw19": [
+   "audio/v45_jp_6.mp3",
+   9.129,
+   9.737
+  ],
+  "jw26": [
+   "audio/v45_jp_6.mp3",
+   10.41,
+   11.07
+  ],
+  "enmw79": [
+   "audio/v45_en_us_1.mp3",
+   10.324,
+   10.87
+  ],
+  "enmw100": [
+   "audio/v45_en_us_2.mp3",
+   0.0,
+   0.722
+  ],
+  "enaw84": [
+   "audio/v45_en_us_2.mp3",
+   1.374,
+   2.429
+  ],
+  "enaw85": [
+   "audio/v45_en_us_2.mp3",
+   2.946,
+   3.72
+  ],
+  "enaw86": [
+   "audio/v45_en_us_2.mp3",
+   4.285,
+   5.083
+  ],
+  "enaw91": [
+   "audio/v45_en_us_2.mp3",
+   5.7,
+   6.573
+  ],
+  "enaw92": [
+   "audio/v45_en_us_2.mp3",
+   7.231,
+   8.082
+  ],
+  "enaw99": [
+   "audio/v45_en_us_2.mp3",
+   8.653,
+   9.496
+  ],
+  "enmw115": [
+   "audio/v45_en_us_2.mp3",
+   10.096,
+   10.84
+  ],
+  "enmw116": [
+   "audio/v45_en_us_3.mp3",
+   0.0,
+   0.819
+  ],
+  "enmw117": [
+   "audio/v45_en_us_3.mp3",
+   1.442,
+   2.193
+  ],
+  "enmw118": [
+   "audio/v45_en_us_3.mp3",
+   3.038,
+   3.757
+  ],
+  "enmw119": [
+   "audio/v45_en_us_3.mp3",
+   4.551,
+   5.373
+  ],
+  "enmw120": [
+   "audio/v45_en_us_3.mp3",
+   6.164,
+   6.85
+  ],
+  "enmw79_gb": [
+   "audio/v45_en_gb_1.mp3",
+   0.0,
+   0.729
+  ],
+  "enmw100_gb": [
+   "audio/v45_en_gb_1.mp3",
+   1.667,
+   2.35
+  ],
+  "enaw84_gb": [
+   "audio/v45_en_gb_1.mp3",
+   3.26,
+   4.285
+  ],
+  "enaw85_gb": [
+   "audio/v45_en_gb_1.mp3",
+   5.011,
+   5.781
+  ],
+  "enaw86_gb": [
+   "audio/v45_en_gb_1.mp3",
+   6.5,
+   7.431
+  ],
+  "enaw91_gb": [
+   "audio/v45_en_gb_1.mp3",
+   8.172,
+   9.06
+  ],
+  "enaw92_gb": [
+   "audio/v45_en_gb_1.mp3",
+   9.854,
+   10.718
+  ],
+  "enaw99_gb": [
+   "audio/v45_en_gb_1.mp3",
+   11.432,
+   12.44
+  ],
+  "enmw115_gb": [
+   "audio/v45_en_gb_2.mp3",
+   0.0,
+   0.979
+  ],
+  "enmw116_gb": [
+   "audio/v45_en_gb_2.mp3",
+   1.655,
+   2.533
+  ],
+  "enmw117_gb": [
+   "audio/v45_en_gb_2.mp3",
+   3.118,
+   3.884
+  ],
+  "enmw118_gb": [
+   "audio/v45_en_gb_2.mp3",
+   4.534,
+   5.453
+  ],
+  "enmw119_gb": [
+   "audio/v45_en_gb_2.mp3",
+   5.99,
+   6.937
+  ],
+  "enmw120_gb": [
+   "audio/v45_en_gb_2.mp3",
+   7.483,
+   8.18
+  ]
+ }
+}
