@@ -15,7 +15,7 @@
 
 | 경로 | 설명 |
 | --- | --- |
-| `docs/index.html` | **언어 선택 허브**. `Fluentia EN`(`./en/`) · `Fluentia JP`(`./jp/`) 바로가기와 APK 다운로드 안내, GA4(`G-KFX2BFR69G`) |
+| `docs/index.html` | 루트 주소 — `./jp/`로 바로 이동하는 리다이렉트(JP OG 메타 포함). 허브 목록은 없앴다 |
 | `docs/en/`, `docs/jp/` | `sync_site.py`가 만드는 영어 전용·일본어 전용 웹앱 (`index.html`, `manifest.json`). 오디오·아이콘은 `../audio/`, `../icons/`로 연결 |
 | `docs/audio/` | EN·JP 웹앱이 쓰는 mp3 (메인 오디오 36개 + Fluentia JP 급수별 48개) |
 | `docs/fluentia_en_banks.json`, `docs/fluentia_jp_banks.json` | 검수 완료 문법·단어 뱅크 JSON (EN·JP 앱이 fetch) |
@@ -43,7 +43,7 @@ python3 scripts/sync_site.py --push
 ### 새 버전 감지·업데이트 배너
 
 - `sync_site.py` 가 빌드할 때마다 `docs/version.json` 에 `{"version": "<sw.js 캐시 이름>-<원본 지문>"}` 을 쓰고, 각 HTML의 `const APP_VERSION` 에 같은 값을 심습니다.
-- `sw.js` 는 `lang-study-v22` 캐시를 쓰며, `version.json` 요청은 캐시하지 않습니다.
+- `sw.js` 는 `lang-study-v112` 캐시를 쓰며, `version.json` 요청은 캐시하지 않습니다.
 
 ## 안드로이드 APK 4종 빌드
 

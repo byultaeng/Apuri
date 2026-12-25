@@ -25,6 +25,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 /**
  * Fluentia 4종(통합 · EN · JP · TH) 공용 웹뷰 앱.
@@ -84,7 +85,9 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        settings.setUserAgentString(settings.getUserAgentString() + " FluentiaAndroid/3.0");
+        String appVersion = "4.0";
+        try { appVersion = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {}
+        settings.setUserAgentString(settings.getUserAgentString() + " FluentiaAndroid/" + appVersion);
 
         CookieManager cookieManager = CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);
@@ -248,7 +251,8 @@ public class MainActivity extends Activity {
         }
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, uri));
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            Toast.makeText(this, "이 링크를 열 수 있는 앱을 찾지 못했어요.", Toast.LENGTH_SHORT).show();
         }
         return true;
     }

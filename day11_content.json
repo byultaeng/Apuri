@@ -43,7 +43,7 @@
        "<strong>형태</strong>: Are you ~? → Yes, I am. / No, I'm not. / Do you ~? → Yes, I do. / No, I don't.",
        "<strong>뜻</strong>: 둘 다 \"네·아니요\" 단답이지만 질문에 쓴 동사를 그대로 받아요.",
        "<strong>헷갈리는 포인트</strong>: Are you a student? → Yes, I am.(be동사 질문) / Do you work every day? → No, I don't.(일반동사 질문) — 질문의 동사에 맞춰 답해요.",
-       "<strong>기본 예문</strong>: Are you a student? Yes, I am. (학생이에요? 네, 그래요.) / Do you work every day? No, I don't. (매일 일해요? 아니요.)"
+       "<strong>기본 예문</strong>: Are you free this evening? Yes, I am. (오늘 저녁에 시간 있어요? 네, 그래요.) / Do you work every day? No, I don't. (매일 일해요? 아니요.)"
       ]
      },
      {
@@ -251,7 +251,7 @@
        "<strong>형태</strong>: by + 교통수단 (by bus, by train) / on + 버스·기차·도보 (on the bus, on foot) / in + 자동차·택시 (in a taxi)",
        "<strong>뜻</strong>: 셋 다 이동 수단을 나타내지만 쓰임이 달라요.",
        "<strong>헷갈리는 포인트</strong>: go by bus(버스로 가다: 수단) / sit on the train(기차 안에 앉다: 타고 있음) / in a taxi(택시 안: 자동차) — 수단만 말하면 by, 타고 있는 상태는 on·in이에요.",
-       "<strong>기본 예문</strong>: I go to work by bus. (저는 버스로 출근해요.) / Today I am in a taxi. (오늘은 택시를 타요.)"
+       "<strong>기본 예문</strong>: She goes to the confirmation meeting by train. (그녀는 확인 회의에 기차로 가요.) / Today I am in a taxi. (오늘은 택시를 타요.)"
       ]
      },
      {
@@ -489,7 +489,7 @@
        "<strong>형태</strong>: borrow + 물건 + from + 사람 / lend + 사람 + 물건·lend + 물건 + to + 사람",
        "<strong>뜻</strong>: borrow는 남에게서 빌려오기, lend는 남에게 빌려주기예요.",
        "<strong>헷갈리는 포인트</strong>: Can I borrow your license?(내가 빌려도 돼요?) / Can you lend me your license?(빌려줄 수 있어요?) — 내가 받으면 borrow, 내가 주면 lend예요.",
-       "<strong>기본 예문</strong>: Can I borrow your phone? (전화기 좀 빌려도 돼요?) / She lent me her parking card. (그녀가 주차 카드를 빌려줬어요.)"
+       "<strong>기본 예문</strong>: Can I borrow your parking card? (주차 카드 좀 빌려도 돼요?) / She lent me her parking card. (그녀가 주차 카드를 빌려줬어요.)"
       ]
      }
     ],
@@ -895,7 +895,7 @@
        "<strong>형태</strong>: be liable for + 명사 (be liable for the penalty) / be liable to + 동사원형 (be liable to fail)",
        "<strong>뜻</strong>: be liable for는 \"~에 법적 책임이 있다\", be liable to는 \"~하기 쉽다\"예요.",
        "<strong>헷갈리는 포인트</strong>: The supplier is liable for the penalty.(벌칙에 책임) / The system is liable to fail.(고장 나기 쉬움) — for 뒤에는 명사, to 뒤에는 동사원형이 와요.",
-       "<strong>기본 예문</strong>: The contractor is liable for any compliance penalty. (계약자는 규정 위반 벌칙에 책임이 있어요.) / Without oversight, the process is liable to fail. (감독이 없으면 그 절차는 실패하기 쉬워요.)"
+       "<strong>기본 예문</strong>: The supplier is liable for the procurement penalty. (공급업자는 조달 벌칙에 책임이 있어요.) / Without oversight, the process is liable to fail. (감독이 없으면 그 절차는 실패하기 쉬워요.)"
       ]
      },
      {
@@ -1419,7 +1419,7 @@
        "<strong>접속</strong>: 동사 사전형·た형 + や否や / 동사 사전형 + なり",
        "<strong>뜻</strong>: 둘 다 \"~하자마자\"라는 즉시성을 나타내요.",
        "<strong>헷갈리는 포인트</strong>: 発表するや否や(발표하자마자: 격식) / 交代するなり、方針が変わった(교체되자마자 방침이 바뀌었다: 놀라운 전개) — や否や가 더 문어적이에요.",
-       "<strong>기본 예문</strong>: 計画を発表するや否や、大きな反発が起きた。（계획을 발표하자마자 큰 반발이 일어났다.） / 担当者が交代するなり、方針が変わった。（담당자가 교체되자마자 방침이 바뀌었다.）"
+       "<strong>기본 예문</strong>: 前倒しを発表するや否や、市場に大きな余波が広がった。（앞당김을 발표하자마자 시장에 큰 여파가 퍼졌다.） / 担当者が交代するなり、方針が変わった。（담당자가 교체되자마자 방침이 바뀌었다.）"
       ]
      },
      {
@@ -1439,7 +1439,7 @@
        "<strong>접속</strong>: 동사 사전형·명사 + まじき + 명사 / 동사 사전형 + べからざる + 명사",
        "<strong>뜻</strong>: 둘 다 \"~해서는 안 될\"이라는 강한 금지·부적합이에요.",
        "<strong>헷갈리는 포인트</strong>: 職員にあるまじき行為(직원으로서 있어서는 안 될 행위) / 放置すべからざる問題(방치해서는 안 될 문제) — 신분·자격에 어울리지 않으면 まじき예요.",
-       "<strong>기본 예문</strong>: 外部に情報を漏らすのは、職員にあるまじき行為だ。（외부에 정보를 흘리는 것은 직원으로서 있어서는 안 될 행위다.） / これは放置すべからざる歪みだ。（이것은 방치해서는 안 될 왜곡이다.）"
+       "<strong>기본 예문</strong>: 社内の綻びを隠すのは、管理職にあるまじき行為だ。（사내의 허점을 숨기는 것은 관리직으로서 있어서는 안 될 행위다.） / これは放置すべからざる歪みだ。（이것은 방치해서는 안 될 왜곡이다.）"
       ]
      },
      {

@@ -1066,12 +1066,20 @@ SETTINGS_JS = """<script>
     renderNoticeList();
   }
   function pickNotices(data) {
+    var seenNotice = {};
     return (data && Array.isArray(data.notices) ? data.notices : [])
       .filter(function (n) { return n && (!n.audience || n.audience === 'all' || APP_KEY === 'all' || n.audience === APP_KEY); })
       .sort(function (a, b) {
         var pa = (a && a.pinned) ? 1 : 0, pb = (b && b.pinned) ? 1 : 0;
         if (pa !== pb) return pb - pa;
         return String(b.date || '').localeCompare(String(a.date || ''));
+      })
+      /* v45: 통합 앱(/all/)에서 영어·일본어 공지가 같은 제목·본문으로 두 번 보이던 중복 제거 */
+      .filter(function (n) {
+        var k = [n.category || 'guide', n.date || '', n.title || '', n.body || ''].join('\u0001');
+        if (seenNotice[k]) return false;
+        seenNotice[k] = true;
+        return true;
       });
   }
   function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
@@ -4622,12 +4630,20 @@ _NOTICE_TABS_JS = """  var noticeCat = 'guide';
     renderNoticeList();
   }
   function pickNotices(data) {
+    var seenNotice = {};
     return (data && Array.isArray(data.notices) ? data.notices : [])
       .filter(function (n) { return n && (!n.audience || n.audience === 'all' || APP_KEY === 'all' || n.audience === APP_KEY); })
       .sort(function (a, b) {
         var pa = (a && a.pinned) ? 1 : 0, pb = (b && b.pinned) ? 1 : 0;
         if (pa !== pb) return pb - pa;
         return String(b.date || '').localeCompare(String(a.date || ''));
+      })
+      /* v45: 통합 앱(/all/)에서 영어·일본어 공지가 같은 제목·본문으로 두 번 보이던 중복 제거 */
+      .filter(function (n) {
+        var k = [n.category || 'guide', n.date || '', n.title || '', n.body || ''].join('\u0001');
+        if (seenNotice[k]) return false;
+        seenNotice[k] = true;
+        return true;
       });
   }
   function inlineNotices() { return pickNotices({ notices: INLINE_NOTICES }); }
