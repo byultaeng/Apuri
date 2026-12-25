@@ -31,6 +31,7 @@
 """
 import argparse
 import hashlib
+import html
 import json
 import os
 import re
@@ -405,6 +406,69 @@ INJECT_RE = re.compile(r"<!-- PWA-INJECT-START -->.*?<!-- PWA-INJECT-END -->\n?"
 # 피클 미니앱 원본에만 들어 있는 인라인 뱅크 데이터 블록(오프라인용). docs 배포본에서는 걷어내고
 # 같은 내용을 docs/fluentia_jp_banks.json · docs/fluentia_en_banks.json 에서 fetch 한다.
 BANKS_INLINE_RE = re.compile(r"<!-- FLUENTIA-BANKS-INLINE-START -->.*?<!-- FLUENTIA-BANKS-INLINE-END -->\n?", re.S)
+
+# ---- 링크 미리보기(Open Graph / Twitter Card) 메타 ------------------------------------------
+# 카카오톡·디스코드·커뮤니티에 공유할 때 docs/assets/og-{jp,en,all}.png (1200×630) 가 뜨게 한다.
+# docs/jp · en · all 과 대응 *-ios 페이지에만 넣는다. (/th · th-ios 에는 넣지 않는다)
+OG_META_RE = re.compile(r"<!-- OG-META-START -->.*?<!-- OG-META-END -->\n?", re.S)
+OG_SITE_URL = "https://byultaeng.github.io/Apuri"
+OG_SITE_NAME = "Fluentia"
+OG_IMAGE_VERSION = "1"
+OG_META = {
+    "jp": {
+        "title": "Fluentia JP — 무료 일본어 학습 앱",
+        "description": "매일 업데이트되는 NHK 뉴스 청해 · JLPT N5~N1. 후리가나 토글, 배속 조절, 스크립트 숨김을 지원하는 무료 웹 & 안드로이드 APK.",
+        "image": "og-jp.png",
+        "image_alt": "Fluentia JP — 매일 업데이트되는 NHK 뉴스 청해 · JLPT N5~N1",
+    },
+    "en": {
+        "title": "Fluentia EN — 무료 영어 학습 앱",
+        "description": "매일 업데이트되는 BBC 뉴스 리스닝 · 5단계 레벨(왕초보~고급). 배속 조절, 스크립트 숨김을 지원하는 무료 웹 & 안드로이드 APK.",
+        "image": "og-en.png",
+        "image_alt": "Fluentia EN — 매일 업데이트되는 BBC 뉴스 리스닝 · 5단계 레벨",
+    },
+    "all": {
+        "title": "Fluentia — 무료 영어·일본어 학습 앱",
+        "description": "영어 · 일본어 매일 뉴스 듣기 & 단어·문법 복습. 실제 음성 재생, 무료 웹앱과 안드로이드 APK.",
+        "image": "og-all.png",
+        "image_alt": "Fluentia — 영어 · 일본어 매일 뉴스 듣기 & 단어·문법 복습",
+    },
+}
+OG_SLUG_TO_KEY = {
+    "jp": "jp", "jp-ios": "jp",
+    "en": "en", "en-ios": "en",
+    "all": "all", "all-ios": "all",
+}
+
+
+def og_meta_block(slug):
+    """og:* · twitter:* 메타 태그 블록. slug 는 jp/en/all 또는 jp-ios/en-ios/all-ios."""
+    key = OG_SLUG_TO_KEY[slug]
+    meta = OG_META[key]
+    page_url = "%s/%s/" % (OG_SITE_URL, slug)
+    image_url = "%s/assets/%s?v=%s" % (OG_SITE_URL, meta["image"], OG_IMAGE_VERSION)
+    e = lambda v: html.escape(v, quote=True)
+    lines = [
+        "<!-- OG-META-START -->",
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="%s">' % OG_SITE_NAME,
+        '<meta property="og:locale" content="ko_KR">',
+        '<meta property="og:title" content="%s">' % e(meta["title"]),
+        '<meta property="og:description" content="%s">' % e(meta["description"]),
+        '<meta property="og:url" content="%s">' % e(page_url),
+        '<meta property="og:image" content="%s">' % e(image_url),
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:type" content="image/png">',
+        '<meta property="og:image:alt" content="%s">' % e(meta["image_alt"]),
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="%s">' % e(meta["title"]),
+        '<meta name="twitter:description" content="%s">' % e(meta["description"]),
+        '<meta name="twitter:image" content="%s">' % e(image_url),
+        '<meta name="twitter:image:alt" content="%s">' % e(meta["image_alt"]),
+        "<!-- OG-META-END -->",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def source_hash():
@@ -4607,7 +4671,7 @@ def build_all_html(source_text, version):
     s = apply_en_news_html(s, "all", "../audio/")
     if "</head>" not in s:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
-    return s.replace("</head>", variant_pwa_block(ALL_CFG) + "</head>", 1)
+    return s.replace("</head>", variant_pwa_block(ALL_CFG) + og_meta_block("all") + "</head>", 1)
 
 
 def build_all_manifest(slug="all"):
@@ -5019,7 +5083,7 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
     s = inject_splash(s, cfg)
     if "</head>" not in s:
         raise RuntimeError("index.html 에 </head> 태그가 없습니다")
-    return s.replace("</head>", variant_pwa_block(cfg) + "</head>", 1)
+    return s.replace("</head>", variant_pwa_block(cfg) + og_meta_block(lang) + "</head>", 1)
 
 
 def build_variant_manifest(cfg, slug=None):
@@ -5166,6 +5230,10 @@ def build_ios_html(base_html, cfg, slug):
     한 단계 하위 경로라 오디오(../audio/)·version.json(../)·서비스워커(../sw.js) 경로는 그대로 맞고,
     뱅크 JSON 경로 판정 정규식에만 *-ios 슬러그를 더한다."""
     s = base_html
+    # OG 메타의 og:url 은 이 페이지(*-ios) 주소로 바꾼다. (og:image 는 docs/assets 공용 절대 URL)
+    s, og_n = re.subn(OG_META_RE, lambda _m: og_meta_block(slug), s, count=1)
+    if og_n != 1:
+        raise RuntimeError("%s 변환 실패: OG-META 블록을 찾지 못했습니다" % slug)
     # 원본의 apple-mobile-web-app-capable 한 줄은 아래 iOS PWA 블록에서 다시 넣는다(중복 제거).
     s = _sub_once(r'<meta name="apple-mobile-web-app-capable" content="yes">\n', "", s, "apple-mobile-web-app-capable")
     if 'content="width=device-width, initial-scale=1.0, viewport-fit=cover"' not in s:
