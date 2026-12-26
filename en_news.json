@@ -1,11 +1,439 @@
 {
- "date": "2026-12-26",
- "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-26 실제 BBC News 2건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님).",
+ "date": "2026-12-27",
+ "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-27 실제 BBC News·NPR 2건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님).",
  "dates": [
+  "2026-12-27",
   "2026-12-26",
   "2026-12-25"
  ],
  "byDate": {
+  "2026-12-27": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261227_starter_1",
+     "date": "2026-12-27",
+     "tag": "문화",
+     "emoji": "🎬",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm3ee3xqj5l3o",
+     "sourceTitle": "Harry Potter HBO show streamed by 2.7m fans in UK as Christmas Day viewing falls on TV channels",
+     "sourceTime": "2026-12-27 01:34 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Harry Potter Show Is a Big Hit on Christmas Day",
+     "body": "A new Harry Potter TV show started on Christmas Day. More than 2.7 million people in the UK watched the first episode on its first day. The King's Christmas message was the most-watched show of the day, with about 5 million viewers.",
+     "koTitle": "성탄절 화제 된 해리 포터 새 드라마",
+     "koBody": "새 해리 포터 드라마가 성탄절에 공개됐습니다. 영국에서 270만 명 넘게 첫날 첫 회를 봤습니다. 국왕의 성탄 메시지는 약 500만 명이 봐서 그날 가장 많이 본 프로그램이었습니다.",
+     "words": [
+      {
+       "w": "series",
+       "r": "n. /ˈsɪəriːz/",
+       "m": "드라마 시리즈"
+      },
+      {
+       "w": "episode",
+       "r": "n. /ˈepɪsəʊd/",
+       "m": "회, 에피소드"
+      },
+      {
+       "w": "viewer",
+       "r": "n. /ˈvjuːə(r)/",
+       "m": "시청자"
+      },
+      {
+       "w": "message",
+       "r": "n. /ˈmesɪdʒ/",
+       "m": "메시지"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261227_starter_2",
+     "date": "2026-12-27",
+     "tag": "환경",
+     "emoji": "💧",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/26/nx-s1-5860973/virginia-rainwater-capture-climate",
+     "sourceTitle": "How a Virginia auto shop owner got hooked on harvesting rainwater",
+     "sourceTime": "2026-12-26 19:00 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "A Family Turns Rain Into a Useful Resource",
+     "body": "Tyrone and Leslie Jarvis own an auto shop in Virginia. One year, their water bill jumped from about fifty dollars to five thousand dollars. They built a system to catch rain from the roof and use it again.",
+     "koTitle": "비를 쓸모 있는 자원으로 바꾼 가족",
+     "koBody": "타이론과 레슬리 자비스 부부는 버지니아주에서 자동차 정비소를 운영합니다. 어느 해 수도 요금이 약 50달러에서 5,000달러로 치솟았습니다. 두 사람은 지붕에서 빗물을 받아 다시 쓰는 장치를 만들었습니다.",
+     "words": [
+      {
+       "w": "bill",
+       "r": "n. /bɪl/",
+       "m": "청구서"
+      },
+      {
+       "w": "roof",
+       "r": "n. /ruːf/",
+       "m": "지붕"
+      },
+      {
+       "w": "catch",
+       "r": "v. /kætʃ/",
+       "m": "받다, 모으다"
+      },
+      {
+       "w": "resource",
+       "r": "n. /ˈriːsɔːrs/",
+       "m": "자원"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261227_intro_1",
+     "date": "2026-12-27",
+     "tag": "문화",
+     "emoji": "🎬",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm3ee3xqj5l3o",
+     "sourceTitle": "Harry Potter HBO show streamed by 2.7m fans in UK as Christmas Day viewing falls on TV channels",
+     "sourceTime": "2026-12-27 01:34 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "New Harry Potter TV Series Draws 2.7 Million Viewers in the UK",
+     "body": "A new Harry Potter TV series came out on HBO Max on Christmas Day. More than 2.7 million people in the UK watched the opening episode on the first day. The King's Christmas message stayed on top with about 5 million viewers across several channels.",
+     "koTitle": "해리 포터 새 드라마, 영국서 270만 시청",
+     "koBody": "해리 포터 새 드라마가 성탄절 HBO 맥스에서 공개됐습니다. 영국에서 270만 명 넘게 첫날 첫 회를 시청했습니다. 국왕의 성탄 메시지는 여러 채널에서 약 500만 명이 봐 여전히 1위를 지켰습니다.",
+     "words": [
+      {
+       "w": "come out",
+       "r": "phr. v.",
+       "m": "공개되다"
+      },
+      {
+       "w": "opening",
+       "r": "adj. /ˈəʊpnɪŋ/",
+       "m": "첫, 개막의"
+      },
+      {
+       "w": "channel",
+       "r": "n. /ˈtʃænl/",
+       "m": "채널"
+      },
+      {
+       "w": "stay on top",
+       "r": "phr.",
+       "m": "1위를 지키다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261227_intro_2",
+     "date": "2026-12-27",
+     "tag": "환경",
+     "emoji": "💧",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/26/nx-s1-5860973/virginia-rainwater-capture-climate",
+     "sourceTitle": "How a Virginia auto shop owner got hooked on harvesting rainwater",
+     "sourceTime": "2026-12-26 19:00 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "An Auto Shop Family Learns to Catch Rain",
+     "body": "Tyrone and Leslie Jarvis have run Go Green Auto Care in Newport News, Virginia, for more than 15 years. After a cracked pipe raised their monthly water bill from about $50 to $5,000, they built a system that catches rain from the shop's roof. A casual remark from a city water worker sparked the idea, and their work later helped change a Virginia state law.",
+     "koTitle": "빗물 모으기를 배운 자동차 정비소 가족",
+     "koBody": "타이론과 레슬리 자비스 부부는 버지니아주 뉴포트뉴스에서 15년 넘게 고 그린 오토 케어를 운영해 왔습니다. 금이 간 배관 때문에 한 달 수도 요금이 약 50달러에서 5,000달러로 뛰자, 두 사람은 정비소 지붕의 빗물을 받는 장치를 만들었습니다. 시 수도국의 직원이 무심코 던진 한마디가 아이디어의 시작이었습니다. 이들의 노력은 나중에 버지니아주 법 개정으로 이어졌습니다.",
+     "words": [
+      {
+       "w": "auto shop",
+       "r": "n.",
+       "m": "자동차 정비소"
+      },
+      {
+       "w": "cracked",
+       "r": "adj. /krækt/",
+       "m": "금이 간"
+      },
+      {
+       "w": "spark",
+       "r": "v. /spɑːrk/",
+       "m": "촉발하다, 불을 지피다"
+      },
+      {
+       "w": "remark",
+       "r": "n. /rɪˈmɑːrk/",
+       "m": "한마디, 발언"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261227_beginner_1",
+     "date": "2026-12-27",
+     "tag": "문화",
+     "emoji": "🎬",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm3ee3xqj5l3o",
+     "sourceTitle": "Harry Potter HBO show streamed by 2.7m fans in UK as Christmas Day viewing falls on TV channels",
+     "sourceTime": "2026-12-27 01:34 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Harry Potter TV Show Becomes First Streaming-Only Hit in UK Christmas Top 10",
+     "body": "The new Harry Potter series released its first two episodes on HBO Max on Christmas Day. According to Barb, a UK ratings company, more than 2.7 million people watched the opening episode on its first day. It was the first streaming-only show to enter the day's top 10 most-watched programmes. The King's Christmas message stayed at number one with 5.1 million viewers across several channels.",
+     "koTitle": "해리 포터 드라마, 영국 성탄절 시청률 10위권 첫 스트리밍 작품",
+     "koBody": "해리 포터 새 드라마가 성탄절 HBO 맥스에서 첫 두 회를 공개했습니다. 영국 시청률 조사 회사 바브에 따르면 270만 명 넘게 첫날 첫 회를 시청했습니다. 성탄절 가장 많이 본 프로그램 10위 안에 든 첫 스트리밍 전용 작품이 됐습니다. 국왕의 성탄 메시지는 여러 채널에서 510만 명이 봐 1위를 지켰습니다.",
+     "words": [
+      {
+       "w": "release",
+       "r": "v. /rɪˈliːs/",
+       "m": "공개하다"
+      },
+      {
+       "w": "ratings",
+       "r": "n. /ˈreɪtɪŋz/",
+       "m": "시청률"
+      },
+      {
+       "w": "programme",
+       "r": "n. /ˈprəʊɡræm/",
+       "m": "프로그램"
+      },
+      {
+       "w": "streaming-only",
+       "r": "adj.",
+       "m": "스트리밍 전용의"
+      },
+      {
+       "w": "several",
+       "r": "det. /ˈsevrəl/",
+       "m": "여러 개의"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261227_beginner_2",
+     "date": "2026-12-27",
+     "tag": "환경",
+     "emoji": "💧",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/26/nx-s1-5860973/virginia-rainwater-capture-climate",
+     "sourceTitle": "How a Virginia auto shop owner got hooked on harvesting rainwater",
+     "sourceTime": "2026-12-26 19:00 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Virginia Auto Shop Family Helps Change State Rainwater Law",
+     "body": "When the monthly water bill at their auto shop jumped from about $50 to $5,000 because of a cracked pipe, Tyrone and Leslie Jarvis started looking for another way to get water. A remark from a city water worker gave Tyrone the idea of catching rain from the roof, and the family built a system to store and clean it. The city briefly shut the shop over public health concerns, so Jarvis worked with a state lawmaker to set clear rules for rainwater harvesting. Virginia passed the law in 2018, and their son Alex now runs a nonprofit that teaches others about capturing rain.",
+     "koTitle": "버지니아 정비소 가족, 빗물 관련 주법 개정 이끌어",
+     "koBody": "금이 간 배관 때문에 한 달 수도 요금이 약 50달러에서 5,000달러로 뛰자, 타이론과 레슬리 자비스 부부는 물을 구할 다른 방법을 찾기 시작했습니다. 시 수도국 직원의 한마디에 타이론은 지붕 빗물을 받을 생각을 떠올렸고, 가족은 빗물을 저장하고 정화하는 장치를 만들었습니다. 시는 공중 보건 우려로 정비소를 잠시 폐쇄했고, 자비스는 주 의원과 함께 빗물 모으기 규칙을 명확히 하는 법안을 마련했습니다. 버지니아주는 2018년 이 법을 통과시켰고, 아들 알렉스는 지금 빗물 모으기를 알리는 비영리 단체를 운영합니다.",
+     "words": [
+      {
+       "w": "public health",
+       "r": "n.",
+       "m": "공중 보건"
+      },
+      {
+       "w": "lawmaker",
+       "r": "n. /ˈlɔːmeɪkə(r)/",
+       "m": "입법가, 의원"
+      },
+      {
+       "w": "harvesting",
+       "r": "n. /ˈhɑːrvɪstɪŋ/",
+       "m": "모으기, 수확"
+      },
+      {
+       "w": "nonprofit",
+       "r": "n. /ˌnɑːnˈprɑːfɪt/",
+       "m": "비영리 단체"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261227_intermediate_1",
+     "date": "2026-12-27",
+     "tag": "문화",
+     "emoji": "🎬",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm3ee3xqj5l3o",
+     "sourceTitle": "Harry Potter HBO show streamed by 2.7m fans in UK as Christmas Day viewing falls on TV channels",
+     "sourceTime": "2026-12-27 01:34 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Harry Potter Series Breaks Into UK Christmas Top 10 as TV Viewing Declines",
+     "body": "More than 2.7 million viewers in the UK streamed the opening episode of HBO Max's new Harry Potter series on its first day, according to overnight ratings from Barb. The worldwide release of the first two episodes on Christmas Day made it the first streaming-only show to enter the day's top 10 most-watched programmes, and the first title from outside BBC One and ITV to reach that list. The King's Christmas message remained the day's biggest draw, with 5.1 million viewers across BBC One, ITV1, Sky One and news channels, plus 171,000 streams on YouTube. Festive specials such as Strictly Come Dancing and Call the Midwife helped the BBC dominate, while overall Christmas Day viewing continued its long-term decline.",
+     "koTitle": "해리 포터, 영국 성탄절 10위권 진입… 지상파 시청은 계속 감소",
+     "koBody": "영국에서 270만 명 넘는 시청자가 성탄절 HBO 맥스의 새 해리 포터 드라마 첫 회를 첫날 스트리밍으로 봤다고 바브의 속보 시청률이 전했습니다. 성탄절 전 세계 동시 공개된 첫 두 회로 이 드라마는 그날 가장 많이 본 프로그램 10위 안에 든 첫 스트리밍 전용 작품이자 BBC1·ITV 바깥에서 나온 첫 작품이 됐습니다. 국왕의 성탄 메시지는 BBC1, ITV1, 스카이1, 뉴스 채널에서 510만 명이 봤고 유튜브 스트리밍도 17만 1천 건으로 그날 가장 큰 관심을 모았습니다. 스트릭틀리 컴 댄싱과 콜 더 미드와이프 같은 성탄 특집이 BBC의 우세를 도왔지만 성탄절 전체 TV 시청은 장기 감소세를 이어 갔습니다.",
+     "words": [
+      {
+       "w": "overnight",
+       "r": "adj. /ˌəʊvəˈnaɪt/",
+       "m": "속보의, 당일 집계의"
+      },
+      {
+       "w": "draw",
+       "r": "n. /drɔː/",
+       "m": "관심을 끄는 것"
+      },
+      {
+       "w": "dominate",
+       "r": "v. /ˈdɒmɪneɪt/",
+       "m": "지배하다, 압도하다"
+      },
+      {
+       "w": "decline",
+       "r": "n. /dɪˈklaɪn/",
+       "m": "감소, 하락"
+      },
+      {
+       "w": "festive",
+       "r": "adj. /ˈfestɪv/",
+       "m": "축제의, 성탄의"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261227_intermediate_2",
+     "date": "2026-12-27",
+     "tag": "환경",
+     "emoji": "💧",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/26/nx-s1-5860973/virginia-rainwater-capture-climate",
+     "sourceTitle": "How a Virginia auto shop owner got hooked on harvesting rainwater",
+     "sourceTime": "2026-12-26 19:00 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "From Auto Shop to Environmental Campaigners: A Family's Rainwater Mission",
+     "body": "Tyrone and Leslie Jarvis opened Go Green Auto Care in Newport News, Virginia, more than 15 years ago with a wish to reduce their impact on the environment. A cracked pipe under the parking lot sent their monthly water bill from roughly $50 to about $5,000 and pushed them to try rainwater harvesting after a city worker's casual question sparked the idea. The city briefly shut the shop citing public health concerns, and Jarvis teamed up with a state lawmaker; Virginia passed a law in 2018 that set rules for rainwater capture, and the regulations took six years to finish. Their son Alex now runs the family's nonprofit, the Society for a Secure and Sustainable Water Future, which helped install a large rain barrel at George Mason University's greenhouse.",
+     "koTitle": "정비소에서 환경 운동가로… 한 가족의 빗물 모으기",
+     "koBody": "타이론과 레슬리 자비스 부부는 환경에 미치는 영향을 줄이고자 15년 넘게 전 버지니아주 뉴포트뉴스에서 고 그린 오토 케어를 운영해 왔습니다. 주차장 아래 금이 간 배관 때문에 한 달 수도 요금이 약 50달러에서 5,000달러로 뛰자, 두 사람은 시 직원의 무심한 질문에서 아이디어를 얻어 빗물 모으기에 나섰습니다. 시는 공중 보건을 이유로 정비소를 잠시 폐쇄했고, 자비스는 주 의원과 손을 잡았습니다. 버지니아주는 2018년 빗물 포집 규칙을 정하는 법을 통과시켰고 규정 마련에는 6년이 걸렸습니다. 아들 알렉스는 지금 가족이 세운 비영리 단체 ‘안전하고 지속 가능한 물 미래 협회’를 이끌며 조지메이슨대 온실에 큰 빗물통을 설치하는 일을 도왔습니다.",
+     "words": [
+      {
+       "w": "impact",
+       "r": "n. /ˈɪmpækt/",
+       "m": "영향"
+      },
+      {
+       "w": "roughly",
+       "r": "adv. /ˈrʌfli/",
+       "m": "대략"
+      },
+      {
+       "w": "casual",
+       "r": "adj. /ˈkæʒuəl/",
+       "m": "무심코 던진, 격식 없는"
+      },
+      {
+       "w": "install",
+       "r": "v. /ɪnˈstɔːl/",
+       "m": "설치하다"
+      },
+      {
+       "w": "greenhouse",
+       "r": "n. /ˈɡriːnhaʊs/",
+       "m": "온실"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261227_advanced_1",
+     "date": "2026-12-27",
+     "tag": "문화",
+     "emoji": "🎬",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm3ee3xqj5l3o",
+     "sourceTitle": "Harry Potter HBO show streamed by 2.7m fans in UK as Christmas Day viewing falls on TV channels",
+     "sourceTime": "2026-12-27 01:34 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "HBO's Harry Potter Premiere Enters UK Christmas Top 10 as Broadcast Viewing Slides",
+     "body": "HBO Max's new adaptation of Harry Potter and the Philosopher's Stone drew more than 2.7 million UK viewers to its opening episode on Christmas Day, according to Barb overnight data, making it the first streaming-only programme to break into the day's top 10 most-watched shows. The worldwide release of the first two episodes at 08:00 GMT also marked the first time a title from outside BBC One or ITV has reached that list, with newcomer Dominic McLaughlin starring as Harry alongside John Lithgow as Dumbledore and Nick Frost as Hagrid. The King's Christmas message remained the day's biggest audience, drawing 5.1 million viewers across BBC One, ITV1, Sky One and news channels, with a further 171,000 streams on the Royal Family's YouTube channel. Festive specials of Strictly Come Dancing, Michael McIntyre's Wheel and Call the Midwife helped the BBC dominate the schedule, though Christmas Day viewing continued its long-term slide, with only five shows drawing more than three million viewers compared with ten in 2024.",
+     "koTitle": "HBO 해리 포터 첫 공개, 영국 성탄절 10위권 진입… 방송 시청은 하락세",
+     "koBody": "HBO 맥스의 새 드라마 해리 포터와 마법사의 돌이 성탄절 첫 회로 영국 시청자 270만 명 넘게를 끌어모았다고 바브의 속보 집계가 밝혔습니다. 이로써 그날 가장 많이 본 프로그램 10위 안에 든 첫 스트리밍 전용 작품이 됐습니다. 첫 두 회가 그리니치 표준시 오전 8시에 전 세계 동시 공개되면서 BBC1이나 ITV 바깥 작품이 이 순위에 오른 첫 사례이기도 했습니다. 신인 도미닉 맥러플린이 해리 역을 맡고 존 리스고가 덤블도어, 닉 프로스트가 해그리드를 맡았습니다. 국왕의 성탄 메시지는 BBC1, ITV1, 스카이1, 뉴스 채널에서 510만 명이 봤고 왕실 유튜브 채널 스트리밍도 17만 1천 건 더해져 그날 최대 시청 기록을 지켰습니다. 스트릭틀리 컴 댄싱, 마이클 매킨타이어의 휠, 콜 더 미드와이프 특집이 BBC의 편성 우세를 도왔지만 성탄절 시청은 계속 내리막이어서 300만 명을 넘긴 프로그램이 2024년 열 편에서 올해 다섯 편으로 줄었습니다.",
+     "words": [
+      {
+       "w": "adaptation",
+       "r": "n. /ˌædæpˈteɪʃn/",
+       "m": "각색 작품"
+      },
+      {
+       "w": "break into",
+       "r": "phr. v.",
+       "m": "순위 안에 뛰어들다"
+      },
+      {
+       "w": "slide",
+       "r": "n. /slaɪd/",
+       "m": "하락, 미끄러짐"
+      },
+      {
+       "w": "alongside",
+       "r": "prep. /əˌlɒŋˈsaɪd/",
+       "m": "~와 함께, ~에 더해"
+      },
+      {
+       "w": "audience",
+       "r": "n. /ˈɔːdiəns/",
+       "m": "시청자 수, 관객"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261227_advanced_2",
+     "date": "2026-12-27",
+     "tag": "환경",
+     "emoji": "💧",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/26/nx-s1-5860973/virginia-rainwater-capture-climate",
+     "sourceTitle": "How a Virginia auto shop owner got hooked on harvesting rainwater",
+     "sourceTime": "2026-12-26 19:00 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "A Virginia Auto Shop's Fight for Rainwater Capture, and the Law It Changed",
+     "body": "Tyrone and Leslie Jarvis, who opened Go Green Auto Care in Newport News, Virginia, more than 15 years ago, became unlikely advocates for rainwater harvesting after a cracked pipe under their parking lot drove the shop's monthly water bill from an average of about $50 to roughly $5,000. A throwaway remark from a city water employee asking whether they would catch rain prompted Jarvis to build a system that diverts roof water into an indoor tank with UV filters. The city briefly shut the shop until it reconnected to the municipal supply, citing public health concerns, and the experience led Jarvis to work with a state lawmaker on rules for the practice: Virginia passed the law unanimously in 2018, and the regulations took six years to complete. Their son Alex now runs the family's nonprofit, the Society for a Secure and Sustainable Water Future, which recently helped install a large barrel to collect rainwater from the gutters of a greenhouse at George Mason University. The family argues that capturing rain is a cheap, simple way to conserve water as climate change brings harder swings between heavy rainfall and drought, and the shop now sells rain barrels alongside tires and transmission fluid.",
+     "koTitle": "버지니아 정비소가 빗물 모으기를 위해 싸운 일, 그리고 바꾼 법",
+     "koBody": "15년 넘게 버지니아주 뉴포트뉴스에서 고 그린 오토 케어를 운영해 온 타이론과 레슬리 자비스 부부는 주차장 아래 금이 간 배관 때문에 한 달 수도 요금이 평균 약 50달러에서 5,000달러로 치솟으면서 뜻밖의 빗물 모으기 옹호자가 됐습니다. 시 수도 직원이 빗물을 받아 보겠느냐고 무심코 던진 말이 계기가 돼, 자비스는 지붕 물을 자외선 필터가 달린 실내 탱크로 돌리는 장치를 만들었습니다. 시는 공중 보건을 이유로 정비소가 상수도에 다시 연결될 때까지 잠시 영업을 중단시켰고, 이 경험은 자비스가 주 의원과 함께 관련 규칙을 만드는 일로 이어졌습니다. 버지니아주는 2018년 이 법을 만장일치로 통과시켰고 규정 완성에는 6년이 걸렸습니다. 아들 알렉스는 지금 가족의 비영리 단체 ‘안전하고 지속 가능한 물 미래 협회’를 이끌며 조지메이슨대 온실의 홈통에서 빗물을 모으는 큰 통 설치를 최근 도왔습니다. 가족은 기후 변화로 폭우와 가뭄의 진폭이 커지는 가운데 빗물을 모으는 것이 물을 아끼는 값싸고 쉬운 방법이라고 말하며, 정비소에서는 이제 타이어·변속기 오일과 함께 빗물통도 팝니다.",
+     "words": [
+      {
+       "w": "throwaway",
+       "r": "adj. /ˈθroʊəweɪ/",
+       "m": "무심코 던진"
+      },
+      {
+       "w": "divert",
+       "r": "v. /daɪˈvɜːrt/",
+       "m": "돌리다, 우회시키다"
+      },
+      {
+       "w": "unanimously",
+       "r": "adv. /juˈnænɪməsli/",
+       "m": "만장일치로"
+      },
+      {
+       "w": "conserve",
+       "r": "v. /kənˈsɜːrv/",
+       "m": "아끼다, 보존하다"
+      },
+      {
+       "w": "advocate",
+       "r": "n. /ˈædvəkət/",
+       "m": "옹호자"
+      }
+     ]
+    }
+   ]
+  },
   "2026-12-26": {
    "starter": [
     {

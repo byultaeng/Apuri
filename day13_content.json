@@ -1,0 +1,1687 @@
+{
+ "day": 13,
+ "date": "2026-12-27",
+ "note": "Fluentia Day 13 EN 5단계 + JP N1 콘텐츠. JP N5~N2는 fluentia_jp_levels.json에 반영. sync_site.py가 배포본 HTML에 주입한다.",
+ "en": {
+  "levels": {
+   "enz": {
+    "grammars": [
+     {
+      "grammar": "Please + 동사 vs 동사 + please",
+      "desc": "\"부탁은 Please를 문장 앞에 vs 문장 끝 please는 가볍게 덧붙임\" (정중한 부탁 vs 가벼운 부탁)",
+      "detail": [
+       "<strong>형태</strong>: Please + 동사원형 (Please open the door.) / 동사원형 + ..., please (Open the door, please.)",
+       "<strong>뜻</strong>: 둘 다 ‘~해 주세요’지만 Please를 앞에 두면 더 정중한 부탁이에요.",
+       "<strong>헷갈리는 포인트</strong>: Please sit here.(여기 앉아 주세요: 정중) / Sit here, please.(여기 앉으세요, please: 가볍게 덧붙임) — 문장 앞 Please가 더 공손해요.",
+       "<strong>기본 예문</strong>: Please open the door. (문을 열어 주세요.) / Open the door, please. (문 좀 열어 주세요.)"
+      ]
+     },
+     {
+      "grammar": "Don't + 동사 vs No + 명사",
+      "desc": "\"~하지 마세요 vs ~금지 (명사 앞)\" (행동 금지 vs 표지판·안내 금지)",
+      "detail": [
+       "<strong>형태</strong>: Don't + 동사원형 (Don't touch the wall.) / No + 명사·-ing (No food, No smoking)",
+       "<strong>뜻</strong>: Don't는 ‘~하지 마세요’라는 말, No + 명사는 ‘~금지’를 짧게 알리는 표지예요.",
+       "<strong>헷갈리는 포인트</strong>: Don't run here.(여기서 뛰지 마세요: 말로 금지) / No food.(음식 반입 금지: 표지) — 명사만으로 금지하면 No예요.",
+       "<strong>기본 예문</strong>: Don't touch the wall. (벽을 만지지 마세요.) / No food in the bedroom. (침실에서 음식 금지.)"
+      ]
+     },
+     {
+      "grammar": "Let's vs Let me",
+      "desc": "\"우리 함께 ~하자 vs 내가 ~하게 해 주세요\" (함께 제안 vs 내가 하겠다는 의사)",
+      "detail": [
+       "<strong>형태</strong>: Let's + 동사원형 (Let's go.) / Let me + 동사원형 (Let me help.)",
+       "<strong>뜻</strong>: Let's는 ‘우리 ~하자’, Let me는 ‘제가 ~할게요/하게 해 주세요’예요.",
+       "<strong>헷갈리는 포인트</strong>: Let's clean the room.(방 청소하자: 함께) / Let me clean the room.(방 청소는 제가 할게요: 내가) — 주어가 we면 Let's, I면 Let me예요.",
+       "<strong>기본 예문</strong>: Let's move the chair. (의자를 옮기자.) / Let me wash the cup. (컵은 제가 씻을게요.)"
+      ]
+     },
+     {
+      "grammar": "Can I ~? vs Can you ~?",
+      "desc": "\"내가 ~해도 될까요? vs ~해 줄 수 있어요?\" (허락 요청 vs 상대의 도움 요청)",
+      "detail": [
+       "<strong>형태</strong>: Can I + 동사원형 ~? (Can I use this?) / Can you + 동사원형 ~? (Can you pass it?)",
+       "<strong>뜻</strong>: Can I는 내가 뭔가 해도 되는지 묻는 것, Can you는 상대에게 부탁하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Can I use your pen?(펜 써도 돼요?: 내가) / Can you pass me the spoon?(숟가락 좀 건네줄래요?: 네가) — 주어가 I면 허락, you면 부탁이에요.",
+       "<strong>기본 예문</strong>: Can I use your pen? (펜 써도 될까요?) / Can you pass me a spoon? (숟가락 하나 건네줄 수 있어요?)"
+      ]
+     },
+     {
+      "grammar": "Here you are vs Here it is",
+      "desc": "\"여기 받으세요 vs 바로 여기 있네요\" (건네줄 때 vs 찾았을 때)",
+      "detail": [
+       "<strong>형태</strong>: Here you are. (건네줄 때) / Here it is. (찾거나 가리킬 때)",
+       "<strong>뜻</strong>: Here you are는 물건을 상대에게 건네는 말, Here it is는 ‘바로 여기 있어요’라는 말이에요.",
+       "<strong>헷갈리는 포인트</strong>: Here you are. Your pen.(여기 펜 받으세요: 건넴) / Here it is! The clock is on the wall.(여기 있네요! 시계가 벽에 있어요: 발견) — 손에서 손으로 건네면 Here you are예요.",
+       "<strong>기본 예문</strong>: Here you are, your cup. (여기 컵 받으세요.) / Here it is! The clock is on the wall. (여기 있네요! 시계가 벽에 있어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enzw121",
+      "w": "bedroom",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "침실",
+      "ex": "I sleep in my bedroom.",
+      "exm": "저는 제 침실에서 자요."
+     },
+     {
+      "id": "enzw122",
+      "w": "bed",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "침대",
+      "ex": "The cat is under the bed.",
+      "exm": "고양이가 침대 밑에 있어요."
+     },
+     {
+      "id": "enzw123",
+      "w": "chair",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "의자",
+      "ex": "Please sit on this chair.",
+      "exm": "이 의자에 앉아 주세요."
+     },
+     {
+      "id": "enzw124",
+      "w": "table",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "테이블, 탁자",
+      "ex": "The cup is on the table.",
+      "exm": "컵이 테이블 위에 있어요."
+     },
+     {
+      "id": "enzw125",
+      "w": "wall",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "벽",
+      "ex": "There is a map on the wall.",
+      "exm": "벽에 지도가 있어요."
+     },
+     {
+      "id": "enzw126",
+      "w": "clock",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "시계",
+      "ex": "This clock is very old.",
+      "exm": "이 시계는 아주 오래됐어요."
+     },
+     {
+      "id": "enzw127",
+      "w": "pen",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "펜",
+      "ex": "I write with a blue pen.",
+      "exm": "저는 파란 펜으로 써요."
+     },
+     {
+      "id": "enzw128",
+      "w": "cup",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "컵",
+      "ex": "This cup is hot.",
+      "exm": "이 컵은 뜨거워요."
+     },
+     {
+      "id": "enzw129",
+      "w": "glass",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "유리잔",
+      "ex": "Please give me a glass of water.",
+      "exm": "물 한 잔 주세요."
+     },
+     {
+      "id": "enzw130",
+      "w": "spoon",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "숟가락",
+      "ex": "I need a spoon for the soup.",
+      "exm": "수프에는 숟가락이 필요해요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enzs85",
+      "g": 0,
+      "ko": "침실 문을 열어 주세요.",
+      "t": "Please open the bedroom door.",
+      "r": ""
+     },
+     {
+      "id": "enzs86",
+      "g": 0,
+      "ko": "펜을 테이블 위에 놓아 주세요.",
+      "t": "Please put your pen on the table.",
+      "r": ""
+     },
+     {
+      "id": "enzs87",
+      "g": 1,
+      "ko": "컵을 침대 위에 올리지 마세요.",
+      "t": "Don't put the cup on the bed.",
+      "r": ""
+     },
+     {
+      "id": "enzs88",
+      "g": 1,
+      "ko": "테이블 위에 음식 금지.",
+      "t": "No food on the table.",
+      "r": ""
+     },
+     {
+      "id": "enzs89",
+      "g": 2,
+      "ko": "의자를 벽 쪽으로 옮기자.",
+      "t": "Let's move the chair to the wall.",
+      "r": ""
+     },
+     {
+      "id": "enzs90",
+      "g": 2,
+      "ko": "유리잔과 숟가락은 제가 씻을게요.",
+      "t": "Let me clean the glass and the spoon.",
+      "r": ""
+     },
+     {
+      "id": "enzs91",
+      "g": 3,
+      "ko": "펜 좀 써도 될까요?",
+      "t": "Can I use your pen?",
+      "r": ""
+     },
+     {
+      "id": "enzs92",
+      "g": 3,
+      "ko": "숟가락 하나 건네줄 수 있어요?",
+      "t": "Can you pass me a spoon?",
+      "r": ""
+     },
+     {
+      "id": "enzs93",
+      "g": 4,
+      "ko": "여기 받으세요. 물 한 잔이에요.",
+      "t": "Here you are. A glass of water.",
+      "r": ""
+     },
+     {
+      "id": "enzs94",
+      "g": 4,
+      "ko": "여기 있네요! 시계가 벽에 있어요.",
+      "t": "Here it is! The clock is on the wall.",
+      "r": ""
+     }
+    ]
+   },
+   "eni": {
+    "grammars": [
+     {
+      "grammar": "its vs it's",
+      "desc": "\"그것의 vs 그것은 ~이다\" (its는 소유격, it's는 it is의 줄임)",
+      "detail": [
+       "<strong>형태</strong>: its + 명사 (its tail) / it's + 형용사·명사 (it's noisy)",
+       "<strong>뜻</strong>: its는 ‘그것의’, it's는 ‘그것은 ~이다(it is)’예요.",
+       "<strong>헷갈리는 포인트</strong>: The dog wagged its tail.(개가 꼬리를 흔들었어요: 소유) / It's a noisy dog.(시끄러운 개예요: it is) — 아포스트로피가 있으면 it is예요.",
+       "<strong>기본 예문</strong>: The dog wagged its tail. (그 개는 꼬리를 흔들었어요.) / It's very noisy outside. (밖이 아주 시끄러워요.)"
+      ]
+     },
+     {
+      "grammar": "their vs there vs they're",
+      "desc": "\"그들의 vs 거기에 vs 그들은 ~이다\" (발음이 같아 자주 틀리는 세 표현)",
+      "detail": [
+       "<strong>형태</strong>: their + 명사 (their teacher) / there is·are (there is a dog) / they're + 형용사·-ing (they're shy)",
+       "<strong>뜻</strong>: their는 소유, there는 존재·장소, they're는 they are의 줄임이에요.",
+       "<strong>헷갈리는 포인트</strong>: Their dog is shy.(그들의 개는 수줍어요: 소유) / There is a dog.(개가 한 마리 있어요: 존재) / They're quiet.(그들은 조용해요: they are) — 뒤에 명사면 their, is/are면 there, 형용사면 they're예요.",
+       "<strong>기본 예문</strong>: Their house is near the station. (그들의 집은 역 근처에 있어요.) / They're a little shy. (그들은 조금 수줍어요.)"
+      ]
+     },
+     {
+      "grammar": "your vs you're",
+      "desc": "\"너의 vs 너는 ~이다\" (your는 소유격, you're는 you are의 줄임)",
+      "detail": [
+       "<strong>형태</strong>: your + 명사 (your bag) / you're + 형용사·명사 (you're honest)",
+       "<strong>뜻</strong>: your는 ‘너의’, you're는 ‘너는 ~이다(you are)’예요.",
+       "<strong>헷갈리는 포인트</strong>: Your bag is heavy.(네 가방은 무거워요: 소유) / You're very honest.(너는 아주 솔직해: you are) — 명사가 뒤에 오면 your예요.",
+       "<strong>기본 예문</strong>: Your bag is on the chair. (네 가방은 의자 위에 있어요.) / You're honest and calm. (너는 솔직하고 침착해.)"
+      ]
+     },
+     {
+      "grammar": "then vs than",
+      "desc": "\"그다음에 vs ~보다\" (then은 순서, than은 비교)",
+      "detail": [
+       "<strong>형태</strong>: 문장 + then + 문장 (we ate, then we talked) / 비교급 + than + 명사 (braver than him)",
+       "<strong>뜻</strong>: then은 ‘그때·그다음에’, than은 ‘~보다’예요.",
+       "<strong>헷갈리는 포인트</strong>: First we ate, then we talked.(먼저 먹고 그다음에 이야기했어요: 순서) / She is braver than me.(그녀는 나보다 용감해요: 비교) — 비교급이 보이면 than이에요.",
+       "<strong>기본 예문</strong>: We ate first, then we talked. (우리는 먼저 먹고 그다음에 이야기했어요.) / She is braver than her brother. (그녀는 오빠보다 용감해요.)"
+      ]
+     },
+     {
+      "grammar": "lose vs loose",
+      "desc": "\"잃어버리다 vs 느슨한\" (lose는 동사, loose는 형용사)",
+      "detail": [
+       "<strong>형태</strong>: lose + 명사 (lose friends) / loose + 명사 (a loose wheel)",
+       "<strong>뜻</strong>: lose는 ‘잃다·지다’라는 동사, loose는 ‘헐거운·느슨한’이라는 형용사예요.",
+       "<strong>헷갈리는 포인트</strong>: Don't lose your ticket.(표를 잃어버리지 마세요: 동사) / The wheel is loose.(바퀴가 헐거워요: 형용사) — s가 하나면 lose(발음 루즈), 두 개면 loose예요.",
+       "<strong>기본 예문</strong>: Don't lose your ticket. (표를 잃어버리지 마세요.) / The wheel is loose. (그 바퀴는 헐거워요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "eniw121",
+      "w": "noisy",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "시끄러운",
+      "ex": "The street is noisy at night.",
+      "exm": "밤에는 거리가 시끄러워요."
+     },
+     {
+      "id": "eniw122",
+      "w": "rude",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "무례한",
+      "ex": "It is rude to shout at people.",
+      "exm": "사람들에게 소리치는 건 무례해요."
+     },
+     {
+      "id": "eniw123",
+      "w": "shy",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "수줍어하는",
+      "ex": "The new student is very shy.",
+      "exm": "새 학생은 아주 수줍어해요."
+     },
+     {
+      "id": "eniw124",
+      "w": "brave",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "용감한",
+      "ex": "She was brave during the speech.",
+      "exm": "그녀는 발표하는 동안 용감했어요."
+     },
+     {
+      "id": "eniw125",
+      "w": "calm",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "침착한",
+      "ex": "Please stay calm and listen.",
+      "exm": "침착하게 듣고 있어 주세요."
+     },
+     {
+      "id": "eniw126",
+      "w": "proud",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "자랑스러워하는",
+      "ex": "His parents are proud of him.",
+      "exm": "부모님은 그를 자랑스러워하세요."
+     },
+     {
+      "id": "eniw127",
+      "w": "jealous",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "질투하는",
+      "ex": "Don't be jealous of your friend.",
+      "exm": "친구를 질투하지 마세요."
+     },
+     {
+      "id": "eniw128",
+      "w": "curious",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "호기심 많은",
+      "ex": "Children are curious about everything.",
+      "exm": "아이들은 모든 것에 호기심이 많아요."
+     },
+     {
+      "id": "eniw129",
+      "w": "patient",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "참을성 있는",
+      "ex": "You need to be patient with kids.",
+      "exm": "아이들에게는 참을성이 필요해요."
+     },
+     {
+      "id": "eniw130",
+      "w": "honest",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "솔직한, 정직한",
+      "ex": "I want an honest answer.",
+      "exm": "저는 솔직한 대답을 원해요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enis85",
+      "g": 0,
+      "ko": "그 개는 시끄럽지만 무례하진 않아요.",
+      "t": "The dog is noisy, but it's not rude.",
+      "r": ""
+     },
+     {
+      "id": "enis86",
+      "g": 0,
+      "ko": "그가 침착함을 지킨 건 용감해요.",
+      "t": "It's brave of him to stay calm.",
+      "r": ""
+     },
+     {
+      "id": "enis87",
+      "g": 1,
+      "ko": "그들의 참을성 많은 선생님은 그들을 아주 자랑스러워해요.",
+      "t": "Their patient teacher is very proud of them.",
+      "r": ""
+     },
+     {
+      "id": "enis88",
+      "g": 1,
+      "ko": "그들은 조금 수줍지만 질투하진 않아요.",
+      "t": "They're a little shy, but they're not jealous.",
+      "r": ""
+     },
+     {
+      "id": "enis89",
+      "g": 2,
+      "ko": "그녀의 얼굴에 호기심 어린 표정이 있어요.",
+      "t": "There is a curious look on her face.",
+      "r": ""
+     },
+     {
+      "id": "enis90",
+      "g": 2,
+      "ko": "너는 솔직해서 네 친구들이 너를 믿어.",
+      "t": "You're honest, so your friends trust you.",
+      "r": ""
+     },
+     {
+      "id": "enis91",
+      "g": 3,
+      "ko": "처음에는 수줍었는데 그다음에는 용감해졌어요.",
+      "t": "First she was shy, then she became brave.",
+      "r": ""
+     },
+     {
+      "id": "enis92",
+      "g": 3,
+      "ko": "그는 시끄러운 남동생보다 더 참을성이 있어요.",
+      "t": "He is more patient than his noisy brother.",
+      "r": ""
+     },
+     {
+      "id": "enis93",
+      "g": 4,
+      "ko": "무례한 사람은 친구를 빨리 잃을 수 있어요.",
+      "t": "A rude person can lose friends quickly.",
+      "r": ""
+     },
+     {
+      "id": "enis94",
+      "g": 4,
+      "ko": "바퀴가 헐거워서 아주 시끄러워요.",
+      "t": "The wheel is loose, so it's very noisy.",
+      "r": ""
+     }
+    ]
+   },
+   "en": {
+    "grammars": [
+     {
+      "grammar": "result in vs result from",
+      "desc": "\"~라는 결과를 낳다 vs ~에서 비롯되다\" (결과 방향 vs 원인 방향)",
+      "detail": [
+       "<strong>형태</strong>: A results in B (A가 B를 낳다) / B results from A (B가 A에서 비롯되다)",
+       "<strong>뜻</strong>: result in은 뒤에 결과, result from은 뒤에 원인이 와요.",
+       "<strong>헷갈리는 포인트</strong>: The delay resulted in a bigger cost.(지연이 더 큰 비용을 낳았어요: 결과) / The delay resulted from a missing file.(지연이 빠진 파일에서 비롯됐어요: 원인) — 결과가 뒤면 in, 원인이 뒤면 from이에요.",
+       "<strong>기본 예문</strong>: Small changes result in fewer errors. (작은 변화들이 오류를 줄이는 결과를 낳아요.) / The problem resulted from a simple mistake. (그 문제는 단순한 실수에서 비롯됐어요.)"
+      ]
+     },
+     {
+      "grammar": "consist of vs be made up of",
+      "desc": "\"~로 구성되다 (같은 뜻, 쓰임이 살짝 다름)\" (consist of는 능동, be made up of는 수동)",
+      "detail": [
+       "<strong>형태</strong>: A consists of B / A is made up of B (둘 다 ‘A는 B로 이뤄져 있다’)",
+       "<strong>뜻</strong>: 둘 다 ‘~로 구성되다’이고 바꿔 쓸 수 있어요. consist of는 간결한 한 단어, be made up of는 회화에서 더 흔해요.",
+       "<strong>헷갈리는 포인트</strong>: The kit consists of five tools.(그 세트는 도구 다섯 개로 이뤄져 있어요) / The kit is made up of five tools.(같은 뜻: be made up of) — consist of는 진행형·수동형으로 쓰지 않아요.",
+       "<strong>기본 예문</strong>: These teams consist of six people. (이 팀들은 여섯 명으로 구성돼요.) / The menu is made up of simple dishes. (그 메뉴는 간단한 요리들로 이뤄져 있어요.)"
+      ]
+     },
+     {
+      "grammar": "be made of vs be made from",
+      "desc": "\"~로 만들어지다 (재료가 보임 vs 원료가 바뀜)\" (of는 형태가 남는 재료, from은 가공 원료)",
+      "detail": [
+       "<strong>형태</strong>: be made of + 재료 (made of wood) / be made from + 원료 (made from paper)",
+       "<strong>뜻</strong>: made of는 원래 재료가 눈에 보일 때, made from은 가공돼 원래 모습이 사라졌을 때 써요.",
+       "<strong>헷갈리는 포인트</strong>: The table is made of wood.(탁자는 나무로 만들어져요: 나무가 보임) / Paper is made from trees.(종이는 나무에서 만들어져요: 원료가 바뀜) — 재료가 그대로 보이면 made of예요.",
+       "<strong>기본 예문</strong>: The table is made of wood. (그 테이블은 나무로 만들어졌어요.) / This paper is made from old bags. (이 종이는 오래된 가방에서 만들어졌어요.)"
+      ]
+     },
+     {
+      "grammar": "lead to vs cause",
+      "desc": "\"~로 이어지다 vs ~을 일으키다\" (결과로 향함 vs 직접 원인)",
+      "detail": [
+       "<strong>형태</strong>: A leads to B (A가 B로 이어지다) / A causes B (A가 B를 일으키다)",
+       "<strong>뜻</strong>: lead to는 과정이 결과로 이어지는 흐름, cause는 직접 원인이 돼서 결과를 만드는 것에 가까워요.",
+       "<strong>헷갈리는 포인트</strong>: Poor planning leads to delays.(나쁜 계획이 지연으로 이어져요: 흐름) / The storm caused damage.(폭풍이 피해를 일으켰어요: 직접 원인) — ‘일으키다’면 cause, ‘이어지다’면 lead to예요.",
+       "<strong>기본 예문</strong>: Poor planning can lead to delays. (나쁜 계획은 지연으로 이어질 수 있어요.) / The storm caused serious damage. (그 폭풍은 심각한 피해를 일으켰어요.)"
+      ]
+     },
+     {
+      "grammar": "prevent A from -ing vs avoid -ing",
+      "desc": "\"A가 ~하지 못하게 막다 vs ~하는 것을 피하다\" (남을 막기 vs 내가 피하기)",
+      "detail": [
+       "<strong>형태</strong>: prevent + 목적어 + from + -ing / avoid + -ing",
+       "<strong>뜻</strong>: prevent A from -ing는 다른 대상이 그 일을 못 하게 막는 것, avoid -ing는 내가 그 일을 피하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: This lock prevents the door from opening.(이 잠금장치가 문이 열리지 못하게 막아요: 대상) / Let's avoid making mistakes.(실수를 피하자: 주어가 직접) — 목적어가 사이에 있으면 prevent예요.",
+       "<strong>기본 예문</strong>: This lock prevents the door from opening. (이 잠금장치는 문이 열리지 않게 막아요.) / Let's avoid making the same mistake. (같은 실수를 피하자.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "ew221",
+      "w": "workflow",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "업무 흐름",
+      "ex": "Our new workflow is faster than before.",
+      "exm": "우리의 새 업무 흐름은 예전보다 빨라요."
+     },
+     {
+      "id": "ew222",
+      "w": "pipeline",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "파이프라인, 처리 경로",
+      "ex": "The data pipeline sends reports every hour.",
+      "exm": "데이터 파이프라인이 매시간 보고서를 보내요."
+     },
+     {
+      "id": "ew223",
+      "w": "handover",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "인수인계",
+      "ex": "Please read the handover notes first.",
+      "exm": "먼저 인수인계 메모를 읽어 주세요."
+     },
+     {
+      "id": "ew224",
+      "w": "quota",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "할당량",
+      "ex": "We met this month's sales quota.",
+      "exm": "우리는 이번 달 판매 할당량을 채웠어요."
+     },
+     {
+      "id": "ew225",
+      "w": "checklist",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "체크리스트",
+      "ex": "Check every item on the checklist.",
+      "exm": "체크리스트의 모든 항목을 확인하세요."
+     },
+     {
+      "id": "ew226",
+      "w": "metric",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "지표",
+      "ex": "Customer satisfaction is our main metric.",
+      "exm": "고객 만족도가 우리의 주요 지표예요."
+     },
+     {
+      "id": "ew227",
+      "w": "timesheet",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "근무 기록표",
+      "ex": "Submit your timesheet by Friday.",
+      "exm": "금요일까지 근무 기록표를 제출하세요."
+     },
+     {
+      "id": "ew228",
+      "w": "roster",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "근무표, 명단",
+      "ex": "The roster shows who works on Saturday.",
+      "exm": "근무표에 토요일에 누가 일하는지 나와 있어요."
+     },
+     {
+      "id": "ew229",
+      "w": "staffing",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "인력 배치",
+      "ex": "We need more staffing for the night shift.",
+      "exm": "야간 교대에는 인력이 더 필요해요."
+     },
+     {
+      "id": "ew230",
+      "w": "mentor",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "멘토, 지도자",
+      "ex": "She asked her mentor for advice.",
+      "exm": "그녀는 멘토에게 조언을 구했어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "es93",
+      "g": 0,
+      "ko": "명확한 업무 흐름은 오류가 적어지는 결과를 낳아요.",
+      "t": "A clear workflow results in fewer errors.",
+      "r": ""
+     },
+     {
+      "id": "es94",
+      "g": 0,
+      "ko": "대부분의 지연은 불분명한 인수인계에서 비롯돼요.",
+      "t": "Most delays result from unclear handover.",
+      "r": ""
+     },
+     {
+      "id": "es95",
+      "g": 1,
+      "ko": "안전 체크리스트는 열 가지 항목으로 이뤄져 있어요.",
+      "t": "The safety checklist consists of ten items.",
+      "r": ""
+     },
+     {
+      "id": "es96",
+      "g": 1,
+      "ko": "팀 근무표는 여덟 명으로 구성돼 있어요.",
+      "t": "The team roster is made up of eight members.",
+      "r": ""
+     },
+     {
+      "id": "es97",
+      "g": 2,
+      "ko": "새 파이프라인은 강철 관으로 만들어졌어요.",
+      "t": "The new pipeline is made of steel pipes.",
+      "r": ""
+     },
+     {
+      "id": "es98",
+      "g": 2,
+      "ko": "좋은 지표는 깨끗한 데이터로 만들어져요.",
+      "t": "A good metric is made from clean data.",
+      "r": ""
+     },
+     {
+      "id": "es99",
+      "g": 3,
+      "ko": "인력 배치가 부족하면 더 느린 서비스로 이어져요.",
+      "t": "Poor staffing leads to slower service.",
+      "r": ""
+     },
+     {
+      "id": "es100",
+      "g": 3,
+      "ko": "빡빡한 할당량은 추가 스트레스를 일으킬 수 있어요.",
+      "t": "A tight quota can cause extra stress.",
+      "r": ""
+     },
+     {
+      "id": "es101",
+      "g": 4,
+      "ko": "매일 쓰는 체크리스트는 새 멘토가 실수하는 것을 피하게 도와줘요.",
+      "t": "A daily checklist helps a new mentor avoid making mistakes.",
+      "r": ""
+     },
+     {
+      "id": "es102",
+      "g": 4,
+      "ko": "근무 기록표가 관리자가 초과 근무를 놓치지 못하게 막아 줘요.",
+      "t": "The timesheet prevents the manager from missing overtime.",
+      "r": ""
+     }
+    ]
+   },
+   "enm": {
+    "grammars": [
+     {
+      "grammar": "back up vs back out",
+      "desc": "\"뒷받침하다·백업하다 vs 손을 떼다\" (지지·지원 vs 약속에서 빠짐)",
+      "detail": [
+       "<strong>형태</strong>: back up + 명사·사람 (back up a claim) / back out of + 명사 (back out of a deal)",
+       "<strong>뜻</strong>: back up은 자료·주장을 뒷받침하거나 파일을 백업하는 것, back out은 약속·거래에서 빠지는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The data backs up her claim.(자료가 그녀의 주장을 뒷받침해요: 지지) / They backed out of the deal.(그들은 거래에서 빠졌어요: 철회) — of가 뒤에 오면 back out이에요.",
+       "<strong>기본 예문</strong>: Please back up the files before noon. (정오 전에 파일을 백업해 주세요.) / They backed out of the contract at the last minute. (그들은 마지막 순간에 계약에서 빠졌어요.)"
+      ]
+     },
+     {
+      "grammar": "bring up vs bring about",
+      "desc": "\"화제를 꺼내다 vs ~을 초래하다\" (말을 꺼냄 vs 결과를 만듦)",
+      "detail": [
+       "<strong>형태</strong>: bring up + 화제·문제 (bring up an issue) / bring about + 결과·변화 (bring about a change)",
+       "<strong>뜻</strong>: bring up은 이야기를 꺼내는 것, bring about은 변화·결과를 일으키는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: She brought up the cost issue.(그녀가 비용 문제를 꺼냈어요: 화제) / The new rule brought about a change.(새 규정이 변화를 불러왔어요: 결과) — 화제면 up, 결과면 about이에요.",
+       "<strong>기본 예문</strong>: Don't bring up money at dinner. (저녁 식사 때 돈 이야기를 꺼내지 마세요.) / The policy brought about a big change. (그 정책은 큰 변화를 불러왔어요.)"
+      ]
+     },
+     {
+      "grammar": "cut back on vs cut off",
+      "desc": "\"~을 줄이다 vs ~을 끊다\" (지출·소비 감축 vs 공급·연결 중단)",
+      "detail": [
+       "<strong>형태</strong>: cut back on + 명사 (cut back on costs) / cut off + 명사 (cut off funding)",
+       "<strong>뜻</strong>: cut back on은 양·지출을 줄이는 것, cut off는 공급·연결·대화를 끊는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: We must cut back on spending.(지출을 줄여야 해요: 감축) / The court cut off the funding.(법원이 자금을 끊었어요: 중단) — 숫자를 줄이면 cut back on, 딱 끊으면 cut off예요.",
+       "<strong>기본 예문</strong>: We must cut back on costs this year. (우리는 올해 비용을 줄여야 해요.) / The company cut off the supply after the dispute. (그 회사는 분쟁 후 공급을 끊었어요.)"
+      ]
+     },
+     {
+      "grammar": "follow up on vs fill in for",
+      "desc": "\"~을 다시 확인하다 vs ~를 대신하다\" (후속 확인 vs 대리)",
+      "detail": [
+       "<strong>형태</strong>: follow up on + 명사 (follow up on a request) / fill in for + 사람 (fill in for a colleague)",
+       "<strong>뜻</strong>: follow up on은 앞의 일을 다시 챙겨 확인하는 것, fill in for는 다른 사람을 대신하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Please follow up on the request.(그 요청을 다시 확인해 주세요: 후속) / She will fill in for me.(그녀가 나를 대신할 거예요: 대리) — 사람이 뒤에 오면 fill in for예요.",
+       "<strong>기본 예문</strong>: I will follow up on the report tomorrow. (내일 그 보고서를 다시 확인할게요.) / Could you fill in for me on Friday? (금요일에 저를 대신해 줄 수 있어요?)"
+      ]
+     },
+     {
+      "grammar": "hand in vs hand over",
+      "desc": "\"제출하다 vs 넘겨주다\" (서류·과제 제출 vs 권한·물건 인계)",
+      "detail": [
+       "<strong>형태</strong>: hand in + 서류·과제 (hand in a report) / hand over + 권한·물건·사람 (hand over the plan)",
+       "<strong>뜻</strong>: hand in은 서류를 제출하는 것, hand over는 권한·책임·물건을 다른 사람에게 넘기는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Hand in your report by Friday.(금요일까지 보고서를 내세요: 제출) / He handed over the plan to the team.(그는 계획을 팀에 넘겼어요: 인계) — 공식 서류를 내면 hand in이에요.",
+       "<strong>기본 예문</strong>: Please hand in your report by Friday. (금요일까지 보고서를 제출해 주세요.) / She handed over the files to the new manager. (그녀는 새 관리자에게 파일을 넘겼어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enmw121",
+      "w": "volatility",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "변동성",
+      "ex": "Market volatility made investors nervous.",
+      "exm": "시장 변동성이 투자자들을 불안하게 했어요."
+     },
+     {
+      "id": "enmw122",
+      "w": "diversification",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "분산",
+      "ex": "Diversification can reduce investment risk.",
+      "exm": "분산 투자는 투자 위험을 줄일 수 있어요."
+     },
+     {
+      "id": "enmw123",
+      "w": "mediation",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "조정, 중재",
+      "ex": "The two sides agreed to try mediation.",
+      "exm": "양측은 조정을 시도하기로 합의했어요."
+     },
+     {
+      "id": "enmw124",
+      "w": "injunction",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "금지 명령",
+      "ex": "The court issued an injunction against the merger.",
+      "exm": "법원은 합병에 대해 금지 명령을 내렸어요."
+     },
+     {
+      "id": "enmw125",
+      "w": "vesting",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "권리 확정(베스팅)",
+      "ex": "The shares have a three-year vesting period.",
+      "exm": "그 주식에는 3년 베스팅 기간이 있어요."
+     },
+     {
+      "id": "enmw126",
+      "w": "accrual",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "발생액, 발생주의",
+      "ex": "The accountant checked the accrual account.",
+      "exm": "회계사가 발생주의 계정을 확인했어요."
+     },
+     {
+      "id": "enmw127",
+      "w": "bailout",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "구제 금융",
+      "ex": "The government approved a bank bailout.",
+      "exm": "정부가 은행 구제 금융을 승인했어요."
+     },
+     {
+      "id": "enmw128",
+      "w": "stimulus",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "경기 부양책",
+      "ex": "The stimulus package boosted consumer spending.",
+      "exm": "경기 부양책이 소비 지출을 늘렸어요."
+     },
+     {
+      "id": "enmw129",
+      "w": "embargo",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "금수 조치",
+      "ex": "The oil embargo raised energy prices.",
+      "exm": "석유 금수 조치가 에너지 가격을 올렸어요."
+     },
+     {
+      "id": "enmw130",
+      "w": "sanction",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "제재",
+      "ex": "The new sanction will affect exports.",
+      "exm": "새 제재는 수출에 영향을 줄 거예요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enms85",
+      "g": 0,
+      "ko": "분석가는 변동성 데이터로 예측을 뒷받침할 거예요.",
+      "t": "The analyst will back up the forecast with volatility data.",
+      "r": ""
+     },
+     {
+      "id": "enms86",
+      "g": 0,
+      "ko": "매수자는 제재 이후 거래에서 빠질 수 있어요.",
+      "t": "The buyer may back out of the deal after the sanction.",
+      "r": ""
+     },
+     {
+      "id": "enms87",
+      "g": 1,
+      "ko": "그녀는 회의에서 금수 조치 문제를 꺼낼 거예요.",
+      "t": "She will bring up the embargo issue at the meeting.",
+      "r": ""
+     },
+     {
+      "id": "enms88",
+      "g": 1,
+      "ko": "새 정책은 구제 금융 지출의 증가를 불러왔어요.",
+      "t": "The new policy brought about a rise in bailout spending.",
+      "r": ""
+     },
+     {
+      "id": "enms89",
+      "g": 2,
+      "ko": "그 회사는 경기 부양 기간에 비용을 줄여야 해요.",
+      "t": "The firm must cut back on costs during the stimulus period.",
+      "r": ""
+     },
+     {
+      "id": "enms90",
+      "g": 2,
+      "ko": "법원의 금지 명령이 자금을 끊을 수 있어요.",
+      "t": "A court injunction could cut off the funding.",
+      "r": ""
+     },
+     {
+      "id": "enms91",
+      "g": 3,
+      "ko": "조정 결과를 다시 확인해 주세요.",
+      "t": "Please follow up on the mediation results.",
+      "r": ""
+     },
+     {
+      "id": "enms92",
+      "g": 3,
+      "ko": "베스팅 기간 동안 선임 변호사가 그녀를 대신할 거예요.",
+      "t": "A senior lawyer will fill in for her during the vesting period.",
+      "r": ""
+     },
+     {
+      "id": "enms93",
+      "g": 4,
+      "ko": "금요일까지 발생주의 보고서를 제출해야 해요.",
+      "t": "You must hand in the accrual report by Friday.",
+      "r": ""
+     },
+     {
+      "id": "enms94",
+      "g": 4,
+      "ko": "그는 다음 주에 분산 계획을 넘길 거예요.",
+      "t": "He will hand over the diversification plan next week.",
+      "r": ""
+     }
+    ]
+   },
+   "ena": {
+    "grammars": [
+     {
+      "grammar": "impending vs pending",
+      "desc": "\"곧 닥칠 vs 계류 중인\" (아직 안 왔지만 임박 vs 결정을 기다리는 중)",
+      "detail": [
+       "<strong>형태</strong>: impending + 사건·위기 (an impending storm) / pending + 안건·결정 (a pending case)",
+       "<strong>뜻</strong>: impending은 곧 일어날 것이 분명하게 다가오는 느낌, pending은 결정·처리를 기다리며 멈춰 있는 상태예요.",
+       "<strong>헷갈리는 포인트</strong>: an impending audit(곧 닥칠 감사: 시간 임박) / a pending application(계류 중인 신청: 처리 대기) — 아직 결정을 기다리면 pending이에요.",
+       "<strong>기본 예문</strong>: The impending storm worried the crew. (곧 닥칠 폭풍이 선원들을 걱정하게 했어요.) / The pending case will be reviewed next month. (계류 중인 사건은 다음 달에 검토될 거예요.)"
+      ]
+     },
+     {
+      "grammar": "reticent vs reluctant",
+      "desc": "\"말을 아끼는 vs 꺼리는\" (입을 다물고 있음 vs 하기를 내키지 않음)",
+      "detail": [
+       "<strong>형태</strong>: reticent about + 명사 (reticent about plans) / reluctant to + 동사원형 (reluctant to agree)",
+       "<strong>뜻</strong>: reticent는 말을 잘 하지 않고 조용한 것, reluctant는 어떤 행동을 하기 싫어하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: He was reticent about his plans.(그는 계획에 대해 말을 아꼈어요: 말) / She was reluctant to sign.(그녀는 서명하기를 꺼렸어요: 행동) — 뒤에 to 동사가 오면 reluctant예요.",
+       "<strong>기본 예문</strong>: He was reticent about his reasons. (그는 이유에 대해 말을 아꼈어요.) / They were reluctant to accept the offer. (그들은 제안을 받아들이기를 꺼렸어요.)"
+      ]
+     },
+     {
+      "grammar": "credible vs credulous",
+      "desc": "\"믿을 만한 vs 잘 믿는\" (신뢰 가능 vs 쉽게 속음)",
+      "detail": [
+       "<strong>형태</strong>: credible + 증거·설명·사람 (credible evidence) / credulous + 사람·태도 (a credulous reader)",
+       "<strong>뜻</strong>: credible은 믿을 수 있는 것, credulous는 무엇이든 쉽게 믿어 버리는 성향이에요.",
+       "<strong>헷갈리는 포인트</strong>: credible evidence(믿을 만한 증거: 대상) / a credulous reader(잘 믿는 독자: 사람의 성향) — 사람을 꾸짖을 때 쓰면 credulous예요.",
+       "<strong>기본 예문</strong>: She gave a credible reason. (그녀는 믿을 만한 이유를 댔어요.) / A credulous reader accepts every rumor. (잘 믿는 독자는 모든 소문을 믿어요.)"
+      ]
+     },
+     {
+      "grammar": "mitigate vs alleviate",
+      "desc": "\"위험을 줄이다 vs 고통·부담을 덜다\" (위험·손해 완화 vs 통증·압박 경감)",
+      "detail": [
+       "<strong>형태</strong>: mitigate + 위험·손해·영향 (mitigate risk) / alleviate + 통증·부담·압박 (alleviate pressure)",
+       "<strong>뜻</strong>: mitigate는 나쁜 결과의 크기·위험을 낮추는 것, alleviate는 이미 느끼는 고통·부담을 가볍게 해 주는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: measures to mitigate risk(위험을 줄이는 조치) / a drug to alleviate pain(통증을 덜어 주는 약) — 통증·압박이면 alleviate예요.",
+       "<strong>기본 예문</strong>: The new rule may mitigate the damage. (새 규정이 손해를 줄일 수 있어요.) / This medicine alleviates pain quickly. (이 약은 통증을 빨리 덜어 줘요.)"
+      ]
+     },
+     {
+      "grammar": "exacerbate vs aggravate",
+      "desc": "\"악화시키다 vs 더 나쁘게 하다·짜증 나게 하다\" (상황을 나쁘게 vs 문제·화를 키움)",
+      "detail": [
+       "<strong>형태</strong>: exacerbate + 상황·문제·분쟁 (exacerbate a dispute) / aggravate + 문제·병·화 (aggravate the injury, aggravate someone)",
+       "<strong>뜻</strong>: 둘 다 ‘더 나쁘게 하다’지만 exacerbate는 격식체로 상황을 악화시키는 것, aggravate는 병·부상·화를 키우는 일상적 표현이에요.",
+       "<strong>헷갈리는 포인트</strong>: Harsh words exacerbated the dispute.(거친 말이 분쟁을 악화시켰어요: 상황) / Walking aggravated his injury.(걸어 다닌 것이 부상을 더 나쁘게 했어요: 병·부상) — 격식 있는 글에는 exacerbate가 어울려요.",
+       "<strong>기본 예문</strong>: Harsh words can exacerbate the tension. (거친 말은 긴장을 악화시킬 수 있어요.) / He aggravated his back injury by lifting the box. (그는 상자를 들다가 허리 부상을 더 나쁘게 했어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enaw121",
+      "w": "ostensible",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "표면상의",
+      "ex": "The ostensible purpose of the law was safety.",
+      "exm": "그 법의 표면상 목적은 안전이었어요."
+     },
+     {
+      "id": "enaw122",
+      "w": "ephemeral",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "일시적인, 덧없는",
+      "ex": "Online fame is often ephemeral.",
+      "exm": "온라인 인기는 흔히 일시적이에요."
+     },
+     {
+      "id": "enaw123",
+      "w": "ubiquitous",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "어디에나 있는",
+      "ex": "Smartphones are now ubiquitous in daily life.",
+      "exm": "스마트폰은 이제 일상에서 어디에나 있어요."
+     },
+     {
+      "id": "enaw124",
+      "w": "cogent",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "설득력 있는",
+      "ex": "She gave a cogent explanation of the data.",
+      "exm": "그녀는 데이터에 대해 설득력 있는 설명을 했어요."
+     },
+     {
+      "id": "enaw125",
+      "w": "perfunctory",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "형식적인, 대충하는",
+      "ex": "His apology sounded perfunctory.",
+      "exm": "그의 사과는 형식적으로 들렸어요."
+     },
+     {
+      "id": "enaw126",
+      "w": "tenuous",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "미약한, 빈약한",
+      "ex": "The link between the two events is tenuous.",
+      "exm": "두 사건의 연결 고리는 미약해요."
+     },
+     {
+      "id": "enaw127",
+      "w": "spurious",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "거짓된, 근거 없는",
+      "ex": "The report contained spurious statistics.",
+      "exm": "그 보고서에는 거짓 통계가 들어 있었어요."
+     },
+     {
+      "id": "enaw128",
+      "w": "erudite",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "박식한",
+      "ex": "The professor is known for erudite lectures.",
+      "exm": "그 교수는 박식한 강의로 유명해요."
+     },
+     {
+      "id": "enaw129",
+      "w": "vociferous",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "거센, 목소리 높은",
+      "ex": "There was vociferous opposition to the plan.",
+      "exm": "그 계획에 대한 거센 반대가 있었어요."
+     },
+     {
+      "id": "enaw130",
+      "w": "inexorable",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "피할 수 없는, 멈출 수 없는",
+      "ex": "The inexorable rise of prices worried families.",
+      "exm": "피할 수 없는 물가 상승이 가계를 걱정하게 했어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enas85",
+      "g": 0,
+      "ko": "이사회는 설득력 있는 경고에도 불구하고 임박한 감사를 무시했어요.",
+      "t": "The board ignored the impending audit despite a cogent warning.",
+      "r": ""
+     },
+     {
+      "id": "enas86",
+      "g": 0,
+      "ko": "계류 중인 계약은 미약한 가정에 기대고 있어요.",
+      "t": "The pending contract rests on a tenuous assumption.",
+      "r": ""
+     },
+     {
+      "id": "enas87",
+      "g": 1,
+      "ko": "이사는 감축의 표면상 이유에 대해 말을 아꼈어요.",
+      "t": "The director was reticent about the ostensible reason for the cut.",
+      "r": ""
+     },
+     {
+      "id": "enas88",
+      "g": 1,
+      "ko": "투자자들은 일시적인 유행을 믿으려 하지 않아요.",
+      "t": "Investors are reluctant to trust ephemeral trends.",
+      "r": ""
+     },
+     {
+      "id": "enas89",
+      "g": 2,
+      "ko": "감사인은 근거 없는 주장이 아니라 믿을 만한 증거를 요구했어요.",
+      "t": "The auditor asked for credible evidence, not spurious claims.",
+      "r": ""
+     },
+     {
+      "id": "enas90",
+      "g": 2,
+      "ko": "잘 믿는 독자는 형식적인 설명까지도 받아들여요.",
+      "t": "A credulous reader accepts even perfunctory explanations.",
+      "r": ""
+     },
+     {
+      "id": "enas91",
+      "g": 3,
+      "ko": "새 규정은 어디에나 있는 네트워크 전반의 위험을 줄이려 해요.",
+      "t": "New rules aim to mitigate risk across the ubiquitous network.",
+      "r": ""
+     },
+     {
+      "id": "enas92",
+      "g": 3,
+      "ko": "거센 비판자들은 그 지원이 중소기업의 부담을 덜어 줄지 의심해요.",
+      "t": "Vociferous critics doubt the aid will alleviate pressure on small firms.",
+      "r": ""
+     },
+     {
+      "id": "enas93",
+      "g": 4,
+      "ko": "박식한 발언조차 분쟁을 악화시킬 수 있어요.",
+      "t": "Even erudite remarks can exacerbate the dispute.",
+      "r": ""
+     },
+     {
+      "id": "enas94",
+      "g": 4,
+      "ko": "지연은 피할 수 없는 비용 상승을 악화시킬 거예요.",
+      "t": "Delays will aggravate the inexorable rise in costs.",
+      "r": ""
+     }
+    ]
+   }
+  },
+  "quizzes": {
+   "enz": [
+    {
+     "id": "enzq43",
+     "q": "___ sit on this chair.",
+     "choices": [
+      "Please",
+      "Let's",
+      "Can you",
+      "Don't"
+     ],
+     "ans": 0,
+     "exp": "정중하게 부탁할 때는 문장 앞에 Please를 써요."
+    },
+    {
+     "id": "enzq44",
+     "q": "___ put the cup on the bed.",
+     "choices": [
+      "Don't",
+      "Please",
+      "Let's",
+      "Let me"
+     ],
+     "ans": 0,
+     "exp": "하지 말라고 할 때는 Don't + 동사원형이에요."
+    },
+    {
+     "id": "enzq45",
+     "q": "___ clean the table together.",
+     "choices": [
+      "Let's",
+      "Let me",
+      "Can I",
+      "Please"
+     ],
+     "ans": 0,
+     "exp": "함께 하자는 제안은 Let's예요."
+    },
+    {
+     "id": "enzq46",
+     "q": "___ I use your pen?",
+     "choices": [
+      "Can",
+      "Do",
+      "Am",
+      "Are"
+     ],
+     "ans": 0,
+     "exp": "내가 써도 되는지 허락을 묻는 것은 Can I ~?예요."
+    },
+    {
+     "id": "enzq47",
+     "q": "___ you pass me the spoon?",
+     "choices": [
+      "Can",
+      "Is",
+      "Am",
+      "Do"
+     ],
+     "ans": 0,
+     "exp": "상대에게 부탁할 때는 Can you ~?예요."
+    }
+   ],
+   "eni": [
+    {
+     "id": "eniq43",
+     "q": "The cat is quiet, but ___ very noisy.",
+     "choices": [
+      "it's",
+      "its",
+      "their",
+      "they're"
+     ],
+     "ans": 0,
+     "exp": "it is의 줄임은 it's예요."
+    },
+    {
+     "id": "eniq44",
+     "q": "___ teacher is proud of her.",
+     "choices": [
+      "Their",
+      "There",
+      "They're",
+      "Its"
+     ],
+     "ans": 0,
+     "exp": "명사 teacher 앞의 소유격은 Their예요."
+    },
+    {
+     "id": "eniq45",
+     "q": "___ so honest.",
+     "choices": [
+      "You're",
+      "Your",
+      "Its",
+      "Then"
+     ],
+     "ans": 0,
+     "exp": "You are의 줄임은 You're예요."
+    },
+    {
+     "id": "eniq46",
+     "q": "She is braver ___ her brother.",
+     "choices": [
+      "than",
+      "then",
+      "that",
+      "as"
+     ],
+     "ans": 0,
+     "exp": "비교급 뒤에는 than을 써요."
+    },
+    {
+     "id": "eniq47",
+     "q": "Don't ___ your calm.",
+     "choices": [
+      "lose",
+      "loose",
+      "lost",
+      "losing"
+     ],
+     "ans": 0,
+     "exp": "동사 자리는 lose예요. loose는 ‘헐거운’이라는 형용사예요."
+    }
+   ],
+   "en": [
+    {
+     "id": "enq62",
+     "q": "The delay ___ a missing document.",
+     "choices": [
+      "resulted from",
+      "resulted in",
+      "led to",
+      "caused"
+     ],
+     "ans": 0,
+     "exp": "원인이 뒤에 오면 result from이에요."
+    },
+    {
+     "id": "enq63",
+     "q": "The kit ___ five simple tools.",
+     "choices": [
+      "consists of",
+      "is made from",
+      "results in",
+      "prevents from"
+     ],
+     "ans": 0,
+     "exp": "~로 구성되다는 consists of예요."
+    },
+    {
+     "id": "enq64",
+     "q": "Glass is made ___ sand.",
+     "choices": [
+      "from",
+      "of",
+      "by",
+      "with"
+     ],
+     "ans": 0,
+     "exp": "원료가 가공돼 모습이 바뀌면 made from이에요."
+    },
+    {
+     "id": "enq65",
+     "q": "A weak plan may ___ failure.",
+     "choices": [
+      "lead to",
+      "result from",
+      "consist of",
+      "avoid"
+     ],
+     "ans": 0,
+     "exp": "~로 이어진다는 lead to예요."
+    },
+    {
+     "id": "enq66",
+     "q": "This lock prevents the door ___ opening.",
+     "choices": [
+      "from",
+      "to",
+      "of",
+      "with"
+     ],
+     "ans": 0,
+     "exp": "prevent A from -ing: A가 ~하지 못하게 막다예요."
+    }
+   ],
+   "enm": [
+    {
+     "id": "enmq49",
+     "q": "The evidence will ___ her argument.",
+     "choices": [
+      "back up",
+      "back out",
+      "cut off",
+      "hand in"
+     ],
+     "ans": 0,
+     "exp": "주장을 뒷받침하는 것은 back up이에요."
+    },
+    {
+     "id": "enmq50",
+     "q": "The talks ___ a new trade deal.",
+     "choices": [
+      "brought about",
+      "brought up",
+      "backed up",
+      "cut back"
+     ],
+     "ans": 0,
+     "exp": "결과를 불러온 것은 brought about이에요."
+    },
+    {
+     "id": "enmq51",
+     "q": "We have to ___ spending this quarter.",
+     "choices": [
+      "cut back on",
+      "cut off",
+      "hand over",
+      "fill in"
+     ],
+     "ans": 0,
+     "exp": "지출을 줄이는 것은 cut back on이에요."
+    },
+    {
+     "id": "enmq52",
+     "q": "She will ___ the client by phone tomorrow.",
+     "choices": [
+      "follow up on",
+      "fill in for",
+      "back out of",
+      "cut back on"
+     ],
+     "ans": 0,
+     "exp": "후속으로 다시 확인하는 것은 follow up on이에요."
+    },
+    {
+     "id": "enmq53",
+     "q": "Could you ___ me while I'm on leave?",
+     "choices": [
+      "fill in for",
+      "follow up on",
+      "hand in",
+      "bring up"
+     ],
+     "ans": 0,
+     "exp": "사람을 대신하는 것은 fill in for예요."
+    }
+   ],
+   "ena": [
+    {
+     "id": "enaq47",
+     "q": "There are signs of an ___ storm.",
+     "choices": [
+      "impending",
+      "pending",
+      "credible",
+      "vociferous"
+     ],
+     "ans": 0,
+     "exp": "곧 닥칠 일에는 impending예요."
+    },
+    {
+     "id": "enaq48",
+     "q": "She was ___ about her reasons.",
+     "choices": [
+      "reticent",
+      "reluctant",
+      "erudite",
+      "tenuous"
+     ],
+     "ans": 0,
+     "exp": "말을 아끼는 것은 reticent예요."
+    },
+    {
+     "id": "enaq49",
+     "q": "A ___ reader believes every rumor.",
+     "choices": [
+      "credulous",
+      "credible",
+      "cogent",
+      "perfunctory"
+     ],
+     "ans": 0,
+     "exp": "쉽게 믿는 사람은 credulous예요."
+    },
+    {
+     "id": "enaq50",
+     "q": "The medicine ___ the pain quickly.",
+     "choices": [
+      "alleviated",
+      "exacerbated",
+      "aggravated",
+      "prevented"
+     ],
+     "ans": 0,
+     "exp": "통증을 덜어 주는 것은 alleviate예요."
+    },
+    {
+     "id": "enaq51",
+     "q": "The conflict was ___ by harsh words.",
+     "choices": [
+      "aggravated",
+      "mitigated",
+      "alleviated",
+      "foreseen"
+     ],
+     "ans": 0,
+     "exp": "나쁜 상황을 더 나쁘게 한 것은 aggravated예요."
+    }
+   ]
+  }
+ },
+ "jp": {
+  "N1": {
+   "day": {
+    "grammars": [
+     {
+      "grammar": "〜ずにはおかない vs 〜ずにはいられない (N1)",
+      "desc": "\"~하지 않고는 두지 않는다 vs ~하지 않고는 못 배긴다\" (대상에 영향 vs 자신의 감정)",
+      "detail": [
+       "<strong>접속</strong>: 동사 ない형(ず) + にはおかない / 동사 ない형(ず) + にはいられない",
+       "<strong>뜻</strong>: ずにはおかない는 주위에 강한 영향을 주는 것, ずにはいられない는 자신의 감정·충동을 참을 수 없다는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: 観客を感動させずにはおかない作品(관객을 감동시키지 않고는 두지 않는 작품: 대상) / 笑わずにはいられない(웃지 않고는 못 배긴다: 자신의 감정) — おかない는 대상, いられない는 자신의 감정이에요.",
+       "<strong>기본 예문</strong>: その知らせは人々を驚かせずにはおかない。（그 소식은 사람들을 놀라게 하지 않고는 두지 않는다.） / 彼の話を聞くと笑わずにはいられない。（그의 이야기를 들으면 웃지 않고는 못 배긴다.）"
+      ]
+     },
+     {
+      "grammar": "〜をよそに vs 〜をものともせず (N1)",
+      "desc": "\"~을 아랑곳하지 않고 vs ~을 꿋꿋이 이겨 내고\" (주변 반응 무시 vs 장애 극복)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + をよそに / 명사 + をものともせず",
+       "<strong>뜻</strong>: をよそには 주변의 걱정·반대를 신경 쓰지 않는 것, をものともせず는 장애·곤란을 이겨 내는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: 反対をよそに計画を進めた(반대를 아랑곳하지 않고 계획을 진행했다: 주변 반응) / けがをものともせず走り続けた(부상을 꿋꿋이 이겨 내고 계속 달렸다: 장애) — 장애·곤란이면 をものともせず예요.",
+       "<strong>기본 예문</strong>: 心配をよそに、彼は元気にしています。（걱정을 아랑곳하지 않고 그는 잘 지내고 있어요.） / 寒さをものともせず、試合を続けました。（추위를 이겨 내고 경기를 계속했어요.）"
+      ]
+     },
+     {
+      "grammar": "〜と相まって vs 〜にもまして (N1)",
+      "desc": "\"~와 더불어 (둘이 겹침) vs ~보다 더 (정도 심화)\" (원인 두 가지 vs 이전보다 더)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + と相まって / 명사·동사 사전형 + にもまして",
+       "<strong>뜻</strong>: と相まって는 두 요소가 함께 작용하는 것, にもまして는 이전보다 정도가 더 심한 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: 好天と相まって、客が多い(좋은 날씨와 더불어 손님이 많다: 둘이 겹침) / 以前にもまして人気がある(이전보다 더 인기가 있다: 정도 심화) — 원인이 두 가지 겹치면 相まって예요.",
+       "<strong>기본 예문</strong>: 努力と才能が相まって、成功した。（노력과 재능이 더해져 성공했다.） / 最近は以前にもまして忙しい。（최근에는 이전보다 더 바쁘다.）"
+      ]
+     },
+     {
+      "grammar": "〜にひきかえ vs 〜に比べて (N1)",
+      "desc": "\"~와 대조적으로 vs ~에 비해서\" (정반대 강조 vs 단순 비교)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + にひきかえ / 명사 + に比べて",
+       "<strong>뜻</strong>: にひきかえ는 좋고 나쁨이 정반대라는 대조, に比べて는 단순한 비교예요.",
+       "<strong>헷갈리는 포인트</strong>: 兄にひきかえ、弟はおとなしい(형과 대조적으로 동생은 얌전하다: 정반대) / 去年に比べて売上が伸びた(작년에 비해 매출이 늘었다: 단순 비교) — 대조 강조면 にひきかえ예요.",
+       "<strong>기본 예문</strong>: 兄にひきかえ、弟はおとなしい。（형과 대조적으로 동생은 얌전하다.） / 去年に比べて、今年は客が増えた。（작년에 비해 올해는 손님이 늘었다.）"
+      ]
+     },
+     {
+      "grammar": "〜ようでは vs 〜ようものなら (N1)",
+      "desc": "\"~하는 것으로는 (걱정) vs ~하려는 날에는 (나쁜 결과)\" (부정적 평가 vs 가정 뒤 나쁜 결과)",
+      "detail": [
+       "<strong>접속</strong>: 동사 よう형 + では / 동사 よう형 + ものなら",
+       "<strong>뜻</strong>: ようでは는 ‘~하는 것으로는’이라는 부정적 평가, ようものなら는 ‘~하려는 날에는’이라는 가정 뒤에 나쁜 결과가 와요.",
+       "<strong>헷갈리는 포인트</strong>: こんなことで泣くようでは、これからが心配だ(이런 일로 우는 것으로는 앞날이 걱정이다: 부정 평가) / 遅刻しようものなら、大変なことになる(지각하려는 날에는 큰일 난다: 가정 + 나쁜 결과) — 뒤에 나쁜 결과가 오면 ものなら예요.",
+       "<strong>기본 예문</strong>: 挨拶もできないようでは、社会人として困る。（인사도 못 하는 것으로는 사회인으로서 곤란하다.） / 嘘をつこうものなら、すぐにばれる。（거짓말을 하려는 날에는 금방 들통난다.）"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "jw121",
+      "w": "当該",
+      "sub": "とうがい",
+      "m": "해당",
+      "ex": "当該の書類を確認してください。（해당 서류를 확인해 주세요.）"
+     },
+     {
+      "id": "jw122",
+      "w": "所管",
+      "sub": "しょかん",
+      "m": "소관",
+      "ex": "所管の部署に問い合わせました。（소관 부서에 문의했습니다.）"
+     },
+     {
+      "id": "jw123",
+      "w": "管轄",
+      "sub": "かんかつ",
+      "m": "관할",
+      "ex": "この地域はこちらの警察の管轄です。（이 지역은 이쪽 경찰의 관할입니다.）"
+     },
+     {
+      "id": "jw124",
+      "w": "恣意",
+      "sub": "しい",
+      "m": "자의, 제멋대로",
+      "ex": "恣意的な判断は認められない。（자의적인 판단은 인정되지 않는다.）"
+     },
+     {
+      "id": "jw125",
+      "w": "如実",
+      "sub": "にょじつ",
+      "m": "여실히",
+      "ex": "現状が如実に表れた。（현황이 여실히 드러났다.）"
+     },
+     {
+      "id": "jw126",
+      "w": "危惧",
+      "sub": "きぐ",
+      "m": "우려, 염려",
+      "ex": "人手不足を危惧しています。（인력 부족을 우려하고 있습니다.）"
+     },
+     {
+      "id": "jw127",
+      "w": "警鐘",
+      "sub": "けいしょう",
+      "m": "경종",
+      "ex": "この結果は業界に警鐘を鳴らした。（이 결과는 업계에 경종을 울렸다.）"
+     },
+     {
+      "id": "jw128",
+      "w": "端緒",
+      "sub": "たんしょ",
+      "m": "실마리, 단서",
+      "ex": "問題解決の端緒をつかんだ。（문제 해결의 실마리를 잡았다.）"
+     },
+     {
+      "id": "jw129",
+      "w": "暫定",
+      "sub": "ざんてい",
+      "m": "잠정",
+      "ex": "暫定の予定を組んでおきます。（잠정 일정을 짜 둘게요.）"
+     },
+     {
+      "id": "jw130",
+      "w": "当面",
+      "sub": "とうめん",
+      "m": "당면",
+      "ex": "当面の仕事に集中します。（당면 업무에 집중할게요.）"
+     }
+    ],
+    "sents": [
+     {
+      "id": "js90",
+      "g": 0,
+      "ko": "해당 발표는 업계에 경종을 울리지 않고는 두지 않을 것이다.",
+      "t": "当該の発表は、業界に警鐘を鳴らさずにはおかない。",
+      "r": "とうがいのはっぴょうは、ぎょうかいにけいしょうをならさずにはおかない。"
+     },
+     {
+      "id": "js91",
+      "g": 0,
+      "ko": "이 수치를 보면 우려를 품지 않고는 배길 수 없다.",
+      "t": "この数字を見ると、危惧を抱かずにはいられない。",
+      "r": "このすうじをみると、きぐをおかずにはいられない。"
+     },
+     {
+      "id": "js92",
+      "g": 1,
+      "ko": "비판을 아랑곳하지 않고 소관 부서는 잠정안을 진행했다.",
+      "t": "批判をよそに、所管の部署は暫定案を進めた。",
+      "r": "ひはんをよそに、しょかんのぶしょはざんていあんをすすめた。"
+     },
+     {
+      "id": "js93",
+      "g": 1,
+      "ko": "실패를 꿋꿋이 이겨 내고 그는 재도전의 실마리를 열었다.",
+      "t": "失敗をものともせず、彼は再挑戦の端緒を開いた。",
+      "r": "しっぱいをものともせず、かれはさいちょうせんのたんしょをひらいた。"
+     },
+     {
+      "id": "js94",
+      "g": 2,
+      "ko": "호조의 매출과 더불어 새 시책이 여실히 성과를 냈다.",
+      "t": "好調な売上と相まって、新しい施策が如実に成果を出した。",
+      "r": "こうちょうなうりあげとあいまって、あたらしいしさくがにょじつにせいかをだした。"
+     },
+     {
+      "id": "js95",
+      "g": 2,
+      "ko": "이전보다 더 관할 규칙이 엄격해졌다.",
+      "t": "以前にもまして、管轄のルールが厳しくなった。",
+      "r": "いぜんにもまして、かんかつのるーるがきびしくなった。"
+     },
+     {
+      "id": "js96",
+      "g": 3,
+      "ko": "그의 공정함과 대조적으로 그 결정은 자의적이었다.",
+      "t": "彼の公正さにひきかえ、あの決定は恣意的だった。",
+      "r": "かれのこうせいさにひきかえ、あのけっていはしいてきだった。"
+     },
+     {
+      "id": "js97",
+      "g": 3,
+      "ko": "작년에 비해 당면 과제가 분명해졌다.",
+      "t": "去年に比べて、当面の課題がはっきりした。",
+      "r": "きょねんにくらべて、とうめんのかだいがはっきりした。"
+     },
+     {
+      "id": "js98",
+      "g": 4,
+      "ko": "해당 규칙을 못 지키는 것으로는 책임자로서 곤란하다.",
+      "t": "当該の規則を守れないようでは、責任者として困る。",
+      "r": "とうがいのきそくをまもれないようでは、せきにんしゃとしてこまる。"
+     },
+     {
+      "id": "js99",
+      "g": 4,
+      "ko": "소관 확인을 게을리하려는 날에는 우려가 현실이 된다.",
+      "t": "所管の確認を怠ろうものなら、危惧が現実になる。",
+      "r": "しょかんのかくにんをおこたろうものなら、きぐがげんじつになる。"
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "jpq62",
+     "q": "「その映画は観客を感動させ___。」 (감동시키지 않고는 두지 않는다)",
+     "choices": [
+      "ずにはおかない",
+      "ずにはいられない",
+      "をよそに",
+      "にもまして"
+     ],
+     "ans": 0,
+     "exp": "대상에 강한 영향을 주면 ずにはおかない예요."
+    },
+    {
+     "id": "jpq63",
+     "q": "「心配を___、彼は平然としていた。」 (걱정을 아랑곳하지 않고)",
+     "choices": [
+      "よそに",
+      "ものともせず",
+      "相まって",
+      "ひきかえ"
+     ],
+     "ans": 0,
+     "exp": "주변 반응을 무시할 때는 をよそに예요."
+    },
+    {
+     "id": "jpq64",
+     "q": "「努力と才能が___、大成功した。」 (더해져)",
+     "choices": [
+      "相まって",
+      "にもまして",
+      "ひきかえ",
+      "をよそに"
+     ],
+     "ans": 0,
+     "exp": "두 요소가 겹치면 と相まって예요."
+    },
+    {
+     "id": "jpq65",
+     "q": "「兄___、弟はとてもおとなしい。」 (형과 대조적으로)",
+     "choices": [
+      "にひきかえ",
+      "に比べて",
+      "にもまして",
+      "と相まって"
+     ],
+     "ans": 0,
+     "exp": "정반대 대조는 にひきかえ예요."
+    },
+    {
+     "id": "jpq66",
+     "q": "「嘘をつこう___、すぐにばれる。」 (거짓말을 하려는 날에는)",
+     "choices": [
+      "ものなら",
+      "ようでは",
+      "ながらも",
+      "ばかりに"
+     ],
+     "ans": 0,
+     "exp": "있기 쉬운 가정 뒤에 나쁜 결과는 ようものなら예요."
+    }
+   ]
+  }
+ },
+ "topics": {
+  "enz": "Please·Let's·Can I·Here you are",
+  "eni": "its·their·your·then·lose",
+  "en": "result in·consist of·made from",
+  "enm": "back up·bring up·cut back on",
+  "ena": "impending·reticent·mitigate",
+  "n5": "なに·だれ·いくつ·どうして·どこ",
+  "n4": "ばよかった·てよかった·のに",
+  "n3": "とおりに·まま·において·ばかりに",
+  "n2": "以上は·からといって·といっても·にしろ",
+  "jp": "ずにはおかない·をよそに·相まって·にひきかえ"
+ }
+}

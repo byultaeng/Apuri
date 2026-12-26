@@ -73,6 +73,12 @@ D11_CLIPS_JSON = os.path.join(D11_AUDIO_SRC, "d11_clips.json")
 DAY12_JSON = os.path.join(ROOT, "day12_content.json")
 D12_AUDIO_SRC = os.path.join(ROOT, "d12_audio")
 D12_CLIPS_JSON = os.path.join(D12_AUDIO_SRC, "d12_clips.json")
+# v53 Day 13: 콘텐츠(day13_content.json) + 오디오(d13_audio/). 피클 미니앱 원본은 건드리지 않고
+# sync_site 가 배포본에 Day 13(EN 5단계·JP N1) 데이터와 EN 200+JP N1 20+정답 문장 듣기 클립을 주입한다.
+# (JP N5~N2 는 fluentia_jp_levels.json 에 반영)
+DAY13_JSON = os.path.join(ROOT, "day13_content.json")
+D13_AUDIO_SRC = os.path.join(ROOT, "d13_audio")
+D13_CLIPS_JSON = os.path.join(D13_AUDIO_SRC, "d13_clips.json")
 # v46 단어 난이도 교체분 오디오(v45_audio/): add=새 bank_* 키, replace=교체된 단어 id 클립 값(JP·EN US/GB)
 V45_AUDIO_SRC = os.path.join(ROOT, "v45_audio")
 V45_CLIPS_JSON = os.path.join(V45_AUDIO_SRC, "v45_clips.json")
@@ -615,6 +621,23 @@ def source_hash():
         with open(D12_CLIPS_JSON, "rb") as f:
             h.update(b"clips:")
             h.update(f.read())
+    h.update(b"\0d13\0")
+    d13names = []
+    if os.path.isfile(DAY13_JSON):
+        with open(DAY13_JSON, "rb") as f:
+            h.update(f.read())
+    if os.path.isdir(D13_AUDIO_SRC):
+        d13names = sorted(n for n in os.listdir(D13_AUDIO_SRC) if n.lower().endswith(".mp3"))
+        for name in d13names:
+            p = os.path.join(D13_AUDIO_SRC, name)
+            with open(p, "rb") as f:
+                h.update(name.encode("utf-8"))
+                h.update(b":")
+                h.update(hashlib.sha256(f.read()).digest())
+    if os.path.isfile(D13_CLIPS_JSON):
+        with open(D13_CLIPS_JSON, "rb") as f:
+            h.update(b"clips:")
+            h.update(f.read())
     h.update(b"\0quizfix\0")
     quizfixnames = []
     if os.path.isdir(QUIZFIX_AUDIO_SRC):
@@ -643,7 +666,7 @@ def source_hash():
         with open(V45_CLIPS_JSON, "rb") as f:
             h.update(b"clips:")
             h.update(f.read())
-    return h.hexdigest(), names, knames, hnames, d10names, jpnews_names, ennews_names, d11names, quizfixnames, d12names, v45names
+    return h.hexdigest(), names, knames, hnames, d10names, jpnews_names, ennews_names, d11names, quizfixnames, d12names, v45names, d13names
 
 
 _NEWS_MOD = None
@@ -1705,6 +1728,22 @@ DAY12_TOPICS = {
     "jp": "ともなく·の至り·に足る",
 }
 for _k, _v in DAY12_TOPICS.items():
+    if _v not in DAY_TOPICS[_k]:
+        DAY_TOPICS[_k].append(_v)
+# v53 Day 13 주제를 DAY_TOPICS(파이썬 dict)와 DAY_RENAME_HEAD(JS)에 반영한다. TH(업데이트 중단)는 그대로 둔다.
+DAY13_TOPICS = {
+    "enz": "Please·Let's·Can I·Here you are",
+    "eni": "its·their·your·then·lose",
+    "en": "result in·consist of·made from",
+    "enm": "back up·bring up·cut back on",
+    "ena": "impending·reticent·mitigate",
+    "n5": "なに·だれ·いくつ·どうして·どこ",
+    "n4": "ばよかった·てよかった·のに",
+    "n3": "とおりに·まま·において·ばかりに",
+    "n2": "以上は·からといって·といっても·にしろ",
+    "jp": "ずにはおかない·をよそに·相まって·にひきかえ",
+}
+for _k, _v in DAY13_TOPICS.items():
     if _v not in DAY_TOPICS[_k]:
         DAY_TOPICS[_k].append(_v)
 DAY_RENAME_HEAD = re.sub(
@@ -4563,6 +4602,104 @@ def inject_day12_content(s):
     return s
 
 
+_D13_CLIPS_CACHE = None
+
+
+def _load_d13_clips():
+    """d13_audio/d13_clips.json 의 Day 13 클립(EN 200 + JP N1 20 + 정답 문장 듣기 보완)."""
+    global _D13_CLIPS_CACHE
+    if _D13_CLIPS_CACHE is None:
+        if not os.path.isfile(D13_CLIPS_JSON):
+            raise RuntimeError("Day 13 오디오 클립 목록이 없습니다: %s" % D13_CLIPS_JSON)
+        with open(D13_CLIPS_JSON, "r", encoding="utf-8") as f:
+            _D13_CLIPS_CACHE = json.load(f)["clips"]
+    return _D13_CLIPS_CACHE
+
+
+def inject_day13_audio_clips(s):
+    """v53: Day 13 신규 오디오(Day 13 단어·문장 + 정답 문장 듣기 보완)를 AUDIO_CLIPS 끝에 잇는다(멱등)."""
+    return _append_audio_clips(s, _load_d13_clips(), "Day 13")
+
+
+_DAY13_CACHE = None
+
+
+def _load_day13():
+    global _DAY13_CACHE
+    if _DAY13_CACHE is None:
+        if not os.path.isfile(DAY13_JSON):
+            raise RuntimeError("Day 13 콘텐츠가 없습니다: %s" % DAY13_JSON)
+        with open(DAY13_JSON, "r", encoding="utf-8") as f:
+            _DAY13_CACHE = json.load(f)
+    return _DAY13_CACHE
+
+
+def _patch_en_json_level_v13(s, tok_start, tok_end, day_obj, label):
+    i = s.index(tok_start) + len(tok_start)
+    j = s.index(tok_end, i)
+    obj = json.loads(s[i:j])
+    if "13" in obj["days"]:
+        return s
+    if list(obj["days"].keys()) != [str(x) for x in range(1, 13)]:
+        raise RuntimeError("Day 13 주입 실패: %s 일차 구성이 예상과 다릅니다: %s" % (label, list(obj["days"].keys())))
+    obj["days"]["13"] = day_obj
+    return s[:i] + json.dumps(obj, ensure_ascii=False) + s[j:]
+
+
+def inject_day13_content(s):
+    """v53: Day 13 콘텐츠(EN 5단계 + JP N1)를 배포본에 주입한다(멱등). TH는 건드리지 않는다.
+
+    - EN: FLUENTIA_EN_LEVELS(intermediate·advanced) · FLUENTIA_EN_INTRO · FLUENTIA_EN_STARTER JSON 의
+      days['13'] 추가, DATA.en 의 days 13 추가, 5개 레벨 quizPool 끝에 Day 13 퀴즈 추가.
+    - JP: DATA.jp 의 days 13 + quizPool 끝에 Day 13 퀴즈 추가.
+      (JP N5~N2 는 fluentia_jp_levels.json 에 반영되어 apply_fluentia_jp_levels 로 들어온다)
+    """
+    if "const HANMAL_LEVELS = " in s:
+        return s
+    doc = _load_day13()
+    en = doc["en"]
+    jp = doc["jp"]["N1"]
+    if "const FLUENTIA_EN_STARTER" in s:
+        i = s.index("const FLUENTIA_EN_LEVELS = ") + len("const FLUENTIA_EN_LEVELS = ")
+        j = s.index(";\nconst FLUENTIA_EN_LEVEL_TO_LANG", i)
+        lvobj = json.loads(s[i:j])
+        if "13" not in lvobj["intermediate"]["days"]:
+            if list(lvobj.keys()) != ["intermediate", "advanced"]:
+                raise RuntimeError("Day 13 주입 실패: EN LEVELS 구성이 예상과 다릅니다: %s" % list(lvobj.keys()))
+            if list(lvobj["intermediate"]["days"].keys()) != [str(x) for x in range(1, 13)]:
+                raise RuntimeError("Day 13 주입 실패: EN LEVELS 일차 구성이 예상과 다릅니다: %s" % list(lvobj["intermediate"]["days"].keys()))
+            lvobj["intermediate"]["days"]["13"] = en["levels"]["enm"]
+            lvobj["advanced"]["days"]["13"] = en["levels"]["ena"]
+            s = s[:i] + json.dumps(lvobj, ensure_ascii=False) + s[j:]
+        s = _patch_en_json_level_v13(s, "const FLUENTIA_EN_INTRO = ", ";\nDATA.eni = FLUENTIA_EN_INTRO",
+                                     en["levels"]["eni"], "EN INTRO")
+        s = _patch_en_json_level_v13(s, "const FLUENTIA_EN_STARTER = ", ";\nDATA.enz = FLUENTIA_EN_STARTER",
+                                     en["levels"]["enz"], "EN STARTER")
+        es = s.index("\n  en: {")
+        ee = s.index("\n  jp: {", es)
+        s = _js_insert_day(s, es, ee, 13, en["levels"]["en"], "DATA.en")
+        for lv in ("enz", "eni", "en", "enm", "ena"):
+            s = _js_append_array_items(s, "DATA.%s.quizPool = " % lv, en["quizzes"][lv],
+                                       "\"%s\"" % en["quizzes"][lv][0]["id"], "EN %s quizPool" % lv)
+    if "\n  jp: {\n    ttsLang: 'ja-JP'," in s and "if (DATA.jp) delete DATA.jp;" not in s:
+        es = s.index("\n  jp: {")
+        ee = s.index("\n  }\n};\n", es)
+        s = _js_insert_day(s, es, ee, 13, jp["day"], "DATA.jp")
+        s = _js_append_array_items(s, "DATA.jp.quizPool = ", jp["quiz"],
+                                   "\"%s\"" % jp["quiz"][0]["id"], "JP N1 quizPool")
+    m = re.search(r"var DAY_TOPICS = (\{.*?\});", s)
+    if m:
+        dt = json.loads(m.group(1))
+        changed = False
+        for k, v in doc["topics"].items():
+            if k in dt and v not in dt[k]:
+                dt[k].append(v)
+                changed = True
+        if changed:
+            s = s[:m.start(1)] + json.dumps(dt, ensure_ascii=False) + s[m.end(1):]
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -4583,10 +4720,12 @@ def inject_settings_extra(s):
     s = inject_day10_audio_clips(s)
     s = inject_day11_audio_clips(s)
     s = inject_day12_audio_clips(s)
+    s = inject_day13_audio_clips(s)
     s = inject_v45_audio_clips(s)
     s = inject_quizfix_audio_clips(s)
     s = inject_day11_content(s)
     s = inject_day12_content(s)
+    s = inject_day13_content(s)
     s = inject_auto_refresh(s)
     s = inject_day_rename(s)
     s = inject_version_status(s)
@@ -5861,7 +6000,7 @@ def main():
         sys.stderr.write("Hanmal 데이터(hanmal_template.html / hanmal_levels.json / hanmal_audio/)를 찾을 수 없습니다\n")
         return 2
 
-    cur_hash, audio_names, fluentia_jp_audio_names, hanmal_audio_names, d10_audio_names, jp_news_audio_names, en_news_audio_names, d11_audio_names, quizfix_audio_names, d12_audio_names, v45_audio_names = source_hash()
+    cur_hash, audio_names, fluentia_jp_audio_names, hanmal_audio_names, d10_audio_names, jp_news_audio_names, en_news_audio_names, d11_audio_names, quizfix_audio_names, d12_audio_names, v45_audio_names, d13_audio_names = source_hash()
     prev_hash = ""
     if os.path.isfile(HASH_FILE):
         with open(HASH_FILE, "r", encoding="utf-8") as f:
@@ -5947,7 +6086,7 @@ def main():
     # EN·JP·통합·TH 웹앱이 쓰는 오디오를 모두 docs/audio/ 에 둔다(APK 실시간 로딩용).
     want = (set(audio_names) | set(fluentia_jp_audio_names) | set(hanmal_audio_names) | set(d10_audio_names)
             | set(jp_news_audio_names) | set(en_news_audio_names) | set(d11_audio_names) | set(quizfix_audio_names)
-            | set(d12_audio_names) | set(v45_audio_names))
+            | set(d12_audio_names) | set(v45_audio_names) | set(d13_audio_names))
     audio_jobs = ([(SRC_AUDIO, name) for name in audio_names]
                   + [(FLUENTIA_JP_AUDIO_SRC, name) for name in fluentia_jp_audio_names]
                   + [(HANMAL_AUDIO_SRC, name) for name in hanmal_audio_names]
@@ -5957,7 +6096,8 @@ def main():
                   + [(D11_AUDIO_SRC, name) for name in d11_audio_names]
                   + [(QUIZFIX_AUDIO_SRC, name) for name in quizfix_audio_names]
                   + [(D12_AUDIO_SRC, name) for name in d12_audio_names]
-                  + [(V45_AUDIO_SRC, name) for name in v45_audio_names])
+                  + [(V45_AUDIO_SRC, name) for name in v45_audio_names]
+                  + [(D13_AUDIO_SRC, name) for name in d13_audio_names])
     for src_dir, name in audio_jobs:
         src = os.path.join(src_dir, name)
         dst = os.path.join(DOCS_AUDIO, name)

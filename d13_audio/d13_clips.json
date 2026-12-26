@@ -1,0 +1,1846 @@
+{
+ "day": 13,
+ "note": "Fluentia Day 13 EN 200(US/GB) + JP N1 20 + 정답 문장 듣기(단어 예문·퀴즈) 보완 클립. sync_site.py 가 AUDIO_CLIPS 에 주입한다.",
+ "clips": {
+  "enzw121": [
+   "audio/en_us_d13_1.mp3",
+   0.0,
+   0.729
+  ],
+  "enzw122": [
+   "audio/en_us_d13_1.mp3",
+   0.999,
+   1.589
+  ],
+  "enzw123": [
+   "audio/en_us_d13_1.mp3",
+   1.859,
+   2.539
+  ],
+  "enzw124": [
+   "audio/en_us_d13_1.mp3",
+   2.809,
+   3.479
+  ],
+  "enzw125": [
+   "audio/en_us_d13_1.mp3",
+   3.749,
+   4.499
+  ],
+  "enzw126": [
+   "audio/en_us_d13_1.mp3",
+   4.769,
+   5.509
+  ],
+  "enzw127": [
+   "audio/en_us_d13_1.mp3",
+   5.779,
+   6.469
+  ],
+  "enzw128": [
+   "audio/en_us_d13_1.mp3",
+   6.739,
+   7.339
+  ],
+  "enzw129": [
+   "audio/en_us_d13_1.mp3",
+   7.609,
+   8.489
+  ],
+  "enzw130": [
+   "audio/en_us_d13_1.mp3",
+   8.759,
+   9.719
+  ],
+  "enzs85": [
+   "audio/en_us_d13_1.mp3",
+   9.989,
+   12.269
+  ],
+  "enzs86": [
+   "audio/en_us_d13_1.mp3",
+   12.539,
+   14.519
+  ],
+  "enzs87": [
+   "audio/en_us_d13_1.mp3",
+   14.789,
+   16.589
+  ],
+  "enzs88": [
+   "audio/en_us_d13_1.mp3",
+   16.859,
+   18.529
+  ],
+  "enzs89": [
+   "audio/en_us_d13_1.mp3",
+   18.799,
+   20.389
+  ],
+  "enzs90": [
+   "audio/en_us_d13_1.mp3",
+   20.659,
+   22.909
+  ],
+  "enzs91": [
+   "audio/en_us_d13_1.mp3",
+   23.179,
+   24.419
+  ],
+  "enzs92": [
+   "audio/en_us_d13_1.mp3",
+   24.689,
+   26.469
+  ],
+  "enzs93": [
+   "audio/en_us_d13_1.mp3",
+   26.739,
+   28.959
+  ],
+  "enzs94": [
+   "audio/en_us_d13_1.mp3",
+   29.229,
+   31.689
+  ],
+  "eniw121": [
+   "audio/en_us_d13_1.mp3",
+   31.959,
+   32.819
+  ],
+  "eniw122": [
+   "audio/en_us_d13_1.mp3",
+   33.089,
+   34.059
+  ],
+  "eniw123": [
+   "audio/en_us_d13_1.mp3",
+   34.329,
+   35.099
+  ],
+  "eniw124": [
+   "audio/en_us_d13_1.mp3",
+   35.369,
+   36.519
+  ],
+  "eniw125": [
+   "audio/en_us_d13_1.mp3",
+   36.789,
+   37.649
+  ],
+  "eniw126": [
+   "audio/en_us_d13_1.mp3",
+   37.919,
+   38.639
+  ],
+  "eniw127": [
+   "audio/en_us_d13_1.mp3",
+   38.909,
+   39.889
+  ],
+  "eniw128": [
+   "audio/en_us_d13_1.mp3",
+   40.159,
+   41.319
+  ],
+  "eniw129": [
+   "audio/en_us_d13_1.mp3",
+   41.589,
+   42.469
+  ],
+  "eniw130": [
+   "audio/en_us_d13_1.mp3",
+   42.739,
+   43.669
+  ],
+  "enis85": [
+   "audio/en_us_d13_1.mp3",
+   43.939,
+   46.879
+  ],
+  "enis86": [
+   "audio/en_us_d13_1.mp3",
+   47.149,
+   49.479
+  ],
+  "enis87": [
+   "audio/en_us_d13_1.mp3",
+   49.749,
+   52.749
+  ],
+  "enis88": [
+   "audio/en_us_d13_1.mp3",
+   53.019,
+   55.439
+  ],
+  "enis89": [
+   "audio/en_us_d13_1.mp3",
+   55.709,
+   58.019
+  ],
+  "enis90": [
+   "audio/en_us_d13_1.mp3",
+   58.289,
+   60.779
+  ],
+  "enis91": [
+   "audio/en_us_d13_1.mp3",
+   61.049,
+   63.949
+  ],
+  "enis92": [
+   "audio/en_us_d13_1.mp3",
+   64.219,
+   67.439
+  ],
+  "enis93": [
+   "audio/en_us_d13_1.mp3",
+   67.709,
+   70.289
+  ],
+  "enis94": [
+   "audio/en_us_d13_1.mp3",
+   70.559,
+   73.359
+  ],
+  "ew221": [
+   "audio/en_us_d13_1.mp3",
+   73.629,
+   74.639
+  ],
+  "ew222": [
+   "audio/en_us_d13_1.mp3",
+   74.909,
+   75.869
+  ],
+  "ew223": [
+   "audio/en_us_d13_1.mp3",
+   76.139,
+   77.129
+  ],
+  "ew224": [
+   "audio/en_us_d13_1.mp3",
+   77.399,
+   78.189
+  ],
+  "ew225": [
+   "audio/en_us_d13_1.mp3",
+   78.459,
+   79.419
+  ],
+  "ew226": [
+   "audio/en_us_d13_1.mp3",
+   79.689,
+   80.529
+  ],
+  "ew227": [
+   "audio/en_us_d13_1.mp3",
+   80.799,
+   81.849
+  ],
+  "ew228": [
+   "audio/en_us_d13_1.mp3",
+   82.119,
+   83.089
+  ],
+  "ew229": [
+   "audio/en_us_d13_1.mp3",
+   83.359,
+   84.269
+  ],
+  "ew230": [
+   "audio/en_us_d13_1.mp3",
+   84.539,
+   85.409
+  ],
+  "es93": [
+   "audio/en_us_d13_1.mp3",
+   85.679,
+   88.709
+  ],
+  "es94": [
+   "audio/en_us_d13_1.mp3",
+   88.979,
+   92.019
+  ],
+  "es95": [
+   "audio/en_us_d13_1.mp3",
+   92.289,
+   95.329
+  ],
+  "es96": [
+   "audio/en_us_d13_1.mp3",
+   95.599,
+   98.249
+  ],
+  "es97": [
+   "audio/en_us_d13_1.mp3",
+   98.519,
+   101.089
+  ],
+  "es98": [
+   "audio/en_us_d13_1.mp3",
+   101.359,
+   104.009
+  ],
+  "es99": [
+   "audio/en_us_d13_1.mp3",
+   104.279,
+   107.099
+  ],
+  "es100": [
+   "audio/en_us_d13_1.mp3",
+   107.369,
+   109.839
+  ],
+  "es101": [
+   "audio/en_us_d13_1.mp3",
+   110.109,
+   113.779
+  ],
+  "es102": [
+   "audio/en_us_d13_1.mp3",
+   114.049,
+   117.349
+  ],
+  "enmw121": [
+   "audio/en_us_d13_1.mp3",
+   117.619,
+   118.769
+  ],
+  "enmw122": [
+   "audio/en_us_d13_1.mp3",
+   119.039,
+   120.329
+  ],
+  "enmw123": [
+   "audio/en_us_d13_1.mp3",
+   120.599,
+   121.869
+  ],
+  "enmw124": [
+   "audio/en_us_d13_1.mp3",
+   122.139,
+   123.229
+  ],
+  "enmw125": [
+   "audio/en_us_d13_1.mp3",
+   123.499,
+   124.389
+  ],
+  "enmw126": [
+   "audio/en_us_d13_1.mp3",
+   124.659,
+   125.829
+  ],
+  "enmw127": [
+   "audio/en_us_d13_1.mp3",
+   126.099,
+   126.889
+  ],
+  "enmw128": [
+   "audio/en_us_d13_1.mp3",
+   127.159,
+   128.389
+  ],
+  "enmw129": [
+   "audio/en_us_d13_1.mp3",
+   128.659,
+   129.599
+  ],
+  "enmw130": [
+   "audio/en_us_d13_1.mp3",
+   129.869,
+   130.769
+  ],
+  "enms85": [
+   "audio/en_us_d13_1.mp3",
+   131.039,
+   134.609
+  ],
+  "enms86": [
+   "audio/en_us_d13_1.mp3",
+   134.879,
+   138.149
+  ],
+  "enms87": [
+   "audio/en_us_d13_1.mp3",
+   138.419,
+   141.079
+  ],
+  "enms88": [
+   "audio/en_us_d13_1.mp3",
+   141.349,
+   144.689
+  ],
+  "enms89": [
+   "audio/en_us_d13_1.mp3",
+   144.959,
+   148.639
+  ],
+  "enms90": [
+   "audio/en_us_d13_1.mp3",
+   148.909,
+   151.479
+  ],
+  "enms91": [
+   "audio/en_us_d13_1.mp3",
+   151.749,
+   154.269
+  ],
+  "enms92": [
+   "audio/en_us_d13_1.mp3",
+   154.539,
+   157.469
+  ],
+  "enms93": [
+   "audio/en_us_d13_1.mp3",
+   157.739,
+   160.509
+  ],
+  "enms94": [
+   "audio/en_us_d13_1.mp3",
+   160.779,
+   163.569
+  ],
+  "enaw121": [
+   "audio/en_us_d13_1.mp3",
+   163.839,
+   164.859
+  ],
+  "enaw122": [
+   "audio/en_us_d13_1.mp3",
+   165.129,
+   166.099
+  ],
+  "enaw123": [
+   "audio/en_us_d13_1.mp3",
+   166.369,
+   167.629
+  ],
+  "enaw124": [
+   "audio/en_us_d13_1.mp3",
+   167.899,
+   168.809
+  ],
+  "enaw125": [
+   "audio/en_us_d13_1.mp3",
+   169.079,
+   170.179
+  ],
+  "enaw126": [
+   "audio/en_us_d13_1.mp3",
+   170.449,
+   171.369
+  ],
+  "enaw127": [
+   "audio/en_us_d13_1.mp3",
+   171.639,
+   172.749
+  ],
+  "enaw128": [
+   "audio/en_us_d13_1.mp3",
+   173.019,
+   174.019
+  ],
+  "enaw129": [
+   "audio/en_us_d13_1.mp3",
+   174.289,
+   175.519
+  ],
+  "enaw130": [
+   "audio/en_us_d13_1.mp3",
+   175.789,
+   176.989
+  ],
+  "enas85": [
+   "audio/en_us_d13_1.mp3",
+   177.259,
+   181.419
+  ],
+  "enas86": [
+   "audio/en_us_d13_1.mp3",
+   181.689,
+   184.929
+  ],
+  "enas87": [
+   "audio/en_us_d13_1.mp3",
+   185.199,
+   188.889
+  ],
+  "enas88": [
+   "audio/en_us_d13_1.mp3",
+   189.159,
+   192.239
+  ],
+  "enas89": [
+   "audio/en_us_d13_1.mp3",
+   192.509,
+   196.749
+  ],
+  "enas90": [
+   "audio/en_us_d13_1.mp3",
+   197.019,
+   200.959
+  ],
+  "enas91": [
+   "audio/en_us_d13_1.mp3",
+   201.229,
+   205.179
+  ],
+  "enas92": [
+   "audio/en_us_d13_1.mp3",
+   205.449,
+   210.099
+  ],
+  "enas93": [
+   "audio/en_us_d13_1.mp3",
+   210.369,
+   213.689
+  ],
+  "enas94": [
+   "audio/en_us_d13_1.mp3",
+   213.959,
+   217.439
+  ],
+  "enzw121_gb": [
+   "audio/en_gb_d13_1.mp3",
+   0.0,
+   0.78
+  ],
+  "enzw122_gb": [
+   "audio/en_gb_d13_1.mp3",
+   1.05,
+   1.74
+  ],
+  "enzw123_gb": [
+   "audio/en_gb_d13_1.mp3",
+   2.01,
+   2.87
+  ],
+  "enzw124_gb": [
+   "audio/en_gb_d13_1.mp3",
+   3.14,
+   4.08
+  ],
+  "enzw125_gb": [
+   "audio/en_gb_d13_1.mp3",
+   4.35,
+   5.49
+  ],
+  "enzw126_gb": [
+   "audio/en_gb_d13_1.mp3",
+   5.76,
+   6.57
+  ],
+  "enzw127_gb": [
+   "audio/en_gb_d13_1.mp3",
+   6.84,
+   7.66
+  ],
+  "enzw128_gb": [
+   "audio/en_gb_d13_1.mp3",
+   7.93,
+   8.83
+  ],
+  "enzw129_gb": [
+   "audio/en_gb_d13_1.mp3",
+   9.1,
+   10.1
+  ],
+  "enzw130_gb": [
+   "audio/en_gb_d13_1.mp3",
+   10.37,
+   11.26
+  ],
+  "enzs85_gb": [
+   "audio/en_gb_d13_1.mp3",
+   11.53,
+   14.1
+  ],
+  "enzs86_gb": [
+   "audio/en_gb_d13_1.mp3",
+   14.37,
+   16.39
+  ],
+  "enzs87_gb": [
+   "audio/en_gb_d13_1.mp3",
+   16.66,
+   18.71
+  ],
+  "enzs88_gb": [
+   "audio/en_gb_d13_1.mp3",
+   18.98,
+   20.81
+  ],
+  "enzs89_gb": [
+   "audio/en_gb_d13_1.mp3",
+   21.08,
+   23.15
+  ],
+  "enzs90_gb": [
+   "audio/en_gb_d13_1.mp3",
+   23.42,
+   25.59
+  ],
+  "enzs91_gb": [
+   "audio/en_gb_d13_1.mp3",
+   25.86,
+   27.42
+  ],
+  "enzs92_gb": [
+   "audio/en_gb_d13_1.mp3",
+   27.69,
+   29.14
+  ],
+  "enzs93_gb": [
+   "audio/en_gb_d13_1.mp3",
+   29.41,
+   31.92
+  ],
+  "enzs94_gb": [
+   "audio/en_gb_d13_1.mp3",
+   32.19,
+   35.1
+  ],
+  "eniw121_gb": [
+   "audio/en_gb_d13_1.mp3",
+   35.37,
+   36.47
+  ],
+  "eniw122_gb": [
+   "audio/en_gb_d13_1.mp3",
+   36.74,
+   37.67
+  ],
+  "eniw123_gb": [
+   "audio/en_gb_d13_1.mp3",
+   37.94,
+   38.76
+  ],
+  "eniw124_gb": [
+   "audio/en_gb_d13_1.mp3",
+   39.03,
+   40.17
+  ],
+  "eniw125_gb": [
+   "audio/en_gb_d13_1.mp3",
+   40.44,
+   41.16
+  ],
+  "eniw126_gb": [
+   "audio/en_gb_d13_1.mp3",
+   41.43,
+   42.4
+  ],
+  "eniw127_gb": [
+   "audio/en_gb_d13_1.mp3",
+   42.67,
+   43.65
+  ],
+  "eniw128_gb": [
+   "audio/en_gb_d13_1.mp3",
+   43.92,
+   45.08
+  ],
+  "eniw129_gb": [
+   "audio/en_gb_d13_1.mp3",
+   45.35,
+   46.37
+  ],
+  "eniw130_gb": [
+   "audio/en_gb_d13_1.mp3",
+   46.64,
+   47.53
+  ],
+  "enis85_gb": [
+   "audio/en_gb_d13_1.mp3",
+   47.8,
+   50.49
+  ],
+  "enis86_gb": [
+   "audio/en_gb_d13_1.mp3",
+   50.76,
+   52.74
+  ],
+  "enis87_gb": [
+   "audio/en_gb_d13_1.mp3",
+   53.01,
+   56.83
+  ],
+  "enis88_gb": [
+   "audio/en_gb_d13_1.mp3",
+   57.1,
+   59.75
+  ],
+  "enis89_gb": [
+   "audio/en_gb_d13_1.mp3",
+   60.02,
+   62.54
+  ],
+  "enis90_gb": [
+   "audio/en_gb_d13_1.mp3",
+   62.81,
+   65.58
+  ],
+  "enis91_gb": [
+   "audio/en_gb_d13_1.mp3",
+   65.85,
+   69.37
+  ],
+  "enis92_gb": [
+   "audio/en_gb_d13_1.mp3",
+   69.64,
+   72.85
+  ],
+  "enis93_gb": [
+   "audio/en_gb_d13_1.mp3",
+   73.12,
+   76.25
+  ],
+  "enis94_gb": [
+   "audio/en_gb_d13_1.mp3",
+   76.52,
+   79.82
+  ],
+  "ew221_gb": [
+   "audio/en_gb_d13_1.mp3",
+   80.09,
+   81.49
+  ],
+  "ew222_gb": [
+   "audio/en_gb_d13_1.mp3",
+   81.76,
+   82.75
+  ],
+  "ew223_gb": [
+   "audio/en_gb_d13_1.mp3",
+   83.02,
+   84.17
+  ],
+  "ew224_gb": [
+   "audio/en_gb_d13_1.mp3",
+   84.44,
+   85.29
+  ],
+  "ew225_gb": [
+   "audio/en_gb_d13_1.mp3",
+   85.56,
+   86.71
+  ],
+  "ew226_gb": [
+   "audio/en_gb_d13_1.mp3",
+   86.98,
+   88.44
+  ],
+  "ew227_gb": [
+   "audio/en_gb_d13_1.mp3",
+   88.71,
+   89.9
+  ],
+  "ew228_gb": [
+   "audio/en_gb_d13_1.mp3",
+   90.17,
+   91.12
+  ],
+  "ew229_gb": [
+   "audio/en_gb_d13_1.mp3",
+   91.39,
+   92.48
+  ],
+  "ew230_gb": [
+   "audio/en_gb_d13_1.mp3",
+   92.75,
+   93.9
+  ],
+  "es93_gb": [
+   "audio/en_gb_d13_1.mp3",
+   94.17,
+   97.33
+  ],
+  "es94_gb": [
+   "audio/en_gb_d13_1.mp3",
+   97.6,
+   100.64
+  ],
+  "es95_gb": [
+   "audio/en_gb_d13_1.mp3",
+   100.91,
+   104.23
+  ],
+  "es96_gb": [
+   "audio/en_gb_d13_1.mp3",
+   104.5,
+   107.37
+  ],
+  "es97_gb": [
+   "audio/en_gb_d13_1.mp3",
+   107.64,
+   110.59
+  ],
+  "es98_gb": [
+   "audio/en_gb_d13_1.mp3",
+   110.86,
+   114.32
+  ],
+  "es99_gb": [
+   "audio/en_gb_d13_1.mp3",
+   114.59,
+   117.49
+  ],
+  "es100_gb": [
+   "audio/en_gb_d13_1.mp3",
+   117.76,
+   120.95
+  ],
+  "es101_gb": [
+   "audio/en_gb_d13_1.mp3",
+   121.22,
+   125.23
+  ],
+  "es102_gb": [
+   "audio/en_gb_d13_1.mp3",
+   125.5,
+   129.36
+  ],
+  "enmw121_gb": [
+   "audio/en_gb_d13_1.mp3",
+   129.63,
+   130.75
+  ],
+  "enmw122_gb": [
+   "audio/en_gb_d13_1.mp3",
+   131.02,
+   132.66
+  ],
+  "enmw123_gb": [
+   "audio/en_gb_d13_1.mp3",
+   132.93,
+   134.28
+  ],
+  "enmw124_gb": [
+   "audio/en_gb_d13_1.mp3",
+   134.55,
+   135.77
+  ],
+  "enmw125_gb": [
+   "audio/en_gb_d13_1.mp3",
+   136.04,
+   137.44
+  ],
+  "enmw126_gb": [
+   "audio/en_gb_d13_1.mp3",
+   137.71,
+   138.7
+  ],
+  "enmw127_gb": [
+   "audio/en_gb_d13_1.mp3",
+   138.97,
+   139.96
+  ],
+  "enmw128_gb": [
+   "audio/en_gb_d13_1.mp3",
+   140.23,
+   141.37
+  ],
+  "enmw129_gb": [
+   "audio/en_gb_d13_1.mp3",
+   141.64,
+   142.85
+  ],
+  "enmw130_gb": [
+   "audio/en_gb_d13_1.mp3",
+   143.12,
+   144.25
+  ],
+  "enms85_gb": [
+   "audio/en_gb_d13_1.mp3",
+   144.52,
+   148.13
+  ],
+  "enms86_gb": [
+   "audio/en_gb_d13_1.mp3",
+   148.4,
+   151.36
+  ],
+  "enms87_gb": [
+   "audio/en_gb_d13_1.mp3",
+   151.63,
+   154.41
+  ],
+  "enms88_gb": [
+   "audio/en_gb_d13_1.mp3",
+   154.68,
+   158.48
+  ],
+  "enms89_gb": [
+   "audio/en_gb_d13_1.mp3",
+   158.75,
+   162.59
+  ],
+  "enms90_gb": [
+   "audio/en_gb_d13_1.mp3",
+   162.86,
+   165.62
+  ],
+  "enms91_gb": [
+   "audio/en_gb_d13_1.mp3",
+   165.89,
+   168.55
+  ],
+  "enms92_gb": [
+   "audio/en_gb_d13_1.mp3",
+   168.82,
+   172.44
+  ],
+  "enms93_gb": [
+   "audio/en_gb_d13_1.mp3",
+   172.71,
+   175.94
+  ],
+  "enms94_gb": [
+   "audio/en_gb_d13_1.mp3",
+   176.21,
+   179.75
+  ],
+  "enaw121_gb": [
+   "audio/en_gb_d13_1.mp3",
+   180.02,
+   181.2
+  ],
+  "enaw122_gb": [
+   "audio/en_gb_d13_1.mp3",
+   181.47,
+   182.47
+  ],
+  "enaw123_gb": [
+   "audio/en_gb_d13_1.mp3",
+   182.74,
+   184.12
+  ],
+  "enaw124_gb": [
+   "audio/en_gb_d13_1.mp3",
+   184.39,
+   185.49
+  ],
+  "enaw125_gb": [
+   "audio/en_gb_d13_1.mp3",
+   185.76,
+   187.01
+  ],
+  "enaw126_gb": [
+   "audio/en_gb_d13_1.mp3",
+   187.28,
+   188.43
+  ],
+  "enaw127_gb": [
+   "audio/en_gb_d13_1.mp3",
+   188.7,
+   190.04
+  ],
+  "enaw128_gb": [
+   "audio/en_gb_d13_1.mp3",
+   190.31,
+   191.47
+  ],
+  "enaw129_gb": [
+   "audio/en_gb_d13_1.mp3",
+   191.74,
+   192.94
+  ],
+  "enaw130_gb": [
+   "audio/en_gb_d13_1.mp3",
+   193.21,
+   194.37
+  ],
+  "enas85_gb": [
+   "audio/en_gb_d13_1.mp3",
+   194.64,
+   199.29
+  ],
+  "enas86_gb": [
+   "audio/en_gb_d13_1.mp3",
+   199.56,
+   202.96
+  ],
+  "enas87_gb": [
+   "audio/en_gb_d13_1.mp3",
+   203.23,
+   207.45
+  ],
+  "enas88_gb": [
+   "audio/en_gb_d13_1.mp3",
+   207.72,
+   211.44
+  ],
+  "enas89_gb": [
+   "audio/en_gb_d13_1.mp3",
+   211.71,
+   216.19
+  ],
+  "enas90_gb": [
+   "audio/en_gb_d13_1.mp3",
+   216.46,
+   221.32
+  ],
+  "enas91_gb": [
+   "audio/en_gb_d13_1.mp3",
+   221.59,
+   225.81
+  ],
+  "enas92_gb": [
+   "audio/en_gb_d13_1.mp3",
+   226.08,
+   231.17
+  ],
+  "enas93_gb": [
+   "audio/en_gb_d13_1.mp3",
+   231.44,
+   235.13
+  ],
+  "enas94_gb": [
+   "audio/en_gb_d13_1.mp3",
+   235.4,
+   239.02
+  ],
+  "jw121": [
+   "audio/jp_d13_1.mp3",
+   190.79,
+   191.67
+  ],
+  "jw122": [
+   "audio/jp_d13_1.mp3",
+   191.94,
+   192.8
+  ],
+  "jw123": [
+   "audio/jp_d13_1.mp3",
+   193.07,
+   193.96
+  ],
+  "jw124": [
+   "audio/jp_d13_1.mp3",
+   194.23,
+   194.83
+  ],
+  "jw125": [
+   "audio/jp_d13_1.mp3",
+   195.1,
+   195.94
+  ],
+  "jw126": [
+   "audio/jp_d13_1.mp3",
+   196.21,
+   196.93
+  ],
+  "jw127": [
+   "audio/jp_d13_1.mp3",
+   197.2,
+   198.11
+  ],
+  "jw128": [
+   "audio/jp_d13_1.mp3",
+   198.38,
+   199.12
+  ],
+  "jw129": [
+   "audio/jp_d13_1.mp3",
+   199.39,
+   200.39
+  ],
+  "jw130": [
+   "audio/jp_d13_1.mp3",
+   200.66,
+   201.57
+  ],
+  "js90": [
+   "audio/jp_d13_1.mp3",
+   201.84,
+   205.84
+  ],
+  "js91": [
+   "audio/jp_d13_1.mp3",
+   206.11,
+   209.77
+  ],
+  "js92": [
+   "audio/jp_d13_1.mp3",
+   210.04,
+   214.68
+  ],
+  "js93": [
+   "audio/jp_d13_1.mp3",
+   214.95,
+   219.4
+  ],
+  "js94": [
+   "audio/jp_d13_1.mp3",
+   219.67,
+   224.71
+  ],
+  "js95": [
+   "audio/jp_d13_1.mp3",
+   224.98,
+   228.54
+  ],
+  "js96": [
+   "audio/jp_d13_1.mp3",
+   228.81,
+   232.87
+  ],
+  "js97": [
+   "audio/jp_d13_1.mp3",
+   233.14,
+   236.63
+  ],
+  "js98": [
+   "audio/jp_d13_1.mp3",
+   236.9,
+   241.37
+  ],
+  "js99": [
+   "audio/jp_d13_1.mp3",
+   241.64,
+   245.65
+  ],
+  "qlx_en_805ca54ec1fd27dc": [
+   "audio/en_d13qx_1.mp3",
+   0.0,
+   1.558
+  ],
+  "qlx_en_91b6a334ac8e1986": [
+   "audio/en_d13qx_1.mp3",
+   1.828,
+   3.618
+  ],
+  "qlx_en_f70e80c1b5b86d5d": [
+   "audio/en_d13qx_1.mp3",
+   3.888,
+   5.158
+  ],
+  "qlx_en_201ad638eda8b716": [
+   "audio/en_d13qx_1.mp3",
+   5.428,
+   7.658
+  ],
+  "qlx_en_0709814ebd44a584": [
+   "audio/en_d13qx_1.mp3",
+   7.928,
+   9.478
+  ],
+  "qlx_en_554d5becfc73beee": [
+   "audio/en_d13qx_1.mp3",
+   9.748,
+   11.898
+  ],
+  "qlx_en_f362f42110e680f1": [
+   "audio/en_d13qx_1.mp3",
+   12.168,
+   13.848
+  ],
+  "qlx_en_9dd786f23596ef10": [
+   "audio/en_d13qx_1.mp3",
+   14.118,
+   15.698
+  ],
+  "qlx_en_bf953ac1217fa5c5": [
+   "audio/en_d13qx_1.mp3",
+   15.968,
+   17.838
+  ],
+  "qlx_en_0e614e519e01be15": [
+   "audio/en_d13qx_1.mp3",
+   18.108,
+   19.698
+  ],
+  "qlx_en_ffa4ada25d470030": [
+   "audio/en_d13qx_1.mp3",
+   19.968,
+   21.958
+  ],
+  "qlx_en_ab5a563e93df82e8": [
+   "audio/en_d13qx_1.mp3",
+   22.228,
+   23.858
+  ],
+  "qlx_en_0eff25a45aae7a82": [
+   "audio/en_d13qx_1.mp3",
+   24.128,
+   25.538
+  ],
+  "qlx_en_c612275e64f9b0e0": [
+   "audio/en_d13qx_1.mp3",
+   25.808,
+   27.328
+  ],
+  "qlx_en_af039734615e6642": [
+   "audio/en_d13qx_1.mp3",
+   27.598,
+   29.418
+  ],
+  "qlx_en_d37c45dc3c2f52de": [
+   "audio/en_d13qx_1.mp3",
+   29.688,
+   32.248
+  ],
+  "qlx_en_07167443d61e675b": [
+   "audio/en_d13qx_1.mp3",
+   32.518,
+   34.868
+  ],
+  "qlx_en_389962a01d586d6e": [
+   "audio/en_d13qx_1.mp3",
+   35.138,
+   37.158
+  ],
+  "qlx_en_eda70219a3042abd": [
+   "audio/en_d13qx_1.mp3",
+   37.428,
+   39.458
+  ],
+  "qlx_en_2a033fed5393e1d9": [
+   "audio/en_d13qx_1.mp3",
+   39.728,
+   41.818
+  ],
+  "qlx_en_790dce254aea56d9": [
+   "audio/en_d13qx_1.mp3",
+   42.088,
+   43.938
+  ],
+  "qlx_en_7ea5fc1afa821ea8": [
+   "audio/en_d13qx_1.mp3",
+   44.208,
+   46.898
+  ],
+  "qlx_en_ae8ff97c38d2044a": [
+   "audio/en_d13qx_1.mp3",
+   47.168,
+   49.148
+  ],
+  "qlx_en_cbede0b8e36e9532": [
+   "audio/en_d13qx_1.mp3",
+   49.418,
+   50.978
+  ],
+  "qlx_en_62de25b23acede90": [
+   "audio/en_d13qx_1.mp3",
+   51.248,
+   53.978
+  ],
+  "qlx_en_cc3fd361d28480c1": [
+   "audio/en_d13qx_1.mp3",
+   54.248,
+   55.888
+  ],
+  "qlx_en_3d201fddbf938b65": [
+   "audio/en_d13qx_1.mp3",
+   56.158,
+   57.998
+  ],
+  "qlx_en_c9e37455fbf77b2d": [
+   "audio/en_d13qx_1.mp3",
+   58.268,
+   60.178
+  ],
+  "qlx_en_fe333cb27a0a367c": [
+   "audio/en_d13qx_1.mp3",
+   60.448,
+   61.858
+  ],
+  "qlx_en_a90a7a77e51cefb3": [
+   "audio/en_d13qx_1.mp3",
+   62.128,
+   64.848
+  ],
+  "qlx_en_5eed395180b7f0f1": [
+   "audio/en_d13qx_1.mp3",
+   65.118,
+   67.778
+  ],
+  "qlx_en_861af454747e8b9a": [
+   "audio/en_d13qx_1.mp3",
+   68.048,
+   70.248
+  ],
+  "qlx_en_01e27879f40e65a1": [
+   "audio/en_d13qx_1.mp3",
+   70.518,
+   72.418
+  ],
+  "qlx_en_85b58b0b65dfce2f": [
+   "audio/en_d13qx_1.mp3",
+   72.688,
+   74.968
+  ],
+  "qlx_en_8fc021020f075264": [
+   "audio/en_d13qx_1.mp3",
+   75.238,
+   77.818
+  ],
+  "qlx_en_c8824c5e2291ca3c": [
+   "audio/en_d13qx_1.mp3",
+   78.088,
+   80.338
+  ],
+  "qlx_en_d41232e75a5ebe97": [
+   "audio/en_d13qx_1.mp3",
+   80.608,
+   82.918
+  ],
+  "qlx_en_c8421b7ee02aa274": [
+   "audio/en_d13qx_1.mp3",
+   83.188,
+   85.248
+  ],
+  "qlx_en_06565b9e53acb74c": [
+   "audio/en_d13qx_1.mp3",
+   85.518,
+   87.828
+  ],
+  "qlx_en_bb8a14b9e8ba33a9": [
+   "audio/en_d13qx_1.mp3",
+   88.098,
+   90.568
+  ],
+  "qlx_en_833186eae7375014": [
+   "audio/en_d13qx_1.mp3",
+   90.838,
+   93.568
+  ],
+  "qlx_en_979ddce69d485b48": [
+   "audio/en_d13qx_1.mp3",
+   93.838,
+   95.908
+  ],
+  "qlx_en_57012ebff6692387": [
+   "audio/en_d13qx_1.mp3",
+   96.178,
+   98.828
+  ],
+  "qlx_en_7a4334464ccaffb8": [
+   "audio/en_d13qx_1.mp3",
+   99.098,
+   101.698
+  ],
+  "qlx_en_d4ba9604868abd2e": [
+   "audio/en_d13qx_1.mp3",
+   101.968,
+   104.918
+  ],
+  "qlx_en_17c546222c870b3c": [
+   "audio/en_d13qx_1.mp3",
+   105.188,
+   108.028
+  ],
+  "qlx_en_c1d0ad463e614aac": [
+   "audio/en_d13qx_1.mp3",
+   108.298,
+   111.028
+  ],
+  "qlx_en_637d92322e0c7168": [
+   "audio/en_d13qx_1.mp3",
+   111.298,
+   114.208
+  ],
+  "qlx_en_92f424c6448a3e7c": [
+   "audio/en_d13qx_1.mp3",
+   114.478,
+   117.038
+  ],
+  "qlx_en_f9617b4eeca83d54": [
+   "audio/en_d13qx_1.mp3",
+   117.308,
+   119.738
+  ],
+  "qlx_en_be6a6129229cb939": [
+   "audio/en_d13qx_1.mp3",
+   120.008,
+   122.458
+  ],
+  "qlx_en_0fa1e0409f197eae": [
+   "audio/en_d13qx_1.mp3",
+   122.728,
+   125.958
+  ],
+  "qlx_en_c64fdee96a7771f5": [
+   "audio/en_d13qx_1.mp3",
+   126.228,
+   128.918
+  ],
+  "qlx_en_2d0b40fd8f58166d": [
+   "audio/en_d13qx_1.mp3",
+   129.188,
+   131.518
+  ],
+  "qlx_en_a5f4ca4bd2daaad3": [
+   "audio/en_d13qx_1.mp3",
+   131.788,
+   134.028
+  ],
+  "qlx_en_14ecc3ec1c08b476": [
+   "audio/en_d13qx_1.mp3",
+   134.298,
+   136.728
+  ],
+  "qlx_en_b60cc9ac90fe71ea": [
+   "audio/en_d13qx_1.mp3",
+   136.998,
+   139.568
+  ],
+  "qlx_en_8ac02e7ac66cf100": [
+   "audio/en_d13qx_1.mp3",
+   139.838,
+   142.638
+  ],
+  "qlx_en_6f4c1e8db23f600d": [
+   "audio/en_d13qx_1.mp3",
+   142.908,
+   145.308
+  ],
+  "qlx_en_f45ad89b9f93aab3": [
+   "audio/en_d13qx_1.mp3",
+   145.578,
+   148.378
+  ],
+  "qlx_en_a342b3c22246bd10": [
+   "audio/en_d13qx_1.mp3",
+   148.648,
+   151.298
+  ],
+  "qlx_en_1f889c151d282c15": [
+   "audio/en_d13qx_1.mp3",
+   151.568,
+   155.078
+  ],
+  "qlx_en_ba22bd7c5015e1c6": [
+   "audio/en_d13qx_1.mp3",
+   155.348,
+   158.268
+  ],
+  "qlx_en_77e1c6bba339dab7": [
+   "audio/en_d13qx_1.mp3",
+   158.538,
+   161.008
+  ],
+  "qlx_en_96b3427164a5a439": [
+   "audio/en_d13qx_1.mp3",
+   161.278,
+   164.468
+  ],
+  "qlx_en_196238aa9b4fb068": [
+   "audio/en_d13qx_1.mp3",
+   164.738,
+   167.508
+  ],
+  "qlx_en_5c9d3af6179a5cfc": [
+   "audio/en_d13qx_1.mp3",
+   167.778,
+   170.678
+  ],
+  "qlx_en_89def05c554d0e4a": [
+   "audio/en_d13qx_1.mp3",
+   170.948,
+   173.458
+  ],
+  "qlx_en_e9e091ab7fb815cb": [
+   "audio/en_d13qx_1.mp3",
+   173.728,
+   176.798
+  ],
+  "qlx_en_c82735fd013bed15": [
+   "audio/en_d13qx_1.mp3",
+   177.068,
+   179.578
+  ],
+  "qlx_en_7e01676f6b0a322b": [
+   "audio/en_d13qx_1.mp3",
+   179.848,
+   182.308
+  ],
+  "qlx_en_55bf6dea407e28a0": [
+   "audio/en_d13qx_1.mp3",
+   182.578,
+   185.218
+  ],
+  "qlx_en_647b346e6ebe3670": [
+   "audio/en_d13qx_1.mp3",
+   185.488,
+   188.188
+  ],
+  "qlx_en_e253a5893dc1d669": [
+   "audio/en_d13qx_1.mp3",
+   188.458,
+   191.408
+  ],
+  "qlx_jp_3f7ca82c04785f8e": [
+   "audio/jp_d13qx_1.mp3",
+   0.002,
+   1.872
+  ],
+  "qlx_jp_ec4cf99a69f1edf0": [
+   "audio/jp_d13qx_1.mp3",
+   2.142,
+   3.982
+  ],
+  "qlx_jp_e8d07de18ff14719": [
+   "audio/jp_d13qx_1.mp3",
+   4.252,
+   6.062
+  ],
+  "qlx_jp_36edb9a31892363f": [
+   "audio/jp_d13qx_1.mp3",
+   6.332,
+   8.592
+  ],
+  "qlx_jp_35dfd828dff90912": [
+   "audio/jp_d13qx_1.mp3",
+   8.862,
+   11.542
+  ],
+  "qlx_jp_68d5380de73b3cc1": [
+   "audio/jp_d13qx_1.mp3",
+   11.812,
+   13.762
+  ],
+  "qlx_jp_2292e69c2848520e": [
+   "audio/jp_d13qx_1.mp3",
+   14.032,
+   15.622
+  ],
+  "qlx_jp_b4b712704f2a383a": [
+   "audio/jp_d13qx_1.mp3",
+   15.892,
+   17.822
+  ],
+  "qlx_jp_17721dd52e766649": [
+   "audio/jp_d13qx_1.mp3",
+   18.092,
+   19.982
+  ],
+  "qlx_jp_c31f804f1bdf448f": [
+   "audio/jp_d13qx_1.mp3",
+   20.252,
+   21.802
+  ],
+  "qlx_jp_f6fef50ee6b734f4": [
+   "audio/jp_d13qx_1.mp3",
+   22.072,
+   24.092
+  ],
+  "qlx_jp_1b46cf4e9a866250": [
+   "audio/jp_d13qx_1.mp3",
+   24.362,
+   26.242
+  ],
+  "qlx_jp_16b5eca6c67ca7d0": [
+   "audio/jp_d13qx_1.mp3",
+   26.512,
+   28.832
+  ],
+  "qlx_jp_4a3ac2e2d72c7ed8": [
+   "audio/jp_d13qx_1.mp3",
+   29.102,
+   31.072
+  ],
+  "qlx_jp_cfb6103f222d3347": [
+   "audio/jp_d13qx_1.mp3",
+   31.342,
+   33.282
+  ],
+  "qlx_jp_d3616f8ec380693c": [
+   "audio/jp_d13qx_1.mp3",
+   33.552,
+   35.712
+  ],
+  "qlx_jp_42b78217c16811c3": [
+   "audio/jp_d13qx_1.mp3",
+   35.982,
+   38.642
+  ],
+  "qlx_jp_946dda58bb8d6656": [
+   "audio/jp_d13qx_1.mp3",
+   38.912,
+   40.912
+  ],
+  "qlx_jp_6ffa26490c00bb65": [
+   "audio/jp_d13qx_1.mp3",
+   41.182,
+   42.592
+  ],
+  "qlx_jp_be6fa7ac3e02d886": [
+   "audio/jp_d13qx_1.mp3",
+   42.862,
+   44.552
+  ],
+  "qlx_jp_02a2202143a6fdad": [
+   "audio/jp_d13qx_1.mp3",
+   44.822,
+   46.292
+  ],
+  "qlx_jp_1f5a37593ed1eae1": [
+   "audio/jp_d13qx_1.mp3",
+   46.562,
+   49.532
+  ],
+  "qlx_jp_50d10dc4558b6be2": [
+   "audio/jp_d13qx_1.mp3",
+   49.802,
+   52.892
+  ],
+  "qlx_jp_c2ebdd1bff5243db": [
+   "audio/jp_d13qx_1.mp3",
+   53.162,
+   55.502
+  ],
+  "qlx_jp_ae7f8134be865ad2": [
+   "audio/jp_d13qx_1.mp3",
+   55.772,
+   58.012
+  ],
+  "qlx_jp_41a231ebf14c68fb": [
+   "audio/jp_d13qx_1.mp3",
+   58.282,
+   60.842
+  ],
+  "qlx_jp_52ed6a5bf44feb9f": [
+   "audio/jp_d13qx_1.mp3",
+   61.112,
+   62.742
+  ],
+  "qlx_jp_b91e5e9d8f589231": [
+   "audio/jp_d13qx_1.mp3",
+   63.012,
+   65.622
+  ],
+  "qlx_jp_07d4a5c8d6db03ca": [
+   "audio/jp_d13qx_1.mp3",
+   65.892,
+   68.862
+  ],
+  "qlx_jp_f5903c71b76f8e49": [
+   "audio/jp_d13qx_1.mp3",
+   69.132,
+   71.582
+  ],
+  "qlx_jp_583dcf64db3bfe72": [
+   "audio/jp_d13qx_1.mp3",
+   71.852,
+   74.082
+  ],
+  "qlx_jp_7ae117754aac9e3d": [
+   "audio/jp_d13qx_1.mp3",
+   74.352,
+   76.322
+  ],
+  "qlx_jp_05c8ed9955736b95": [
+   "audio/jp_d13qx_1.mp3",
+   76.592,
+   78.622
+  ],
+  "qlx_jp_b5675a8c3f59ee1a": [
+   "audio/jp_d13qx_1.mp3",
+   78.892,
+   80.962
+  ],
+  "qlx_jp_df280495ba939d51": [
+   "audio/jp_d13qx_1.mp3",
+   81.232,
+   84.172
+  ],
+  "qlx_jp_6bd6d7f065f2fe82": [
+   "audio/jp_d13qx_1.mp3",
+   84.442,
+   86.472
+  ],
+  "qlx_jp_c3b58a68e6e4e82e": [
+   "audio/jp_d13qx_1.mp3",
+   86.742,
+   88.992
+  ],
+  "qlx_jp_f5910d59855f8ce5": [
+   "audio/jp_d13qx_1.mp3",
+   89.262,
+   91.222
+  ],
+  "qlx_jp_dbe84066df26a648": [
+   "audio/jp_d13qx_1.mp3",
+   91.492,
+   93.592
+  ],
+  "qlx_jp_ae5ddbd39acb3967": [
+   "audio/jp_d13qx_1.mp3",
+   93.862,
+   95.852
+  ],
+  "qlx_jp_ac311e378ee89607": [
+   "audio/jp_d13qx_1.mp3",
+   96.122,
+   98.802
+  ],
+  "qlx_jp_49b9f6700b0a988a": [
+   "audio/jp_d13qx_1.mp3",
+   99.072,
+   101.332
+  ],
+  "qlx_jp_663805b6751e81ac": [
+   "audio/jp_d13qx_1.mp3",
+   101.602,
+   104.522
+  ],
+  "qlx_jp_aed2e49cf712c8c2": [
+   "audio/jp_d13qx_1.mp3",
+   104.792,
+   107.762
+  ],
+  "qlx_jp_947a5c28b2ec4132": [
+   "audio/jp_d13qx_1.mp3",
+   108.032,
+   110.702
+  ],
+  "qlx_jp_66b565959604bd59": [
+   "audio/jp_d13qx_1.mp3",
+   110.972,
+   113.312
+  ],
+  "qlx_jp_d3c116fa7011c234": [
+   "audio/jp_d13qx_1.mp3",
+   113.582,
+   116.192
+  ],
+  "qlx_jp_d4e1d1bc1f42fd6e": [
+   "audio/jp_d13qx_1.mp3",
+   116.462,
+   119.382
+  ],
+  "qlx_jp_e54d015dccc20aa5": [
+   "audio/jp_d13qx_1.mp3",
+   119.652,
+   121.812
+  ],
+  "qlx_jp_95b0c9f075870e6a": [
+   "audio/jp_d13qx_1.mp3",
+   122.082,
+   124.422
+  ],
+  "qlx_jp_4603dd8c9aec4d6e": [
+   "audio/jp_d13qx_1.mp3",
+   124.692,
+   128.032
+  ],
+  "qlx_jp_9decdb6b2d080f1b": [
+   "audio/jp_d13qx_1.mp3",
+   128.302,
+   130.682
+  ],
+  "qlx_jp_e717947de241ffb9": [
+   "audio/jp_d13qx_1.mp3",
+   130.952,
+   133.772
+  ],
+  "qlx_jp_1e3043c0771cc136": [
+   "audio/jp_d13qx_1.mp3",
+   134.042,
+   136.542
+  ],
+  "qlx_jp_e0e95e578de13eaf": [
+   "audio/jp_d13qx_1.mp3",
+   136.812,
+   139.492
+  ],
+  "qlx_jp_358a51fe7708c0c8": [
+   "audio/jp_d13qx_1.mp3",
+   139.762,
+   143.382
+  ],
+  "qlx_jp_7ffcb2a669dc4f24": [
+   "audio/jp_d13qx_1.mp3",
+   143.652,
+   146.742
+  ],
+  "qlx_jp_9b97d7ccfb2c09f2": [
+   "audio/jp_d13qx_1.mp3",
+   147.012,
+   150.242
+  ],
+  "qlx_jp_8ad6516426b88062": [
+   "audio/jp_d13qx_1.mp3",
+   150.512,
+   153.192
+  ],
+  "qlx_jp_d3ec2356f2beb334": [
+   "audio/jp_d13qx_1.mp3",
+   153.462,
+   155.922
+  ],
+  "qlx_jp_13eab8c89c00be8a": [
+   "audio/jp_d13qx_1.mp3",
+   156.192,
+   158.272
+  ],
+  "qlx_jp_ca2eb9853e88bb35": [
+   "audio/jp_d13qx_1.mp3",
+   158.542,
+   161.862
+  ],
+  "qlx_jp_fdde7ef06d60f80e": [
+   "audio/jp_d13qx_1.mp3",
+   162.132,
+   164.752
+  ],
+  "qlx_jp_1206dca8ede34b5a": [
+   "audio/jp_d13qx_1.mp3",
+   165.022,
+   167.232
+  ],
+  "qlx_jp_7b47e0f03a5fc14e": [
+   "audio/jp_d13qx_1.mp3",
+   167.502,
+   169.662
+  ],
+  "qlx_jp_57cba058a01cf60a": [
+   "audio/jp_d13qx_1.mp3",
+   169.932,
+   173.462
+  ],
+  "qlx_jp_522cd80c75831356": [
+   "audio/jp_d13qx_1.mp3",
+   173.732,
+   176.242
+  ],
+  "qlx_jp_466f36265021ccb0": [
+   "audio/jp_d13qx_1.mp3",
+   176.512,
+   178.582
+  ],
+  "qlx_jp_98a39260b7e57c7a": [
+   "audio/jp_d13qx_1.mp3",
+   178.852,
+   181.022
+  ],
+  "qlx_jp_31c8d10c28af4426": [
+   "audio/jp_d13qx_1.mp3",
+   181.292,
+   185.002
+  ],
+  "qlx_jp_8d0fe494d3e6534e": [
+   "audio/jp_d13qx_1.mp3",
+   185.272,
+   188.722
+  ],
+  "qlx_jp_0edf3a8a4f4f55f8": [
+   "audio/jp_d13qx_1.mp3",
+   188.992,
+   192.412
+  ],
+  "qlx_jp_f303529e167e1bf4": [
+   "audio/jp_d13qx_1.mp3",
+   192.682,
+   195.972
+  ],
+  "qlx_jp_f7819e9fbc537abb": [
+   "audio/jp_d13qx_1.mp3",
+   196.242,
+   198.99
+  ]
+ }
+}
