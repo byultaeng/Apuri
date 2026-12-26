@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F4EE">
+<title>Fluentia 개인정보처리방침</title>
+<meta name="description" content="Fluentia EN·Fluentia JP 안드로이드 앱의 개인정보처리방침입니다. 회원가입·개인정보 수집 없음, 학습 기록과 알림 설정은 기기 안에만 저장, 광고 없음.">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F6F4EE;
+    --surface: #FFFFFF;
+    --surface-sub: #F1EEE6;
+    --ink: #1B1A17;
+    --ink-muted: #6B675E;
+    --line: #E2DDD2;
+    --accent: #2563EB;
+    --accent-soft: #DBEAFE;
+    --accent-ink: #1E40AF;
+    --ok-soft: #DCFCE7;
+    --ok-ink: #166534;
+    --warn-soft: #FEF3C7;
+    --warn-ink: #92400E;
+    --neutral-soft: #EFECE3;
+    --neutral-ink: #57534E;
+    --shadow: 0 2px 10px rgba(27, 26, 23, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont,
+      'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+    font-size: 15.5px;
+    line-height: 1.68;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 26px 18px calc(44px + env(safe-area-inset-bottom));
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+
+  /* 머리말 */
+  .head { margin: 4px 2px 18px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(25px, 6.4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .lead {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-muted);
+  }
+  .meta {
+    display: grid;
+    gap: 6px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13.5px;
+  }
+  .meta li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+  .meta .k {
+    flex: 0 0 auto;
+    min-width: 56px;
+    font-weight: 800;
+    color: var(--ink-muted);
+  }
+  .meta .v { font-weight: 700; }
+
+  /* 핵심 요약 */
+  .summary {
+    background: var(--surface);
+    border: 1.5px solid var(--accent-soft);
+    border-radius: 18px;
+    padding: 16px 16px 10px;
+    box-shadow: var(--shadow);
+    margin-top: 18px;
+  }
+  .summary h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent-ink);
+  }
+  .summary ul { margin: 6px 0 6px; }
+
+  /* 섹션 카드 */
+  section.card {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 17px 16px 12px;
+    margin-top: 12px;
+    box-shadow: var(--shadow);
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .num {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  h3 {
+    margin: 14px 0 4px;
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding: 0; list-style: none; }
+  li {
+    position: relative;
+    padding-left: 15px;
+    margin: 7px 0;
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.74em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.75;
+  }
+  li ul { margin: 5px 0 2px; }
+  li li { padding-left: 4px; margin: 4px 0; font-size: 14.5px; color: var(--ink-muted); }
+  li li::before { display: none; }
+  strong { font-weight: 800; }
+  a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); border-radius: 4px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.88em;
+    background: var(--surface-sub);
+    color: var(--ink);
+    padding: 1px 6px;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* 권한 항목 */
+  .perm-list { display: grid; gap: 8px; margin: 8px 0; }
+  .perm {
+    padding: 11px 12px 10px;
+    border-radius: 12px;
+    background: #FAF9F5;
+    border: 1px solid var(--line);
+  }
+  .perm-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin-bottom: 4px;
+  }
+  .perm-head code { font-weight: 700; background: var(--surface-sub); }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    line-height: 1.55;
+  }
+  .tag.required { background: var(--accent-soft); color: var(--accent-ink); }
+  .tag.optional { background: var(--ok-soft); color: var(--ok-ink); }
+  .tag.boot { background: var(--warn-soft); color: var(--warn-ink); }
+  .perm p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+  .perm p code { font-size: 0.86em; }
+  .note {
+    margin: 10px 0 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-sub);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* 꼬리말 */
+  footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+  }
+  footer a { color: var(--ink-muted); }
+
+  @media (min-width: 620px) {
+    .wrap { padding-top: 40px; }
+    section.card { padding: 22px 24px 16px; }
+    .summary { padding: 20px 24px 14px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="head">
+    <div class="badges">
+      <span class="badge">Fluentia EN</span>
+      <span class="badge">Fluentia JP</span>
+    </div>
+    <h1>개인정보처리방침</h1>
+    <p class="lead">Fluentia EN(영어)과 Fluentia JP(일본어) 안드로이드 앱에 적용되는 개인정보처리방침입니다.</p>
+    <ul class="meta">
+      <li><span class="k">시행일</span><span class="v">2026년 12월 27일</span></li>
+      <li><span class="k">운영자</span><span class="v">Fluentia 개발자 (개인)</span></li>
+      <li><span class="k">문의</span><span class="v"><a href="mailto:alwejd@naver.com">alwejd@naver.com</a></span></li>
+    </ul>
+  </header>
+
+  <div class="summary">
+    <h2>한눈에 보기</h2>
+    <ul>
+      <li>회원가입과 로그인이 없고, 앱이 이름·전화번호·이메일·주소·위치·연락처·사진을 묻지 않습니다.</li>
+      <li>학습 기록과 알림 설정은 <strong>기기 안에만</strong> 저장하고 외부 서버로 보내지 않습니다.</li>
+      <li>광고를 표시하지 않고, 광고를 위한 개인정보를 수집하지 않습니다.</li>
+      <li>앱이 쓰는 권한은 인터넷(필수)과 알림(선택, 직접 켰을 때만)뿐입니다.</li>
+    </ul>
+  </div>
+
+  <section class="card">
+    <p>이 방침은 안드로이드 앱 <strong>Fluentia EN</strong>(패키지명 <code>io.github.byultaeng.fluentia.en</code>)과 <strong>Fluentia JP</strong>(패키지명 <code>io.github.byultaeng.fluentia.jp</code>)에 적용됩니다. 두 앱은 GitHub Pages에 올라간 웹앱을 앱 안(웹뷰)에서 불러오는 방식으로 동작합니다.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">1</span>앱이 수집하는 개인정보</h2>
+    <ul>
+      <li><strong>없습니다.</strong> 회원가입과 로그인이 없고, 이름·전화번호·이메일 주소·주소·위치·연락처·사진 등을 묻지 않습니다.</li>
+      <li>광고를 표시하지 않고, 광고를 위한 개인정보를 수집하지 않습니다.</li>
+      <li>Fluentia에는 이용자 데이터를 모으는 자체 서버가 없습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>앱 권한</h2>
+    <div class="perm-list">
+      <div class="perm">
+        <div class="perm-head">
+          <code>INTERNET</code>
+          <span class="tag required">필수</span>
+        </div>
+        <p>앱을 열 때 학습 내용(HTML, 단어·문법 데이터, 오디오 파일, 버전·공지 파일)을 GitHub Pages(<code>https://byultaeng.github.io/Apuri/...</code>)에서 내려받는 데 씁니다.</p>
+      </div>
+      <div class="perm">
+        <div class="perm-head">
+          <code>POST_NOTIFICATIONS</code>
+          <span class="tag optional">선택</span>
+        </div>
+        <p>사용자가 앱 위쪽의 <strong>🔔 알림</strong>에서 매일 학습 알림을 직접 켰을 때만 안드로이드 13 이상에서 권한을 묻고, 켜 둔 동안에만 학습 알림을 보냅니다. 앱을 처음 열 때 권한을 자동으로 묻지 않으며, 알림을 끄면 더 이상 보내지 않습니다.</p>
+      </div>
+      <div class="perm">
+        <div class="perm-head">
+          <code>RECEIVE_BOOT_COMPLETED</code>
+          <span class="tag boot">재부팅 후 자동 복원</span>
+        </div>
+        <p>휴대폰을 재부팅하거나 앱을 업데이트한 뒤에도 사용자가 켜 둔 알림이 이어지도록, 설정한 알림 시간을 다시 예약하는 데만 씁니다.</p>
+      </div>
+    </div>
+    <p class="note">저장소, 위치, 카메라, 연락처 권한은 쓰지 않습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>학습 기록과 알림 설정 (기기 안에만 저장)</h2>
+    <ul>
+      <li>하루에 몇 번째 문장까지 공부했는지(진도), 퀴즈 정답·오답과 오답노트, 즐겨찾기, 테마·글자 크기·음성 속도·하루 목표 같은 설정은 <strong>기기 안의 웹뷰 저장소(<code>localStorage</code>)에만</strong> 저장됩니다.</li>
+      <li>매일 학습 알림의 켜기/끄기와 알림 시간(기본 20:00)은 <strong>기기 안의 웹뷰 저장소(<code>localStorage</code>)와 안드로이드 앱의 기기 내 저장소(Android <code>SharedPreferences</code>)에만</strong> 저장됩니다.</li>
+      <li>이 기록과 설정은 외부 서버로 보내지 않습니다.</li>
+      <li>앱의 <strong>설정 &gt; 학습 기록 초기화</strong>를 누르거나 앱을 삭제하면 기기에 저장된 학습 기록이 지워집니다. 앱을 삭제하면 웹뷰 저장소와 알림 설정도 함께 지워지고, 예약된 알림도 울리지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>매일 학습 알림 (선택)</h2>
+    <ul>
+      <li>사용자가 앱 위쪽의 <strong>🔔 알림</strong>에서 켜면, 정한 시각에 하루 한 번 “오늘 학습할 시간이에요” 같은 학습 알림을 휴대폰에 띄웁니다.</li>
+      <li>알림은 휴대폰 안에서 정한 시각에 울리는 알림이며, Fluentia 서버나 외부 푸시 서비스를 거치지 않습니다.</li>
+      <li>알림에는 이름·이메일 같은 개인정보를 담지 않습니다.</li>
+      <li>알림을 끄면 예약이 취소됩니다. 폰 설정에서 이 앱의 알림을 끄면 알림이 표시되지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>앱이 인터넷으로 받아오는 것</h2>
+    <ul>
+      <li>앱을 열면 최신 학습 내용(HTML, 단어·문법 데이터, 오디오 파일, 버전·공지 파일)을 <strong>GitHub Pages(<code>https://byultaeng.github.io/Apuri/...</code>)</strong>에서 내려받습니다.</li>
+      <li>이 과정에서 접속 기록(IP 주소, 브라우저 정보, 요청 시각 등)이 서비스 제공자(GitHub)의 정책에 따라 처리될 수 있습니다. Fluentia는 이 기록을 따로 보관하거나 다른 목적에 쓰지 않습니다.</li>
+      <li>앱 안의 외부 링크(예: 뉴스 원문)를 누르면 기기의 기본 브라우저로 열립니다. 그 뒤에는 그 사이트의 개인정보처리방침이 적용됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">6</span>이용 통계 (Google Analytics 4)</h2>
+    <ul>
+      <li>앱 안의 웹앱은 <strong>Google Analytics 4</strong>(<code>gtag.js</code>, 측정 ID <code>G-KFX2BFR69G</code>)를 사용합니다.</li>
+      <li>보내는 내용은 화면 조회 기록과 아래 익명 사용 이벤트입니다.
+        <ul>
+          <li><code>word_audio_play</code> — 단어 오디오 재생 (언어, 난이도 단계, Day 번호)</li>
+          <li><code>quiz_complete</code> — 퀴즈 완료 (언어, 퀴즈 종류, 맞힌 수, 전체 문제 수)</li>
+          <li><code>review_quiz_start</code> — 복습 퀴즈 시작 (언어, 문제 수)</li>
+        </ul>
+      </li>
+      <li>Google Analytics는 위 기록과 함께 기기·브라우저 정보, 대략적인 지역(IP 기준), 쿠키 또는 무작위로 만든 식별자를 처리할 수 있습니다. 이 정보는 Google의 개인정보처리방침(<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>)에 따라 처리됩니다.</li>
+      <li>이 통계는 앱을 개선하고 어떤 학습 기능이 쓰이는지 알아보는 목적으로만 사용합니다. <strong>이름·이메일 등 개인을 알아볼 수 있는 정보와 연결하지 않습니다.</strong></li>
+      <li>수집을 원하지 않으면 기기 설정에서 앱의 저장공간(캐시·저장 데이터)을 지우거나 앱을 삭제하면 됩니다. 앱 안에서 보내는 통계 요청은 위 이벤트로 한정되어 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">7</span>제3자 제공</h2>
+    <ul>
+      <li>Fluentia는 이용자의 개인정보를 제3자에게 판매하거나 제공하지 않습니다. 다만 법령에 따라 필요한 경우에는 관계 기관에 제공될 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">8</span>보관과 파기</h2>
+    <ul>
+      <li>학습 기록·알림 설정: 기기에 저장되고, 앱의 <strong>학습 기록 초기화</strong> 또는 앱 삭제 시 바로 지워집니다.</li>
+      <li>Google Analytics 통계: Google Analytics의 보관 기간에 따라 처리·삭제됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">9</span>아동의 개인정보</h2>
+    <ul>
+      <li>앱은 회원가입이 없고 개인정보를 입력받지 않으므로, 만 14세 미만 아동도 안전하게 사용할 수 있습니다. 아동의 개인정보를 알면서 수집하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">10</span>이용자의 권리와 문의</h2>
+    <ul>
+      <li>기기에 저장된 학습 기록은 <strong>설정 &gt; 학습 기록 초기화</strong>로 언제든 지울 수 있습니다.</li>
+      <li>매일 학습 알림은 앱 위쪽의 <strong>🔔 알림</strong>에서 언제든 끌 수 있습니다.</li>
+      <li>개인정보에 관한 문의는 <strong><a href="mailto:alwejd@naver.com">alwejd@naver.com</a></strong> 으로 보내 주세요. 확인 후 7일 안에 답변합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">11</span>방침 변경</h2>
+    <ul>
+      <li>이 방침이 바뀌면 앱 공지사항 또는 이 페이지에 변경 내용과 시행일을 적어 알립니다.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>시행일 2026년 12월 27일 · 문의 <a href="mailto:alwejd@naver.com">alwejd@naver.com</a><br>Fluentia EN · Fluentia JP 개인정보처리방침</p>
+  </footer>
+
+</main>
+</body>
+</html>
