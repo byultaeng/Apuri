@@ -1428,7 +1428,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v120-4ee70305d48a';
+const APP_VERSION = 'lang-study-v121-af7907c1d766';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -18463,6 +18463,16 @@ function getReviewWordList(lang) {
       if (getState(w.id) === 'review') out.push({ ...w, fromReview: true, originDay: dk });
     });
   });
+  /* fluentia-v54-fixes: 퀴즈에서 틀려 '다시 보기'로 표시된 단어 도감(뱅크) 단어도 복습 목록에 포함한다. */
+  try {
+    const bl = (lang === 'jp' || /^n[1-5]$/.test(lang)) ? 'jp' : 'en';
+    if (typeof BANK_VOCAB !== 'undefined') {
+      (BANK_VOCAB[bl] || []).forEach((w, i) => {
+        const id = 'bank_' + bl + '_' + i;
+        if (w && w.w && w.m && getState(id) === 'review') out.push({ ...w, id: id, fromReview: true, originDay: 0, bank: true });
+      });
+    }
+  } catch (e) {}
   return sortReviewNewest(out);
 }
 
@@ -19829,6 +19839,16 @@ function renderRecord() {
       });
     });
   });
+  /* fluentia-v54-fixes: 퀴즈에서 틀려 '다시 보기'가 된 단어 도감(뱅크) 단어도 오늘 복습 목록에 넣는다. */
+  try {
+    const bl = bankLangKey();
+    if (typeof BANK_VOCAB !== 'undefined') {
+      (BANK_VOCAB[bl] || []).forEach((w, i) => {
+        const id = 'bank_' + bl + '_' + i;
+        if (w && w.w && w.m && getState(id) === 'review') items.push({ id, t: w.w, s: w.m, lang: curLang, speak: w.w, word: true, day: 0 });
+      });
+    }
+  } catch (e) {}
   items.sort((a, b) => reviewTsOf(b.id) - reviewTsOf(a.id));
   const wrongQuiz = loadWrongQuizIds(curLang);
   rev.innerHTML = '';
@@ -22006,8 +22026,8 @@ function dynBankMeta(lang) {
     (BANK_VOCAB[key] || []).forEach(w => {
       if (!w || !w.w) return;
       const k = dynNorm(w.w);
-      if (!out[k]) out[k] = { pos: w.pos || '', cat: w.cat || '' };
-      else { if (!out[k].pos && w.pos) out[k].pos = w.pos; if (!out[k].cat && w.cat) out[k].cat = w.cat; }
+      if (!out[k]) out[k] = { pos: w.pos || '', cat: w.cat || '', level: w.level || '' };
+      else { if (!out[k].pos && w.pos) out[k].pos = w.pos; if (!out[k].cat && w.cat) out[k].cat = w.cat; if (!out[k].level && w.level) out[k].level = w.level; }
     });
   } catch (e) {}
   return out;
@@ -22025,10 +22045,19 @@ function dynWordPool(lang) {
       if (seen.has(k)) return;
       seen.add(k);
       const bm = bankMeta[dynNorm(w.w)] || {};
+      /* fluentia-v54-fixes: 해당 레벨 이하 단어만 동적 퀴즈 풀에 넣는다. 뱅크 급수가 있으면 그 급수를 따르고,
+         뱅크에 없는 Day 1~10 단어는 최하위 급수(A2=왕초보·입문)에서 뺀다(deadline·brochure 같은 비즈니스 어휘 혼입 방지). */
+      const capRank = { A2: 1, B1: 2, B2: 3, C1: 4, N5: 1, N4: 2, N3: 3, N2: 4, N1: 5 };
+      const bLv = bm.level || '';
+      if (bLv) {
+        if (capRank[dayLevel] && (capRank[bLv] || 99) > capRank[dayLevel]) return;
+      } else if (dayLevel === 'A2' && Number(dk) <= 10) {
+        return;
+      }
       const pos0 = w.pos || bm.pos || '';
       const cat0 = w.cat || bm.cat || '';
       const enriched = Object.assign({}, w, {
-        level: w.level || dayLevel,
+        level: bLv || dayLevel,
         pos: pos0,
         cat: cat0,
         _day: Number(dk) || 0
@@ -22040,7 +22069,7 @@ function dynWordPool(lang) {
   });
   /* fluentia-wordbank-v1: 단어 도감 단어도 동적 퀴즈 풀에 포함(현재 레벨 급수만) */
   try {
-    const bankLevels = { enz: ['A2'], eni: ['A2', 'B1'], en: ['B1', 'B2'], enm: ['B2', 'C1'], ena: ['C1'],
+    const bankLevels = { enz: ['A2'], eni: ['A2'], en: ['B1'], enm: ['B2'], ena: ['C1'],
       n5: ['N5'], n4: ['N4'], n3: ['N3'], n2: ['N2'], n1: ['N1'], jp: ['N1'] }[lang];
     const bankLang = (lang === 'jp' || /^n[1-5]$/.test(lang)) ? 'jp'
       : (['enz', 'eni', 'en', 'enm', 'ena'].indexOf(lang) >= 0 ? 'en' : null);
@@ -22164,6 +22193,24 @@ function dynChoiceOverlaps(a, b) {
   if (a === b) return true;
   return a.length >= 2 && b.length >= 2 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0);
 }
+/* fluentia-v54-fixes: 유의어(뜻의 핵심 단어가 같거나 겹치는 단어)는 오답 보기에서 뺀다. (예: exemption ↔ waiver '면제') */
+function dynMeaningParts(m) {
+  return String(m == null ? '' : m).toLowerCase()
+    .split(/[,;·、\/]|\s+-\s+/)
+    .map(s => s.replace(/\([^()]*\)/g, '').replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+}
+function dynMeaningOverlap(a, b) {
+  const ap = dynMeaningParts(a), bp = dynMeaningParts(b);
+  if (!ap.length || !bp.length) return false;
+  for (const x of ap) for (const y of bp) {
+    if (!x || !y) continue;
+    if (x === y) return true;
+    const sx = x.replace(/\s+/g, ''), sy = y.replace(/\s+/g, '');
+    if (sx.length >= 2 && sy.length >= 2 && (sx.indexOf(sy) >= 0 || sy.indexOf(sx) >= 0)) return true;
+  }
+  return false;
+}
 /* 현재 레벨 단어 풀에서 동적 문제 count개를 만든다. 최근 출제 단어는 뒤로 미루고,
    오답 보기는 같은 레벨·품사·범주에서 정답과 단어·뜻이 겹치지 않게 고른다. 풀이 부족하면 적게 돌려준다. */
 function dynMakeQuestions(lang, count) {
@@ -22209,6 +22256,7 @@ function dynMakeQuestions(lang, count) {
       if (distractors.length >= 3) break;
       if (cand.id === word.id) continue;
       if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) continue;
+      if (dynMeaningOverlap(cand.m, word.m)) continue;
       const text = type === 'w2m' ? String(cand.m) : String(cand.w);
       if (seenChoice.has(dynNorm(text))) continue;
       if (dynChoiceOverlaps(text, answerText)) continue;
@@ -22510,6 +22558,7 @@ function reviewQuizQuestions(lang, words) {
       if (distractors.length >= 3) return;
       if (cand.id === word.id) return;
       if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) return;
+      if (dynMeaningOverlap(cand.m, word.m)) return;
       const text = String(cand.m || '').trim();
       if (!text || seenChoice.has(dynNorm(text)) || dynChoiceOverlaps(text, answerText)) return;
       seenChoice.add(dynNorm(text)); distractors.push(text);
@@ -24082,6 +24131,10 @@ window.fluentiaCheckForUpdate = checkForUpdate;
       if (i >= 0) { entry.count = (arr[i].count || 1) + 1; entry.firstDate = arr[i].firstDate || arr[i].date; arr.splice(i, 1); }
       arr.unshift(entry);
       save(nl, arr);
+      /* fluentia-v54-fixes: 퀴즈에서 틀린 단어는 '다시 보기'로 표시해 복습 탭 오늘 복습 목록 맨 앞에 오게 한다. */
+      if (q.wordId && !TH) {
+        try { if (typeof window.setState === 'function') window.setState(q.wordId, 'review'); } catch (e) {}
+      }
     }
     renderNote();
   };
@@ -24327,6 +24380,9 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     if (trackWrong && typeof loadWrongQuizIds === 'function') {
       try { snap.wasWrong = loadWrongQuizIds(lang).indexOf(q.id) >= 0; } catch (e) {}
     }
+    if (q && q.wordId) {
+      try { snap.wordState = (typeof getState === 'function') ? getState(q.wordId) : null; } catch (e) { snap.wordState = null; }
+    }
     return snap;
   }
   function restore(lang, q, snap, trackWrong) {
@@ -24335,6 +24391,9 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     saveNote(lang, arr);
     if (trackWrong && typeof recordQuizResult === 'function') {
       recordQuizResult(lang, q.id, !snap.wasWrong);
+    }
+    if (q && q.wordId && snap.wordState !== undefined && snap.wordState !== null && typeof window.setState === 'function') {
+      try { if (getState(q.wordId) !== snap.wordState) window.setState(q.wordId, snap.wordState); } catch (e) {}
     }
     if (typeof window.wnRender === 'function') window.wnRender();
   }

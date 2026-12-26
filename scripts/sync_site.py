@@ -4700,6 +4700,226 @@ def inject_day13_content(s):
     return s
 
 
+# ---- v54: 퀴즈 레벨 풀·유의어 보기·복습 맨 앞 정렬 (멱등) ----
+_V54_REPS = [
+    (
+        r"""      if (!out[k]) out[k] = { pos: w.pos || '', cat: w.cat || '' };
+      else { if (!out[k].pos && w.pos) out[k].pos = w.pos; if (!out[k].cat && w.cat) out[k].cat = w.cat; }""",
+        r"""      if (!out[k]) out[k] = { pos: w.pos || '', cat: w.cat || '', level: w.level || '' };
+      else { if (!out[k].pos && w.pos) out[k].pos = w.pos; if (!out[k].cat && w.cat) out[k].cat = w.cat; if (!out[k].level && w.level) out[k].level = w.level; }""",
+        "dynBankMeta level",
+    ),
+    (
+        r"""      const bm = bankMeta[dynNorm(w.w)] || {};
+      const pos0 = w.pos || bm.pos || '';
+      const cat0 = w.cat || bm.cat || '';
+      const enriched = Object.assign({}, w, {
+        level: w.level || dayLevel,
+        pos: pos0,
+        cat: cat0,
+        _day: Number(dk) || 0
+      });""",
+        r"""      const bm = bankMeta[dynNorm(w.w)] || {};
+      /* fluentia-v54-fixes: 해당 레벨 이하 단어만 동적 퀴즈 풀에 넣는다. 뱅크 급수가 있으면 그 급수를 따르고,
+         뱅크에 없는 Day 1~10 단어는 최하위 급수(A2=왕초보·입문)에서 뺀다(deadline·brochure 같은 비즈니스 어휘 혼입 방지). */
+      const capRank = { A2: 1, B1: 2, B2: 3, C1: 4, N5: 1, N4: 2, N3: 3, N2: 4, N1: 5 };
+      const bLv = bm.level || '';
+      if (bLv) {
+        if (capRank[dayLevel] && (capRank[bLv] || 99) > capRank[dayLevel]) return;
+      } else if (dayLevel === 'A2' && Number(dk) <= 10) {
+        return;
+      }
+      const pos0 = w.pos || bm.pos || '';
+      const cat0 = w.cat || bm.cat || '';
+      const enriched = Object.assign({}, w, {
+        level: bLv || dayLevel,
+        pos: pos0,
+        cat: cat0,
+        _day: Number(dk) || 0
+      });""",
+        "dynWordPool 레벨 필터",
+    ),
+    (
+        r"""    const bankLevels = { enz: ['A2'], eni: ['A2', 'B1'], en: ['B1', 'B2'], enm: ['B2', 'C1'], ena: ['C1'],
+      n5: ['N5'], n4: ['N4'], n3: ['N3'], n2: ['N2'], n1: ['N1'], jp: ['N1'] }[lang];""",
+        r"""    const bankLevels = { enz: ['A2'], eni: ['A2'], en: ['B1'], enm: ['B2'], ena: ['C1'],
+      n5: ['N5'], n4: ['N4'], n3: ['N3'], n2: ['N2'], n1: ['N1'], jp: ['N1'] }[lang];""",
+        "뱅크 급수 상한",
+    ),
+    (
+        r"""function dynChoiceOverlaps(a, b) {
+  a = dynNorm(a); b = dynNorm(b);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  return a.length >= 2 && b.length >= 2 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0);
+}""",
+        r"""function dynChoiceOverlaps(a, b) {
+  a = dynNorm(a); b = dynNorm(b);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  return a.length >= 2 && b.length >= 2 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0);
+}
+/* fluentia-v54-fixes: 유의어(뜻의 핵심 단어가 같거나 겹치는 단어)는 오답 보기에서 뺀다. (예: exemption ↔ waiver '면제') */
+function dynMeaningParts(m) {
+  return String(m == null ? '' : m).toLowerCase()
+    .split(/[,;·、\/]|\s+-\s+/)
+    .map(s => s.replace(/\([^()]*\)/g, '').replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+}
+function dynMeaningOverlap(a, b) {
+  const ap = dynMeaningParts(a), bp = dynMeaningParts(b);
+  if (!ap.length || !bp.length) return false;
+  for (const x of ap) for (const y of bp) {
+    if (!x || !y) continue;
+    if (x === y) return true;
+    const sx = x.replace(/\s+/g, ''), sy = y.replace(/\s+/g, '');
+    if (sx.length >= 2 && sy.length >= 2 && (sx.indexOf(sy) >= 0 || sy.indexOf(sx) >= 0)) return true;
+  }
+  return false;
+}""",
+        "유의어 뜻 겹침 헬퍼",
+    ),
+    (
+        r"""      if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) continue;
+      const text = type === 'w2m' ? String(cand.m) : String(cand.w);""",
+        r"""      if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) continue;
+      if (dynMeaningOverlap(cand.m, word.m)) continue;
+      const text = type === 'w2m' ? String(cand.m) : String(cand.w);""",
+        "동적 퀴즈 유의어 제외",
+    ),
+    (
+        r"""      if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) return;
+      const text = String(cand.m || '').trim();
+      if (!text || seenChoice.has(dynNorm(text)) || dynChoiceOverlaps(text, answerText)) return;""",
+        r"""      if (dynNorm(cand.w) === dynNorm(word.w) || dynNorm(cand.m) === dynNorm(word.m)) return;
+      if (dynMeaningOverlap(cand.m, word.m)) return;
+      const text = String(cand.m || '').trim();
+      if (!text || seenChoice.has(dynNorm(text)) || dynChoiceOverlaps(text, answerText)) return;""",
+        "다시 보기 퀴즈 유의어 제외",
+    ),
+    (
+        r"""      if (i >= 0) { entry.count = (arr[i].count || 1) + 1; entry.firstDate = arr[i].firstDate || arr[i].date; arr.splice(i, 1); }
+      arr.unshift(entry);
+      save(nl, arr);
+    }
+    renderNote();
+  };""",
+        r"""      if (i >= 0) { entry.count = (arr[i].count || 1) + 1; entry.firstDate = arr[i].firstDate || arr[i].date; arr.splice(i, 1); }
+      arr.unshift(entry);
+      save(nl, arr);
+      /* fluentia-v54-fixes: 퀴즈에서 틀린 단어는 '다시 보기'로 표시해 복습 탭 오늘 복습 목록 맨 앞에 오게 한다. */
+      if (q.wordId && !TH) {
+        try { if (typeof window.setState === 'function') window.setState(q.wordId, 'review'); } catch (e) {}
+      }
+    }
+    renderNote();
+  };""",
+        "오답 단어 다시 보기 표시",
+    ),
+    (
+        r"""    var snap = {
+      entry: idx >= 0 ? JSON.parse(JSON.stringify(arr[idx])) : null,
+      index: idx,
+      wasWrong: false
+    };
+    if (trackWrong && typeof loadWrongQuizIds === 'function') {
+      try { snap.wasWrong = loadWrongQuizIds(lang).indexOf(q.id) >= 0; } catch (e) {}
+    }
+    return snap;""",
+        r"""    var snap = {
+      entry: idx >= 0 ? JSON.parse(JSON.stringify(arr[idx])) : null,
+      index: idx,
+      wasWrong: false
+    };
+    if (trackWrong && typeof loadWrongQuizIds === 'function') {
+      try { snap.wasWrong = loadWrongQuizIds(lang).indexOf(q.id) >= 0; } catch (e) {}
+    }
+    if (q && q.wordId) {
+      try { snap.wordState = (typeof getState === 'function') ? getState(q.wordId) : null; } catch (e) { snap.wordState = null; }
+    }
+    return snap;""",
+        "답 변경 스냅샷 단어 상태",
+    ),
+    (
+        r"""    if (trackWrong && typeof recordQuizResult === 'function') {
+      recordQuizResult(lang, q.id, !snap.wasWrong);
+    }
+    if (typeof window.wnRender === 'function') window.wnRender();
+  }""",
+        r"""    if (trackWrong && typeof recordQuizResult === 'function') {
+      recordQuizResult(lang, q.id, !snap.wasWrong);
+    }
+    if (q && q.wordId && snap.wordState !== undefined && snap.wordState !== null && typeof window.setState === 'function') {
+      try { if (getState(q.wordId) !== snap.wordState) window.setState(q.wordId, snap.wordState); } catch (e) {}
+    }
+    if (typeof window.wnRender === 'function') window.wnRender();
+  }""",
+        "답 취소 시 단어 상태 복원",
+    ),
+    (
+        """function getReviewWordList(lang) {
+  const out = [];
+  Object.keys(DATA[lang].days).map(Number).sort((a, b) => a - b).forEach(dk => {
+    DATA[lang].days[dk].words.forEach(w => {
+      if (getState(w.id) === 'review') out.push({ ...w, fromReview: true, originDay: dk });
+    });
+  });
+  return sortReviewNewest(out);
+}""",
+        """function getReviewWordList(lang) {
+  const out = [];
+  Object.keys(DATA[lang].days).map(Number).sort((a, b) => a - b).forEach(dk => {
+    DATA[lang].days[dk].words.forEach(w => {
+      if (getState(w.id) === 'review') out.push({ ...w, fromReview: true, originDay: dk });
+    });
+  });
+  /* fluentia-v54-fixes: 퀴즈에서 틀려 '다시 보기'로 표시된 단어 도감(뱅크) 단어도 복습 목록에 포함한다. */
+  try {
+    const bl = (lang === 'jp' || /^n[1-5]$/.test(lang)) ? 'jp' : 'en';
+    if (typeof BANK_VOCAB !== 'undefined') {
+      (BANK_VOCAB[bl] || []).forEach((w, i) => {
+        const id = 'bank_' + bl + '_' + i;
+        if (w && w.w && w.m && getState(id) === 'review') out.push({ ...w, id: id, fromReview: true, originDay: 0, bank: true });
+      });
+    }
+  } catch (e) {}
+  return sortReviewNewest(out);
+}""",
+        "getReviewWordList 뱅크 단어 포함",
+    ),
+    (
+        """  items.sort((a, b) => reviewTsOf(b.id) - reviewTsOf(a.id));
+  const wrongQuiz = loadWrongQuizIds(curLang);""",
+        """  /* fluentia-v54-fixes: 퀴즈에서 틀려 '다시 보기'가 된 단어 도감(뱅크) 단어도 오늘 복습 목록에 넣는다. */
+  try {
+    const bl = bankLangKey();
+    if (typeof BANK_VOCAB !== 'undefined') {
+      (BANK_VOCAB[bl] || []).forEach((w, i) => {
+        const id = 'bank_' + bl + '_' + i;
+        if (w && w.w && w.m && getState(id) === 'review') items.push({ id, t: w.w, s: w.m, lang: curLang, speak: w.w, word: true, day: 0 });
+      });
+    }
+  } catch (e) {}
+  items.sort((a, b) => reviewTsOf(b.id) - reviewTsOf(a.id));
+  const wrongQuiz = loadWrongQuizIds(curLang);""",
+        "복습 탭 뱅크 단어 목록",
+    ),
+]
+
+
+def inject_v54_fixes(s):
+    """v54: 동적 퀴즈 레벨 필터·유의어 보기 제외·퀴즈 오답 단어 복습 맨 앞 표시를 적용한다(멱등, TH 제외)."""
+    if "fluentia-v54-fixes" in s:
+        return s
+    if '<html lang="th"' in s:
+        return s
+    for old, new, what in _V54_REPS:
+        if s.count(old) != 1:
+            raise RuntimeError("v54 수정 실패: %s 앵커 %d개" % (what, s.count(old)))
+        s = s.replace(old, new, 1)
+    return s
+
+
 def inject_settings_extra(s):
     """음성 속도·자동재생·하루 목표 설정과 공지 작성자 표시 제거를 생성물에 적용한다(멱등)."""
     s = inject_theme_color(s)
@@ -4753,13 +4973,13 @@ def inject_settings_extra(s):
                       "      });")
     s = inject_notice_tabs(s)
     if "settingsExtraSec" in s:
-        return inject_notice_close(inject_th_settings(s))
+        return inject_v54_fixes(inject_notice_close(inject_th_settings(s)))
     anchor = '      <div class="settings-sec">\n        <h3>학습 기록</h3>'
     if anchor not in s:
         raise RuntimeError("설정 추가 주입 실패: 학습 기록 섹션을 찾지 못했습니다")
     s = s.replace(anchor, SETTINGS_EXTRA_HTML + anchor, 1)
     s = _sub_once(r"</body>", lambda m: SETTINGS_EXTRA_JS + "</body>", s, "설정 추가 JS")
-    return inject_notice_close(inject_th_settings(s))
+    return inject_v54_fixes(inject_notice_close(inject_th_settings(s)))
 
 
 _NOTICE_TABS_CSS = """  .notice-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
