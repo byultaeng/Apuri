@@ -3,16 +3,20 @@ package com.byultaeng.fluentia;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.webkit.CookieManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -41,6 +45,7 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
 
     private static final String APP_HOST = "byultaeng.github.io";
+    private static final int REQUEST_POST_NOTIFICATIONS = 5001;
 
     private WebView webView;
     private LinearLayout overlay;
@@ -52,6 +57,8 @@ public class MainActivity extends Activity {
     private boolean pageLoaded;
     private long splashStartMs;
     private static final long SPLASH_MIN_MS = 2000;
+    private boolean pendingReminderEnable;
+    private boolean pendingTestNotification;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -67,6 +74,30 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
         root.addView(webView);
+        // Android 15(API 35)+ 에서 targetSdk 36 은 화면 가장자리까지 그린다(edge-to-edge).
+        // 상태 표시줄·내비게이션 바·노치 영역만큼 루트에 여백을 줘서 웹앱이 가려지지 않게 한다.
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @SuppressWarnings("deprecation")
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                int left, top, right, bottom;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    android.graphics.Insets bars = insets.getInsets(
+                            WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                    left = bars.left;
+                    top = bars.top;
+                    right = bars.right;
+                    bottom = bars.bottom;
+                } else {
+                    left = insets.getSystemWindowInsetLeft();
+                    top = insets.getSystemWindowInsetTop();
+                    right = insets.getSystemWindowInsetRight();
+                    bottom = insets.getSystemWindowInsetBottom();
+                }
+                v.setPadding(left, top, right, bottom);
+                return insets;
+            }
+        });
         overlay = buildOverlay();
         root.addView(overlay);
         setContentView(root);
@@ -85,9 +116,16 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        String appVersion = "4.0";
+        String appVersion = "4.1";
         try { appVersion = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {}
         settings.setUserAgentString(settings.getUserAgentString() + " FluentiaAndroid/" + appVersion);
+
+        // 웹앱의 🔔 알림 설정이 네이티브 알림 예약을 제어할 수 있도록 브리지를 연결한다.
+        webView.addJavascriptInterface(new NativeBridge(), "FluentiaNative");
+        ReminderHelper.ensureChannel(this);
+        if (ReminderHelper.isEnabled(this)) {
+            ReminderHelper.scheduleNext(this);
+        }
 
         CookieManager cookieManager = CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);
@@ -151,6 +189,19 @@ public class MainActivity extends Activity {
         if (webView.getUrl() == null) {
             showLoading();
             webView.loadUrl(entryUrl);
+        }
+
+        // Android 13+ 예측 뒤로가기(predictive back)에서도 웹뷰 뒤로가기가 동작하게 한다.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    new android.window.OnBackInvokedCallback() {
+                        @Override
+                        public void onBackInvoked() {
+                            if (webView != null && webView.canGoBack()) webView.goBack();
+                            else finish();
+                        }
+                    });
         }
     }
 
@@ -267,6 +318,141 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != REQUEST_POST_NOTIFICATIONS) return;
+        boolean granted = grantResults.length > 0
+                && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+        if (granted) {
+            if (pendingReminderEnable) {
+                ReminderHelper.setEnabled(this, true);
+                ReminderHelper.scheduleNext(this);
+            }
+            if (pendingTestNotification) {
+                ReminderHelper.showTestNotification(this);
+            }
+        } else if (pendingReminderEnable) {
+            ReminderHelper.setEnabled(this, false);
+            ReminderHelper.cancel(this);
+            Toast.makeText(this, "알림 권한을 허용해야 학습 알림을 받을 수 있어요.", Toast.LENGTH_LONG).show();
+        }
+        pendingReminderEnable = false;
+        pendingTestNotification = false;
+        notifyReminderState();
+    }
+
+    /** 웹앱에 현재 알림 상태(JSON)를 window.onFluentiaReminderState 로 전달한다. */
+    private void notifyReminderState() {
+        final String json = ReminderHelper.stateJson(this);
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (webView == null) return;
+                String js = "window.onFluentiaReminderState && window.onFluentiaReminderState("
+                        + org.json.JSONObject.quote(json) + ")";
+                webView.evaluateJavascript(js, null);
+            }
+        });
+    }
+
+    private void openNotificationSettings() {
+        try {
+            Intent intent;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                intent = new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+                intent.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName());
+            } else {
+                intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                intent.setData(Uri.parse("package:" + getPackageName()));
+            }
+            startActivity(intent);
+        } catch (Exception e) {
+            try {
+                Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                intent.setData(Uri.parse("package:" + getPackageName()));
+                startActivity(intent);
+            } catch (Exception ignored) {
+                Toast.makeText(this, "앱 설정을 열 수 없어요.", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    /** 웹앱(JS)에서 호출하는 네이티브 브리지: window.FluentiaNative */
+    private final class NativeBridge {
+        @JavascriptInterface
+        public boolean isNativeApp() {
+            return true;
+        }
+
+        @JavascriptInterface
+        public String getReminderState() {
+            return ReminderHelper.stateJson(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public boolean setReminder(final boolean enabled, final int hour, final int minute) {
+            final MainActivity activity = MainActivity.this;
+            ReminderHelper.setTime(activity, hour, minute);
+            if (!enabled) {
+                ReminderHelper.setEnabled(activity, false);
+                ReminderHelper.cancel(activity);
+                notifyReminderState();
+                return true;
+            }
+            if (ReminderHelper.hasNotificationPermission(activity)) {
+                ReminderHelper.setEnabled(activity, true);
+                ReminderHelper.scheduleNext(activity);
+                notifyReminderState();
+                return true;
+            }
+            // Android 13+: 사용자가 스위치를 켤 때만 권한을 묻는다(앱 실행 시 자동 팝업 없음).
+            pendingReminderEnable = true;
+            activity.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        activity.requestPermissions(
+                                new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                                REQUEST_POST_NOTIFICATIONS);
+                    }
+                }
+            });
+            return false;
+        }
+
+        @JavascriptInterface
+        public void sendTestNotification() {
+            final MainActivity activity = MainActivity.this;
+            if (ReminderHelper.hasNotificationPermission(activity)) {
+                ReminderHelper.showTestNotification(activity);
+                return;
+            }
+            pendingTestNotification = true;
+            activity.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        activity.requestPermissions(
+                                new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                                REQUEST_POST_NOTIFICATIONS);
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openAppNotificationSettings() {
+            final MainActivity activity = MainActivity.this;
+            activity.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    activity.openNotificationSettings();
+                }
+            });
+        }
+    }
+
+    @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         if (webView != null) {
@@ -284,6 +470,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (webView != null) webView.onResume();
+        if (pageLoaded) notifyReminderState();
     }
 
     @Override

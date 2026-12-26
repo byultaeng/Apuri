@@ -4834,6 +4834,261 @@ def inject_settings(s, app_key, notices_url):
     return inject_settings_extra(s)
 
 
+# ---- 🔔 매일 학습 알림 설정 (fluentia-push-reminder-v1) ------------------------------------
+# 영어·일본어·통합 웹앱과 APK(apk-src/fluentia)에만 넣는다. 기본값은 꺼짐(false) · 20:00.
+# APK(WebView)에서는 window.FluentiaNative 브리지로 네이티브 알림을 예약하고,
+# 일반 브라우저에서는 localStorage 에만 보관하며 안내 문구를 보여 준다. (색: 파란색 #2563EB 통일)
+REMINDER_CSS = """<style>
+  /* 🔔 매일 학습 알림 설정 — 영어·일본어 모두 파란색 #2563EB */
+  .top-bar .brand { min-width: 0; }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .reminder-btn {
+    flex: 0 0 auto; height: 40px; padding: 0 10px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: -0.2px;
+    white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .reminder-btn:active { background: var(--surface-sub); }
+  .reminder-btn:focus-visible { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, .22); }
+  .reminder-overlay { position: fixed; inset: 0; z-index: 10001; background: rgba(0, 0, 0, .45);
+    display: flex; align-items: flex-end; justify-content: center; }
+  .reminder-overlay.hidden { display: none; }
+  .reminder-overlay [hidden] { display: none !important; }
+  .reminder-sheet { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    background: var(--surface); color: var(--ink); border-radius: 20px 20px 0 0;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); }
+  @media (min-width: 620px) { .reminder-overlay { align-items: center; } .reminder-sheet { border-radius: 20px; } }
+  .reminder-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .reminder-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+  .reminder-close { width: 40px; height: 40px; border: none; border-radius: 999px; background: var(--surface-sub);
+    color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer; }
+  .reminder-sec { padding: 12px 0; border-top: 1px solid var(--line); }
+  .reminder-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 15px; font-weight: 800; cursor: pointer; min-height: 44px; }
+  .reminder-switch { -webkit-appearance: none; appearance: none; flex: 0 0 auto; position: relative;
+    width: 52px; height: 30px; margin: 0; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--surface-sub); cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+  .reminder-switch::after { content: ""; position: absolute; top: 50%; left: 3px; width: 22px; height: 22px;
+    border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+    transform: translateY(-50%); transition: transform .15s ease; }
+  .reminder-switch:checked { background: #2563EB; border-color: #2563EB; }
+  .reminder-switch:checked::after { transform: translate(21px, -50%); }
+  .reminder-switch:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, .25); }
+  .reminder-desc { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+  .reminder-label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 800; }
+  .reminder-time { width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; }
+  .reminder-time:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, .22); }
+  .reminder-test-btn, .reminder-perm-btn { width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .reminder-perm { margin: 0 0 8px; font-size: 12.5px; line-height: 1.5; color: #B45309; font-weight: 700; }
+  .reminder-web-note { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-sub);
+    font-size: 12.5px; line-height: 1.45; color: var(--ink-muted); word-break: keep-all; }
+  .reminder-save-btn { width: 100%; min-height: 48px; margin-top: 14px; border: none; border-radius: 13px;
+    background: #2563EB; color: #FFFFFF; font-family: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer; }
+  .reminder-save-btn:active { filter: brightness(0.94); }
+  .reminder-save-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, .3); }
+  .reminder-status { min-height: 18px; margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); text-align: center; }
+</style>
+"""
+
+REMINDER_HTML = """  <div class="reminder-overlay hidden" id="reminderOverlay">
+    <div class="reminder-sheet" role="dialog" aria-modal="true" aria-labelledby="reminderTitle">
+      <div class="reminder-head">
+        <h2 id="reminderTitle">🔔 학습 알림</h2>
+        <button type="button" class="reminder-close" id="reminderCloseBtn" aria-label="알림 설정 닫기">×</button>
+      </div>
+      <div class="reminder-sec">
+        <label class="reminder-toggle-row" for="reminderEnabled">
+          <span>매일 학습 알림</span>
+          <input type="checkbox" class="reminder-switch" id="reminderEnabled" aria-label="매일 학습 알림 켜기">
+        </label>
+        <p class="reminder-desc">켜면 매일 정한 시간에 학습 알림을 보내요.</p>
+      </div>
+      <div class="reminder-sec">
+        <label class="reminder-label" for="reminderTime">알림 시간</label>
+        <input type="time" class="reminder-time" id="reminderTime" value="20:00">
+      </div>
+      <div class="reminder-sec" id="reminderNativeSec" hidden>
+        <button type="button" class="reminder-test-btn" id="reminderTestBtn">테스트 알림 보내기</button>
+        <div id="reminderPermBox" hidden style="margin-top:10px">
+          <p class="reminder-perm" id="reminderPermMsg">알림 권한이 꺼져 있어요. 폰 설정에서 이 앱의 알림을 허용해 주세요.</p>
+          <button type="button" class="reminder-perm-btn" id="reminderOpenSettingsBtn">앱 알림 설정 열기</button>
+        </div>
+      </div>
+      <p class="reminder-web-note" id="reminderWebNote">매일 푸시 알림은 안드로이드 앱(APK)에서 작동해요.</p>
+      <button type="button" class="reminder-save-btn" id="reminderSaveBtn">저장</button>
+      <p class="reminder-status" id="reminderStatus" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+"""
+
+REMINDER_JS = r"""<script>
+/* ---- 🔔 매일 학습 알림 설정 (fluentia-push-reminder-v1) ----
+   - 기본값: 꺼짐(false), 시간 20:00
+   - Android APK(WebView): window.FluentiaNative 브리지로 네이티브 알림 예약을 제어한다.
+   - 일반 웹 브라우저: 설정값만 localStorage 에 보관하고 안내 문구를 보여 준다. ---- */
+(function () {
+  var STORAGE_ENABLED = 'fluentia_reminder_enabled';
+  var STORAGE_TIME = 'fluentia_reminder_time';
+  var DEFAULT_TIME = '20:00';
+  var overlay = document.getElementById('reminderOverlay');
+  var openBtn = document.getElementById('reminderBtn');
+  var closeBtn = document.getElementById('reminderCloseBtn');
+  if (!overlay || !openBtn) return;
+  var toggle = document.getElementById('reminderEnabled');
+  var timeInput = document.getElementById('reminderTime');
+  var saveBtn = document.getElementById('reminderSaveBtn');
+  var statusEl = document.getElementById('reminderStatus');
+  var nativeSec = document.getElementById('reminderNativeSec');
+  var webNote = document.getElementById('reminderWebNote');
+  var testBtn = document.getElementById('reminderTestBtn');
+  var permBox = document.getElementById('reminderPermBox');
+  var openSettingsBtn = document.getElementById('reminderOpenSettingsBtn');
+  var lastFocus = null;
+
+  function nativeAvailable() {
+    try {
+      return !!(window.FluentiaNative && typeof window.FluentiaNative.isNativeApp === 'function' && window.FluentiaNative.isNativeApp());
+    } catch (e) { return false; }
+  }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function parseTime(v) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(v || ''));
+    if (!m) return null;
+    var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+    if (h < 0 || h > 23 || mi < 0 || mi > 59) return null;
+    return { hour: h, minute: mi };
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function getLocalState() {
+    var t = parseTime(lsGet(STORAGE_TIME)) || parseTime(DEFAULT_TIME);
+    return { enabled: lsGet(STORAGE_ENABLED) === '1', hour: t.hour, minute: t.minute };
+  }
+  function setStatus(msg) { if (statusEl) statusEl.textContent = msg || ''; }
+  function applyState(st) {
+    if (!st) return;
+    var h = (typeof st.hour === 'number') ? st.hour : 20;
+    var mi = (typeof st.minute === 'number') ? st.minute : 0;
+    toggle.checked = !!st.enabled;
+    timeInput.value = pad2(h) + ':' + pad2(mi);
+  }
+  function applyNativeUi(st) {
+    var isNative = nativeAvailable();
+    if (nativeSec) nativeSec.hidden = !isNative;
+    if (webNote) webNote.hidden = isNative;
+    var denied = isNative && st && st.permission === false;
+    if (permBox) permBox.hidden = !denied;
+  }
+  function readNativeState() {
+    try {
+      var raw = window.FluentiaNative.getReminderState();
+      var st = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+      if (st) applyState(st);
+      applyNativeUi(st);
+      return st;
+    } catch (e) { return null; }
+  }
+  function loadIntoForm() {
+    if (nativeAvailable()) {
+      var st = readNativeState();
+      if (st) return;
+    }
+    applyState(getLocalState());
+    applyNativeUi(null);
+  }
+  function open() {
+    lastFocus = document.activeElement;
+    setStatus('');
+    loadIntoForm();
+    overlay.classList.remove('hidden');
+    if (closeBtn) closeBtn.focus();
+  }
+  function close() {
+    overlay.classList.add('hidden');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close();
+  });
+
+  /* 네이티브(앱)에서 권한 요청 결과·상태 변경을 돌려줄 때 호출된다. */
+  window.onFluentiaReminderState = function (json) {
+    var st = json;
+    if (typeof st === 'string') { try { st = JSON.parse(st); } catch (e) { return; } }
+    if (!st) return;
+    applyState(st);
+    if (st.hour != null) lsSet(STORAGE_TIME, pad2(st.hour) + ':' + pad2(st.minute || 0));
+    lsSet(STORAGE_ENABLED, st.enabled ? '1' : '0');
+    applyNativeUi(st);
+    if (st.permission === false && st.enabled === false) {
+      setStatus('알림 권한이 필요해요. 폰 설정에서 이 앱의 알림을 허용해 주세요.');
+    } else if (st.enabled) {
+      setStatus('매일 ' + pad2(st.hour) + ':' + pad2(st.minute || 0) + '에 알림을 보내도록 저장했어요.');
+    } else {
+      setStatus('알림을 꺼 두었어요.');
+    }
+  };
+
+  saveBtn.addEventListener('click', function () {
+    var t = parseTime(timeInput.value) || parseTime(DEFAULT_TIME);
+    var enabled = !!toggle.checked;
+    var timeStr = pad2(t.hour) + ':' + pad2(t.minute);
+    timeInput.value = timeStr;
+    lsSet(STORAGE_TIME, timeStr);
+    lsSet(STORAGE_ENABLED, enabled ? '1' : '0');
+    if (nativeAvailable()) {
+      try {
+        window.FluentiaNative.setReminder(enabled, t.hour, t.minute);
+        setStatus('저장 중…');
+        return;
+      } catch (e) {}
+    }
+    setStatus('저장했어요. ' + (enabled ? '매일 ' + timeStr + '에 알려 드릴게요.' : '알림은 꺼져 있어요.'));
+  });
+
+  if (testBtn) testBtn.addEventListener('click', function () {
+    if (!nativeAvailable()) return;
+    try { window.FluentiaNative.sendTestNotification(); setStatus('테스트 알림을 보냈어요.'); } catch (e) {}
+  });
+  if (openSettingsBtn) openSettingsBtn.addEventListener('click', function () {
+    if (!nativeAvailable()) return;
+    try { window.FluentiaNative.openAppNotificationSettings(); } catch (e) {}
+  });
+})();
+</script>
+"""
+
+
+def inject_reminder(s):
+    """🔔 매일 학습 알림 on/off·시간 설정 버튼과 모달·JS 를 생성물에 주입한다(멱등).
+
+    영어·일본어·통합 웹앱(docs/en, jp, all, *-ios)과 apk-src/fluentia 에만 쓴다.
+    기존 상단 설정(⚙️) 버튼 왼쪽에 🔔 알림 버튼을 넣고, 별도 바텀시트를 쓴다.
+    """
+    if 'id="reminderOverlay"' in s:
+        return s
+    # 1) CSS — </head> 앞에 style 블록으로 넣는다.
+    s = _sub_once(r"</head>", lambda m: REMINDER_CSS + "</head>", s, "알림 CSS")
+    # 2) 상단 버튼 — 기존 설정 버튼을 버튼 묶음(.top-actions)으로 감싸고 왼쪽에 🔔 알림 버튼을 둔다.
+    old_btn = ('<button type="button" class="settings-btn" id="settingsBtn" '
+               'aria-label="설정 열기" aria-haspopup="dialog">⚙️</button>')
+    new_btn = ('<div class="top-actions">\n'
+               '      <button type="button" class="reminder-btn" id="reminderBtn" '
+               'aria-label="학습 알림 설정" aria-haspopup="dialog">🔔 알림</button>\n'
+               '      ' + old_btn + '\n'
+               '    </div>')
+    s = _sub_once(re.escape(old_btn), lambda m: new_btn, s, "알림 버튼")
+    # 3) 바텀시트 + 스크립트 — </body> 앞에 넣는다.
+    s = _sub_once(r"</body>", lambda m: REMINDER_HTML + REMINDER_JS + "</body>", s, "알림 모달")
+    return s
+
+
 def build_hub_html(version):
     """docs/index.html — /Apuri/ 허브 대신 /Apuri/jp/ 로 바로 이동하는 리다이렉트 HTML.
 
@@ -4879,6 +5134,7 @@ def build_apk_fluentia_html(source_text, version):
     stripped = inject_version(stripped, version, False)
     # apk-src 원본은 manifest·SW 등록 없이 GA 만 넣는다. docs/all 은 build_all_html 이 따로 만든다.
     stripped = inject_settings(stripped, "all", "https://byultaeng.github.io/Apuri/notices.json")
+    stripped = inject_reminder(stripped)
     stripped = apply_en_news_html(stripped, "all", "audio/")
     return stripped.replace("</head>", GA_BLOCK + "</head>", 1)
 
@@ -4907,6 +5163,7 @@ def build_all_html(source_text, version):
     s = _sub_once(r"/\\/\(en\|jp\)\\/", lambda m: r"/\/(en|jp|all)\/", s, "뱅크 JSON 경로")
     s = inject_version(s, version, True)
     s = inject_settings(s, "all", "../notices.json")
+    s = inject_reminder(s)
     s = apply_en_news_html(s, "all", "../audio/")
     # 통합 웹앱 첫 화면(스플래시) — EN·JP 와 같은 스타일, 인디고 톤
     s = inject_splash(s, ALL_CFG)
@@ -5390,6 +5647,7 @@ def build_variant_html(source_text, cfg, fluentia_jp, version):
     # 8) 전용 PWA 태그 주입 (APP_VERSION·version.json 경로는 하위 디렉터리 기준으로)
     s = inject_version(s, version, True)
     s = inject_settings(s, lang, "../notices.json")
+    s = inject_reminder(s)
     # 8.5) EN·JP 전용 웹앱 진입 스플래시 (아이콘 + 로딩 약 1초)
     s = inject_splash(s, cfg)
     if "</head>" not in s:
