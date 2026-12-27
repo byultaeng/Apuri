@@ -7,7 +7,7 @@
   "ratio": 1.09,
   "filter": "asetrate=24000*1.09,aresample=24000,atempo=0.91743"
  },
- "note": "Fluentia EN 📰 뉴스 2026-12-27 (왕초보~고급 × 2건). sync_site.py 가 AUDIO_CLIPS 에 주입한다.",
+ "note": "Fluentia EN 📰 뉴스 20261215~20261227 날짜별 에디션 (왕초보~고급 × 3건). sync_site.py 가 AUDIO_CLIPS 에 주입한다.",
  "clips": {
   "enews_20261219_starter_1": [
    "audio/en_news_20261219.mp3",
@@ -458,6 +458,81 @@
    "audio/en_news_20261227.mp3",
    332.567,
    413.665
+  ],
+  "enews_20261218_starter_1": [
+   "audio/en_news_20261218.mp3",
+   0.0,
+   19.534
+  ],
+  "enews_20261218_starter_2": [
+   "audio/en_news_20261218.mp3",
+   19.804,
+   38.73
+  ],
+  "enews_20261218_starter_3": [
+   "audio/en_news_20261218.mp3",
+   39.0,
+   58.077
+  ],
+  "enews_20261218_intro_1": [
+   "audio/en_news_20261218.mp3",
+   58.347,
+   82.65
+  ],
+  "enews_20261218_intro_2": [
+   "audio/en_news_20261218.mp3",
+   82.92,
+   107.837
+  ],
+  "enews_20261218_intro_3": [
+   "audio/en_news_20261218.mp3",
+   108.107,
+   133.041
+  ],
+  "enews_20261218_beginner_1": [
+   "audio/en_news_20261218.mp3",
+   133.311,
+   170.286
+  ],
+  "enews_20261218_beginner_2": [
+   "audio/en_news_20261218.mp3",
+   170.556,
+   202.548
+  ],
+  "enews_20261218_beginner_3": [
+   "audio/en_news_20261218.mp3",
+   202.818,
+   235.625
+  ],
+  "enews_20261218_intermediate_1": [
+   "audio/en_news_20261218.mp3",
+   235.895,
+   280.551
+  ],
+  "enews_20261218_intermediate_2": [
+   "audio/en_news_20261218.mp3",
+   280.821,
+   321.699
+  ],
+  "enews_20261218_intermediate_3": [
+   "audio/en_news_20261218.mp3",
+   321.969,
+   363.885
+  ],
+  "enews_20261218_advanced_1": [
+   "audio/en_news_20261218.mp3",
+   364.155,
+   425.57
+  ],
+  "enews_20261218_advanced_2": [
+   "audio/en_news_20261218.mp3",
+   425.84,
+   482.357
+  ],
+  "enews_20261218_advanced_3": [
+   "audio/en_news_20261218.mp3",
+   482.627,
+   548.615
   ]
  }
 }

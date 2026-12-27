@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "note": "Fluentia EN 📰 뉴스 탭 — 실제 BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-19~2026-12-27 날짜별 에디션.",
+ "note": "Fluentia EN 📰 뉴스 탭 — 실제 CNN·BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-27 날짜별 에디션.",
  "dates": [
   "2026-12-27",
   "2026-12-26",
@@ -10,7 +10,8 @@
   "2026-12-22",
   "2026-12-21",
   "2026-12-20",
-  "2026-12-19"
+  "2026-12-19",
+  "2026-12-18"
  ],
  "byDate": {
   "2026-12-27": {
@@ -3901,6 +3902,648 @@
        "w": "wane",
        "r": "v. /weɪn/",
        "m": "약해지다, 시들다"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-18": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261218_starter_1",
+     "date": "2026-12-18",
+     "tag": "정치",
+     "emoji": "🏛️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/politics/trump-epstein-files-veto",
+     "sourceTitle": "Trump keeps making the Epstein files personal — and making it worse",
+     "sourceTime": "2026-12-19 01:55 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Congress Votes to Release the Epstein Files",
+     "body": "President Donald Trump tried to stop a new law about the Epstein files. He said no to the bill on Wednesday night. But Congress voted again and said yes. The House vote was 415 to 5, and the Senate vote was 98 to 1. Now the bill is a law.",
+     "koTitle": "의회, 엡스타인 파일 공개 법안 통과",
+     "koBody": "도널드 트럼프 대통령은 엡스타인 파일에 관한 새 법을 막으려 했습니다. 수요일 밤 법안에 거부권을 행사했습니다. 하지만 의회는 다시 투표해 찬성했습니다. 하원은 415 대 5, 상원은 98 대 1이었습니다. 이제 이 법안은 법이 됐습니다.",
+     "words": [
+      {
+       "w": "veto",
+       "r": "n. /ˈviːtoʊ/",
+       "m": "거부권"
+      },
+      {
+       "w": "bill",
+       "r": "n. /bɪl/",
+       "m": "법안"
+      },
+      {
+       "w": "Congress",
+       "r": "n. /ˈkɑːŋɡrəs/",
+       "m": "의회"
+      },
+      {
+       "w": "vote",
+       "r": "n. /voʊt/",
+       "m": "투표"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261218_starter_2",
+     "date": "2026-12-18",
+     "tag": "농업·경제",
+     "emoji": "🌾",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/politics/farm-bill-snap-vote",
+     "sourceTitle": "Congress passes first farm bill in 8 years with major impacts to SNAP, pesticides and more",
+     "sourceTime": "2026-12-19 00:50 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Congress Passes a New Farm Bill",
+     "body": "Congress passed a new farm bill on Friday. It is the first farm bill in eight years. The bill slows down cuts to food aid for poor people. It also changes rules about farm chemicals. The Senate voted 88 to 9. Now the bill goes to President Trump.",
+     "koTitle": "의회, 새 농업법 통과",
+     "koBody": "의회는 금요일 새 농업법을 통과시켰습니다. 8년 만의 농업법입니다. 이 법은 저소득층 식량 지원 축소를 늦춥니다. 농약에 관한 규칙도 바꿉니다. 상원은 88 대 9로 찬성했습니다. 이제 법안은 트럼프 대통령에게 갑니다.",
+     "words": [
+      {
+       "w": "farm bill",
+       "r": "n.",
+       "m": "농업법"
+      },
+      {
+       "w": "food aid",
+       "r": "n.",
+       "m": "식량 지원"
+      },
+      {
+       "w": "cut",
+       "r": "n. /kʌt/",
+       "m": "삭감, 축소"
+      },
+      {
+       "w": "chemical",
+       "r": "n. /ˈkemɪkl/",
+       "m": "화학물질"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261218_starter_3",
+     "date": "2026-12-18",
+     "tag": "사건·사법",
+     "emoji": "⚖️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/us/live-news/luigi-mangione-federal-sentencing",
+     "sourceTitle": "Luigi Mangione sentenced to just over 35 years in prison",
+     "sourceTime": "2026-12-19 09:41 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Man Who Killed a US Health CEO Is Sentenced",
+     "body": "A judge sent Luigi Mangione to prison for more than 35 years on Friday. In 2024, he shot and killed Brian Thompson, the head of a big health insurance company. Mangione said he was sorry. The family of the victim said they were very sad and angry.",
+     "koTitle": "미국 건강보험 CEO 살해범, 징역 35년 선고",
+     "koBody": "한 판사가 금요일 루이지 망조네에게 35년 넘는 징역형을 선고했습니다. 그는 2024년 대형 건강보험 회사 대표 브라이언 톰슨을 쏘아 숨지게 했습니다. 망조네는 죄송하다고 말했습니다. 피해자 가족은 매우 슬프고 화가 난다고 말했습니다.",
+     "words": [
+      {
+       "w": "sentence",
+       "r": "v. /ˈsentəns/",
+       "m": "선고하다"
+      },
+      {
+       "w": "prison",
+       "r": "n. /ˈprɪzn/",
+       "m": "교도소, 감옥"
+      },
+      {
+       "w": "shoot",
+       "r": "v. /ʃuːt/",
+       "m": "쏘다"
+      },
+      {
+       "w": "victim",
+       "r": "n. /ˈvɪktɪm/",
+       "m": "피해자"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261218_intro_1",
+     "date": "2026-12-18",
+     "tag": "정치",
+     "emoji": "🏛️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/politics/trump-epstein-files-veto",
+     "sourceTitle": "Trump keeps making the Epstein files personal — and making it worse",
+     "sourceTime": "2026-12-19 01:55 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Congress Overturns Trump's Veto on Epstein Files Bill",
+     "body": "President Donald Trump used his veto on Wednesday night to block a bill about the Epstein files. About 14 hours later, both chambers of Congress voted to overturn the veto. The House vote was 415 to 5 and the Senate vote was 98 to 1. The bill is now law. It forces the Justice Department to release more records about Jeffrey Epstein.",
+     "koTitle": "의회, 엡스타인 파일 법안에 대한 트럼프 거부권 무효화",
+     "koBody": "도널드 트럼프 대통령은 수요일 밤 거부권을 행사해 엡스타인 파일에 관한 법안을 막았습니다. 약 14시간 뒤 의회의 양원은 거부권을 무효화하는 투표를 했습니다. 하원은 415 대 5, 상원은 98 대 1이었습니다. 이 법안은 이제 법이 됐습니다. 법무부가 제프리 엡스타인 관련 기록을 더 많이 공개하도록 합니다.",
+     "words": [
+      {
+       "w": "overturn",
+       "r": "v. /ˌoʊvərˈtɜːrn/",
+       "m": "뒤집다, 무효화하다"
+      },
+      {
+       "w": "chamber",
+       "r": "n. /ˈtʃeɪmbər/",
+       "m": "(의회의) 원"
+      },
+      {
+       "w": "release",
+       "r": "v. /rɪˈliːs/",
+       "m": "공개하다"
+      },
+      {
+       "w": "record",
+       "r": "n. /ˈrekərd/",
+       "m": "기록"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261218_intro_2",
+     "date": "2026-12-18",
+     "tag": "농업·경제",
+     "emoji": "🌾",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/politics/farm-bill-snap-vote",
+     "sourceTitle": "Congress passes first farm bill in 8 years with major impacts to SNAP, pesticides and more",
+     "sourceTime": "2026-12-19 00:50 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "First Farm Bill in Eight Years Passes Congress",
+     "body": "The Senate voted 88 to 9 on Friday to pass a new five-year farm bill. The House passed it last week. It is the first farm bill since 2018. The bill delays planned cuts to the SNAP food aid program until the end of 2029. It also holds back new rules on pesticides that environmental groups wanted. The bill now goes to President Trump.",
+     "koTitle": "8년 만에 의회 통과한 농업법",
+     "koBody": "상원은 금요일 88 대 9로 새 5년 농업법을 통과시켰습니다. 하원은 지난주에 통과시켰습니다. 2018년 이후 첫 농업법입니다. 이 법은 계획돼 있던 식량 지원 프로그램(SNAP) 축소를 2029년 말까지 늦춥니다. 환경 단체가 원했던 농약 규제도 미룹니다. 법안은 이제 트럼프 대통령에게 갑니다.",
+     "words": [
+      {
+       "w": "delay",
+       "r": "v. /dɪˈleɪ/",
+       "m": "미루다, 늦추다"
+      },
+      {
+       "w": "food stamps",
+       "r": "n.",
+       "m": "식량 배급권, 푸드 스탬프"
+      },
+      {
+       "w": "pesticide",
+       "r": "n. /ˈpestɪsaɪd/",
+       "m": "농약"
+      },
+      {
+       "w": "environmental",
+       "r": "adj. /ɪnˌvaɪrənˈmentl/",
+       "m": "환경의"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261218_intro_3",
+     "date": "2026-12-18",
+     "tag": "사건·사법",
+     "emoji": "⚖️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/us/live-news/luigi-mangione-federal-sentencing",
+     "sourceTitle": "Luigi Mangione sentenced to just over 35 years in prison",
+     "sourceTime": "2026-12-19 09:41 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Luigi Mangione Sentenced to 35 Years for Killing CEO",
+     "body": "A federal judge in New York sentenced Luigi Mangione to just over 35 years in prison on Friday. He killed Brian Thompson, the CEO of UnitedHealthcare, on a street in New York in 2024. Mangione pleaded guilty to federal stalking charges in August. Prosecutors wanted a life sentence. The judge said the killing was an assassination.",
+     "koTitle": "CEO 살해한 루이지 망조네, 징역 35년 선고",
+     "koBody": "뉴욕의 한 연방 판사가 금요일 루이지 망조네에게 35년이 조금 넘는 징역형을 선고했습니다. 그는 2024년 뉴욕 거리에서 유나이티드헬스케어 CEO 브라이언 톰슨을 살해했습니다. 망조네는 8월 연방 스토킹 혐의에 유죄를 인정했습니다. 검찰은 종신형을 원했습니다. 판사는 이번 살인이 암살이었다고 말했습니다.",
+     "words": [
+      {
+       "w": "federal",
+       "r": "adj. /ˈfedərəl/",
+       "m": "연방의"
+      },
+      {
+       "w": "plead guilty",
+       "r": "v.",
+       "m": "유죄를 인정하다"
+      },
+      {
+       "w": "stalking",
+       "r": "n. /ˈstɔːkɪŋ/",
+       "m": "스토킹"
+      },
+      {
+       "w": "assassination",
+       "r": "n. /əˌsæsɪˈneɪʃn/",
+       "m": "암살"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261218_beginner_1",
+     "date": "2026-12-18",
+     "tag": "정치",
+     "emoji": "🏛️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/politics/trump-epstein-files-veto",
+     "sourceTitle": "Trump keeps making the Epstein files personal — and making it worse",
+     "sourceTime": "2026-12-19 01:55 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Trump's Veto on Epstein Files Bill Is Quickly Overridden",
+     "body": "President Donald Trump vetoed a bill about the Epstein files on Wednesday night, just before the deadline. About 14 hours later, the House voted 415 to 5 and the Senate voted 98 to 1 to overturn his veto. The measure is now law. Trump has never been officially accused of a crime related to Jeffrey Epstein, and he denies any wrongdoing. But CNN's Aaron Blake says Trump keeps making the issue personal. In his veto statement, Trump called Epstein's accusers \"purported victims,\" which suggests doubt about them.",
+     "koTitle": "트럼프의 엡스타인 파일 법안 거부권, 곧바로 무효화",
+     "koBody": "도널드 트럼프 대통령은 수요일 밤 마감 직전 엡스타인 파일 관련 법안에 거부권을 행사했습니다. 약 14시간 뒤 하원은 415 대 5, 상원은 98 대 1로 거부권을 무효화했습니다. 법안은 이제 법이 됐습니다. 트럼프는 제프리 엡스타인과 관련해 공식적으로 범죄 혐의를 받은 적이 없고, 어떤 잘못도 부인하고 있습니다. 하지만 CNN의 에런 블레이크는 트럼프가 이 문제를 계속 개인적인 일로 만든다고 말합니다. 거부권 성명에서 트럼프는 엡스타인의 고발자들을 ‘소위 피해자들’이라고 불러 의심을 드러냈습니다.",
+     "words": [
+      {
+       "w": "deadline",
+       "r": "n. /ˈdedlaɪn/",
+       "m": "마감, 기한"
+      },
+      {
+       "w": "measure",
+       "r": "n. /ˈmeʒər/",
+       "m": "법안, 조치"
+      },
+      {
+       "w": "deny",
+       "r": "v. /dɪˈnaɪ/",
+       "m": "부인하다"
+      },
+      {
+       "w": "accuser",
+       "r": "n. /əˈkjuːzər/",
+       "m": "고발자"
+      },
+      {
+       "w": "purported",
+       "r": "adj. /pərˈpɔːrtɪd/",
+       "m": "소위 ~라는"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261218_beginner_2",
+     "date": "2026-12-18",
+     "tag": "농업·경제",
+     "emoji": "🌾",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/politics/farm-bill-snap-vote",
+     "sourceTitle": "Congress passes first farm bill in 8 years with major impacts to SNAP, pesticides and more",
+     "sourceTime": "2026-12-19 00:50 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Congress Passes First Farm Bill Since 2018",
+     "body": "Congress passed a new five-year farm bill on Friday, the first sweeping agriculture and nutrition bill since 2018. The Senate approved it 88 to 9 after the House passed it last week. The bill delays planned cuts to SNAP food aid until the end of 2029. It also blocks new pesticide rules that environmental groups wanted, and it makes E15, a fuel with more ethanol, sold all year. The bill now goes to President Donald Trump's desk.",
+     "koTitle": "의회, 2018년 이후 첫 농업법 통과",
+     "koBody": "의회는 금요일 새 5년 농업법을 통과시켰습니다. 2018년 이후 첫 포괄적 농업·영양 법안입니다. 상원은 하원이 지난주 통과시킨 뒤 88 대 9로 승인했습니다. 이 법은 계획된 SNAP 식량 지원 축소를 2029년 말까지 늦춥니다. 환경 단체가 원했던 새 농약 규칙도 막고, 에탄올 비율이 높은 연료 E15를 1년 내내 팔 수 있게 합니다. 법안은 이제 트럼프 대통령에게 갑니다.",
+     "words": [
+      {
+       "w": "sweeping",
+       "r": "adj. /ˈswiːpɪŋ/",
+       "m": "포괄적인, 광범위한"
+      },
+      {
+       "w": "nutrition",
+       "r": "n. /nuˈtrɪʃn/",
+       "m": "영양"
+      },
+      {
+       "w": "approve",
+       "r": "v. /əˈpruːv/",
+       "m": "승인하다"
+      },
+      {
+       "w": "ethanol",
+       "r": "n. /ˈeθənɔːl/",
+       "m": "에탄올"
+      },
+      {
+       "w": "block",
+       "r": "v. /blɑːk/",
+       "m": "막다, 저지하다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261218_beginner_3",
+     "date": "2026-12-18",
+     "tag": "사건·사법",
+     "emoji": "⚖️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/us/live-news/luigi-mangione-federal-sentencing",
+     "sourceTitle": "Luigi Mangione sentenced to just over 35 years in prison",
+     "sourceTime": "2026-12-19 09:41 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Luigi Mangione Gets 35 Years in Prison for CEO's Killing",
+     "body": "A federal judge sentenced Luigi Mangione to 425 months, just over 35 years, in prison on Friday for killing UnitedHealthcare CEO Brian Thompson in 2024. Mangione pleaded guilty in August to two federal stalking charges. Prosecutors asked for life in prison, while his lawyers asked for 25 years. Before the sentence, Mangione told the court that he was sorry and that he rejects the idea that he is a hero. He still faces a state murder trial next year.",
+     "koTitle": "루이지 망조네, CEO 살해로 징역 35년 선고",
+     "koBody": "연방 판사는 금요일 2024년 유나이티드헬스케어 CEO 브라이언 톰슨을 살해한 루이지 망조네에게 징역 425개월, 즉 35년이 조금 넘는 형을 선고했습니다. 망조네는 8월 연방 스토킹 혐의 두 건에 유죄를 인정했습니다. 검찰은 종신형을 요청했고, 변호인은 25년을 요청했습니다. 선고 전에 망조네는 법정에서 죄송하다고 말하고 자신을 영웅으로 보는 생각을 거부한다고 했습니다. 그는 내년 주 살인 재판도 앞두고 있습니다.",
+     "words": [
+      {
+       "w": "prosecutor",
+       "r": "n. /ˈprɑːsɪkjuːtər/",
+       "m": "검사, 검찰"
+      },
+      {
+       "w": "life in prison",
+       "r": "n.",
+       "m": "종신형"
+      },
+      {
+       "w": "reject",
+       "r": "v. /rɪˈdʒekt/",
+       "m": "거부하다"
+      },
+      {
+       "w": "trial",
+       "r": "n. /ˈtraɪəl/",
+       "m": "재판"
+      },
+      {
+       "w": "charge",
+       "r": "n. /tʃɑːrdʒ/",
+       "m": "혐의"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261218_intermediate_1",
+     "date": "2026-12-18",
+     "tag": "정치",
+     "emoji": "🏛️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/politics/trump-epstein-files-veto",
+     "sourceTitle": "Trump keeps making the Epstein files personal — and making it worse",
+     "sourceTime": "2026-12-19 01:55 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Trump Keeps Turning the Epstein Files Into a Personal Fight",
+     "body": "President Donald Trump vetoed the Epstein files transparency bill just before the deadline on Wednesday night, and about 14 hours later both chambers of Congress voted to overturn the veto, 415-5 in the House and 98-1 in the Senate. The measure is now law. Trump has never been officially accused of a crime tied to Jeffrey Epstein and denies wrongdoing, but CNN's Aaron Blake argues that Trump keeps making the issue personal in ways that hurt him politically. In his veto statement, Trump called Epstein's accusers \"purported victims\" and said he had been \"fully exonerated.\" Polls show that 60% of Americans think Trump knew about Epstein's crimes before they became public.",
+     "koTitle": "트럼프, 엡스타인 파일을 계속 개인적 싸움으로 만든다",
+     "koBody": "도널드 트럼프 대통령은 수요일 밤 마감 직전 엡스타인 파일 투명성 법안에 거부권을 행사했고, 약 14시간 뒤 양원은 하원 415 대 5, 상원 98 대 1로 거부권을 무효화했습니다. 법안은 이제 법이 됐습니다. 트럼프는 제프리 엡스타인과 관련해 공식적으로 범죄 혐의를 받은 적이 없고 잘못을 부인하지만, CNN의 에런 블레이크는 트럼프가 정치적으로 자신에게 해가 되는 방식으로 계속 이 문제를 개인화한다고 주장합니다. 거부권 성명에서 트럼프는 엡스타인의 고발자들을 ‘소위 피해자들’이라 부르고 자신은 ‘완전히 무혐의가 밝혀졌다’고 말했습니다. 여론조사에 따르면 미국인의 60%는 트럼프가 엡스타인의 범죄가 세상에 알려지기 전에 알고 있었다고 생각합니다.",
+     "words": [
+      {
+       "w": "transparency",
+       "r": "n. /trænsˈpærənsi/",
+       "m": "투명성"
+      },
+      {
+       "w": "tied to",
+       "r": "phr.",
+       "m": "~와 관련된"
+      },
+      {
+       "w": "exonerate",
+       "r": "v. /ɪɡˈzɑːnəreɪt/",
+       "m": "무혐의를 밝히다"
+      },
+      {
+       "w": "poll",
+       "r": "n. /poʊl/",
+       "m": "여론조사"
+      },
+      {
+       "w": "politically",
+       "r": "adv. /pəˈlɪtɪkli/",
+       "m": "정치적으로"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261218_intermediate_2",
+     "date": "2026-12-18",
+     "tag": "농업·경제",
+     "emoji": "🌾",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/politics/farm-bill-snap-vote",
+     "sourceTitle": "Congress passes first farm bill in 8 years with major impacts to SNAP, pesticides and more",
+     "sourceTime": "2026-12-19 00:50 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "A Rare Bipartisan Deal: Congress Passes a New Farm Bill",
+     "body": "Congress passed a new five-year farm bill on Friday, the first sweeping agriculture and nutrition bill since 2018, and the Senate approved it by 88 votes to 9 a week after the House acted. The bill delays by two years changes to the SNAP food aid program that Republicans created in Trump's \"big, beautiful bill,\" pushing them to the end of 2029. Democrats called the delay a win. The bill also blocks pesticide rules that environmental and \"Make America Healthy Again\" groups wanted and makes E15 ethanol fuel sold year-round. It now goes to President Trump.",
+     "koTitle": "드문 초당적 합의… 의회, 새 농업법 통과",
+     "koBody": "의회는 금요일 새 5년 농업법을 통과시켰습니다. 2018년 이후 첫 포괄적 농업·영양 법안이며, 하원 통과 일주일 뒤 상원이 88 대 9로 승인했습니다. 이 법은 트럼프의 ‘크고 아름다운 법’에서 공화당이 만든 SNAP 식량 지원 제도 변경을 2년 늦춰 2029년 말로 미룹니다. 민주당은 이 지연을 승리라고 불렀습니다. 법안은 환경 단체와 ‘미국을 다시 건강하게’(MAHA) 단체가 원했던 농약 규칙도 막고, 에탄올 연료 E15를 1년 내내 팔 수 있게 합니다. 이제 트럼프 대통령에게 갑니다.",
+     "words": [
+      {
+       "w": "bipartisan",
+       "r": "adj. /ˌbaɪˈpɑːrtɪzən/",
+       "m": "초당적인"
+      },
+      {
+       "w": "pesticide",
+       "r": "n. /ˈpestɪsaɪd/",
+       "m": "농약"
+      },
+      {
+       "w": "delay",
+       "r": "v. /dɪˈleɪ/",
+       "m": "미루다, 연기하다"
+      },
+      {
+       "w": "year-round",
+       "r": "adv. /ˌjɪr ˈraʊnd/",
+       "m": "1년 내내"
+      },
+      {
+       "w": "food stamps",
+       "r": "n.",
+       "m": "푸드 스탬프, 식량 지원"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261218_intermediate_3",
+     "date": "2026-12-18",
+     "tag": "사건·사법",
+     "emoji": "⚖️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/us/live-news/luigi-mangione-federal-sentencing",
+     "sourceTitle": "Luigi Mangione sentenced to just over 35 years in prison",
+     "sourceTime": "2026-12-19 09:41 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Mangione Sentenced to More Than 35 Years for Killing Health CEO",
+     "body": "A federal judge in New York sentenced Luigi Mangione, 28, to 425 months in prison, just over 35 years, on Friday for the 2024 shooting of UnitedHealthcare CEO Brian Thompson. Mangione pleaded guilty in August to two federal stalking charges. Prosecutors had pushed for a life sentence and called the killing an act of terrorism, while his defense asked for 25 years. The judge said the murder was \"an assassination\" that cannot be tolerated. Thompson's family said they were deeply disappointed with the sentence. Mangione still faces a state murder trial scheduled for February.",
+     "koTitle": "건강보험 CEO 살해한 망조네, 징역 35년 넘게 선고",
+     "koBody": "뉴욕의 한 연방 판사는 금요일 2024년 유나이티드헬스케어 CEO 브라이언 톰슨을 쏜 루이지 망조네(28)에게 징역 425개월, 즉 35년이 조금 넘는 형을 선고했습니다. 망조네는 8월 연방 스토킹 혐의 두 건에 유죄를 인정했습니다. 검찰은 종신형을 요구하며 이번 살인을 테러 행위라고 불렀고, 변호인은 25년을 요청했습니다. 판사는 이번 살인이 용납될 수 없는 ‘암살’이라고 말했습니다. 톰슨의 가족은 선고에 크게 실망했다고 밝혔습니다. 망조네는 2월로 예정된 주 살인 재판도 남아 있습니다.",
+     "words": [
+      {
+       "w": "defense",
+       "r": "n. /dɪˈfens/",
+       "m": "변호인 측"
+      },
+      {
+       "w": "tolerate",
+       "r": "v. /ˈtɑːləreɪt/",
+       "m": "용납하다"
+      },
+      {
+       "w": "deeply",
+       "r": "adv. /ˈdiːpli/",
+       "m": "크게, 깊이"
+      },
+      {
+       "w": "murder",
+       "r": "n. /ˈmɜːrdər/",
+       "m": "살인, 살해"
+      },
+      {
+       "w": "schedule",
+       "r": "v. /ˈskedʒuːl/",
+       "m": "예정하다"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261218_advanced_1",
+     "date": "2026-12-18",
+     "tag": "정치",
+     "emoji": "🏛️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/politics/trump-epstein-files-veto",
+     "sourceTitle": "Trump keeps making the Epstein files personal — and making it worse",
+     "sourceTime": "2026-12-19 01:55 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Why Trump's Epstein Files Veto Blew Up in His Face",
+     "body": "President Donald Trump vetoed the Epstein files transparency bill just before the deadline on Wednesday night, and roughly 14 hours later Congress overrode him by what CNN's Aaron Blake calls possibly the largest margins in history: 415-5 in the House and 98-1 in the Senate. Trump has never been officially accused of a crime connected to Jeffrey Epstein, and he has consistently denied wrongdoing. Yet, as Blake notes, Trump keeps treating the files as a personal fight. In his veto statement he referred to Epstein's accusers as \"purported victims,\" suggested that money used to comply with the law \"should have been spent fighting crime,\" and volunteered that he had been \"fully exonerated.\" Even many Republicans who voted to release the files see little reason to tie the issue to Trump. Polls show 60% of Americans believe Trump knew about Epstein's crimes before they became public, and Democrats plan to investigate the matter when they take control of Congress in January.",
+     "koTitle": "트럼프의 엡스타인 파일 거부권이 역효과를 낸 이유",
+     "koBody": "도널드 트럼프 대통령은 수요일 밤 마감 직전 엡스타인 파일 투명성 법안에 거부권을 행사했고, 약 14시간 뒤 의회는 CNN의 에런 블레이크가 표현한 대로 역사상 가장 큰 표 차이일 수 있는 하원 415 대 5, 상원 98 대 1로 거부권을 무효화했습니다. 트럼프는 제프리 엡스타인과 연결된 범죄로 공식 기소된 적이 없고 줄곧 잘못을 부인해 왔습니다. 그러나 블레이크가 지적하듯 트럼프는 이 파일을 계속 개인적인 싸움으로 대합니다. 그는 거부권 성명에서 엡스타인의 고발자들을 ‘소위 피해자들’이라 부르고, 법을 이행하는 데 쓰이는 돈은 ‘범죄와 싸우는 데 썼어야 한다’고 말했으며, 스스로 ‘완전히 무혐의가 밝혀졌다’고 덧붙였습니다. 파일 공개에 찬성한 공화당 의원들도 이 문제를 트럼프와 연결할 이유를 거의 느끼지 않습니다. 여론조사에 따르면 미국인의 60%는 트럼프가 엡스타인의 범죄를 공개 전에 알고 있었다고 믿으며, 민주당은 1월 의회 장악 뒤 이 문제를 조사할 계획입니다.",
+     "words": [
+      {
+       "w": "override",
+       "r": "v. /ˌoʊvərˈraɪd/",
+       "m": "무효화하다, 뒤엎다"
+      },
+      {
+       "w": "veto statement",
+       "r": "n.",
+       "m": "거부권 성명"
+      },
+      {
+       "w": "purported",
+       "r": "adj. /pərˈpɔːrtɪd/",
+       "m": "소위 ~라는"
+      },
+      {
+       "w": "exonerated",
+       "r": "adj. /ɪɡˈzɑːnəreɪtɪd/",
+       "m": "무혐의가 밝혀진"
+      },
+      {
+       "w": "comply with",
+       "r": "v.",
+       "m": "~을 이행하다, 따르다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261218_advanced_2",
+     "date": "2026-12-18",
+     "tag": "농업·경제",
+     "emoji": "🌾",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/politics/farm-bill-snap-vote",
+     "sourceTitle": "Congress passes first farm bill in 8 years with major impacts to SNAP, pesticides and more",
+     "sourceTime": "2026-12-19 00:50 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Congress Passes Its First Farm Bill in 8 Years, Delaying SNAP Cuts",
+     "body": "Congress has passed a new five-year farm bill, the first sweeping agriculture and nutrition bill since 2018. The Senate approved it 88-9 on Friday after the House passed it last week, and the measure now goes to President Donald Trump. The bill delays by two years changes to SNAP, the food stamp program: the cost-sharing rules that Republicans enacted in Trump's \"big, beautiful bill\" would have started in 2027 but will now wait until the end of 2029, a win for Democrats. Senate Majority Leader John Thune said the delay was the price of getting Democratic votes, insisting that \"just because we're delaying it doesn't mean that the policy is going away.\" The bill also gives the EPA five more years to finish pesticide safety reviews and makes E15, a 15% ethanol blend, available year-round, exposing a split between Thune and Senate Majority Whip John Barrasso.",
+     "koTitle": "의회, 8년 만에 첫 농업법 통과… SNAP 축소는 연기",
+     "koBody": "의회는 2018년 이후 첫 포괄적 농업·영양 법안인 새 5년 농업법을 통과시켰습니다. 상원은 하원이 지난주에 통과시킨 뒤 금요일 88 대 9로 승인했고, 법안은 이제 트럼프 대통령에게 갑니다. 이 법은 식량 배급 프로그램인 SNAP의 변경을 2년 미룹니다. 트럼프의 ‘크고 아름다운 법’에서 공화당이 만든 비용 분담 규칙은 2027년에 시행될 예정이었지만 이제 2029년 말까지 기다리게 됐고, 이는 민주당의 승리입니다. 존 튠 상원 원내대표는 이 지연이 민주당 표를 얻기 위한 대가라며 “연기한다고 해서 정책이 사라지는 것은 아니다”라고 말했습니다. 법안은 또 환경보호청(EPA)에 농약 안전성 검토를 마칠 5년을 더 주고, 15% 에탄올 혼합 연료 E15를 1년 내내 판매할 수 있게 해, 튠과 존 배러소 상원 원내부대표 사이의 갈등을 드러냈습니다.",
+     "words": [
+      {
+       "w": "cost-sharing",
+       "r": "n.",
+       "m": "비용 분담"
+      },
+      {
+       "w": "enact",
+       "r": "v. /ɪˈnækt/",
+       "m": "제정하다"
+      },
+      {
+       "w": "price",
+       "r": "n. /praɪs/",
+       "m": "대가"
+      },
+      {
+       "w": "blend",
+       "r": "n. /blend/",
+       "m": "혼합물"
+      },
+      {
+       "w": "split",
+       "r": "n. /splɪt/",
+       "m": "분열, 갈등"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261218_advanced_3",
+     "date": "2026-12-18",
+     "tag": "사건·사법",
+     "emoji": "⚖️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/18/us/live-news/luigi-mangione-federal-sentencing",
+     "sourceTitle": "Luigi Mangione sentenced to just over 35 years in prison",
+     "sourceTime": "2026-12-19 09:41 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Mangione Sentenced to 425 Months for 'an Assassination' in Manhattan",
+     "body": "Two years after Luigi Mangione shot UnitedHealthcare CEO Brian Thompson outside a Manhattan hotel, a federal judge sentenced the 28-year-old on Friday to 425 months, or 35 years and four months, in prison. Mangione confessed to the killing and pleaded guilty in August to two federal stalking charges. Prosecutors had asked for life in prison, calling the shooting a \"targeted assassination,\" while his lawyers sought 25 years and described a young man who had suffered crippling chronic pain after an injury. US District Judge Margaret Garnett called the murder \"an assassination for political or ideological reasons\" that could not be \"tolerated, minimized or excused,\" and imposed a sentence above the advisory guidelines of roughly 24 to 30.5 years. Mangione apologized to Thompson's family and said he rejected the narrative that he was a hero. Thompson's relatives said they were \"deeply disappointed\" and are awaiting a state murder trial set for February 9.",
+     "koTitle": "망조네, 맨해튼 ‘암살’ 사건으로 징역 425개월 선고",
+     "koBody": "루이지 망조네가 맨해튼의 한 호텔 밖에서 유나이티드헬스케어 CEO 브라이언 톰슨을 쏜 지 2년 뒤, 연방 판사는 금요일 28세의 망조네에게 징역 425개월(35년 4개월)을 선고했습니다. 망조네는 살인을 자백했고 8월 연방 스토킹 혐의 두 건에 유죄를 인정했습니다. 검찰은 표적 암살이라며 종신형을 요구했고, 변호인은 부상 뒤 극심한 만성 통증에 시달린 젊은이였다며 25년을 구했습니다. 마거릿 가닛 연방지방법원 판사는 이번 살인을 ‘정치적 또는 이념적 이유의 암살’이라며 ‘용납하거나 축소하거나 변명할 수 없다’고 말하고, 권고 형량 범위인 약 24~30.5년을 넘는 형을 선고했습니다. 망조네는 톰슨의 가족에게 사과하고 자신을 영웅으로 그리는 이야기를 거부한다고 말했습니다. 톰슨의 유족은 ‘크게 실망했다’며 2월 9일로 예정된 주 살인 재판을 기다리고 있습니다.",
+     "words": [
+      {
+       "w": "crippling",
+       "r": "adj. /ˈkrɪplɪŋ/",
+       "m": "극심한, 마비시키는"
+      },
+      {
+       "w": "chronic",
+       "r": "adj. /ˈkrɑːnɪk/",
+       "m": "만성적인"
+      },
+      {
+       "w": "guidelines",
+       "r": "n. /ˈɡaɪdlaɪnz/",
+       "m": "지침, 권고 기준"
+      },
+      {
+       "w": "impose",
+       "r": "v. /ɪmˈpoʊz/",
+       "m": "부과하다, 선고하다"
+      },
+      {
+       "w": "narrative",
+       "r": "n. /ˈnærətɪv/",
+       "m": "이야기, 서사"
       }
      ]
     }
