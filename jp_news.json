@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "note": "Fluentia JP 📰 뉴스 탭 — 실제 NHK 뉴스 3건을 N5~N1 레벨별로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-21~2026-12-27 날짜별 에디션.",
+ "note": "Fluentia JP 📰 뉴스 탭 — 실제 NHK 뉴스 3건을 N5~N1 레벨별로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-20~2026-12-27 날짜별 에디션.",
  "dates": [
   "2026-12-27",
   "2026-12-26",
@@ -8,7 +8,8 @@
   "2026-12-24",
   "2026-12-23",
   "2026-12-22",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-20"
  ],
  "byDate": {
   "2026-12-27": {
@@ -4864,6 +4865,708 @@
        "w": "施策",
        "r": "しさく",
        "m": "시책"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ]
+  },
+  "2026-12-20": {
+   "N5": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261220_n5_1",
+     "date": "2026-12-20",
+     "tag": "생활",
+     "emoji": "📮",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94527",
+     "sourceTitle": "来年の年賀状受け付け 全国一斉に始まる 元日に届ける目安は12月27日までの投かん",
+     "sourceTime": "2026-12-20 13:55",
+     "level": "N5",
+     "title": "来年の年賀状の受け付けが はじまった",
+     "titleHtml": "<ruby>来年<rt>らいねん</rt></ruby>の<ruby>年賀状<rt>ねんがじょう</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けが はじまった",
+     "body": "来年の年賀状の受け付けが 20日から ぜんこくで はじまりました。東京の郵便局では、朝9時から、人が年賀状をポストに入れていました。元日に届くためには、12月27日までに出します。",
+     "bodyHtml": "<ruby>来年<rt>らいねん</rt></ruby>の<ruby>年賀状<rt>ねんがじょう</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けが <ruby>20日<rt>はつか</rt></ruby>から ぜんこくで はじまりました。<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>では、<ruby>朝<rt>あさ</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から、<ruby>人<rt>ひと</rt></ruby>が<ruby>年賀状<rt>ねんがじょう</rt></ruby>をポストに<ruby>入<rt>い</rt></ruby>れていました。<ruby>元日<rt>がんじつ</rt></ruby>に<ruby>届<rt>とど</rt></ruby>くためには、<ruby>12月<rt>じゅうにがつ</rt></ruby>27<ruby>日<rt>にち</rt></ruby>までに<ruby>出<rt>だ</rt></ruby>します。",
+     "koTitle": "내년 연하장 접수가 시작됐다",
+     "koBody": "내년 연하장 접수가 20일부터 전국에서 시작됐습니다. 도쿄의 우체국에서는 아침 9시부터 사람들이 연하장을 우체통에 넣고 있었습니다. 설날(1월 1일)에 도착하게 하려면 12월 27일까지 보내야 합니다.",
+     "words": [
+      {
+       "w": "年賀状",
+       "r": "ねんがじょう",
+       "m": "연하장"
+      },
+      {
+       "w": "郵便局",
+       "r": "ゆうびんきょく",
+       "m": "우체국"
+      },
+      {
+       "w": "元日",
+       "r": "がんじつ",
+       "m": "설날(1월 1일)"
+      },
+      {
+       "w": "届く",
+       "r": "とどく",
+       "m": "도착하다"
+      },
+      {
+       "w": "出す",
+       "r": "だす",
+       "m": "내다, 보내다"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261220_n5_2",
+     "date": "2026-12-20",
+     "tag": "국제",
+     "emoji": "♻️",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94618",
+     "sourceTitle": "日中韓環境相会合 プラスチックによる環境汚染対策推進を確認",
+     "sourceTime": "2026-12-20 18:13",
+     "level": "N5",
+     "title": "日本と中国と韓国が プラスチックの話をした",
+     "titleHtml": "<ruby>日本<rt>にほん</rt></ruby>と<ruby>中国<rt>ちゅうごく</rt></ruby>と<ruby>韓国<rt>かんこく</rt></ruby>が プラスチックの<ruby>話<rt>はなし</rt></ruby>をした",
+     "body": "日本と中国と韓国の大臣が、横浜で会議をしました。プラスチックで海や町がよごれないように、3つの国で一緒に頑張ることを決めました。2027年の 3月に、ケニアで新しいルールを作る会議があります。",
+     "bodyHtml": "<ruby>日本<rt>にほん</rt></ruby>と<ruby>中国<rt>ちゅうごく</rt></ruby>と<ruby>韓国<rt>かんこく</rt></ruby>の<ruby>大臣<rt>だいじん</rt></ruby>が、<ruby>横浜<rt>よこはま</rt></ruby>で<ruby>会議<rt>かいぎ</rt></ruby>をしました。プラスチックで<ruby>海<rt>うみ</rt></ruby>や<ruby>町<rt>まち</rt></ruby>がよごれないように、3つの<ruby>国<rt>くに</rt></ruby>で<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>頑張<rt>がんば</rt></ruby>ることを<ruby>決<rt>き</rt></ruby>めました。<ruby>2027年<rt>にせんななねん</rt></ruby>の 3<ruby>月<rt>がつ</rt></ruby>に、ケニアで<ruby>新<rt>あたら</rt></ruby>しいルールを<ruby>作<rt>つく</rt></ruby>る<ruby>会議<rt>かいぎ</rt></ruby>があります。",
+     "koTitle": "일본·중국·한국이 플라스틱 문제를 이야기했다",
+     "koBody": "일본과 중국, 한국의 장관이 요코하마에서 회의를 했습니다. 플라스틱으로 바다나 거리가 더러워지지 않도록 세 나라가 함께 힘쓰기로 정했습니다. 2027년 3월에는 케냐에서 새로운 규칙을 만드는 회의가 있습니다.",
+     "words": [
+      {
+       "w": "大臣",
+       "r": "だいじん",
+       "m": "장관"
+      },
+      {
+       "w": "会議",
+       "r": "かいぎ",
+       "m": "회의"
+      },
+      {
+       "w": "海",
+       "r": "うみ",
+       "m": "바다"
+      },
+      {
+       "w": "国",
+       "r": "くに",
+       "m": "나라"
+      },
+      {
+       "w": "決める",
+       "r": "きめる",
+       "m": "정하다"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261220_n5_3",
+     "date": "2026-12-20",
+     "tag": "스포츠",
+     "emoji": "🏅",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94495",
+     "sourceTitle": "全国高校駅伝2026 男子 埼玉栄が優勝 39年ぶり2回目 佐久長聖に競り勝つ【全結果】",
+     "sourceTime": "2026-12-20 11:50",
+     "level": "N5",
+     "title": "京都の駅伝で 埼玉栄が 1ばんになった",
+     "titleHtml": "<ruby>京都<rt>きょうと</rt></ruby>の<ruby>駅伝<rt>えきでん</rt></ruby>で <ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>が 1ばんになった",
+     "body": "京都で、高校生の駅伝の大会がありました。埼玉の埼玉栄が 1ばんになりました。39年ぶり 2回目です。さいごの走者が、長野の佐久長聖の走者と さいごまで はしりました。",
+     "bodyHtml": "<ruby>京都<rt>きょうと</rt></ruby>で、<ruby>高校生<rt>こうこうせい</rt></ruby>の<ruby>駅伝<rt>えきでん</rt></ruby>の<ruby>大会<rt>たいかい</rt></ruby>がありました。<ruby>埼玉<rt>さいたま</rt></ruby>の<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>が 1ばんになりました。39<ruby>年<rt>ねん</rt></ruby>ぶり 2<ruby>回目<rt>かいめ</rt></ruby>です。さいごの<ruby>走者<rt>そうしゃ</rt></ruby>が、<ruby>長野<rt>ながの</rt></ruby>の<ruby>佐久長聖<rt>さくちょうせい</rt></ruby>の<ruby>走者<rt>そうしゃ</rt></ruby>と さいごまで はしりました。",
+     "koTitle": "교토 역전 대회에서 사이타마사카에가 1위",
+     "koBody": "교토에서 고등학생 역전 대회가 열렸습니다. 사이타마의 사이타마사카에가 1위를 했습니다. 39년 만에 두 번째입니다. 마지막 주자가 나가노의 사쿠초세이 주자와 마지막까지 달렸습니다.",
+     "words": [
+      {
+       "w": "駅伝",
+       "r": "えきでん",
+       "m": "역전(계주)"
+      },
+      {
+       "w": "大会",
+       "r": "たいかい",
+       "m": "대회"
+      },
+      {
+       "w": "走者",
+       "r": "そうしゃ",
+       "m": "주자"
+      },
+      {
+       "w": "高校生",
+       "r": "こうこうせい",
+       "m": "고등학생"
+      },
+      {
+       "w": "回",
+       "r": "かい",
+       "m": "회"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N4": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261220_n4_1",
+     "date": "2026-12-20",
+     "tag": "생활",
+     "emoji": "📮",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94527",
+     "sourceTitle": "来年の年賀状受け付け 全国一斉に始まる 元日に届ける目安は12月27日までの投かん",
+     "sourceTime": "2026-12-20 13:55",
+     "level": "N4",
+     "title": "来年の年賀状受け付けが全国で始まる 元日に届くには27日まで",
+     "titleHtml": "<ruby>来年<rt>らいねん</rt></ruby>の<ruby>年賀状<rt>ねんがじょう</rt></ruby><ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けが<ruby>全国<rt>ぜんこく</rt></ruby>で<ruby>始<rt>はじ</rt></ruby>まる <ruby>元日<rt>がんじつ</rt></ruby>に<ruby>届<rt>とど</rt></ruby>くには27<ruby>日<rt>にち</rt></ruby>まで",
+     "body": "来年の年賀状の受け付けが 20日から全国いっせいに始まりました。日本郵便によりますと、来年用の年賀はがきの最初の発行枚数は 5億5593万枚で、前の年より 25%ほど少なくなりました。年賀状を出す人が減っているため、受け付け開始は例年より 5日遅く、元日に届けるための目安も例年より 2日遅い 12月27日までとなっています。",
+     "bodyHtml": "<ruby>来年<rt>らいねん</rt></ruby>の<ruby>年賀状<rt>ねんがじょう</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けが <ruby>20日<rt>はつか</rt></ruby>から<ruby>全国<rt>ぜんこく</rt></ruby>いっせいに<ruby>始<rt>はじ</rt></ruby>まりました。<ruby>日本郵便<rt>にっぽんゆうびん</rt></ruby>によりますと、<ruby>来年用<rt>らいねんよう</rt></ruby>の<ruby>年賀はがき<rt>ねんがはがき</rt></ruby>の<ruby>最初<rt>さいしょ</rt></ruby>の<ruby>発行<rt>はっこう</rt></ruby><ruby>枚数<rt>まいすう</rt></ruby>は <ruby>5億5593万枚<rt>ごおくごせんごひゃくきゅうじゅうさんまんまい</rt></ruby>で、<ruby>前<rt>まえ</rt></ruby>の<ruby>年<rt>とし</rt></ruby>より 25%ほど<ruby>少<rt>すく</rt></ruby>なくなりました。<ruby>年賀状<rt>ねんがじょう</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>が<ruby>減<rt>へ</rt></ruby>っているため、<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>け<ruby>開始<rt>かいし</rt></ruby>は<ruby>例年<rt>れいねん</rt></ruby>より 5<ruby>日<rt>にち</rt></ruby><ruby>遅<rt>おそ</rt></ruby>く、<ruby>元日<rt>がんじつ</rt></ruby>に<ruby>届<rt>とど</rt></ruby>けるための<ruby>目安<rt>めやす</rt></ruby>も<ruby>例年<rt>れいねん</rt></ruby>より 2<ruby>日<rt>にち</rt></ruby><ruby>遅<rt>おそ</rt></ruby>い <ruby>12月<rt>じゅうにがつ</rt></ruby>27<ruby>日<rt>にち</rt></ruby>までとなっています。",
+     "koTitle": "내년 연하장 접수 전국에서 시작…설날 도착하려면 27일까지",
+     "koBody": "내년 연하장 접수가 20일부터 전국에서 한꺼번에 시작됐습니다. 일본우편에 따르면 내년용 연하 엽서의 첫 발행 매수는 5억 5593만 장으로 전년보다 25%가량 줄었습니다. 연하장을 보내는 사람이 줄어 접수 시작은 예년보다 5일 늦어졌고, 설날에 도착시키기 위한 기준도 예년보다 2일 늦은 12월 27일까지입니다.",
+     "words": [
+      {
+       "w": "年賀はがき",
+       "r": "ねんがはがき",
+       "m": "연하 엽서"
+      },
+      {
+       "w": "発行",
+       "r": "はっこう",
+       "m": "발행"
+      },
+      {
+       "w": "枚数",
+       "r": "まいすう",
+       "m": "매수"
+      },
+      {
+       "w": "目安",
+       "r": "めやす",
+       "m": "기준"
+      },
+      {
+       "w": "例年",
+       "r": "れいねん",
+       "m": "평년, 예년"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261220_n4_2",
+     "date": "2026-12-20",
+     "tag": "국제",
+     "emoji": "♻️",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94618",
+     "sourceTitle": "日中韓環境相会合 プラスチックによる環境汚染対策推進を確認",
+     "sourceTime": "2026-12-20 18:13",
+     "level": "N4",
+     "title": "日本・中国・韓国の環境大臣が横浜で会議 プラスチック対策で協力",
+     "titleHtml": "<ruby>日本<rt>にほん</rt></ruby>・<ruby>中国<rt>ちゅうごく</rt></ruby>・<ruby>韓国<rt>かんこく</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby><ruby>大臣<rt>だいじん</rt></ruby>が<ruby>横浜<rt>よこはま</rt></ruby>で<ruby>会議<rt>かいぎ</rt></ruby> プラスチック<ruby>対策<rt>たいさく</rt></ruby>で<ruby>協力<rt>きょうりょく</rt></ruby>",
+     "body": "日本と中国、韓国の環境大臣の会議が 20日、横浜市で開かれました。3つの国は、プラスチックによる環境汚染を防ぐための初めての国際条約を作るために、協力を進めていくという共同声明を決めました。笹川環境大臣は「技術や知見を集め、世界のプラスチック汚染対策に貢献したい」と話しました。",
+     "bodyHtml": "<ruby>日本<rt>にほん</rt></ruby>と<ruby>中国<rt>ちゅうごく</rt></ruby>、<ruby>韓国<rt>かんこく</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby><ruby>大臣<rt>だいじん</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>が <ruby>20日<rt>はつか</rt></ruby>、<ruby>横浜市<rt>よこはまし</rt></ruby>で<ruby>開<rt>ひら</rt></ruby>かれました。3つの<ruby>国<rt>くに</rt></ruby>は、プラスチックによる<ruby>環境<rt>かんきょう</rt></ruby><ruby>汚染<rt>おせん</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐための<ruby>初<rt>はじ</rt></ruby>めての<ruby>国際<rt>こくさい</rt></ruby><ruby>条約<rt>じょうやく</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るために、<ruby>協力<rt>きょうりょく</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めていくという<ruby>共同声明<rt>きょうどうせいめい</rt></ruby>を<ruby>決<rt>き</rt></ruby>めました。<ruby>笹川<rt>ささかわ</rt></ruby><ruby>環境大臣<rt>かんきょうだいじん</rt></ruby>は「<ruby>技術<rt>ぎじゅつ</rt></ruby>や<ruby>知見<rt>ちけん</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>め、<ruby>世界<rt>せかい</rt></ruby>のプラスチック<ruby>汚染<rt>おせん</rt></ruby><ruby>対策<rt>たいさく</rt></ruby>に<ruby>貢献<rt>こうけん</rt></ruby>したい」と<ruby>話<rt>はな</rt></ruby>しました。",
+     "koTitle": "일·중·한 환경장관, 요코하마에서 회의…플라스틱 대책에 협력",
+     "koBody": "일본과 중국, 한국의 환경장관 회의가 20일 요코하마시에서 열렸습니다. 세 나라는 플라스틱으로 인한 환경 오염을 막기 위한 첫 국제조약을 만들기 위해 협력을 추진하겠다는 공동성명을 정했습니다. 사사카와 환경장관은 “기술과 지견을 모아 세계의 플라스틱 오염 대책에 공헌하고 싶다”고 말했습니다.",
+     "words": [
+      {
+       "w": "汚染",
+       "r": "おせん",
+       "m": "오염"
+      },
+      {
+       "w": "条約",
+       "r": "じょうやく",
+       "m": "조약"
+      },
+      {
+       "w": "共同声明",
+       "r": "きょうどうせいめい",
+       "m": "공동성명"
+      },
+      {
+       "w": "知見",
+       "r": "ちけん",
+       "m": "지견, 지식"
+      },
+      {
+       "w": "貢献",
+       "r": "こうけん",
+       "m": "공헌"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261220_n4_3",
+     "date": "2026-12-20",
+     "tag": "스포츠",
+     "emoji": "🏅",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94495",
+     "sourceTitle": "全国高校駅伝2026 男子 埼玉栄が優勝 39年ぶり2回目 佐久長聖に競り勝つ【全結果】",
+     "sourceTime": "2026-12-20 11:50",
+     "level": "N4",
+     "title": "全国高校駅伝男子 埼玉栄が39年ぶり2回目の優勝",
+     "titleHtml": "<ruby>全国高校駅伝<rt>ぜんこくこうこうえきでん</rt></ruby><ruby>男子<rt>だんし</rt></ruby> <ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>が39<ruby>年<rt>ねん</rt></ruby>ぶり2<ruby>回目<rt>かいめ</rt></ruby>の<ruby>優勝<rt>ゆうしょう</rt></ruby>",
+     "body": "京都で行われた全国高校駅伝の男子は、埼玉の埼玉栄が最後まで続いた激しい競り合いを制し、39年ぶり2回目の優勝を果たしました。最終の7区では、埼玉栄の2年生福山選手と、長野の佐久長聖赤坂選手が競り合いました。福山選手が最後に抜き返して、2時間1分27秒でゴールしました。2位は佐久長聖で、3秒差でした。",
+     "bodyHtml": "<ruby>京都<rt>きょうと</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>われた<ruby>全国<rt>ぜんこく</rt></ruby><ruby>高校<rt>こうこう</rt></ruby><ruby>駅伝<rt>えきでん</rt></ruby>の<ruby>男子<rt>だんし</rt></ruby>は、<ruby>埼玉<rt>さいたま</rt></ruby>の<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>が<ruby>最後<rt>さいご</rt></ruby>まで<ruby>続<rt>つづ</rt></ruby>いた<ruby>激<rt>はげ</rt></ruby>しい<ruby>競<rt>きそ</rt></ruby>り<ruby>合<rt>あ</rt></ruby>いを<ruby>制<rt>せい</rt></ruby>し、39<ruby>年<rt>ねん</rt></ruby>ぶり2<ruby>回目<rt>かいめ</rt></ruby>の<ruby>優勝<rt>ゆうしょう</rt></ruby>を<ruby>果<rt>は</rt></ruby>たしました。<ruby>最終<rt>さいしゅう</rt></ruby>の7<ruby>区<rt>く</rt></ruby>では、<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>の2<ruby>年生<rt>ねんせい</rt></ruby><ruby>福山<rt>ふくやま</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>と、<ruby>長野<rt>ながの</rt></ruby>の<ruby>佐久長聖<rt>さくちょうせい</rt></ruby><ruby>赤坂<rt>あかさか</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>が<ruby>競<rt>きそ</rt></ruby>り<ruby>合<rt>あ</rt></ruby>いました。<ruby>福山<rt>ふくやま</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>が<ruby>最後<rt>さいご</rt></ruby>に<ruby>抜<rt>ぬ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>して、2<ruby>時間<rt>じかん</rt></ruby>1<ruby>分<rt>ふん</rt></ruby>27<ruby>秒<rt>びょう</rt></ruby>でゴールしました。2<ruby>位<rt>い</rt></ruby>は<ruby>佐久長聖<rt>さくちょうせい</rt></ruby>で、3<ruby>秒<rt>びょう</rt></ruby><ruby>差<rt>さ</rt></ruby>でした。",
+     "koTitle": "전국 고교 역전 남자부, 사이타마사카에가 39년 만에 두 번째 우승",
+     "koBody": "교토에서 열린 전국 고교 역전 남자부에서 사이타마의 사이타마사카에가 마지막까지 이어진 치열한 접전을 제압하고 39년 만에 두 번째 우승을 이뤘습니다. 마지막 7구간에서는 사이타마사카에 2학년 후쿠야마 선수와 나가노의 사쿠초세이 아카사카 선수가 경합했습니다. 후쿠야마 선수가 마지막에 역전해 2시간 1분 27초로 골인했습니다. 2위는 사쿠초세이로 3초 차였습니다.",
+     "words": [
+      {
+       "w": "優勝",
+       "r": "ゆうしょう",
+       "m": "우승"
+      },
+      {
+       "w": "選手",
+       "r": "せんしゅ",
+       "m": "선수"
+      },
+      {
+       "w": "競り合い",
+       "r": "きりあい",
+       "m": "접전, 치열한 경합"
+      },
+      {
+       "w": "最終",
+       "r": "さいしゅう",
+       "m": "최종"
+      },
+      {
+       "w": "果たす",
+       "r": "はたす",
+       "m": "이루다"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N3": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261220_n3_1",
+     "date": "2026-12-20",
+     "tag": "생활",
+     "emoji": "📮",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94527",
+     "sourceTitle": "来年の年賀状受け付け 全国一斉に始まる 元日に届ける目安は12月27日までの投かん",
+     "sourceTime": "2026-12-20 13:55",
+     "level": "N3",
+     "title": "来年の年賀状受け付け全国で始まる はがき発行は前年比25%減",
+     "titleHtml": "<ruby>来年<rt>らいねん</rt></ruby>の<ruby>年賀状<rt>ねんがじょう</rt></ruby><ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>け<ruby>全国<rt>ぜんこく</rt></ruby>で<ruby>始<rt>はじ</rt></ruby>まる はがき<ruby>発行<rt>はっこう</rt></ruby>は<ruby>前年比<rt>ぜんねんひ</rt></ruby>25%<ruby>減<rt>げん</rt></ruby>",
+     "body": "来年の年賀状の受け付けが 20日から全国いっせいに始まりました。東京千代田区の東京中央郵便局では午前9時から受け付けが始まり、特設のポストに年賀状を投かんする人の姿が見られました。日本郵便によりますと、来年用の年賀はがきの当初の発行枚数は 5億5593万枚で、前の年より 25%ほど少なくなりました。SNSの普及などを背景に減少傾向が続き、来年用は 2004年の 44億5000万枚の 8分の 1ほどになっています。",
+     "bodyHtml": "<ruby>来年<rt>らいねん</rt></ruby>の<ruby>年賀状<rt>ねんがじょう</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けが <ruby>20日<rt>はつか</rt></ruby>から<ruby>全国<rt>ぜんこく</rt></ruby>いっせいに<ruby>始<rt>はじ</rt></ruby>まりました。<ruby>東京<rt>とうきょう</rt></ruby><ruby>千代田区<rt>ちよだく</rt></ruby>の<ruby>東京中央郵便局<rt>とうきょうちゅうおうゆうびんきょく</rt></ruby>では<ruby>午前<rt>ごぜん</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けが<ruby>始<rt>はじ</rt></ruby>まり、<ruby>特設<rt>とくせつ</rt></ruby>のポストに<ruby>年賀状<rt>ねんがじょう</rt></ruby>を<ruby>投<rt>とう</rt></ruby>かんする<ruby>人<rt>ひと</rt></ruby>の<ruby>姿<rt>すがた</rt></ruby>が<ruby>見<rt>み</rt></ruby>られました。<ruby>日本郵便<rt>にっぽんゆうびん</rt></ruby>によりますと、<ruby>来年用<rt>らいねんよう</rt></ruby>の<ruby>年賀はがき<rt>ねんがはがき</rt></ruby>の<ruby>当初<rt>とうしょ</rt></ruby>の<ruby>発行<rt>はっこう</rt></ruby><ruby>枚数<rt>まいすう</rt></ruby>は <ruby>5億5593万枚<rt>ごおくごせんごひゃくきゅうじゅうさんまんまい</rt></ruby>で、<ruby>前<rt>まえ</rt></ruby>の<ruby>年<rt>とし</rt></ruby>より 25%ほど<ruby>少<rt>すく</rt></ruby>なくなりました。SNSの<ruby>普及<rt>ふきゅう</rt></ruby>などを<ruby>背景<rt>はいけい</rt></ruby>に<ruby>減少傾向<rt>げんしょうけいこう</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>き、<ruby>来年用<rt>らいねんよう</rt></ruby>は 2004<ruby>年<rt>ねん</rt></ruby>の 44<ruby>億5000万枚<rt>おくごせんまんまい</rt></ruby>の 8<ruby>分<rt>ぶん</rt></ruby>の 1ほどになっています。",
+     "koTitle": "내년 연하장 접수 전국에서 시작…엽서 발행은 전년 대비 25% 감소",
+     "koBody": "내년 연하장 접수가 20일부터 전국에서 한꺼번에 시작됐습니다. 도쿄 지요다구의 도쿄중앙우체국에서는 오전 9시부터 접수가 시작돼 특설 우체통에 연하장을 넣는 사람들의 모습이 보였습니다. 일본우편에 따르면 내년용 연하 엽서의 당초 발행 매수는 5억 5593만 장으로 전년보다 25%가량 줄었습니다. SNS 보급 등을 배경으로 감소 추세가 이어져 내년용은 2004년 44억 5000만 장의 8분의 1가량이 됐습니다.",
+     "words": [
+      {
+       "w": "投かん",
+       "r": "とうかん",
+       "m": "투함(우체통에 넣음)"
+      },
+      {
+       "w": "当初",
+       "r": "とうしょ",
+       "m": "당초"
+      },
+      {
+       "w": "普及",
+       "r": "ふきゅう",
+       "m": "보급"
+      },
+      {
+       "w": "減少傾向",
+       "r": "げんしょうけいこう",
+       "m": "감소 추세"
+      },
+      {
+       "w": "特設",
+       "r": "とくせつ",
+       "m": "특설"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261220_n3_2",
+     "date": "2026-12-20",
+     "tag": "국제",
+     "emoji": "♻️",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94618",
+     "sourceTitle": "日中韓環境相会合 プラスチックによる環境汚染対策推進を確認",
+     "sourceTime": "2026-12-20 18:13",
+     "level": "N3",
+     "title": "日中韓環境相会合 プラスチック汚染対策で共同声明",
+     "titleHtml": "<ruby>日中韓<rt>にっちゅうかん</rt></ruby><ruby>環境相会合<rt>かんきょうしょうかいごう</rt></ruby> プラスチック<ruby>汚染<rt>おせん</rt></ruby><ruby>対策<rt>たいさく</rt></ruby>で<ruby>共同声明<rt>きょうどうせいめい</rt></ruby>",
+     "body": "日本と中国、韓国の環境大臣会合が 20日、横浜市で開かれ、プラスチックによる環境汚染の防止に向けた初めての国際条約のとりまとめに向けて、3か国で協力を進めていくとする共同声明を採択しました。会合には笹川環境大臣や韓国のキム・ソンファン気候エネルギー環境部長官、中国の生態環境部国際協力局長が出席しました。共同声明には、2027年 3月にケニアで開かれる条約のとりまとめを目指す会議に向けて緊密な協力関係を推進していくことなどが盛り込まれました。",
+     "bodyHtml": "<ruby>日本<rt>にほん</rt></ruby>と<ruby>中国<rt>ちゅうごく</rt></ruby>、<ruby>韓国<rt>かんこく</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby><ruby>大臣<rt>だいじん</rt></ruby><ruby>会合<rt>かいごう</rt></ruby>が <ruby>20日<rt>はつか</rt></ruby>、<ruby>横浜市<rt>よこはまし</rt></ruby>で<ruby>開<rt>ひら</rt></ruby>かれ、プラスチックによる<ruby>環境<rt>かんきょう</rt></ruby><ruby>汚染<rt>おせん</rt></ruby>の<ruby>防止<rt>ぼうし</rt></ruby>に<ruby>向<rt>む</rt></ruby>けた<ruby>初<rt>はじ</rt></ruby>めての<ruby>国際<rt>こくさい</rt></ruby><ruby>条約<rt>じょうやく</rt></ruby>のとりまとめに<ruby>向<rt>む</rt></ruby>けて、3か<ruby>国<rt>こく</rt></ruby>で<ruby>協力<rt>きょうりょく</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めていくとする<ruby>共同声明<rt>きょうどうせいめい</rt></ruby>を<ruby>採択<rt>さいたく</rt></ruby>しました。<ruby>会合<rt>かいごう</rt></ruby>には<ruby>笹川<rt>ささかわ</rt></ruby><ruby>環境大臣<rt>かんきょうだいじん</rt></ruby>や<ruby>韓国<rt>かんこく</rt></ruby>のキム・ソンファン<ruby>気候<rt>きこう</rt></ruby>エネルギー<ruby>環境部長官<rt>かんきょうぶちょうかん</rt></ruby>、<ruby>中国<rt>ちゅうごく</rt></ruby>の<ruby>生態環境部<rt>せいたいかんきょうぶ</rt></ruby><ruby>国際協力局長<rt>こくさいきょうりょくきょくちょう</rt></ruby>が<ruby>出席<rt>しゅっせき</rt></ruby>しました。<ruby>共同声明<rt>きょうどうせいめい</rt></ruby>には、<ruby>2027年<rt>にせんななねん</rt></ruby> 3<ruby>月<rt>がつ</rt></ruby>にケニアで<ruby>開<rt>ひら</rt></ruby>かれる<ruby>条約<rt>じょうやく</rt></ruby>のとりまとめを<ruby>目指<rt>めざ</rt></ruby>す<ruby>会議<rt>かいぎ</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて<ruby>緊密<rt>きんみつ</rt></ruby>な<ruby>協力<rt>きょうりょく</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>を<ruby>推進<rt>すいしん</rt></ruby>していくことなどが<ruby>盛<rt>も</rt></ruby>り<ruby>込<rt>こ</rt></ruby>まれました。",
+     "koTitle": "일중한 환경장관회의, 플라스틱 오염 대책 공동성명 채택",
+     "koBody": "일본과 중국, 한국의 환경장관 회의가 20일 요코하마시에서 열려, 플라스틱으로 인한 환경 오염 방지를 위한 첫 국제조약 마련을 향해 세 나라가 협력을 추진하겠다는 공동성명을 채택했습니다. 회의에는 사사카와 환경장관과 한국의 김성환 기후에너지환경부장관, 중국 생태환경부 국제협력국장이 참석했습니다. 공동성명에는 2027년 3월 케냐에서 열리는 조약 마련을 목표로 하는 회의를 향해 긴밀한 협력 관계를 추진한다는 것 등이 담겼습니다.",
+     "words": [
+      {
+       "w": "採択",
+       "r": "さいたく",
+       "m": "채택"
+      },
+      {
+       "w": "条約",
+       "r": "じょうやく",
+       "m": "조약"
+      },
+      {
+       "w": "長官",
+       "r": "ちょうかん",
+       "m": "장관"
+      },
+      {
+       "w": "緊密",
+       "r": "きんみつ",
+       "m": "긴밀"
+      },
+      {
+       "w": "推進",
+       "r": "すいしん",
+       "m": "추진"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261220_n3_3",
+     "date": "2026-12-20",
+     "tag": "스포츠",
+     "emoji": "🏅",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94495",
+     "sourceTitle": "全国高校駅伝2026 男子 埼玉栄が優勝 39年ぶり2回目 佐久長聖に競り勝つ【全結果】",
+     "sourceTime": "2026-12-20 11:50",
+     "level": "N3",
+     "title": "全国高校駅伝男子 埼玉栄が39年ぶり2回目優勝 佐久長聖と3秒差",
+     "titleHtml": "<ruby>全国高校駅伝<rt>ぜんこくこうこうえきでん</rt></ruby><ruby>男子<rt>だんし</rt></ruby> <ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>が39<ruby>年<rt>ねん</rt></ruby>ぶり2<ruby>回目<rt>かいめ</rt></ruby><ruby>優勝<rt>ゆうしょう</rt></ruby> <ruby>佐久長聖<rt>さくちょうせい</rt></ruby>と<ruby>3秒差<rt>さんびょうさ</rt></ruby>",
+     "body": "京都で行われた全国高校駅伝の男子は、埼玉の埼玉栄が、最終盤のトラックまでもつれる激しい競り合いを制し、39年ぶり2回目の優勝を果たしました。京都市のスタジアムをスタートとフィニッシュに、マラソンと同じ距離を7人でつなぐレースには、47校と11の地区代表、合わせて58校が出場しました。最終の7区では、埼玉栄の2年生福山選手と、佐久長聖の赤坂選手が競り合い、残り200メートルを切ったところで福山選手が抜き返して、2時間1分27秒で優勝しました。佐久長聖は3秒差の2位、3位は洛南でした。",
+     "bodyHtml": "<ruby>京都<rt>きょうと</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>われた<ruby>全国<rt>ぜんこく</rt></ruby><ruby>高校<rt>こうこう</rt></ruby><ruby>駅伝<rt>えきでん</rt></ruby>の<ruby>男子<rt>だんし</rt></ruby>は、<ruby>埼玉<rt>さいたま</rt></ruby>の<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>が、<ruby>最終盤<rt>さいしゅうばん</rt></ruby>のトラックまでもつれる<ruby>激<rt>はげ</rt></ruby>しい<ruby>競<rt>きそ</rt></ruby>り<ruby>合<rt>あ</rt></ruby>いを<ruby>制<rt>せい</rt></ruby>し、39<ruby>年<rt>ねん</rt></ruby>ぶり2<ruby>回目<rt>かいめ</rt></ruby>の<ruby>優勝<rt>ゆうしょう</rt></ruby>を<ruby>果<rt>は</rt></ruby>たしました。<ruby>京都市<rt>きょうとし</rt></ruby>のスタジアムをスタートとフィニッシュに、マラソンと<ruby>同<rt>おな</rt></ruby>じ<ruby>距離<rt>きょり</rt></ruby>を7<ruby>人<rt>にん</rt></ruby>でつなぐレースには、47<ruby>校<rt>こう</rt></ruby>と11の<ruby>地区<rt>ちく</rt></ruby><ruby>代表<rt>だいひょう</rt></ruby>、<ruby>合<rt>あ</rt></ruby>わせて58<ruby>校<rt>こう</rt></ruby>が<ruby>出場<rt>しゅつじょう</rt></ruby>しました。<ruby>最終<rt>さいしゅう</rt></ruby>の7<ruby>区<rt>く</rt></ruby>では、<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>の2<ruby>年生<rt>ねんせい</rt></ruby><ruby>福山<rt>ふくやま</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>と、<ruby>佐久長聖<rt>さくちょうせい</rt></ruby>の<ruby>赤坂<rt>あかさか</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>が<ruby>競<rt>きそ</rt></ruby>り<ruby>合<rt>あ</rt></ruby>い、<ruby>残<rt>のこ</rt></ruby>り200メートルを<ruby>切<rt>き</rt></ruby>ったところで<ruby>福山<rt>ふくやま</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>が<ruby>抜<rt>ぬ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>して、2<ruby>時間<rt>じかん</rt></ruby>1<ruby>分<rt>ふん</rt></ruby>27<ruby>秒<rt>びょう</rt></ruby>で<ruby>優勝<rt>ゆうしょう</rt></ruby>しました。<ruby>佐久長聖<rt>さくちょうせい</rt></ruby>は3<ruby>秒<rt>びょう</rt></ruby><ruby>差<rt>さ</rt></ruby>の2<ruby>位<rt>い</rt></ruby>、3<ruby>位<rt>い</rt></ruby>は<ruby>洛南<rt>らくなん</rt></ruby>でした。",
+     "koTitle": "전국 고교 역전 남자부, 사이타마사카에 39년 만에 두 번째 우승…사쿠초세이와 3초 차",
+     "koBody": "교토에서 열린 전국 고교 역전 남자부에서 사이타마의 사이타마사카에가 마지막 트랙까지 이어진 치열한 접전을 제압하고 39년 만에 두 번째 우승을 이뤘습니다. 교토시의 스타디움을 출발과 결승으로 마라톤과 같은 거리를 7명이 잇는 레이스에는 47개 학교와 11개 지구 대표, 모두 58개 학교가 출전했습니다. 마지막 7구간에서는 사이타마사카에 2학년 후쿠야마 선수와 사쿠초세이 아카사카 선수가 경합해 남은 200m를 앞두고 후쿠야마 선수가 역전해 2시간 1분 27초로 우승했습니다. 사쿠초세이는 3초 차 2위, 3위는 라쿠난이었습니다.",
+     "words": [
+      {
+       "w": "出場",
+       "r": "しゅつじょう",
+       "m": "출전"
+      },
+      {
+       "w": "距離",
+       "r": "きょり",
+       "m": "거리"
+      },
+      {
+       "w": "地区",
+       "r": "ちく",
+       "m": "지구"
+      },
+      {
+       "w": "競り合い",
+       "r": "きりあい",
+       "m": "접전"
+      },
+      {
+       "w": "制する",
+       "r": "せいする",
+       "m": "제압하다"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N2": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261220_n2_1",
+     "date": "2026-12-20",
+     "tag": "생활",
+     "emoji": "📮",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94527",
+     "sourceTitle": "来年の年賀状受け付け 全国一斉に始まる 元日に届ける目安は12月27日までの投かん",
+     "sourceTime": "2026-12-20 13:55",
+     "level": "N2",
+     "title": "年賀状受け付け開始 はがき発行は5億5593万枚で前年比25%減",
+     "titleHtml": "<ruby>年賀状<rt>ねんがじょう</rt></ruby><ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>け<ruby>開始<rt>かいし</rt></ruby> はがき<ruby>発行<rt>はっこう</rt></ruby>は<ruby>5億5593万枚<rt>ごおくごせんごひゃくきゅうじゅうさんまんまい</rt></ruby>で<ruby>前年比<rt>ぜんねんひ</rt></ruby>25%<ruby>減<rt>げん</rt></ruby>",
+     "body": "来年の年賀状の受け付けが 20日から全国いっせいに始まりました。東京千代田区の東京中央郵便局では午前9時から受け付けが始まり、特設の郵便ポストに年賀状を投かんする人の姿が見られました。日本郵便によりますと、来年用の年賀はがきの当初の発行枚数は 5億5593万枚と、前の年より 25%ほど少なくなりました。SNSの普及などを背景に、比較できる 2004年以降減少傾向が続いていて、来年用は 2004年の 44億5000万枚の 8分の 1ほどです。近年は年賀状を遅く出す傾向が強まっていることから、受け付け開始は例年より 5日遅くなり、元日に届けるための差し出し日の目安も例年より 2日遅い 12月27日までとなっています。",
+     "bodyHtml": "<ruby>来年<rt>らいねん</rt></ruby>の<ruby>年賀状<rt>ねんがじょう</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けが <ruby>20日<rt>はつか</rt></ruby>から<ruby>全国<rt>ぜんこく</rt></ruby>いっせいに<ruby>始<rt>はじ</rt></ruby>まりました。<ruby>東京<rt>とうきょう</rt></ruby><ruby>千代田区<rt>ちよだく</rt></ruby>の<ruby>東京中央郵便局<rt>とうきょうちゅうおうゆうびんきょく</rt></ruby>では<ruby>午前<rt>ごぜん</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けが<ruby>始<rt>はじ</rt></ruby>まり、<ruby>特設<rt>とくせつ</rt></ruby>の<ruby>郵便<rt>ゆうびん</rt></ruby>ポストに<ruby>年賀状<rt>ねんがじょう</rt></ruby>を<ruby>投<rt>とう</rt></ruby>かんする<ruby>人<rt>ひと</rt></ruby>の<ruby>姿<rt>すがた</rt></ruby>が<ruby>見<rt>み</rt></ruby>られました。<ruby>日本郵便<rt>にっぽんゆうびん</rt></ruby>によりますと、<ruby>来年用<rt>らいねんよう</rt></ruby>の<ruby>年賀はがき<rt>ねんがはがき</rt></ruby>の<ruby>当初<rt>とうしょ</rt></ruby>の<ruby>発行<rt>はっこう</rt></ruby><ruby>枚数<rt>まいすう</rt></ruby>は <ruby>5億5593万枚<rt>ごおくごせんごひゃくきゅうじゅうさんまんまい</rt></ruby>と、<ruby>前<rt>まえ</rt></ruby>の<ruby>年<rt>とし</rt></ruby>より 25%ほど<ruby>少<rt>すく</rt></ruby>なくなりました。SNSの<ruby>普及<rt>ふきゅう</rt></ruby>などを<ruby>背景<rt>はいけい</rt></ruby>に、<ruby>比較<rt>ひかく</rt></ruby>できる 2004<ruby>年<rt>ねん</rt></ruby><ruby>以降<rt>いこう</rt></ruby><ruby>減少傾向<rt>げんしょうけいこう</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いていて、<ruby>来年用<rt>らいねんよう</rt></ruby>は 2004<ruby>年<rt>ねん</rt></ruby>の 44<ruby>億5000万枚<rt>おくごせんまんまい</rt></ruby>の 8<ruby>分<rt>ぶん</rt></ruby>の 1ほどです。<ruby>近年<rt>きんねん</rt></ruby>は<ruby>年賀状<rt>ねんがじょう</rt></ruby>を<ruby>遅<rt>おそ</rt></ruby>く<ruby>出<rt>だ</rt></ruby>す<ruby>傾向<rt>けいこう</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>まっていることから、<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>け<ruby>開始<rt>かいし</rt></ruby>は<ruby>例年<rt>れいねん</rt></ruby>より 5<ruby>日<rt>にち</rt></ruby><ruby>遅<rt>おそ</rt></ruby>くなり、<ruby>元日<rt>がんじつ</rt></ruby>に<ruby>届<rt>とど</rt></ruby>けるための<ruby>差<rt>さ</rt></ruby>し<ruby>出<rt>だ</rt></ruby>し<ruby>日<rt>び</rt></ruby>の<ruby>目安<rt>めやす</rt></ruby>も<ruby>例年<rt>れいねん</rt></ruby>より 2<ruby>日<rt>にち</rt></ruby><ruby>遅<rt>おそ</rt></ruby>い <ruby>12月<rt>じゅうにがつ</rt></ruby>27<ruby>日<rt>にち</rt></ruby>までとなっています。",
+     "koTitle": "연하장 접수 시작…엽서 발행 5억 5593만 장, 전년 대비 25% 감소",
+     "koBody": "내년 연하장 접수가 20일부터 전국에서 한꺼번에 시작됐습니다. 도쿄 지요다구의 도쿄중앙우체국에서는 오전 9시부터 접수가 시작돼 특설 우체통에 연하장을 넣는 사람들의 모습이 보였습니다. 일본우편에 따르면 내년용 연하 엽서의 당초 발행 매수는 5억 5593만 장으로 전년보다 25%가량 줄었습니다. SNS 보급 등을 배경으로 비교 가능한 2004년 이후 감소 추세가 이어져 내년용은 2004년 44억 5000만 장의 8분의 1가량입니다. 최근에는 연하장을 늦게 보내는 경향이 강해져 접수 시작은 예년보다 5일 늦어졌고, 설날 도착을 위한 발송 기준일도 예년보다 2일 늦은 12월 27일까지입니다.",
+     "words": [
+      {
+       "w": "当初",
+       "r": "とうしょ",
+       "m": "당초"
+      },
+      {
+       "w": "普及",
+       "r": "ふきゅう",
+       "m": "보급"
+      },
+      {
+       "w": "比較",
+       "r": "ひかく",
+       "m": "비교"
+      },
+      {
+       "w": "差し出し",
+       "r": "さしだし",
+       "m": "발송, 내어 보냄"
+      },
+      {
+       "w": "傾向",
+       "r": "けいこう",
+       "m": "경향"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261220_n2_2",
+     "date": "2026-12-20",
+     "tag": "국제",
+     "emoji": "♻️",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94618",
+     "sourceTitle": "日中韓環境相会合 プラスチックによる環境汚染対策推進を確認",
+     "sourceTime": "2026-12-20 18:13",
+     "level": "N2",
+     "title": "日中韓環境相会合 プラスチック汚染の国際条約に向け共同声明採択",
+     "titleHtml": "<ruby>日中韓<rt>にっちゅうかん</rt></ruby><ruby>環境相会合<rt>かんきょうしょうかいごう</rt></ruby> プラスチック<ruby>汚染<rt>おせん</rt></ruby>の<ruby>国際条約<rt>こくさいじょうやく</rt></ruby>に<ruby>向<rt>む</rt></ruby>け<ruby>共同声明<rt>きょうどうせいめい</rt></ruby><ruby>採択<rt>さいたく</rt></ruby>",
+     "body": "日本と中国、韓国の環境大臣会合が 20日、横浜市で開かれました。会合では、プラスチックによる環境汚染の防止に向けた初めての国際条約のとりまとめに向けて、3か国で協力を進めていくとする共同声明を採択しました。議長を務めた笹川環境大臣は、猛暑対策は待ったなしの状態だとし、3か国の協力の重要性が高まっているとの認識を示したうえで、「技術や知見を結集し、地域協力を発展させて世界のプラスチック汚染対策に貢献してまいりたい」と述べました。声明には、2027年 3月にケニアで開かれる会議に向けて緊密な協力関係を推進していくことや、黄砂などの対策や海洋プラスチック対策の分野で ASEANなどとの連携の機会を検討していくことも盛り込まれました。",
+     "bodyHtml": "<ruby>日本<rt>にほん</rt></ruby>と<ruby>中国<rt>ちゅうごく</rt></ruby>、<ruby>韓国<rt>かんこく</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby><ruby>大臣<rt>だいじん</rt></ruby><ruby>会合<rt>かいごう</rt></ruby>が <ruby>20日<rt>はつか</rt></ruby>、<ruby>横浜市<rt>よこはまし</rt></ruby>で<ruby>開<rt>ひら</rt></ruby>かれました。<ruby>会合<rt>かいごう</rt></ruby>では、プラスチックによる<ruby>環境<rt>かんきょう</rt></ruby><ruby>汚染<rt>おせん</rt></ruby>の<ruby>防止<rt>ぼうし</rt></ruby>に<ruby>向<rt>む</rt></ruby>けた<ruby>初<rt>はじ</rt></ruby>めての<ruby>国際<rt>こくさい</rt></ruby><ruby>条約<rt>じょうやく</rt></ruby>のとりまとめに<ruby>向<rt>む</rt></ruby>けて、3か<ruby>国<rt>こく</rt></ruby>で<ruby>協力<rt>きょうりょく</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めていくとする<ruby>共同声明<rt>きょうどうせいめい</rt></ruby>を<ruby>採択<rt>さいたく</rt></ruby>しました。<ruby>議長<rt>ぎちょう</rt></ruby>を<ruby>務<rt>つと</rt></ruby>めた<ruby>笹川<rt>ささかわ</rt></ruby><ruby>環境大臣<rt>かんきょうだいじん</rt></ruby>は、<ruby>猛暑<rt>もうしょ</rt></ruby><ruby>対策<rt>たいさく</rt></ruby>は<ruby>待<rt>ま</rt></ruby>ったなしの<ruby>状態<rt>じょうたい</rt></ruby>だとし、3か<ruby>国<rt>こく</rt></ruby>の<ruby>協力<rt>きょうりょく</rt></ruby>の<ruby>重要性<rt>じゅうようせい</rt></ruby>が<ruby>高<rt>たか</rt></ruby>まっているとの<ruby>認識<rt>にんしき</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>したうえで、「<ruby>技術<rt>ぎじゅつ</rt></ruby>や<ruby>知見<rt>ちけん</rt></ruby>を<ruby>結集<rt>けっしゅう</rt></ruby>し、<ruby>地域<rt>ちいき</rt></ruby><ruby>協力<rt>きょうりょく</rt></ruby>を<ruby>発展<rt>はってん</rt></ruby>させて<ruby>世界<rt>せかい</rt></ruby>のプラスチック<ruby>汚染<rt>おせん</rt></ruby><ruby>対策<rt>たいさく</rt></ruby>に<ruby>貢献<rt>こうけん</rt></ruby>してまいりたい」と<ruby>述<rt>の</rt></ruby>べました。<ruby>声明<rt>せいめい</rt></ruby>には、<ruby>2027年<rt>にせんななねん</rt></ruby> 3<ruby>月<rt>がつ</rt></ruby>にケニアで<ruby>開<rt>ひら</rt></ruby>かれる<ruby>会議<rt>かいぎ</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて<ruby>緊密<rt>きんみつ</rt></ruby>な<ruby>協力<rt>きょうりょく</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>を<ruby>推進<rt>すいしん</rt></ruby>していくことや、<ruby>黄砂<rt>こうさ</rt></ruby>などの<ruby>対策<rt>たいさく</rt></ruby>や<ruby>海洋<rt>かいよう</rt></ruby>プラスチック<ruby>対策<rt>たいさく</rt></ruby>の<ruby>分野<rt>ぶんや</rt></ruby>で ASEANなどとの<ruby>連携<rt>れんけい</rt></ruby>の<ruby>機会<rt>きかい</rt></ruby>を<ruby>検討<rt>けんとう</rt></ruby>していくことも<ruby>盛<rt>も</rt></ruby>り<ruby>込<rt>こ</rt></ruby>まれました。",
+     "koTitle": "일중한 환경장관회의, 플라스틱 오염 국제조약 향해 공동성명 채택",
+     "koBody": "일본과 중국, 한국의 환경장관 회의가 20일 요코하마시에서 열렸습니다. 회의에서는 플라스틱으로 인한 환경 오염 방지를 위한 첫 국제조약 마련을 향해 세 나라가 협력을 추진하겠다는 공동성명을 채택했습니다. 의장을 맡은 사사카와 환경장관은 폭염 대책은 미룰 수 없는 상태라며 세 나라 협력의 중요성이 커지고 있다는 인식을 보인 뒤 “기술과 지견을 결집해 지역 협력을 발전시켜 세계의 플라스틱 오염 대책에 공헌하고 싶다”고 말했습니다. 성명에는 2027년 3월 케냐에서 열리는 회의를 향해 긴밀한 협력 관계를 추진한다는 것과 황사 등 대책, 해양 플라스틱 대책 분야에서 ASEAN 등과 연계 기회를 검토한다는 것도 담겼습니다.",
+     "words": [
+      {
+       "w": "採択",
+       "r": "さいたく",
+       "m": "채택"
+      },
+      {
+       "w": "議長",
+       "r": "ぎちょう",
+       "m": "의장"
+      },
+      {
+       "w": "結集",
+       "r": "けっしゅう",
+       "m": "결집"
+      },
+      {
+       "w": "黄砂",
+       "r": "こうさ",
+       "m": "황사"
+      },
+      {
+       "w": "連携",
+       "r": "れんけい",
+       "m": "연계"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261220_n2_3",
+     "date": "2026-12-20",
+     "tag": "스포츠",
+     "emoji": "🏅",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94495",
+     "sourceTitle": "全国高校駅伝2026 男子 埼玉栄が優勝 39年ぶり2回目 佐久長聖に競り勝つ【全結果】",
+     "sourceTime": "2026-12-20 11:50",
+     "level": "N2",
+     "title": "全国高校駅伝男子 埼玉栄が39年ぶり2回目優勝 アンカー福山が競り勝つ",
+     "titleHtml": "<ruby>全国高校駅伝<rt>ぜんこくこうこうえきでん</rt></ruby><ruby>男子<rt>だんし</rt></ruby> <ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>が39<ruby>年<rt>ねん</rt></ruby>ぶり2<ruby>回目<rt>かいめ</rt></ruby><ruby>優勝<rt>ゆうしょう</rt></ruby> アンカー<ruby>福山<rt>ふくやま</rt></ruby>が<ruby>競<rt>きそ</rt></ruby>り<ruby>勝<rt>か</rt></ruby>つ",
+     "body": "京都で行われた全国高校駅伝の男子は、埼玉の埼玉栄が、最終盤のトラックまでもつれる激しい競り合いを制し、39年ぶり2回目の優勝を果たしました。レースは京都市の「たけびしスタジアム京都」をスタートとフィニッシュに、マラソンと同じ距離を7人でつなぐもので、各都道府県の予選を勝ち抜いた47校と11の地区代表、合わせて58校が出場しました。序盤からトップがめまぐるしく入れ替わる展開となり、最終の7区では、埼玉栄の2年生福山選手と長野の佐久長聖赤坂選手の競り合いとなりました。残り200メートルを切ったところで福山選手が前に出ていた赤坂選手を抜き返し、2時間1分27秒で優勝しました。佐久長聖はアンカーの赤坂選手が区間記録を更新する走りで一時トップに立ちましたが、埼玉栄に3秒差の2位でした。",
+     "bodyHtml": "<ruby>京都<rt>きょうと</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>われた<ruby>全国<rt>ぜんこく</rt></ruby><ruby>高校<rt>こうこう</rt></ruby><ruby>駅伝<rt>えきでん</rt></ruby>の<ruby>男子<rt>だんし</rt></ruby>は、<ruby>埼玉<rt>さいたま</rt></ruby>の<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>が、<ruby>最終盤<rt>さいしゅうばん</rt></ruby>のトラックまでもつれる<ruby>激<rt>はげ</rt></ruby>しい<ruby>競<rt>きそ</rt></ruby>り<ruby>合<rt>あ</rt></ruby>いを<ruby>制<rt>せい</rt></ruby>し、39<ruby>年<rt>ねん</rt></ruby>ぶり2<ruby>回目<rt>かいめ</rt></ruby>の<ruby>優勝<rt>ゆうしょう</rt></ruby>を<ruby>果<rt>は</rt></ruby>たしました。レースは<ruby>京都市<rt>きょうとし</rt></ruby>の「たけびしスタジアム<ruby>京都<rt>きょうと</rt></ruby>」をスタートとフィニッシュに、マラソンと<ruby>同<rt>おな</rt></ruby>じ<ruby>距離<rt>きょり</rt></ruby>を7<ruby>人<rt>にん</rt></ruby>でつなぐもので、<ruby>各<rt>かく</rt></ruby><ruby>都道府県<rt>とどうふけん</rt></ruby>の<ruby>予選<rt>よせん</rt></ruby>を<ruby>勝<rt>か</rt></ruby>ち<ruby>抜<rt>ぬ</rt></ruby>いた47<ruby>校<rt>こう</rt></ruby>と11の<ruby>地区<rt>ちく</rt></ruby><ruby>代表<rt>だいひょう</rt></ruby>、<ruby>合<rt>あ</rt></ruby>わせて58<ruby>校<rt>こう</rt></ruby>が<ruby>出場<rt>しゅつじょう</rt></ruby>しました。<ruby>序盤<rt>じょばん</rt></ruby>からトップがめまぐるしく<ruby>入<rt>い</rt></ruby>れ<ruby>替<rt>か</rt></ruby>わる<ruby>展開<rt>てんかい</rt></ruby>となり、<ruby>最終<rt>さいしゅう</rt></ruby>の7<ruby>区<rt>く</rt></ruby>では、<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>の2<ruby>年生<rt>ねんせい</rt></ruby><ruby>福山<rt>ふくやま</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>と<ruby>長野<rt>ながの</rt></ruby>の<ruby>佐久長聖<rt>さくちょうせい</rt></ruby><ruby>赤坂<rt>あかさか</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>の<ruby>競<rt>きそ</rt></ruby>り<ruby>合<rt>あ</rt></ruby>いとなりました。<ruby>残<rt>のこ</rt></ruby>り200メートルを<ruby>切<rt>き</rt></ruby>ったところで<ruby>福山<rt>ふくやま</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>が<ruby>前<rt>まえ</rt></ruby>に<ruby>出<rt>で</rt></ruby>ていた<ruby>赤坂<rt>あかさか</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>し、2<ruby>時間<rt>じかん</rt></ruby>1<ruby>分<rt>ふん</rt></ruby>27<ruby>秒<rt>びょう</rt></ruby>で<ruby>優勝<rt>ゆうしょう</rt></ruby>しました。<ruby>佐久長聖<rt>さくちょうせい</rt></ruby>はアンカーの<ruby>赤坂<rt>あかさか</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>が<ruby>区間<rt>くかん</rt></ruby><ruby>記録<rt>きろく</rt></ruby>を<ruby>更新<rt>こうしん</rt></ruby>する<ruby>走<rt>はし</rt></ruby>りで<ruby>一時<rt>いちじ</rt></ruby>トップに<ruby>立<rt>た</rt></ruby>ちましたが、<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>に3<ruby>秒<rt>びょう</rt></ruby><ruby>差<rt>さ</rt></ruby>の2<ruby>位<rt>い</rt></ruby>でした。",
+     "koTitle": "전국 고교 역전 남자부, 사이타마사카에 39년 만에 두 번째 우승…마지막 주자 후쿠야마가 승부",
+     "koBody": "교토에서 열린 전국 고교 역전 남자부에서 사이타마의 사이타마사카에가 마지막 트랙까지 이어진 치열한 접전을 제압하고 39년 만에 두 번째 우승을 이뤘습니다. 레이스는 교토시의 다케비시 스타디움 교토를 출발과 결승으로 마라톤과 같은 거리를 7명이 잇는 방식으로, 각 도도부현 예선을 통과한 47개 학교와 11개 지구 대표, 모두 58개 학교가 출전했습니다. 초반부터 선두가 빠르게 바뀌는 전개가 됐고, 마지막 7구간에서는 사이타마사카에 2학년 후쿠야마 선수와 나가노의 사쿠초세이 아카사카 선수의 경합이 됐습니다. 남은 200m를 앞두고 후쿠야마 선수가 앞서 있던 아카사카 선수를 역전해 2시간 1분 27초로 우승했습니다. 사쿠초세이는 마지막 주자 아카사카 선수가 구간 기록을 갱신하는 주행으로 한때 선두에 섰지만 사이타마사카에에 3초 차 2위였습니다.",
+     "words": [
+      {
+       "w": "予選",
+       "r": "よせん",
+       "m": "예선"
+      },
+      {
+       "w": "出場",
+       "r": "しゅつじょう",
+       "m": "출전"
+      },
+      {
+       "w": "区間記録",
+       "r": "くかんきろく",
+       "m": "구간 기록"
+      },
+      {
+       "w": "更新",
+       "r": "こうしん",
+       "m": "갱신"
+      },
+      {
+       "w": "序盤",
+       "r": "じょばん",
+       "m": "초반"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N1": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261220_n1_1",
+     "date": "2026-12-20",
+     "tag": "생활",
+     "emoji": "📮",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94527",
+     "sourceTitle": "来年の年賀状受け付け 全国一斉に始まる 元日に届ける目安は12月27日までの投かん",
+     "sourceTime": "2026-12-20 13:55",
+     "level": "N1",
+     "title": "年賀状受け付け全国で開始 はがき発行は5億5593万枚 前年比25%減",
+     "titleHtml": "<ruby>年賀状<rt>ねんがじょう</rt></ruby><ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>け<ruby>全国<rt>ぜんこく</rt></ruby>で<ruby>開始<rt>かいし</rt></ruby> はがき<ruby>発行<rt>はっこう</rt></ruby>は<ruby>5億5593万枚<rt>ごおくごせんごひゃくきゅうじゅうさんまんまい</rt></ruby> <ruby>前年比<rt>ぜんねんひ</rt></ruby>25%<ruby>減<rt>げん</rt></ruby>",
+     "body": "来年の年賀状の受け付けが 20日から全国いっせいに始まりました。東京千代田区の東京中央郵便局では午前9時から受け付けが始まり、特設の郵便ポストに年賀状を投かんする人の姿が見られました。日本郵便によりますと、来年用の年賀はがきの当初の発行枚数は 5億5593万枚と、前の年より 25%ほど少なくなり、SNSの普及などを背景に比較できる 2004年以降の減少傾向が続いて、2004年の 44億5000万枚の 8分の 1ほどになっています。近年は年賀状を遅く出す傾向が強まっていることから、受け付け開始は例年より 5日遅く、元日に届けるための差し出し日の目安も例年より 2日遅い 12月27日までとなっています。日本郵便の執行役員は「年賀状じまいが進む中、人とのつながりを再確認するため再開する人もいると聞きます。1通でも多く出してもらうための取り組みを続けたい」と話していました。",
+     "bodyHtml": "<ruby>来年<rt>らいねん</rt></ruby>の<ruby>年賀状<rt>ねんがじょう</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けが <ruby>20日<rt>はつか</rt></ruby>から<ruby>全国<rt>ぜんこく</rt></ruby>いっせいに<ruby>始<rt>はじ</rt></ruby>まりました。<ruby>東京<rt>とうきょう</rt></ruby><ruby>千代田区<rt>ちよだく</rt></ruby>の<ruby>東京中央郵便局<rt>とうきょうちゅうおうゆうびんきょく</rt></ruby>では<ruby>午前<rt>ごぜん</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>けが<ruby>始<rt>はじ</rt></ruby>まり、<ruby>特設<rt>とくせつ</rt></ruby>の<ruby>郵便<rt>ゆうびん</rt></ruby>ポストに<ruby>年賀状<rt>ねんがじょう</rt></ruby>を<ruby>投<rt>とう</rt></ruby>かんする<ruby>人<rt>ひと</rt></ruby>の<ruby>姿<rt>すがた</rt></ruby>が<ruby>見<rt>み</rt></ruby>られました。<ruby>日本郵便<rt>にっぽんゆうびん</rt></ruby>によりますと、<ruby>来年用<rt>らいねんよう</rt></ruby>の<ruby>年賀はがき<rt>ねんがはがき</rt></ruby>の<ruby>当初<rt>とうしょ</rt></ruby>の<ruby>発行<rt>はっこう</rt></ruby><ruby>枚数<rt>まいすう</rt></ruby>は <ruby>5億5593万枚<rt>ごおくごせんごひゃくきゅうじゅうさんまんまい</rt></ruby>と、<ruby>前<rt>まえ</rt></ruby>の<ruby>年<rt>とし</rt></ruby>より 25%ほど<ruby>少<rt>すく</rt></ruby>なくなり、SNSの<ruby>普及<rt>ふきゅう</rt></ruby>などを<ruby>背景<rt>はいけい</rt></ruby>に<ruby>比較<rt>ひかく</rt></ruby>できる 2004<ruby>年<rt>ねん</rt></ruby><ruby>以降<rt>いこう</rt></ruby>の<ruby>減少傾向<rt>げんしょうけいこう</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>いて、2004<ruby>年<rt>ねん</rt></ruby>の 44<ruby>億5000万枚<rt>おくごせんまんまい</rt></ruby>の 8<ruby>分<rt>ぶん</rt></ruby>の 1ほどになっています。<ruby>近年<rt>きんねん</rt></ruby>は<ruby>年賀状<rt>ねんがじょう</rt></ruby>を<ruby>遅<rt>おそ</rt></ruby>く<ruby>出<rt>だ</rt></ruby>す<ruby>傾向<rt>けいこう</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>まっていることから、<ruby>受<rt>う</rt></ruby>け<ruby>付<rt>つ</rt></ruby>け<ruby>開始<rt>かいし</rt></ruby>は<ruby>例年<rt>れいねん</rt></ruby>より 5<ruby>日<rt>にち</rt></ruby><ruby>遅<rt>おそ</rt></ruby>く、<ruby>元日<rt>がんじつ</rt></ruby>に<ruby>届<rt>とど</rt></ruby>けるための<ruby>差<rt>さ</rt></ruby>し<ruby>出<rt>だ</rt></ruby>し<ruby>日<rt>び</rt></ruby>の<ruby>目安<rt>めやす</rt></ruby>も<ruby>例年<rt>れいねん</rt></ruby>より 2<ruby>日<rt>にち</rt></ruby><ruby>遅<rt>おそ</rt></ruby>い <ruby>12月<rt>じゅうにがつ</rt></ruby>27<ruby>日<rt>にち</rt></ruby>までとなっています。<ruby>日本郵便<rt>にっぽんゆうびん</rt></ruby>の<ruby>執行役員<rt>しきやくいん</rt></ruby>は「<ruby>年賀状<rt>ねんがじょう</rt></ruby>じまいが<ruby>進<rt>すす</rt></ruby>む<ruby>中<rt>なか</rt></ruby>、<ruby>人<rt>ひと</rt></ruby>とのつながりを<ruby>再確認<rt>さいかくにん</rt></ruby>するため<ruby>再開<rt>さいかい</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>もいると<ruby>聞<rt>き</rt></ruby>きます。1<ruby>通<rt>つう</rt></ruby>でも<ruby>多<rt>おお</rt></ruby>く<ruby>出<rt>おお</rt></ruby>してもらうための<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みを<ruby>続<rt>つづ</rt></ruby>けたい」と<ruby>話<rt>はな</rt></ruby>していました。",
+     "koTitle": "연하장 접수 전국에서 시작…엽서 발행 5억 5593만 장, 전년 대비 25% 감소",
+     "koBody": "내년 연하장 접수가 20일부터 전국에서 한꺼번에 시작됐습니다. 도쿄 지요다구의 도쿄중앙우체국에서는 오전 9시부터 접수가 시작돼 특설 우체통에 연하장을 넣는 사람들의 모습이 보였습니다. 일본우편에 따르면 내년용 연하 엽서의 당초 발행 매수는 5억 5593만 장으로 전년보다 25%가량 줄었고, SNS 보급 등을 배경으로 비교 가능한 2004년 이후 감소 추세가 이어져 2004년 44억 5000만 장의 8분의 1가량이 됐습니다. 최근에는 연하장을 늦게 보내는 경향이 강해져 접수 시작은 예년보다 5일 늦었고, 설날 도착을 위한 발송 기준일도 예년보다 2일 늦은 12월 27일까지입니다. 일본우편 집행임원은 “연하장 끊기가 진행되는 가운데 사람과의 연결을 재확인하려 다시 보내는 사람도 있다고 듣습니다. 한 통이라도 더 보내도록 하는 노력을 이어가고 싶다”고 말했습니다.",
+     "words": [
+      {
+       "w": "投かん",
+       "r": "とうかん",
+       "m": "투함"
+      },
+      {
+       "w": "普及",
+       "r": "ふきゅう",
+       "m": "보급"
+      },
+      {
+       "w": "再確認",
+       "r": "さいかくにん",
+       "m": "재확인"
+      },
+      {
+       "w": "執行役員",
+       "r": "しきやくいん",
+       "m": "집행임원"
+      },
+      {
+       "w": "取り組み",
+       "r": "とりくみ",
+       "m": "노력, 시도"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261220_n1_2",
+     "date": "2026-12-20",
+     "tag": "국제",
+     "emoji": "♻️",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94618",
+     "sourceTitle": "日中韓環境相会合 プラスチックによる環境汚染対策推進を確認",
+     "sourceTime": "2026-12-20 18:13",
+     "level": "N1",
+     "title": "日中韓環境相会合 プラスチック汚染で共同声明 条約妥結に向け3か国協力確認",
+     "titleHtml": "<ruby>日中韓<rt>にっちゅうかん</rt></ruby><ruby>環境相会合<rt>かんきょうしょうかいごう</rt></ruby> プラスチック<ruby>汚染<rt>おせん</rt></ruby>で<ruby>共同声明<rt>きょうどうせいめい</rt></ruby> <ruby>条約<rt>じょうやく</rt></ruby><ruby>妥結<rt>だけつ</rt></ruby>に<ruby>向<rt>む</rt></ruby>け3か<ruby>国<rt>こく</rt></ruby><ruby>協力<rt>きょうりょく</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>",
+     "body": "日本と中国、韓国の環境大臣会合が 20日、横浜市で開かれ、プラスチックによる環境汚染の防止に向けた初めての国際条約のとりまとめに向けて、3か国で協力を進めていくとする共同声明を採択しました。会合は 1999年から毎年開かれ、今年は笹川環境大臣や韓国のキム・ソンファン気候エネルギー環境部長官、中国の生態環境部国際協力局長が出席しました。共同声明には、2027年 3月にケニアで開かれる条約のとりまとめを目指す会議に向けた緊密な協力関係の推進に加え、黄砂や海洋プラスチック対策の分野で ASEANなどとの連携の機会を検討していくことも盛り込まれました。笹川環境大臣は会合後の取材に応じ、「プラスチック汚染対策については、法的拘束力のある国際文書の策定に向けた政府間交渉への貢献の重要性を共有するとともに、条約妥結に向けて、3か国がともに取り組むことを確認した。大事な時期にさしかかっているので、方向性について確認ができたことは大きかった」と述べました。",
+     "bodyHtml": "<ruby>日本<rt>にほん</rt></ruby>と<ruby>中国<rt>ちゅうごく</rt></ruby>、<ruby>韓国<rt>かんこく</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby><ruby>大臣<rt>だいじん</rt></ruby><ruby>会合<rt>かいごう</rt></ruby>が <ruby>20日<rt>はつか</rt></ruby>、<ruby>横浜市<rt>よこはまし</rt></ruby>で<ruby>開<rt>ひら</rt></ruby>かれ、プラスチックによる<ruby>環境<rt>かんきょう</rt></ruby><ruby>汚染<rt>おせん</rt></ruby>の<ruby>防止<rt>ぼうし</rt></ruby>に<ruby>向<rt>む</rt></ruby>けた<ruby>初<rt>はじ</rt></ruby>めての<ruby>国際<rt>こくさい</rt></ruby><ruby>条約<rt>じょうやく</rt></ruby>のとりまとめに<ruby>向<rt>む</rt></ruby>けて、3か<ruby>国<rt>こく</rt></ruby>で<ruby>協力<rt>きょうりょく</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めていくとする<ruby>共同声明<rt>きょうどうせいめい</rt></ruby>を<ruby>採択<rt>さいたく</rt></ruby>しました。<ruby>会合<rt>かいごう</rt></ruby>は 1999<ruby>年<rt>ねん</rt></ruby>から<ruby>毎年<rt>まいとし</rt></ruby><ruby>開<rt>ひら</rt></ruby>かれ、<ruby>今年<rt>ことし</rt></ruby>は<ruby>笹川<rt>ささかわ</rt></ruby><ruby>環境大臣<rt>かんきょうだいじん</rt></ruby>や<ruby>韓国<rt>かんこく</rt></ruby>のキム・ソンファン<ruby>気候<rt>きこう</rt></ruby>エネルギー<ruby>環境部長官<rt>かんきょうぶちょうかん</rt></ruby>、<ruby>中国<rt>ちゅうごく</rt></ruby>の<ruby>生態環境部<rt>せいたいかんきょうぶ</rt></ruby><ruby>国際協力局長<rt>こくさいきょうりょくきょくちょう</rt></ruby>が<ruby>出席<rt>しゅっせき</rt></ruby>しました。<ruby>共同声明<rt>きょうどうせいめい</rt></ruby>には、<ruby>2027年<rt>にせんななねん</rt></ruby> 3<ruby>月<rt>がつ</rt></ruby>にケニアで<ruby>開<rt>ひら</rt></ruby>かれる<ruby>条約<rt>じょうやく</rt></ruby>のとりまとめを<ruby>目指<rt>めざ</rt></ruby>す<ruby>会議<rt>かいぎ</rt></ruby>に<ruby>向<rt>む</rt></ruby>けた<ruby>緊密<rt>きんみつ</rt></ruby>な<ruby>協力<rt>きょうりょく</rt></ruby><ruby>関係<rt>かんけい</rt></ruby>の<ruby>推進<rt>すいしん</rt></ruby>に<ruby>加<rt>くわ</rt></ruby>え、<ruby>黄砂<rt>こうさ</rt></ruby>や<ruby>海洋<rt>かいよう</rt></ruby>プラスチック<ruby>対策<rt>たいさく</rt></ruby>の<ruby>分野<rt>ぶんや</rt></ruby>で ASEANなどとの<ruby>連携<rt>れんけい</rt></ruby>の<ruby>機会<rt>きかい</rt></ruby>を<ruby>検討<rt>けんとう</rt></ruby>していくことも<ruby>盛<rt>も</rt></ruby>り<ruby>込<rt>こ</rt></ruby>まれました。<ruby>笹川<rt>ささかわ</rt></ruby><ruby>環境大臣<rt>かんきょうだいじん</rt></ruby>は<ruby>会合<rt>かいごう</rt></ruby><ruby>後<rt>ご</rt></ruby>の<ruby>取材<rt>しゅざい</rt></ruby>に<ruby>応<rt>おう</rt></ruby>じ、「プラスチック<ruby>汚染<rt>おせん</rt></ruby><ruby>対策<rt>たいさく</rt></ruby>については、<ruby>法的<rt>ほうてき</rt></ruby><ruby>拘束力<rt>こうそくりょく</rt></ruby>のある<ruby>国際<rt>こくさい</rt></ruby><ruby>文書<rt>ぶんしょ</rt></ruby>の<ruby>策定<rt>さくてい</rt></ruby>に<ruby>向<rt>む</rt></ruby>けた<ruby>政府間<rt>せいふかん</rt></ruby><ruby>交渉<rt>こうしょう</rt></ruby>への<ruby>貢献<rt>こうけん</rt></ruby>の<ruby>重要性<rt>じゅうようせい</rt></ruby>を<ruby>共有<rt>きょうゆう</rt></ruby>するとともに、<ruby>条約<rt>じょうやく</rt></ruby><ruby>妥結<rt>だけつ</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、3か<ruby>国<rt>こく</rt></ruby>がともに<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>むことを<ruby>確認<rt>かくにん</rt></ruby>した。<ruby>大事<rt>だいじ</rt></ruby>な<ruby>時期<rt>じき</rt></ruby>にさしかかっているので、<ruby>方向性<rt>ほうこうせい</rt></ruby>について<ruby>確認<rt>かくにん</rt></ruby>ができたことは<ruby>大<rt>おお</rt></ruby>きかった」と<ruby>述<rt>の</rt></ruby>べました。",
+     "koTitle": "일중한 환경장관회의, 플라스틱 오염 공동성명…조약 타결 향해 3국 협력 확인",
+     "koBody": "일본과 중국, 한국의 환경장관 회의가 20일 요코하마시에서 열려, 플라스틱으로 인한 환경 오염 방지를 위한 첫 국제조약 마련을 향해 세 나라가 협력을 추진하겠다는 공동성명을 채택했습니다. 회의는 1999년부터 매년 열렸으며, 올해는 사사카와 환경장관과 한국의 김성환 기후에너지환경부장관, 중국 생태환경부 국제협력국장이 참석했습니다. 공동성명에는 2027년 3월 케냐에서 열리는 조약 마련을 목표로 하는 회의를 향한 긴밀한 협력 관계 추진에 더해, 황사와 해양 플라스틱 대책 분야에서 ASEAN 등과 연계 기회를 검토한다는 것도 담겼습니다. 사사카와 환경장관은 회의 후 취재에서 “플라스틱 오염 대책은 법적 구속력이 있는 국제 문서 책정을 향한 정부 간 협상에 공헌하는 중요성을 공유함과 동시에, 조약 타결을 향해 3국이 함께 임하는 것을 확인했다. 중요한 시기를 맞이하고 있어 방향성에 대해 확인할 수 있었던 것은 컸다”고 말했습니다.",
+     "words": [
+      {
+       "w": "妥結",
+       "r": "だけつ",
+       "m": "타결"
+      },
+      {
+       "w": "拘束力",
+       "r": "こうそくりょく",
+       "m": "구속력"
+      },
+      {
+       "w": "政府間",
+       "r": "せいふかん",
+       "m": "정부 간"
+      },
+      {
+       "w": "交渉",
+       "r": "こうしょう",
+       "m": "교섭, 협상"
+      },
+      {
+       "w": "方向性",
+       "r": "ほうこうせい",
+       "m": "방향성"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261220_n1_3",
+     "date": "2026-12-20",
+     "tag": "스포츠",
+     "emoji": "🏅",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261220de94495",
+     "sourceTitle": "全国高校駅伝2026 男子 埼玉栄が優勝 39年ぶり2回目 佐久長聖に競り勝つ【全結果】",
+     "sourceTime": "2026-12-20 11:50",
+     "level": "N1",
+     "title": "全国高校駅伝男子 埼玉栄が39年ぶり2回目優勝 アンカー福山、残り200メートルで抜き返す",
+     "titleHtml": "<ruby>全国高校駅伝<rt>ぜんこくこうこうえきでん</rt></ruby><ruby>男子<rt>だんし</rt></ruby> <ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>が39<ruby>年<rt>ねん</rt></ruby>ぶり2<ruby>回目<rt>かいめ</rt></ruby><ruby>優勝<rt>ゆうしょう</rt></ruby> アンカー<ruby>福山<rt>ふくやま</rt></ruby>、<ruby>残<rt>のこ</rt></ruby>り200メートルで<ruby>抜<rt>ぬ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>す",
+     "body": "京都で行われた全国高校駅伝の男子は、埼玉の埼玉栄が、最終盤のトラックまでもつれる激しい競り合いを制し、39年ぶり2回目の優勝を果たしました。レースは京都市の「たけびしスタジアム京都」をスタートとフィニッシュに、マラソンと同じ距離を7人でつなぐもので、47校と11の地区代表、合わせて58校が出場しました。序盤からトップが入れ替わり、最終の7区では、埼玉栄の2年生福山選手と佐久長聖赤坂選手の競り合いとなりました。赤坂選手が残り300メートル付近で前に出ましたが、福山選手は離されず、残り200メートルを切ったところで抜き返し、2時間1分27秒で優勝しました。佐久長聖はアンカーの赤坂選手が13分53秒の区間新記録を出す走りで一時トップに立ちましたが、埼玉栄に3秒差の2位でした。埼玉栄の監督は「選手たちの可能性ってすごいなとびっくりした。アンカーの福山選手が粘って最後の最後に力を出してくれたことが勝因だ」と選手をたたえました。",
+     "bodyHtml": "<ruby>京都<rt>きょうと</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>われた<ruby>全国<rt>ぜんこく</rt></ruby><ruby>高校<rt>こうこう</rt></ruby><ruby>駅伝<rt>えきでん</rt></ruby>の<ruby>男子<rt>だんし</rt></ruby>は、<ruby>埼玉<rt>さいたま</rt></ruby>の<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>が、<ruby>最終盤<rt>さいしゅうばん</rt></ruby>のトラックまでもつれる<ruby>激<rt>はげ</rt></ruby>しい<ruby>競<rt>きそ</rt></ruby>り<ruby>合<rt>あ</rt></ruby>いを<ruby>制<rt>せい</rt></ruby>し、39<ruby>年<rt>ねん</rt></ruby>ぶり2<ruby>回目<rt>かいめ</rt></ruby>の<ruby>優勝<rt>ゆうしょう</rt></ruby>を<ruby>果<rt>は</rt></ruby>たしました。レースは<ruby>京都市<rt>きょうとし</rt></ruby>の「たけびしスタジアム<ruby>京都<rt>きょうと</rt></ruby>」をスタートとフィニッシュに、マラソンと<ruby>同<rt>おな</rt></ruby>じ<ruby>距離<rt>きょり</rt></ruby>を7<ruby>人<rt>にん</rt></ruby>でつなぐもので、47<ruby>校<rt>こう</rt></ruby>と11の<ruby>地区<rt>ちく</rt></ruby><ruby>代表<rt>だいひょう</rt></ruby>、<ruby>合<rt>あ</rt></ruby>わせて58<ruby>校<rt>こう</rt></ruby>が<ruby>出場<rt>しゅつじょう</rt></ruby>しました。<ruby>序盤<rt>じょばん</rt></ruby>からトップが<ruby>入<rt>い</rt></ruby>れ<ruby>替<rt>か</rt></ruby>わり、<ruby>最終<rt>さいしゅう</rt></ruby>の7<ruby>区<rt>く</rt></ruby>では、<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>の2<ruby>年生<rt>ねんせい</rt></ruby><ruby>福山<rt>ふくやま</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>と<ruby>佐久長聖<rt>さくちょうせい</rt></ruby><ruby>赤坂<rt>あかさか</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>の<ruby>競<rt>きそ</rt></ruby>り<ruby>合<rt>あ</rt></ruby>いとなりました。<ruby>赤坂<rt>あかさか</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>り300メートル<ruby>付近<rt>ふきん</rt></ruby>で<ruby>前<rt>まえ</rt></ruby>に<ruby>出<rt>で</rt></ruby>ましたが、<ruby>福山<rt>ふくやま</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>は<ruby>離<rt>はな</rt></ruby>されず、<ruby>残<rt>のこ</rt></ruby>り200メートルを<ruby>切<rt>き</rt></ruby>ったところで<ruby>抜<rt>ぬ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>し、2<ruby>時間<rt>じかん</rt></ruby>1<ruby>分<rt>ふん</rt></ruby>27<ruby>秒<rt>びょう</rt></ruby>で<ruby>優勝<rt>ゆうしょう</rt></ruby>しました。<ruby>佐久長聖<rt>さくちょうせい</rt></ruby>はアンカーの<ruby>赤坂<rt>あかさか</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>が13<ruby>分<rt>ふん</rt></ruby>53<ruby>秒<rt>びょう</rt></ruby>の<ruby>区間<rt>くかん</rt></ruby><ruby>新記録<rt>しんきろく</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す<ruby>走<rt>はし</rt></ruby>りで<ruby>一時<rt>いちじ</rt></ruby>トップに<ruby>立<rt>た</rt></ruby>ちましたが、<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>に3<ruby>秒<rt>びょう</rt></ruby><ruby>差<rt>さ</rt></ruby>の2<ruby>位<rt>い</rt></ruby>でした。<ruby>埼玉栄<rt>さいたまさかえ</rt></ruby>の<ruby>監督<rt>かんとく</rt></ruby>は「<ruby>選手<rt>せんしゅ</rt></ruby>たちの<ruby>可能性<rt>かのうせい</rt></ruby>ってすごいなとびっくりした。アンカーの<ruby>福山<rt>ふくやま</rt></ruby><ruby>選手<rt>せんしゅ</rt></ruby>が<ruby>粘<rt>ねば</rt></ruby>って<ruby>最後<rt>さいご</rt></ruby>の<ruby>最後<rt>さいご</rt></ruby>に<ruby>力<rt>ちから</rt></ruby>を<ruby>出<rt>だ</rt></ruby>してくれたことが<ruby>勝因<rt>しょういん</rt></ruby>だ」と<ruby>選手<rt>せんしゅ</rt></ruby>をたたえました。",
+     "koTitle": "전국 고교 역전 남자부, 사이타마사카에 39년 만에 두 번째 우승…마지막 주자 후쿠야마, 남은 200m에서 역전",
+     "koBody": "교토에서 열린 전국 고교 역전 남자부에서 사이타마의 사이타마사카에가 마지막 트랙까지 이어진 치열한 접전을 제압하고 39년 만에 두 번째 우승을 이뤘습니다. 레이스는 교토시의 다케비시 스타디움 교토를 출발과 결승으로 마라톤과 같은 거리를 7명이 잇는 방식으로, 47개 학교와 11개 지구 대표, 모두 58개 학교가 출전했습니다. 초반부터 선두가 바뀌었고, 마지막 7구간에서는 사이타마사카에 2학년 후쿠야마 선수와 사쿠초세이 아카사카 선수의 경합이 됐습니다. 아카사카 선수가 남은 300m 부근에서 앞서 나섰지만 후쿠야마 선수는 떨어지지 않았고, 남은 200m를 앞두고 역전해 2시간 1분 27초로 우승했습니다. 사쿠초세이는 마지막 주자 아카사카 선수가 13분 53초의 구간 신기록을 내는 주행으로 한때 선두에 섰지만 사이타마사카에에 3초 차 2위였습니다. 사이타마사카에 감독은 “선수들의 가능성이 정말 대단하다는 것에 놀랐다. 마지막 주자 후쿠야마 선수가 끈질기게 버텨 마지막에 힘을 내 준 것이 승인이었다”며 선수들을 칭찬했습니다.",
+     "words": [
+      {
+       "w": "区間新記録",
+       "r": "くかんしんきろく",
+       "m": "구간 신기록"
+      },
+      {
+       "w": "監督",
+       "r": "かんとく",
+       "m": "감독"
+      },
+      {
+       "w": "可能性",
+       "r": "かのうせい",
+       "m": "가능성"
+      },
+      {
+       "w": "勝因",
+       "r": "しょういん",
+       "m": "승인(승리 원인)"
+      },
+      {
+       "w": "粘る",
+       "r": "ねばる",
+       "m": "끈질기게 버티다"
       }
      ],
      "ttsMatched": true
