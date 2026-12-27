@@ -362,9 +362,22 @@ NEWS_JS = r"""
       head.appendChild(caret);
       head.addEventListener('click', function () {
         newsDateGroupOpen[g.key] = !newsDateGroupOpen[g.key];
-        gEl.classList.toggle('collapsed', !newsDateGroupOpen[g.key]);
-        head.setAttribute('aria-expanded', newsDateGroupOpen[g.key] ? 'true' : 'false');
-        caret.textContent = newsDateGroupOpen[g.key] ? '▼' : '▶';
+        var opening = !!newsDateGroupOpen[g.key];
+        var topBefore = head.getBoundingClientRect().top;
+        gEl.classList.toggle('collapsed', !opening);
+        head.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        caret.textContent = opening ? '▼' : '▶';
+        /* v91: 펼친 날짜들이 스크롤 아래에 숨어 '안 열리는' 것처럼 보이지 않도록
+           그룹 헤더를 시트 상단으로 부드럽게 올려 새 날짜들이 바로 보이게 한다. */
+        if (opening) {
+          var target = Math.max(0, list.scrollTop + head.getBoundingClientRect().top - list.getBoundingClientRect().top - 6);
+          try {
+            if ('scrollBehavior' in document.documentElement.style) list.scrollTo({ top: target, behavior: 'smooth' });
+            else list.scrollTop = target;
+          } catch (e) { list.scrollTop = target; }
+        } else {
+          list.scrollTop += (head.getBoundingClientRect().top - topBefore);
+        }
       });
       var gl = document.createElement('div');
       gl.className = 'day-group-list';
