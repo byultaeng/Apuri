@@ -1126,7 +1126,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 <meta name="twitter:image:alt" content="Fluentia — 영어 · 일본어 매일 뉴스 듣기 &amp; 단어·문법 복습">
 <!-- OG-META-END -->
 <style id="fluentia-ux-v86">
-/* fluentia-ux-v86: 상단 요약 카드 · 10분 코스 집중 모드 · 한 문장 반복(🔁) · 기록 백업/복원 */
+/* fluentia-ux-v86: 상단 요약 카드 · 10분 코스 집중 모드 · 기사 반복(🔁) · 기록 백업/복원 */
 .fx-hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .fx-home-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 10px 12px; box-shadow: var(--shadow); margin-bottom: 10px; }
 .fx-home-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -1185,6 +1185,13 @@ body.fx-focus-on { overflow: hidden; }
 .fx-focus-news-actions { display: flex; }
 .fx-focus-listen { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 8px 16px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-family: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px; cursor: pointer; white-space: nowrap; }
 .fx-focus-listen:active { filter: brightness(0.95); }
+/* fluentia-ux-v88: 집중 모드 1/3 뉴스 카드 토글 — 후리가나 · 가리기 · 반복 */
+.fx-focus-news-actions { flex-wrap: wrap; align-items: center; gap: 6px; }
+.fx-focus-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 40px; padding: 8px 13px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface-sub); color: var(--ink-muted); font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+.fx-focus-toggle:active { filter: brightness(0.95); }
+.fx-focus-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.fx-focus-toggle.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.fx-focus-toggle[data-news-furi].active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); }
 /* 2/3 단어 5개 — 플래시카드 1장씩 */
 .fx-focus-wordhead, .fx-focus-quizhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 10px; }
 .fx-focus-counter { font-size: 13px; font-weight: 800; letter-spacing: -0.2px; color: var(--accent-ink); background: var(--accent-soft); padding: 3px 11px; border-radius: 999px; line-height: 1.5; font-variant-numeric: tabular-nums; }
@@ -1221,8 +1228,8 @@ body.fx-focus-on { overflow: hidden; }
 .fx-focus-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; min-height: 360px; padding: 24px 10px; color: var(--ink-muted); font-size: 14.5px; font-weight: 600; line-height: 1.7; }
 .fx-focus-empty-emoji { font-size: 44px; line-height: 1; }
 
-/* 한 문장 반복(🔁) 버튼 — 뉴스 카드 배속 줄 오른쪽 */
-.news-loop-btn { min-width: 38px; padding: 6px 9px; font-size: 13px; letter-spacing: 0; }
+/* 기사 반복(🔁) 버튼 — 뉴스 카드 배속 줄 오른쪽 */
+.news-loop-btn { min-width: 38px; padding: 6px 9px; font-size: 11.5px; letter-spacing: 0; }
 .news-loop-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
 /* fluentia-ux-v87: 상단 헤더 10분 pill · 뉴스 후리가나 숨김 · 스크립트 가리기(블라인드 청해) */
 .top-actions { gap: 5px; }
@@ -1669,7 +1676,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v154-e8a75014d9fa';
+const APP_VERSION = 'lang-study-v155-76d97d02d02f';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -23814,6 +23821,10 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     }
     applyNewsBlind();
   }
+  /* fluentia-ux-v88: 집중 모드 1/3 뉴스 카드 토글이 같은 상태·동기화 헬퍼를 쓰도록 노출 */
+  window.FX_NEWS_TOGGLE_FURI = toggleNewsFuri;
+  window.FX_NEWS_TOGGLE_BLIND = toggleNewsBlind;
+  window.FX_NEWS_SYNC_TOGGLES = function () { applyFurigana(); applyNewsBlind(); };
   function updateNewsTabVisibility() {
     var btn = document.getElementById('tabNewsBtn');
     var bar = document.querySelector('.tabs');
@@ -24087,7 +24098,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
         + '<button type="button" class="news-rate-btn" data-audio-rate="0.8" aria-pressed="false">0.8x</button>'
         + '<button type="button" class="news-rate-btn" data-audio-rate="1" aria-pressed="false">1.0x</button>'
         + '<button type="button" class="news-rate-btn" data-audio-rate="1.2" aria-pressed="false">1.2x</button>'
-        + '<button type="button" class="news-rate-btn news-loop-btn" data-loop-toggle aria-pressed="false" aria-label="한 문장 반복 켜기" title="한 문장 반복 켜기">🔁</button>'
+        + '<button type="button" class="news-rate-btn news-loop-btn" data-loop-toggle aria-pressed="false" aria-label="이 기사 반복 켜기" title="이 기사 반복 켜기">🔁 반복</button>'
         + (lang === 'jp' ? '<button type="button" class="news-rate-btn news-furi-btn" data-news-furi aria-pressed="true" aria-label="후리가나 숨기기" title="후리가나 숨기기">あ 후리가나</button>' : '')
         + '<button type="button" class="news-rate-btn news-blind-btn" data-news-blind aria-pressed="false" aria-label="스크립트 가리기" title="스크립트 가리기">🙈 가리기</button>'
         + '</div>';
@@ -24956,12 +24967,14 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   function render(remote) {
     var el = document.getElementById('settingsVersion');
     if (!el || typeof APP_VERSION !== 'string' || APP_VERSION.indexOf('__APP_VERSION__') > -1) return;
-    var cur = shortVer(APP_VERSION);
-    if (!remote) { el.textContent = cur; return; }
-    if (verNum(remote) > verNum(APP_VERSION)) {
+    var remoteVer = (remote && typeof remote.version === 'string') ? remote.version : '';
+    var cur = (remote && typeof remote.display === 'string' && remote.display) ? remote.display : shortVer(APP_VERSION);
+    if (!remoteVer) { el.textContent = cur; return; }
+    var nextLabel = (remote && typeof remote.display === 'string' && remote.display) ? remote.display : shortVer(remoteVer);
+    if (verNum(remoteVer) > verNum(APP_VERSION)) {
       el.textContent = isThai()
-        ? cur + ' · กำลังอัปเดตเป็นเวอร์ชันใหม่ ' + shortVer(remote) + '…'
-        : cur + ' · 새 버전 ' + shortVer(remote) + ' 업데이트 중…';
+        ? cur + ' · กำลังอัปเดตเป็นเวอร์ชันใหม่ ' + nextLabel + '…'
+        : cur + ' · 새 버전 ' + nextLabel + ' 업데이트 중…';
     } else {
       el.textContent = isThai() ? cur + ' · เป็นเวอร์ชันล่าสุด' : cur + ' · 최신 버전이에요';
     }
@@ -24974,7 +24987,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     try {
       fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
         .then(function (res) { return res && res.ok ? res.json() : null; })
-        .then(function (data) { render(data && typeof data.version === 'string' ? data.version : null); })
+        .then(function (data) { render(data && typeof data.version === 'string' ? data : null); })
         .catch(function () { render(null); });
     } catch (e) { render(null); }
   }
@@ -26139,7 +26152,7 @@ if(!TH){
   function fxGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function fxSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
 
-  /* ---- 한 문장 반복(🔁) 상태 ---- */
+  /* ---- 기사 반복(🔁) 상태 ---- */
   fxLoopOn = fxGet(FX_LOOP_KEY) === '1';
   window.fluentiaLoopActive = function () { return !!fxLoopOn; };
   function fxSyncLoopUI() {
@@ -26147,8 +26160,8 @@ if(!TH){
     for (var i = 0; i < btns.length; i++) {
       btns[i].classList.toggle('active', fxLoopOn);
       btns[i].setAttribute('aria-pressed', fxLoopOn ? 'true' : 'false');
-      btns[i].setAttribute('aria-label', fxLoopOn ? '한 문장 반복 끄기' : '한 문장 반복 켜기');
-      btns[i].title = fxLoopOn ? '한 문장 반복 끄기' : '한 문장 반복 켜기';
+      btns[i].setAttribute('aria-label', fxLoopOn ? '이 기사 반복 끄기' : '이 기사 반복 켜기');
+      btns[i].title = fxLoopOn ? '이 기사 반복 끄기' : '이 기사 반복 켜기';
     }
   }
 
@@ -26588,10 +26601,16 @@ if(!TH){
         + '<h2 class="fx-focus-news-title">' + (it.titleHtml || fxEscHtml(it.title)) + '</h2>'
         + '<p class="fx-focus-news-body">' + (it.bodyHtml || fxEscHtml(it.body)) + '</p>'
         + '<p class="fx-focus-blind-hint">🙈 본문을 가린 상태예요 · 본문을 탭하면 보여요</p>'
-        + '<div class="fx-focus-news-actions"><button type="button" class="fx-focus-listen" id="fxFocusNewsListen" aria-label="뉴스 듣기">▶ 듣기</button></div>'
+        + '<div class="fx-focus-news-actions"><button type="button" class="fx-focus-listen" id="fxFocusNewsListen" aria-label="뉴스 듣기">▶ 듣기</button>'
+        + (n.lang === 'en' ? '' : '<button type="button" class="fx-focus-toggle" data-news-furi aria-pressed="true" aria-label="후리가나 숨기기" title="후리가나 숨기기">あ 후리가나</button>')
+        + '<button type="button" class="fx-focus-toggle" data-news-blind aria-pressed="false" aria-label="스크립트 가리기" title="스크립트 가리기">🙈 가리기</button>'
+        + '<button type="button" class="fx-focus-toggle" data-loop-toggle aria-pressed="false" aria-label="이 기사 반복 켜기" title="이 기사 반복 켜기">🔁 반복</button>'
+        + '</div>'
         + '</article>';
     }
     body.innerHTML = html;
+    try { if (typeof window.FX_NEWS_SYNC_TOGGLES === 'function') window.FX_NEWS_SYNC_TOGGLES(); } catch (e0) {}
+    fxSyncLoopUI();
     foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusNext">다음 · 단어 5개 →</button>';
     var listen = document.getElementById('fxFocusNewsListen');
     if (listen) {
@@ -27023,13 +27042,25 @@ if(!TH){
     if (file) file.addEventListener('change', function () { fxHandleBackupFile(file.files && file.files[0]); });
 
     document.addEventListener('click', function (ev) {
+      var ftg = ev.target;
+      if (!ftg || !ftg.closest) return;
+      if (ftg.closest('#fxFocusBody [data-news-furi]')) {
+        if (typeof window.FX_NEWS_TOGGLE_FURI === 'function') window.FX_NEWS_TOGGLE_FURI();
+        return;
+      }
+      if (ftg.closest('#fxFocusBody [data-news-blind]')) {
+        if (typeof window.FX_NEWS_TOGGLE_BLIND === 'function') window.FX_NEWS_TOGGLE_BLIND();
+        return;
+      }
+    }, true);
+    document.addEventListener('click', function (ev) {
       var t = ev.target;
       var loopBtn = t && t.closest ? t.closest('[data-loop-toggle]') : null;
       if (loopBtn) {
         fxLoopOn = !fxLoopOn;
         fxSet(FX_LOOP_KEY, fxLoopOn ? '1' : '0');
         fxSyncLoopUI();
-        try { if (typeof showToast === 'function') showToast(fxLoopOn ? '🔁 한 문장 반복 켜짐' : '🔁 한 문장 반복 꺼짐'); } catch (e) {}
+        try { if (typeof showToast === 'function') showToast(fxLoopOn ? '🔁 기사 반복 켜짐' : '🔁 기사 반복 꺼짐'); } catch (e) {}
         return;
       }
       if (t && t.closest && t.closest('#newsList')) fxMarkStudyDay();
