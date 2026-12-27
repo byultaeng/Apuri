@@ -1,7 +1,8 @@
 {
- "date": "2026-12-27",
- "note": "Fluentia EN 📰 뉴스 탭 — 실제 CNN·BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-27 날짜별 에디션.",
+ "date": "2026-12-28",
+ "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-28 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-28 날짜별 에디션.",
  "dates": [
+  "2026-12-28",
   "2026-12-27",
   "2026-12-26",
   "2026-12-25",
@@ -17,6 +18,643 @@
   "2026-12-15"
  ],
  "byDate": {
+  "2026-12-28": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261228_starter_1",
+     "date": "2026-12-28",
+     "tag": "문화",
+     "emoji": "📚",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c5n44x07mrx8o",
+     "sourceTitle": "Rare The Hobbit book found in Oxfam sells for £5,200",
+     "sourceTime": "2026-12-28 03:01 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "A Rare Hobbit Book Sells for £5,200",
+     "body": "A rare old copy of The Hobbit was given to a charity bookshop in London. The shop sold the book at auction for £5,200. The book was printed in 1942 and has a green cover.",
+     "koTitle": "희귀한 ‘호빗’ 책, 5,200파운드에 팔려",
+     "koBody": "희귀한 옛날 ‘호빗’ 책 한 권이 런던의 한 자선 서점에 기부되었습니다. 서점은 이 책을 경매에서 5,200파운드에 팔았습니다. 이 책은 1942년에 인쇄되었고 초록색 표지를 하고 있습니다.",
+     "words": [
+      {
+       "w": "rare",
+       "r": "adj. /rer/",
+       "m": "희귀한, 드문"
+      },
+      {
+       "w": "copy",
+       "r": "n. /ˈkɑːpi/",
+       "m": "책 한 권, 사본"
+      },
+      {
+       "w": "charity",
+       "r": "n. /ˈtʃerəti/",
+       "m": "자선"
+      },
+      {
+       "w": "auction",
+       "r": "n. /ˈɔːkʃn/",
+       "m": "경매"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261228_starter_2",
+     "date": "2026-12-28",
+     "tag": "과학",
+     "emoji": "🚀",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/videos/cm700qxlwqylo",
+     "sourceTitle": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
+     "sourceTime": "2026-12-28 04:07 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Two Astronauts Fix a Broken Pump in Space",
+     "body": "Two astronauts went outside the International Space Station for a spacewalk and worked for six hours to fix a broken pump. They tried on Christmas Eve, but they had problems. They will go outside again soon.",
+     "koTitle": "우주비행사 두 명, 우주에서 고장 난 펌프 고쳐",
+     "koBody": "우주비행사 두 명이 국제우주정거장 밖으로 나가 우주유영을 했습니다. 이들은 고장 난 펌프를 고치려고 여섯 시간 동안 일했습니다. 성탄 전날에도 시도했지만 문제가 생겼었습니다. 이들은 곧 다시 밖으로 나갈 예정입니다.",
+     "words": [
+      {
+       "w": "astronaut",
+       "r": "n. /ˈæstrənɔːt/",
+       "m": "우주비행사"
+      },
+      {
+       "w": "spacewalk",
+       "r": "n. /ˈspeɪswɔːk/",
+       "m": "우주유영"
+      },
+      {
+       "w": "pump",
+       "r": "n. /pʌmp/",
+       "m": "펌프"
+      },
+      {
+       "w": "fix",
+       "r": "v. /fɪks/",
+       "m": "고치다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261228_starter_3",
+     "date": "2026-12-28",
+     "tag": "날씨",
+     "emoji": "❄️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo",
+     "sourceTitle": "US northeast braces for another powerful winter storm",
+     "sourceTime": "2026-12-28 02:48 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "A Big Winter Storm Is Coming to the US East Coast",
+     "body": "A big winter storm will hit the northeast of the United States on Sunday night. Many cities will get snow and heavy rain, and more than 700 flights are already canceled. People are told to stay safe and avoid travel.",
+     "koTitle": "미국 동부 해안에 큰 겨울 폭풍 다가와",
+     "koBody": "큰 겨울 폭풍이 일요일 밤 미국 북동부를 강타할 예정입니다. 많은 도시에 눈과 많은 비가 내릴 것입니다. 벌써 700편 넘는 항공편이 취소되었습니다. 사람들은 안전에 주의하고 이동을 피하라는 권고를 받고 있습니다.",
+     "words": [
+      {
+       "w": "storm",
+       "r": "n. /stɔːrm/",
+       "m": "폭풍"
+      },
+      {
+       "w": "northeast",
+       "r": "n. /ˌnɔːrθˈiːst/",
+       "m": "북동부"
+      },
+      {
+       "w": "heavy",
+       "r": "adj. /ˈhevi/",
+       "m": "많은, 강한"
+      },
+      {
+       "w": "cancel",
+       "r": "v. /ˈkænsl/",
+       "m": "취소하다"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261228_intro_1",
+     "date": "2026-12-28",
+     "tag": "문화",
+     "emoji": "📚",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c5n44x07mrx8o",
+     "sourceTitle": "Rare The Hobbit book found in Oxfam sells for £5,200",
+     "sourceTime": "2026-12-28 03:01 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "A Rare 1942 Edition of The Hobbit Was Donated to a London Bookshop",
+     "body": "A rare edition of The Hobbit was donated to an Oxfam bookshop on Portobello Road in west London. The shop sold it at auction for £5,200. The book was published in 1942 and has pictures drawn by the author, JRR Tolkien.",
+     "koTitle": "1942년 희귀판 ‘호빗’, 런던 서점에 기부돼",
+     "koBody": "희귀한 ‘호빗’ 판본이 서런던 포터벨로 로드의 옥스팜 서점에 기부되었습니다. 서점은 이 책을 경매에서 5,200파운드에 팔았습니다. 이 책은 1942년에 출간되었고 작가 JRR 톨킨이 직접 그린 그림이 들어 있습니다.",
+     "words": [
+      {
+       "w": "edition",
+       "r": "n. /ɪˈdɪʃn/",
+       "m": "판본, 판"
+      },
+      {
+       "w": "donate",
+       "r": "v. /ˈdoʊneɪt/",
+       "m": "기부하다"
+      },
+      {
+       "w": "publish",
+       "r": "v. /ˈpʌblɪʃ/",
+       "m": "출간하다"
+      },
+      {
+       "w": "author",
+       "r": "n. /ˈɔːθər/",
+       "m": "작가, 저자"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261228_intro_2",
+     "date": "2026-12-28",
+     "tag": "과학",
+     "emoji": "🚀",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/videos/cm700qxlwqylo",
+     "sourceTitle": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
+     "sourceTime": "2026-12-28 04:07 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Astronauts Finish a Six-Hour Spacewalk to Repair a Pump on the Space Station",
+     "body": "Two astronauts completed a six-hour spacewalk to fix a faulty pump on the International Space Station. Anil Menon and Joshua Kutryk tried to fix it on Christmas Eve, but they ran into repeated problems. This time they removed the old pump safely and connected the new one.",
+     "koTitle": "우주비행사들, 우주정거장 펌프 고치려 6시간 우주유영 마쳐",
+     "koBody": "우주비행사 두 명이 국제우주정거장의 고장 난 펌프를 고치기 위해 6시간 우주유영을 마쳤습니다. 아닐 메넌과 조슈아 쿠트릭은 성탄 전날에 고치려다 반복되는 문제를 겪었습니다. 이번에는 오래된 펌프를 안전하게 떼어 내고 새 펌프를 연결했습니다.",
+     "words": [
+      {
+       "w": "faulty",
+       "r": "adj. /ˈfɔːlti/",
+       "m": "고장 난"
+      },
+      {
+       "w": "repeated",
+       "r": "adj. /rɪˈpiːtɪd/",
+       "m": "반복되는"
+      },
+      {
+       "w": "remove",
+       "r": "v. /rɪˈmuːv/",
+       "m": "떼어 내다, 치우다"
+      },
+      {
+       "w": "connect",
+       "r": "v. /kəˈnekt/",
+       "m": "연결하다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261228_intro_3",
+     "date": "2026-12-28",
+     "tag": "날씨",
+     "emoji": "❄️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo",
+     "sourceTitle": "US northeast braces for another powerful winter storm",
+     "sourceTime": "2026-12-28 02:48 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "A Powerful Winter Storm Is Heading for the US Northeast",
+     "body": "A powerful winter storm is expected to hit the northeastern United States and Canada late on Sunday. The storm will bring snow, rain and strong winds to cities from North Carolina to Maine. Flood alerts have been issued for New York and Washington, D.C., and more than 700 flights have been canceled.",
+     "koTitle": "강력한 겨울 폭풍, 미국 북동부로 향해",
+     "koBody": "강력한 겨울 폭풍이 일요일 늦게 미국 북동부와 캐나다를 강타할 것으로 예상됩니다. 이 폭풍은 노스캐롤라이나에서 메인까지의 도시들에 눈과 비, 강풍을 몰고 올 것입니다. 뉴욕과 워싱턴 D.C.에는 홍수 경보가 내려졌고, 700편 넘는 항공편이 취소되었습니다.",
+     "words": [
+      {
+       "w": "forecast",
+       "r": "v. /ˈfɔːrkæst/",
+       "m": "예보하다, 예상하다"
+      },
+      {
+       "w": "alert",
+       "r": "n. /əˈlɜːrt/",
+       "m": "경보"
+      },
+      {
+       "w": "issue",
+       "r": "v. /ˈɪʃuː/",
+       "m": "발령하다, 내리다"
+      },
+      {
+       "w": "flood",
+       "r": "n. /flʌd/",
+       "m": "홍수"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261228_beginner_1",
+     "date": "2026-12-28",
+     "tag": "문화",
+     "emoji": "📚",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c5n44x07mrx8o",
+     "sourceTitle": "Rare The Hobbit book found in Oxfam sells for £5,200",
+     "sourceTime": "2026-12-28 03:01 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Rare 1942 The Hobbit Sells for £5,200 at Auction",
+     "body": "A rare 1942 edition of The Hobbit was donated to an Oxfam bookshop on Portobello Road in west London. The shop's assistant manager first thought the small, worn book was not worth much, but it sold at auction for £5,200. It was part of the third print run, and only 1,500 copies were made.",
+     "koTitle": "1942년 희귀 ‘호빗’, 경매에서 5,200파운드에 팔려",
+     "koBody": "1942년에 나온 희귀한 ‘호빗’ 판본이 서런던 포터벨로 로드의 옥스팜 서점에 기부되었습니다. 서점 부매니저는 작고 낡은 책이라 별로 값어치가 없을 거라고 처음 생각했지만, 이 책은 경매에서 5,200파운드에 팔렸습니다. 세 번째 인쇄분 가운데 한 권으로, 1,500부만 찍혔습니다.",
+     "words": [
+      {
+       "w": "worn",
+       "r": "adj. /wɔːrn/",
+       "m": "낡은, 닳은"
+      },
+      {
+       "w": "worth",
+       "r": "adj. /wɜːrθ/",
+       "m": "~의 가치가 있는"
+      },
+      {
+       "w": "print run",
+       "r": "n.",
+       "m": "인쇄 부수"
+      },
+      {
+       "w": "copy",
+       "r": "n. /ˈkɑːpi/",
+       "m": "한 부, 한 권"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261228_beginner_2",
+     "date": "2026-12-28",
+     "tag": "과학",
+     "emoji": "🚀",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/videos/cm700qxlwqylo",
+     "sourceTitle": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
+     "sourceTime": "2026-12-28 04:07 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Astronauts Complete Six-Hour Spacewalk to Fix ISS Pump",
+     "body": "Two astronauts, Anil Menon and Joshua Kutryk, completed a six-hour spacewalk to repair a faulty pump on the International Space Station. The pump shut down unexpectedly earlier this week, and a first attempt on Christmas Eve ran into repeated problems. During this spacewalk, the astronauts safely removed and stored the faulty pump and secured the wires to a new unit. A third spacewalk is expected to fix a cooling problem, but NASA said it will not happen before December 29.",
+     "koTitle": "우주비행사들, ISS 펌프 고치려 6시간 우주유영 완료",
+     "koBody": "우주비행사 아닐 메넌과 조슈아 쿠트릭이 국제우주정거장의 고장 난 펌프를 고치기 위해 6시간 우주유영을 마쳤습니다. 이 펌프는 이번 주 초 예상치 못하게 멈췄고, 성탄 전날 첫 시도에서는 반복되는 문제가 생겼습니다. 이번 우주유영에서 우주비행사들은 고장 난 펌프를 안전하게 떼어 내 보관하고 새 장치에 전선을 고정했습니다. 냉각 문제를 해결할 세 번째 우주유영이 예정되어 있지만, NASA는 12월 29일 전에는 없을 것이라고 밝혔습니다.",
+     "words": [
+      {
+       "w": "unexpectedly",
+       "r": "adv. /ˌʌnɪkˈspektɪdli/",
+       "m": "예상치 못하게"
+      },
+      {
+       "w": "attempt",
+       "r": "n. /əˈtempt/",
+       "m": "시도"
+      },
+      {
+       "w": "store",
+       "r": "v. /stɔːr/",
+       "m": "보관하다"
+      },
+      {
+       "w": "unit",
+       "r": "n. /ˈjuːnɪt/",
+       "m": "장치, 부품"
+      },
+      {
+       "w": "wire",
+       "r": "n. /ˈwaɪər/",
+       "m": "전선"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261228_beginner_3",
+     "date": "2026-12-28",
+     "tag": "날씨",
+     "emoji": "❄️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo",
+     "sourceTitle": "US northeast braces for another powerful winter storm",
+     "sourceTime": "2026-12-28 02:48 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "US Northeast Braces for Another Powerful Winter Storm",
+     "body": "A powerful winter storm is forecast to hit the northeastern United States and Canada late on Sunday, bringing snow, rain and winds of up to 60 mph. Flood alerts have been issued for New York and Washington, D.C., and more than 3,450 flights were delayed and 700 canceled on Sunday. The National Weather Service warned that the storm could intensify quickly, and New York's governor told residents to avoid travel during the worst of the weather.",
+     "koTitle": "미국 북동부, 또 다른 강력한 겨울 폭풍 대비",
+     "koBody": "강력한 겨울 폭풍이 일요일 늦게 미국 북동부와 캐나다를 강타할 것으로 예보되며 눈과 비, 최대 시속 60마일의 바람을 몰고 올 전망입니다. 뉴욕과 워싱턴 D.C.에는 홍수 경보가 내려졌고, 일요일 3,450편 넘는 항공편이 지연되고 700편이 취소되었습니다. 미국 국립기상청은 폭풍이 빠르게 강해질 수 있다고 경고했고, 뉴욕 주지사는 주민들에게 날씨가 가장 나쁠 때는 이동을 피하라고 당부했습니다.",
+     "words": [
+      {
+       "w": "brace",
+       "r": "v. /breɪs/",
+       "m": "대비하다"
+      },
+      {
+       "w": "mph",
+       "r": "abbr.",
+       "m": "시속 마일"
+      },
+      {
+       "w": "intensify",
+       "r": "v. /ɪnˈtensɪfaɪ/",
+       "m": "강해지다, 강화되다"
+      },
+      {
+       "w": "resident",
+       "r": "n. /ˈrezɪdənt/",
+       "m": "주민"
+      },
+      {
+       "w": "delay",
+       "r": "v. /dɪˈleɪ/",
+       "m": "지연시키다"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261228_intermediate_1",
+     "date": "2026-12-28",
+     "tag": "문화",
+     "emoji": "📚",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c5n44x07mrx8o",
+     "sourceTitle": "Rare The Hobbit book found in Oxfam sells for £5,200",
+     "sourceTime": "2026-12-28 03:01 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Rare The Hobbit Found in a London Charity Shop Sells for £5,200",
+     "body": "A rare 1942 edition of The Hobbit, donated to an Oxfam bookshop on Portobello Road, has sold at auction for £5,200. The book was part of the third print run of 1,500 copies, with a green cover and black-and-white illustrations by JRR Tolkien. The shop's assistant manager said she did not suspect the small, worn book would be so valuable until she checked online. It was the second valuable book to reach the shop this year, after a first edition of To Kill a Mockingbird.",
+     "koTitle": "런던 자선 서점에 들어온 희귀 ‘호빗’, 5,200파운드에 팔려",
+     "koBody": "포터벨로 로드의 옥스팜 서점에 기부된 1942년 희귀판 ‘호빗’이 경매에서 5,200파운드에 팔렸습니다. 이 책은 1,500부를 찍은 세 번째 인쇄분 가운데 한 권으로, 초록색 표지와 JRR 톨킨의 흑백 삽화가 들어 있습니다. 서점 부매니저는 온라인에서 확인하기 전까지 작고 낡은 책이 그렇게 값질 줄 몰랐다고 말했습니다. 이 서점에 올해 들어온 두 번째 값진 책으로, 앞서 ‘앵무새 죽이기’ 초판본이 있었습니다.",
+     "words": [
+      {
+       "w": "illustration",
+       "r": "n. /ˌɪləˈstreɪʃn/",
+       "m": "삽화"
+      },
+      {
+       "w": "suspect",
+       "r": "v. /səˈspekt/",
+       "m": "짐작하다, 의심하다"
+      },
+      {
+       "w": "valuable",
+       "r": "adj. /ˈvæljuəbl/",
+       "m": "값진, 귀중한"
+      },
+      {
+       "w": "edition",
+       "r": "n. /ɪˈdɪʃn/",
+       "m": "판본"
+      },
+      {
+       "w": "donate",
+       "r": "v. /ˈdoʊneɪt/",
+       "m": "기부하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261228_intermediate_2",
+     "date": "2026-12-28",
+     "tag": "과학",
+     "emoji": "🚀",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/videos/cm700qxlwqylo",
+     "sourceTitle": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
+     "sourceTime": "2026-12-28 04:07 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Astronauts Complete Six-Hour Spacewalk to Replace Faulty ISS Pump",
+     "body": "Two astronauts finished a six-hour spacewalk on Sunday to repair a faulty pump that shut down unexpectedly on the International Space Station earlier this week. Anil Menon and Joshua Kutryk had already tried to fix the problem on Christmas Eve, but they ran into repeated problems. This time the pair safely removed and stored the faulty pump and secured the electrical wires to a new pump unit. Two crew members are expected to go outside for a third spacewalk to resolve the cooling issue, which NASA said would not take place before December 29.",
+     "koTitle": "우주비행사들, 고장 난 ISS 펌프 교체 위해 6시간 우주유영",
+     "koBody": "우주비행사 두 명이 이번 주 초 국제우주정거장에서 예상치 못하게 멈춘 고장 난 펌프를 고치기 위해 일요일 6시간 우주유영을 마쳤습니다. 아닐 메넌과 조슈아 쿠트릭은 성탄 전날 이미 문제를 해결하려 했지만 반복되는 문제를 겪었습니다. 이번에는 두 사람이 고장 난 펌프를 안전하게 떼어 내 보관하고 새 펌프 장치에 전선을 고정했습니다. 냉각 문제를 해결할 세 번째 우주유영에는 승무원 두 명이 다시 나갈 예정이지만, NASA는 12월 29일 전에는 진행하지 않겠다고 밝혔습니다.",
+     "words": [
+      {
+       "w": "shut down",
+       "r": "phr. v.",
+       "m": "멈추다, 꺼지다"
+      },
+      {
+       "w": "electrical",
+       "r": "adj. /ɪˈlektrɪkl/",
+       "m": "전기의, 전기 관련의"
+      },
+      {
+       "w": "crew",
+       "r": "n. /kruː/",
+       "m": "승무원, 대원"
+      },
+      {
+       "w": "resolve",
+       "r": "v. /rɪˈzɑːlv/",
+       "m": "해결하다"
+      },
+      {
+       "w": "issue",
+       "r": "n. /ˈɪʃuː/",
+       "m": "문제, 사안"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261228_intermediate_3",
+     "date": "2026-12-28",
+     "tag": "날씨",
+     "emoji": "❄️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo",
+     "sourceTitle": "US northeast braces for another powerful winter storm",
+     "sourceTime": "2026-12-28 02:48 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "US Northeast Braces for Another Powerful Winter Storm",
+     "body": "A powerful storm is forecast to hit the northeastern United States and Canada late on Sunday, bringing snow, rain and winds of up to 60 mph that could knock down power lines. Flood alerts have been issued for New York and Washington, D.C., and more than 3,450 flights were delayed and 700 canceled by midday Sunday. The National Weather Service said the storm could explosively intensify into a bomb cyclone, and up to 3 inches of rain and more than a foot of snow are expected in some areas. New York Governor Kathy Hochul urged residents to avoid travel during the worst of the weather.",
+     "koTitle": "미국 북동부, 또 다른 강력한 겨울 폭풍 대비",
+     "koBody": "강력한 폭풍이 일요일 늦게 미국 북동부와 캐나다를 강타할 것으로 예보되며, 전선을 끊을 수 있는 최대 시속 60마일의 바람과 눈, 비를 몰고 올 전망입니다. 뉴욕과 워싱턴 D.C.에는 홍수 경보가 내려졌고, 일요일 정오까지 3,450편 넘는 항공편이 지연되고 700편이 취소되었습니다. 미국 국립기상청은 이 폭풍이 ‘폭탄 사이클론’으로 급격히 강해질 수 있다고 했으며, 일부 지역에는 최대 3인치의 비와 1피트가 넘는 눈이 예상됩니다. 뉴욕 주지사 캐시 호컬은 주민들에게 날씨가 가장 나쁠 때 이동을 피하라고 촉구했습니다.",
+     "words": [
+      {
+       "w": "power line",
+       "r": "n.",
+       "m": "전선, 송전선"
+      },
+      {
+       "w": "explosively",
+       "r": "adv. /ɪkˈsploʊsɪvli/",
+       "m": "폭발적으로"
+      },
+      {
+       "w": "bomb cyclone",
+       "r": "n.",
+       "m": "폭탄 사이클론 (급격히 발달한 저기압)"
+      },
+      {
+       "w": "urge",
+       "r": "v. /ɜːrdʒ/",
+       "m": "촉구하다, 권고하다"
+      },
+      {
+       "w": "midday",
+       "r": "n. /ˌmɪdˈdeɪ/",
+       "m": "정오"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261228_advanced_1",
+     "date": "2026-12-28",
+     "tag": "문화",
+     "emoji": "📚",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c5n44x07mrx8o",
+     "sourceTitle": "Rare The Hobbit book found in Oxfam sells for £5,200",
+     "sourceTime": "2026-12-28 03:01 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "A 1942 The Hobbit Donated to an Oxfam Shop Sells at Auction for £5,200",
+     "body": "A 1942 edition of The Hobbit from the novel's third print run has sold at auction for £5,200 after being donated to an Oxfam bookshop on Portobello Road in west London. The book, one of 1,500 copies featuring a green cover and black-and-white illustrations by JRR Tolkien, was handed in together with early prints of The Lord of the Rings that sold for £900. The shop's assistant manager said she had no idea the small, worn volume was worth thousands until a quick online search, and the shop's manager called it an incredible find. It was the second valuable donation to the shop this year, after a first edition of Harper Lee's To Kill a Mockingbird went to the British Library, and Tolkien's classic has now sold more than 100 million copies worldwide.",
+     "koTitle": "옥스팜에 기부된 1942년 ‘호빗’, 경매서 5,200파운드에 낙찰",
+     "koBody": "소설 ‘호빗’의 세 번째 인쇄분인 1942년 판본이 서런던 포터벨로 로드의 옥스팜 서점에 기부된 뒤 경매에서 5,200파운드에 팔렸습니다. 초록색 표지와 JRR 톨킨의 흑백 삽화가 있는 1,500부 가운데 한 권인 이 책은 900파운드에 팔린 ‘반지의 제왕’ 초기 인쇄본들과 함께 기부되었습니다. 서점 부매니저는 온라인에서 잠깐 검색하기 전까지 작고 낡은 책이 수천 파운드의 가치가 있을 줄 몰랐다고 했고, 서점 매니저는 믿기 어려운 발견이라고 평가했습니다. 올해 이 서점에 들어온 두 번째 값진 기부로, 앞서 해퍼 리의 ‘앵무새 죽이기’ 초판본은 영국 국립도서관에 들어갔으며, 톨킨의 이 고전은 전 세계에서 1억 부 넘게 팔렸습니다.",
+     "words": [
+      {
+       "w": "print run",
+       "r": "n.",
+       "m": "인쇄 부수"
+      },
+      {
+       "w": "volume",
+       "r": "n. /ˈvɑːljuːm/",
+       "m": "책 한 권"
+      },
+      {
+       "w": "incredible",
+       "r": "adj. /ɪnˈkredəbl/",
+       "m": "믿기 어려운, 놀라운"
+      },
+      {
+       "w": "donation",
+       "r": "n. /doʊˈneɪʃn/",
+       "m": "기부, 기증품"
+      },
+      {
+       "w": "feature",
+       "r": "v. /ˈfiːtʃər/",
+       "m": "~을 갖추다, 특징으로 하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261228_advanced_2",
+     "date": "2026-12-28",
+     "tag": "과학",
+     "emoji": "🚀",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/videos/cm700qxlwqylo",
+     "sourceTitle": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
+     "sourceTime": "2026-12-28 04:07 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Astronauts Finish Six-Hour Spacewalk to Replace a Faulty Pump on the ISS",
+     "body": "Two astronauts completed a six-hour spacewalk on Sunday to replace a faulty pump that shut down unexpectedly on the International Space Station earlier this week, following an unsuccessful attempt on Christmas Eve that ran into repeated problems. Anil Menon and Joshua Kutryk safely removed and stored the broken pump and secured the electrical wires to a new pump unit, NASA said. A third spacewalk is expected in the coming days to resolve the cooling issue that the failure caused, though the agency has said it will not take place before December 29. The repairs highlight how even a single failed component can interrupt the station's life-support systems and require carefully planned trips outside the station.",
+     "koTitle": "우주비행사들, ISS 고장 펌프 교체 위해 6시간 우주유영 마쳐",
+     "koBody": "우주비행사 두 명이 이번 주 초 국제우주정거장에서 예상치 못하게 멈춘 고장 난 펌프를 교체하기 위해 일요일 6시간 우주유영을 마쳤습니다. 성탄 전날 시도는 반복되는 문제로 성공하지 못했습니다. NASA에 따르면 아닐 메넌과 조슈아 쿠트릭은 고장 난 펌프를 안전하게 떼어 내 보관하고 새 펌프 장치에 전선을 고정했습니다. 이 고장으로 생긴 냉각 문제를 해결할 세 번째 우주유영이 며칠 안에 예정되어 있지만, NASA는 12월 29일 전에는 하지 않겠다고 밝혔습니다. 이번 수리는 부품 하나가 고장 나도 정거장의 생명 유지 장치가 멈출 수 있어, 치밀하게 계획된 선외 활동이 필요하다는 점을 보여 줍니다.",
+     "words": [
+      {
+       "w": "unsuccessful",
+       "r": "adj. /ˌʌnsəkˈsesfl/",
+       "m": "성공하지 못한"
+      },
+      {
+       "w": "component",
+       "r": "n. /kəmˈpoʊnənt/",
+       "m": "부품, 구성 요소"
+      },
+      {
+       "w": "interrupt",
+       "r": "v. /ˌɪntəˈrʌpt/",
+       "m": "중단시키다, 방해하다"
+      },
+      {
+       "w": "life-support",
+       "r": "n. /ˈlaɪf səpɔːrt/",
+       "m": "생명 유지"
+      },
+      {
+       "w": "agency",
+       "r": "n. /ˈeɪdʒənsi/",
+       "m": "기관, 정부 기구"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261228_advanced_3",
+     "date": "2026-12-28",
+     "tag": "날씨",
+     "emoji": "❄️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo",
+     "sourceTitle": "US northeast braces for another powerful winter storm",
+     "sourceTime": "2026-12-28 02:48 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "US Northeast Braces for Another Powerful Winter Storm as Travel Disrupts",
+     "body": "A powerful nor'easter is forecast to hit the northeastern United States and Canada late on Sunday, pelting the Atlantic coast from North Carolina to Maine with snow, rain and winds of up to 60 mph that could bring down power lines. Flood alerts have been issued for major cities including New York and Washington, D.C., and by midday Sunday more than 3,450 flights had been delayed and more than 700 canceled, according to the flight tracker FlightAware. The National Weather Service warned that conditions would deteriorate very rapidly and that the storm could explosively intensify into a bomb cyclone, with up to 3 inches of rain and more than a foot of snow expected in upstate New York. The system arrives days after an earlier storm flooded roads and grounded flights on Christmas Day, leaving about 12,000 customers in Maine without power, and New York Governor Kathy Hochul urged travelers to pack emergency supplies and avoid travel during the worst of the weather.",
+     "koTitle": "미국 북동부, 또 다른 강력한 겨울 폭풍 대비… 여행 차질 확산",
+     "koBody": "강력한 노어이스터(북동풍 폭풍)가 일요일 늦게 미국 북동부와 캐나다를 강타할 것으로 예보되며, 노스캐롤라이나에서 메인까지 대서양 연안에 눈과 비, 전선을 끊을 수 있는 최대 시속 60마일의 바람을 몰고 올 전망입니다. 뉴욕과 워싱턴 D.C.를 비롯한 주요 도시에는 홍수 경보가 내려졌고, 항공편 추적 사이트 플라이트어웨어에 따르면 일요일 정오까지 3,450편 넘게 지연되고 700편 넘게 취소되었습니다. 미국 국립기상청은 상황이 매우 빠르게 나빠질 수 있고 폭풍이 ‘폭탄 사이클론’으로 급격히 강해질 수 있다고 경고했으며, 뉴욕주 북부에는 최대 3인치의 비와 1피트 넘는 눈이 예상됩니다. 이 폭풍은 성탄절에 도로를 침수시키고 항공편을 멈춰 메인주 약 1만 2천 가구를 정전에 빠뜨린 앞선 폭풍으로부터 며칠 만에 찾아오는 것이며, 캐시 호컬 뉴욕 주지사는 여행객들에게 비상용품을 챙기고 날씨가 가장 나쁠 때는 이동을 피하라고 당부했습니다.",
+     "words": [
+      {
+       "w": "nor'easter",
+       "r": "n. /ˌnɔːrˈiːstər/",
+       "m": "북동풍 폭풍"
+      },
+      {
+       "w": "deteriorate",
+       "r": "v. /dɪˈtɪriəreɪt/",
+       "m": "악화되다"
+      },
+      {
+       "w": "ground",
+       "r": "v. /ɡraʊnd/",
+       "m": "이륙하지 못하게 하다, 운항 중단시키다"
+      },
+      {
+       "w": "pelting",
+       "r": "v. /ˈpeltɪŋ/",
+       "m": "세차게 때리는"
+      },
+      {
+       "w": "bomb cyclone",
+       "r": "n.",
+       "m": "폭탄 사이클론"
+      }
+     ]
+    }
+   ]
+  },
   "2026-12-27": {
    "starter": [
     {

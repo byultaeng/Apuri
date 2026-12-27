@@ -1,0 +1,1687 @@
+{
+ "day": 14,
+ "date": "2026-12-28",
+ "note": "Fluentia Day 14 EN 5단계 + JP N1 콘텐츠. JP N5~N2는 fluentia_jp_levels.json에 반영. 배포본 HTML에 제자리 패치한다.",
+ "en": {
+  "levels": {
+   "enz": {
+    "grammars": [
+     {
+      "grammar": "buy vs pay for",
+      "desc": "\"물건을 사다 vs 값을 치르다\" (buy + 물건 / pay for + 물건)",
+      "detail": [
+       "<strong>형태</strong>: buy + 물건 (I bought this basket.) / pay for + 물건 (I paid for this basket.)",
+       "<strong>뜻</strong>: buy는 물건을 손에 넣는 것, pay for는 그 물건의 값을 돈으로 내는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I bought a basket.(바구니를 샀다: 물건) / I paid for the basket.(바구니 값을 냈다: 돈) — 돈을 내는 말이면 pay for를 써요.",
+       "<strong>기본 예문</strong>: I bought a new basket. (새 바구니를 샀어요.) / I paid for the basket at the counter. (계산대에서 바구니 값을 냈어요.)"
+      ]
+     },
+     {
+      "grammar": "cost vs spend",
+      "desc": "\"값이 ~이다 vs 돈을 쓰다\" (물건이 주어면 cost / 사람이 주어면 spend)",
+      "detail": [
+       "<strong>형태</strong>: 물건 + cost + 금액 (The shirt costs 20 dollars.) / 사람 + spend + 금액 (I spent 20 dollars.)",
+       "<strong>뜻</strong>: cost는 물건의 값이 얼마인지 말하고, spend는 사람이 돈을 쓰는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The tag says the shirt costs 20 dollars.(셔츠 값이 20달러다: 물건) / I spent 20 dollars on the shirt.(셔츠에 20달러를 썼다: 사람) — 주어가 물건이면 cost예요.",
+       "<strong>기본 예문</strong>: This tag says the shirt costs 20 dollars. (이 태그에는 셔츠가 20달러라고 적혀 있어요.) / I spent all my coins on a cold drink. (동전을 다 써서 차가운 음료를 샀어요.)"
+      ]
+     },
+     {
+      "grammar": "for sale vs on sale",
+      "desc": "\"팔고 있는 vs 할인 중인\" (전치사 하나로 뜻이 달라짐)",
+      "detail": [
+       "<strong>형태</strong>: be for sale (This bag is for sale.) / be on sale (These shoes are on sale.)",
+       "<strong>뜻</strong>: for sale은 팔려고 내놓은 것, on sale은 값이 깎여 할인 중이라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: This bag is for sale.(이 가방은 팔고 있다: 판매 중) / These shoes are on sale.(이 신발은 할인 중이다: 세일) — 값이 깎였으면 on sale이에요.",
+       "<strong>기본 예문</strong>: This bag is for sale, but it is not cheap. (이 가방은 팔고 있지만 싸지 않아요.) / These shoes are on sale this week. (이 신발은 이번 주 할인 중이에요.)"
+      ]
+     },
+     {
+      "grammar": "try on vs try",
+      "desc": "\"입어 보다 vs 시도하다\" (옷·신발 뒤에는 try on)",
+      "detail": [
+       "<strong>형태</strong>: try on + 옷·신발 (Can I try on this coat?) / try + to 동사 (Please try to ask.)",
+       "<strong>뜻</strong>: try on은 옷이나 신발을 몸에 대어 보는 것, try는 해 보려고 노력하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Can I try on this coat?(이 코트를 입어 봐도 될까요?: 옷) / Please try to ask the clerk.(점원에게 꼭 물어보세요: 시도) — 옷을 입어 보면 try on이에요.",
+       "<strong>기본 예문</strong>: Can I try on this coat in a bigger size? (이 코트를 더 큰 사이즈로 입어 봐도 될까요?) / Please try to ask the clerk for a new tag. (점원에게 새 태그를 달라고 말해 보세요.)"
+      ]
+     },
+     {
+      "grammar": "in cash vs by card",
+      "desc": "\"현금으로 vs 카드로\" (결제 수단 앞 전치사)",
+      "detail": [
+       "<strong>형태</strong>: pay in cash (Can I pay in cash?) / pay by card (I will pay by card.)",
+       "<strong>뜻</strong>: 현금으로 낼 때는 in cash, 카드로 낼 때는 by card라고 해요.",
+       "<strong>헷갈리는 포인트</strong>: Can I pay in cash here?(여기서 현금으로 낼 수 있어요?: 현금) / I will pay by card.(카드로 낼게요: 카드) — 돈의 종류 앞에는 in, 수단 앞에는 by예요.",
+       "<strong>기본 예문</strong>: Can I pay in cash at this counter? (이 계산대에서 현금으로 낼 수 있어요?) / I will pay by card and get my change. (카드로 내고 거스름돈을 받을게요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enzw131",
+      "w": "cash",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "현금",
+      "ex": "I paid in cash for the basket.",
+      "exm": "바구니 값은 현금으로 냈어요."
+     },
+     {
+      "id": "enzw132",
+      "w": "sale",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "세일, 할인 판매",
+      "ex": "The store is having a big sale today.",
+      "exm": "가게에서 오늘 큰 세일을 해요."
+     },
+     {
+      "id": "enzw133",
+      "w": "clerk",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "점원, 사무원",
+      "ex": "The clerk gave me a receipt.",
+      "exm": "점원이 영수증을 주었어요."
+     },
+     {
+      "id": "enzw134",
+      "w": "counter",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "계산대, 카운터",
+      "ex": "Please leave your basket at the counter.",
+      "exm": "바구니는 계산대에 두고 가세요."
+     },
+     {
+      "id": "enzw135",
+      "w": "basket",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "바구니",
+      "ex": "This basket is light and strong.",
+      "exm": "이 바구니는 가볍고 튼튼해요."
+     },
+     {
+      "id": "enzw136",
+      "w": "cart",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "카트, 손수레",
+      "ex": "We need a cart for these boxes.",
+      "exm": "이 상자들을 실을 카트가 필요해요."
+     },
+     {
+      "id": "enzw137",
+      "w": "size",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "크기, 사이즈",
+      "ex": "Do you have this shirt in a larger size?",
+      "exm": "이 셔츠 더 큰 사이즈 있나요?"
+     },
+     {
+      "id": "enzw138",
+      "w": "tag",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "꼬리표, 가격표",
+      "ex": "Check the price tag before you buy.",
+      "exm": "사기 전에 가격표를 확인하세요."
+     },
+     {
+      "id": "enzw139",
+      "w": "coin",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "동전",
+      "ex": "I found a coin under the chair.",
+      "exm": "의자 밑에서 동전을 하나 찾았어요."
+     },
+     {
+      "id": "enzw140",
+      "w": "change",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "거스름돈",
+      "ex": "Here is your change, twenty cents.",
+      "exm": "여기 거스름돈 20센트입니다."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enzs95",
+      "g": 0,
+      "ko": "이 바구니를 사고 싶어요.",
+      "t": "I want to buy this basket.",
+      "r": ""
+     },
+     {
+      "id": "enzs96",
+      "g": 0,
+      "ko": "카트 값은 계산대에서 내면 돼요.",
+      "t": "You can pay for the cart at the counter.",
+      "r": ""
+     },
+     {
+      "id": "enzs97",
+      "g": 1,
+      "ko": "이 태그에는 셔츠가 20달러라고 적혀 있어요.",
+      "t": "This tag says the shirt costs twenty dollars.",
+      "r": ""
+     },
+     {
+      "id": "enzs98",
+      "g": 1,
+      "ko": "동전을 사탕에 다 쓰지 마세요.",
+      "t": "Don't spend all your coins on candy.",
+      "r": ""
+     },
+     {
+      "id": "enzs99",
+      "g": 2,
+      "ko": "이 가방은 팔고 있지만 싸지 않아요.",
+      "t": "This bag is for sale, but it is not cheap.",
+      "r": ""
+     },
+     {
+      "id": "enzs100",
+      "g": 2,
+      "ko": "이 신발은 이번 주 할인 중이에요.",
+      "t": "These shoes are on sale this week.",
+      "r": ""
+     },
+     {
+      "id": "enzs101",
+      "g": 3,
+      "ko": "이 코트를 더 큰 사이즈로 입어 봐도 될까요?",
+      "t": "Can I try on this coat in a bigger size?",
+      "r": ""
+     },
+     {
+      "id": "enzs102",
+      "g": 3,
+      "ko": "점원에게 새 태그를 달라고 말해 보세요.",
+      "t": "Please try to ask the clerk for a new tag.",
+      "r": ""
+     },
+     {
+      "id": "enzs103",
+      "g": 4,
+      "ko": "이 계산대에서 현금으로 낼 수 있어요?",
+      "t": "Can I pay in cash at this counter?",
+      "r": ""
+     },
+     {
+      "id": "enzs104",
+      "g": 4,
+      "ko": "카드로 내고 거스름돈을 받을게요.",
+      "t": "I will pay by card and get my change.",
+      "r": ""
+     }
+    ]
+   },
+   "eni": {
+    "grammars": [
+     {
+      "grammar": "in vs into",
+      "desc": "\"안에 (상태) vs 안으로 (이동)\" (머무는 자리 vs 들어가는 움직임)",
+      "detail": [
+       "<strong>형태</strong>: in + 장소 (is in the hallway) / into + 장소 (walk into the building)",
+       "<strong>뜻</strong>: in은 안에 있는 상태, into는 밖에서 안으로 들어가는 움직임이에요.",
+       "<strong>헷갈리는 포인트</strong>: The elevator is in the hallway.(엘리베이터가 복도 안에 있다: 상태) / Walk into the building.(건물 안으로 걸어 들어가라: 이동) — 움직임이 있으면 into예요.",
+       "<strong>기본 예문</strong>: The elevator is in the hallway on the left. (엘리베이터는 왼쪽 복도 안에 있어요.) / Walk into the building through the front gate. (정문을 통해 건물 안으로 걸어 들어가세요.)"
+      ]
+     },
+     {
+      "grammar": "on vs onto",
+      "desc": "\"위에 (상태) vs 위로 (올라가는 이동)\" (이미 올라가 있음 vs 올라가는 동작)",
+      "detail": [
+       "<strong>형태</strong>: on + 장소 (stand on the escalator) / onto + 장소 (step onto the staircase)",
+       "<strong>뜻</strong>: on은 위에 있는 상태, onto는 위로 올라가는 움직임이에요.",
+       "<strong>헷갈리는 포인트</strong>: Stand on the right side of the escalator.(에스컬레이터 위에 서라: 상태) / Step onto the staircase.(계단 위로 올라서라: 이동) — 올라가는 동작이면 onto예요.",
+       "<strong>기본 예문</strong>: Stand on the right side of the escalator. (에스컬레이터 오른쪽에 서 주세요.) / Step onto the staircase and go up one floor. (계단에 올라서서 한 층 올라가세요.)"
+      ]
+     },
+     {
+      "grammar": "to vs toward",
+      "desc": "\"~까지 (도착점) vs ~쪽으로 (방향)\" (도착 vs 가는 방향)",
+      "detail": [
+       "<strong>형태</strong>: walk to + 도착점 (walk to the corner) / walk toward + 방향 (walk toward the tunnel)",
+       "<strong>뜻</strong>: to는 그곳에 다다르는 것, toward는 그쪽 방향으로 가는 것만 말해요.",
+       "<strong>헷갈리는 포인트</strong>: Walk to the corner.(모퉁이까지 걸어가라: 도착) / He walked toward the tunnel.(터널 쪽으로 걸어갔다: 방향) — 도착했는지가 중요하면 to예요.",
+       "<strong>기본 예문</strong>: Walk to the corner and turn left at the gate. (모퉁이까지 걸어가서 정문에서 왼쪽으로 도세요.) / He walked toward the tunnel but stopped. (그는 터널 쪽으로 걸어가다가 멈췄어요.)"
+      ]
+     },
+     {
+      "grammar": "through vs across",
+      "desc": "\"안을 통과 vs 가로질러 건너기\" (긴 통로 안 vs 넓은 면 위)",
+      "detail": [
+       "<strong>형태</strong>: through + 터널·문 (go through the tunnel) / across + 길·다리 (walk across the avenue)",
+       "<strong>뜻</strong>: through는 안쪽 공간을 지나가는 것, across는 넓은 면을 가로질러 건너는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Go through the tunnel.(터널 안을 지나가라: 통과) / Walk across the avenue.(대로를 가로질러 건너라: 횡단) — 길을 건너면 across예요.",
+       "<strong>기본 예문</strong>: Go through the tunnel to reach the next avenue. (다음 대로에 가려면 터널을 지나가세요.) / Use the crossing to walk across the avenue. (대로를 건너려면 횡단보도를 이용하세요.)"
+      ]
+     },
+     {
+      "grammar": "between vs among",
+      "desc": "\"둘 사이 vs 셋 이상 가운데\" (개수로 구분)",
+      "detail": [
+       "<strong>형태</strong>: between A and B (between the staircase and the gate) / among + 복수 (among the busiest spots)",
+       "<strong>뜻</strong>: between은 둘 사이, among은 셋 이상의 가운데예요.",
+       "<strong>헷갈리는 포인트</strong>: between the staircase and the gate.(계단과 정문 사이: 둘) / among the busiest spots.(가장 붐비는 곳들 가운데: 셋 이상) — 이름이 둘이면 between이에요.",
+       "<strong>기본 예문</strong>: The elevator is between the staircase and the gate. (엘리베이터는 계단과 정문 사이에 있어요.) / The hallway is among the busiest spots in this block. (이 블록에서 복도는 가장 붐비는 곳 중 하나예요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "eniw131",
+      "w": "hallway",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "복도",
+      "ex": "The bathroom is at the end of the hallway.",
+      "exm": "화장실은 복도 끝에 있어요."
+     },
+     {
+      "id": "eniw132",
+      "w": "elevator",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "엘리베이터",
+      "ex": "Take the elevator to the fifth floor.",
+      "exm": "엘리베이터를 타고 5층으로 가세요."
+     },
+     {
+      "id": "eniw133",
+      "w": "escalator",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "에스컬레이터",
+      "ex": "The escalator is next to the stairs.",
+      "exm": "에스컬레이터는 계단 옆에 있어요."
+     },
+     {
+      "id": "eniw134",
+      "w": "staircase",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "계단",
+      "ex": "We walked up the staircase slowly.",
+      "exm": "우리는 계단을 천천히 올라갔어요."
+     },
+     {
+      "id": "eniw135",
+      "w": "crossing",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "횡단보도",
+      "ex": "Always look both ways at the crossing.",
+      "exm": "횡단보도에서는 항상 양쪽을 보세요."
+     },
+     {
+      "id": "eniw136",
+      "w": "block",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "블록, 구획",
+      "ex": "The bank is one block from here.",
+      "exm": "은행은 여기서 한 블록 거리예요."
+     },
+     {
+      "id": "eniw137",
+      "w": "avenue",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "대로, 큰길",
+      "ex": "This avenue is wide and busy.",
+      "exm": "이 대로는 넓고 붐벼요."
+     },
+     {
+      "id": "eniw138",
+      "w": "tunnel",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "터널",
+      "ex": "The train went through a long tunnel.",
+      "exm": "기차는 긴 터널을 지나갔어요."
+     },
+     {
+      "id": "eniw139",
+      "w": "gate",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "출입문, 정문",
+      "ex": "Please close the gate behind you.",
+      "exm": "뒤에 있는 문을 닫아 주세요."
+     },
+     {
+      "id": "eniw140",
+      "w": "corner",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "모퉁이",
+      "ex": "There is a coffee shop on the corner.",
+      "exm": "모퉁이에 커피숍이 있어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enis95",
+      "g": 0,
+      "ko": "엘리베이터는 왼쪽 복도 안에 있어요.",
+      "t": "The elevator is in the hallway on the left.",
+      "r": ""
+     },
+     {
+      "id": "enis96",
+      "g": 0,
+      "ko": "정문을 통해 건물 안으로 걸어 들어가세요.",
+      "t": "Walk into the building through the front gate.",
+      "r": ""
+     },
+     {
+      "id": "enis97",
+      "g": 1,
+      "ko": "에스컬레이터 오른쪽에 서 주세요.",
+      "t": "Stand on the right side of the escalator.",
+      "r": ""
+     },
+     {
+      "id": "enis98",
+      "g": 1,
+      "ko": "계단에 올라서서 한 층 올라가세요.",
+      "t": "Step onto the staircase and go up one floor.",
+      "r": ""
+     },
+     {
+      "id": "enis99",
+      "g": 2,
+      "ko": "모퉁이까지 걸어가서 정문에서 왼쪽으로 도세요.",
+      "t": "Walk to the corner and turn left at the gate.",
+      "r": ""
+     },
+     {
+      "id": "enis100",
+      "g": 2,
+      "ko": "그는 터널 쪽으로 걸어가다가 멈췄어요.",
+      "t": "He walked toward the tunnel but stopped.",
+      "r": ""
+     },
+     {
+      "id": "enis101",
+      "g": 3,
+      "ko": "다음 대로에 가려면 터널을 지나가세요.",
+      "t": "Go through the tunnel to reach the next avenue.",
+      "r": ""
+     },
+     {
+      "id": "enis102",
+      "g": 3,
+      "ko": "대로를 건너려면 횡단보도를 이용하세요.",
+      "t": "Use the crossing to walk across the avenue.",
+      "r": ""
+     },
+     {
+      "id": "enis103",
+      "g": 4,
+      "ko": "엘리베이터는 계단과 정문 사이에 있어요.",
+      "t": "The elevator is between the staircase and the gate.",
+      "r": ""
+     },
+     {
+      "id": "enis104",
+      "g": 4,
+      "ko": "이 블록에서 복도는 가장 붐비는 곳 중 하나예요.",
+      "t": "The hallway is among the busiest spots in this block.",
+      "r": ""
+     }
+    ]
+   },
+   "en": {
+    "grammars": [
+     {
+      "grammar": "ask for vs ask about",
+      "desc": "\"~을 달라고 요청하다 vs ~에 대해 묻다\" (무엇을 원함 vs 정보)",
+      "detail": [
+       "<strong>형태</strong>: ask for + 원하는 것 (ask for a reply) / ask about + 주제 (ask about the rules)",
+       "<strong>뜻</strong>: ask for는 그것을 달라고 요청하는 것, ask about은 그것에 대해 질문하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I asked for a reply.(답변을 달라고 요청했다: 요청) / She asked about the rules.(규칙에 대해 물었다: 질문) — 받고 싶은 것이 목적이면 ask for예요.",
+       "<strong>기본 예문</strong>: I asked for a reply to my application. (지원서에 대한 답변을 달라고 요청했어요.) / She asked about the permission rules for the event. (그녀는 행사 허가 규칙에 대해 물었어요.)"
+      ]
+     },
+     {
+      "grammar": "apply for vs apply to",
+      "desc": "\"~에 지원하다 vs ~에 적용되다\" (뒤에 오는 대상이 다름)",
+      "detail": [
+       "<strong>형태</strong>: apply for + 직장·장학금 (apply for a scholarship) / apply to + 사람·규칙·기관 (applies to every employee)",
+       "<strong>뜻</strong>: apply for는 무엇을 얻으려고 신청하는 것, apply to는 규칙이 대상에게 해당되는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I will apply for the job.(일자리에 지원하겠다: 신청) / This rule applies to every employee.(이 규칙은 모든 직원에게 적용된다: 해당) — 규칙이 미치면 apply to예요.",
+       "<strong>기본 예문</strong>: You can apply for a scholarship this week. (이번 주에 장학금을 신청할 수 있어요.) / Does this rule apply to temporary staff too? (이 규칙은 임시 직원에게도 적용되나요?)"
+      ]
+     },
+     {
+      "grammar": "care about vs care for",
+      "desc": "\"신경 쓰다·아끼다 vs 돌보다\" (관심 vs 보살핌)",
+      "detail": [
+       "<strong>형태</strong>: care about + 사람·일 (care about coworkers) / care for + 사람·동물 (care for his father)",
+       "<strong>뜻</strong>: care about은 마음 쓰고 중요하게 여기는 것, care for는 직접 돌보는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: She cares about her coworkers.(동료들을 아낀다: 관심) / He cares for his sick father.(병든 아버지를 돌본다: 보살핌) — 직접 돌보면 care for예요.",
+       "<strong>기본 예문</strong>: She cares about her coworkers and shows kindness. (그녀는 동료들을 아끼고 친절을 베풀어요.) / He cares for his sick father with respect and concern. (그는 존경과 염려를 담아 병든 아버지를 돌봐요.)"
+      ]
+     },
+     {
+      "grammar": "hear of vs hear from",
+      "desc": "\"~에 대해 들어 보다 vs ~에게서 소식을 듣다\" (소문 vs 연락)",
+      "detail": [
+       "<strong>형태</strong>: hear of + 사물·사람 (hear of that suggestion) / hear from + 사람 (hear from the manager)",
+       "<strong>뜻</strong>: hear of는 그런 것이 있다는 것을 들은 것, hear from은 그 사람에게서 연락을 받은 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I have not heard of that suggestion.(그 제안을 들어 본 적 없다: 소문) / We heard from the manager.(매니저에게서 연락을 받았다: 연락) — 사람이 직접 알려 오면 hear from이에요.",
+       "<strong>기본 예문</strong>: I have not heard of that suggestion before. (저는 그 제안을 전에 들어 본 적이 없어요.) / We heard from the manager after much consideration. (우리는 오랜 검토 끝에 매니저에게서 연락을 받았어요.)"
+      ]
+     },
+     {
+      "grammar": "think of vs think about",
+      "desc": "\"떠올리다 vs 곰곰이 생각하다\" (번뜩임 vs 숙고)",
+      "detail": [
+       "<strong>형태</strong>: think of + 떠오르는 것 (think of a way) / think about + 고민할 주제 (think about the offer)",
+       "<strong>뜻</strong>: think of는 생각이 떠오르는 것, think about은 시간을 두고 검토하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I cannot think of a way.(방법이 떠오르지 않는다: 떠오름) / Please think about the offer.(제안을 잘 생각해 보라: 숙고) — 아이디어가 없으면 think of예요.",
+       "<strong>기본 예문</strong>: I cannot think of a way to show my appreciation. (감사를 표할 방법이 떠오르지 않아요.) / Please think about the offer and send a response. (제안을 잘 생각해 보고 답변을 보내 주세요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "ew231",
+      "w": "application",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "지원서, 신청",
+      "ex": "Please send your application by Friday.",
+      "exm": "금요일까지 지원서를 보내 주세요."
+     },
+     {
+      "id": "ew232",
+      "w": "reply",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "답변, 회신",
+      "ex": "I am still waiting for a reply.",
+      "exm": "저는 아직 답변을 기다리고 있어요."
+     },
+     {
+      "id": "ew233",
+      "w": "response",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "응답, 반응",
+      "ex": "We got a quick response from the client.",
+      "exm": "고객에게서 빠른 응답을 받았어요."
+     },
+     {
+      "id": "ew234",
+      "w": "consideration",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "배려, 고려",
+      "ex": "Thank you for your kind consideration.",
+      "exm": "친절한 배려에 감사드립니다."
+     },
+     {
+      "id": "ew235",
+      "w": "concern",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "걱정, 관심",
+      "ex": "She showed real concern for the new staff.",
+      "exm": "그녀는 새 직원에게 진심 어린 관심을 보였어요."
+     },
+     {
+      "id": "ew236",
+      "w": "kindness",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "친절",
+      "ex": "I will never forget your kindness.",
+      "exm": "당신의 친절을 결코 잊지 않을게요."
+     },
+     {
+      "id": "ew237",
+      "w": "respect",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "존경, 존중",
+      "ex": "We should show respect to our elders.",
+      "exm": "우리는 어른들에게 존경을 보여야 해요."
+     },
+     {
+      "id": "ew238",
+      "w": "appreciation",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "감사, 고마움",
+      "ex": "I wrote a card to show my appreciation.",
+      "exm": "감사를 표하려고 카드를 썼어요."
+     },
+     {
+      "id": "ew239",
+      "w": "suggestion",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "제안",
+      "ex": "Your suggestion helped the whole team.",
+      "exm": "당신의 제안이 팀 전체에 도움이 됐어요."
+     },
+     {
+      "id": "ew240",
+      "w": "permission",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "허가, 허락",
+      "ex": "You need permission to enter this room.",
+      "exm": "이 방에 들어가려면 허가가 필요해요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "es103",
+      "g": 0,
+      "ko": "지원서에 대한 답변을 달라고 요청했어요.",
+      "t": "I asked for a reply to my application.",
+      "r": ""
+     },
+     {
+      "id": "es104",
+      "g": 0,
+      "ko": "그녀는 행사 허가 규칙에 대해 물었어요.",
+      "t": "She asked about the permission rules for the event.",
+      "r": ""
+     },
+     {
+      "id": "es105",
+      "g": 1,
+      "ko": "이번 주에 장학금을 신청할 수 있어요.",
+      "t": "You can apply for a scholarship this week.",
+      "r": ""
+     },
+     {
+      "id": "es106",
+      "g": 1,
+      "ko": "이 규칙은 임시 직원에게도 적용되나요?",
+      "t": "Does this rule apply to temporary staff too?",
+      "r": ""
+     },
+     {
+      "id": "es107",
+      "g": 2,
+      "ko": "그녀는 동료들을 아끼고 친절을 베풀어요.",
+      "t": "She cares about her coworkers and shows kindness.",
+      "r": ""
+     },
+     {
+      "id": "es108",
+      "g": 2,
+      "ko": "그는 존경과 염려를 담아 병든 아버지를 돌봐요.",
+      "t": "He cares for his sick father with respect and concern.",
+      "r": ""
+     },
+     {
+      "id": "es109",
+      "g": 3,
+      "ko": "저는 그 제안을 전에 들어 본 적이 없어요.",
+      "t": "I have not heard of that suggestion before.",
+      "r": ""
+     },
+     {
+      "id": "es110",
+      "g": 3,
+      "ko": "우리는 오랜 검토 끝에 매니저에게서 연락을 받았어요.",
+      "t": "We heard from the manager after much consideration.",
+      "r": ""
+     },
+     {
+      "id": "es111",
+      "g": 4,
+      "ko": "제안을 잘 생각해 보고 답변을 보내 주세요.",
+      "t": "Please think about the offer and send a response.",
+      "r": ""
+     },
+     {
+      "id": "es112",
+      "g": 4,
+      "ko": "감사를 표할 방법이 떠오르지 않아요.",
+      "t": "I cannot think of a way to show my appreciation.",
+      "r": ""
+     }
+    ]
+   },
+   "enm": {
+    "grammars": [
+     {
+      "grammar": "principal vs principle",
+      "desc": "\"주요한·교장 vs 원칙\" (뜻이 전혀 다른 철자 혼동)",
+      "detail": [
+       "<strong>형태</strong>: principal + 명사·사람 (the principal goal) / principle + 명사 (a basic principle)",
+       "<strong>뜻</strong>: principal은 ‘주요한’ 또는 ‘교장’, principle은 ‘원칙·법칙’이에요.",
+       "<strong>헷갈리는 포인트</strong>: the principal goal(주요 목표: 형용사) / the principle behind the rule(규칙 뒤의 원칙: 명사) — 끝이 -pal이면 주요한·교장이에요.",
+       "<strong>기본 예문</strong>: The manager explained the principle behind the new rule. (매니저가 새 규칙 뒤의 원칙을 설명했어요.) / The principal reason is that clients are averse to risk. (주요 이유는 고객들이 위험을 꺼리기 때문이에요.)"
+      ]
+     },
+     {
+      "grammar": "stationary vs stationery",
+      "desc": "\"움직이지 않는 vs 문구류\" (끝 글자 하나로 뜻이 갈림)",
+      "detail": [
+       "<strong>형태</strong>: stay·keep + stationary (keep the cart stationary) / stationery (order stationery)",
+       "<strong>뜻</strong>: stationary는 움직이지 않는 상태, stationery는 편지지·연필 같은 문구류예요.",
+       "<strong>헷갈리는 포인트</strong>: Keep the cart stationary.(카트를 움직이지 않게 두라: 형용사) / We ordered stationery.(문구류를 주문했다: 명사) — 끝이 -ary면 움직이지 않는다는 뜻이에요.",
+       "<strong>기본 예문</strong>: Please keep the cart stationary on the slope. (경사로에서는 카트를 움직이지 않게 두세요.) / We ordered stationery and paid to insure the parcel. (문구류를 주문하고 소포 보험료도 냈어요.)"
+      ]
+     },
+     {
+      "grammar": "allude vs elude",
+      "desc": "\"넌지시 언급하다 vs 피해 가다\" (발음이 비슷한 동사)",
+      "detail": [
+       "<strong>형태</strong>: allude to + 명사 (allude to a cost) / elude + 목적어 (elude the police)",
+       "<strong>뜻</strong>: allude는 직접 말하지 않고 넌지시 가리키는 것, elude는 붙잡히지 않게 빠져나가는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: allude to a hidden cost.(숨은 비용을 넌지시 언급한다: 언급) / elude the police.(경찰을 따돌린다: 회피) — allude 뒤에는 보통 to가 와요.",
+       "<strong>기본 예문</strong>: The report seems to allude to a hidden cost. (보고서는 숨은 비용을 넌지시 언급하는 것 같아요.) / We must not elude the discrete questions in the audit. (감사에서 나온 개별 질문을 피해 가면 안 돼요.)"
+      ]
+     },
+     {
+      "grammar": "flout vs flaunt",
+      "desc": "\"무시하다 vs 과시하다\" (규칙 vs 자기 자랑)",
+      "detail": [
+       "<strong>형태</strong>: flout + 규칙·법 (flout the parking rules) / flaunt + 자랑거리 (flaunt her new watch)",
+       "<strong>뜻</strong>: flout는 규칙을 대놓고 어기는 것, flaunt는 남에게 뽐내는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: flout the parking rules.(주차 규칙을 무시한다: 위반) / flaunt her new watch.(새 시계를 과시한다: 뽐냄) — 규칙 앞이면 flout이에요.",
+       "<strong>기본 예문</strong>: Some drivers flout the parking rules every day. (어떤 운전자들은 매일 주차 규칙을 무시해요.) / She likes to flaunt her new watch at meetings. (그녀는 회의에서 새 시계를 과시하길 좋아해요.)"
+      ]
+     },
+     {
+      "grammar": "elicit vs illicit",
+      "desc": "\"이끌어내다 vs 불법의\" (동사 vs 형용사)",
+      "detail": [
+       "<strong>형태</strong>: elicit + 반응·답 (elicit feedback) / illicit + 명사 (illicit payments)",
+       "<strong>뜻</strong>: elicit은 답이나 반응을 끌어내는 동사, illicit는 법에 어긋나는 형용사예요.",
+       "<strong>헷갈리는 포인트</strong>: elicit honest feedback.(솔직한 반응을 이끌어낸다: 동사) / illicit payments.(불법 지급: 형용사) — i로 시작하는 illicit는 ‘불법’이에요.",
+       "<strong>기본 예문</strong>: The survey helped elicit honest feedback from staff. (설문은 직원들에게서 솔직한 반응을 이끌어내는 데 도움이 됐어요.) / The company banned all illicit payments. (회사는 모든 불법 지급을 금지했어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enmw131",
+      "w": "principle",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "원칙, 법칙",
+      "ex": "He always works on the principle of trust.",
+      "exm": "그는 항상 신뢰라는 원칙으로 일해요."
+     },
+     {
+      "id": "enmw132",
+      "w": "stationary",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "움직이지 않는, 정지한",
+      "ex": "The machine must stay stationary during the test.",
+      "exm": "시험 중에는 기계가 움직이지 않아야 해요."
+     },
+     {
+      "id": "enmw133",
+      "w": "insure",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "보험에 들다",
+      "ex": "We insure every package before shipping.",
+      "exm": "배송 전에 모든 소포에 보험을 들어요."
+     },
+     {
+      "id": "enmw134",
+      "w": "discrete",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "별개의, 따로 떨어진",
+      "ex": "The report is divided into five discrete sections.",
+      "exm": "보고서는 다섯 개의 별개 부분으로 나뉘어요."
+     },
+     {
+      "id": "enmw135",
+      "w": "averse",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "꺼리는, 싫어하는",
+      "ex": "She is not averse to working late.",
+      "exm": "그녀는 늦게까지 일하는 것을 꺼리지 않아요."
+     },
+     {
+      "id": "enmw136",
+      "w": "allude",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "넌지시 언급하다",
+      "ex": "He did not allude to the mistake in public.",
+      "exm": "그는 공개석상에서 그 실수를 넌지시 언급하지 않았어요."
+     },
+     {
+      "id": "enmw137",
+      "w": "elude",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "피하다, 빠져나가다",
+      "ex": "The answer continued to elude the team.",
+      "exm": "팀은 계속 답을 찾지 못했어요."
+     },
+     {
+      "id": "enmw138",
+      "w": "flout",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "무시하다, 어기다",
+      "ex": "They flout safety rules to save time.",
+      "exm": "그들은 시간을 아끼려고 안전 규칙을 무시해요."
+     },
+     {
+      "id": "enmw139",
+      "w": "flaunt",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "과시하다, 뽐내다",
+      "ex": "Do not flaunt your success in front of others.",
+      "exm": "남들 앞에서 성공을 과시하지 마세요."
+     },
+     {
+      "id": "enmw140",
+      "w": "elicit",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "이끌어내다",
+      "ex": "Good questions elicit useful answers.",
+      "exm": "좋은 질문은 유용한 대답을 이끌어내요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enms95",
+      "g": 0,
+      "ko": "매니저가 새 규칙 뒤의 원칙을 설명했어요.",
+      "t": "The manager explained the principle behind the new rule.",
+      "r": ""
+     },
+     {
+      "id": "enms96",
+      "g": 0,
+      "ko": "주요 이유는 고객들이 위험을 꺼리기 때문이에요.",
+      "t": "The principal reason is that clients are averse to risk.",
+      "r": ""
+     },
+     {
+      "id": "enms97",
+      "g": 1,
+      "ko": "경사로에서는 카트를 움직이지 않게 두세요.",
+      "t": "Please keep the cart stationary on the slope.",
+      "r": ""
+     },
+     {
+      "id": "enms98",
+      "g": 1,
+      "ko": "문구류를 주문하고 소포 보험료도 냈어요.",
+      "t": "We ordered stationery and paid to insure the parcel.",
+      "r": ""
+     },
+     {
+      "id": "enms99",
+      "g": 2,
+      "ko": "보고서는 숨은 비용을 넌지시 언급하는 것 같아요.",
+      "t": "The report seems to allude to a hidden cost.",
+      "r": ""
+     },
+     {
+      "id": "enms100",
+      "g": 2,
+      "ko": "감사에서 나온 개별 질문을 피해 가면 안 돼요.",
+      "t": "We must not elude the discrete questions in the audit.",
+      "r": ""
+     },
+     {
+      "id": "enms101",
+      "g": 3,
+      "ko": "어떤 운전자들은 매일 주차 규칙을 무시해요.",
+      "t": "Some drivers flout the parking rules every day.",
+      "r": ""
+     },
+     {
+      "id": "enms102",
+      "g": 3,
+      "ko": "그녀는 회의에서 새 시계를 과시하길 좋아해요.",
+      "t": "She likes to flaunt her new watch at meetings.",
+      "r": ""
+     },
+     {
+      "id": "enms103",
+      "g": 4,
+      "ko": "설문은 직원들에게서 솔직한 반응을 이끌어내는 데 도움이 됐어요.",
+      "t": "The survey helped elicit honest feedback from staff.",
+      "r": ""
+     },
+     {
+      "id": "enms104",
+      "g": 4,
+      "ko": "회사는 모든 불법 지급을 금지했어요.",
+      "t": "The company banned all illicit payments.",
+      "r": ""
+     }
+    ]
+   },
+   "ena": {
+    "grammars": [
+     {
+      "grammar": "prudence vs vigilance",
+      "desc": "\"신중함 vs 경계\" (미리 조심함 vs 계속 살핌)",
+      "detail": [
+       "<strong>형태</strong>: 명사 (financial prudence / constant vigilance)",
+       "<strong>뜻</strong>: prudence는 앞날을 헤아려 조심하는 것, vigilance는 위험을 놓치지 않으려 계속 지켜보는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: financial prudence(재정적 신중함: 미리 대비) / constant vigilance(끊임없는 경계: 계속 감시) — 위험을 계속 살피면 vigilance예요.",
+       "<strong>기본 예문</strong>: Financial prudence kept the company safe during the crisis. (재정적 신중함이 위기 동안 회사를 지켜 냈어요.) / Constant vigilance is needed to spot online fraud. (온라인 사기를 잡아내려면 끊임없는 경계가 필요해요.)"
+      ]
+     },
+     {
+      "grammar": "tenacity vs resilience",
+      "desc": "\"끈기 vs 회복력\" (밀고 나감 vs 다시 일어섬)",
+      "detail": [
+       "<strong>형태</strong>: 명사 (her tenacity / great resilience)",
+       "<strong>뜻</strong>: tenacity는 포기하지 않고 밀고 나가는 힘, resilience는 어려움을 겪은 뒤 다시 회복하는 힘이에요.",
+       "<strong>헷갈리는 포인트</strong>: finish the long project with tenacity(끈기로 긴 프로젝트를 끝낸다: 밀고 나감) / show resilience after the downturn(불황 뒤 회복력을 보인다: 회복) — 다시 일어서면 resilience예요.",
+       "<strong>기본 예문</strong>: Her tenacity helped her finish the long project. (그녀의 끈기가 긴 프로젝트를 끝내는 데 도움이 됐어요.) / Small firms showed great resilience after the downturn. (작은 회사들은 불황 뒤에 놀라운 회복력을 보였어요.)"
+      ]
+     },
+     {
+      "grammar": "foresight vs hindsight",
+      "desc": "\"선견지명 vs 돌이켜 봄\" (미리 내다봄 vs 지나고 나서 앎)",
+      "detail": [
+       "<strong>형태</strong>: foresight (a leader's foresight) / in hindsight (in hindsight, the signs were clear)",
+       "<strong>뜻</strong>: foresight는 일이 일어나기 전에 내다보는 힘, hindsight는 지나고 나서야 알게 되는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The founder's foresight saved the firm.(창업자의 선견지명이 회사를 구했다: 미리) / In hindsight, the signs were obvious.(돌이켜 보면 신호가 분명했다: 나중) — in hindsight는 늘 ‘돌이켜 보면’이에요.",
+       "<strong>기본 예문</strong>: The founder's foresight saved the firm from the tariff. (창업자의 선견지명이 회사를 관세에서 구했어요.) / In hindsight, the warning signs were obvious. (돌이켜 보면 경고 신호가 분명했어요.)"
+      ]
+     },
+     {
+      "grammar": "acumen vs prowess",
+      "desc": "\"통찰력 vs 기량\" (판단의 날카로움 vs 기술의 뛰어남)",
+      "detail": [
+       "<strong>형태</strong>: business acumen / technical prowess",
+       "<strong>뜻</strong>: acumen은 일을 꿰뚫어 보는 판단력, prowess는 기술이나 운동에서 뛰어난 기량이에요.",
+       "<strong>헷갈리는 포인트</strong>: business acumen(사업 통찰력: 판단) / technical prowess(기술적 기량: 실력) — 숫자·사업 판단이면 acumen이에요.",
+       "<strong>기본 예문</strong>: Her business acumen turned the loss into a profit. (그녀의 사업 통찰력이 손실을 이익으로 바꿨어요.) / The team's technical prowess impressed the client. (팀의 기술적 기량이 고객을 감탄하게 했어요.)"
+      ]
+     },
+     {
+      "grammar": "candor vs guile",
+      "desc": "\"솔직함 vs 교활함\" (숨김 없음 vs 속임수)",
+      "detail": [
+       "<strong>형태</strong>: 명사 (his candor / the broker's guile)",
+       "<strong>뜻</strong>: candor는 있는 그대로 솔직하게 말하는 태도, guile은 남을 속이려는 교활함이에요.",
+       "<strong>헷갈리는 포인트</strong>: I respect his candor.(그의 솔직함을 존경한다: 정직) / the broker's guile(중개인의 교활함: 속임수) — 속이려는 마음이면 guile이에요.",
+       "<strong>기본 예문</strong>: I respect his candor even when the news is bad. (소식이 나쁠 때도 그의 솔직함을 존경해요.) / The deal failed because of the broker's guile. (그 거래는 중개인의 교활함 때문에 실패했어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enaw131",
+      "w": "prudence",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "신중함",
+      "ex": "Prudence tells us to read the contract twice.",
+      "exm": "신중함은 계약서를 두 번 읽으라고 알려 줘요."
+     },
+     {
+      "id": "enaw132",
+      "w": "vigilance",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "경계, 조심",
+      "ex": "Drivers need extra vigilance on icy roads.",
+      "exm": "빙판길에서는 운전자에게 더 많은 경계가 필요해요."
+     },
+     {
+      "id": "enaw133",
+      "w": "tenacity",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "끈기, 집념",
+      "ex": "His tenacity finally won the long negotiation.",
+      "exm": "그의 끈기가 마침내 긴 협상을 이겼어요."
+     },
+     {
+      "id": "enaw134",
+      "w": "resilience",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "회복력",
+      "ex": "The report shows the resilience of the local economy.",
+      "exm": "이 보고서는 지역 경제의 회복력을 보여 줘요."
+     },
+     {
+      "id": "enaw135",
+      "w": "foresight",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "선견지명",
+      "ex": "It took real foresight to buy land here early.",
+      "exm": "일찍 이 땅을 사려면 정말 선견지명이 필요했어요."
+     },
+     {
+      "id": "enaw136",
+      "w": "hindsight",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "돌이켜 봄, 사후 판단",
+      "ex": "With hindsight, we should have hired more staff.",
+      "exm": "돌이켜 보면 직원을 더 뽑았어야 했어요."
+     },
+     {
+      "id": "enaw137",
+      "w": "acumen",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "통찰력, 판단력",
+      "ex": "Her acumen for numbers makes her a great analyst.",
+      "exm": "숫자에 대한 그녀의 통찰력이 뛰어난 분석가로 만들어요."
+     },
+     {
+      "id": "enaw138",
+      "w": "prowess",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "뛰어난 기량",
+      "ex": "His athletic prowess won him a scholarship.",
+      "exm": "그의 운동 기량이 장학금을 안겨 줬어요."
+     },
+     {
+      "id": "enaw139",
+      "w": "candor",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "솔직함",
+      "ex": "I value candor more than flattery.",
+      "exm": "저는 아첨보다 솔직함을 더 소중히 여겨요."
+     },
+     {
+      "id": "enaw140",
+      "w": "guile",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "교활함, 속임수",
+      "ex": "He used guile to get the secret document.",
+      "exm": "그는 교활함으로 비밀 문서를 손에 넣었어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enas95",
+      "g": 0,
+      "ko": "재정적 신중함이 위기 동안 회사를 지켜 냈어요.",
+      "t": "Financial prudence kept the company safe during the crisis.",
+      "r": ""
+     },
+     {
+      "id": "enas96",
+      "g": 0,
+      "ko": "온라인 사기를 잡아내려면 끊임없는 경계가 필요해요.",
+      "t": "Constant vigilance is needed to spot online fraud.",
+      "r": ""
+     },
+     {
+      "id": "enas97",
+      "g": 1,
+      "ko": "그녀의 끈기가 긴 프로젝트를 끝내는 데 도움이 됐어요.",
+      "t": "Her tenacity helped her finish the long project.",
+      "r": ""
+     },
+     {
+      "id": "enas98",
+      "g": 1,
+      "ko": "작은 회사들은 불황 뒤에 놀라운 회복력을 보였어요.",
+      "t": "Small firms showed great resilience after the downturn.",
+      "r": ""
+     },
+     {
+      "id": "enas99",
+      "g": 2,
+      "ko": "창업자의 선견지명이 회사를 관세에서 구했어요.",
+      "t": "The founder's foresight saved the firm from the tariff.",
+      "r": ""
+     },
+     {
+      "id": "enas100",
+      "g": 2,
+      "ko": "돌이켜 보면 경고 신호가 분명했어요.",
+      "t": "In hindsight, the warning signs were obvious.",
+      "r": ""
+     },
+     {
+      "id": "enas101",
+      "g": 3,
+      "ko": "그녀의 사업 통찰력이 손실을 이익으로 바꿨어요.",
+      "t": "Her business acumen turned the loss into a profit.",
+      "r": ""
+     },
+     {
+      "id": "enas102",
+      "g": 3,
+      "ko": "팀의 기술적 기량이 고객을 감탄하게 했어요.",
+      "t": "The team's technical prowess impressed the client.",
+      "r": ""
+     },
+     {
+      "id": "enas103",
+      "g": 4,
+      "ko": "소식이 나쁠 때도 그의 솔직함을 존경해요.",
+      "t": "I respect his candor even when the news is bad.",
+      "r": ""
+     },
+     {
+      "id": "enas104",
+      "g": 4,
+      "ko": "그 거래는 중개인의 교활함 때문에 실패했어요.",
+      "t": "The deal failed because of the broker's guile.",
+      "r": ""
+     }
+    ]
+   }
+  },
+  "quizzes": {
+   "enz": [
+    {
+     "id": "enzq48",
+     "q": "I ___ a new basket yesterday.",
+     "choices": [
+      "bought",
+      "paid",
+      "cost",
+      "spent"
+     ],
+     "ans": 0,
+     "exp": "사다(buy)의 과거형은 bought예요."
+    },
+    {
+     "id": "enzq49",
+     "q": "How much did you ___ for this cart?",
+     "choices": [
+      "pay",
+      "cost",
+      "spend",
+      "buy"
+     ],
+     "ans": 0,
+     "exp": "pay for + 물건: ~값을 내다예요."
+    },
+    {
+     "id": "enzq50",
+     "q": "This tag says the coat ___ fifty dollars.",
+     "choices": [
+      "costs",
+      "spends",
+      "pays",
+      "sells"
+     ],
+     "ans": 0,
+     "exp": "값이 ~이다는 cost예요."
+    },
+    {
+     "id": "enzq51",
+     "q": "These shoes are ___ sale this week.",
+     "choices": [
+      "on",
+      "for",
+      "at",
+      "in"
+     ],
+     "ans": 0,
+     "exp": "할인 중은 on sale이에요."
+    },
+    {
+     "id": "enzq52",
+     "q": "Can I ___ on this jacket at the counter?",
+     "choices": [
+      "try",
+      "buy",
+      "pay",
+      "cost"
+     ],
+     "ans": 0,
+     "exp": "옷을 입어 보는 것은 try on이에요."
+    }
+   ],
+   "eni": [
+    {
+     "id": "eniq48",
+     "q": "The elevator is ___ the hallway.",
+     "choices": [
+      "in",
+      "into",
+      "on",
+      "onto"
+     ],
+     "ans": 0,
+     "exp": "안에 있다는 in, 안으로 들어가는 움직임은 into예요."
+    },
+    {
+     "id": "eniq49",
+     "q": "She stepped ___ the staircase.",
+     "choices": [
+      "onto",
+      "on",
+      "in",
+      "into"
+     ],
+     "ans": 0,
+     "exp": "위로 올라서는 움직임은 onto예요."
+    },
+    {
+     "id": "eniq50",
+     "q": "He walked ___ the tunnel.",
+     "choices": [
+      "through",
+      "across",
+      "between",
+      "among"
+     ],
+     "ans": 0,
+     "exp": "안을 지나가는 것은 through예요."
+    },
+    {
+     "id": "eniq51",
+     "q": "Use the crossing to walk ___ the avenue.",
+     "choices": [
+      "across",
+      "through",
+      "toward",
+      "onto"
+     ],
+     "ans": 0,
+     "exp": "가로질러 건너는 것은 across예요."
+    },
+    {
+     "id": "eniq52",
+     "q": "The bank is ___ the two hotels.",
+     "choices": [
+      "between",
+      "among",
+      "through",
+      "across"
+     ],
+     "ans": 0,
+     "exp": "둘 사이는 between, 셋 이상 가운데는 among이에요."
+    }
+   ],
+   "en": [
+    {
+     "id": "enq67",
+     "q": "I asked ___ a reply to my application.",
+     "choices": [
+      "for",
+      "about",
+      "to",
+      "of"
+     ],
+     "ans": 0,
+     "exp": "~을 달라고 요청하는 것은 ask for예요."
+    },
+    {
+     "id": "enq68",
+     "q": "She asked ___ the rules before she signed.",
+     "choices": [
+      "about",
+      "for",
+      "to",
+      "with"
+     ],
+     "ans": 0,
+     "exp": "~에 대해 묻는 것은 ask about이에요."
+    },
+    {
+     "id": "enq69",
+     "q": "This rule applies ___ all new employees.",
+     "choices": [
+      "to",
+      "for",
+      "about",
+      "of"
+     ],
+     "ans": 0,
+     "exp": "~에 적용되다는 apply to예요."
+    },
+    {
+     "id": "enq70",
+     "q": "I have never heard ___ that suggestion.",
+     "choices": [
+      "of",
+      "from",
+      "about",
+      "to"
+     ],
+     "ans": 0,
+     "exp": "~에 대해 들어 본 적은 hear of예요."
+    },
+    {
+     "id": "enq71",
+     "q": "Did you hear ___ the manager yesterday?",
+     "choices": [
+      "from",
+      "of",
+      "about",
+      "to"
+     ],
+     "ans": 0,
+     "exp": "~에게서 연락을 받는 것은 hear from이에요."
+    }
+   ],
+   "enm": [
+    {
+     "id": "enmq54",
+     "q": "The ___ goal is to reduce costs.",
+     "choices": [
+      "principal",
+      "principle",
+      "stationary",
+      "discrete"
+     ],
+     "ans": 0,
+     "exp": "주요한·교장은 principal, 원칙은 principle이에요."
+    },
+    {
+     "id": "enmq55",
+     "q": "Please keep the machine ___ during the test.",
+     "choices": [
+      "stationary",
+      "stationery",
+      "discreet",
+      "discrete"
+     ],
+     "ans": 0,
+     "exp": "움직이지 않는 것은 stationary예요."
+    },
+    {
+     "id": "enmq56",
+     "q": "The report will ___ to the recent delay.",
+     "choices": [
+      "allude",
+      "elude",
+      "flout",
+      "flaunt"
+     ],
+     "ans": 0,
+     "exp": "넌지시 언급하는 것은 allude예요."
+    },
+    {
+     "id": "enmq57",
+     "q": "The suspect tried to ___ the police.",
+     "choices": [
+      "elude",
+      "allude",
+      "elicit",
+      "insure"
+     ],
+     "ans": 0,
+     "exp": "피해 가는 것은 elude예요."
+    },
+    {
+     "id": "enmq58",
+     "q": "The survey helped ___ honest feedback.",
+     "choices": [
+      "elicit",
+      "illicit",
+      "flout",
+      "flaunt"
+     ],
+     "ans": 0,
+     "exp": "이끌어내는 것은 elicit, 불법의는 illicit예요."
+    }
+   ],
+   "ena": [
+    {
+     "id": "enaq52",
+     "q": "Financial ___ kept the firm safe during the crisis.",
+     "choices": [
+      "prudence",
+      "vigilance",
+      "tenacity",
+      "guile"
+     ],
+     "ans": 0,
+     "exp": "신중함은 prudence예요."
+    },
+    {
+     "id": "enaq53",
+     "q": "Her ___ helped her finish the long project.",
+     "choices": [
+      "tenacity",
+      "resilience",
+      "hindsight",
+      "candor"
+     ],
+     "ans": 0,
+     "exp": "끈기는 tenacity예요."
+    },
+    {
+     "id": "enaq54",
+     "q": "In ___, the warning signs were obvious.",
+     "choices": [
+      "hindsight",
+      "foresight",
+      "vigilance",
+      "acumen"
+     ],
+     "ans": 0,
+     "exp": "돌이켜 보면은 in hindsight예요."
+    },
+    {
+     "id": "enaq55",
+     "q": "Her business ___ turned the loss into a profit.",
+     "choices": [
+      "acumen",
+      "prowess",
+      "guile",
+      "candor"
+     ],
+     "ans": 0,
+     "exp": "사업 통찰력은 acumen이에요."
+    },
+    {
+     "id": "enaq56",
+     "q": "The deal failed because of the broker's ___.",
+     "choices": [
+      "guile",
+      "candor",
+      "prudence",
+      "resilience"
+     ],
+     "ans": 0,
+     "exp": "교활함은 guile이에요."
+    }
+   ]
+  }
+ },
+ "jp": {
+  "N1": {
+   "day": {
+    "grammars": [
+     {
+      "grammar": "〜からある vs 〜からする (N1)",
+      "desc": "\"~나 되는 (수량) vs ~나 하는 (금액)\" (숫자 뒤에 붙는 단위)",
+      "detail": [
+       "<strong>접속</strong>: 수량 + からある (千人からある) / 금액 + からする (百億円からする)",
+       "<strong>뜻</strong>: 둘 다 ‘~나 되는’이라는 뜻이지만 からある는 사람·개수 같은 수량, からする는 돈·가격에 써요.",
+       "<strong>헷갈리는 포인트</strong>: 千人からある人(천 명이나 되는 사람: 수량) / 百億円からする費用(100억 엔이나 하는 비용: 금액) — 돈 뒤에는 からする예요.",
+       "<strong>기본 예문</strong>: この橋の建設には百億円からする巨額の費用がかかる。（이 다리 건설에는 100억 엔이나 하는 거액의 비용이 든다.） / その会場には千人からある人が集まり、規模の大きさに驚いた。（그 회장에는 천 명이나 되는 사람이 모여 규모의 크기에 놀랐다.）"
+      ]
+     },
+     {
+      "grammar": "〜に至るまで vs 〜にとどまらず (N1)",
+      "desc": "\"~에 이르기까지 vs ~에 그치지 않고\" (범위의 끝 vs 범위 확장)",
+      "detail": [
+       "<strong>접속</strong>: AからBに至るまで (企画から実施に至るまで) / 명사 + にとどまらず (国内にとどまらず)",
+       "<strong>뜻</strong>: に至るまで는 A부터 B까지 전부라는 범위, にとどまらず는 그 범위를 넘어 더 나아간다는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: 企画から実施に至るまで(기획부터 실시에 이르기까지: 범위 전체) / 国内にとどまらず国外にも(국내에 그치지 않고 해외에도: 확장) — ‘~뿐 아니라 더’면 にとどまらず예요.",
+       "<strong>기본 예문</strong>: 企画から実施に至るまで、すべての内訳を記録した。（기획부터 실시에 이르기까지 모든 내역을 기록했다.） / 甚大な影響は国内にとどまらず、国外にも及んだ。（막대한 영향은 국내에 그치지 않고 해외에도 미쳤다.）"
+      ]
+     },
+     {
+      "grammar": "〜はもとより vs 〜はさておき (N1)",
+      "desc": "\"~은 물론 vs ~은 제쳐 두고\" (당연히 포함 vs 잠시 미룸)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + はもとより (費用はもとより) / 명사 + はさておき (話はさておき)",
+       "<strong>뜻</strong>: はもとより는 말할 것도 없이 그것도 포함된다는 것, はさておき는 그것은 잠시 제쳐 두고 먼저 다른 것을 하자는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: 費用はもとより、人手も足りない(비용은 물론 인력도 부족하다: 포함) / 細かい話はさておき、まず上限を決めよう(자잘한 이야기는 제쳐 두고 먼저 상한을 정하자: 제쳐 둠) — 뒤로 미루면 はさておき예요.",
+       "<strong>기본 예문</strong>: この計画は費用はもとより、人手も足りない。（이 계획은 비용은 물론 인력도 부족하다.） / 細かい話はさておき、まず上限を決めよう。（자잘한 이야기는 제쳐 두고 먼저 상한을 정하자.）"
+      ]
+     },
+     {
+      "grammar": "〜いかんにかかわらず vs 〜いかんだ (N1)",
+      "desc": "\"~여하와 관계없이 vs ~여하에 달려 있다\" (영향 없음 vs 결과가 달림)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + いかんにかかわらず (件数がいかんにかかわらず) / 명사 + いかんだ (判断いかんだ)",
+       "<strong>뜻</strong>: いかんにかかわらず는 그 내용이 어떻든 상관없다는 것, いかんだ는 그 내용에 따라 결과가 달라진다는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: 件数がいかんにかかわらず、対応は同じだ(건수 여하와 관계없이 대응은 같다: 상관없음) / 現場を注視する立場の判断いかんだ(현장을 주시하는 입장의 판단에 달려 있다: 달림) — ‘~에 달렸다’면 いかんだ예요.",
+       "<strong>기본 예문</strong>: 件数がいかんにかかわらず、対応は同じだ。（건수 여하와 관계없이 대응은 같다.） / 成功するかは、現場を注視する立場の判断いかんだ。（성공 여부는 현장을 주시하는 입장의 판단에 달려 있다.）"
+      ]
+     },
+     {
+      "grammar": "〜ともなると vs 〜にあって (N1)",
+      "desc": "\"~이 되면 (지위·단계) vs ~한 상황에서\" (수준 도달 vs 특수한 상황)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + ともなると (部長ともなると) / 명사 + にあって (この混乱にあって)",
+       "<strong>뜻</strong>: ともなると는 그런 높은 지위나 단계가 되면 당연히 그렇다는 것, にあって는 특별한 상황 속에서라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: 部長ともなると、落ち着いている(부장이 되면 침착하다: 단계·지위) / この混乱にあって、意見を述べた(이 혼란 속에서 의견을 밝혔다: 상황) — 특수한 상황 속이면 にあって예요.",
+       "<strong>기본 예문</strong>: 部長ともなると、膨大な資料を前にしても落ち着いている。（부장이 되면 방대한 자료 앞에서도 침착하다.） / この混乱にあって、冷静な見地から意見を述べた。（이 혼란 속에서 냉정한 견지에서 의견을 밝혔다.）"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "jw131",
+      "w": "甚大",
+      "sub": "じんだい",
+      "m": "막대함, 막대한",
+      "ex": "台風で甚大な被害が出た。（태풍으로 막대한 피해가 났다.）"
+     },
+     {
+      "id": "jw132",
+      "w": "膨大",
+      "sub": "ぼうだい",
+      "m": "방대함",
+      "ex": "膨大なデータを整理する。（방대한 데이터를 정리한다.）"
+     },
+     {
+      "id": "jw133",
+      "w": "注視",
+      "sub": "ちゅうし",
+      "m": "주시",
+      "ex": "市場の動きを注視している。（시장 움직임을 주시하고 있다.）"
+     },
+     {
+      "id": "jw134",
+      "w": "見地",
+      "sub": "けんち",
+      "m": "견지, 관점",
+      "ex": "安全の見地から判断した。（안전의 견지에서 판단했다.）"
+     },
+     {
+      "id": "jw135",
+      "w": "立場",
+      "sub": "たちば",
+      "m": "입장",
+      "ex": "相手の立場を考えて話す。（상대의 입장을 생각하며 말한다.）"
+     },
+     {
+      "id": "jw136",
+      "w": "規模",
+      "sub": "きぼ",
+      "m": "규모",
+      "ex": "会議の規模を拡大する。（회의 규모를 확대한다.）"
+     },
+     {
+      "id": "jw137",
+      "w": "件数",
+      "sub": "けんすう",
+      "m": "건수",
+      "ex": "先月の問い合わせ件数を集計した。（지난달 문의 건수를 집계했다.）"
+     },
+     {
+      "id": "jw138",
+      "w": "上限",
+      "sub": "じょうげん",
+      "m": "상한",
+      "ex": "予算の上限を決める。（예산의 상한을 정한다.）"
+     },
+     {
+      "id": "jw139",
+      "w": "内訳",
+      "sub": "うちわけ",
+      "m": "내역",
+      "ex": "費用の内訳を教えてください。（비용 내역을 알려 주세요.）"
+     },
+     {
+      "id": "jw140",
+      "w": "巨額",
+      "sub": "きょがく",
+      "m": "거액",
+      "ex": "巨額の損失を出した。（거액의 손실을 냈다.）"
+     }
+    ],
+    "sents": [
+     {
+      "id": "js100",
+      "g": 0,
+      "ko": "이 다리 건설에는 100억 엔이나 하는 거액의 비용이 든다.",
+      "t": "この橋の建設には百億円からする巨額の費用がかかる。",
+      "r": "このはしのけんせつにはひゃくおくえんからするきょがくのひようがかかる。"
+     },
+     {
+      "id": "js101",
+      "g": 0,
+      "ko": "그 회장에는 천 명이나 되는 사람이 모여 규모의 크기에 놀랐다.",
+      "t": "その会場には千人からある人が集まり、規模の大きさに驚いた。",
+      "r": "そのかいじょうにはせんにんからあるひとがあつまり、きぼのおおきさにおどろいた。"
+     },
+     {
+      "id": "js102",
+      "g": 1,
+      "ko": "기획부터 실시에 이르기까지 모든 내역을 기록했다.",
+      "t": "企画から実施に至るまで、すべての内訳を記録した。",
+      "r": "きかくからじっしにいたるまで、すべてのうちわけをきろくした。"
+     },
+     {
+      "id": "js103",
+      "g": 1,
+      "ko": "막대한 영향은 국내에 그치지 않고 해외에도 미쳤다.",
+      "t": "甚大な影響は国内にとどまらず、国外にも及んだ。",
+      "r": "じんだいなえいきょうはこくないにとどまらず、こくがいにもおよんだ。"
+     },
+     {
+      "id": "js104",
+      "g": 2,
+      "ko": "이 계획은 비용은 물론 인력도 부족하다.",
+      "t": "この計画は費用はもとより、人手も足りない。",
+      "r": "このけいかくはひようはもとより、ひとでもたりない。"
+     },
+     {
+      "id": "js105",
+      "g": 2,
+      "ko": "자잘한 이야기는 제쳐 두고 먼저 상한을 정하자.",
+      "t": "細かい話はさておき、まず上限を決めよう。",
+      "r": "こまかいのはなしはさておき、まずじょうげんをきめよう。"
+     },
+     {
+      "id": "js106",
+      "g": 3,
+      "ko": "건수 여하와 관계없이 대응은 같다.",
+      "t": "件数がいかんにかかわらず、対応は同じだ。",
+      "r": "けんすうがいかんにかかわらず、たいおうはおなじだ。"
+     },
+     {
+      "id": "js107",
+      "g": 3,
+      "ko": "성공 여부는 현장을 주시하는 입장의 판단에 달려 있다.",
+      "t": "成功するかは、現場を注視する立場の判断いかんだ。",
+      "r": "せいこうするかは、げんばをちゅうしするたちばのはんだんいかんだ。"
+     },
+     {
+      "id": "js108",
+      "g": 4,
+      "ko": "부장이 되면 방대한 자료 앞에서도 침착하다.",
+      "t": "部長ともなると、膨大な資料を前にしても落ち着いている。",
+      "r": "ぶちょうともなると、ぼうだいなしりょうをまえにしてもおちついている。"
+     },
+     {
+      "id": "js109",
+      "g": 4,
+      "ko": "이 혼란 속에서 냉정한 견지에서 의견을 밝혔다.",
+      "t": "この混乱にあって、冷静な見地から意見を述べた。",
+      "r": "このこんらんにあって、れいせいなけんちからいけんをのべた。"
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "jpq67",
+     "q": "「百億円___する巨額の費用がかかる。」 (이나 하는 — 금액)",
+     "choices": [
+      "から",
+      "からある",
+      "ほど",
+      "だけ"
+     ],
+     "ans": 0,
+     "exp": "금액 뒤에는 からする예요."
+    },
+    {
+     "id": "jpq68",
+     "q": "「千人___ある人が集まった。」 (이나 되는 — 수량)",
+     "choices": [
+      "からある",
+      "からする",
+      "ばかり",
+      "まで"
+     ],
+     "ans": 0,
+     "exp": "수량 뒤에는 からある예요."
+    },
+    {
+     "id": "jpq69",
+     "q": "「影響は国内___、国外にも及んだ。」 (에 그치지 않고)",
+     "choices": [
+      "にとどまらず",
+      "に至るまで",
+      "はもとより",
+      "はさておき"
+     ],
+     "ans": 0,
+     "exp": "~에 그치지 않고는 にとどまらず예요."
+    },
+    {
+     "id": "jpq70",
+     "q": "「結果___、全員に報告する。」 (여하와 관계없이)",
+     "choices": [
+      "いかんにかかわらず",
+      "いかんだ",
+      "ともなると",
+      "にあって"
+     ],
+     "ans": 0,
+     "exp": "여하와 관계없이는 いかんにかかわらず예요."
+    },
+    {
+     "id": "jpq71",
+     "q": "「細かい話___、まず上限を決めよう。」 (제쳐 두고)",
+     "choices": [
+      "はさておき",
+      "はもとより",
+      "にとどまらず",
+      "に至るまで"
+     ],
+     "ans": 0,
+     "exp": "~은 제쳐 두고는 はさておき예요."
+    }
+   ]
+  }
+ },
+ "topics": {
+  "enz": "buy·pay for·cost·on sale·try on",
+  "eni": "in·into·through·across·between",
+  "en": "ask for·apply to·care for·hear from·think of",
+  "enm": "principal·stationary·allude·flout·elicit",
+  "ena": "prudence·tenacity·foresight·acumen·guile",
+  "n5": "とても·あまり·もう·まだ·ゆっくり",
+  "n4": "できる·見える·聞こえる·ようになる·すぎる",
+  "n3": "に決まっている·て仕方がない·べきだ·とは·最中",
+  "n2": "にあたって·に際して·を機に·おそれがある·に至って",
+  "jp": "からある·に至るまで·はさておき·いかんにかかわらず·ともなると"
+ }
+}

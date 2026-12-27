@@ -1,13 +1,13 @@
 {
- "date": "2026-12-27",
- "sprite": "en_news_20261227.mp3",
+ "date": "2026-12-28",
+ "sprite": "en_news_20261228.mp3",
  "voice": "Kore",
  "pitch": {
   "semitones": 1.5,
   "ratio": 1.09,
   "filter": "asetrate=24000*1.09,aresample=24000,atempo=0.91743"
  },
- "note": "Fluentia EN 📰 뉴스 20261215~20261227 날짜별 에디션 (왕초보~고급 × 3건). sync_site.py 가 AUDIO_CLIPS 에 주입한다.",
+ "note": "Fluentia EN 📰 뉴스 2026-12-28 (왕초보~고급 × 3건). 배포본 AUDIO_CLIPS 에 추가한다.",
  "clips": {
   "enews_20261219_starter_1": [
    "audio/en_news_20261219.mp3",
@@ -983,6 +983,81 @@
    "audio/en_news_20261219.mp3",
    620.464,
    715.29
+  ],
+  "enews_20261228_starter_1": [
+   "audio/en_news_20261228.mp3",
+   0.001,
+   17.332
+  ],
+  "enews_20261228_starter_2": [
+   "audio/en_news_20261228.mp3",
+   17.602,
+   34.889
+  ],
+  "enews_20261228_starter_3": [
+   "audio/en_news_20261228.mp3",
+   35.159,
+   52.995
+  ],
+  "enews_20261228_intro_1": [
+   "audio/en_news_20261228.mp3",
+   53.265,
+   74.923
+  ],
+  "enews_20261228_intro_2": [
+   "audio/en_news_20261228.mp3",
+   75.193,
+   96.191
+  ],
+  "enews_20261228_intro_3": [
+   "audio/en_news_20261228.mp3",
+   96.461,
+   118.927
+  ],
+  "enews_20261228_beginner_1": [
+   "audio/en_news_20261228.mp3",
+   119.197,
+   144.814
+  ],
+  "enews_20261228_beginner_2": [
+   "audio/en_news_20261228.mp3",
+   145.084,
+   177.968
+  ],
+  "enews_20261228_beginner_3": [
+   "audio/en_news_20261228.mp3",
+   178.238,
+   209.646
+  ],
+  "enews_20261228_intermediate_1": [
+   "audio/en_news_20261228.mp3",
+   209.916,
+   249.305
+  ],
+  "enews_20261228_intermediate_2": [
+   "audio/en_news_20261228.mp3",
+   249.575,
+   287.91
+  ],
+  "enews_20261228_intermediate_3": [
+   "audio/en_news_20261228.mp3",
+   288.18,
+   331.008
+  ],
+  "enews_20261228_advanced_1": [
+   "audio/en_news_20261228.mp3",
+   331.278,
+   385.444
+  ],
+  "enews_20261228_advanced_2": [
+   "audio/en_news_20261228.mp3",
+   385.714,
+   434.018
+  ],
+  "enews_20261228_advanced_3": [
+   "audio/en_news_20261228.mp3",
+   434.288,
+   497.075
   ]
  }
 }
