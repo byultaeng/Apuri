@@ -34,7 +34,7 @@ NEWS_CSS = """  /* 📰 뉴스 탭 (Fluentia JP v36) — 6탭 한 줄 + 뉴스 �
   .news-rate-btn { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-muted); border-radius: 999px; padding: 6px 11px; min-height: 36px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; line-height: 1; }
   .news-rate-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); }
   /* v82: 뉴스 날짜 선택 — 문법 탭 '학습 선택'과 같은 카드형 바텀시트 */
-  .news-date-btn { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .news-date-btn { position: relative; display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
   .news-date-btn-icon { flex: 0 0 auto; font-size: 15px; line-height: 1; }
   .news-date-btn .day-select-text { font-weight: 800; }
   #newsDateSheet .day-sheet { max-height: 80vh; }
@@ -93,6 +93,7 @@ NEWS_CSS = """  /* 📰 뉴스 탭 (Fluentia JP v36) — 6탭 한 줄 + 뉴스 �
 
 NEWS_SECTION_HTML = """  <!-- TAB 6: 📰 NEWS (NHK 실제 뉴스 레벨별 재작성 · 날짜별 에디션) -->
   <section id="tab-news" class="hidden">
+    <button type="button" class="day-select news-date-btn hidden" id="newsDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="newsDateSheet" aria-label="뉴스 날짜 선택"><span class="news-date-btn-icon" aria-hidden="true">📅</span><span class="day-select-text" id="newsDateBtnText"></span><span class="day-select-caret" aria-hidden="true">▼</span></button>
     <div class="card news-top">
       <div class="news-top-head">
         <div class="news-heading">📰 오늘의 NHK 뉴스 <span class="news-date-badge" id="newsDateBadge">2026-12-25</span></div>
@@ -101,7 +102,6 @@ NEWS_SECTION_HTML = """  <!-- TAB 6: 📰 NEWS (NHK 실제 뉴스 레벨별 재�
       <div class="news-tools">
         <button type="button" class="filter-btn news-tool-btn active" id="newsFuriBtn" aria-pressed="true">🈶 후리가나 숨기기</button>
       </div>
-      <button type="button" class="day-select news-date-btn hidden" id="newsDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="newsDateSheet" aria-label="뉴스 날짜 선택"><span class="news-date-btn-icon" aria-hidden="true">📅</span><span class="day-select-text" id="newsDateBtnText"></span><span class="day-select-caret" aria-hidden="true">▼</span></button>
     </div>
     <div id="newsList"></div>
     <p class="news-foot">※ 실제 NHK 뉴스(NHK NEWS WEB)를 학습용으로 레벨에 맞게 다시 쓴 글입니다. 원문 기사는 각 카드의 링크에서 확인할 수 있어요.</p>
