@@ -9,6 +9,56 @@
  },
  "note": "Fluentia EN 📰 뉴스 2026-12-27 (왕초보~고급 × 2건). sync_site.py 가 AUDIO_CLIPS 에 주입한다.",
  "clips": {
+  "enews_20261220_starter_1": [
+   "audio/en_news_20261220.mp3",
+   0.0,
+   17.463
+  ],
+  "enews_20261220_starter_2": [
+   "audio/en_news_20261220.mp3",
+   17.733,
+   38.439
+  ],
+  "enews_20261220_intro_1": [
+   "audio/en_news_20261220.mp3",
+   38.709,
+   64.523
+  ],
+  "enews_20261220_intro_2": [
+   "audio/en_news_20261220.mp3",
+   64.793,
+   88.557
+  ],
+  "enews_20261220_beginner_1": [
+   "audio/en_news_20261220.mp3",
+   88.827,
+   124.87
+  ],
+  "enews_20261220_beginner_2": [
+   "audio/en_news_20261220.mp3",
+   125.14,
+   158.625
+  ],
+  "enews_20261220_intermediate_1": [
+   "audio/en_news_20261220.mp3",
+   158.895,
+   202.457
+  ],
+  "enews_20261220_intermediate_2": [
+   "audio/en_news_20261220.mp3",
+   202.727,
+   254.451
+  ],
+  "enews_20261220_advanced_1": [
+   "audio/en_news_20261220.mp3",
+   254.721,
+   319.369
+  ],
+  "enews_20261220_advanced_2": [
+   "audio/en_news_20261220.mp3",
+   319.639,
+   398.993
+  ],
   "enews_20261221_starter_1": [
    "audio/en_news_20261221.mp3",
    0.0,

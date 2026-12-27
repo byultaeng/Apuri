@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "note": "Fluentia EN 📰 뉴스 탭 — 실제 BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-21~2026-12-27 날짜별 에디션.",
+ "note": "Fluentia EN 📰 뉴스 탭 — 실제 BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-20~2026-12-27 날짜별 에디션.",
  "dates": [
   "2026-12-27",
   "2026-12-26",
@@ -8,7 +8,8 @@
   "2026-12-24",
   "2026-12-23",
   "2026-12-22",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-20"
  ],
  "byDate": {
   "2026-12-27": {
@@ -3040,6 +3041,433 @@
        "w": "estimate",
        "r": "v. /ˈestɪmeɪt/",
        "m": "추정하다"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-20": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261220_starter_1",
+     "date": "2026-12-20",
+     "tag": "문화",
+     "emoji": "👻",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c9ly4820d441o",
+     "sourceTitle": "The Bride's Chamber: Historic hall was perfect for spooky film",
+     "sourceTime": "2026-12-20 15:28 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "A Ghost Story Filmed in an Old English Hall",
+     "body": "A new BBC ghost film was made in a very old house in England. The house is Ingatestone Hall in Essex, and it was built in the 16th century. The film, The Bride's Chamber, will be on TV on Christmas Eve.",
+     "koTitle": "영국의 오래된 저택에서 찍은 유령 영화",
+     "koBody": "BBC의 새 유령 영화가 영국의 아주 오래된 집에서 촬영됐습니다. 에식스주의 잉게이트스톤 홀이라는 집으로, 16세기에 지어졌습니다. 영화 '브라이드스 체임버'는 크리스마스 전날 TV에서 방영됩니다.",
+     "words": [
+      {
+       "w": "ghost",
+       "r": "n. /ɡəʊst/",
+       "m": "유령"
+      },
+      {
+       "w": "film",
+       "r": "n. /fɪlm/",
+       "m": "영화"
+      },
+      {
+       "w": "hall",
+       "r": "n. /hɔːl/",
+       "m": "저택, 홀"
+      },
+      {
+       "w": "Christmas Eve",
+       "r": "n.",
+       "m": "크리스마스 전날(이브)"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261220_starter_2",
+     "date": "2026-12-20",
+     "tag": "경제",
+     "emoji": "💰",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/20/nx-s1-6082814/what-to-know-about-trump-accounts-and-its-1-000-gift",
+     "sourceTitle": "What to know about Trump Accounts — and their $1,000 gift",
+     "sourceTime": "2026-12-20 19:00 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "A Free $1,000 for American Babies",
+     "body": "Every child born in the United States from 2025 to 2028 can get a free $1,000 from the government. The money goes into a Trump Account and is invested in the stock market. Some parents are happy about it, but others do not want the account.",
+     "koTitle": "미국 아기들에게 주는 공짜 1,000달러",
+     "koBody": "2025년부터 2028년 사이에 미국에서 태어난 모든 아이는 정부에서 공짜로 1,000달러를 받을 수 있습니다. 이 돈은 '트럼프 계좌'에 들어가 주식 시장에 투자됩니다. 어떤 부모들은 반가워하지만, 다른 부모들은 계좌를 원하지 않습니다.",
+     "words": [
+      {
+       "w": "free",
+       "r": "adj. /friː/",
+       "m": "무료의"
+      },
+      {
+       "w": "government",
+       "r": "n. /ˈɡʌvənmənt/",
+       "m": "정부"
+      },
+      {
+       "w": "stock market",
+       "r": "n.",
+       "m": "주식 시장"
+      },
+      {
+       "w": "account",
+       "r": "n. /əˈkaʊnt/",
+       "m": "계좌"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261220_intro_1",
+     "date": "2026-12-20",
+     "tag": "문화",
+     "emoji": "👻",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c9ly4820d441o",
+     "sourceTitle": "The Bride's Chamber: Historic hall was perfect for spooky film",
+     "sourceTime": "2026-12-20 15:28 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Actor Says an Old Tudor Hall Was Perfect for a Ghost Film",
+     "body": "British actor Adrian Scarborough plays a strange innkeeper in a new BBC film called The Bride's Chamber. The film is based on a dark story by Charles Dickens and was shot at Ingatestone Hall in Essex. Scarborough said the old house was wonderfully atmospheric, with creaking doors and squeaky hinges.",
+     "koTitle": "배우가 말하는 유령 영화에 딱 맞았던 튜더 시대 저택",
+     "koBody": "영국 배우 에이드리언 스카버러는 BBC 새 영화 '브라이드스 체임버'에서 기묘한 여관 주인을 연기합니다. 이 영화는 찰스 디킨스의 어두운 이야기를 바탕으로 했으며 에식스주의 잉게이트스톤 홀에서 촬영됐습니다. 스카버러는 오래된 집이 삐걱거리는 문과 끼익거리는 경첩 덕분에 분위기가 정말 좋았다고 말했습니다.",
+     "words": [
+      {
+       "w": "innkeeper",
+       "r": "n. /ˈɪnkiːpə(r)/",
+       "m": "여관 주인"
+      },
+      {
+       "w": "based on",
+       "r": "phr.",
+       "m": "~을 바탕으로 한"
+      },
+      {
+       "w": "shot",
+       "r": "v. (past of shoot) /ʃɒt/",
+       "m": "촬영된"
+      },
+      {
+       "w": "atmospheric",
+       "r": "adj. /ˌætməsˈferɪk/",
+       "m": "분위기 있는"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261220_intro_2",
+     "date": "2026-12-20",
+     "tag": "경제",
+     "emoji": "💰",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/20/nx-s1-6082814/what-to-know-about-trump-accounts-and-its-1-000-gift",
+     "sourceTitle": "What to know about Trump Accounts — and their $1,000 gift",
+     "sourceTime": "2026-12-20 19:00 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "What Are Trump Accounts?",
+     "body": "Trump Accounts are government accounts that give every child born from 2025 through 2028 a free $1,000 to invest in the stock market. Children with a Social Security number are enrolled automatically, so about 1.7 million kids already have one. When a child turns 18, the money can go into a retirement account or be used for things like education and a house.",
+     "koTitle": "트럼프 계좌란 무엇인가?",
+     "koBody": "트럼프 계좌는 2025년부터 2028년 사이에 태어난 모든 아이에게 주식 시장에 투자할 1,000달러를 무료로 주는 정부 계좌입니다. 사회보장번호가 있는 아이들은 자동으로 등록되기 때문에 약 170만 명의 아이가 이미 계좌를 갖고 있습니다. 아이가 18세가 되면 이 돈은 은퇴 계좌로 옮기거나 교육, 주택 같은 곳에 쓸 수 있습니다.",
+     "words": [
+      {
+       "w": "enroll",
+       "r": "v. /ɪnˈrəʊl/",
+       "m": "등록되다"
+      },
+      {
+       "w": "automatically",
+       "r": "adv. /ˌɔːtəˈmætɪkli/",
+       "m": "자동으로"
+      },
+      {
+       "w": "retirement",
+       "r": "n. /rɪˈtaɪəmənt/",
+       "m": "은퇴"
+      },
+      {
+       "w": "invest",
+       "r": "v. /ɪnˈvest/",
+       "m": "투자하다"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261220_beginner_1",
+     "date": "2026-12-20",
+     "tag": "문화",
+     "emoji": "👻",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c9ly4820d441o",
+     "sourceTitle": "The Bride's Chamber: Historic hall was perfect for spooky film",
+     "sourceTime": "2026-12-20 15:28 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Why an Old Essex House Is the Perfect Place for a Ghost Story",
+     "body": "The Bride's Chamber is this year's episode of A Ghost Story for Christmas on the BBC. It tells the story of a man who finds an ominous inn at night, and it stars Martin Freeman as Goodchild. It was filmed in just five days at Ingatestone Hall near Chelmsford, a Grade I listed building from the 16th century. The actor Adrian Scarborough said the thick stone and wood gave the house a wonderful acoustic, and the old doors made creepy noises.",
+     "koTitle": "에식스의 오래된 집이 유령 이야기에 완벽한 이유",
+     "koBody": "'브라이드스 체임버'는 올해 BBC '크리스마스를 위한 유령 이야기' 시리즈의 한 편입니다. 밤에 불길한 여관을 발견한 한 남자의 이야기로, 마틴 프리먼이 굿차일드 역을 맡았습니다. 16세기에 지어진 1급 문화재 건물인 첼름스퍼드 근처 잉게이트스톤 홀에서 단 5일 만에 촬영됐습니다. 배우 에이드리언 스카버러는 두꺼운 돌과 나무 덕분에 집의 음향이 훌륭했고, 오래된 문들은 으스스한 소리를 냈다고 말했습니다.",
+     "words": [
+      {
+       "w": "ominous",
+       "r": "adj. /ˈɒmɪnəs/",
+       "m": "불길한"
+      },
+      {
+       "w": "listed building",
+       "r": "n.",
+       "m": "문화재 지정 건물"
+      },
+      {
+       "w": "acoustic",
+       "r": "n. /əˈkuːstɪk/",
+       "m": "음향"
+      },
+      {
+       "w": "creepy",
+       "r": "adj. /ˈkriːpi/",
+       "m": "으스스한"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261220_beginner_2",
+     "date": "2026-12-20",
+     "tag": "경제",
+     "emoji": "💰",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/20/nx-s1-6082814/what-to-know-about-trump-accounts-and-its-1-000-gift",
+     "sourceTitle": "What to know about Trump Accounts — and their $1,000 gift",
+     "sourceTime": "2026-12-20 19:00 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Why Some Parents Are Saying No to a Free $1,000",
+     "body": "The federal government now puts $1,000 into a Trump Account for every child born between 2025 and 2028, and the money is invested in index funds that follow the stock market. Families, employers and even famous donors can add more money to the accounts. However, some parents are leaving the accounts unclaimed because of privacy worries and a distrust of President Trump. One mother, Savannah Taylor, said she does not want to put her baby's information in his hands.",
+     "koTitle": "공짜 1,000달러를 거절하는 부모들이 있는 이유",
+     "koBody": "미국 연방정부는 이제 2025년부터 2028년 사이에 태어난 모든 아이의 트럼프 계좌에 1,000달러를 넣어 주며, 이 돈은 주식 시장을 따라가는 인덱스 펀드에 투자됩니다. 가족과 고용주, 유명 기부자들도 계좌에 돈을 더 넣을 수 있습니다. 하지만 일부 부모들은 개인정보 보호 걱정과 트럼프 대통령에 대한 불신 때문에 계좌를 찾아가지 않고 있습니다. 한 엄마 사바나 테일러는 자기 아기의 정보를 그의 손에 맡기고 싶지 않다고 말했습니다.",
+     "words": [
+      {
+       "w": "index fund",
+       "r": "n.",
+       "m": "인덱스 펀드"
+      },
+      {
+       "w": "employer",
+       "r": "n. /ɪmˈplɔɪə(r)/",
+       "m": "고용주"
+      },
+      {
+       "w": "unclaimed",
+       "r": "adj. /ˌʌnˈkleɪmd/",
+       "m": "찾아가지 않은, 청구되지 않은"
+      },
+      {
+       "w": "privacy",
+       "r": "n. /ˈprɪvəsi/",
+       "m": "개인정보 보호, 사생활"
+      },
+      {
+       "w": "distrust",
+       "r": "n. /dɪsˈtrʌst/",
+       "m": "불신"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261220_intermediate_1",
+     "date": "2026-12-20",
+     "tag": "문화",
+     "emoji": "👻",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c9ly4820d441o",
+     "sourceTitle": "The Bride's Chamber: Historic hall was perfect for spooky film",
+     "sourceTime": "2026-12-20 15:28 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "A Real Tudor Hall Gives a Dickens Ghost Story Its Chills",
+     "body": "The Bride's Chamber, the BBC's Christmas ghost film for this year, was filmed at Ingatestone Hall near Chelmsford in Essex. The Grade I listed house was built in the 16th century and is open to the public, and its owner, Lord Petre, says it is distinctly unhaunted. Yet the actors and crew found it ideal for the story of a man who stumbles upon an ominous inn at night, with creaking latches, squeaky hinges and thick stone walls. Producer Isibéal Ballance said the crew were blown away by the house, and they had only five days to shoot, using its rooms, gardens and country lanes.",
+     "koTitle": "진짜 튜더 저택이 디킨스 유령 이야기에 공포를 더하다",
+     "koBody": "올해 BBC의 크리스마스 유령 영화 '브라이드스 체임버'는 에식스주 첼름스퍼드 근처 잉게이트스톤 홀에서 촬영됐습니다. 16세기에 지어져 일반에 공개된 1급 문화재 저택으로, 주인인 페트리 경은 이 집이 분명히 유령이 없는 곳이라고 말합니다. 하지만 배우와 제작진은 밤에 불길한 여관을 우연히 마주치는 이야기에 이 집이 딱 맞다고 느꼈습니다. 삐걱거리는 빗장, 끼익거리는 경첩, 두꺼운 돌벽이 분위기를 살려 줬습니다. 프로듀서 이시벨 밸런스는 제작진이 이 집에 감탄했으며, 방과 정원, 시골길을 활용해 단 5일 만에 촬영했다고 말했습니다.",
+     "words": [
+      {
+       "w": "stumble upon",
+       "r": "phr.",
+       "m": "우연히 마주치다"
+      },
+      {
+       "w": "latch",
+       "r": "n. /lætʃ/",
+       "m": "빗장"
+      },
+      {
+       "w": "hinge",
+       "r": "n. /hɪndʒ/",
+       "m": "경첩"
+      },
+      {
+       "w": "blown away",
+       "r": "phr.",
+       "m": "매료된, 감탄한"
+      },
+      {
+       "w": "shoot",
+       "r": "v. /ʃuːt/",
+       "m": "촬영하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261220_intermediate_2",
+     "date": "2026-12-20",
+     "tag": "경제",
+     "emoji": "💰",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/20/nx-s1-6082814/what-to-know-about-trump-accounts-and-its-1-000-gift",
+     "sourceTitle": "What to know about Trump Accounts — and their $1,000 gift",
+     "sourceTime": "2026-12-20 19:00 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Trump Accounts: A Free $1,000, but Some Parents Are Wary",
+     "body": "Created by last year's One Big Beautiful Bill Act, Trump Accounts give every child born from 2025 through 2028 a free $1,000 invested in index funds, and about 1.7 million children are enrolled automatically. Families, employers and philanthropists can add money, and Michael and Susan Dell contributed $250 to the accounts of about 25 million children. When the money is withdrawn before retirement, it can be used only for certain things, such as a down payment on a house or education, or else the person pays a tax penalty. Still, some parents are refusing to claim the accounts, citing privacy concerns because signing up means sharing data, including Social Security numbers and facial geometry, with the trading platform Robinhood.",
+     "koTitle": "트럼프 계좌: 공짜 1,000달러지만 꺼리는 부모들도 있다",
+     "koBody": "지난해 '원 빅 뷰티풀 빌 법'으로 만들어진 트럼프 계좌는 2025년부터 2028년 사이에 태어난 모든 아이에게 인덱스 펀드에 투자되는 1,000달러를 무료로 주며, 약 170만 명의 아이가 자동으로 등록돼 있습니다. 가족과 고용주, 자선가들이 돈을 더 넣을 수 있고, 마이클·수전 델 부부는 약 2,500만 명 아이의 계좌에 250달러씩을 보탰습니다. 은퇴 전에 돈을 인출하려면 주택 계약금이나 교육비 같은 정해진 용도에만 쓸 수 있고, 그렇지 않으면 세금 불이익을 내야 합니다. 그런데도 일부 부모들은 가입하면 사회보장번호와 얼굴 형태 정보 등을 거래 플랫폼 로빈후드와 공유해야 한다는 개인정보 우려를 이유로 계좌 청구를 거부하고 있습니다.",
+     "words": [
+      {
+       "w": "philanthropist",
+       "r": "n. /fɪˈlænθrəpɪst/",
+       "m": "자선가"
+      },
+      {
+       "w": "contribute",
+       "r": "v. /kənˈtrɪbjuːt/",
+       "m": "기부하다, 보태다"
+      },
+      {
+       "w": "withdraw",
+       "r": "v. /wɪðˈdrɔː/",
+       "m": "인출하다"
+      },
+      {
+       "w": "penalty",
+       "r": "n. /ˈpenəlti/",
+       "m": "불이익, 벌금"
+      },
+      {
+       "w": "claim",
+       "r": "v. /kleɪm/",
+       "m": "청구하다"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261220_advanced_1",
+     "date": "2026-12-20",
+     "tag": "문화",
+     "emoji": "👻",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c9ly4820d441o",
+     "sourceTitle": "The Bride's Chamber: Historic hall was perfect for spooky film",
+     "sourceTime": "2026-12-20 15:28 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Dickens Ghost Story Finds a Perfect Haunted Home in a 16th-Century Hall",
+     "body": "The Bride's Chamber, the latest instalment of the BBC's long-running A Ghost Story for Christmas, was shot in five days at Ingatestone Hall, a Grade I listed Tudor house near Chelmsford in Essex. The film adapts one of Charles Dickens's darkest tales, following a man named Goodchild, played by Martin Freeman, who stumbles upon an ominous inn at night. Adrian Scarborough, 58, who plays the inn's sinister landlord, said the thick stone and timber gave the hall a wonderful acoustic and that its creaking latches and squeaky hinges made him turn round quickly. Producer Isibéal Ballance, who has made the series for eight years, said the estate offered rooms, gardens and country lanes, and that the emptiness of big old houses makes them feel occupied by spirits. Lord Petre, who inherited the house in 1989 and denies it has a resident ghost, says preserving it is a job that never finishes, though its simple bricks-and-tiles construction keeps the work manageable.",
+     "koTitle": "디킨스 유령 이야기, 16세기 저택에서 완벽한 무대를 찾다",
+     "koBody": "BBC의 장수 시리즈 '크리스마스를 위한 유령 이야기'의 최신편 '브라이드스 체임버'는 에식스주 첼름스퍼드 근처 1급 문화재 튜더 저택인 잉게이트스톤 홀에서 5일 만에 촬영됐습니다. 이 영화는 찰스 디킨스의 가장 어두운 이야기 중 하나를 각색한 것으로, 마틴 프리먼이 연기하는 굿차일드가 밤에 불길한 여관을 우연히 마주치는 내용입니다. 여관의 사악한 주인을 연기한 58세 배우 에이드리언 스카버러는 두꺼운 돌과 목재 덕분에 홀의 음향이 훌륭했다고, 삐걱거리는 빗장과 끼익거리는 경첩에 뒤를 돌아보게 됐다고 말했습니다. 8년째 시리즈를 제작해 온 프로듀서 이시벨 밸런스는 이 저택이 방과 정원, 시골길을 모두 갖췄다고, 또 크고 오래된 집의 텅 빈 느낌이 영혼이 머무는 듯한 기분을 준다고 했습니다. 1989년 이 집을 물려받았고 상주하는 유령은 없다고 부인하는 페트리 경은 집을 보존하는 일은 끝이 없다고 말하지만, 벽돌과 기와로 된 단순한 구조 덕분에 일이 감당할 만하다고 합니다.",
+     "words": [
+      {
+       "w": "instalment",
+       "r": "n. /ɪnˈstɔːlmənt/",
+       "m": "회차, 편"
+      },
+      {
+       "w": "sinister",
+       "r": "adj. /ˈsɪnɪstə(r)/",
+       "m": "사악한, 불길한"
+      },
+      {
+       "w": "timber",
+       "r": "n. /ˈtɪmbə(r)/",
+       "m": "목재"
+      },
+      {
+       "w": "emptiness",
+       "r": "n. /ˈemptinəs/",
+       "m": "텅 빈 느낌"
+      },
+      {
+       "w": "inherit",
+       "r": "v. /ɪnˈherɪt/",
+       "m": "물려받다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261220_advanced_2",
+     "date": "2026-12-20",
+     "tag": "경제",
+     "emoji": "💰",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/20/nx-s1-6082814/what-to-know-about-trump-accounts-and-its-1-000-gift",
+     "sourceTitle": "What to know about Trump Accounts — and their $1,000 gift",
+     "sourceTime": "2026-12-20 19:00 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "What to Know About Trump Accounts and Their $1,000 Gift",
+     "body": "Born out of last year's One Big Beautiful Bill Act, Trump Accounts offer every child born in the United States from 2025 through 2028 a free $1,000 invested in index funds that track the stock market, and about 1.7 million children have been enrolled automatically so far. Supporters, including Ray Boshara of the Aspen Institute, note that similar \"baby bonds\" proposals have had bipartisan support since the 1990s, while Michael and Susan Dell have added $250 to the accounts of some 25 million children. By age 18, Morningstar estimates, the original $1,000 could grow to more than $4,000, and recipients may roll it into a retirement account, spend it on education or a down payment, or take the cash and pay a tax penalty. Yet some parents, such as Savannah Taylor, are leaving the accounts unclaimed, questioning President Trump's business record and worrying that claiming an account requires sharing a child's Social Security number and facial geometry data with Robinhood. A Treasury official said more than two million accounts had been claimed by early December, while Michael Dell wrote last month that over 90% of the accounts his family funded remain unclaimed.",
+     "koTitle": "트럼프 계좌와 1,000달러 선물, 무엇을 알아야 하나",
+     "koBody": "지난해 '원 빅 뷰티풀 빌 법'에서 나온 트럼프 계좌는 2025년부터 2028년 사이에 미국에서 태어난 모든 아이에게 주식 시장을 따라가는 인덱스 펀드에 투자되는 1,000달러를 무료로 주며, 지금까지 약 170만 명의 아이가 자동으로 등록됐습니다. 애스펜 연구소의 레이 보샤라 등을 포함한 지지자들은 비슷한 '아기 채권' 제안이 1990년대부터 초당파적 지지를 받아 왔다고 말하고, 마이클·수전 델 부부는 약 2,500만 명 아이의 계좌에 250달러씩을 더했습니다. 모닝스타는 18세가 될 때쯤 원금 1,000달러가 4,000달러 이상으로 불어날 수 있다고 추정하며, 수령자는 이를 은퇴 계좌로 옮기거나 교육·계약금에 쓰거나, 현금으로 찾고 세금 불이익을 낼 수 있습니다. 그러나 사바나 테일러 같은 일부 부모들은 트럼프 대통령의 사업 이력을 문제 삼고, 계좌를 청구하려면 아이의 사회보장번호와 얼굴 형태 정보를 로빈후드와 공유해야 한다는 점을 걱정하며 계좌를 찾아가지 않고 있습니다. 재무부 관계자는 12월 초까지 200만 개 넘는 계좌가 청구됐다고 했고, 마이클 델은 지난달 자기 가족이 돈을 넣은 계좌의 90% 이상이 아직 청구되지 않았다고 썼습니다.",
+     "words": [
+      {
+       "w": "bipartisan",
+       "r": "adj. /ˌbaɪˈpɑːtɪzən/",
+       "m": "초당파적인"
+      },
+      {
+       "w": "recipient",
+       "r": "n. /rɪˈsɪpiənt/",
+       "m": "수령인"
+      },
+      {
+       "w": "roll over",
+       "r": "phr.",
+       "m": "옮기다, 굴리다"
+      },
+      {
+       "w": "geometry",
+       "r": "n. /dʒiˈɒmətri/",
+       "m": "기하학적 형태"
+      },
+      {
+       "w": "unclaimed",
+       "r": "adj. /ˌʌnˈkleɪmd/",
+       "m": "청구되지 않은"
       }
      ]
     }
