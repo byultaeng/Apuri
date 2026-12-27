@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "note": "Fluentia JP 📰 뉴스 탭 — 실제 NHK 뉴스 3건을 N5~N1 레벨별로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-18~2026-12-27 날짜별 에디션.",
+ "note": "Fluentia JP 📰 뉴스 탭 — 실제 NHK 뉴스 3건을 N5~N1 레벨별로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-27 날짜별 에디션.",
  "dates": [
   "2026-12-27",
   "2026-12-26",
@@ -11,7 +11,8 @@
   "2026-12-21",
   "2026-12-20",
   "2026-12-19",
-  "2026-12-18"
+  "2026-12-18",
+  "2026-12-17"
  ],
  "byDate": {
   "2026-12-27": {
@@ -6973,6 +6974,708 @@
        "w": "実感",
        "r": "じっかん",
        "m": "실감"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ]
+  },
+  "2026-12-17": {
+   "N5": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261217_n5_1",
+     "date": "2026-12-17",
+     "tag": "국제",
+     "emoji": "🇵🇭",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de93378",
+     "sourceTitle": "フィリピン サラ・ドゥテルテ副大統領罷免 大統領選の資格失う",
+     "sourceTime": "2026-12-17 22:35",
+     "level": "N5",
+     "title": "フィリピンの 副大統領が やめさせられた",
+     "titleHtml": "フィリピンの <ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>が やめさせられた",
+     "body": "フィリピンの 議会は 12月17日、サラ・ドゥテルテ副大統領を やめさせました。サラさんは 「説明できない おかね」を もっていると 言われて、裁判に なりました。サラさんは もう 大統領選挙に 出られません。",
+     "bodyHtml": "フィリピンの <ruby>議会<rt>ぎかい</rt></ruby>は 12<ruby>月<rt>がつ</rt></ruby>17<ruby>日<rt>にち</rt></ruby>、サラ・ドゥテルテ<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>を やめさせました。サラさんは 「<ruby>説明<rt>せつめい</rt></ruby>できない おかね」を もっていると <ruby>言<rt>い</rt></ruby>われて、<ruby>裁判<rt>さいばん</rt></ruby>に なりました。サラさんは もう <ruby>大統領選挙<rt>だいとうりょうせんきょ</rt></ruby>に <ruby>出<rt>で</rt></ruby>られません。",
+     "koTitle": "필리핀 부통령, 의회에서 해임됐다",
+     "koBody": "필리핀 의회는 12월 17일 사라 두테르테 부통령을 해임했습니다. 사라 씨는 “설명할 수 없는 돈”을 갖고 있다는 말을 듣고 재판을 받게 됐습니다. 사라 씨는 이제 대통령 선거에 나올 수 없습니다.",
+     "words": [
+      {
+       "w": "副大統領",
+       "r": "ふくだいとうりょう",
+       "m": "부통령"
+      },
+      {
+       "w": "議会",
+       "r": "ぎかい",
+       "m": "의회"
+      },
+      {
+       "w": "説明",
+       "r": "せつめい",
+       "m": "설명"
+      },
+      {
+       "w": "裁判",
+       "r": "さいばん",
+       "m": "재판"
+      },
+      {
+       "w": "大統領選挙",
+       "r": "だいとうりょうせんきょ",
+       "m": "대통령 선거"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261217_n5_2",
+     "date": "2026-12-17",
+     "tag": "정치",
+     "emoji": "🛡️",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de92761",
+     "sourceTitle": "安保3文書改定 自民と維新の作業チームが合意 18日閣議決定へ",
+     "sourceTime": "2026-12-17 04:16",
+     "level": "N5",
+     "title": "日本の 新しい 安保の 文書 18日に 決まる",
+     "titleHtml": "日本の <ruby>新<rt>あたら</rt></ruby>しい <ruby>安保<rt>あんぽ</rt></ruby>の <ruby>文書<rt>ぶんしょ</rt></ruby> 18<ruby>日<rt>にち</rt></ruby>に <ruby>決<rt>き</rt></ruby>まる",
+     "body": "日本政府は 国の 安全の ための 3つの 文書を 新しく します。17日、話し合いが 終わりました。政府は 18日に 文書を 決めます。文書には 原子力で 動く 潜水艦の ことなどが 書かれています。",
+     "bodyHtml": "<ruby>日本<rt>にほん</rt></ruby><ruby>政府<rt>せいふ</rt></ruby>は <ruby>国<rt>くに</rt></ruby>の <ruby>安全<rt>あんぜん</rt></ruby>の ための 3つの <ruby>文書<rt>ぶんしょ</rt></ruby>を <ruby>新<rt>あたら</rt></ruby>しく します。17<ruby>日<rt>にち</rt></ruby>、<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いが <ruby>終<rt>お</rt></ruby>わりました。<ruby>政府<rt>せいふ</rt></ruby>は 18<ruby>日<rt>にち</rt></ruby>に <ruby>文書<rt>ぶんしょ</rt></ruby>を <ruby>決<rt>き</rt></ruby>めます。<ruby>文書<rt>ぶんしょ</rt></ruby>には <ruby>原子力<rt>げんしりょく</rt></ruby>で <ruby>動<rt>うご</rt></ruby>く <ruby>潜水艦<rt>せんすいかん</rt></ruby>の ことなどが <ruby>書<rt>か</rt></ruby>かれています。",
+     "koTitle": "일본의 새 안보 문서, 18일 결정된다",
+     "koBody": "일본 정부는 국가 안보를 위한 3개 문서를 새로 만듭니다. 17일 논의가 끝났습니다. 정부는 18일 문서를 결정합니다. 문서에는 원자력으로 움직이는 잠수함에 관한 내용 등이 담겨 있습니다.",
+     "words": [
+      {
+       "w": "政府",
+       "r": "せいふ",
+       "m": "정부"
+      },
+      {
+       "w": "文書",
+       "r": "ぶんしょ",
+       "m": "문서"
+      },
+      {
+       "w": "原子力",
+       "r": "げんしりょく",
+       "m": "원자력"
+      },
+      {
+       "w": "潜水艦",
+       "r": "せんすいかん",
+       "m": "잠수함"
+      },
+      {
+       "w": "決める",
+       "r": "きめる",
+       "m": "정하다"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261217_n5_3",
+     "date": "2026-12-17",
+     "tag": "기술",
+     "emoji": "🚌",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de93008",
+     "sourceTitle": "自動運転「レベル4」へ 普及の取り組み加速化を国土交通大臣が指示 平塚ではレベル4目指し路線バス実証実験",
+     "sourceTime": "2026-12-17 17:26",
+     "level": "N5",
+     "title": "人を 運転しない バスを ふやす 話し合い",
+     "titleHtml": "<ruby>人<rt>ひと</rt></ruby>を <ruby>運転<rt>うんてん</rt></ruby>しない バスを ふやす <ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>い",
+     "body": "国土交通省は 17日、自動運転の 会議を 開きました。大臣は 自動運転の バスや 車を ふやすため、仕事を 速く するよう 言いました。神奈川県 平塚市では 16日から、運転手の いない バスの テストが 始まりました。",
+     "bodyHtml": "<ruby>国土交通省<rt>こくどこうつうしょう</rt></ruby>は 17<ruby>日<rt>にち</rt></ruby>、<ruby>自動運転<rt>じどううんてん</rt></ruby>の <ruby>会議<rt>かいぎ</rt></ruby>を <ruby>開<rt>ひら</rt></ruby>きました。<ruby>大臣<rt>だいじん</rt></ruby>は <ruby>自動運転<rt>じどううんてん</rt></ruby>の バスや <ruby>車<rt>くるま</rt></ruby>を ふやすため、<ruby>仕事<rt>しごと</rt></ruby>を <ruby>速<rt>はや</rt></ruby>く するよう <ruby>言<rt>い</rt></ruby>いました。<ruby>神奈川県<rt>かながわけん</rt></ruby> <ruby>平塚市<rt>ひらつかし</rt></ruby>では 16<ruby>日<rt>にち</rt></ruby>から、<ruby>運転手<rt>うんてんしゅ</rt></ruby>の いない バスの テストが <ruby>始<rt>はじ</rt></ruby>まりました。",
+     "koTitle": "사람이 운전하지 않는 버스를 늘리는 회의",
+     "koBody": "국토교통성은 17일 자율주행 회의를 열었습니다. 장관은 자율주행 버스와 차를 늘리기 위해 일을 더 빠르게 하라고 말했습니다. 가나가와현 히라쓰카시에서는 16일부터 운전사 없는 버스 시험이 시작됐습니다.",
+     "words": [
+      {
+       "w": "自動運転",
+       "r": "じどううんてん",
+       "m": "자율주행"
+      },
+      {
+       "w": "会議",
+       "r": "かいぎ",
+       "m": "회의"
+      },
+      {
+       "w": "大臣",
+       "r": "だいじん",
+       "m": "장관"
+      },
+      {
+       "w": "運転手",
+       "r": "うんてんしゅ",
+       "m": "운전사"
+      },
+      {
+       "w": "始まる",
+       "r": "はじまる",
+       "m": "시작되다"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N4": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261217_n4_1",
+     "date": "2026-12-17",
+     "tag": "국제",
+     "emoji": "🇵🇭",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de93378",
+     "sourceTitle": "フィリピン サラ・ドゥテルテ副大統領罷免 大統領選の資格失う",
+     "sourceTime": "2026-12-17 22:35",
+     "level": "N4",
+     "title": "フィリピン サラ副大統領が 弾劾裁判で 有罪に",
+     "titleHtml": "フィリピン サラ<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>が <ruby>弾劾<rt>だんがい</rt></ruby><ruby>裁判<rt>さいばん</rt></ruby>で <ruby>有罪<rt>ゆうざい</rt></ruby>に",
+     "body": "フィリピンの 議会上院は 12月17日、サラ・ドゥテルテ副大統領を 「説明のつかない 資産」を もっているなどとして 弾劾裁判で 有罪と しました。サラ氏は 副大統領を やめさせられ、公職に つく 資格を 失いました。サラ氏の 父は 前大統領で、サラ氏は 次の 大統領選挙に 出る つもりでしたが、出られなく なりました。",
+     "bodyHtml": "フィリピンの <ruby>議会<rt>ぎかい</rt></ruby><ruby>上院<rt>じょういん</rt></ruby>は 12<ruby>月<rt>がつ</rt></ruby>17<ruby>日<rt>にち</rt></ruby>、サラ・ドゥテルテ<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>を 「<ruby>説明<rt>せつめい</rt></ruby>のつかない <ruby>資産<rt>しさん</rt></ruby>」を もっているなどとして <ruby>弾劾<rt>だんがい</rt></ruby><ruby>裁判<rt>さいばん</rt></ruby>で <ruby>有罪<rt>ゆうざい</rt></ruby>と しました。サラ<ruby>氏<rt>し</rt></ruby>は <ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>を やめさせられ、<ruby>公職<rt>こうしょく</rt></ruby>に つく <ruby>資格<rt>しかく</rt></ruby>を <ruby>失<rt>うしな</rt></ruby>いました。サラ<ruby>氏<rt>し</rt></ruby>の <ruby>父<rt>ちち</rt></ruby>は <ruby>前大統領<rt>ぜんだいとうりょう</rt></ruby>で、サラ<ruby>氏<rt>し</rt></ruby>は <ruby>次<rt>つぎ</rt></ruby>の <ruby>大統領選挙<rt>だいとうりょうせんきょ</rt></ruby>に <ruby>出<rt>で</rt></ruby>る つもりでしたが、<ruby>出<rt>で</rt></ruby>られなく なりました。",
+     "koTitle": "필리핀 사라 부통령, 탄핵 재판에서 유죄",
+     "koBody": "필리핀 상원은 12월 17일 사라 두테르테 부통령을 ‘설명되지 않는 재산’을 가졌다며 탄핵 재판에서 유죄로 판단했습니다. 사라 씨는 부통령직에서 해임되고 공직에 오를 자격을 잃었습니다. 사라 씨의 아버지는 전 대통령이며, 사라 씨는 다음 대통령 선거에 나갈 생각이었지만 나갈 수 없게 됐습니다.",
+     "words": [
+      {
+       "w": "上院",
+       "r": "じょういん",
+       "m": "상원"
+      },
+      {
+       "w": "弾劾",
+       "r": "だんがい",
+       "m": "탄핵"
+      },
+      {
+       "w": "有罪",
+       "r": "ゆうざい",
+       "m": "유죄"
+      },
+      {
+       "w": "公職",
+       "r": "こうしょく",
+       "m": "공직"
+      },
+      {
+       "w": "資格",
+       "r": "しかく",
+       "m": "자격"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261217_n4_2",
+     "date": "2026-12-17",
+     "tag": "정치",
+     "emoji": "🛡️",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de92761",
+     "sourceTitle": "安保3文書改定 自民と維新の作業チームが合意 18日閣議決定へ",
+     "sourceTime": "2026-12-17 04:16",
+     "level": "N4",
+     "title": "安保3文書の 改定案 与党が 合意 18日に 閣議決定へ",
+     "titleHtml": "<ruby>安保<rt>あんぽ</rt></ruby>3<ruby>文書<rt>ぶんしょ</rt></ruby>の <ruby>改定案<rt>かいていあん</rt></ruby> <ruby>与党<rt>よとう</rt></ruby>が <ruby>合意<rt>ごうい</rt></ruby> 18<ruby>日<rt>にち</rt></ruby>に <ruby>閣議決定<rt>かくぎけってい</rt></ruby>へ",
+     "body": "安全保障の 3つの 文書の 改定に 向けて、自民党と 日本維新の会の 作業チームは 17日、政府の 案に 合意しました。原子力潜水艦を 持つか どうかや、非核三原則の 書き方について 話し合い、文書の ことばを 決めました。政府は 18日に 3つの 文書を 閣議で 決める 予定です。",
+     "bodyHtml": "<ruby>安全保障<rt>あんぜんほしょう</rt></ruby>の 3つの <ruby>文書<rt>ぶんしょ</rt></ruby>の <ruby>改定<rt>かいてい</rt></ruby>に <ruby>向<rt>む</rt></ruby>けて、<ruby>自民党<rt>じみんとう</rt></ruby>と <ruby>日本維新<rt>にほんいしん</rt></ruby>の<ruby>会<rt>かい</rt></ruby>の <ruby>作業<rt>さぎょう</rt></ruby>チームは 17<ruby>日<rt>にち</rt></ruby>、<ruby>政府<rt>せいふ</rt></ruby>の <ruby>案<rt>あん</rt></ruby>に <ruby>合意<rt>ごうい</rt></ruby>しました。<ruby>原子力潜水艦<rt>げんしりょくせんすいかん</rt></ruby>を <ruby>持<rt>も</rt></ruby>つか どうかや、<ruby>非核三原則<rt>ひかくさんげんそく</rt></ruby>の <ruby>書<rt>か</rt></ruby>き<ruby>方<rt>かた</rt></ruby>について <ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>い、<ruby>文書<rt>ぶんしょ</rt></ruby>の ことばを <ruby>決<rt>き</rt></ruby>めました。<ruby>政府<rt>せいふ</rt></ruby>は 18<ruby>日<rt>にち</rt></ruby>に 3つの <ruby>文書<rt>ぶんしょ</rt></ruby>を <ruby>閣議<rt>かくぎ</rt></ruby>で <ruby>決<rt>き</rt></ruby>める <ruby>予定<rt>よてい</rt></ruby>です。",
+     "koTitle": "안보 3문서 개정안, 여당 합의…18일 각의 결정 예정",
+     "koBody": "안보 3문서 개정을 앞두고 자민당과 일본유신회 작업팀은 17일 정부안에 합의했습니다. 원자력 잠수함 보유 여부와 비핵 3원칙 서술 방식을 논의해 문서의 문구를 정했습니다. 정부는 18일 각의에서 3개 문서를 결정할 예정입니다.",
+     "words": [
+      {
+       "w": "安全保障",
+       "r": "あんぜんほしょう",
+       "m": "안전보장, 안보"
+      },
+      {
+       "w": "改定",
+       "r": "かいてい",
+       "m": "개정"
+      },
+      {
+       "w": "合意",
+       "r": "ごうい",
+       "m": "합의"
+      },
+      {
+       "w": "非核三原則",
+       "r": "ひかくさんげんそく",
+       "m": "비핵 3원칙"
+      },
+      {
+       "w": "閣議",
+       "r": "かくぎ",
+       "m": "각의"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261217_n4_3",
+     "date": "2026-12-17",
+     "tag": "기술",
+     "emoji": "🚌",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de93008",
+     "sourceTitle": "自動運転「レベル4」へ 普及の取り組み加速化を国土交通大臣が指示 平塚ではレベル4目指し路線バス実証実験",
+     "sourceTime": "2026-12-17 17:26",
+     "level": "N4",
+     "title": "自動運転「レベル4」を ふやす 計画 国が 指示",
+     "titleHtml": "<ruby>自動運転<rt>じどううんてん</rt></ruby>「レベル4」を ふやす <ruby>計画<rt>けいかく</rt></ruby> <ruby>国<rt>くに</rt></ruby>が <ruby>指示<rt>しじ</rt></ruby>",
+     "body": "国土交通省は 17日、自動運転を 進めるための 会議を 開きました。井林国土交通大臣は、必要な 法改正も 考えながら、普及の 取り組みを 早めるよう 指示しました。神奈川県 平塚市では、16日から 路線バスの 自動運転の テストが 始まり、2027年度の 終わりまでに レベル4を 目指します。",
+     "bodyHtml": "<ruby>国土交通省<rt>こくどこうつうしょう</rt></ruby>は 17<ruby>日<rt>にち</rt></ruby>、<ruby>自動運転<rt>じどううんてん</rt></ruby>を <ruby>進<rt>すす</rt></ruby>めるための <ruby>会議<rt>かいぎ</rt></ruby>を <ruby>開<rt>ひら</rt></ruby>きました。<ruby>井林<rt>いばやし</rt></ruby><ruby>国土交通大臣<rt>こくどこうつうだいじん</rt></ruby>は、<ruby>必要<rt>ひつよう</rt></ruby>な <ruby>法改正<rt>ほうかいせい</rt></ruby>も <ruby>考<rt>かんが</rt></ruby>えながら、<ruby>普及<rt>ふきゅう</rt></ruby>の <ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みを <ruby>早<rt>はや</rt></ruby>めるよう <ruby>指示<rt>しじ</rt></ruby>しました。<ruby>神奈川県<rt>かながわけん</rt></ruby> <ruby>平塚市<rt>ひらつかし</rt></ruby>では、16<ruby>日<rt>にち</rt></ruby>から <ruby>路線<rt>ろせん</rt></ruby>バスの <ruby>自動運転<rt>じどううんてん</rt></ruby>の テストが <ruby>始<rt>はじ</rt></ruby>まり、2027<ruby>年度<rt>ねんど</rt></ruby>の <ruby>終<rt>お</rt></ruby>わりまでに レベル4を <ruby>目指<rt>めざ</rt></ruby>します。",
+     "koTitle": "자율주행 ‘레벨4’ 늘리는 계획, 정부가 지시",
+     "koBody": "국토교통성은 17일 자율주행을 추진하기 위한 회의를 열었습니다. 이바야시 국토교통대신은 필요한 법 개정도 검토하면서 보급 노력을 앞당기라고 지시했습니다. 가나가와현 히라쓰카시에서는 16일부터 노선버스 자율주행 시험이 시작됐고, 2027년도 말까지 레벨4를 목표로 합니다.",
+     "words": [
+      {
+       "w": "自動運転",
+       "r": "じどううんてん",
+       "m": "자율주행"
+      },
+      {
+       "w": "普及",
+       "r": "ふきゅう",
+       "m": "보급"
+      },
+      {
+       "w": "法改正",
+       "r": "ほうかいせい",
+       "m": "법 개정"
+      },
+      {
+       "w": "路線バス",
+       "r": "ろせんバス",
+       "m": "노선버스"
+      },
+      {
+       "w": "目指す",
+       "r": "めざす",
+       "m": "목표로 하다"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N3": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261217_n3_1",
+     "date": "2026-12-17",
+     "tag": "국제",
+     "emoji": "🇵🇭",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de93378",
+     "sourceTitle": "フィリピン サラ・ドゥテルテ副大統領罷免 大統領選の資格失う",
+     "sourceTime": "2026-12-17 22:35",
+     "level": "N3",
+     "title": "フィリピン サラ・ドゥテルテ副大統領 弾劾裁判で 罷免 大統領選に 出られず",
+     "titleHtml": "フィリピン サラ・ドゥテルテ<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby> <ruby>弾劾<rt>だんがい</rt></ruby><ruby>裁判<rt>さいばん</rt></ruby>で <ruby>罷免<rt>ひめん</rt></ruby> <ruby>大統領選<rt>だいとうりょうせん</rt></ruby>に <ruby>出<rt>で</rt></ruby>られず",
+     "body": "フィリピンの議会上院は 12月17日、サラ・ドゥテルテ副大統領の弾劾裁判で 有罪の評決を出しました。評決は 上院議員20人で 行われ、15人が 有罪、4人が 反対、1人が 棄権しました。サラ氏は 副大統領を 罷免され、公職に つく資格も 失ったため、2028年の 大統領選挙に 出られなく なりました。裁判は 7月に 始まり、検察側は サラ氏が 正確に 申告していない 8億ペソ以上の 「説明のつかない 資産」が あると 主張しました。サラ氏は 疑惑を 否定し、「政治的迫害だ」と 話していました。",
+     "bodyHtml": "フィリピンの<ruby>議会<rt>ぎかい</rt></ruby><ruby>上院<rt>じょういん</rt></ruby>は 12<ruby>月<rt>がつ</rt></ruby>17<ruby>日<rt>にち</rt></ruby>、サラ・ドゥテルテ<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>の<ruby>弾劾<rt>だんがい</rt></ruby><ruby>裁判<rt>さいばん</rt></ruby>で <ruby>有罪<rt>ゆうざい</rt></ruby>の<ruby>評決<rt>ひょうけつ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>しました。<ruby>評決<rt>ひょうけつ</rt></ruby>は <ruby>上院議員<rt>じょういんぎいん</rt></ruby>20<ruby>人<rt>にん</rt></ruby>で <ruby>行<rt>おこな</rt></ruby>われ、15<ruby>人<rt>にん</rt></ruby>が <ruby>有罪<rt>ゆうざい</rt></ruby>、4<ruby>人<rt>にん</rt></ruby>が <ruby>反対<rt>はんたい</rt></ruby>、1<ruby>人<rt>にん</rt></ruby>が <ruby>棄権<rt>きけん</rt></ruby>しました。サラ<ruby>氏<rt>し</rt></ruby>は <ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>を <ruby>罷免<rt>ひめん</rt></ruby>され、<ruby>公職<rt>こうしょく</rt></ruby>に つく<ruby>資格<rt>しかく</rt></ruby>も <ruby>失<rt>うしな</rt></ruby>ったため、2028<ruby>年<rt>ねん</rt></ruby>の <ruby>大統領選挙<rt>だいとうりょうせんきょ</rt></ruby>に <ruby>出<rt>で</rt></ruby>られなく なりました。<ruby>裁判<rt>さいばん</rt></ruby>は 7<ruby>月<rt>がつ</rt></ruby>に <ruby>始<rt>はじ</rt></ruby>まり、<ruby>検察<rt>けんさつ</rt></ruby><ruby>側<rt>がわ</rt></ruby>は サラ<ruby>氏<rt>し</rt></ruby>が <ruby>正確<rt>せいかく</rt></ruby>に <ruby>申告<rt>しんこく</rt></ruby>していない 8<ruby>億<rt>おく</rt></ruby>ペソ<ruby>以上<rt>いじょう</rt></ruby>の 「<ruby>説明<rt>せつめい</rt></ruby>のつかない <ruby>資産<rt>しさん</rt></ruby>」が あると <ruby>主張<rt>しゅちょう</rt></ruby>しました。サラ<ruby>氏<rt>し</rt></ruby>は <ruby>疑惑<rt>ぎわく</rt></ruby>を <ruby>否定<rt>ひてい</rt></ruby>し、「<ruby>政治的<rt>せいじてき</rt></ruby><ruby>迫害<rt>はくがい</rt></ruby>だ」と <ruby>話<rt>はな</rt></ruby>していました。",
+     "koTitle": "필리핀 사라 두테르테 부통령, 탄핵 재판으로 해임…대통령 선거 출마 불가",
+     "koBody": "필리핀 상원은 12월 17일 사라 두테르테 부통령의 탄핵 재판에서 유죄 평결을 내렸습니다. 평결은 상원의원 20명이 투표해 15명 유죄, 4명 반대, 1명 기권이었습니다. 사라 씨는 부통령에서 해임되고 공직 자격도 잃어 2028년 대통령 선거에 출마할 수 없게 됐습니다. 재판은 7월에 시작됐고, 검찰은 사라 씨가 정확히 신고하지 않은 8억 페소 이상의 ‘설명할 수 없는 재산’이 있다고 주장했습니다. 사라 씨는 혐의를 부인하며 “정치적 박해”라고 말해 왔습니다.",
+     "words": [
+      {
+       "w": "評決",
+       "r": "ひょうけつ",
+       "m": "평결"
+      },
+      {
+       "w": "罷免",
+       "r": "ひめん",
+       "m": "해임, 파면"
+      },
+      {
+       "w": "棄権",
+       "r": "きけん",
+       "m": "기권"
+      },
+      {
+       "w": "申告",
+       "r": "しんこく",
+       "m": "신고"
+      },
+      {
+       "w": "疑惑",
+       "r": "ぎわく",
+       "m": "혐의, 의혹"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261217_n3_2",
+     "date": "2026-12-17",
+     "tag": "정치",
+     "emoji": "🛡️",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de92761",
+     "sourceTitle": "安保3文書改定 自民と維新の作業チームが合意 18日閣議決定へ",
+     "sourceTime": "2026-12-17 04:16",
+     "level": "N3",
+     "title": "安保3文書 自民と維新が 合意 非核三原則は 堅持 原潜は 検討へ",
+     "titleHtml": "<ruby>安保<rt>あんぽ</rt></ruby>3<ruby>文書<rt>ぶんしょ</rt></ruby> <ruby>自民<rt>じみん</rt></ruby>と<ruby>維新<rt>いしん</rt></ruby>が <ruby>合意<rt>ごうい</rt></ruby> <ruby>非核三原則<rt>ひかくさんげんそく</rt></ruby>は <ruby>堅持<rt>けんじ</rt></ruby> <ruby>原潜<rt>げんせん</rt></ruby>は <ruby>検討<rt>けんとう</rt></ruby>へ",
+     "body": "安全保障関連の3文書の改定に向けて、自民党と日本維新の会の作業チームは 17日、政府案に 合意しました。焦点だった非核三原則については「政策上の方針として堅持する」と書き、「持ち込ませず」の例外を 明記することは 見送りました。原子力潜水艦については、導入に向けて検討し、2027年度を 目途に 結論を得る方針です。政府は 18日に 閣議決定します。",
+     "bodyHtml": "<ruby>安全保障<rt>あんぜんほしょう</rt></ruby><ruby>関連<rt>かんれん</rt></ruby>の3<ruby>文書<rt>ぶんしょ</rt></ruby>の<ruby>改定<rt>かいてい</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>自民党<rt>じみんとう</rt></ruby>と<ruby>日本維新<rt>にほんいしん</rt></ruby>の<ruby>会<rt>かい</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>チームは 17<ruby>日<rt>にち</rt></ruby>、<ruby>政府案<rt>せいふあん</rt></ruby>に <ruby>合意<rt>ごうい</rt></ruby>しました。<ruby>焦点<rt>しょうてん</rt></ruby>だった<ruby>非核三原則<rt>ひかくさんげんそく</rt></ruby>については「<ruby>政策上<rt>せいさくじょう</rt></ruby>の<ruby>方針<rt>ほうしん</rt></ruby>として<ruby>堅持<rt>けんじ</rt></ruby>する」と<ruby>書<rt>か</rt></ruby>き、「<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>ませず」の<ruby>例外<rt>れいがい</rt></ruby>を <ruby>明記<rt>めいき</rt></ruby>することは <ruby>見送<rt>みおく</rt></ruby>りました。<ruby>原子力潜水艦<rt>げんしりょくせんすいかん</rt></ruby>については、<ruby>導入<rt>どうにゅう</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて<ruby>検討<rt>けんとう</rt></ruby>し、2027<ruby>年度<rt>ねんど</rt></ruby>を <ruby>目途<rt>めど</rt></ruby>に <ruby>結論<rt>けつろん</rt></ruby>を<ruby>得<rt>え</rt></ruby>る<ruby>方針<rt>ほうしん</rt></ruby>です。<ruby>政府<rt>せいふ</rt></ruby>は 18<ruby>日<rt>にち</rt></ruby>に <ruby>閣議決定<rt>かくぎけってい</rt></ruby>します。",
+     "koTitle": "안보 3문서, 자민·유신 합의…비핵 3원칙은 견지, 원잠은 검토",
+     "koBody": "안보 관련 3문서 개정을 앞두고 자민당과 일본유신회 작업팀은 17일 정부안에 합의했습니다. 초점이던 비핵 3원칙은 “정책상 방침으로서 견지한다”고 쓰고, ‘반입하지 못하게 한다’의 예외를 명시하는 것은 보류했습니다. 원자력 잠수함은 도입을 향해 검토해 2027년도를 목표로 결론을 낼 방침입니다. 정부는 18일 각의 결정합니다.",
+     "words": [
+      {
+       "w": "改定",
+       "r": "かいてい",
+       "m": "개정"
+      },
+      {
+       "w": "堅持",
+       "r": "けんじ",
+       "m": "견지"
+      },
+      {
+       "w": "明記",
+       "r": "めいき",
+       "m": "명기"
+      },
+      {
+       "w": "見送る",
+       "r": "みおくる",
+       "m": "보류하다"
+      },
+      {
+       "w": "目途",
+       "r": "めど",
+       "m": "목표, 전망"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261217_n3_3",
+     "date": "2026-12-17",
+     "tag": "기술",
+     "emoji": "🚌",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de93008",
+     "sourceTitle": "自動運転「レベル4」へ 普及の取り組み加速化を国土交通大臣が指示 平塚ではレベル4目指し路線バス実証実験",
+     "sourceTime": "2026-12-17 17:26",
+     "level": "N3",
+     "title": "自動運転「レベル4」の 普及を 加速 国交省が アクションプラン",
+     "titleHtml": "<ruby>自動運転<rt>じどううんてん</rt></ruby>「レベル4」の <ruby>普及<rt>ふきゅう</rt></ruby>を <ruby>加速<rt>かそく</rt></ruby> <ruby>国交省<rt>こくこうしょう</rt></ruby>が アクションプラン",
+     "body": "国土交通省は 17日、自動運転を 推進するための 会議を 開き、井林国土交通大臣は、必要な 法改正なども 検討しながら、普及の 取り組みを 加速させるよう 指示しました。会議では、2030年度に 自動運転の サービス車両を 1万台にする 政府の 目標も 見すえて、段階ごとの 行動計画を まとめました。平塚市では 16日から、路線バスの 自動運転の 実証運行が 始まっています。",
+     "bodyHtml": "<ruby>国土交通省<rt>こくどこうつうしょう</rt></ruby>は 17<ruby>日<rt>にち</rt></ruby>、<ruby>自動運転<rt>じどううんてん</rt></ruby>を <ruby>推進<rt>すいしん</rt></ruby>するための <ruby>会議<rt>かいぎ</rt></ruby>を <ruby>開<rt>ひら</rt></ruby>き、<ruby>井林<rt>いばやし</rt></ruby><ruby>国土交通大臣<rt>こくどこうつうだいじん</rt></ruby>は、<ruby>必要<rt>ひつよう</rt></ruby>な <ruby>法改正<rt>ほうかいせい</rt></ruby>なども <ruby>検討<rt>けんとう</rt></ruby>しながら、<ruby>普及<rt>ふきゅう</rt></ruby>の <ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みを <ruby>加速<rt>かそく</rt></ruby>させるよう <ruby>指示<rt>しじ</rt></ruby>しました。<ruby>会議<rt>かいぎ</rt></ruby>では、2030<ruby>年度<rt>ねんど</rt></ruby>に <ruby>自動運転<rt>じどううんてん</rt></ruby>の <ruby>サービス車両<rt>サービスしゃりょう</rt></ruby>を 1<ruby>万台<rt>まんだい</rt></ruby>にする <ruby>政府<rt>せいふ</rt></ruby>の <ruby>目標<rt>もくひょう</rt></ruby>も <ruby>見<rt>み</rt></ruby>すえて、<ruby>段階<rt>だんかい</rt></ruby>ごとの <ruby>行動計画<rt>こうどうけいかく</rt></ruby>を まとめました。<ruby>平塚市<rt>ひらつかし</rt></ruby>では 16<ruby>日<rt>にち</rt></ruby>から、<ruby>路線<rt>ろせん</rt></ruby>バスの <ruby>自動運転<rt>じどううんてん</rt></ruby>の <ruby>実証運行<rt>じっしょううんこう</rt></ruby>が <ruby>始<rt>はじ</rt></ruby>まっています。",
+     "koTitle": "자율주행 ‘레벨4’ 보급 가속…국토교통성 액션플랜",
+     "koBody": "국토교통성은 17일 자율주행 추진 회의를 열고, 이바야시 국토교통대신이 필요한 법 개정 등도 검토하면서 보급 노력을 가속하라고 지시했습니다. 회의에서는 2030년도에 자율주행 서비스 차량 1만 대라는 정부 목표도 내다보며 단계별 행동계획을 정리했습니다. 히라쓰카시에서는 16일부터 노선버스 자율주행 실증 운행이 시작됐습니다.",
+     "words": [
+      {
+       "w": "推進",
+       "r": "すいしん",
+       "m": "추진"
+      },
+      {
+       "w": "加速",
+       "r": "かそく",
+       "m": "가속"
+      },
+      {
+       "w": "実証運行",
+       "r": "じっしょううんこう",
+       "m": "실증 운행"
+      },
+      {
+       "w": "段階",
+       "r": "だんかい",
+       "m": "단계"
+      },
+      {
+       "w": "行動計画",
+       "r": "こうどうけいかく",
+       "m": "행동계획"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N2": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261217_n2_1",
+     "date": "2026-12-17",
+     "tag": "국제",
+     "emoji": "🇵🇭",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de93378",
+     "sourceTitle": "フィリピン サラ・ドゥテルテ副大統領罷免 大統領選の資格失う",
+     "sourceTime": "2026-12-17 22:35",
+     "level": "N2",
+     "title": "フィリピン サラ・ドゥテルテ副大統領を罷免 弾劾裁判で有罪評決 2028年大統領選の出馬資格失う",
+     "titleHtml": "フィリピン サラ・ドゥテルテ<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>を<ruby>罷免<rt>ひめん</rt></ruby> <ruby>弾劾<rt>だんがい</rt></ruby><ruby>裁判<rt>さいばん</rt></ruby>で<ruby>有罪<rt>ゆうざい</rt></ruby><ruby>評決<rt>ひょうけつ</rt></ruby> 2028<ruby>年<rt>ねん</rt></ruby><ruby>大統領選<rt>だいとうりょうせん</rt></ruby>の<ruby>出馬<rt>しゅつば</rt></ruby><ruby>資格<rt>しかく</rt></ruby><ruby>失<rt>うしな</rt></ruby>う",
+     "body": "フィリピンの議会上院は 17日、サラ・ドゥテルテ副大統領が 説明のつかない 資産を 持っているなどとして 開かれた 弾劾裁判で 有罪の 評決を 下しました。欠席の 議員を除く 20人で 評決が 行われ、有罪に 必要な 3分の2以上となる 15人が 有罪、4人が 反対、1人が 棄権しました。これにより サラ氏は 副大統領を 罷免されたうえ、公職に つく 資格を 失い、出馬を 表明していた 2028年の 大統領選挙に 出られなく なりました。裁判は 7月に 始まり、検察側は サラ氏側が 正確に 申告していない 8億ペソ、日本円で 20億円以上の 資産が あると 指摘。サラ氏は 疑惑を 否定し、マルコス大統領との 対立を 背景に 「政治的迫害だ」と 訴えていました。",
+     "bodyHtml": "フィリピンの<ruby>議会<rt>ぎかい</rt></ruby><ruby>上院<rt>じょういん</rt></ruby>は 17<ruby>日<rt>にち</rt></ruby>、サラ・ドゥテルテ<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>が <ruby>説明<rt>せつめい</rt></ruby>のつかない <ruby>資産<rt>しさん</rt></ruby>を <ruby>持<rt>も</rt></ruby>っているなどとして <ruby>開<rt>ひら</rt></ruby>かれた <ruby>弾劾<rt>だんがい</rt></ruby><ruby>裁判<rt>さいばん</rt></ruby>で <ruby>有罪<rt>ゆうざい</rt></ruby>の <ruby>評決<rt>ひょうけつ</rt></ruby>を <ruby>下<rt>くだ</rt></ruby>しました。<ruby>欠席<rt>けっせき</rt></ruby>の <ruby>議員<rt>ぎいん</rt></ruby>を<ruby>除<rt>のぞ</rt></ruby>く 20<ruby>人<rt>にん</rt></ruby>で <ruby>評決<rt>ひょうけつ</rt></ruby>が <ruby>行<rt>おこな</rt></ruby>われ、<ruby>有罪<rt>ゆうざい</rt></ruby>に <ruby>必要<rt>ひつよう</rt></ruby>な 3<ruby>分<rt>ぶん</rt></ruby>の2<ruby>以上<rt>いじょう</rt></ruby>となる 15<ruby>人<rt>にん</rt></ruby>が <ruby>有罪<rt>ゆうざい</rt></ruby>、4<ruby>人<rt>にん</rt></ruby>が <ruby>反対<rt>はんたい</rt></ruby>、1<ruby>人<rt>にん</rt></ruby>が <ruby>棄権<rt>きけん</rt></ruby>しました。これにより サラ<ruby>氏<rt>し</rt></ruby>は <ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>を <ruby>罷免<rt>ひめん</rt></ruby>されたうえ、<ruby>公職<rt>こうしょく</rt></ruby>に つく <ruby>資格<rt>しかく</rt></ruby>を <ruby>失<rt>うしな</rt></ruby>い、<ruby>出馬<rt>しゅつば</rt></ruby>を <ruby>表明<rt>ひょうめい</rt></ruby>していた 2028<ruby>年<rt>ねん</rt></ruby>の <ruby>大統領<rt>だいとうりょう</rt></ruby><ruby>選挙<rt>せんきょ</rt></ruby>に <ruby>出<rt>で</rt></ruby>られなく なりました。<ruby>裁判<rt>さいばん</rt></ruby>は 7<ruby>月<rt>がつ</rt></ruby>に <ruby>始<rt>はじ</rt></ruby>まり、<ruby>検察<rt>けんさつ</rt></ruby><ruby>側<rt>がわ</rt></ruby>は サラ<ruby>氏<rt>し</rt></ruby><ruby>側<rt>がわ</rt></ruby>が <ruby>正確<rt>せいかく</rt></ruby>に <ruby>申告<rt>しんこく</rt></ruby>していない 8<ruby>億<rt>おく</rt></ruby>ペソ、<ruby>日本円<rt>にほんえん</rt></ruby>で 20<ruby>億<rt>おく</rt></ruby><ruby>円<rt>えん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>の <ruby>資産<rt>しさん</rt></ruby>が あると <ruby>指摘<rt>してき</rt></ruby>。サラ<ruby>氏<rt>し</rt></ruby>は <ruby>疑惑<rt>ぎわく</rt></ruby>を <ruby>否定<rt>ひてい</rt></ruby>し、マルコス<ruby>大統領<rt>だいとうりょう</rt></ruby>との <ruby>対立<rt>たいりつ</rt></ruby>を <ruby>背景<rt>はいけい</rt></ruby>に 「<ruby>政治的<rt>せいじてき</rt></ruby><ruby>迫害<rt>はくがい</rt></ruby>だ」と <ruby>訴<rt>うった</rt></ruby>えていました。",
+     "koTitle": "필리핀 사라 두테르테 부통령 해임…탄핵 재판 유죄 평결, 2028년 대선 출마 자격 상실",
+     "koBody": "필리핀 상원은 17일 사라 두테르테 부통령이 설명할 수 없는 재산을 가졌다는 등의 이유로 열린 탄핵 재판에서 유죄 평결을 내렸습니다. 불참 의원을 제외한 20명이 평결에 참여해, 유죄에 필요한 3분의 2 이상인 15명이 유죄, 4명이 반대, 1명이 기권했습니다. 이로써 사라 씨는 부통령에서 해임된 데 이어 공직 자격까지 잃어, 출마를 밝힌 2028년 대통령 선거에 나올 수 없게 됐습니다. 재판은 7월에 시작됐고, 검찰은 사라 씨 측이 정확히 신고하지 않은 8억 페소(약 20억 엔) 이상의 재산이 있다고 지적했습니다. 사라 씨는 혐의를 부인하며 마르코스 대통령과의 대립을 배경으로 “정치적 박해”라고 주장해 왔습니다.",
+     "words": [
+      {
+       "w": "罷免",
+       "r": "ひめん",
+       "m": "해임, 파면"
+      },
+      {
+       "w": "評決",
+       "r": "ひょうけつ",
+       "m": "평결"
+      },
+      {
+       "w": "出馬",
+       "r": "しゅつば",
+       "m": "출마"
+      },
+      {
+       "w": "表明",
+       "r": "ひょうめい",
+       "m": "표명"
+      },
+      {
+       "w": "対立",
+       "r": "たいりつ",
+       "m": "대립"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261217_n2_2",
+     "date": "2026-12-17",
+     "tag": "정치",
+     "emoji": "🛡️",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de92761",
+     "sourceTitle": "安保3文書改定 自民と維新の作業チームが合意 18日閣議決定へ",
+     "sourceTime": "2026-12-17 04:16",
+     "level": "N2",
+     "title": "安保3文書 自民・維新が政府案を了承 非核三原則の例外明記は見送り 原潜は2027年度に結論",
+     "titleHtml": "<ruby>安保<rt>あんぽ</rt></ruby>3<ruby>文書<rt>ぶんしょ</rt></ruby> <ruby>自民<rt>じみん</rt></ruby>・<ruby>維新<rt>いしん</rt></ruby>が<ruby>政府案<rt>せいふあん</rt></ruby>を<ruby>了承<rt>りょうしょう</rt></ruby> <ruby>非核三原則<rt>ひかくさんげんそく</rt></ruby>の<ruby>例外<rt>れいがい</rt></ruby><ruby>明記<rt>めいき</rt></ruby>は<ruby>見送<rt>みおく</rt></ruby>り <ruby>原潜<rt>げんせん</rt></ruby>は2027<ruby>年度<rt>ねんど</rt></ruby>に<ruby>結論<rt>けつろん</rt></ruby>",
+     "body": "安全保障関連の3文書の改定をめぐり、自民党と日本維新の会の作業チームは 17日午前、国会内で実務者協議を開き、政府案を了承しました。焦点となっていた非核三原則は「政策上の方針として堅持する」と記し、政府が検討していた「持ち込ませず」の例外規定の明記は見送られました。原子力潜水艦の導入については検討を始め、2027年度中を目途に結論を得る方針です。維新は例外の明記に反発していましたが、非核三原則や拡大抑止のあり方を議論する両党の協議体を今年度中に設けることで合意しました。政府は両党の党内手続きを経て、18日に3文書を閣議決定します。",
+     "bodyHtml": "<ruby>安全保障<rt>あんぜんほしょう</rt></ruby><ruby>関連<rt>かんれん</rt></ruby>の3<ruby>文書<rt>ぶんしょ</rt></ruby>の<ruby>改定<rt>かいてい</rt></ruby>をめぐり、<ruby>自民党<rt>じみんとう</rt></ruby>と<ruby>日本維新<rt>にほんいしん</rt></ruby>の<ruby>会<rt>かい</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>チームは 17<ruby>日<rt>にち</rt></ruby><ruby>午前<rt>ごぜん</rt></ruby>、<ruby>国会内<rt>こっかいない</rt></ruby>で<ruby>実務者<rt>じつむしゃ</rt></ruby><ruby>協議<rt>きょうぎ</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>き、<ruby>政府案<rt>せいふあん</rt></ruby>を<ruby>了承<rt>りょうしょう</rt></ruby>しました。<ruby>焦点<rt>しょうてん</rt></ruby>となっていた<ruby>非核三原則<rt>ひかくさんげんそく</rt></ruby>は「<ruby>政策上<rt>せいさくじょう</rt></ruby>の<ruby>方針<rt>ほうしん</rt></ruby>として<ruby>堅持<rt>けんじ</rt></ruby>する」と<ruby>記<rt>しる</rt></ruby>し、<ruby>政府<rt>せいふ</rt></ruby>が<ruby>検討<rt>けんとう</rt></ruby>していた「<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>ませず」の<ruby>例外<rt>れいがい</rt></ruby><ruby>規定<rt>きてい</rt></ruby>の<ruby>明記<rt>めいき</rt></ruby>は<ruby>見送<rt>みおく</rt></ruby>られました。<ruby>原子力<rt>げんしりょく</rt></ruby><ruby>潜水艦<rt>せんすいかん</rt></ruby>の<ruby>導入<rt>どうにゅう</rt></ruby>については<ruby>検討<rt>けんとう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>め、2027<ruby>年度<rt>ねんど</rt></ruby><ruby>中<rt>じゅう</rt></ruby>を<ruby>目途<rt>めど</rt></ruby>に<ruby>結論<rt>けつろん</rt></ruby>を<ruby>得<rt>え</rt></ruby>る<ruby>方針<rt>ほうしん</rt></ruby>です。<ruby>維新<rt>いしん</rt></ruby>は<ruby>例外<rt>れいがい</rt></ruby>の<ruby>明記<rt>めいき</rt></ruby>に<ruby>反発<rt>はんぱつ</rt></ruby>していましたが、<ruby>非核三原則<rt>ひかくさんげんそく</rt></ruby>や<ruby>拡大<rt>かくだい</rt></ruby><ruby>抑止<rt>よくし</rt></ruby>のあり<ruby>方<rt>かた</rt></ruby>を<ruby>議論<rt>ぎろん</rt></ruby>する<ruby>両党<rt>りょうとう</rt></ruby>の<ruby>協議体<rt>きょうぎたい</rt></ruby>を<ruby>今年度<rt>こんねんど</rt></ruby><ruby>中<rt>じゅう</rt></ruby>に<ruby>設<rt>もう</rt></ruby>けることで<ruby>合意<rt>ごうい</rt></ruby>しました。<ruby>政府<rt>せいふ</rt></ruby>は<ruby>両党<rt>りょうとう</rt></ruby>の<ruby>党内<rt>とうない</rt></ruby><ruby>手続<rt>てつづ</rt></ruby>きを<ruby>経<rt>へ</rt></ruby>て、18<ruby>日<rt>にち</rt></ruby>に3<ruby>文書<rt>ぶんしょ</rt></ruby>を<ruby>閣議<rt>かくぎ</rt></ruby><ruby>決定<rt>けってい</rt></ruby>します。",
+     "koTitle": "안보 3문서, 자민·유신 정부안 수용…비핵 3원칙 예외 명기 보류, 원잠은 2027년도 결론",
+     "koBody": "안보 관련 3문서 개정을 두고 자민당과 일본유신회 작업팀은 17일 오전 국회 안에서 실무자 협의를 열어 정부안을 수용했습니다. 초점이었던 비핵 3원칙은 “정책상 방침으로서 견지한다”고 적고, 정부가 검토했던 ‘반입하지 못하게 한다’의 예외 규정 명기는 보류됐습니다. 원자력 잠수함 도입은 검토를 시작해 2027년도 중을 목표로 결론을 낼 방침입니다. 유신은 예외 명기에 반발했지만, 비핵 3원칙과 확대억지를 논의하는 양당 협의체를 올해 안에 만들기로 합의했습니다. 정부는 양당의 당내 절차를 거쳐 18일 3문서를 각의 결정합니다.",
+     "words": [
+      {
+       "w": "了承",
+       "r": "りょうしょう",
+       "m": "수용, 승낙"
+      },
+      {
+       "w": "規定",
+       "r": "きてい",
+       "m": "규정"
+      },
+      {
+       "w": "拡大抑止",
+       "r": "かくだいよくし",
+       "m": "확대억지"
+      },
+      {
+       "w": "反発",
+       "r": "はんぱつ",
+       "m": "반발"
+      },
+      {
+       "w": "協議体",
+       "r": "きょうぎたい",
+       "m": "협의체"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261217_n2_3",
+     "date": "2026-12-17",
+     "tag": "기술",
+     "emoji": "🚌",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de93008",
+     "sourceTitle": "自動運転「レベル4」へ 普及の取り組み加速化を国土交通大臣が指示 平塚ではレベル4目指し路線バス実証実験",
+     "sourceTime": "2026-12-17 17:26",
+     "level": "N2",
+     "title": "自動運転「レベル4」の普及を加速 国交省が行動計画 2027年度から本格展開",
+     "titleHtml": "<ruby>自動運転<rt>じどううんてん</rt></ruby>「レベル4」の<ruby>普及<rt>ふきゅう</rt></ruby>を<ruby>加速<rt>かそく</rt></ruby> <ruby>国交省<rt>こくこうしょう</rt></ruby>が<ruby>行動計画<rt>こうどうけいかく</rt></ruby> 2027<ruby>年度<rt>ねんど</rt></ruby>から<ruby>本格<rt>ほんかく</rt></ruby><ruby>展開<rt>てんかい</rt></ruby>",
+     "body": "国土交通省は 17日、第4回の「自動運転社会実現本部」の会議を開き、井林国土交通大臣は、必要な法改正なども検討しながら普及の取り組みを加速させるよう指示しました。会議では、2030年度に自動運転のサービス車両を1万台にする政府目標の先を見すえた「アクションプラン」がまとめられました。2027〜2028年度にレベル4の本格展開と高度な運転支援「L2++」の市販を始め、2029〜2030年度に商用車1万台の社会実装を実現、2031年度以降は世界シェア25%の確保を目指すとしています。平塚市では 16日から、神奈川中央交通が平塚駅南口を回る約4.3キロの路線で、レベル4を目指したバスの実証運行を始めています。",
+     "bodyHtml": "<ruby>国土交通省<rt>こくどこうつうしょう</rt></ruby>は 17<ruby>日<rt>にち</rt></ruby>、<ruby>第4回<rt>だいよんかい</rt></ruby>の「<ruby>自動運転<rt>じどううんてん</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby><ruby>実現<rt>じつげん</rt></ruby><ruby>本部<rt>ほんぶ</rt></ruby>」の<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>き、<ruby>井林<rt>いばやし</rt></ruby><ruby>国土交通大臣<rt>こくどこうつうだいじん</rt></ruby>は、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>法改正<rt>ほうかいせい</rt></ruby>なども<ruby>検討<rt>けんとう</rt></ruby>しながら<ruby>普及<rt>ふきゅう</rt></ruby>の<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みを<ruby>加速<rt>かそく</rt></ruby>させるよう<ruby>指示<rt>しじ</rt></ruby>しました。<ruby>会議<rt>かいぎ</rt></ruby>では、2030<ruby>年度<rt>ねんど</rt></ruby>に<ruby>自動運転<rt>じどううんてん</rt></ruby>の<ruby>サービス車両<rt>サービスしゃりょう</rt></ruby>を1<ruby>万台<rt>まんだい</rt></ruby>にする<ruby>政府<rt>せいふ</rt></ruby><ruby>目標<rt>もくひょう</rt></ruby>の<ruby>先<rt>さき</rt></ruby>を<ruby>見<rt>み</rt></ruby>すえた「アクションプラン」がまとめられました。2027〜2028<ruby>年度<rt>ねんど</rt></ruby>にレベル4の<ruby>本格<rt>ほんかく</rt></ruby><ruby>展開<rt>てんかい</rt></ruby>と<ruby>高度<rt>こうど</rt></ruby>な<ruby>運転<rt>うんてん</rt></ruby><ruby>支援<rt>しえん</rt></ruby>「L2++」の<ruby>市販<rt>しはん</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>め、2029〜2030<ruby>年度<rt>ねんど</rt></ruby>に<ruby>商用車<rt>しょうようしゃ</rt></ruby>1<ruby>万台<rt>まんだい</rt></ruby>の<ruby>社会<rt>しゃかい</rt></ruby><ruby>実装<rt>じっそう</rt></ruby>を<ruby>実現<rt>じつげん</rt></ruby>、2031<ruby>年度<rt>ねんど</rt></ruby><ruby>以降<rt>いこう</rt></ruby>は<ruby>世界<rt>せかい</rt></ruby>シェア25%の<ruby>確保<rt>かくほ</rt></ruby>を<ruby>目指<rt>めざ</rt></ruby>すとしています。<ruby>平塚市<rt>ひらつかし</rt></ruby>では 16<ruby>日<rt>にち</rt></ruby>から、<ruby>神奈川<rt>かながわ</rt></ruby><ruby>中央<rt>ちゅうおう</rt></ruby><ruby>交通<rt>こうつう</rt></ruby>が<ruby>平塚駅<rt>ひらつかえき</rt></ruby><ruby>南口<rt>みなみぐち</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>る<ruby>約<rt>やく</rt></ruby>4.3キロの<ruby>路線<rt>ろせん</rt></ruby>で、レベル4を<ruby>目指<rt>めざ</rt></ruby>したバスの<ruby>実証運行<rt>じっしょううんこう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めています。",
+     "koTitle": "자율주행 ‘레벨4’ 보급 가속…국토교통성 행동계획, 2027년도부터 본격 전개",
+     "koBody": "국토교통성은 17일 제4회 ‘자율주행 사회실현 본부’ 회의를 열고, 이바야시 국토교통대신이 필요한 법 개정 등도 검토하면서 보급 노력을 가속하라고 지시했습니다. 회의에서는 2030년도에 자율주행 서비스 차량 1만 대라는 정부 목표를 넘어선 ‘액션플랜’이 마련됐습니다. 2027~2028년도에 레벨4의 본격 전개와 고도 운전지원 ‘L2++’의 판매를 시작하고, 2029~2030년도에 상용차 1만 대의 사회적 실현을 이루며, 2031년도 이후에는 세계 점유율 25% 확보를 목표로 한다는 것입니다. 히라쓰카시에서는 16일부터 가나가와주오교통이 히라쓰카역 남쪽 출구를 도는 약 4.3km 노선에서 레벨4를 목표로 한 버스 실증 운행을 시작했습니다.",
+     "words": [
+      {
+       "w": "本部",
+       "r": "ほんぶ",
+       "m": "본부"
+      },
+      {
+       "w": "本格展開",
+       "r": "ほんかくてんかい",
+       "m": "본격 전개"
+      },
+      {
+       "w": "社会実装",
+       "r": "しゃかいじっそう",
+       "m": "사회적 실현"
+      },
+      {
+       "w": "確保",
+       "r": "かくほ",
+       "m": "확보"
+      },
+      {
+       "w": "実証運行",
+       "r": "じっしょううんこう",
+       "m": "실증 운행"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N1": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261217_n1_1",
+     "date": "2026-12-17",
+     "tag": "국제",
+     "emoji": "🇵🇭",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de93378",
+     "sourceTitle": "フィリピン サラ・ドゥテルテ副大統領罷免 大統領選の資格失う",
+     "sourceTime": "2026-12-17 22:35",
+     "level": "N1",
+     "title": "フィリピン サラ・ドゥテルテ副大統領が弾劾裁判で罷免 公職追放で2028年大統領選の出馬資格を失う",
+     "titleHtml": "フィリピン サラ・ドゥテルテ<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>が<ruby>弾劾<rt>だんがい</rt></ruby><ruby>裁判<rt>さいばん</rt></ruby>で<ruby>罷免<rt>ひめん</rt></ruby> <ruby>公職<rt>こうしょく</rt></ruby><ruby>追放<rt>ついほう</rt></ruby>で2028<ruby>年<rt>ねん</rt></ruby><ruby>大統領選<rt>だいとうりょうせん</rt></ruby>の<ruby>出馬<rt>しゅつば</rt></ruby><ruby>資格<rt>しかく</rt></ruby>を<ruby>失<rt>うしな</rt></ruby>う",
+     "body": "フィリピンの議会上院は 17日、サラ・ドゥテルテ副大統領の不正蓄財疑惑をめぐる弾劾裁判で有罪の評決を下しました。弾劾裁判による罷免は 2例目で、評決は欠席を続ける議員を除く 20人で行われ、有罪に必要な 3分の 2以上となる 15人が有罪、4人が反対、1人が棄権しました。サラ氏はロドリゴ・ドゥテルテ前大統領の長女で、2022年の大統領選挙でマルコス大統領と協力して副大統領に当選しましたが、その後両氏の関係は急速に悪化し、サラ氏は教育相を辞任、マルコス氏を強く批判する発言を繰り返していました。7月に始まった裁判で検察側は、サラ氏側が正確に申告していない 8億ペソ以上の「説明のつかない資産」の存在を追及。サラ氏は疑惑を否定し、裁判は「政治的迫害だ」と主張していました。これによりサラ氏は副大統領を罷免されたうえ、将来にわたって公職につく資格を失い、出馬を表明していた 2028年の大統領選挙に出られなくなりました。",
+     "bodyHtml": "フィリピンの<ruby>議会<rt>ぎかい</rt></ruby><ruby>上院<rt>じょういん</rt></ruby>は 17<ruby>日<rt>にち</rt></ruby>、サラ・ドゥテルテ<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>の<ruby>不正<rt>ふせい</rt></ruby><ruby>蓄財<rt>ちくざい</rt></ruby><ruby>疑惑<rt>ぎわく</rt></ruby>をめぐる<ruby>弾劾<rt>だんがい</rt></ruby><ruby>裁判<rt>さいばん</rt></ruby>で<ruby>有罪<rt>ゆうざい</rt></ruby>の<ruby>評決<rt>ひょうけつ</rt></ruby>を<ruby>下<rt>くだ</rt></ruby>しました。<ruby>弾劾<rt>だんがい</rt></ruby><ruby>裁判<rt>さいばん</rt></ruby>による<ruby>罷免<rt>ひめん</rt></ruby>は 2<ruby>例目<rt>れいめ</rt></ruby>で、<ruby>評決<rt>ひょうけつ</rt></ruby>は<ruby>欠席<rt>けっせき</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>ける<ruby>議員<rt>ぎいん</rt></ruby>を<ruby>除<rt>のぞ</rt></ruby>く 20<ruby>人<rt>にん</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>われ、<ruby>有罪<rt>ゆうざい</rt></ruby>に<ruby>必要<rt>ひつよう</rt></ruby>な 3<ruby>分<rt>ぶん</rt></ruby>の 2<ruby>以上<rt>いじょう</rt></ruby>となる 15<ruby>人<rt>にん</rt></ruby>が<ruby>有罪<rt>ゆうざい</rt></ruby>、4<ruby>人<rt>にん</rt></ruby>が<ruby>反対<rt>はんたい</rt></ruby>、1<ruby>人<rt>にん</rt></ruby>が<ruby>棄権<rt>きけん</rt></ruby>しました。サラ<ruby>氏<rt>し</rt></ruby>はロドリゴ・ドゥテルテ<ruby>前大統領<rt>ぜんだいとうりょう</rt></ruby>の<ruby>長女<rt>ちょうじょ</rt></ruby>で、2022<ruby>年<rt>ねん</rt></ruby>の<ruby>大統領<rt>だいとうりょう</rt></ruby><ruby>選挙<rt>せんきょ</rt></ruby>でマルコス<ruby>大統領<rt>だいとうりょう</rt></ruby>と<ruby>協力<rt>きょうりょく</rt></ruby>して<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>に<ruby>当選<rt>とうせん</rt></ruby>しましたが、その<ruby>後<rt>ご</rt></ruby><ruby>両氏<rt>りょうし</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>は<ruby>急速<rt>きゅうそく</rt></ruby>に<ruby>悪化<rt>あっか</rt></ruby>し、サラ<ruby>氏<rt>し</rt></ruby>は<ruby>教育相<rt>きょういくしょう</rt></ruby>を<ruby>辞任<rt>じにん</rt></ruby>、マルコス<ruby>氏<rt>し</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>く<ruby>批判<rt>ひはん</rt></ruby>する<ruby>発言<rt>はつげん</rt></ruby>を<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>していました。7<ruby>月<rt>がつ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まった<ruby>裁判<rt>さいばん</rt></ruby>で<ruby>検察<rt>けんさつ</rt></ruby><ruby>側<rt>がわ</rt></ruby>は、サラ<ruby>氏<rt>し</rt></ruby><ruby>側<rt>がわ</rt></ruby>が<ruby>正確<rt>せいかく</rt></ruby>に<ruby>申告<rt>しんこく</rt></ruby>していない 8<ruby>億<rt>おく</rt></ruby>ペソ<ruby>以上<rt>いじょう</rt></ruby>の「<ruby>説明<rt>せつめい</rt></ruby>のつかない<ruby>資産<rt>しさん</rt></ruby>」の<ruby>存在<rt>そんざい</rt></ruby>を<ruby>追及<rt>ついきゅう</rt></ruby>。サラ<ruby>氏<rt>し</rt></ruby>は<ruby>疑惑<rt>ぎわく</rt></ruby>を<ruby>否定<rt>ひてい</rt></ruby>し、<ruby>裁判<rt>さいばん</rt></ruby>は「<ruby>政治的<rt>せいじてき</rt></ruby><ruby>迫害<rt>はくがい</rt></ruby>だ」と<ruby>主張<rt>しゅちょう</rt></ruby>していました。これによりサラ<ruby>氏<rt>し</rt></ruby>は<ruby>副大統領<rt>ふくだいとうりょう</rt></ruby>を<ruby>罷免<rt>ひめん</rt></ruby>されたうえ、<ruby>将来<rt>しょうらい</rt></ruby>にわたって<ruby>公職<rt>こうしょく</rt></ruby>につく<ruby>資格<rt>しかく</rt></ruby>を<ruby>失<rt>うしな</rt></ruby>い、<ruby>出馬<rt>しゅつば</rt></ruby>を<ruby>表明<rt>ひょうめい</rt></ruby>していた 2028<ruby>年<rt>ねん</rt></ruby>の<ruby>大統領<rt>だいとうりょう</rt></ruby><ruby>選挙<rt>せんきょ</rt></ruby>に<ruby>出<rt>で</rt></ruby>られなくなりました。",
+     "koTitle": "필리핀 사라 두테르테 부통령, 탄핵 재판으로 해임…공직 추방으로 2028년 대선 출마 자격 상실",
+     "koBody": "필리핀 상원은 17일 사라 두테르테 부통령의 불법 축재 의혹을 둘러싼 탄핵 재판에서 유죄 평결을 내렸습니다. 탄핵 재판에 의한 해임은 두 번째 사례이며, 평결은 불참을 이어온 의원을 제외한 20명이 참여해 유죄에 필요한 3분의 2 이상인 15명 유죄, 4명 반대, 1명 기권이었습니다. 사라 씨는 로드리고 두테르테 전 대통령의 장녀로, 2022년 대통령 선거에서 마르코스 대통령과 손잡고 부통령에 당선됐지만 이후 두 사람의 관계는 급속히 악화해 사라 씨는 교육장관을 사임하고 마르코스 씨를 강하게 비판하는 발언을 반복했습니다. 7월에 시작된 재판에서 검찰은 사라 씨 측이 정확히 신고하지 않은 8억 페소 이상의 ‘설명할 수 없는 재산’의 존재를 추궁했습니다. 사라 씨는 혐의를 부인하며 재판이 “정치적 박해”라고 주장해 왔습니다. 이로써 사라 씨는 부통령에서 해임된 데 이어 앞으로도 공직 자격을 잃어, 출마를 밝힌 2028년 대통령 선거에 나올 수 없게 됐습니다.",
+     "words": [
+      {
+       "w": "不正蓄財",
+       "r": "ふせいちくざい",
+       "m": "불법 축재"
+      },
+      {
+       "w": "弾劾裁判",
+       "r": "だんがいさいばん",
+       "m": "탄핵 재판"
+      },
+      {
+       "w": "追及",
+       "r": "ついきゅう",
+       "m": "추궁"
+      },
+      {
+       "w": "迫害",
+       "r": "はくがい",
+       "m": "박해"
+      },
+      {
+       "w": "表明",
+       "r": "ひょうめい",
+       "m": "표명"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261217_n1_2",
+     "date": "2026-12-17",
+     "tag": "정치",
+     "emoji": "🛡️",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de92761",
+     "sourceTitle": "安保3文書改定 自民と維新の作業チームが合意 18日閣議決定へ",
+     "sourceTime": "2026-12-17 04:16",
+     "level": "N1",
+     "title": "安保3文書 自民・維新の作業チームが合意 非核三原則の例外明記は見送り 原潜導入は2027年度中に結論 18日閣議決定へ",
+     "titleHtml": "<ruby>安保<rt>あんぽ</rt></ruby>3<ruby>文書<rt>ぶんしょ</rt></ruby> <ruby>自民<rt>じみん</rt></ruby>・<ruby>維新<rt>いしん</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>チームが<ruby>合意<rt>ごうい</rt></ruby> <ruby>非核三原則<rt>ひかくさんげんそく</rt></ruby>の<ruby>例外<rt>れいがい</rt></ruby><ruby>明記<rt>めいき</rt></ruby>は<ruby>見送<rt>みおく</rt></ruby>り <ruby>原潜<rt>げんせん</rt></ruby><ruby>導入<rt>どうにゅう</rt></ruby>は2027<ruby>年度<rt>ねんど</rt></ruby><ruby>中<rt>じゅう</rt></ruby>に<ruby>結論<rt>けつろん</rt></ruby> 18<ruby>日<rt>にち</rt></ruby><ruby>閣議決定<rt>かくぎけってい</rt></ruby>へ",
+     "body": "安全保障関連の 3文書の改定に向けて、自民・維新両党の作業チームは、非核三原則の扱いや原子力潜水艦の保有の是非をめぐる記載を含めて文言の調整を終え、17日までに合意しました。両党の実務者協議で政府案が了承されたもので、非核三原則については「政策上の方針として堅持する」と記し、緊急時に「持ち込ませず」の例外を認める明記は見送られました。原子力潜水艦の導入については、検討を始め、2027年度中を目途に結論を得る方針で、調達費用や人材育成、原子力の平和利用に限る原子力基本法との整合性などが論点となります。維新が例外規定の記載を求めて反発していたことを受けて、非核三原則や拡大抑止のあり方を議論する両党の協議体を今年度中に設けることも確認されました。政府は両党の党内手続きを経て、18日に 3文書を閣議決定し、新たな国家安保戦略を近く発表する考えです。",
+     "bodyHtml": "<ruby>安全保障<rt>あんぜんほしょう</rt></ruby><ruby>関連<rt>かんれん</rt></ruby>の 3<ruby>文書<rt>ぶんしょ</rt></ruby>の<ruby>改定<rt>かいてい</rt></ruby>に<ruby>向<rt>む</rt></ruby>けて、<ruby>自民<rt>じみん</rt></ruby>・<ruby>維新<rt>いしん</rt></ruby><ruby>両党<rt>りょうとう</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>チームは、<ruby>非核三原則<rt>ひかくさんげんそく</rt></ruby>の<ruby>扱<rt>あつか</rt></ruby>いや<ruby>原子力<rt>げんしりょく</rt></ruby><ruby>潜水艦<rt>せんすいかん</rt></ruby>の<ruby>保有<rt>ほゆう</rt></ruby>の<ruby>是非<rt>ぜひ</rt></ruby>をめぐる<ruby>記載<rt>きさい</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>めて<ruby>文言<rt>もんごん</rt></ruby>の<ruby>調整<rt>ちょうせい</rt></ruby>を<ruby>終<rt>お</rt></ruby>え、17<ruby>日<rt>にち</rt></ruby>までに<ruby>合意<rt>ごうい</rt></ruby>しました。<ruby>両党<rt>りょうとう</rt></ruby>の<ruby>実務者<rt>じつむしゃ</rt></ruby><ruby>協議<rt>きょうぎ</rt></ruby>で<ruby>政府案<rt>せいふあん</rt></ruby>が<ruby>了承<rt>りょうしょう</rt></ruby>されたもので、<ruby>非核三原則<rt>ひかくさんげんそく</rt></ruby>については「<ruby>政策上<rt>せいさくじょう</rt></ruby>の<ruby>方針<rt>ほうしん</rt></ruby>として<ruby>堅持<rt>けんじ</rt></ruby>する」と<ruby>記<rt>しる</rt></ruby>し、<ruby>緊急時<rt>きんきゅうじ</rt></ruby>に「<ruby>持<rt>も</rt></ruby>ち<ruby>込<rt>こ</rt></ruby>ませず」の<ruby>例外<rt>れいがい</rt></ruby>を<ruby>認<rt>みと</rt></ruby>める<ruby>明記<rt>めいき</rt></ruby>は<ruby>見送<rt>みおく</rt></ruby>られました。<ruby>原子力<rt>げんしりょく</rt></ruby><ruby>潜水艦<rt>せんすいかん</rt></ruby>の<ruby>導入<rt>どうにゅう</rt></ruby>については、<ruby>検討<rt>けんとう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>め、2027<ruby>年度<rt>ねんど</rt></ruby><ruby>中<rt>じゅう</rt></ruby>を<ruby>目途<rt>めど</rt></ruby>に<ruby>結論<rt>けつろん</rt></ruby>を<ruby>得<rt>え</rt></ruby>る<ruby>方針<rt>ほうしん</rt></ruby>で、<ruby>調達<rt>ちょうたつ</rt></ruby><ruby>費用<rt>ひよう</rt></ruby>や<ruby>人材<rt>じんざい</rt></ruby><ruby>育成<rt>いくせい</rt></ruby>、<ruby>原子力<rt>げんしりょく</rt></ruby>の<ruby>平和<rt>へいわ</rt></ruby><ruby>利用<rt>りよう</rt></ruby>に<ruby>限<rt>かぎ</rt></ruby>る<ruby>原子力<rt>げんしりょく</rt></ruby><ruby>基本法<rt>きほんほう</rt></ruby>との<ruby>整合性<rt>せいごうせい</rt></ruby>などが<ruby>論点<rt>ろんてん</rt></ruby>となります。<ruby>維新<rt>いしん</rt></ruby>が<ruby>例外<rt>れいがい</rt></ruby><ruby>規定<rt>きてい</rt></ruby>の<ruby>記載<rt>きさい</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めて<ruby>反発<rt>はんぱつ</rt></ruby>していたことを<ruby>受<rt>う</rt></ruby>けて、<ruby>非核三原則<rt>ひかくさんげんそく</rt></ruby>や<ruby>拡大<rt>かくだい</rt></ruby><ruby>抑止<rt>よくし</rt></ruby>のあり<ruby>方<rt>かた</rt></ruby>を<ruby>議論<rt>ぎろん</rt></ruby>する<ruby>両党<rt>りょうとう</rt></ruby>の<ruby>協議体<rt>きょうぎたい</rt></ruby>を<ruby>今年度<rt>こんねんど</rt></ruby><ruby>中<rt>じゅう</rt></ruby>に<ruby>設<rt>もう</rt></ruby>けることも<ruby>確認<rt>かくにん</rt></ruby>されました。<ruby>政府<rt>せいふ</rt></ruby>は<ruby>両党<rt>りょうとう</rt></ruby>の<ruby>党内<rt>とうない</rt></ruby><ruby>手続<rt>てつづ</rt></ruby>きを<ruby>経<rt>へ</rt></ruby>て、18<ruby>日<rt>にち</rt></ruby>に 3<ruby>文書<rt>ぶんしょ</rt></ruby>を<ruby>閣議<rt>かくぎ</rt></ruby><ruby>決定<rt>けってい</rt></ruby>し、<ruby>新<rt>あら</rt></ruby>たな<ruby>国家<rt>こっか</rt></ruby><ruby>安保<rt>あんぽ</rt></ruby><ruby>戦略<rt>せんりゃく</rt></ruby>を<ruby>近<rt>ちか</rt></ruby>く<ruby>発表<rt>はっぴょう</rt></ruby>する<ruby>考<rt>かんが</rt></ruby>えです。",
+     "koTitle": "안보 3문서, 자민·유신 작업팀 합의…비핵 3원칙 예외 명기 보류, 원잠 도입은 2027년도 중 결론, 18일 각의 결정",
+     "koBody": "안보 관련 3문서 개정을 앞두고 자민·유신 양당 작업팀은 비핵 3원칙의 취급과 원자력 잠수함 보유의 가부에 관한 기재를 포함해 문구 조정을 마치고 17일까지 합의했습니다. 양당 실무자 협의에서 정부안이 수용된 것으로, 비핵 3원칙은 “정책상 방침으로서 견지한다”고 적고, 비상시 ‘반입하지 못하게 한다’의 예외를 인정하는 명기는 보류됐습니다. 원자력 잠수함 도입은 검토를 시작해 2027년도 중을 목표로 결론을 낼 방침이며, 조달 비용과 인재 육성, 원자력의 평화 이용만을 규정한 원자력기본법과의 정합성 등이 논점이 됩니다. 유신이 예외 규정 기재를 요구하며 반발한 것을 받아들여, 비핵 3원칙과 확대억지를 논의하는 양당 협의체를 올해 안에 설치하기로도 확인됐습니다. 정부는 양당의 당내 절차를 거쳐 18일 3문서를 각의 결정하고 새로운 국가안보전략을 곧 발표할 생각입니다.",
+     "words": [
+      {
+       "w": "文言",
+       "r": "もんごん",
+       "m": "문구, 문언"
+      },
+      {
+       "w": "保有",
+       "r": "ほゆう",
+       "m": "보유"
+      },
+      {
+       "w": "整合性",
+       "r": "せいごうせい",
+       "m": "정합성"
+      },
+      {
+       "w": "論点",
+       "r": "ろんてん",
+       "m": "논점"
+      },
+      {
+       "w": "拡大抑止",
+       "r": "かくだいよくし",
+       "m": "확대억지"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261217_n1_3",
+     "date": "2026-12-17",
+     "tag": "기술",
+     "emoji": "🚌",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261217de93008",
+     "sourceTitle": "自動運転「レベル4」へ 普及の取り組み加速化を国土交通大臣が指示 平塚ではレベル4目指し路線バス実証実験",
+     "sourceTime": "2026-12-17 17:26",
+     "level": "N1",
+     "title": "自動運転「レベル4」へ 国交省がアクションプラン 国交相「法改正も検討し普及を加速」 平塚では路線バスの実証運行",
+     "titleHtml": "<ruby>自動運転<rt>じどううんてん</rt></ruby>「レベル4」へ <ruby>国交省<rt>こくこうしょう</rt></ruby>がアクションプラン <ruby>国交相<rt>こくこうしょう</rt></ruby>「<ruby>法改正<rt>ほうかいせい</rt></ruby>も<ruby>検討<rt>けんとう</rt></ruby>し<ruby>普及<rt>ふきゅう</rt></ruby>を<ruby>加速<rt>かそく</rt></ruby>」 <ruby>平塚<rt>ひらつか</rt></ruby>では<ruby>路線<rt>ろせん</rt></ruby>バスの<ruby>実証<rt>じっしょう</rt></ruby><ruby>運行<rt>うんこう</rt></ruby>",
+     "body": "国土交通省は17日、第4回「自動運転社会実現本部」の会議を開き、「自動運転社会実現に向けたアクションプラン」を策定しました。井林国土交通大臣は、必要な法改正なども検討しながら普及の取り組みを加速させるよう指示しました。計画は 3段階で、2027〜2028年度にレベル4の本格展開と高度な運転支援「L2++」の市販開始、2029〜2030年度に商用車 1万台の社会実装、2031年度以降に世界シェア約25%の確保を目指します。9月に始まった国の補助事業を活用し、神奈川県平塚市では 16日から、神奈川中央交通が平塚駅南口を回る約4.3キロの路線バスでレベル4を目指した実証運行を開始しました。いすゞの電気バスとティアフォーのシステムを使い、バス停への停車から発車までの運行を自動化する検証も行われます。",
+     "bodyHtml": "<ruby>国土交通省<rt>こくどこうつうしょう</rt></ruby>は17<ruby>日<rt>にち</rt></ruby>、<ruby>第4回<rt>だいよんかい</rt></ruby>「<ruby>自動運転<rt>じどううんてん</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby><ruby>実現<rt>じつげん</rt></ruby><ruby>本部<rt>ほんぶ</rt></ruby>」の<ruby>会議<rt>かいぎ</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>き、「<ruby>自動運転<rt>じどううんてん</rt></ruby><ruby>社会<rt>しゃかい</rt></ruby><ruby>実現<rt>じつげん</rt></ruby>に<ruby>向<rt>む</rt></ruby>けたアクションプラン」を<ruby>策定<rt>さくてい</rt></ruby>しました。<ruby>井林<rt>いばやし</rt></ruby><ruby>国土交通大臣<rt>こくどこうつうだいじん</rt></ruby>は、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>法改正<rt>ほうかいせい</rt></ruby>なども<ruby>検討<rt>けんとう</rt></ruby>しながら<ruby>普及<rt>ふきゅう</rt></ruby>の<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みを<ruby>加速<rt>かそく</rt></ruby>させるよう<ruby>指示<rt>しじ</rt></ruby>しました。<ruby>計画<rt>けいかく</rt></ruby>は 3<ruby>段階<rt>だんかい</rt></ruby>で、2027〜2028<ruby>年度<rt>ねんど</rt></ruby>にレベル4の<ruby>本格<rt>ほんかく</rt></ruby><ruby>展開<rt>てんかい</rt></ruby>と<ruby>高度<rt>こうど</rt></ruby>な<ruby>運転<rt>うんてん</rt></ruby><ruby>支援<rt>しえん</rt></ruby>「L2++」の<ruby>市販<rt>しはん</rt></ruby><ruby>開始<rt>かいし</rt></ruby>、2029〜2030<ruby>年度<rt>ねんど</rt></ruby>に<ruby>商用車<rt>しょうようしゃ</rt></ruby> 1<ruby>万台<rt>まんだい</rt></ruby>の<ruby>社会<rt>しゃかい</rt></ruby><ruby>実装<rt>じっそう</rt></ruby>、2031<ruby>年度<rt>ねんど</rt></ruby><ruby>以降<rt>いこう</rt></ruby>に<ruby>世界<rt>せかい</rt></ruby>シェア<ruby>約<rt>やく</rt></ruby>25%の<ruby>確保<rt>かくほ</rt></ruby>を<ruby>目指<rt>めざ</rt></ruby>します。9<ruby>月<rt>がつ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まった<ruby>国<rt>くに</rt></ruby>の<ruby>補助<rt>ほじょ</rt></ruby><ruby>事業<rt>じぎょう</rt></ruby>を<ruby>活用<rt>かつよう</rt></ruby>し、<ruby>神奈川県<rt>かながわけん</rt></ruby><ruby>平塚市<rt>ひらつかし</rt></ruby>では 16<ruby>日<rt>にち</rt></ruby>から、<ruby>神奈川<rt>かながわ</rt></ruby><ruby>中央<rt>ちゅうおう</rt></ruby><ruby>交通<rt>こうつう</rt></ruby>が<ruby>平塚駅<rt>ひらつかえき</rt></ruby><ruby>南口<rt>みなみぐち</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>る<ruby>約<rt>やく</rt></ruby>4.3キロの<ruby>路線<rt>ろせん</rt></ruby>バスでレベル4を<ruby>目指<rt>めざ</rt></ruby>した<ruby>実証<rt>じっしょう</rt></ruby><ruby>運行<rt>うんこう</rt></ruby>を<ruby>開始<rt>かいし</rt></ruby>しました。いすゞの<ruby>電気<rt>でんき</rt></ruby>バスとティアフォーのシステムを<ruby>使<rt>つか</rt></ruby>い、バス<ruby>停<rt>てい</rt></ruby>への<ruby>停車<rt>ていしゃ</rt></ruby>から<ruby>発車<rt>はっしゃ</rt></ruby>までの<ruby>運行<rt>うんこう</rt></ruby>を<ruby>自動化<rt>じどうか</rt></ruby>する<ruby>検証<rt>けんしょう</rt></ruby>も<ruby>行<rt>おこな</rt></ruby>われます。",
+     "koTitle": "자율주행 ‘레벨4’ 향해 국토교통성 액션플랜…국토대신 “법 개정도 검토해 보급 가속”, 히라쓰카에서는 노선버스 실증 운행",
+     "koBody": "국토교통성은 17일 제4회 ‘자율주행 사회실현 본부’ 회의를 열고 ‘자율주행 사회실현을 향한 액션플랜’을 수립했습니다. 이바야시 국토교통대신은 필요한 법 개정 등도 검토하면서 보급 노력을 가속하라고 지시했습니다. 계획은 3단계로, 2027~2028년도에 레벨4 본격 전개와 고도 운전지원 ‘L2++’ 판매 개시, 2029~2030년도에 상용차 1만 대 사회 실현, 2031년도 이후 세계 점유율 약 25% 확보를 목표로 합니다. 9월에 시작된 국가 보조사업을 활용해 가나가와현 히라쓰카시에서는 16일부터 가나가와주오교통이 히라쓰카역 남쪽 출구를 도는 약 4.3km 노선버스에서 레벨4를 목표로 한 실증 운행을 시작했습니다. 이스즈 전기버스와 티어포 시스템을 사용해 버스 정류장 정차부터 출발까지 운행을 자동화하는 검증도 이뤄집니다.",
+     "words": [
+      {
+       "w": "策定",
+       "r": "さくてい",
+       "m": "수립"
+      },
+      {
+       "w": "本格展開",
+       "r": "ほんかくてんかい",
+       "m": "본격 전개"
+      },
+      {
+       "w": "実装",
+       "r": "じっそう",
+       "m": "실현, 구현"
+      },
+      {
+       "w": "補助事業",
+       "r": "ほじょじぎょう",
+       "m": "보조사업"
+      },
+      {
+       "w": "検証",
+       "r": "けんしょう",
+       "m": "검증"
       }
      ],
      "ttsMatched": true
