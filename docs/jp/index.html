@@ -1122,8 +1122,8 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 <meta name="twitter:image" content="https://byultaeng.github.io/Apuri/assets/og-jp.png?v=1">
 <meta name="twitter:image:alt" content="Fluentia JP — 매일 업데이트되는 NHK 뉴스 청해 · JLPT N5~N1">
 <!-- OG-META-END -->
-<style id="fluentia-ux-v85">
-/* fluentia-ux-v85: 상단 요약 카드 · 10분 코스 바 · 한 문장 반복(🔁) · 기록 백업/복원 */
+<style id="fluentia-ux-v86">
+/* fluentia-ux-v86: 상단 요약 카드 · 10분 코스 집중 모드 · 한 문장 반복(🔁) · 기록 백업/복원 */
 .fx-hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .fx-home-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 10px 12px; box-shadow: var(--shadow); margin-bottom: 10px; }
 .fx-home-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -1138,31 +1138,85 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 .fx-course-btn { border: 1.5px solid var(--accent); background: var(--accent); color: #fff; }
 .fx-course-btn:active { filter: brightness(0.95); }
 .fx-course-btn.fx-active { box-shadow: 0 0 0 3px var(--accent-soft); }
-.fx-home-btn:focus-visible, .fx-course-next:focus-visible, .fx-course-close:focus-visible, .fx-backup-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.fx-home-btn:focus-visible, .fx-backup-btn:focus-visible, .fx-focus-close:focus-visible, .fx-focus-btn:focus-visible, .fx-focus-listen:focus-visible, .fx-focus-choice:focus-visible, .fx-focus-flash:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
 @media (prefers-color-scheme: dark) {
   .fx-course-btn { color: #0B1220; }
 }
 
-/* 10분 코스 슬림 상단 바 */
-.fx-course-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 10200; background: var(--accent); color: #fff; padding-top: env(safe-area-inset-top); box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18); }
-.fx-course-bar.hidden { display: none; }
-.fx-course-inner { max-width: 680px; margin: 0 auto; min-height: 48px; padding: 6px 10px 6px 14px; display: flex; align-items: center; gap: 8px; }
-.fx-course-info { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-.fx-course-next { flex: 0 0 auto; border: 0; border-radius: 999px; background: #fff; color: var(--accent-ink); padding: 8px 12px; min-height: 36px; font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; cursor: pointer; white-space: nowrap; line-height: 1.2; }
-.fx-course-next:active { filter: brightness(0.95); }
-.fx-course-close { flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.18); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.fx-course-close:active { background: rgba(255, 255, 255, 0.3); }
-body.fx-course-on .wrap { padding-top: calc(58px + env(safe-area-inset-top)); }
-@media (prefers-color-scheme: dark) {
-  .fx-course-bar { color: #0B1220; }
-  .fx-course-close { background: rgba(0, 0, 0, 0.12); color: #0B1220; }
-  .fx-course-next { background: #0B1220; color: #E0F2FE; }
-  .fx-course-close:active { background: rgba(0, 0, 0, 0.2); }
+/* 10분 코스 집중 모드 — 전체 화면 시트 (상단 고정 바·탭 이동 없음) */
+body.fx-focus-on { overflow: hidden; }
+.fx-focus-overlay { position: fixed; inset: 0; z-index: 10300; display: flex; justify-content: center; background: var(--bg); }
+.fx-focus-sheet { width: 100%; max-width: 560px; height: 100%; max-height: 100dvh; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); padding: calc(10px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 0 0 1px var(--line); }
+@media (min-width: 620px) {
+  .fx-focus-overlay { align-items: center; padding: 24px 0; }
+  .fx-focus-sheet { height: min(760px, 100%); border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow); }
 }
-
-/* 10분 코스 2단계: 오늘 단어 5개만 또렷하게 */
-#tab-words.fx-course-step2 #wordListPane .word-chip:nth-child(n+6) { display: none; }
-#tab-words.fx-course-step2 #wordListPane .word-chip:nth-child(-n+5) .word-list-btn { box-shadow: 0 0 0 1.5px var(--accent); font-weight: 800; }
+/* 헤더: 얇은 진행 바 + 단계 라벨 + ✕ 닫기 (한 줄) */
+.fx-focus-head { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; min-height: 40px; padding-bottom: 8px; }
+.fx-focus-progress { flex: 1 1 auto; height: 4px; border-radius: 999px; background: var(--surface-sub); overflow: hidden; }
+.fx-focus-progress i { display: block; height: 100%; width: 33%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+.fx-focus-step { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; color: var(--ink-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fx-focus-close { flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--surface-sub); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.fx-focus-close:active { filter: brightness(0.94); }
+/* 본문 · 하단 버튼 */
+.fx-focus-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 10px 2px 12px; }
+.fx-focus-foot { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.fx-focus-btn { flex: 0 0 auto; min-height: 52px; padding: 12px 16px; border-radius: 15px; border: 1.5px solid transparent; font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.25; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+.fx-focus-btn:active { filter: brightness(0.96); }
+.fx-focus-btn:disabled { opacity: 0.42; cursor: default; filter: none; }
+.fx-focus-btn-primary { flex: 1 1 auto; background: var(--accent); border-color: var(--accent); color: #fff; }
+.fx-focus-btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink-muted); font-weight: 700; padding: 12px 14px; }
+@media (prefers-color-scheme: dark) {
+  .fx-focus-btn-primary { color: #0B1220; }
+}
+/* 1/3 뉴스 1편 */
+.fx-focus-news-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.fx-focus-pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 11.5px; font-weight: 800; line-height: 1.5; }
+.fx-focus-pill-tag { border-color: transparent; background: var(--jp-soft); color: var(--jp); }
+.fx-focus-date { margin-left: auto; font-variant-numeric: tabular-nums; }
+.fx-focus-source { font-weight: 700; }
+.fx-focus-news-title { margin: 2px 0 12px; font-size: 21px; line-height: 1.55; font-weight: 800; letter-spacing: -0.2px; word-break: keep-all; overflow-wrap: anywhere; }
+.fx-focus-news-body { margin: 0 0 14px; font-size: 16px; line-height: 2.05; letter-spacing: 0.01em; overflow-wrap: anywhere; }
+.fx-focus-news-title ruby, .fx-focus-news-body ruby { ruby-position: over; }
+.fx-focus-news-title rt, .fx-focus-news-body rt { font-size: 0.55em; font-weight: 600; color: var(--ink-muted); }
+.fx-focus-news-actions { display: flex; }
+.fx-focus-listen { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 8px 16px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-family: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px; cursor: pointer; white-space: nowrap; }
+.fx-focus-listen:active { filter: brightness(0.95); }
+/* 2/3 단어 5개 — 플래시카드 1장씩 */
+.fx-focus-wordhead, .fx-focus-quizhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 10px; }
+.fx-focus-counter { font-size: 13px; font-weight: 800; letter-spacing: -0.2px; color: var(--accent-ink); background: var(--accent-soft); padding: 3px 11px; border-radius: 999px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.fx-focus-score { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.fx-focus-flash { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; min-height: 360px; padding: 30px 18px 24px; border: 1.5px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); cursor: pointer; user-select: none; -webkit-user-select: none; }
+.fx-focus-word { font-size: 44px; line-height: 1.25; font-weight: 800; letter-spacing: -0.5px; overflow-wrap: anywhere; }
+.fx-focus-read { font-size: 16px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.01em; }
+.fx-focus-reveal-hint { margin-top: 4px; display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 999px; border: 1.5px dashed var(--line); background: var(--surface-sub); color: var(--ink-muted); font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; }
+.fx-focus-answer { width: 100%; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.fx-focus-answer.hidden { display: none; }
+.fx-focus-meaning { font-size: 22px; line-height: 1.45; font-weight: 800; letter-spacing: -0.2px; color: var(--accent-ink); overflow-wrap: anywhere; }
+.fx-focus-ex { font-size: 14.5px; line-height: 1.75; color: var(--ink-muted); overflow-wrap: anywhere; }
+.fx-focus-exm { font-size: 13.5px; line-height: 1.65; color: var(--ink-muted); }
+/* 3/3 퀴즈 5개 — 1문제씩 즉시 피드백 */
+.fx-focus-question { margin: 4px 2px 14px; font-size: 18px; line-height: 1.6; font-weight: 800; letter-spacing: -0.2px; white-space: pre-line; overflow-wrap: anywhere; }
+.fx-focus-choices { display: flex; flex-direction: column; gap: 9px; }
+.fx-focus-choice { width: 100%; min-height: 52px; padding: 12px 15px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.45; letter-spacing: -0.1px; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.fx-focus-choice:active:not(:disabled) { background: var(--surface-sub); }
+.fx-focus-choice:disabled { cursor: default; }
+.fx-focus-choice:disabled:not(.correct):not(.wrong) { opacity: 0.5; }
+.fx-focus-choice.correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); font-weight: 800; opacity: 1; }
+.fx-focus-choice.wrong { border-color: var(--bad); background: rgba(220, 38, 38, 0.12); color: var(--bad); font-weight: 800; opacity: 1; }
+.fx-focus-exp { margin: 12px 2px 0; padding: 11px 13px; border-radius: 12px; background: var(--surface-sub); font-size: 13.5px; line-height: 1.65; font-weight: 600; color: var(--ink-muted); white-space: pre-line; overflow-wrap: anywhere; }
+.fx-focus-exp.hidden { display: none; }
+.fx-focus-exp.ok { color: var(--ok); }
+.fx-focus-exp.bad { color: var(--bad); }
+/* 완료 화면 */
+.fx-focus-done { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; min-height: 420px; padding: 24px 8px; }
+.fx-focus-done-emoji { font-size: 56px; line-height: 1; }
+.fx-focus-done-title { margin: 2px 0 0; font-size: 23px; line-height: 1.4; font-weight: 800; letter-spacing: -0.3px; word-break: keep-all; }
+.fx-focus-done-score { margin-top: 6px; padding: 12px 22px; border-radius: 16px; background: var(--accent-soft); color: var(--accent-ink); font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fx-focus-done-score strong { font-weight: 800; }
+.fx-focus-done-days { font-size: 13.5px; font-weight: 700; color: var(--ink-muted); }
+.fx-focus-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; min-height: 360px; padding: 24px 10px; color: var(--ink-muted); font-size: 14.5px; font-weight: 600; line-height: 1.7; }
+.fx-focus-empty-emoji { font-size: 44px; line-height: 1; }
 
 /* 한 문장 반복(🔁) 버튼 — 뉴스 카드 배속 줄 오른쪽 */
 .news-loop-btn { min-width: 38px; padding: 6px 9px; font-size: 13px; letter-spacing: 0; }
@@ -1215,14 +1269,19 @@ body.fx-course-on .wrap { padding-top: calc(58px + env(safe-area-inset-top)); }
   timer=setTimeout(dismiss, reduce?700:950);
 })();
 </script>
-<!-- fluentia-ux-v85: 10분 코스 슬림 상단 바 -->
-<div class="fx-course-bar hidden" id="fxCourseBar" role="region" aria-label="10분 코스 진행">
-  <div class="fx-course-inner">
-    <span class="fx-course-info" id="fxCourseInfo">1/3 · 뉴스 1편</span>
-    <button type="button" class="fx-course-next" id="fxCourseNext">다음: 단어 5개 →</button>
-    <button type="button" class="fx-course-close" id="fxCourseClose" aria-label="10분 코스 닫기">✕</button>
+<!-- fluentia-ux-v86: 10분 코스 집중 모드 (전체 화면 시트 · 탭 이동 없음) -->
+<div class="fx-focus-overlay hidden" id="fxFocusOverlay" role="dialog" aria-modal="true" aria-label="10분 코스 집중 모드" aria-hidden="true">
+  <div class="fx-focus-sheet">
+    <div class="fx-focus-head">
+      <div class="fx-focus-progress" aria-hidden="true"><i id="fxFocusProgressBar"></i></div>
+      <span class="fx-focus-step" id="fxFocusStep">1/3 · 뉴스</span>
+      <button type="button" class="fx-focus-close" id="fxFocusClose" aria-label="10분 코스 닫기">✕</button>
+    </div>
+    <div class="fx-focus-body" id="fxFocusBody"></div>
+    <div class="fx-focus-foot" id="fxFocusFoot"></div>
   </div>
 </div>
+
 <div class="wrap jp-mode" id="appRoot">
   <div class="top-bar">
     <div class="brand">
@@ -1594,7 +1653,7 @@ body.fx-course-on .wrap { padding-top: calc(58px + env(safe-area-inset-top)); }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v152-e6e12fde6991';
+const APP_VERSION = 'lang-study-v153-71b552451787';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -24013,6 +24072,38 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
   updateNewsTabVisibility();
   applyFurigana();
   markNewsRate();
+
+  /* fluentia-ux-v86: 10분 코스 집중 모드용 — 활성 언어·급수의 최신 날짜 기사 1편 (없으면 첫 기사로 폴백) */
+  window.FX_NEWS_PICK = function () {
+    var ds = null; var nl = 'jp';
+    try { if (typeof newsDataset === 'function') ds = newsDataset(); } catch (e0) {}
+    if (!ds && typeof JP_NEWS !== 'undefined' && JP_NEWS) ds = JP_NEWS;
+    if (!ds && typeof EN_NEWS !== 'undefined' && EN_NEWS) { ds = EN_NEWS; nl = 'en'; }
+    if (ds && typeof EN_NEWS !== 'undefined' && EN_NEWS && ds === EN_NEWS) nl = 'en';
+    if (!ds || !ds.byDate) return null;
+    var lv = '';
+    try { lv = (typeof newsLevelKey === 'function') ? newsLevelKey() : ((typeof newsLevel === 'function') ? newsLevel() : ''); } catch (e1) {}
+    var dates = (ds.dates && ds.dates.length) ? ds.dates.slice() : Object.keys(ds.byDate);
+    function firstOf(ed, key) {
+      var arr = (ed && key && ed[key]) || [];
+      return (arr && arr.length) ? arr[0] : null;
+    }
+    var i, it, ed;
+    for (i = 0; i < dates.length; i++) {
+      ed = ds.byDate[dates[i]] || {};
+      it = firstOf(ed, lv);
+      if (it) return { lang: nl, date: dates[i], level: lv, item: it };
+    }
+    for (i = 0; i < dates.length; i++) {
+      ed = ds.byDate[dates[i]] || {};
+      var ks = Object.keys(ed);
+      for (var k = 0; k < ks.length; k++) {
+        it = firstOf(ed, ks[k]);
+        if (it) return { lang: nl, date: dates[i], level: ks[k], item: it };
+      }
+    }
+    return null;
+  };
 })();
 
 var __resumeTab = (typeof restoreLastPosition === 'function') ? restoreLastPosition() : 'study';
@@ -25837,7 +25928,7 @@ if(!TH){
 })();
 </script>
 <script>
-/* fluentia-ux-v85 start */
+/* fluentia-ux-v86 start */
 (function () {
   'use strict';
   var FX_POS_KEY = 'fluentia_last_pos';
@@ -25849,6 +25940,8 @@ if(!TH){
   try { if (typeof FLUENTIA_POS_SCOPE !== 'undefined' && FLUENTIA_POS_SCOPE) FX_SCOPE = FLUENTIA_POS_SCOPE; } catch (e) {}
   var fxLoopOn = false;
   var fxCourseStep = 0;
+  var fxCourse = null;
+  var fxFocusLastEl = null;
 
   function pad2(n) { return String(n).padStart(2, '0'); }
   function fxToday() {
@@ -26043,74 +26136,513 @@ if(!TH){
     fxApplyPos(pos);
   }
 
-  /* ---- 10분 코스 (뉴스 1편 → 단어 5개 → 퀴즈 5개) ---- */
-  function fxCourseSetStep(step) {
-    fxCourseStep = step;
-    var bar = document.getElementById('fxCourseBar');
-    var words = document.getElementById('tab-words');
-    if (words) words.classList.remove('fx-course-step2');
-    if (!step) {
-      if (bar) bar.classList.add('hidden');
-      document.body.classList.remove('fx-course-on');
-      fxSyncCard();
-      return;
+  /* ---- 10분 코스 집중 모드 (v86): 뉴스 1편 → 단어 5개 → 퀴즈 5개 ----
+   * 탭 이동·상단 고정 바 없이 전체 화면 시트에서 1단계씩 진행한다. (아래 탭은 그대로 유지) */
+  var fxCourse = null;
+  var fxFocusLastEl = null;
+
+  function fxEscHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fxIsEnLang(l) {
+    try { if (typeof isEnLang === 'function') return !!isEnLang(l); } catch (e) {}
+    return /^(en|enz|eni|enm|ena)$/.test(String(l || ''));
+  }
+  function fxStopMedia() {
+    try { if (typeof stopAudio === 'function') stopAudio(); } catch (e) {}
+    try { if (typeof stopListenAll === 'function') stopListenAll(); } catch (e) {}
+  }
+  function fxCourseAudioRate() {
+    var r = 1;
+    try { r = parseFloat(fxGet('fluentia_audio_rate')); } catch (e) {}
+    return (r === 0.8 || r === 1.2) ? r : 1;
+  }
+  function fxShuffle(a) {
+    var arr = a.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
     }
-    if (bar) bar.classList.remove('hidden');
-    document.body.classList.add('fx-course-on');
-    var info = document.getElementById('fxCourseInfo');
-    var next = document.getElementById('fxCourseNext');
-    if (step === 1) {
-      if (info) info.textContent = '1/3 · 뉴스 1편';
-      if (next) next.textContent = '다음: 단어 5개 →';
-    } else if (step === 2) {
-      if (info) info.textContent = '2/3 · 단어 5개';
-      if (next) next.textContent = '다음: 퀴즈 5개 →';
-    } else {
-      if (info) info.textContent = '3/3 · 퀴즈 5개';
-      if (next) next.textContent = '코스 완료 ✓';
+    return arr;
+  }
+  function fxNormText(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  /* 뉴스: 활성 언어·급수의 최신 날짜 기사 1편 (없으면 첫 기사로 폴백) */
+  function fxPickNews() {
+    try {
+      if (typeof window.FX_NEWS_PICK === 'function') {
+        var r = window.FX_NEWS_PICK();
+        if (r && r.item) return r;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  /* 단어: 현재 Day(없으면 최신 Day)의 실제 단어 5개 — 모자라면 다른 Day 단어로 채운다 */
+  function fxPickWords() {
+    var lang = (typeof curLang !== 'undefined') ? curLang : '';
+    var data = (typeof DATA !== 'undefined' && DATA[lang]) ? DATA[lang] : null;
+    var days = (data && data.days) || {};
+    var keys = Object.keys(days).map(Number).filter(function (n) { return !isNaN(n); }).sort(function (a, b) { return b - a; });
+    var order = [];
+    var cur = (typeof curDay !== 'undefined') ? Number(curDay) : 0;
+    if (cur && days[cur]) order.push(cur);
+    for (var i = 0; i < keys.length; i++) if (order.indexOf(keys[i]) < 0) order.push(keys[i]);
+    var out = []; var seen = {};
+    for (var oi = 0; oi < order.length && out.length < 5; oi++) {
+      var ws = (days[order[oi]] && days[order[oi]].words) || [];
+      for (var wi = 0; wi < ws.length && out.length < 5; wi++) {
+        var w = ws[wi];
+        if (!w || !w.w || !w.m) continue;
+        var k = String(w.w) + '|' + String(w.m);
+        if (seen[k]) continue;
+        seen[k] = 1;
+        out.push({
+          id: w.id || ('fxw_' + order[oi] + '_' + wi), w: w.w, sub: w.sub || w.r || '', r: w.r || '',
+          m: w.m, ex: w.ex || '', exm: w.exm || '', pos: w.pos || ''
+        });
+      }
     }
+    return out;
+  }
+
+  /* 퀴즈: 활성 급수·Day의 실제 문제 → 부족하면 코스 단어 4지선다 → 급수 문제은행 순으로 채운다 (빈 단계 없음) */
+  function fxWordPool() {
+    var lang = (typeof curLang !== 'undefined') ? curLang : '';
+    var pool = []; var seen = {};
+    function add(w) {
+      if (!w || !w.w || !w.m) return;
+      var k = fxNormText(w.w) + '|' + fxNormText(w.m);
+      if (seen[k]) return;
+      seen[k] = 1;
+      pool.push(w);
+    }
+    try {
+      var data = (typeof DATA !== 'undefined' && DATA[lang]) ? DATA[lang] : null;
+      var days = (data && data.days) || {};
+      Object.keys(days).forEach(function (dk) { ((days[dk] && days[dk].words) || []).forEach(add); });
+    } catch (e) {}
+    try {
+      if (typeof BANK_VOCAB !== 'undefined') {
+        var bl = (lang === 'jp' || /^n[1-5]$/.test(lang)) ? 'jp' : 'en';
+        ((BANK_VOCAB[bl]) || []).forEach(function (w, i) {
+          if (w && w.w && w.m) add({ id: 'bank_' + bl + '_' + i, w: w.w, sub: w.sub || '', m: w.m, ex: w.ex || '' });
+        });
+      }
+    } catch (e2) {}
+    return pool;
+  }
+  function fxChoiceOverlap(a, b) {
+    try { if (typeof dynMeaningOverlap === 'function' && dynMeaningOverlap(a, b)) return true; } catch (e) {}
+    try { if (typeof dynChoiceOverlaps === 'function' && dynChoiceOverlaps(a, b)) return true; } catch (e2) {}
+    var na = fxNormText(a), nb = fxNormText(b);
+    if (!na || !nb) return true;
+    if (na === nb) return true;
+    if (na.length >= 2 && nb.length >= 2 && (na.indexOf(nb) >= 0 || nb.indexOf(na) >= 0)) return true;
+    return false;
+  }
+  function fxWordMeaningQuizzes(words, pool) {
+    /* 코스 단어에서 「단어 → 뜻」 4지선다 문제 만들기 (오답 보기는 같은 급수 단어 풀에서) */
+    var out = [];
+    var distPool = (pool && pool.length >= 4) ? pool : (words || []);
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (!w || !w.w || !w.m) continue;
+      var choices = [String(w.m)]; var seen = [fxNormText(w.m)];
+      var cands = fxShuffle(distPool);
+      for (var j = 0; j < cands.length && choices.length < 4; j++) {
+        var c = cands[j];
+        if (!c || !c.m) continue;
+        if (fxNormText(c.w) === fxNormText(w.w)) continue;
+        var cm = String(c.m);
+        if (fxChoiceOverlap(cm, String(w.m))) continue;
+        var dup = false;
+        for (var k = 0; k < seen.length; k++) if (seen[k] === fxNormText(cm)) { dup = true; break; }
+        if (dup) continue;
+        seen.push(fxNormText(cm));
+        choices.push(cm);
+      }
+      if (choices.length < 4) continue;
+      var order = fxShuffle(choices.map(function (_, ii) { return ii; }));
+      var shuffled = order.map(function (ii) { return choices[ii]; });
+      out.push({ id: 'fxwq_' + (w.id || i), q: '「' + w.w + '」의 뜻은?', choices: shuffled, ans: order.indexOf(0), exp: w.w + ' = ' + w.m });
+    }
+    return out;
+  }
+  function fxBuildQuiz(words) {
+    var out = []; var seenQ = {};
+    function pushQ(q) {
+      if (!q || !q.q || !Array.isArray(q.choices) || q.choices.length < 2) return false;
+      if (typeof q.ans !== 'number' || q.ans < 0 || q.ans >= q.choices.length) return false;
+      var key = fxNormText(q.q);
+      if (seenQ[key]) return false;
+      seenQ[key] = 1;
+      out.push({ id: q.id || ('fxq' + out.length), q: String(q.q), choices: q.choices.map(String), ans: q.ans, exp: q.exp ? String(q.exp) : '' });
+      return true;
+    }
+    /* 1) 앱의 동적 단어 퀴즈 (활성 급수 단어 풀에서 출제, JP N1 은 현재 Day 단어 우선) */
+    try {
+      if (typeof dynMakeQuestions === 'function') {
+        var dq = dynMakeQuestions(curLang, 5) || [];
+        for (var i = 0; i < dq.length && out.length < 5; i++) pushQ(dq[i]);
+      }
+    } catch (e) {}
+    /* 2) 부족하면 코스 단어 4지선다 뜻 퀴즈로 채운다 */
+    if (out.length < 5) {
+      var extra = fxWordMeaningQuizzes(words || [], fxWordPool());
+      for (var j = 0; j < extra.length && out.length < 5; j++) pushQ(extra[j]);
+    }
+    /* 3) 그래도 부족하면 급수 문법·비교 문제은행(quizPool)에서 채운다 */
+    if (out.length < 5) {
+      try {
+        var lang = (typeof curLang !== 'undefined') ? curLang : '';
+        var qp = (typeof DATA !== 'undefined' && DATA[lang] && DATA[lang].quizPool) || [];
+        var shuffledQp = fxShuffle(qp);
+        for (var k = 0; k < shuffledQp.length && out.length < 5; k++) pushQ(shuffledQp[k]);
+      } catch (e2) {}
+    }
+    /* 문제마다 보기 순서를 섞는다 */
+    var final = [];
+    for (var m = 0; m < out.length && m < 5; m++) {
+      var q = out[m];
+      var ord = fxShuffle(q.choices.map(function (_, ii) { return ii; }));
+      var ch = ord.map(function (ii) { return q.choices[ii]; });
+      final.push({ id: q.id, q: q.q, choices: ch, ans: ord.indexOf(q.ans), exp: q.exp });
+    }
+    return final;
+  }
+
+  /* ---- 집중 모드 열기 / 닫기 ---- */
+  function fxOpenFocus() {
+    var ov = document.getElementById('fxFocusOverlay');
+    if (!ov) return;
+    fxFocusLastEl = document.activeElement;
+    ov.classList.remove('hidden');
+    ov.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('fx-focus-on');
+    var closeBtn = document.getElementById('fxFocusClose');
+    if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) { try { closeBtn.focus(); } catch (e2) {} } }
+  }
+  function fxCloseFocus() {
+    fxStopMedia();
+    var ov = document.getElementById('fxFocusOverlay');
+    if (ov) { ov.classList.add('hidden'); ov.setAttribute('aria-hidden', 'true'); }
+    document.body.classList.remove('fx-focus-on');
+    fxCourse = null;
+    fxCourseStep = 0;
     fxSyncCard();
+    var back = fxFocusLastEl || document.getElementById('fxCourseBtn');
+    fxFocusLastEl = null;
+    if (back && typeof back.focus === 'function' && document.body.contains(back)) {
+      try { back.focus({ preventScroll: true }); } catch (e) {}
+    }
   }
   function fxStartCourse() {
-    fxCourseSetStep(1);
     try { if (typeof hideToast === 'function') hideToast(); } catch (e) {}
-    try { switchTab('news'); } catch (e2) {}
-    setTimeout(fxSelectNewsLatest, 50);
-    try { window.scrollTo(0, 0); } catch (e3) {}
-  }
-  function fxCourseNext() {
-    if (fxCourseStep === 1) {
-      fxCourseSetStep(2);
-      try { if (typeof wordFilter !== 'undefined') wordFilter = 'all'; } catch (e) {}
-      try { switchTab('words'); } catch (e2) {}
-      try { if (typeof renderWord === 'function') renderWord(); } catch (e3) {}
-      var words = document.getElementById('tab-words');
-      if (words) words.classList.add('fx-course-step2');
-      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e4) {}
-      return;
-    }
-    if (fxCourseStep === 2) {
-      fxCourseSetStep(3);
-      try { switchTab('quiz'); } catch (e) {}
-      try {
-        if (typeof quizMode !== 'undefined' && quizMode !== 'daily') {
-          var dailyBtn = document.querySelector('.quiz-mode-btn[data-qmode="daily"]');
-          if (dailyBtn) dailyBtn.click();
-        }
-      } catch (e2) {}
-      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e3) {}
-      return;
-    }
-    if (fxCourseStep === 3) fxCompleteCourse();
-  }
-  function fxCompleteCourse() {
-    fxSet(FX_COURSE_DONE_KEY, fxToday());
-    fxMarkStudyDay();
-    fxCourseSetStep(0);
+    fxStopMedia();
+    fxCourse = {
+      step: 1, news: null, words: [], wordIdx: 0, wordRevealed: false,
+      quiz: [], quizIdx: 0, quizStates: [], score: 0, finished: false
+    };
+    fxCourseStep = 1;
+    fxOpenFocus();
+    fxRenderFocus();
     fxSyncCard();
-    try { if (typeof showToast === 'function') showToast('오늘의 10분 코스 완료!'); } catch (e) {}
   }
-  function fxCancelCourse() { fxCourseSetStep(0); }
+
+  /* ---- 화면 렌더링 ---- */
+  function fxRenderFocus() {
+    var c = fxCourse;
+    if (!c) return;
+    var body = document.getElementById('fxFocusBody');
+    var foot = document.getElementById('fxFocusFoot');
+    var stepEl = document.getElementById('fxFocusStep');
+    var bar = document.getElementById('fxFocusProgressBar');
+    if (!body || !foot) return;
+    var pct = 33, label = '1/3 · 뉴스';
+    if (c.finished) { pct = 100; label = '완료'; }
+    else if (c.step === 1) { pct = 33; label = '1/3 · 뉴스'; }
+    else if (c.step === 2) { pct = 67; label = '2/3 · 단어'; }
+    else { pct = 100; label = '3/3 · 퀴즈'; }
+    if (stepEl) stepEl.textContent = label;
+    if (bar) bar.style.width = pct + '%';
+    if (c.finished) fxRenderFocusDone(body, foot);
+    else if (c.step === 1) fxRenderFocusNews(body, foot);
+    else if (c.step === 2) fxRenderFocusWord(body, foot);
+    else fxRenderFocusQuiz(body, foot);
+    try { body.scrollTop = 0; } catch (e) {}
+  }
+
+  /* 1/3 — 뉴스 1편 */
+  function fxRenderFocusNews(body, foot) {
+    var c = fxCourse;
+    if (!c.news) c.news = fxPickNews();
+    var n = c.news;
+    var html = '';
+    if (!n || !n.item) {
+      html = '<div class="fx-focus-empty"><div class="fx-focus-empty-emoji" aria-hidden="true">📰</div><p>오늘 뉴스를 불러오지 못했어요.<br>바로 단어 학습으로 넘어가도 좋아요.</p></div>';
+    } else {
+      var it = n.item;
+      var meta = '';
+      if (it.tag || it.emoji) meta += '<span class="fx-focus-pill fx-focus-pill-tag">' + fxEscHtml((it.emoji ? it.emoji + ' ' : '') + (it.tag || '')) + '</span>';
+      if (it.level) meta += '<span class="fx-focus-pill">' + fxEscHtml(it.level) + '</span>';
+      if (n.date || it.date) meta += '<span class="fx-focus-date">📅 ' + fxEscHtml(n.date || it.date) + '</span>';
+      if (it.source) meta += '<span class="fx-focus-source">· ' + fxEscHtml(it.source) + '</span>';
+      html += '<article class="fx-focus-news">'
+        + '<div class="fx-focus-news-meta">' + meta + '</div>'
+        + '<h2 class="fx-focus-news-title">' + (it.titleHtml || fxEscHtml(it.title)) + '</h2>'
+        + '<p class="fx-focus-news-body">' + (it.bodyHtml || fxEscHtml(it.body)) + '</p>'
+        + '<div class="fx-focus-news-actions"><button type="button" class="fx-focus-listen" id="fxFocusNewsListen" aria-label="뉴스 듣기">▶ 듣기</button></div>'
+        + '</article>';
+    }
+    body.innerHTML = html;
+    foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusNext">다음 · 단어 5개 →</button>';
+    var listen = document.getElementById('fxFocusNewsListen');
+    if (listen) {
+      listen.addEventListener('click', function () {
+        var it2 = c.news && c.news.item;
+        if (!it2) return;
+        var isEn = (c.news.lang === 'en');
+        var speak = isEn ? (it2.title + '. ' + it2.body) : (it2.title + '。' + it2.body);
+        if (typeof playItemAudio === 'function') {
+          playItemAudio(it2.audioKey || ('fx_news_' + String(it2.id || '1')), speak, isEn ? 'en-US' : 'ja-JP', listen, '▶ 듣기');
+          try { if (typeof curAudio !== 'undefined' && curAudio) curAudio.playbackRate = fxCourseAudioRate(); } catch (e) {}
+        } else {
+          try { if (typeof speakFallback === 'function') speakFallback(speak, isEn ? 'en-US' : 'ja-JP'); } catch (e2) {}
+        }
+      });
+    }
+    var next = document.getElementById('fxFocusNext');
+    if (next) next.addEventListener('click', function () {
+      c.step = 2; c.wordIdx = 0; c.wordRevealed = false;
+      fxCourseStep = 2;
+      fxStopMedia();
+      fxRenderFocus();
+    });
+  }
+
+  /* 2/3 — 단어 5개 (플래시카드 1장씩) */
+  function fxWordHasAudio(w) {
+    try { if (typeof AUDIO_CLIPS !== 'undefined' && AUDIO_CLIPS && w && w.id && AUDIO_CLIPS[w.id]) return true; } catch (e) {}
+    try { if ('speechSynthesis' in window) return true; } catch (e2) {}
+    return false;
+  }
+  function fxRenderFocusWord(body, foot) {
+    var c = fxCourse;
+    if (!c.words || !c.words.length) c.words = fxPickWords();
+    if (!c.words.length) {
+      body.innerHTML = '<div class="fx-focus-empty"><div class="fx-focus-empty-emoji" aria-hidden="true">🔤</div><p>오늘 단어를 불러오지 못했어요.<br>바로 퀴즈로 넘어가도 좋아요.</p></div>';
+      foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusNext">다음 · 퀴즈 5개 →</button>';
+      var next0 = document.getElementById('fxFocusNext');
+      if (next0) next0.addEventListener('click', fxEnterQuizStep);
+      return;
+    }
+    if (c.wordIdx < 0) c.wordIdx = 0;
+    if (c.wordIdx >= c.words.length) c.wordIdx = c.words.length - 1;
+    var total = c.words.length;
+    var w = c.words[c.wordIdx];
+    var isEn = fxIsEnLang(curLang);
+    var read = isEn ? (w.sub || '') : (w.r || w.sub || '');
+    var html = '<div class="fx-focus-wordhead"><span class="fx-focus-counter" id="fxFocusWordCount">' + (c.wordIdx + 1) + ' / ' + total + '</span></div>';
+    html += '<div class="fx-focus-flash" id="fxFocusFlash" role="button" tabindex="0" aria-expanded="' + (c.wordRevealed ? 'true' : 'false') + '" aria-label="뜻 보기">';
+    html += '<div class="fx-focus-word" lang="' + (isEn ? 'en' : 'ja') + '">' + fxEscHtml(w.w) + '</div>';
+    if (read) html += '<div class="fx-focus-read">' + fxEscHtml(read) + '</div>';
+    if (fxWordHasAudio(w)) html += '<button type="button" class="fx-focus-listen" id="fxFocusWordListen" aria-label="단어 듣기">▶ 듣기</button>';
+    html += '<div class="fx-focus-reveal-hint" id="fxFocusRevealHint">' + (c.wordRevealed ? '뜻 숨기기' : '뜻 보기') + '</div>';
+    html += '<div class="fx-focus-answer' + (c.wordRevealed ? '' : ' hidden') + '" id="fxFocusAnswer">';
+    html += '<div class="fx-focus-meaning">' + fxEscHtml(w.m) + '</div>';
+    if (w.ex) html += '<div class="fx-focus-ex">' + fxEscHtml(w.ex) + '</div>';
+    if (w.exm) html += '<div class="fx-focus-exm">' + fxEscHtml(w.exm) + '</div>';
+    html += '</div></div>';
+    body.innerHTML = html;
+
+    var last = c.wordIdx >= total - 1;
+    foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-ghost" id="fxFocusPrev"' + (c.wordIdx <= 0 ? ' disabled' : '') + '>← 이전</button>'
+      + '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusNext">' + (last ? '다음 · 퀴즈 5개 →' : '다음 단어 →') + '</button>';
+
+    var flash = document.getElementById('fxFocusFlash');
+    function toggleReveal() {
+      c.wordRevealed = !c.wordRevealed;
+      var ans = document.getElementById('fxFocusAnswer');
+      var hint = document.getElementById('fxFocusRevealHint');
+      if (ans) ans.classList.toggle('hidden', !c.wordRevealed);
+      if (hint) hint.textContent = c.wordRevealed ? '뜻 숨기기' : '뜻 보기';
+      if (flash) flash.setAttribute('aria-expanded', c.wordRevealed ? 'true' : 'false');
+    }
+    if (flash) {
+      flash.addEventListener('click', toggleReveal);
+      flash.addEventListener('keydown', function (ev) {
+        if (ev.target !== flash) return;
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleReveal(); }
+      });
+    }
+    var wl = document.getElementById('fxFocusWordListen');
+    if (wl) wl.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (typeof playItemAudio === 'function') {
+        var ttsLang = (typeof DATA !== 'undefined' && DATA[curLang] && DATA[curLang].ttsLang) ? DATA[curLang].ttsLang : (isEn ? 'en-US' : 'ja-JP');
+        playItemAudio(w.id, isEn ? w.w : (w.r || w.sub || w.w), ttsLang, wl, '▶ 듣기');
+        try { if (typeof curAudio !== 'undefined' && curAudio) curAudio.playbackRate = fxCourseAudioRate(); } catch (e) {}
+      }
+    });
+    var prev = document.getElementById('fxFocusPrev');
+    if (prev) prev.addEventListener('click', function () {
+      if (c.wordIdx <= 0) return;
+      c.wordIdx--; c.wordRevealed = false;
+      fxStopMedia();
+      fxRenderFocus();
+    });
+    var next = document.getElementById('fxFocusNext');
+    if (next) next.addEventListener('click', function () {
+      if (c.wordIdx < total - 1) {
+        c.wordIdx++; c.wordRevealed = false;
+        fxStopMedia();
+        fxRenderFocus();
+      } else {
+        fxEnterQuizStep();
+      }
+    });
+  }
+  function fxEnterQuizStep() {
+    var c = fxCourse;
+    if (!c) return;
+    fxStopMedia();
+    c.step = 3; fxCourseStep = 3;
+    if (!c.quiz || !c.quiz.length) {
+      c.quiz = fxBuildQuiz(c.words || []);
+      c.quizIdx = 0;
+      c.quizStates = c.quiz.map(function () { return { answered: false, chosen: -1 }; });
+      c.score = 0;
+    }
+    fxRenderFocus();
+  }
+
+  /* 3/3 — 퀴즈 5개 (1문제씩 · 즉시 피드백) */
+  function fxRenderFocusQuiz(body, foot) {
+    var c = fxCourse;
+    if (!c.quiz || !c.quiz.length) c.quiz = fxBuildQuiz(c.words || []);
+    if (!c.quizStates || c.quizStates.length !== c.quiz.length) {
+      c.quizStates = c.quiz.map(function () { return { answered: false, chosen: -1 }; });
+    }
+    var total = c.quiz.length;
+    if (!total) {
+      body.innerHTML = '<div class="fx-focus-empty"><div class="fx-focus-empty-emoji" aria-hidden="true">🧩</div><p>지금은 풀 퀴즈가 없어요.<br>오늘 학습은 여기까지 할게요!</p></div>';
+      foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusNext">결과 보기 ✓</button>';
+      var nb = document.getElementById('fxFocusNext');
+      if (nb) nb.addEventListener('click', fxFinishCourse);
+      return;
+    }
+    if (c.quizIdx >= total) c.quizIdx = total - 1;
+    var q = c.quiz[c.quizIdx];
+    var stt = c.quizStates[c.quizIdx] || (c.quizStates[c.quizIdx] = { answered: false, chosen: -1 });
+    var answered = !!stt.answered;
+    var html = '<div class="fx-focus-quizhead"><span class="fx-focus-counter" id="fxFocusQuizCount">' + (c.quizIdx + 1) + ' / ' + total + '</span><span class="fx-focus-score" id="fxFocusScore">맞힌 개수 ' + c.score + '</span></div>';
+    html += '<p class="fx-focus-question" id="fxFocusQuestion">' + fxEscHtml(q.q) + '</p>';
+    html += '<div class="fx-focus-choices" id="fxFocusChoices">';
+    for (var i = 0; i < q.choices.length; i++) {
+      var cls = 'fx-focus-choice';
+      if (answered) {
+        if (i === q.ans) cls += ' correct';
+        else if (i === stt.chosen) cls += ' wrong';
+      }
+      html += '<button type="button" class="' + cls + '" data-idx="' + i + '"' + (answered ? ' disabled aria-disabled="true"' : '') + '>' + fxEscHtml(q.choices[i]) + '</button>';
+    }
+    html += '</div>';
+    var expCls = 'fx-focus-exp' + (answered ? (stt.chosen === q.ans ? ' ok' : ' bad') : ' hidden');
+    var expText = '';
+    if (answered) expText = fxQuizFeedback(q, stt.chosen);
+    html += '<div class="' + expCls + '" id="fxFocusExp">' + fxEscHtml(expText) + '</div>';
+    body.innerHTML = html;
+
+    var last = c.quizIdx >= total - 1;
+    foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusNext"' + (answered ? '' : ' disabled') + '>' + (last ? '결과 보기 ✓' : '다음 문제 →') + '</button>';
+
+    var choicesEl = document.getElementById('fxFocusChoices');
+    if (choicesEl && !answered) {
+      choicesEl.addEventListener('click', function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest('.fx-focus-choice') : null;
+        if (!b || b.disabled) return;
+        fxAnswerFocusQuiz(parseInt(b.getAttribute('data-idx'), 10));
+      });
+    }
+    var next = document.getElementById('fxFocusNext');
+    if (next) next.addEventListener('click', function () {
+      if (!stt.answered) return;
+      if (c.quizIdx < total - 1) {
+        c.quizIdx++;
+        fxStopMedia();
+        fxRenderFocus();
+      } else {
+        fxFinishCourse();
+      }
+    });
+  }
+  function fxQuizFeedback(q, chosen) {
+    var ok = chosen === q.ans;
+    var head = ok ? '정답이에요! ✅' : '정답은 “' + q.choices[q.ans] + '”';
+    return head + (q.exp ? '\n' + q.exp : '');
+  }
+  function fxAnswerFocusQuiz(idx) {
+    var c = fxCourse;
+    if (!c || c.step !== 3) return;
+    var q = c.quiz[c.quizIdx];
+    var stt = c.quizStates[c.quizIdx];
+    if (!q || !stt || stt.answered) return;
+    if (isNaN(idx) || idx < 0 || idx >= q.choices.length) return;
+    stt.answered = true; stt.chosen = idx;
+    var ok = idx === q.ans;
+    if (ok) c.score++;
+    var choicesEl = document.getElementById('fxFocusChoices');
+    if (choicesEl) {
+      var btns = choicesEl.querySelectorAll('.fx-focus-choice');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var bi = parseInt(b.getAttribute('data-idx'), 10);
+        b.disabled = true;
+        b.setAttribute('aria-disabled', 'true');
+        if (bi === q.ans) b.classList.add('correct');
+        else if (bi === idx) b.classList.add('wrong');
+      }
+    }
+    var scoreEl = document.getElementById('fxFocusScore');
+    if (scoreEl) scoreEl.textContent = '맞힌 개수 ' + c.score;
+    var exp = document.getElementById('fxFocusExp');
+    if (exp) {
+      exp.className = 'fx-focus-exp ' + (ok ? 'ok' : 'bad');
+      exp.textContent = fxQuizFeedback(q, idx);
+    }
+    var next = document.getElementById('fxFocusNext');
+    if (next) next.disabled = false;
+    fxMarkStudyDay();
+  }
+
+  /* 완료 화면 */
+  function fxFinishCourse() {
+    var c = fxCourse;
+    if (!c) return;
+    fxStopMedia();
+    c.finished = true;
+    fxSet(FX_COURSE_DONE_KEY, fxToday());
+    fxMarkStudyDay(); /* fluentia_study_days 에 오늘 추가 + 상단 요약 카드 갱신 */
+    fxCourseStep = 0;
+    fxSyncCard();
+    fxRenderFocus();
+  }
+  function fxRenderFocusDone(body, foot) {
+    var c = fxCourse;
+    var total = c.quiz.length;
+    body.innerHTML = '<div class="fx-focus-done">'
+      + '<div class="fx-focus-done-emoji" aria-hidden="true">🎉</div>'
+      + '<h2 class="fx-focus-done-title">오늘의 10분 코스 완료!</h2>'
+      + '<div class="fx-focus-done-score">퀴즈 <strong>' + c.score + ' / ' + total + '</strong> 정답</div>'
+      + '<div class="fx-focus-done-days">이번 달 ' + fxMonthStudyCount() + '일 공부함</div>'
+      + '</div>';
+    foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusDoneClose">닫기</button>';
+    var btn = document.getElementById('fxFocusDoneClose');
+    if (btn) btn.addEventListener('click', fxCloseFocus);
+  }
 
   /* ---- 학습 기록 백업 / 불러오기 (JSON) ---- */
   function fxIsAppKey(k) {
@@ -26274,10 +26806,11 @@ if(!TH){
     if (resumeBtn) resumeBtn.addEventListener('click', fxResume);
     var courseBtn = document.getElementById('fxCourseBtn');
     if (courseBtn) courseBtn.addEventListener('click', fxStartCourse);
-    var courseNext = document.getElementById('fxCourseNext');
-    if (courseNext) courseNext.addEventListener('click', fxCourseNext);
-    var courseClose = document.getElementById('fxCourseClose');
-    if (courseClose) courseClose.addEventListener('click', fxCancelCourse);
+    var focusClose = document.getElementById('fxFocusClose');
+    if (focusClose) focusClose.addEventListener('click', fxCloseFocus);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && fxCourse) fxCloseFocus();
+    });
 
     var exp = document.getElementById('fxBackupExportBtn');
     if (exp) exp.addEventListener('click', fxExportBackup);
@@ -26318,7 +26851,7 @@ if(!TH){
 
   fxInit();
 })();
-/* fluentia-ux-v85 end */
+/* fluentia-ux-v86 end */
 </script>
 </body>
 </html>
