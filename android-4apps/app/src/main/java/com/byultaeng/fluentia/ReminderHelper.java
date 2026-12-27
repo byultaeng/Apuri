@@ -183,10 +183,11 @@ public final class ReminderHelper {
     /** 웹앱에 돌려주는 현재 상태 JSON. */
     public static String stateJson(Context context) {
         return String.format(Locale.US,
-                "{\"native\":true,\"enabled\":%s,\"hour\":%d,\"minute\":%d,\"permission\":%s}",
+                "{\"native\":true,\"enabled\":%s,\"hour\":%d,\"minute\":%d,\"permission\":%s,\"sticky\":%s}",
                 isEnabled(context) ? "true" : "false",
                 getHour(context), getMinute(context),
-                hasNotificationPermission(context) ? "true" : "false");
+                hasNotificationPermission(context) ? "true" : "false",
+                StickyNotificationHelper.isEnabled(context) ? "true" : "false");
     }
 
     private static int clampHour(int hour) {

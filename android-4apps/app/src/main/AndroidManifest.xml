@@ -32,6 +32,10 @@
             android:exported="false" />
 
         <receiver
+            android:name="com.byultaeng.fluentia.StickyNotificationReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name="com.byultaeng.fluentia.BootReceiver"
             android:exported="true">
             <intent-filter>

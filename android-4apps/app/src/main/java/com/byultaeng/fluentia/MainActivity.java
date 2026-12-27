@@ -59,6 +59,9 @@ public class MainActivity extends Activity {
     private static final long SPLASH_MIN_MS = 2000;
     private boolean pendingReminderEnable;
     private boolean pendingTestNotification;
+    private boolean pendingStickyEnable;
+    private String pendingStickyLevel = "";
+    private int pendingStickyDay = 0;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -116,15 +119,20 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        String appVersion = "4.1";
+        String appVersion = "4.2";
         try { appVersion = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {}
         settings.setUserAgentString(settings.getUserAgentString() + " FluentiaAndroid/" + appVersion);
 
-        // 웹앱의 🔔 알림 설정이 네이티브 알림 예약을 제어할 수 있도록 브리지를 연결한다.
+        // 웹앱의 🔔 알림 설정이 네이티브 알림 예약과 상단바 고정 알림을 제어할 수 있도록 브리지를 연결한다.
         webView.addJavascriptInterface(new NativeBridge(), "FluentiaNative");
         ReminderHelper.ensureChannel(this);
         if (ReminderHelper.isEnabled(this)) {
             ReminderHelper.scheduleNext(this);
+        }
+        StickyNotificationHelper.ensureChannel(this);
+        if (StickyNotificationHelper.isEnabled(this)) {
+            // 앱을 다시 열었을 때(또는 업데이트 뒤) 켜 둔 상단바 고정 알림을 최신 상태로 다시 표시한다.
+            StickyNotificationHelper.show(this);
         }
 
         CookieManager cookieManager = CookieManager.getInstance();
@@ -331,13 +339,27 @@ public class MainActivity extends Activity {
             if (pendingTestNotification) {
                 ReminderHelper.showTestNotification(this);
             }
-        } else if (pendingReminderEnable) {
-            ReminderHelper.setEnabled(this, false);
-            ReminderHelper.cancel(this);
-            Toast.makeText(this, "알림 권한을 허용해야 학습 알림을 받을 수 있어요.", Toast.LENGTH_LONG).show();
+            if (pendingStickyEnable) {
+                StickyNotificationHelper.enable(this, pendingStickyLevel, pendingStickyDay);
+            }
+        } else if (pendingReminderEnable || pendingStickyEnable) {
+            if (pendingReminderEnable) {
+                ReminderHelper.setEnabled(this, false);
+                ReminderHelper.cancel(this);
+            }
+            if (pendingStickyEnable) {
+                StickyNotificationHelper.setEnabled(this, false);
+                StickyNotificationHelper.cancel(this);
+            }
+            Toast.makeText(this,
+                    pendingStickyEnable
+                            ? "알림 권한을 허용해야 상단바 고정 알림을 켤 수 있어요."
+                            : "알림 권한을 허용해야 학습 알림을 받을 수 있어요.",
+                    Toast.LENGTH_LONG).show();
         }
         pendingReminderEnable = false;
         pendingTestNotification = false;
+        pendingStickyEnable = false;
         notifyReminderState();
     }
 
@@ -449,6 +471,46 @@ public class MainActivity extends Activity {
                     activity.openNotificationSettings();
                 }
             });
+        }
+
+        /** 상단바 고정 알림 켜기. 권한이 없으면 요청하고, 허용되면 onRequestPermissionsResult 에서 켠다. */
+        @JavascriptInterface
+        public boolean enableStickyNotification(final String level, final int day) {
+            final MainActivity activity = MainActivity.this;
+            StickyNotificationHelper.setInfo(activity, level, day);
+            if (ReminderHelper.hasNotificationPermission(activity)) {
+                StickyNotificationHelper.enable(activity, level, day);
+                notifyReminderState();
+                return true;
+            }
+            // Android 13+: 사용자가 스위치를 켤 때만 권한을 묻는다(앱 실행 시 자동 팝업 없음).
+            pendingStickyEnable = true;
+            pendingStickyLevel = level == null ? "" : level;
+            pendingStickyDay = day;
+            activity.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        activity.requestPermissions(
+                                new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                                REQUEST_POST_NOTIFICATIONS);
+                    }
+                }
+            });
+            return false;
+        }
+
+        /** 상단바 고정 알림 끄기 — 즉시 알림을 취소한다. */
+        @JavascriptInterface
+        public void disableStickyNotification() {
+            StickyNotificationHelper.disable(MainActivity.this);
+            notifyReminderState();
+        }
+
+        /** 현재 선택한 레벨·Day 로 상단바 고정 알림 내용을 갱신한다(켜져 있을 때만 다시 그림). */
+        @JavascriptInterface
+        public void updateStickyNotification(final String level, final int day) {
+            StickyNotificationHelper.update(MainActivity.this, level, day);
         }
     }
 
