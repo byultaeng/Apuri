@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "note": "Fluentia EN 📰 뉴스 탭 — 실제 CNN·CNN·BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-27 날짜별 에디션.",
+ "note": "Fluentia EN 📰 뉴스 탭 — 실제 CNN·CNN·CNN·BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-27 날짜별 에디션.",
  "dates": [
   "2026-12-27",
   "2026-12-26",
@@ -12,7 +12,8 @@
   "2026-12-20",
   "2026-12-19",
   "2026-12-18",
-  "2026-12-17"
+  "2026-12-17",
+  "2026-12-16"
  ],
  "byDate": {
   "2026-12-27": {
@@ -5192,6 +5193,663 @@
        "w": "vaccination",
        "r": "n. /ˌvæksɪˈneɪʃn/",
        "m": "예방접종"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-16": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261216_starter_1",
+     "date": "2026-12-16",
+     "tag": "법·사법",
+     "emoji": "⚖️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/politics/e-jean-carroll-trump-supreme-court",
+     "sourceTitle": "Supreme Court to review Trump's appeal of $83M verdict for E. Jean Carroll",
+     "sourceTime": "2026-12-16 23:32 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "The Top Court Will Look at Trump's $83 Million Case",
+     "body": "The Supreme Court in Washington said on Wednesday that it will study a case about President Donald Trump. A jury ordered Trump to pay E. Jean Carroll $83 million. She is a writer who said Trump hurt her name. The judges will hear the case next year and decide by June.",
+     "koTitle": "연방대법원, 트럼프의 8,300만 달러 사건 심리",
+     "koBody": "워싱턴의 연방대법원은 수요일 도널드 트럼프 대통령에 관한 사건을 심리하겠다고 밝혔습니다. 배심원단은 트럼프가 이진 캐럴에게 8,300만 달러를 지급하라고 명령했습니다. 캐럴은 트럼프에게 명예가 훼손됐다고 말한 작가입니다. 대법관들은 내년에 이 사건을 심리하고 6월까지 결정합니다.",
+     "words": [
+      {
+       "w": "Supreme Court",
+       "r": "n.",
+       "m": "연방대법원"
+      },
+      {
+       "w": "jury",
+       "r": "n. /ˈdʒʊri/",
+       "m": "배심원단"
+      },
+      {
+       "w": "order",
+       "r": "v. /ˈɔːrdər/",
+       "m": "명령하다"
+      },
+      {
+       "w": "writer",
+       "r": "n. /ˈraɪtər/",
+       "m": "작가"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261216_starter_2",
+     "date": "2026-12-16",
+     "tag": "사고·안전",
+     "emoji": "✈️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/us/florida-learjet-crash-ntsb-preliminary-report",
+     "sourceTitle": "Learjet was breaking apart in midair before the crash, NTSB reveals",
+     "sourceTime": "2026-12-17 06:22 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "A Plane Broke Apart in the Air, Investigators Say",
+     "body": "A small private plane crashed in Florida on November 1. Nine people died. On Wednesday, investigators said the plane was breaking apart in the air before it hit the ground. They found parts of the plane in eight places far from the crash. The plane had been flying from Texas to the Bahamas.",
+     "koTitle": "비행기, 공중에서 부서졌다고 조사관들 밝혀",
+     "koBody": "11월 1일 미국 플로리다주에서 작은 전용기가 추락해 9명이 숨졌습니다. 수요일 조사관들은 비행기가 땅에 떨어지기 전 공중에서 부서지고 있었다고 밝혔습니다. 조사관들은 추락 지점에서 멀리 떨어진 8곳에서 비행기 부품을 찾았습니다. 비행기는 텍사스에서 바하마로 가고 있었습니다.",
+     "words": [
+      {
+       "w": "private plane",
+       "r": "n.",
+       "m": "전용기, 개인 비행기"
+      },
+      {
+       "w": "crash",
+       "r": "v. /kræʃ/",
+       "m": "추락하다"
+      },
+      {
+       "w": "break apart",
+       "r": "phr.",
+       "m": "부서지다"
+      },
+      {
+       "w": "investigator",
+       "r": "n. /ɪnˈvestɪɡeɪtər/",
+       "m": "조사관"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261216_starter_3",
+     "date": "2026-12-16",
+     "tag": "문화·영화",
+     "emoji": "🎬",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/media/avengers-doomsday-dune-three-critics-reviews-dunesday",
+     "sourceTitle": "Critics are panning 'Avengers: Doomsday,' but this weekend could still break box office records",
+     "sourceTime": "2026-12-16 23:46 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Two Big Movies Open on the Same Weekend",
+     "body": "Two big movies open this weekend: \"Avengers: Doomsday\" and \"Dune: Part Three.\" Some people call the weekend \"Dunesday.\" Many tickets are already sold. Experts say the two films may make more than $1 billion. But film critics do not like \"Avengers: Doomsday.\" Its score on Rotten Tomatoes is only 45%.",
+     "koTitle": "두 대작 영화, 같은 주말에 개봉",
+     "koBody": "이번 주말 두 대작 영화 ‘어벤져스: 둠스데이’와 ‘듄: 파트 3’가 개봉합니다. 사람들은 이 주말을 ‘듄스데이’라고 부릅니다. 표는 이미 많이 팔렸습니다. 전문가들은 두 영화가 10억 달러 넘게 벌 수 있다고 말합니다. 하지만 영화 평론가들은 ‘어벤져스: 둠스데이’를 좋아하지 않습니다. 로튼 토마토 점수는 겨우 45%입니다.",
+     "words": [
+      {
+       "w": "review",
+       "r": "n. /rɪˈvjuː/",
+       "m": "평론, 리뷰"
+      },
+      {
+       "w": "critic",
+       "r": "n. /ˈkrɪtɪk/",
+       "m": "평론가"
+      },
+      {
+       "w": "ticket",
+       "r": "n. /ˈtɪkɪt/",
+       "m": "표, 티켓"
+      },
+      {
+       "w": "score",
+       "r": "n. /skɔːr/",
+       "m": "점수"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261216_intro_1",
+     "date": "2026-12-16",
+     "tag": "법·사법",
+     "emoji": "⚖️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/politics/e-jean-carroll-trump-supreme-court",
+     "sourceTitle": "Supreme Court to review Trump's appeal of $83M verdict for E. Jean Carroll",
+     "sourceTime": "2026-12-16 23:32 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Supreme Court to Take Up Trump's $83 Million Defamation Case",
+     "body": "The US Supreme Court agreed on Wednesday to review an $83 million verdict against President Donald Trump. The case comes from writer E. Jean Carroll, who says Trump defamed her when he denied her sexual assault allegations. A jury ordered Trump to pay the damages in 2019. The court will look at whether the federal government, and not Trump himself, should pay the bill. The justices will hear arguments next year and decide by the end of June.",
+     "koTitle": "연방대법원, 트럼프의 8,300만 달러 명예훼손 사건 심리",
+     "koBody": "미국 연방대법원은 수요일 도널드 트럼프 대통령에 대한 8,300만 달러 배상 판결을 심리하기로 했습니다. 이 사건은 작가 이진 캐럴이 트럼프가 성폭행 혐의를 부인하며 자신의 명예를 훼손했다고 주장한 데서 비롯됐습니다. 배심원단은 2019년 트럼프에게 배상금을 지급하라고 명령했습니다. 대법원은 트럼프 개인이 아니라 연방정부가 배상금을 내야 하는지를 살펴봅니다. 대법관들은 내년에 변론을 듣고 6월 말까지 결정합니다.",
+     "words": [
+      {
+       "w": "defame",
+       "r": "v. /dɪˈfeɪm/",
+       "m": "명예를 훼손하다"
+      },
+      {
+       "w": "verdict",
+       "r": "n. /ˈvɜːrdɪkt/",
+       "m": "평결, 판결"
+      },
+      {
+       "w": "damages",
+       "r": "n. /ˈdæmɪdʒɪz/",
+       "m": "배상금"
+      },
+      {
+       "w": "deny",
+       "r": "v. /dɪˈnaɪ/",
+       "m": "부인하다"
+      },
+      {
+       "w": "justice",
+       "r": "n. /ˈdʒʌstɪs/",
+       "m": "대법관"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261216_intro_2",
+     "date": "2026-12-16",
+     "tag": "사고·안전",
+     "emoji": "✈️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/us/florida-learjet-crash-ntsb-preliminary-report",
+     "sourceTitle": "Learjet was breaking apart in midair before the crash, NTSB reveals",
+     "sourceTime": "2026-12-17 06:22 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Learjet Was Breaking Apart in Midair, NTSB Report Says",
+     "body": "A Learjet 60 private plane that crashed into a Florida neighborhood on November 1, killing nine people, was breaking apart in the air, according to a preliminary report from the National Transportation Safety Board. Investigators found pieces of the plane at eight places away from the main crash site, including part of a tail fin 4.2 miles away. It is not clear yet whether the breakup caused the dive or happened because of it. The jet was flying from Austin, Texas, to the Bahamas when it went down.",
+     "koTitle": "리어제트기, 공중에서 부서지고 있었다는 NTSB 보고서",
+     "koBody": "11월 1일 플로리다주 주택가에 추락해 9명이 숨진 리어제트 60 전용기가 공중에서 부서지고 있었다고 미국 교통안전위원회(NTSB) 예비 보고서가 밝혔습니다. 조사관들은 주 추락 지점에서 떨어진 8곳에서 비행기 조각을 찾았고, 꼬리 날개 일부는 4.2마일 떨어진 곳에서 나왔습니다. 기체 파괴가 급강하의 원인인지 결과인지는 아직 분명하지 않습니다. 제트기는 텍사스주 오스틴에서 바하마로 가던 중 추락했습니다.",
+     "words": [
+      {
+       "w": "preliminary",
+       "r": "adj. /prɪˈlɪmɪneri/",
+       "m": "예비의, 잠정적인"
+      },
+      {
+       "w": "wreckage",
+       "r": "n. /ˈrekɪdʒ/",
+       "m": "잔해"
+      },
+      {
+       "w": "dive",
+       "r": "n. /daɪv/",
+       "m": "급강하"
+      },
+      {
+       "w": "impact",
+       "r": "n. /ˈɪmpækt/",
+       "m": "충돌, 충격"
+      },
+      {
+       "w": "tail fin",
+       "r": "n.",
+       "m": "꼬리 날개"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261216_intro_3",
+     "date": "2026-12-16",
+     "tag": "문화·영화",
+     "emoji": "🎬",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/media/avengers-doomsday-dune-three-critics-reviews-dunesday",
+     "sourceTitle": "Critics are panning 'Avengers: Doomsday,' but this weekend could still break box office records",
+     "sourceTime": "2026-12-16 23:46 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "'Dunesday' Is Here: Two Blockbusters in One Weekend",
+     "body": "\"Avengers: Doomsday\" and \"Dune: Part Three\" both open this weekend in what fans call \"Dunesday.\" Many Thursday and Friday showings in North America are already sold out. Box office experts say the two films could make more than $1 billion worldwide. But reviews for \"Avengers: Doomsday\" are very bad: on Wednesday it had just 45% on Rotten Tomatoes. \"Dune: Part Three\" did much better, with 78%. Analysts say bad reviews may not hurt opening weekend, but they could hurt later sales.",
+     "koTitle": "‘듄스데이’ 도래…한 주말에 두 블록버스터",
+     "koBody": "‘어벤져스: 둠스데이’와 ‘듄: 파트 3’가 팬들이 ‘듄스데이’라 부르는 이번 주말 함께 개봉합니다. 북미의 목요일·금요일 상영분 상당수는 이미 매진됐습니다. 박스오피스 전문가들은 두 영화가 전 세계에서 10억 달러 넘게 벌 수 있다고 말합니다. 하지만 ‘어벤져스: 둠스데이’ 평은 매우 나빠 수요일 로튼 토마토 점수가 45%에 그쳤습니다. ‘듄: 파트 3’는 78%로 훨씬 좋았습니다. 분석가들은 나쁜 평이 개봉 주말에는 큰 영향이 없겠지만 이후 매출에는 타격을 줄 수 있다고 봅니다.",
+     "words": [
+      {
+       "w": "blockbuster",
+       "r": "n. /ˈblɑːkbʌstər/",
+       "m": "흥행 대작"
+      },
+      {
+       "w": "sold out",
+       "r": "adj.",
+       "m": "매진된"
+      },
+      {
+       "w": "box office",
+       "r": "n.",
+       "m": "박스오피스, 매표 수입"
+      },
+      {
+       "w": "analyst",
+       "r": "n. /ˈænəlɪst/",
+       "m": "분석가"
+      },
+      {
+       "w": "panned",
+       "r": "adj. /pænd/",
+       "m": "혹평받은"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261216_beginner_1",
+     "date": "2026-12-16",
+     "tag": "법·사법",
+     "emoji": "⚖️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/politics/e-jean-carroll-trump-supreme-court",
+     "sourceTitle": "Supreme Court to review Trump's appeal of $83M verdict for E. Jean Carroll",
+     "sourceTime": "2026-12-16 23:32 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Supreme Court Takes Up Trump's Appeal in E. Jean Carroll Case",
+     "body": "The Supreme Court agreed on Wednesday to review an $83 million verdict against President Donald Trump in a defamation case brought by writer E. Jean Carroll. The 6-3 conservative court will look at a narrow question: should the federal government, and not Trump personally, pay the verdict? A 1988 law called the Westfall Act usually protects federal employees from lawsuits over actions taken as part of their jobs. A federal appeals court rejected the Trump administration's use of that defense after the trial. If the Justice Department takes over the case, it will likely argue that Carroll's suit should be thrown out completely.",
+     "koTitle": "연방대법원, 이진 캐럴 사건에서 트럼프 항소 심리",
+     "koBody": "연방대법원은 수요일 작가 이진 캐럴이 제기한 명예훼손 소송에서 도널드 트럼프 대통령에 대한 8,300만 달러 평결을 심리하기로 했습니다. 보수 성향 6 대 3의 대법원은 트럼프 개인이 아니라 연방정부가 평결 금액을 내야 하는지라는 좁은 쟁점을 살핍니다. 1988년 제정된 웨스트폴법은 보통 연방 공무원이 직무 수행 중 한 행동에 대한 소송으로부터 보호합니다. 연방 항소법원은 재판 후 트럼프 행정부가 이 방어를 사용하는 것을 받아들이지 않았습니다. 법무부가 사건을 넘겨받으면 캐럴의 소송을 아예 각하해야 한다고 주장할 가능성이 큽니다.",
+     "words": [
+      {
+       "w": "appeal",
+       "r": "n. /əˈpiːl/",
+       "m": "항소"
+      },
+      {
+       "w": "defamation",
+       "r": "n. /ˌdefəˈmeɪʃn/",
+       "m": "명예훼손"
+      },
+      {
+       "w": "shield",
+       "r": "v. /ʃiːld/",
+       "m": "보호하다, 가리다"
+      },
+      {
+       "w": "throws out",
+       "r": "phr.",
+       "m": "기각하다, 각하하다"
+      },
+      {
+       "w": "conservative",
+       "r": "adj. /kənˈsɜːrvətɪv/",
+       "m": "보수적인"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261216_beginner_2",
+     "date": "2026-12-16",
+     "tag": "사고·안전",
+     "emoji": "✈️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/us/florida-learjet-crash-ntsb-preliminary-report",
+     "sourceTitle": "Learjet was breaking apart in midair before the crash, NTSB reveals",
+     "sourceTime": "2026-12-17 06:22 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "New Report: Florida Jet Was Coming Apart in the Sky",
+     "body": "The Learjet 60 that plunged into a Palm Beach County neighborhood on November 1 was breaking apart in midair, the National Transportation Safety Board said in a preliminary report. Pieces of the jet were found in eight places away from the main crash site, including a part of the tail 4.2 miles away. Nine people on board died, and two people on the ground had minor injuries. Investigators do not yet know if the breakup caused the deadly dive or came after it. The plane had no flight data recorder, and its cockpit voice recorder was badly damaged.",
+     "koTitle": "새 보고서: 플로리다 제트기, 하늘에서 부서지고 있었다",
+     "koBody": "11월 1일 팜비치 카운티 주택가에 추락한 리어제트 60이 공중에서 부서지고 있었다고 미 교통안전위원회(NTSB)가 예비 보고서에서 밝혔습니다. 제트기 조각은 주 추락 지점에서 떨어진 8곳에서 발견됐고, 꼬리 일부는 4.2마일 떨어진 곳에서 나왔습니다. 탑승자 9명이 숨지고 지상의 2명이 가벼운 부상을 입었습니다. 조사관들은 기체 파괴가 치명적 급강하를 일으켰는지, 급강하 뒤에 생겼는지 아직 모릅니다. 비행기에는 비행자료기록장치가 없었고 조종석 음성기록장치는 크게 훼손됐습니다.",
+     "words": [
+      {
+       "w": "plunge",
+       "r": "v. /plʌndʒ/",
+       "m": "곤두박질치다"
+      },
+      {
+       "w": "on board",
+       "r": "phr.",
+       "m": "탑승한"
+      },
+      {
+       "w": "minor injury",
+       "r": "n.",
+       "m": "경상"
+      },
+      {
+       "w": "cockpit",
+       "r": "n. /ˈkɑːkpɪt/",
+       "m": "조종석"
+      },
+      {
+       "w": "damaged",
+       "r": "adj. /ˈdæmɪdʒd/",
+       "m": "훼손된"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261216_beginner_3",
+     "date": "2026-12-16",
+     "tag": "문화·영화",
+     "emoji": "🎬",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/media/avengers-doomsday-dune-three-critics-reviews-dunesday",
+     "sourceTitle": "Critics are panning 'Avengers: Doomsday,' but this weekend could still break box office records",
+     "sourceTime": "2026-12-16 23:46 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Critics Hate 'Avengers: Doomsday,' but Fans May Still Fill Theaters",
+     "body": "This weekend, Disney's \"Avengers: Doomsday\" and Warner Bros.' \"Dune: Part Three\" arrive together in a movie event being called \"Dunesday.\" Theaters are staying open all night, hiring extra workers and stocking more popcorn. Analysts think the two films could make more than $1 billion around the world. But critics have been harsh on \"Doomsday\": it has 45% on Rotten Tomatoes and 41 on Metacritic, far below the 94% and 78 for 2019's \"Avengers: Endgame.\" One critic wrote that Marvel \"forgot how to play the hits.\"",
+     "koTitle": "평론가들은 혹평하는 ‘어벤져스: 둠스데이’, 그래도 극장은 찰 수 있다",
+     "koBody": "이번 주말 디즈니의 ‘어벤져스: 둠스데이’와 워너브러더스의 ‘듄: 파트 3’가 함께 개봉하며 ‘듄스데이’라는 영화계 이벤트가 열립니다. 극장들은 밤새 문을 열고 직원을 더 쓰며 팝콘도 더 준비하고 있습니다. 분석가들은 두 영화가 전 세계에서 10억 달러 넘게 벌 수 있다고 봅니다. 그러나 평론가들은 ‘둠스데이’에 혹독합니다. 로튼 토마토 45%, 메타크리틱 41점으로, 2019년 ‘어벤져스: 엔드게임’의 94%·78점보다 훨씬 낮습니다. 한 평론가는 마블이 “히트곡을 연주하는 법을 잊었다”고 썼습니다.",
+     "words": [
+      {
+       "w": "harsh",
+       "r": "adj. /hɑːrʃ/",
+       "m": "혹독한"
+      },
+      {
+       "w": "stock",
+       "r": "v. /stɑːk/",
+       "m": "비축하다, 채워 두다"
+      },
+      {
+       "w": "extra",
+       "r": "adj. /ˈekstrə/",
+       "m": "추가의"
+      },
+      {
+       "w": "far below",
+       "r": "phr.",
+       "m": "훨씬 아래인"
+      },
+      {
+       "w": "event",
+       "r": "n. /ɪˈvent/",
+       "m": "이벤트, 행사"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261216_intermediate_1",
+     "date": "2026-12-16",
+     "tag": "법·사법",
+     "emoji": "⚖️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/politics/e-jean-carroll-trump-supreme-court",
+     "sourceTitle": "Supreme Court to review Trump's appeal of $83M verdict for E. Jean Carroll",
+     "sourceTime": "2026-12-16 23:32 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Supreme Court to Decide Who Pays Trump's $83 Million Verdict",
+     "body": "The Supreme Court agreed on Wednesday to review an $83 million verdict against President Donald Trump, adding another major Trump case to its docket. The lawsuit was brought by magazine columnist E. Jean Carroll, who says Trump defamed her in 2019 when he denied her sexual assault allegations. A jury found the remarks defamatory, and an appeals court upheld the damages as \"reasonable.\" The justices will examine a technical question: whether the federal government, and therefore taxpayers, should pay the verdict instead of Trump personally, under a 1988 law called the Westfall Act. The Justice Department argues that Trump's remarks fell within his job because they concerned his \"character and fitness to serve.\" The court will hear arguments next year and decide by the end of June.",
+     "koTitle": "연방대법원, 트럼프의 8,300만 달러 배상 누가 내는지 판단한다",
+     "koBody": "연방대법원은 수요일 도널드 트럼프 대통령에 대한 8,300만 달러 평결을 심리하기로 하며 또 하나의 대형 트럼프 사건을 사건 목록에 올렸습니다. 소송은 칼럼니스트 이진 캐럴이 2019년 트럼프가 자신의 성폭행 혐의를 부인하며 명예를 훼손했다며 제기했습니다. 배심원단은 해당 발언이 명예훼손이라고 판단했고 항소법원은 배상금이 “합리적”이라고 유지했습니다. 대법관들은 1988년 웨스트폴법에 따라 트럼프 개인이 아니라 연방정부, 즉 납세자가 평결 금액을 내야 하는지라는 기술적 쟁점을 살핍니다. 법무부는 트럼프의 발언이 “직무 적합성과 성품”에 관한 것이어서 직무 범위 안이었다고 주장합니다. 대법원은 내년에 변론을 듣고 6월 말까지 결정합니다.",
+     "words": [
+      {
+       "w": "docket",
+       "r": "n. /ˈdɑːkɪt/",
+       "m": "사건 목록"
+      },
+      {
+       "w": "columnist",
+       "r": "n. /ˈkɑːləmnɪst/",
+       "m": "칼럼니스트"
+      },
+      {
+       "w": "upheld",
+       "r": "v. /ʌpˈheld/",
+       "m": "유지하다, 지지하다"
+      },
+      {
+       "w": "taxpayer",
+       "r": "n. /ˈtækspeɪər/",
+       "m": "납세자"
+      },
+      {
+       "w": "scope",
+       "r": "n. /skoʊp/",
+       "m": "범위"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261216_intermediate_2",
+     "date": "2026-12-16",
+     "tag": "사고·안전",
+     "emoji": "✈️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/us/florida-learjet-crash-ntsb-preliminary-report",
+     "sourceTitle": "Learjet was breaking apart in midair before the crash, NTSB reveals",
+     "sourceTime": "2026-12-17 06:22 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "NTSB: Florida Learjet Came Apart in the Air Before Crash",
+     "body": "A Learjet 60 flying from Austin, Texas, to the Bahamas broke apart in midair before it hit the ground in Palm Beach County, Florida, on November 1, according to a preliminary NTSB report released Wednesday. Investigators recovered parts of the plane at eight locations away from the main impact point, including a tail fin found 4.2 miles away and pieces of the elevator and aileron. All nine people on board died, and two people on the ground had minor injuries. The NTSB has not said whether the breakup caused the dive or resulted from it. Before the crash, the 20-year-old co-pilot reported ice building up and moderate turbulence, then cried \"Mayday\" as the jet fell at more than 50,000 feet per minute.",
+     "koTitle": "NTSB: 플로리다 리어제트, 추락 전 공중에서 분해됐다",
+     "koBody": "미 교통안전위원회(NTSB)가 수요일 내놓은 예비 보고서에 따르면 텍사스주 오스틴에서 바하마로 가던 리어제트 60이 지난 11월 1일 플로리다주 팜비치 카운티에 떨어지기 전 공중에서 분해됐습니다. 조사관들은 주 충돌 지점에서 떨어진 8곳에서 비행기 부품을 수거했는데, 4.2마일 떨어진 꼬리 날개와 승강타·보조익 조각도 포함됐습니다. 탑승자 9명 전원이 숨지고 지상의 2명이 경상을 입었습니다. NTSB는 분해가 급강하를 일으켰는지 급강하의 결과인지는 아직 밝히지 않았습니다. 추락 전 20세 부조종사는 착빙과 중간 강도의 난류를 보고했고, 제트기가 분당 5만 피트 넘는 속도로 떨어지자 “메이데이”를 외쳤습니다.",
+     "words": [
+      {
+       "w": "recover",
+       "r": "v. /rɪˈkʌvər/",
+       "m": "수거하다, 회수하다"
+      },
+      {
+       "w": "aileron",
+       "r": "n. /ˈeɪlərɑːn/",
+       "m": "보조익"
+      },
+      {
+       "w": "turbulence",
+       "r": "n. /ˈtɜːrbjələns/",
+       "m": "난류"
+      },
+      {
+       "w": "ice",
+       "r": "n. /aɪs/",
+       "m": "착빙, 얼음"
+      },
+      {
+       "w": "co-pilot",
+       "r": "n. /ˈkoʊ paɪlət/",
+       "m": "부조종사"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261216_intermediate_3",
+     "date": "2026-12-16",
+     "tag": "문화·영화",
+     "emoji": "🎬",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/media/avengers-doomsday-dune-three-critics-reviews-dunesday",
+     "sourceTitle": "Critics are panning 'Avengers: Doomsday,' but this weekend could still break box office records",
+     "sourceTime": "2026-12-16 23:46 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "'Dunesday' Could Set a Box Office Record, Even With Awful Reviews",
+     "body": "Movie theaters are bracing for \"Dunesday\" — this weekend's twin release of \"Avengers: Doomsday\" and \"Dune: Part Three.\" Box office analysts say the two films could sell more than $1 billion in tickets worldwide, with \"Doomsday\" expected to take most of it, and $600 million in presale tickets have already been sold. The catch is the reviews: \"Avengers: Doomsday\" has just 45% on Rotten Tomatoes and 41 on Metacritic, compared with 94% and 78 for 2019's \"Endgame.\" Critics called it \"dreadful\" and \"profoundly ugly.\" Industry writer Doug Creutz warned that bad reviews could weaken the Marvel brand and hurt later weeks. \"Dune: Part Three\" came away much better, at 78% on Rotten Tomatoes.",
+     "koTitle": "‘듄스데이’ 흥행 기록 세울 수도…평은 혹평이어도",
+     "koBody": "극장가가 ‘듄스데이’, 즉 이번 주말 ‘어벤져스: 둠스데이’와 ‘듄: 파트 3’의 동시 개봉을 맞을 준비를 하고 있습니다. 박스오피스 분석가들은 두 영화가 전 세계에서 10억 달러 넘는 표를 팔 수 있으며 대부분은 ‘둠스데이’ 몫일 것으로 보이고, 예매만 이미 6억 달러어치가 팔렸다고 말합니다. 문제는 평단입니다. ‘어벤져스: 둠스데이’는 로튼 토마토 45%, 메타크리틱 41점으로 2019년 ‘엔드게임’의 94%·78점과 비교됩니다. 평론가들은 “끔찍하다” “극도로 못생겼다”고 혹평했습니다. 업계 필자 더그 크루츠는 나쁜 평이 마블 브랜드를 악화시키고 이후 주 매출에 타격을 줄 수 있다고 경고했습니다. ‘듄: 파트 3’는 로튼 토마토 78%로 훨씬 나았습니다.",
+     "words": [
+      {
+       "w": "brace for",
+       "r": "v.",
+       "m": "~을 맞을 준비를 하다"
+      },
+      {
+       "w": "presale",
+       "r": "n. /ˈpriːseɪl/",
+       "m": "예매"
+      },
+      {
+       "w": "dreadful",
+       "r": "adj. /ˈdredfl/",
+       "m": "끔찍한"
+      },
+      {
+       "w": "brand",
+       "r": "n. /brænd/",
+       "m": "브랜드"
+      },
+      {
+       "w": "take the bulk",
+       "r": "phr.",
+       "m": "대부분을 차지하다"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261216_advanced_1",
+     "date": "2026-12-16",
+     "tag": "법·사법",
+     "emoji": "⚖️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/politics/e-jean-carroll-trump-supreme-court",
+     "sourceTitle": "Supreme Court to review Trump's appeal of $83M verdict for E. Jean Carroll",
+     "sourceTime": "2026-12-16 23:32 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Supreme Court to Weigh Who Pays $83 Million Verdict Against Trump",
+     "body": "The Supreme Court agreed on Wednesday to review an $83 million verdict against President Donald Trump in a yearslong defamation fight with magazine columnist E. Jean Carroll, who says he defamed her while denying allegations of sexual assault. The narrow legal question is whether the federal government — and therefore taxpayers — should be on the hook for the verdict rather than Trump personally. A 1988 law known as the Westfall Act generally shields federal employees from civil lawsuits over actions taken in the course of their jobs; a federal appeals court rejected the second Trump administration's attempt to raise that defense after trial. The Justice Department told the justices that without the court's intervention, the sitting president faces \"nearly a hundred million dollars of personal liability for conduct that was well within the scope of his federal office.\" A jury found Trump's 2019 statements defamatory, and an appeals court upheld the award as \"reasonable in light of the extraordinary and egregious facts.\" The justices will hear arguments next year and decide by the end of June.",
+     "koTitle": "연방대법원, 트럼프에 대한 8,300만 달러 평결 누가 내는지 심리",
+     "koBody": "연방대법원은 수요일 도널드 트럼프 대통령에 대한 8,300만 달러 평결을 심리하기로 하며, 성폭행 혐의를 부인하면서 명예를 훼손했다는 칼럼니스트 이진 캐럴과의 수년간 명예훼손 공방에 다시 들어갑니다. 좁은 법적 쟁점은 트럼프 개인이 아니라 연방정부, 즉 납세자가 평결을 책임져야 하는지입니다. 1988년 웨스트폴법은 일반적으로 직무 수행 중 한 행동에 대한 민사소송에서 연방 공무원을 보호하는데, 연방 항소법원은 재판 후 트럼프 2기 행정부가 이 방어를 주장하는 것을 거부했습니다. 법무부는 대법원에 법원의 개입이 없으면 현직 대통령이 “연방 직무 범위 안에 충분히 들어가는 행동 때문에 거의 1억 달러의 개인 배상 책임”을 지게 된다고 밝혔습니다. 배심원단은 트럼프의 2019년 발언이 명예훼손이라고 판단했고, 항소법원은 “이례적이고 극악한 사실에 비추어 합리적”이라며 배상액을 유지했습니다. 대법관들은 내년에 변론을 듣고 6월 말까지 결정합니다.",
+     "words": [
+      {
+       "w": "on the hook",
+       "r": "phr.",
+       "m": "책임을 지는"
+      },
+      {
+       "w": "intervention",
+       "r": "n. /ˌɪntərˈvenʃn/",
+       "m": "개입"
+      },
+      {
+       "w": "liability",
+       "r": "n. /ˌlaɪəˈbɪləti/",
+       "m": "책임, 배상 책임"
+      },
+      {
+       "w": "egregious",
+       "r": "adj. /ɪˈɡriːdʒəs/",
+       "m": "극악한, 지독한"
+      },
+      {
+       "w": "affirm",
+       "r": "v. /əˈfɜːrm/",
+       "m": "확인하다, 유지하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261216_advanced_2",
+     "date": "2026-12-16",
+     "tag": "사고·안전",
+     "emoji": "✈️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/us/florida-learjet-crash-ntsb-preliminary-report",
+     "sourceTitle": "Learjet was breaking apart in midair before the crash, NTSB reveals",
+     "sourceTime": "2026-12-17 06:22 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "NTSB: Learjet Broke Apart Midair Before Florida Crash That Killed Nine",
+     "body": "The private Learjet 60 that plunged into a Palm Beach County neighborhood on November 1, killing nine people, was breaking apart in midair, according to a preliminary National Transportation Safety Board report released Wednesday. Investigators recovered parts of the airplane in eight locations away from the primary impact point, including a delta ventral fin found 4.2 miles away, parts of the elevator and aileron, and an unidentified piece of skin. The wreckage paints a picture of a jet coming apart in the sky, but the NTSB has not yet determined whether the breakup caused the deadly dive or resulted from it. The aircraft, operated by Upper Jets, was flying from Austin, Texas, to the Bahamas when it plummeted. Air traffic control audio shows the 20-year-old co-pilot reporting accumulating ice and moderate turbulence before shouting \"Mayday\" and saying the jet was descending at up to 20,000 feet per minute. Nine people on board died and two people on the ground had minor injuries. There was no flight data recorder on the plane and the cockpit voice recorder was badly damaged.",
+     "koTitle": "NTSB: 9명 숨진 플로리다 추락 전 리어제트가 공중에서 분해됐다",
+     "koBody": "11월 1일 플로리다주 팜비치 카운티 주택가로 추락해 9명이 숨진 전용기 리어제트 60이 공중에서 분해되고 있었다고 미 교통안전위원회(NTSB)가 수요일 공개한 예비 보고서에서 밝혔습니다. 조사관들은 주 충돌 지점에서 떨어진 8곳에서 비행기 부품을 회수했는데, 4.2마일 떨어진 삼각 배쪽 꼬리날개와 승강타·보조익 조각, 정체불명의 외판 조각도 있었습니다. 잔해는 제트기가 하늘에서 부서졌음을 보여주지만, NTSB는 분해가 치명적 급강하를 일으켰는지 급강하의 결과인지는 아직 밝히지 못했습니다. 어퍼 제트가 운영한 이 항공기는 텍사스주 오스틴에서 바하마로 가던 중 추락했습니다. 항공교통관제 음성에는 20세 부조종사가 착빙과 중간 강도 난류를 보고한 뒤 “메이데이”를 외치고 제트기가 분당 최대 2만 피트씩 하강 중이라고 말하는 대목이 남아 있습니다. 탑승자 9명이 숨지고 지상의 2명이 경상을 입었습니다. 비행기에는 비행자료기록장치가 없었고 조종석 음성기록장치는 크게 훼손됐습니다.",
+     "words": [
+      {
+       "w": "ventral fin",
+       "r": "n.",
+       "m": "배쪽 꼬리날개"
+      },
+      {
+       "w": "plummet",
+       "r": "v. /ˈplʌmɪt/",
+       "m": "곤두박질치다"
+      },
+      {
+       "w": "elevator",
+       "r": "n. /ˈelɪveɪtər/",
+       "m": "승강타"
+      },
+      {
+       "w": "accumulating",
+       "r": "adj. /əˈkjuːmjəleɪtɪŋ/",
+       "m": "쌓여 가는"
+      },
+      {
+       "w": "wreckage",
+       "r": "n. /ˈrekɪdʒ/",
+       "m": "잔해"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261216_advanced_3",
+     "date": "2026-12-16",
+     "tag": "문화·영화",
+     "emoji": "🎬",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/16/media/avengers-doomsday-dune-three-critics-reviews-dunesday",
+     "sourceTitle": "Critics are panning 'Avengers: Doomsday,' but this weekend could still break box office records",
+     "sourceTime": "2026-12-16 23:46 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "'Dunesday' Arrives: Massive Sales, Terrible Reviews for 'Avengers: Doomsday'",
+     "body": "Movie theater owners, Marvel fans and \"Dune\" devotees are all awaiting \"Dunesday,\" this weekend's twin launch of \"Avengers: Doomsday\" and \"Dune: Part Three.\" Many Thursday and Friday showings across North America are already sold out, theaters are staying open around the clock, and analysts say the two films could generate more than $1 billion in global ticket sales — with $600 million in presales already spent worldwide. The hitch is the reviews: \"Avengers: Doomsday,\" from Disney and Marvel Studios, averaged just 45% on Rotten Tomatoes and 41 on Metacritic on Wednesday, against 94% and 78 for 2019's \"Avengers: Endgame.\" Critics called it \"dreadful,\" and IndieWire's David Ehrlich wrote that Robert Downey Jr., playing Doctor Doom, \"tries to destroy the Marvel Cinematic Universe in a movie so bad you'll wish the superheroes let him.\" Analysts doubt the reviews will deflate opening weekend but say they could dent later sales and further diminish the Marvel brand. \"Dune: Part Three,\" from Warner Bros., averaged 78% on Rotten Tomatoes and 68 on Metacritic.",
+     "koTitle": "‘듄스데이’ 도착…엄청난 예매에도 ‘어벤져스: 둠스데이’는 혹평",
+     "koBody": "극장 사업자, 마블 팬, ‘듄’ 애호가 모두 이번 주말 ‘어벤져스: 둠스데이’와 ‘듄: 파트 3’가 함께 개봉하는 ‘듄스데이’를 기다리고 있습니다. 북미의 목요일·금요일 상영분 상당수는 이미 매진됐고, 극장은 밤새 문을 열며, 분석가들은 두 영화가 전 세계에서 10억 달러 넘는 티켓 수입을 올릴 수 있다고 말합니다. 전 세계적으로 예매만 6억 달러가 이미 지출됐습니다. 걸림돌은 평단입니다. 디즈니와 마블 스튜디오의 ‘어벤져스: 둠스데이’는 수요일 로튼 토마토 45%, 메타크리틱 41점으로 2019년 ‘어벤져스: 엔드게임’의 94%·78점에 크게 못 미쳤습니다. 평론가들은 “끔찍하다”고 했고, 인디와이어의 데이비드 얼릭은 닥터 둠을 연기한 로버트 다우니 주니어가 “당신이 슈퍼히어로들이 그를 내버려 두길 바랄 만큼 형편없는 영화에서 마블 시네마틱 유니버스를 파괴하려 한다”고 썼습니다. 분석가들은 이 평이 개봉 주말 수치를 꺾지는 못하겠지만 이후 매출에 타격을 주고 마블 브랜드를 더 약화시킬 수 있다고 봅니다. 워너브러더스의 ‘듄: 파트 3’는 로튼 토마토 78%, 메타크리틱 68점을 받았습니다.",
+     "words": [
+      {
+       "w": "devotee",
+       "r": "n. /ˌdevəˈtiː/",
+       "m": "애호가, 열성 팬"
+      },
+      {
+       "w": "around the clock",
+       "r": "phr.",
+       "m": "24시간 내내"
+      },
+      {
+       "w": "hitch",
+       "r": "n. /hɪtʃ/",
+       "m": "걸림돌"
+      },
+      {
+       "w": "deflate",
+       "r": "v. /dɪˈfleɪt/",
+       "m": "꺾다, 줄이다"
+      },
+      {
+       "w": "dent",
+       "r": "v. /dent/",
+       "m": "타격을 주다"
       }
      ]
     }
