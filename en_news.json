@@ -4635,6 +4635,45 @@
        "m": "계좌"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261220_starter_3",
+     "date": "2026-12-20",
+     "tag": "보건·세계",
+     "emoji": "🦠",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/20/health/mers-china-initial-death",
+     "sourceTitle": "China confirms first MERS cases since 2015, with one death",
+     "sourceTime": "2026-12-21 07:39 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "China Reports Three MERS Cases, Its First Since 2015",
+     "body": "China has found three cases of a virus called MERS in the city of Urumqi. It is the first time MERS has appeared in China since 2015. One patient, a 79-year-old woman, has died. The other two patients are getting better. MERS can cause fever, coughing and pneumonia. Health workers are watching people who were close to the patients, but no new cases have been found.",
+     "koTitle": "중국, 2015년 이후 첫 MERS 환자 3명 확인",
+     "koBody": "중국이 우루무치에서 MERS라는 바이러스 감염자 3명을 확인했습니다. 2015년 이후 중국에서 MERS가 나타난 것은 처음입니다. 환자 중 79세 여성이 숨졌습니다. 나머지 두 환자는 좋아지고 있습니다. MERS는 발열과 기침, 폐렴을 일으킬 수 있습니다. 보건 당국은 환자와 가까이 지낸 사람들을 지켜보고 있지만 새 환자는 나오지 않았습니다.",
+     "words": [
+      {
+       "w": "virus",
+       "r": "n. /ˈvaɪrəs/",
+       "m": "바이러스"
+      },
+      {
+       "w": "case",
+       "r": "n. /keɪs/",
+       "m": "사례, 환자"
+      },
+      {
+       "w": "fever",
+       "r": "n. /ˈfiːvər/",
+       "m": "발열"
+      },
+      {
+       "w": "confirm",
+       "r": "v. /kənˈfɜːrm/",
+       "m": "확인하다"
+      }
+     ]
     }
    ],
    "intro": [
@@ -4713,6 +4752,50 @@
        "w": "invest",
        "r": "v. /ɪnˈvest/",
        "m": "투자하다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261220_intro_3",
+     "date": "2026-12-20",
+     "tag": "보건·세계",
+     "emoji": "🦠",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/20/health/mers-china-initial-death",
+     "sourceTitle": "China confirms first MERS cases since 2015, with one death",
+     "sourceTime": "2026-12-21 07:39 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "China Confirms First MERS Cases Since 2015; One Woman Dies",
+     "body": "Health officials in China confirmed three cases of Middle East respiratory syndrome, or MERS, in the northwestern region of Xinjiang — the country's first since 2015. A 79-year-old woman with serious health problems died; a 54-year-old man has recovered and an 83-year-old woman is improving. The patients, found with pneumonia since November 30, tested positive on Thursday. MERS causes fever, cough and shortness of breath and can lead to pneumonia. The World Health Organization says about 37% of reported cases have died.",
+     "koTitle": "중국, 2015년 이후 첫 MERS 확인…여성 1명 사망",
+     "koBody": "중국 보건 당국이 북서부 신장 지역에서 중동호흡기증후군(MERS) 환자 3명을 확인했습니다. 2015년 이후 중국의 첫 사례입니다. 지병이 심한 79세 여성이 숨졌고, 54세 남성은 회복했으며 83세 여성은 호전되고 있습니다. 11월 30일 이후 폐렴으로 발견된 이 환자들은 목요일 양성 판정을 받았습니다. MERS는 발열과 기침, 호흡 곤란을 일으키고 폐렴으로 이어질 수 있습니다. 세계보건기구는 보고된 환자의 약 37%가 사망했다고 밝혔습니다.",
+     "words": [
+      {
+       "w": "respiratory",
+       "r": "adj. /ˈrespərətɔːri/",
+       "m": "호흡기의"
+      },
+      {
+       "w": "syndrome",
+       "r": "n. /ˈsɪndroʊm/",
+       "m": "증후군"
+      },
+      {
+       "w": "recover",
+       "r": "v. /rɪˈkʌvər/",
+       "m": "회복하다"
+      },
+      {
+       "w": "pneumonia",
+       "r": "n. /nuːˈmoʊniə/",
+       "m": "폐렴"
+      },
+      {
+       "w": "positive",
+       "r": "adj. /ˈpɑːzətɪv/",
+       "m": "양성의"
       }
      ]
     }
@@ -4798,6 +4881,50 @@
        "w": "distrust",
        "r": "n. /dɪsˈtrʌst/",
        "m": "불신"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261220_beginner_3",
+     "date": "2026-12-20",
+     "tag": "보건·세계",
+     "emoji": "🦠",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/20/health/mers-china-initial-death",
+     "sourceTitle": "China confirms first MERS cases since 2015, with one death",
+     "sourceTime": "2026-12-21 07:39 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "China Finds Its First MERS Cases in More Than a Decade",
+     "body": "China has confirmed three cases of MERS, a sometimes deadly virus, in the city of Urumqi in Xinjiang. It is the first time the country has reported the disease since 2015. A 79-year-old woman with serious underlying health problems died after complications; the other two patients, a 54-year-old man and an 83-year-old woman, have recovered or are improving. The Urumqi disease prevention center said the patients had pneumonia and were confirmed on Thursday, and that no more cases have been found among close contacts. MERS was first identified in Saudi Arabia and Jordan in 2012; the World Health Organization says more than 2,600 cases have been reported and about 37% of patients have died.",
+     "koTitle": "중국, 10여 년 만에 MERS 환자 발견",
+     "koBody": "중국이 때로는 치명적인 바이러스인 MERS 환자 3명을 신장 우루무치에서 확인했습니다. 2015년 이후 이 질병을 보고한 것은 처음입니다. 심각한 기저질환이 있던 79세 여성이 합병증으로 숨졌고, 나머지 54세 남성과 83세 여성은 회복했거나 호전 중입니다. 우루무치 질병예방센터는 환자들이 폐렴 증상을 보여 목요일 확진됐으며 밀접 접촉자 중 추가 환자는 없었다고 밝혔습니다. MERS는 2012년 사우디아라비아와 요르단에서 처음 확인됐으며, 세계보건기구는 2,600명 넘게 보고됐고 약 37%가 사망했다고 말합니다.",
+     "words": [
+      {
+       "w": "deadly",
+       "r": "adj. /ˈdedli/",
+       "m": "치명적인"
+      },
+      {
+       "w": "underlying",
+       "r": "adj. /ˌʌndərˈlaɪɪŋ/",
+       "m": "기저의, 밑에 있는"
+      },
+      {
+       "w": "complication",
+       "r": "n. /ˌkɑːmplɪˈkeɪʃn/",
+       "m": "합병증"
+      },
+      {
+       "w": "identify",
+       "r": "v. /aɪˈdentɪfaɪ/",
+       "m": "확인하다, 규명하다"
+      },
+      {
+       "w": "report",
+       "r": "v. /rɪˈpɔːrt/",
+       "m": "보고하다"
       }
      ]
     }
@@ -4890,6 +5017,50 @@
        "m": "청구하다"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261220_intermediate_3",
+     "date": "2026-12-20",
+     "tag": "보건·세계",
+     "emoji": "🦠",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/20/health/mers-china-initial-death",
+     "sourceTitle": "China confirms first MERS cases since 2015, with one death",
+     "sourceTime": "2026-12-21 07:39 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "China Confirms Its First MERS Cases Since 2015, With One Death",
+     "body": "China confirmed three cases of Middle East respiratory syndrome (MERS) in the northwestern region of Xinjiang, its first since 2015, with the death of an elderly woman. The Urumqi disease prevention center said three patients with pneumonia, discovered since November 30, were confirmed on Thursday to have MERS, and that health checks on close contacts found no abnormalities. A 79-year-old woman with serious underlying conditions died after multiple severe complications; a 54-year-old man has clinically recovered and an 83-year-old woman has improved. MERS, first identified in Saudi Arabia and Jordan in 2012, can cause fever, coughing and shortness of breath and often leads to pneumonia. The WHO says more than 2,600 cases have been reported and about 37% have died, though that figure may be too high.",
+     "koTitle": "중국, 2015년 이후 첫 MERS 환자 확인…1명 사망",
+     "koBody": "중국이 북서부 신장 지역에서 중동호흡기증후군(MERS) 환자 3명을 확인했으며 이는 2015년 이후 첫 사례로, 한 노인이 숨졌습니다. 우루무치 질병예방센터는 11월 30일 이후 발견된 폐렴 환자 3명이 목요일 MERS로 확진됐고 밀접 접촉자 건강 검사에서 이상이 없었다고 밝혔습니다. 심각한 기저질환이 있던 79세 여성은 여러 중증 합병증으로 사망했고, 54세 남성은 임상적으로 회복했으며 83세 여성은 호전됐습니다. 2012년 사우디아라비아와 요르단에서 처음 확인된 MERS는 발열과 기침, 호흡 곤란을 일으키고 흔히 폐렴으로 이어집니다. WHO는 2,600명 넘게 보고됐고 약 37%가 사망했다고 밝혔지만 이 수치는 과대평가일 수 있습니다.",
+     "words": [
+      {
+       "w": "abnormality",
+       "r": "n. /ˌæbnɔːrˈmæləti/",
+       "m": "이상"
+      },
+      {
+       "w": "severe",
+       "r": "adj. /sɪˈvɪr/",
+       "m": "심각한, 중증의"
+      },
+      {
+       "w": "clinically",
+       "r": "adv. /ˈklɪnɪkli/",
+       "m": "임상적으로"
+      },
+      {
+       "w": "figure",
+       "r": "n. /ˈfɪɡjər/",
+       "m": "수치"
+      },
+      {
+       "w": "though",
+       "r": "conj. /ðoʊ/",
+       "m": "비록 ~지만"
+      }
+     ]
     }
    ],
    "advanced": [
@@ -4978,6 +5149,50 @@
        "w": "unclaimed",
        "r": "adj. /ˌʌnˈkleɪmd/",
        "m": "청구되지 않은"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261220_advanced_3",
+     "date": "2026-12-20",
+     "tag": "보건·세계",
+     "emoji": "🦠",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/20/health/mers-china-initial-death",
+     "sourceTitle": "China confirms first MERS cases since 2015, with one death",
+     "sourceTime": "2026-12-21 07:39 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "China Confirms First MERS Cases Since 2015, With One Death",
+     "body": "China has confirmed three cases of Middle East respiratory syndrome, or MERS, in the city of Urumqi in the northwestern region of Xinjiang — the nation's first since 2015 — and one elderly woman has died. The city's disease prevention center said three patients with pneumonia, discovered since November 30, were confirmed on Thursday to be infected, and that 'to date, there have been no additional cases, and no abnormalities have been found during health monitoring of any close contacts.' The woman who died was 79 and had serious underlying conditions; she developed multiple severe complications. The other two patients, a 54-year-old man and an 83-year-old woman, have recovered or are improving. MERS, first identified in Saudi Arabia and Jordan in 2012, causes fever, coughing and shortness of breath and can often lead to pneumonia; the World Health Organization says over 2,600 laboratory-confirmed cases have been reported and roughly 37% of patients have died, though that figure is likely an overestimate. China's last confirmed case was imported from South Korea in 2015.",
+     "koTitle": "중국, 2015년 이후 첫 MERS 환자 확인…1명 사망",
+     "koBody": "중국이 북서부 신장 위구르자치구 우루무치에서 중동호흡기증후군(MERS) 환자 3명을 확인했으며, 2015년 이후 중국의 첫 사례이고 한 노인이 숨졌습니다. 우루무치 질병예방센터는 11월 30일 이후 발견된 폐렴 환자 3명이 목요일 감염으로 확진됐으며 “지금까지 추가 환자는 없고 밀접 접촉자 건강 모니터링에서도 이상이 발견되지 않았다”고 밝혔습니다. 숨진 여성은 79세로 심각한 기저질환이 있었고 여러 중증 합병증이 생겼습니다. 나머지 두 환자인 54세 남성과 83세 여성은 회복했거나 호전되고 있습니다. 2012년 사우디아라비아와 요르단에서 처음 확인된 MERS는 발열과 기침, 호흡 곤란을 일으키고 흔히 폐렴으로 이어지며, 세계보건기구는 실험실 확진 사례가 2,600건 넘게 보고되고 환자의 약 37%가 사망했다고 하지만 이 수치는 과대평가일 가능성이 큽니다. 중국의 마지막 확진 사례는 2015년 한국에서 유입된 것이었습니다.",
+     "words": [
+      {
+       "w": "to date",
+       "r": "phr.",
+       "m": "지금까지"
+      },
+      {
+       "w": "laboratory-confirmed",
+       "r": "adj.",
+       "m": "실험실 확진의"
+      },
+      {
+       "w": "overestimate",
+       "r": "n. /ˌoʊvərˈestɪmət/",
+       "m": "과대평가"
+      },
+      {
+       "w": "imported",
+       "r": "adj. /ɪmˈpɔːrtɪd/",
+       "m": "외부에서 유입된"
+      },
+      {
+       "w": "roughly",
+       "r": "adv. /ˈrʌfli/",
+       "m": "대략"
       }
      ]
     }
