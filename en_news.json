@@ -2027,6 +2027,45 @@
        "m": "활동 중인"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261224_starter_3",
+     "date": "2026-12-24",
+     "tag": "우주·과학",
+     "emoji": "🚀",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/24/science/spacewalk-iss-cooling-loop-repair",
+     "sourceTitle": "Astronauts grapple with stuck hose during spacewalk to fix station cooling system failure",
+     "sourceTime": "2026-12-24 18:00 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Astronauts Go Outside to Fix the Space Station's Air Conditioning",
+     "body": "Two astronauts went outside the International Space Station on Thursday. It was Christmas Eve. They worked to fix a broken cooling system that keeps the station cool. One hose was stuck, so they could not finish. NASA says the crew is safe and the station is stable, around 22 degrees Celsius inside. They will try again on Saturday.",
+     "koTitle": "우주비행사들, 우주정거장 냉방 고치러 밖으로 나가",
+     "koBody": "우주비행사 두 명이 목요일 국제우주정거장 밖으로 나갔습니다. 성탄 전날이었습니다. 두 사람은 정거장을 시원하게 유지하는 고장 난 냉각 장치를 고치려 했습니다. 호스 하나가 끼어 있어 일을 끝내지 못했습니다. NASA는 승무원이 안전하고 정거장은 안정적이며 내부는 약 섭씨 22도라고 밝혔습니다. 이들은 토요일에 다시 시도합니다.",
+     "words": [
+      {
+       "w": "astronaut",
+       "r": "n. /ˈæstrənɔːt/",
+       "m": "우주비행사"
+      },
+      {
+       "w": "station",
+       "r": "n. /ˈsteɪʃn/",
+       "m": "정거장"
+      },
+      {
+       "w": "fix",
+       "r": "v. /fɪks/",
+       "m": "고치다"
+      },
+      {
+       "w": "safe",
+       "r": "adj. /seɪf/",
+       "m": "안전한"
+      }
+     ]
     }
    ],
    "intro": [
@@ -2110,6 +2149,50 @@
        "w": "hide",
        "r": "v. /haɪd/",
        "m": "가리다, 숨기다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261224_intro_3",
+     "date": "2026-12-24",
+     "tag": "우주·과학",
+     "emoji": "🚀",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/24/science/spacewalk-iss-cooling-loop-repair",
+     "sourceTitle": "Astronauts grapple with stuck hose during spacewalk to fix station cooling system failure",
+     "sourceTime": "2026-12-24 18:00 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Spacewalk to Fix Space Station Cooling Hits a Snag",
+     "body": "NASA astronaut Anil Menon and Canadian astronaut Joshua Kutryk made an urgent spacewalk on Christmas Eve to help fix a cooling loop on the International Space Station. One of the station's two loops failed on Monday, leaving it with only one. The astronauts removed three of five electrical connectors and two of four hoses, but a third hose would not move because a clamp was stuck. NASA plans another spacewalk on Saturday and possibly a third next Tuesday.",
+     "koTitle": "우주정거장 냉각장치 수리 우주유영, 문제에 부딪혀",
+     "koBody": "NASA 우주비행사 아니르 메넌과 캐나다 우주비행사 조슈아 쿠트릭은 성탄 전날 국제우주정거장의 냉각 회로를 고치기 위해 긴급 우주유영에 나섰습니다. 정거장의 두 회로 중 하나가 월요일에 고장 나 하나만 남았습니다. 두 비행사는 전기 커넥터 5개 중 3개와 호스 4개 중 2개를 떼어냈지만, 클램프가 끼어 세 번째 호스는 움직이지 않았습니다. NASA는 토요일에 두 번째 우주유영을, 다음 주 화요일에 세 번째를 계획하고 있습니다.",
+     "words": [
+      {
+       "w": "urgent",
+       "r": "adj. /ˈɜːrdʒənt/",
+       "m": "긴급한"
+      },
+      {
+       "w": "loop",
+       "r": "n. /luːp/",
+       "m": "회로, 순환로"
+      },
+      {
+       "w": "connector",
+       "r": "n. /kəˈnektər/",
+       "m": "연결 장치"
+      },
+      {
+       "w": "clamp",
+       "r": "n. /klæmp/",
+       "m": "고정쇠, 클램프"
+      },
+      {
+       "w": "remove",
+       "r": "v. /rɪˈmuːv/",
+       "m": "떼어내다, 제거하다"
       }
      ]
     }
@@ -2202,6 +2285,50 @@
        "m": "추정하다"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261224_beginner_3",
+     "date": "2026-12-24",
+     "tag": "우주·과학",
+     "emoji": "🚀",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/24/science/spacewalk-iss-cooling-loop-repair",
+     "sourceTitle": "Astronauts grapple with stuck hose during spacewalk to fix station cooling system failure",
+     "sourceTime": "2026-12-24 18:00 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Astronauts Battle Stuck Hose During Christmas Eve Spacewalk",
+     "body": "Two astronauts spent Christmas Eve outside the International Space Station, working to replace a failed cooling loop. NASA's Anil Menon and the Canadian Space Agency's Joshua Kutryk disconnected three of five electrical connectors and two of four coolant hoses, but a third hose would not budge because of a stuck clamp. The station has been running on its only other cooling loop since Monday, when Loop B failed. NASA turned off nonessential equipment to save cooling power for life support and science freezers, and said indoor temperatures should stay around 22 degrees Celsius. Another spacewalk is set for Saturday, with a third possible on Tuesday.",
+     "koTitle": "우주비행사들, 성탄 전날 우주유영서 끼인 호스와 씨름",
+     "koBody": "우주비행사 두 명이 성탄 전날 국제우주정거장 밖에서 고장 난 냉각 회로를 교체하려 했습니다. NASA의 아니르 메넌과 캐나다우주국의 조슈아 쿠트릭은 전기 커넥터 5개 중 3개, 냉각 호스 4개 중 2개를 분리했지만 고정쇠가 끼어 세 번째 호스는 꼼짝하지 않았습니다. 정거장은 월요일 B 회로가 고장 난 뒤 남은 회로 하나로만 돌아가고 있습니다. NASA는 생명 유지 장치와 과학용 냉동고에 냉각 전력을 쓰기 위해 필수가 아닌 장비를 껐고, 실내 온도는 섭씨 22도 안팎을 유지할 것이라고 밝혔습니다. 다음 우주유영은 토요일 예정이며 화요일에 세 번째가 필요할 수 있습니다.",
+     "words": [
+      {
+       "w": "disconnect",
+       "r": "v. /ˌdɪskəˈnekt/",
+       "m": "분리하다"
+      },
+      {
+       "w": "budge",
+       "r": "v. /bʌdʒ/",
+       "m": "움직이다, 꼼짝하다"
+      },
+      {
+       "w": "nonessential",
+       "r": "adj. /ˌnɑːnɪˈsenʃl/",
+       "m": "필수가 아닌"
+      },
+      {
+       "w": "replace",
+       "r": "v. /rɪˈpleɪs/",
+       "m": "교체하다"
+      },
+      {
+       "w": "stay",
+       "r": "v. /steɪ/",
+       "m": "유지되다, 머물다"
+      }
+     ]
     }
    ],
    "intermediate": [
@@ -2292,6 +2419,50 @@
        "m": "워크숍, 회의"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261224_intermediate_3",
+     "date": "2026-12-24",
+     "tag": "우주·과학",
+     "emoji": "🚀",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/24/science/spacewalk-iss-cooling-loop-repair",
+     "sourceTitle": "Astronauts grapple with stuck hose during spacewalk to fix station cooling system failure",
+     "sourceTime": "2026-12-24 18:00 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Space Station Crew Races to Fix Cooling Failure Over Christmas",
+     "body": "It took an urgent spacewalk on Christmas Eve to begin fixing a failed cooling loop on the International Space Station. NASA's Anil Menon and Canada's Joshua Kutryk spent Thursday outside the orbiting outpost, which is now relying on a single cooling loop to keep its interior at a steady 72 degrees Fahrenheit. The pair managed to unhook three of five electrical connectors and two of four coolant hoses, but a third hose was jammed by a special clamp and would not move. NASA had powered down nonessential payloads and heaters to shift the cooling load onto Loop A, which now protects life support, critical electrical systems and freezers holding research samples. Former astronaut Leroy Chiao told CNN the station can run indefinitely on one loop, and that 'we have two loops because we anticipated failures like this.'",
+     "koTitle": "우주정거장 승무원들, 성탄 연휴에 냉각 고장 수리 총력",
+     "koBody": "국제우주정거장의 고장 난 냉각 회로를 고치기 위한 긴급 우주유영이 성탄 전날 벌어졌습니다. NASA의 아니르 메넌과 캐나다의 조슈아 쿠트릭은 목요일 궤도 기지 밖에서 일했는데, 정거장은 지금 내부를 화씨 72도로 유지하기 위해 단 하나의 냉각 회로에 의존하고 있습니다. 두 사람은 전기 커넥터 5개 중 3개와 냉각 호스 4개 중 2개를 떼어냈지만, 세 번째 호스는 특수 고정쇠에 끼어 움직이지 않았습니다. NASA는 필수가 아닌 탑재 장비와 히터의 전원을 꺼 냉각 부하를 A 회로로 옮겼고, A 회로는 이제 생명 유지와 핵심 전기 시스템, 연구 시료를 보관하는 냉동고를 지킵니다. 전 우주비행사 리로이 차오는 CNN에 정거장이 회로 하나로도 무기한 운용될 수 있다며 “우리가 회로를 두 개 둔 것은 이런 고장을 예상했기 때문”이라고 말했습니다.",
+     "words": [
+      {
+       "w": "outpost",
+       "r": "n. /ˈaʊtpoʊst/",
+       "m": "기지, 전초기지"
+      },
+      {
+       "w": "rely on",
+       "r": "phr.",
+       "m": "~에 의존하다"
+      },
+      {
+       "w": "steady",
+       "r": "adj. /ˈstedi/",
+       "m": "일정한, 꾸준한"
+      },
+      {
+       "w": "shift",
+       "r": "v. /ʃɪft/",
+       "m": "옮기다, 전환하다"
+      },
+      {
+       "w": "indefinitely",
+       "r": "adv. /ɪnˈdefɪnətli/",
+       "m": "무기한으로"
+      }
+     ]
     }
    ],
    "advanced": [
@@ -2380,6 +2551,50 @@
        "w": "comparable",
        "r": "adj. /ˈkɒmpərəbl/",
        "m": "맞먹는, 비슷한"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261224_advanced_3",
+     "date": "2026-12-24",
+     "tag": "우주·과학",
+     "emoji": "🚀",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/24/science/spacewalk-iss-cooling-loop-repair",
+     "sourceTitle": "Astronauts grapple with stuck hose during spacewalk to fix station cooling system failure",
+     "sourceTime": "2026-12-24 18:00 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Astronauts Grapple With Stuck Hose in Christmas Eve Spacewalk",
+     "body": "Two astronauts climbed outside the International Space Station on Christmas Eve for an urgent spacewalk to replace a cooling loop that failed days earlier, leaving the football-field-sized outpost dependent on a single system. NASA's Anil Menon and Canadian Space Agency astronaut Joshua Kutryk disconnected three of five electrical connectors and two of four coolant hoses, but a third hose refused to budge; NASA blamed a specialized clamp jammed in place. Loop B failed on Monday, and remote troubleshooting did not bring it back, forcing the crew to switch jumper cables to shift the cooling load onto Loop A and to power down nonessential payloads, heaters and other equipment. The working loop now prioritizes life support, critical electrical systems and freezers that preserve science samples, and NASA said cabin temperatures should hold near 72 degrees Fahrenheit (22 Celsius). Former astronaut Leroy Chiao told CNN the station can operate indefinitely on one loop as long as some equipment stays off. The next spacewalk is scheduled for Saturday, with a third possible on Tuesday.",
+     "koTitle": "우주비행사들, 성탄 전날 우주유영에서 끼인 호스와 씨름",
+     "koBody": "우주비행사 두 명이 성탄 전날 국제우주정거장 밖으로 나가, 며칠 전 고장 나 미식축구장만 한 기지를 단 하나의 시스템에 의존하게 만든 냉각 회로를 교체하려 했습니다. NASA의 아니르 메넌과 캐나다우주국 우주비행사 조슈아 쿠트릭은 전기 커넥터 5개 중 3개와 냉각 호스 4개 중 2개를 분리했지만 세 번째 호스는 꼼짝도 하지 않았고, NASA는 특수 고정쇠가 박혀 있다고 설명했습니다. B 회로는 월요일 고장 났고 원격 문제 해결로 되살리지 못해, 승무원은 점퍼 케이블을 바꿔 냉각 부하를 A 회로로 옮기고 필수가 아닌 탑재 장비와 히터 등의 전원을 껐습니다. 작동 중인 회로는 이제 생명 유지와 핵심 전기 시스템, 과학 시료를 보존하는 냉동고를 우선하며, NASA는 선실 온도가 화씨 72도(섭씨 22도) 부근을 유지할 것이라고 밝혔습니다. 전 우주비행사 리로이 차오는 CNN에 일부 장비만 꺼 두면 정거장이 회로 하나로도 무기한 운용될 수 있다고 말했습니다. 다음 우주유영은 토요일 예정이며 화요일에 세 번째가 필요할 수 있습니다.",
+     "words": [
+      {
+       "w": "grapple with",
+       "r": "phr.",
+       "m": "~와 씨름하다"
+      },
+      {
+       "w": "refuse",
+       "r": "v. /rɪˈfjuːz/",
+       "m": "거부하다, 말을 듣지 않다"
+      },
+      {
+       "w": "troubleshooting",
+       "r": "n. /ˈtrʌblʃuːtɪŋ/",
+       "m": "문제 해결"
+      },
+      {
+       "w": "prioritize",
+       "r": "v. /praɪˈɔːrətaɪz/",
+       "m": "우선하다"
+      },
+      {
+       "w": "cabin",
+       "r": "n. /ˈkæbɪn/",
+       "m": "선실, 객실"
       }
      ]
     }
