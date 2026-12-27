@@ -3359,7 +3359,7 @@ def inject_label_fix(s):
     old_label = "en: { A2: 'A2 · 기초', B1: 'B1 · 초중급', B2: 'B2 · 중상급', C1: 'C1 · 고급' }"
     if old_label in s:
         s = s.replace(old_label,
-                      "en: { A1: '왕초보', A2: '입문', B1: '초급', B2: '중급', C1: '고급', C2: '고급' } /* fluentia-label-fix-v7 */",
+                      "en: { A1: '왕초보', A2: '왕초보·입문', B1: '초급', B2: '중급', C1: '고급', C2: '고급' } /* fluentia-label-fix-v7 */",
                       1)
     # 2) 문법 사전 메타: 레벨 변환 + 토큰 중복 제거 (예: 입문 · 입문 문법 -> 입문, N5 · N5 문법 -> N5)
     old_meta = "var meta=[it.levels.join(' · '), it.srcs.slice(0,3).join(' · ')].filter(Boolean).join(' · ');"
