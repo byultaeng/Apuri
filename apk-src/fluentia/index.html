@@ -1491,7 +1491,7 @@ body.fx-course-on .wrap { padding-top: calc(58px + env(safe-area-inset-top)); }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v152-5d3ab63e3a87';
+const APP_VERSION = 'lang-study-v152-e6e12fde6991';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -25858,6 +25858,8 @@ if(!TH){
   var FX_COURSE_DONE_KEY = 'fluentia_course10_done';
   var FX_LOOP_KEY = 'fluentia_loop_mode';
   var FX_BACKUP_PREFIXES = ['fluentia_', 'lang_', 'quiz_'];
+  var FX_SCOPE = 'jp';
+  try { if (typeof FLUENTIA_POS_SCOPE !== 'undefined' && FLUENTIA_POS_SCOPE) FX_SCOPE = FLUENTIA_POS_SCOPE; } catch (e) {}
   var fxLoopOn = false;
   var fxCourseStep = 0;
 
@@ -25923,7 +25925,10 @@ if(!TH){
   function fxLoadPos() {
     try {
       var p = JSON.parse(fxGet(FX_POS_KEY) || 'null');
-      return (p && typeof p === 'object' && typeof p.tab === 'string' && p.tab) ? p : null;
+      if (!p || typeof p !== 'object' || typeof p.tab !== 'string' || !p.tab) return null;
+      /* 같은 origin 의 /jp/ · /en/ · /all/ 앱이 한 키를 공유하므로 앱 범위가 다르면 무시한다 */
+      if (p.scope !== FX_SCOPE) return null;
+      return p;
     } catch (e) { return null; }
   }
   function fxNewsBadgeDate() {
@@ -25938,6 +25943,7 @@ if(!TH){
     var nd = fxNewsBadgeDate() || prev.newsDate || '';
     var p = {
       tab: tab,
+      scope: FX_SCOPE,
       lang: (typeof curLang !== 'undefined' ? curLang : ''),
       day: (typeof curDay !== 'undefined' ? curDay : ''),
       newsDate: nd,
@@ -26268,7 +26274,7 @@ if(!TH){
         var p = raw ? JSON.parse(raw) : null;
         if (p && typeof p.tab === 'string' && p.tab) {
           fxSet(FX_POS_KEY, JSON.stringify({
-            tab: p.tab, lang: p.lang, day: p.day,
+            tab: p.tab, scope: FX_SCOPE, lang: p.lang, day: p.day,
             newsDate: p.tab === 'news' ? fxNewsBadgeDate() : '', ts: Date.now()
           }));
         }
