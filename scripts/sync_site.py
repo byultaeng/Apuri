@@ -5244,6 +5244,11 @@ REMINDER_CSS = """<style>
   .reminder-perm { margin: 0 0 8px; font-size: 12.5px; line-height: 1.5; color: #B45309; font-weight: 700; }
   .reminder-web-note { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-sub);
     font-size: 12.5px; line-height: 1.45; color: var(--ink-muted); word-break: keep-all; }
+  /* v58: 📌 상단바 고정 알림 — 켰을 때 상단 알림창에 보일 모습 미리보기 */
+  .reminder-sticky-preview { margin: 8px 0 0; padding: 9px 12px; border-radius: 12px; background: var(--surface-sub);
+    border-left: 3px solid #2563EB; }
+  .reminder-sticky-preview .rsp-title { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .reminder-sticky-preview .rsp-body { margin-top: 1px; font-size: 11.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.35; }
   .reminder-save-btn { width: 100%; min-height: 48px; margin-top: 14px; border: none; border-radius: 13px;
     background: #2563EB; color: #FFFFFF; font-family: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer; }
   .reminder-save-btn:active { filter: brightness(0.94); }
@@ -5269,6 +5274,17 @@ REMINDER_HTML = """  <div class="reminder-overlay hidden" id="reminderOverlay">
         <label class="reminder-label" for="reminderTime">알림 시간</label>
         <input type="time" class="reminder-time" id="reminderTime" value="20:00">
       </div>
+      <div class="reminder-sec">
+        <label class="reminder-toggle-row" for="stickyNotifEnabled">
+          <span>📌 상단바 고정 알림</span>
+          <input type="checkbox" class="reminder-switch" id="stickyNotifEnabled" aria-label="상단바 고정 알림 켜기">
+        </label>
+        <p class="reminder-desc">켜면 폰 상단 알림창에 지금 배우는 레벨과 Day를 계속 띄워 둬요. 알림의 끄기 버튼으로 바로 끌 수 있어요.</p>
+        <div class="reminder-sticky-preview" id="stickyNotifPreview" aria-hidden="true">
+          <div class="rsp-title" id="stickyPreviewTitle">Fluentia · Day 01</div>
+          <div class="rsp-body" id="stickyPreviewBody">탭해서 이어서 학습하기</div>
+        </div>
+      </div>
       <div class="reminder-sec" id="reminderNativeSec" hidden>
         <button type="button" class="reminder-test-btn" id="reminderTestBtn">테스트 알림 보내기</button>
         <div id="reminderPermBox" hidden style="margin-top:10px">
@@ -5276,7 +5292,7 @@ REMINDER_HTML = """  <div class="reminder-overlay hidden" id="reminderOverlay">
           <button type="button" class="reminder-perm-btn" id="reminderOpenSettingsBtn">앱 알림 설정 열기</button>
         </div>
       </div>
-      <p class="reminder-web-note" id="reminderWebNote">매일 푸시 알림은 안드로이드 앱(APK)에서 작동해요.</p>
+      <p class="reminder-web-note" id="reminderWebNote">매일 푸시 알림과 상단바 고정 알림은 안드로이드 앱(APK)에서 작동해요.</p>
       <button type="button" class="reminder-save-btn" id="reminderSaveBtn">저장</button>
       <p class="reminder-status" id="reminderStatus" role="status" aria-live="polite"></p>
     </div>
@@ -5291,6 +5307,7 @@ REMINDER_JS = r"""<script>
 (function () {
   var STORAGE_ENABLED = 'fluentia_reminder_enabled';
   var STORAGE_TIME = 'fluentia_reminder_time';
+  var STORAGE_STICKY = 'fluentia_sticky_notif_enabled';
   var DEFAULT_TIME = '20:00';
   var overlay = document.getElementById('reminderOverlay');
   var openBtn = document.getElementById('reminderBtn');
@@ -5305,11 +5322,23 @@ REMINDER_JS = r"""<script>
   var testBtn = document.getElementById('reminderTestBtn');
   var permBox = document.getElementById('reminderPermBox');
   var openSettingsBtn = document.getElementById('reminderOpenSettingsBtn');
+  var stickyToggle = document.getElementById('stickyNotifEnabled');
+  var stickyPreviewTitle = document.getElementById('stickyPreviewTitle');
+  var stickyPreviewBody = document.getElementById('stickyPreviewBody');
   var lastFocus = null;
 
   function nativeAvailable() {
     try {
       return !!(window.FluentiaNative && typeof window.FluentiaNative.isNativeApp === 'function' && window.FluentiaNative.isNativeApp());
+    } catch (e) { return false; }
+  }
+  /* 4.2+ APK 에만 있는 상단바 고정 알림 브리지 */
+  function stickyNativeAvailable() {
+    try {
+      return nativeAvailable()
+        && typeof window.FluentiaNative.enableStickyNotification === 'function'
+        && typeof window.FluentiaNative.disableStickyNotification === 'function'
+        && typeof window.FluentiaNative.updateStickyNotification === 'function';
     } catch (e) { return false; }
   }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -5324,7 +5353,7 @@ REMINDER_JS = r"""<script>
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function getLocalState() {
     var t = parseTime(lsGet(STORAGE_TIME)) || parseTime(DEFAULT_TIME);
-    return { enabled: lsGet(STORAGE_ENABLED) === '1', hour: t.hour, minute: t.minute };
+    return { enabled: lsGet(STORAGE_ENABLED) === '1', hour: t.hour, minute: t.minute, sticky: lsGet(STORAGE_STICKY) === '1' };
   }
   function setStatus(msg) { if (statusEl) statusEl.textContent = msg || ''; }
   function applyState(st) {
@@ -5333,13 +5362,55 @@ REMINDER_JS = r"""<script>
     var mi = (typeof st.minute === 'number') ? st.minute : 0;
     toggle.checked = !!st.enabled;
     timeInput.value = pad2(h) + ':' + pad2(mi);
+    if (stickyToggle) stickyToggle.checked = !!st.sticky;
   }
   function applyNativeUi(st) {
     var isNative = nativeAvailable();
     if (nativeSec) nativeSec.hidden = !isNative;
-    if (webNote) webNote.hidden = isNative;
+    if (webNote) webNote.hidden = isNative && stickyNativeAvailable();
     var denied = isNative && st && st.permission === false;
     if (permBox) permBox.hidden = !denied;
+  }
+  /* 현재 선택한 언어·레벨·Day 를 상단바 고정 알림 문구로 만든다. 예) Fluentia JP · Day 13 / N2 · 탭해서 이어서 학습하기 */
+  function levelLabelOf(lang) {
+    var jpMap = (typeof FLUENTIA_JP_LANG_TO_LEVEL !== 'undefined' && FLUENTIA_JP_LANG_TO_LEVEL) || { n5: 'N5', n4: 'N4', n3: 'N3', n2: 'N2', jp: 'N1' };
+    var enMap = (typeof FLUENTIA_EN_LANG_TO_LEVEL !== 'undefined' && FLUENTIA_EN_LANG_TO_LEVEL) || { enz: 'starter', eni: 'intro', en: 'beginner', enm: 'intermediate', ena: 'advanced' };
+    var enNames = { starter: '왕초보', intro: '입문', beginner: '초급', intermediate: '중급', advanced: '고급' };
+    if (jpMap[lang]) return jpMap[lang];
+    if (enMap[lang]) return enNames[enMap[lang]] || '';
+    return '';
+  }
+  function isMultiLangApp() {
+    var sw = document.querySelector('.lang-switch');
+    if (!sw) return true;
+    return !(sw.classList.contains('hidden') || sw.getAttribute('aria-hidden') === 'true');
+  }
+  function stickyInfo() {
+    var lang = 'en', day = 1;
+    try { if (typeof curLang !== 'undefined' && curLang) lang = curLang; } catch (e) {}
+    try { if (typeof curDay !== 'undefined' && curDay) day = Number(curDay) || 1; } catch (e) {}
+    var lv = levelLabelOf(lang);
+    var en = (typeof isEnLang === 'function') ? isEnLang(lang) : !(lang === 'jp' || /^n[1-5]$/.test(String(lang)));
+    if (isMultiLangApp() && lv) lv = (en ? '영어 ' : '일본어 ') + lv;
+    return { level: lv, day: day };
+  }
+  function appLabel() {
+    var t = String(document.title || '').replace(/\s+/g, ' ').trim();
+    return t || 'Fluentia';
+  }
+  function updateStickyPreview() {
+    var info = stickyInfo();
+    if (stickyPreviewTitle) stickyPreviewTitle.textContent = appLabel() + ' · Day ' + info.day;
+    if (stickyPreviewBody) stickyPreviewBody.textContent = (info.level ? info.level + ' · ' : '') + '탭해서 이어서 학습하기';
+  }
+  var lastStickySig = '';
+  function syncSticky(force) {
+    if (!stickyNativeAvailable()) return;
+    var info = stickyInfo();
+    var sig = info.level + '|' + info.day;
+    if (!force && sig === lastStickySig) return;
+    lastStickySig = sig;
+    try { window.FluentiaNative.updateStickyNotification(String(info.level || ''), Number(info.day) || 1); } catch (e) {}
   }
   function readNativeState() {
     try {
@@ -5362,6 +5433,8 @@ REMINDER_JS = r"""<script>
     lastFocus = document.activeElement;
     setStatus('');
     loadIntoForm();
+    updateStickyPreview();
+    syncSticky(true);
     overlay.classList.remove('hidden');
     if (closeBtn) closeBtn.focus();
   }
@@ -5384,15 +5457,44 @@ REMINDER_JS = r"""<script>
     applyState(st);
     if (st.hour != null) lsSet(STORAGE_TIME, pad2(st.hour) + ':' + pad2(st.minute || 0));
     lsSet(STORAGE_ENABLED, st.enabled ? '1' : '0');
+    if (typeof st.sticky === 'boolean') lsSet(STORAGE_STICKY, st.sticky ? '1' : '0');
     applyNativeUi(st);
+    updateStickyPreview();
     if (st.permission === false && st.enabled === false) {
       setStatus('알림 권한이 필요해요. 폰 설정에서 이 앱의 알림을 허용해 주세요.');
+    } else if (st.enabled && st.sticky) {
+      setStatus('매일 ' + pad2(st.hour) + ':' + pad2(st.minute || 0) + ' 알림과 상단바 고정 알림을 켜 두었어요.');
     } else if (st.enabled) {
       setStatus('매일 ' + pad2(st.hour) + ':' + pad2(st.minute || 0) + '에 알림을 보내도록 저장했어요.');
+    } else if (st.sticky) {
+      setStatus('상단바 고정 알림을 켜 두었어요.');
     } else {
       setStatus('알림을 꺼 두었어요.');
     }
   };
+
+  /* 📌 상단바 고정 알림 스위치 — 켜면 바로 고정 알림 표시(권한 없으면 요청), 끄면 즉시 취소 */
+  if (stickyToggle) stickyToggle.addEventListener('change', function () {
+    var on = !!stickyToggle.checked;
+    lsSet(STORAGE_STICKY, on ? '1' : '0');
+    updateStickyPreview();
+    if (!stickyNativeAvailable()) {
+      setStatus(on ? (nativeAvailable()
+        ? '상단바 고정 알림은 최신 앱(4.2 이상)에서 작동해요.'
+        : '상단바 고정 알림은 안드로이드 앱(APK)에서 작동해요.')
+        : '상단바 고정 알림을 꺼 두었어요.');
+      return;
+    }
+    var info = stickyInfo();
+    if (on) {
+      var ok = false;
+      try { ok = window.FluentiaNative.enableStickyNotification(String(info.level || ''), Number(info.day) || 1); } catch (e) {}
+      setStatus(ok ? '상단바 고정 알림을 켰어요.' : '알림 권한을 허용하면 상단바 고정 알림이 켜져요.');
+    } else {
+      try { window.FluentiaNative.disableStickyNotification(); } catch (e) {}
+      setStatus('상단바 고정 알림을 껐어요.');
+    }
+  });
 
   saveBtn.addEventListener('click', function () {
     var t = parseTime(timeInput.value) || parseTime(DEFAULT_TIME);
@@ -5419,6 +5521,12 @@ REMINDER_JS = r"""<script>
     if (!nativeAvailable()) return;
     try { window.FluentiaNative.openAppNotificationSettings(); } catch (e) {}
   });
+  /* 레벨·Day 가 바뀌면(1초마다 확인해 달라졌을 때만) 상단바 고정 알림 내용을 갱신한다. */
+  updateStickyPreview();
+  if (stickyNativeAvailable()) {
+    setTimeout(function () { syncSticky(true); }, 800);
+    setInterval(function () { syncSticky(false); }, 1000);
+  }
 })();
 </script>
 """
