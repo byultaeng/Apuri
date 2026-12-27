@@ -683,6 +683,81 @@
    "audio/en_news_20261216.mp3",
    573.178,
    645.817
+  ],
+  "enews_20261215_starter_1": [
+   "audio/en_news_20261215.mp3",
+   0.0,
+   21.435
+  ],
+  "enews_20261215_starter_2": [
+   "audio/en_news_20261215.mp3",
+   21.705,
+   51.053
+  ],
+  "enews_20261215_starter_3": [
+   "audio/en_news_20261215.mp3",
+   51.323,
+   73.007
+  ],
+  "enews_20261215_intro_1": [
+   "audio/en_news_20261215.mp3",
+   73.277,
+   114.613
+  ],
+  "enews_20261215_intro_2": [
+   "audio/en_news_20261215.mp3",
+   114.883,
+   158.727
+  ],
+  "enews_20261215_intro_3": [
+   "audio/en_news_20261215.mp3",
+   158.997,
+   189.466
+  ],
+  "enews_20261215_beginner_1": [
+   "audio/en_news_20261215.mp3",
+   189.736,
+   233.808
+  ],
+  "enews_20261215_beginner_2": [
+   "audio/en_news_20261215.mp3",
+   234.078,
+   284.8
+  ],
+  "enews_20261215_beginner_3": [
+   "audio/en_news_20261215.mp3",
+   285.07,
+   326.389
+  ],
+  "enews_20261215_intermediate_1": [
+   "audio/en_news_20261215.mp3",
+   326.659,
+   378.965
+  ],
+  "enews_20261215_intermediate_2": [
+   "audio/en_news_20261215.mp3",
+   379.235,
+   435.995
+  ],
+  "enews_20261215_intermediate_3": [
+   "audio/en_news_20261215.mp3",
+   436.265,
+   484.767
+  ],
+  "enews_20261215_advanced_1": [
+   "audio/en_news_20261215.mp3",
+   485.037,
+   562.988
+  ],
+  "enews_20261215_advanced_2": [
+   "audio/en_news_20261215.mp3",
+   563.258,
+   646.774
+  ],
+  "enews_20261215_advanced_3": [
+   "audio/en_news_20261215.mp3",
+   647.044,
+   726.224
   ]
  }
 }

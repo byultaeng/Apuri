@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "note": "Fluentia EN 📰 뉴스 탭 — 실제 CNN·CNN·CNN·BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-27 날짜별 에디션.",
+ "note": "Fluentia EN 📰 뉴스 탭 — 실제 CNN·CNN·CNN·CNN·BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-27 날짜별 에디션.",
  "dates": [
   "2026-12-27",
   "2026-12-26",
@@ -13,7 +13,8 @@
   "2026-12-19",
   "2026-12-18",
   "2026-12-17",
-  "2026-12-16"
+  "2026-12-16",
+  "2026-12-15"
  ],
  "byDate": {
   "2026-12-27": {
@@ -5850,6 +5851,663 @@
        "w": "dent",
        "r": "v. /dent/",
        "m": "타격을 주다"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-15": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261215_starter_1",
+     "date": "2026-12-15",
+     "tag": "세계·외교",
+     "emoji": "🕊️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/europe/russia-ukraine-prisoner-swap-intl",
+     "sourceTitle": "Witkoff and Kushner witness major prisoner swap between Russia and Ukraine",
+     "sourceTime": "2026-12-15 18:58 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Russia and Ukraine Swap Hundreds of Prisoners",
+     "body": "Russia and Ukraine gave back many prisoners this week. Ukraine said 500 Ukrainians came home on Tuesday and 502 more on Wednesday. Some were soldiers who had been held since 2022. Two US envoys, Steve Witkoff and Jared Kushner, went to Belarus to watch the second day of the exchange.",
+     "koTitle": "러시아와 우크라이나, 수백 명의 포로 교환",
+     "koBody": "러시아와 우크라이나가 이번 주 많은 포로를 돌려보냈습니다. 우크라이나는 화요일에 500명, 수요일에 502명이 귀환했다고 밝혔습니다. 2022년부터 붙잡혀 있던 군인들도 있었습니다. 미국 특사 스티브 위트코프와 재러드 쿠슈너는 교환 이틀째를 보려고 벨라루스로 갔습니다.",
+     "words": [
+      {
+       "w": "prisoner",
+       "r": "n. /ˈprɪzənər/",
+       "m": "포로, 죄수"
+      },
+      {
+       "w": "swap",
+       "r": "n. /swɑːp/",
+       "m": "교환"
+      },
+      {
+       "w": "soldier",
+       "r": "n. /ˈsoʊldʒər/",
+       "m": "군인"
+      },
+      {
+       "w": "envoy",
+       "r": "n. /ˈenvɔɪ/",
+       "m": "특사, 사절"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261215_starter_2",
+     "date": "2026-12-15",
+     "tag": "경제·증시",
+     "emoji": "📉",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/investing/us-stocks-dow",
+     "sourceTitle": "The Dow just wiped out its 2026 gains",
+     "sourceTime": "2026-12-16 06:19 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "The Dow Loses All Its Gains for 2026",
+     "body": "US stocks fell again on Tuesday. The Dow Jones index dropped 786 points, or 1.6%, and closed at 47,714. With that drop, the Dow lost all the gains it had made this year. The S&P 500 fell 1.3% and the Nasdaq fell 0.9%. Investors are worried about higher interest rates and the cost of AI data centers.",
+     "koTitle": "다우지수, 2026년 상승분 모두 반납",
+     "koBody": "미국 증시는 화요일 또 하락했습니다. 다우존스 지수는 786포인트(1.6%) 떨어져 47,714에 마감했습니다. 이 하락으로 다우는 올해 올린 이익을 모두 잃었습니다. S&P 500은 1.3%, 나스닥은 0.9% 내렸습니다. 투자자들은 금리 인상과 AI 데이터센터 비용을 걱정하고 있습니다.",
+     "words": [
+      {
+       "w": "stock",
+       "r": "n. /stɑːk/",
+       "m": "주식"
+      },
+      {
+       "w": "index",
+       "r": "n. /ˈɪndeks/",
+       "m": "지수"
+      },
+      {
+       "w": "drop",
+       "r": "v. /drɑːp/",
+       "m": "떨어지다"
+      },
+      {
+       "w": "interest rate",
+       "r": "n.",
+       "m": "금리"
+      },
+      {
+       "w": "investor",
+       "r": "n. /ɪnˈvestər/",
+       "m": "투자자"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261215_starter_3",
+     "date": "2026-12-15",
+     "tag": "사고·안전",
+     "emoji": "✈️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/us/jfk-airport-plane-collision-hnk",
+     "sourceTitle": "Two planes collide at JFK airport, leaving three people injured, officials say",
+     "sourceTime": "2026-12-15 16:04 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Two Planes Hit Each Other at a New York Airport",
+     "body": "Two airplanes hit each other at New York's JFK airport early Tuesday. One plane was going to Tel Aviv and the other was going to Buffalo. Their tails touched on the ground. Three people had small injuries. Both planes were on the ground with 310 passengers. The airport said no one was in danger.",
+     "koTitle": "뉴욕 공항에서 비행기 두 대 충돌",
+     "koBody": "화요일 이른 아침 뉴욕 JFK 공항에서 비행기 두 대가 서로 부딪혔습니다. 한 대는 텔아비브로, 다른 한 대는 버펄로로 가고 있었습니다. 두 비행기의 꼬리가 지상에서 닿았습니다. 3명이 가벼운 부상을 입었습니다. 두 비행기에는 승객 310명이 타고 있었습니다. 공항은 아무도 위험하지 않았다고 밝혔습니다.",
+     "words": [
+      {
+       "w": "collide",
+       "r": "v. /kəˈlaɪd/",
+       "m": "충돌하다"
+      },
+      {
+       "w": "tail",
+       "r": "n. /teɪl/",
+       "m": "꼬리"
+      },
+      {
+       "w": "injury",
+       "r": "n. /ˈɪndʒəri/",
+       "m": "부상"
+      },
+      {
+       "w": "passenger",
+       "r": "n. /ˈpæsɪndʒər/",
+       "m": "승객"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261215_intro_1",
+     "date": "2026-12-15",
+     "tag": "세계·외교",
+     "emoji": "🕊️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/europe/russia-ukraine-prisoner-swap-intl",
+     "sourceTitle": "Witkoff and Kushner witness major prisoner swap between Russia and Ukraine",
+     "sourceTime": "2026-12-15 18:58 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "US Envoys Watch a Huge Russia-Ukraine Prisoner Swap",
+     "body": "Russia and Ukraine are exchanging prisoners in the biggest swap of the war. Ukraine's President Volodymyr Zelensky said 500 Ukrainians were freed on Tuesday and 502 on Wednesday, some held since 2022. US envoys Steve Witkoff and Jared Kushner traveled to Belarus to watch the second day. Russia's ambassador to Belarus said 500 people from each side were swapped on Tuesday and 502 on Wednesday. He said another 700 from each side will be exchanged before the holidays. In total, Trump said 3,404 prisoners would be freed.",
+     "koTitle": "미국 특사들, 대규모 러시아·우크라이나 포로 교환 참관",
+     "koBody": "러시아와 우크라이나가 전쟁 최대 규모의 포로 교환을 하고 있습니다. 볼로디미르 젤렌스키 우크라이나 대통령은 화요일 500명, 수요일 502명이 석방됐으며 일부는 2022년부터 붙잡혀 있었다고 말했습니다. 미국 특사 스티브 위트코프와 재러드 쿠슈너는 이틀째를 보려고 벨라루스로 갔습니다. 러시아 대사는 화요일 양측 500명씩, 수요일 502명씩 교환됐다고 밝혔습니다. 그는 연휴 전에 양측 700명씩을 더 교환할 것이라고 덧붙였습니다. 트럼프는 모두 3,404명의 포로가 풀려날 것이라고 말했습니다.",
+     "words": [
+      {
+       "w": "exchange",
+       "r": "v. /ɪksˈtʃeɪndʒ/",
+       "m": "교환하다"
+      },
+      {
+       "w": "free",
+       "r": "v. /friː/",
+       "m": "석방하다"
+      },
+      {
+       "w": "ambassador",
+       "r": "n. /æmˈbæsədər/",
+       "m": "대사"
+      },
+      {
+       "w": "holiday",
+       "r": "n. /ˈhɑːlədeɪ/",
+       "m": "연휴, 명절"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261215_intro_2",
+     "date": "2026-12-15",
+     "tag": "경제·증시",
+     "emoji": "📉",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/investing/us-stocks-dow",
+     "sourceTitle": "The Dow just wiped out its 2026 gains",
+     "sourceTime": "2026-12-16 06:19 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Dow Falls 786 Points and Erases Its 2026 Gains",
+     "body": "The Dow Jones Industrial Average fell 786 points, or 1.6%, on Tuesday to close at 47,714, wiping out all of its gains for 2026. The S&P 500 fell 1.3% and the Nasdaq dropped 0.9%. It was the second day in a row that the major indexes opened higher and then closed lower. Investors are worried about higher interest rates after the Federal Reserve raised rates last week, and about whether the AI data center boom can last. Nvidia fell 3.56% and is now at its lowest level since May 2025.",
+     "koTitle": "다우, 786포인트 하락하며 2026년 상승분 소멸",
+     "koBody": "다우존스 산업평균지수는 화요일 786포인트(1.6%) 떨어져 47,714에 마감하며 2026년 상승분을 모두 잃었습니다. S&P 500은 1.3%, 나스닥은 0.9% 하락했습니다. 주요 지수가 이틀 연속으로 상승 출발 후 하락 마감했습니다. 연방준비제도가 지난주 금리를 올린 뒤 투자자들은 금리 인상과 AI 데이터센터 붐의 지속 가능성을 걱정하고 있습니다. 엔비디아는 3.56% 떨어져 2025년 5월 이후 최저 수준이 됐습니다.",
+     "words": [
+      {
+       "w": "wipe out",
+       "r": "phr.",
+       "m": "없애다, 소멸시키다"
+      },
+      {
+       "w": "close",
+       "r": "v. /kloʊz/",
+       "m": "마감하다"
+      },
+      {
+       "w": "Fed",
+       "r": "n. /fed/",
+       "m": "연방준비제도"
+      },
+      {
+       "w": "boom",
+       "r": "n. /buːm/",
+       "m": "호황, 붐"
+      },
+      {
+       "w": "level",
+       "r": "n. /ˈlevl/",
+       "m": "수준"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261215_intro_3",
+     "date": "2026-12-15",
+     "tag": "사고·안전",
+     "emoji": "✈️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/us/jfk-airport-plane-collision-hnk",
+     "sourceTitle": "Two planes collide at JFK airport, leaving three people injured, officials say",
+     "sourceTime": "2026-12-15 16:04 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Two Passenger Planes Collide on the Ground at JFK",
+     "body": "The tails of two passenger planes collided on the ground at New York's John F. Kennedy International Airport early Tuesday. An El Al flight to Tel Aviv was being pushed back from a gate when it hit a Delta flight going to Buffalo. Three people had minor injuries and refused medical help. There were 310 passengers on the two planes. El Al said its flight was canceled and that passengers' safety was never at risk. The FAA will investigate.",
+     "koTitle": "여객기 두 대, JFK 공항 지상에서 충돌",
+     "koBody": "화요일 이른 아침 뉴욕 존 F. 케네디 국제공항 지상에서 여객기 두 대의 꼬리가 부딪혔습니다. 텔아비브로 가던 엘알 항공기는 게이트에서 후진하던 중 버펄로로 가던 델타 항공기를 들이받았습니다. 3명이 가벼운 부상을 입고 진료를 거부했습니다. 두 비행기에는 승객 310명이 있었습니다. 엘알은 해당 항공편이 취소됐고 승객 안전은 위험하지 않았다고 밝혔습니다. FAA가 조사할 예정입니다.",
+     "words": [
+      {
+       "w": "tarmac",
+       "r": "n. /ˈtɑːrmæk/",
+       "m": "활주로, 지상"
+      },
+      {
+       "w": "gate",
+       "r": "n. /ɡeɪt/",
+       "m": "탑승구"
+      },
+      {
+       "w": "cancel",
+       "r": "v. /ˈkænsl/",
+       "m": "취소하다"
+      },
+      {
+       "w": "minor",
+       "r": "adj. /ˈmaɪnər/",
+       "m": "가벼운"
+      },
+      {
+       "w": "investigate",
+       "r": "v. /ɪnˈvestɪɡeɪt/",
+       "m": "조사하다"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261215_beginner_1",
+     "date": "2026-12-15",
+     "tag": "세계·외교",
+     "emoji": "🕊️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/europe/russia-ukraine-prisoner-swap-intl",
+     "sourceTitle": "Witkoff and Kushner witness major prisoner swap between Russia and Ukraine",
+     "sourceTime": "2026-12-15 18:58 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Russia and Ukraine Begin the Biggest Prisoner Swap of the War",
+     "body": "Russia and Ukraine exchanged hundreds of prisoners on Tuesday and Wednesday in the largest swap of the war. Ukraine's President Volodymyr Zelensky said 502 Ukrainians returned home on Wednesday after 500 on Tuesday. Russia's ambassador to Belarus, Boris Gryzlov, said 500 from each side were swapped on Tuesday and 502 on Wednesday, with another 700 from each side to be exchanged before the holidays. US envoys Steve Witkoff and Jared Kushner went to Belarus to watch, a rare visit because the US has no embassy there. President Trump said 3,404 prisoners would be freed in total and thanked both sides.",
+     "koTitle": "러시아·우크라이나, 전쟁 최대 포로 교환 시작",
+     "koBody": "러시아와 우크라이나는 화요일과 수요일 전쟁 최대 규모로 수백 명의 포로를 교환했습니다. 젤렌스키 우크라이나 대통령은 화요일 500명에 이어 수요일 502명이 귀환했다고 말했습니다. 러시아의 벨라루스 대사 보리스 그리즐로프는 화요일 양측 500명씩, 수요일 502명씩 교환됐고 연휴 전 양측 700명씩을 더 교환할 것이라고 밝혔습니다. 미국 특사 스티브 위트코프와 재러드 쿠슈너는 이를 지켜보러 벨라루스로 갔는데, 미국이 그곳에 대사관을 두지 않아 드문 방문입니다. 트럼프 대통령은 모두 3,404명이 풀려날 것이라며 양측에 감사를 표했습니다.",
+     "words": [
+      {
+       "w": "return home",
+       "r": "phr.",
+       "m": "귀환하다"
+      },
+      {
+       "w": "rare",
+       "r": "adj. /rer/",
+       "m": "드문"
+      },
+      {
+       "w": "embassy",
+       "r": "n. /ˈembəsi/",
+       "m": "대사관"
+      },
+      {
+       "w": "in total",
+       "r": "phr.",
+       "m": "모두 합쳐, 총계로"
+      },
+      {
+       "w": "witness",
+       "r": "v. /ˈwɪtnəs/",
+       "m": "목격하다, 참관하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261215_beginner_2",
+     "date": "2026-12-15",
+     "tag": "경제·증시",
+     "emoji": "📉",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/investing/us-stocks-dow",
+     "sourceTitle": "The Dow just wiped out its 2026 gains",
+     "sourceTime": "2026-12-16 06:19 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Wall Street Slumps as the Dow Loses All of 2026's Gains",
+     "body": "The Dow fell 786 points, or 1.6%, on Tuesday to 47,714, erasing all of its gains for the year. The S&P 500 fell 1.3% and the Nasdaq lost 0.9%, and every S&P 500 sector closed lower. Investors are worried about higher interest rates after the Federal Reserve raised rates last week, and New York Fed President John Williams said Tuesday that more hikes may be needed. Concerns about the AI data center buildout are also growing, and Nvidia fell 3.56% to its lowest close since May 2025. The Dow had hit a record high of about 54,350 in August.",
+     "koTitle": "다우 2026년 상승분 모두 잃으며 월가 하락",
+     "koBody": "다우지수는 화요일 786포인트(1.6%) 떨어져 47,714가 되며 올해 상승분을 모두 잃었습니다. S&P 500은 1.3%, 나스닥은 0.9% 하락했고 S&P 500의 모든 업종이 하락 마감했습니다. 연준이 지난주 금리를 올린 뒤 투자자들은 추가 금리 인상을 걱정하며, 존 윌리엄스 뉴욕 연은 총재도 화요일 금리를 더 올려야 할 수 있다고 말했습니다. AI 데이터센터 구축에 대한 우려도 커지며 엔비디아는 3.56% 하락해 2025년 5월 이후 최저 종가를 기록했습니다. 다우는 8월 약 54,350에서 사상 최고치를 찍었습니다.",
+     "words": [
+      {
+       "w": "slump",
+       "r": "v. /slʌmp/",
+       "m": "급락하다"
+      },
+      {
+       "w": "erase",
+       "r": "v. /ɪˈreɪs/",
+       "m": "지우다, 없애다"
+      },
+      {
+       "w": "sector",
+       "r": "n. /ˈsektər/",
+       "m": "업종, 부문"
+      },
+      {
+       "w": "hike",
+       "r": "n. /haɪk/",
+       "m": "인상"
+      },
+      {
+       "w": "record high",
+       "r": "n.",
+       "m": "사상 최고치"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261215_beginner_3",
+     "date": "2026-12-15",
+     "tag": "사고·안전",
+     "emoji": "✈️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/us/jfk-airport-plane-collision-hnk",
+     "sourceTitle": "Two planes collide at JFK airport, leaving three people injured, officials say",
+     "sourceTime": "2026-12-15 16:04 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Planes Clip Tails at JFK in Foggy Weather; Three Slightly Hurt",
+     "body": "An El Al Boeing 787 bound for Tel Aviv hit a Delta CRJ-900 going to Buffalo at New York's JFK airport around 12:11 a.m. Tuesday. The jet was being pushed back from a gate when its tail struck the other plane. Three people had minor injuries and refused treatment, and the 310 passengers were taken back to the terminal. El Al canceled its flight. A controller asked the Delta pilot if everything was okay; he replied that the planes had collided and he was shutting down the engines. It was foggy, with visibility around 4 miles. The FAA will investigate.",
+     "koTitle": "안개 낀 JFK에서 비행기 꼬리 충돌…3명 경상",
+     "koBody": "텔아비브로 가던 엘알 보잉 787이 화요일 0시 11분쯤 뉴욕 JFK 공항에서 버펄로로 가던 델타 CRJ-900과 부딪혔습니다. 제트기가 게이트에서 후진하다 꼬리로 다른 비행기를 친 것입니다. 3명이 가벼운 부상을 입고 치료를 거부했고 승객 310명은 터미널로 돌아갔습니다. 엘알은 항공편을 취소했습니다. 관제사가 델타 조종사에게 괜찮은지 묻자, 조종사는 충돌한 것 같다며 엔진을 끄고 있다고 답했습니다. 안개가 끼어 시정이 약 4마일이었습니다. FAA가 조사합니다.",
+     "words": [
+      {
+       "w": "bound for",
+       "r": "phr.",
+       "m": "~로 향하는"
+      },
+      {
+       "w": "terminal",
+       "r": "n. /ˈtɜːrmɪnl/",
+       "m": "터미널"
+      },
+      {
+       "w": "foggy",
+       "r": "adj. /ˈfɔːɡi/",
+       "m": "안개 낀"
+      },
+      {
+       "w": "visibility",
+       "r": "n. /ˌvɪzəˈbɪləti/",
+       "m": "시정, 가시거리"
+      },
+      {
+       "w": "controller",
+       "r": "n. /kənˈtroʊlər/",
+       "m": "관제사"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261215_intermediate_1",
+     "date": "2026-12-15",
+     "tag": "세계·외교",
+     "emoji": "🕊️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/europe/russia-ukraine-prisoner-swap-intl",
+     "sourceTitle": "Witkoff and Kushner witness major prisoner swap between Russia and Ukraine",
+     "sourceTime": "2026-12-15 18:58 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "A Deal From Abu Dhabi: Russia and Ukraine Swap Hundreds of Prisoners",
+     "body": "Russia and Ukraine exchanged hundreds of prisoners near their border on Tuesday and Wednesday in the largest swap of the war, a deal negotiated during US-mediated talks in Abu Dhabi last month. Zelensky said 502 Ukrainians returned Wednesday after 500 on Tuesday, including soldiers held since 2022 and defenders of Mariupol's Azovstal plant. US envoys Steve Witkoff and Jared Kushner traveled to Belarus to witness the exchange, then made a surprise visit to Ukraine. Trump said 3,404 prisoners will be freed in total, 1,702 from each country, and Russia's ambassador to Belarus said another 700 from each side would be exchanged before the holidays. The youngest freed Ukrainian soldier is 21 and the oldest is 63.",
+     "koTitle": "아부다비 합의…러시아·우크라이나 수백 명 포로 교환",
+     "koBody": "러시아와 우크라이나는 화요일과 수요일 국경 근처에서 지난달 미국 중재 아부다비 회담에서 합의한 전쟁 최대 규모의 포로 교환을 했습니다. 젤렌스키 대통령은 화요일 500명에 이어 수요일 502명이 귀환했다고 말했으며, 2022년부터 붙잡힌 군인과 마리우폴 아조우스탈 공장 수비대도 포함됐습니다. 미국 특사 스티브 위트코프와 재러드 쿠슈너는 교환을 보려고 벨라루스로 간 뒤 우크라이나를 깜짝 방문했습니다. 트럼프는 양국에서 각각 1,702명, 모두 3,404명이 풀려날 것이라고 말했고, 러시아의 벨라루스 대사는 연휴 전 양측 700명씩을 더 교환한다고 했습니다. 풀려난 우크라이나 군인 중 최연소는 21세, 최고령은 63세입니다.",
+     "words": [
+      {
+       "w": "negotiate",
+       "r": "v. /nɪˈɡoʊʃieɪt/",
+       "m": "협상하다"
+      },
+      {
+       "w": "defender",
+       "r": "n. /dɪˈfendər/",
+       "m": "수비대, 수호자"
+      },
+      {
+       "w": "witness",
+       "r": "v. /ˈwɪtnəs/",
+       "m": "목격하다, 참관하다"
+      },
+      {
+       "w": "surprise visit",
+       "r": "n.",
+       "m": "깜짝 방문"
+      },
+      {
+       "w": "border",
+       "r": "n. /ˈbɔːrdər/",
+       "m": "국경"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261215_intermediate_2",
+     "date": "2026-12-15",
+     "tag": "경제·증시",
+     "emoji": "📉",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/investing/us-stocks-dow",
+     "sourceTitle": "The Dow just wiped out its 2026 gains",
+     "sourceTime": "2026-12-16 06:19 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Dow Erases Its 2026 Gains as Rate and AI Worries Pile Up",
+     "body": "The Dow Jones Industrial Average tumbled 786 points, or 1.6%, on Tuesday to close at 47,714, wiping out all of its gains for 2026. The S&P 500 fell 1.3% and the Nasdaq dropped 0.9%, with every S&P 500 sector closing in the red. Investors are weighing two worries: the Federal Reserve raised rates last week and New York Fed President John Williams said Tuesday that more hikes are needed, calling the AI boom a \"persistent driver of inflation.\" Shares of Nvidia fell 3.56% to $119.22, their lowest since May 2025, after a Financial Times report that the chipmaker extended payment timelines for Amazon and Meta. Goldman Sachs, the Dow's heaviest-weighted stock, is down more than 15% in a month.",
+     "koTitle": "다우 2026년 상승분 소멸…금리·AI 우려 누적",
+     "koBody": "다우존스 산업평균지수는 화요일 786포인트(1.6%) 급락해 47,714에 마감하며 2026년 상승분을 모두 잃었습니다. S&P 500은 1.3%, 나스닥은 0.9% 하락했고 S&P 500의 모든 업종이 하락 마감했습니다. 투자자들은 두 가지 우려를 저울질합니다. 연준이 지난주 금리를 올렸고 존 윌리엄스 뉴욕 연은 총재는 화요일 AI 붐이 “고질적인 인플레이션 동인”이 됐다며 추가 인상이 필요하다고 말했습니다. 엔비디아는 파이낸셜타임스가 아마존과 메타의 칩 대금 지급 기한을 연장했다고 보도한 뒤 3.56% 떨어져 119.22달러로 2025년 5월 이후 최저를 기록했습니다. 다우에서 비중이 가장 큰 골드만삭스는 한 달 만에 15% 넘게 빠졌습니다.",
+     "words": [
+      {
+       "w": "tumble",
+       "r": "v. /ˈtʌmbl/",
+       "m": "급락하다"
+      },
+      {
+       "w": "weigh",
+       "r": "v. /weɪ/",
+       "m": "저울질하다, 따져 보다"
+      },
+      {
+       "w": "persistent",
+       "r": "adj. /pərˈsɪstənt/",
+       "m": "지속적인"
+      },
+      {
+       "w": "driver",
+       "r": "n. /ˈdraɪvər/",
+       "m": "동인, 원동력"
+      },
+      {
+       "w": "timeline",
+       "r": "n. /ˈtaɪmlaɪn/",
+       "m": "기한, 일정"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261215_intermediate_3",
+     "date": "2026-12-15",
+     "tag": "사고·안전",
+     "emoji": "✈️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/us/jfk-airport-plane-collision-hnk",
+     "sourceTitle": "Two planes collide at JFK airport, leaving three people injured, officials say",
+     "sourceTime": "2026-12-15 16:04 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Two Jets Collide on the Tarmac at JFK; Three Hurt, 310 Passengers Safe",
+     "body": "The tails of an El Al Boeing 787 headed to Tel Aviv and a Delta Connection CRJ-900 bound for Buffalo collided on the tarmac at JFK airport around 12:11 a.m. Tuesday. The El Al jet was being pushed back from a gate when it struck the smaller Delta plane. Three people suffered minor injuries and refused treatment, and all 310 passengers were bused back to the terminal. El Al canceled its flight. The FAA said the collision happened on a part of the tarmac not managed by air traffic controllers and that it will investigate. Audio from the control tower shows the Delta pilot saying the aircraft behind them had collided with them and that engines were being shut down. Conditions were foggy with light drizzle.",
+     "koTitle": "JFK 활주로에서 여객기 두 대 충돌…3명 부상, 승객 310명 무사",
+     "koBody": "텔아비브로 향하던 엘알 보잉 787과 버펄로로 가던 델타 커넥션 CRJ-900의 꼬리가 화요일 0시 11분쯤 JFK 공항 활주로에서 부딪혔습니다. 엘알 제트기가 게이트에서 후진하다 작은 델타 기체를 들이받았습니다. 3명이 가벼운 부상을 입고 치료를 거부했고 승객 310명은 모두 버스로 터미널에 돌아갔습니다. 엘알은 항공편을 취소했습니다. FAA는 충돌이 관제사가 관리하지 않는 활주로 구역에서 일어났다며 조사하겠다고 밝혔습니다. 관제탑 음성에는 델타 조종사가 뒤에 있던 항공기가 부딪힌 것 같다며 엔진을 끄고 있다고 말하는 대목이 있습니다. 당시 안개와 약한 이슬비가 있었습니다.",
+     "words": [
+      {
+       "w": "tarmac",
+       "r": "n. /ˈtɑːrmæk/",
+       "m": "활주로, 지상"
+      },
+      {
+       "w": "push back",
+       "r": "phr.",
+       "m": "후진시키다"
+      },
+      {
+       "w": "suffer",
+       "r": "v. /ˈsʌfər/",
+       "m": "입다, 겪다"
+      },
+      {
+       "w": "drizzle",
+       "r": "n. /ˈdrɪzl/",
+       "m": "이슬비"
+      },
+      {
+       "w": "collision",
+       "r": "n. /kəˈlɪʒn/",
+       "m": "충돌"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261215_advanced_1",
+     "date": "2026-12-15",
+     "tag": "세계·외교",
+     "emoji": "🕊️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/europe/russia-ukraine-prisoner-swap-intl",
+     "sourceTitle": "Witkoff and Kushner witness major prisoner swap between Russia and Ukraine",
+     "sourceTime": "2026-12-15 18:58 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Inside the Biggest Prisoner Swap of the Russia-Ukraine War",
+     "body": "Russia and Ukraine exchanged hundreds of prisoners on Tuesday and Wednesday near the Belarus border in the largest swap of the war, a deal negotiated during US-mediated talks in Abu Dhabi last month — the only tangible outcome of the summit so far. Zelensky said 502 Ukrainians returned Wednesday after 500 on Tuesday, including soldiers held since 2022 and defenders of Mariupol's Azovstal steel plant. Russia's ambassador to Belarus, Boris Gryzlov, said 500 from each side were swapped Tuesday and 502 Wednesday, with another 700 from each side to come before the holidays; Trump said 3,404 prisoners would be freed in total, 1,702 from each country. US envoys Steve Witkoff and Jared Kushner traveled to Belarus to witness the exchange, a rare visit, and then made a surprise trip into Ukraine. \"It's very important for everyone to witness first-hand the true cost of this war on human beings,\" Kushner said. One freed Ukrainian, Roman Neyazov, 47, wept as he called his daughter after two years in captivity. The youngest freed soldier is 21 and the oldest 63.",
+     "koTitle": "러시아·우크라이나 전쟁 최대 포로 교환 현장",
+     "koBody": "러시아와 우크라이나는 화요일과 수요일 벨라루스 국경 근처에서 전쟁 최대 규모의 포로 교환을 했습니다. 지난달 미국 중재 아부다비 회담에서 합의된 것으로, 지금까지 정상회담의 유일한 가시적 성과입니다. 젤렌스키 대통령은 화요일 500명에 이어 수요일 502명이 귀환했다고 말했으며, 2022년부터 붙잡힌 군인과 마리우폴 아조우스탈 제철소 수비대가 포함됐습니다. 러시아의 벨라루스 대사 보리스 그리즐로프는 화요일 양측 500명씩, 수요일 502명씩 교환됐고 연휴 전 양측 700명씩이 더 교환될 것이라고 말했으며, 트럼프는 양국 각각 1,702명, 모두 3,404명이 풀려난다고 밝혔습니다. 미국 특사 스티브 위트코프와 재러드 쿠슈너는 드문 벨라루스 방문으로 교환을 참관한 뒤 우크라이나를 깜짝 방문했습니다. 쿠슈너는 “이 전쟁이 인간에게 남기는 진정한 대가를 직접 목격하는 것이 모두에게 매우 중요하다”고 말했습니다. 풀려난 우크라이나인 로만 네야조프(47)는 2년 만에 딸에게 전화하며 울었습니다. 최연소 석방 군인은 21세, 최고령은 63세입니다.",
+     "words": [
+      {
+       "w": "tangible",
+       "r": "adj. /ˈtændʒəbl/",
+       "m": "가시적인, 실질적인"
+      },
+      {
+       "w": "first-hand",
+       "r": "adv.",
+       "m": "직접"
+      },
+      {
+       "w": "captivity",
+       "r": "n. /kæpˈtɪvəti/",
+       "m": "포로 생활, 억류"
+      },
+      {
+       "w": "defender",
+       "r": "n. /dɪˈfendər/",
+       "m": "수비대"
+      },
+      {
+       "w": "witness",
+       "r": "v. /ˈwɪtnəs/",
+       "m": "목격하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261215_advanced_2",
+     "date": "2026-12-15",
+     "tag": "경제·증시",
+     "emoji": "📉",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/investing/us-stocks-dow",
+     "sourceTitle": "The Dow just wiped out its 2026 gains",
+     "sourceTime": "2026-12-16 06:19 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "The Dow Wipes Out Its 2026 Gains as Rate Fears and AI Doubts Collide",
+     "body": "The Dow Jones Industrial Average slumped 786 points, or 1.6%, on Tuesday to close at 47,714, erasing all of its gains for 2026. The S&P 500 fell 1.3% and the Nasdaq dropped 0.9%; it was the second straight day the major indexes opened higher and closed lower, and every S&P 500 sector ended in the red. Long-festering worries about whether the AI data center boom is sustainable have collided with fresh fears about higher interest rates after the Federal Reserve raised rates last week and signaled more could come. New York Fed President John Williams said Tuesday that the AI boom has \"now clearly become a persistent driver of inflation\" and that balancing supply and demand in AI will \"likely take quite some time.\" A Financial Times report that Nvidia extended payment timelines for Amazon and Meta added to the uncertainty; Nvidia fell 3.56% to $119.22, down 50% from its early-October peak and wiping out $2.9 trillion in market value. The Dow peaked near 54,350 on August 5 and has struggled since; Goldman Sachs, its largest weight, is down more than 15% in a month.",
+     "koTitle": "다우, 2026년 상승분 모두 소멸…금리 우려와 AI 회의론이 충돌",
+     "koBody": "다우존스 산업평균지수는 화요일 786포인트(1.6%) 급락해 47,714에 마감하며 2026년 상승분을 모두 지웠습니다. S&P 500은 1.3%, 나스닥은 0.9% 하락했고, 주요 지수가 이틀 연속 상승 출발 후 하락 마감했으며 S&P 500의 모든 업종이 하락 마감했습니다. AI 데이터센터 붐의 지속 가능성에 대한 오랜 우려가, 연준이 지난주 금리를 올리고 추가 인상을 시사한 뒤 커진 금리 인상 우려와 충돌했습니다. 존 윌리엄스 뉴욕 연은 총재는 화요일 AI 붐이 “이제 명백히 고질적인 인플레이션 동인이 됐다”며 AI의 수요와 공급 균형에는 “상당한 시간이 걸릴 것”이라고 말했습니다. 엔비디아가 아마존과 메타의 대금 지급 기한을 연장했다는 파이낸셜타임스 보도도 불확실성을 키웠습니다. 엔비디아는 3.56% 떨어져 119.22달러로, 10월 초 고점 대비 50% 하락하며 시가총액 2조 9,000억 달러를 잃었습니다. 다우는 8월 5일 약 54,350에서 정점을 찍은 뒤 부진했고, 최대 비중 종목인 골드만삭스는 한 달 만에 15% 넘게 떨어졌습니다.",
+     "words": [
+      {
+       "w": "erase",
+       "r": "v. /ɪˈreɪs/",
+       "m": "지우다, 소멸시키다"
+      },
+      {
+       "w": "sustainable",
+       "r": "adj. /səˈsteɪnəbl/",
+       "m": "지속 가능한"
+      },
+      {
+       "w": "signal",
+       "r": "v. /ˈsɪɡnəl/",
+       "m": "시사하다, 알리다"
+      },
+      {
+       "w": "market value",
+       "r": "n.",
+       "m": "시가총액"
+      },
+      {
+       "w": "uncertainty",
+       "r": "n. /ʌnˈsɜːrtnti/",
+       "m": "불확실성"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261215_advanced_3",
+     "date": "2026-12-15",
+     "tag": "사고·안전",
+     "emoji": "✈️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/15/us/jfk-airport-plane-collision-hnk",
+     "sourceTitle": "Two planes collide at JFK airport, leaving three people injured, officials say",
+     "sourceTime": "2026-12-15 16:04 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "El Al and Delta Jets Collide at JFK as Holiday Travel Heats Up",
+     "body": "The tails of an El Al Boeing 787 Dreamliner bound for Tel Aviv and a Delta Connection CRJ-900 regional jet headed to Buffalo collided on the tarmac at John F. Kennedy International Airport around 12:11 a.m. Tuesday, as the El Al jet was being pushed back from a gate. Three people suffered what the Port Authority called \"non-life-threatening injuries\" and all refused medical attention; the 310 passengers on the two planes were bused back to the terminal and El Al canceled its flight. The FAA said the collision happened on a part of the tarmac not managed by air traffic controllers and that it will investigate. In air traffic control audio, a controller asks the Delta pilot, \"Is everything OK down there?\" and the pilot replies that the aircraft behind them had collided with them and that they were shutting down engines. Ground collisions were the third most common commercial aviation accident in the US between 2008 and 2024, according to an NTSB analysis. The crash came late last month after two American Airlines 737s clipped wings at Reagan National and, two weeks earlier, a Copa Airlines jet struck a UPS 767 in Miami — all just before a holiday period in which nearly 8 million Americans are expected to fly domestically.",
+     "koTitle": "연휴 여행 성수기 앞두고 JFK에서 엘알·델타 여객기 충돌",
+     "koBody": "텔아비브로 향하던 엘알 보잉 787 드림라이너와 버펄로로 가던 델타 커넥션 CRJ-900이 화요일 0시 11분쯤 존 F. 케네디 국제공항 활주로에서 꼬리가 충돌했습니다. 엘알 제트기가 게이트에서 후진하던 중이었습니다. 3명이 포트오소리티가 말한 ‘생명에 지장 없는 부상’을 입었고 모두 진료를 거부했습니다. 두 비행기의 승객 310명은 버스로 터미널에 돌아갔고 엘알은 항공편을 취소했습니다. FAA는 관제사가 관리하지 않는 활주로 구역에서 충돌이 일어났다며 조사하겠다고 밝혔습니다. 관제 음성에서 관제사가 델타 조종사에게 “아래쪽은 괜찮은가요?”라고 묻자 조종사는 뒤에 있던 항공기가 부딪힌 것 같다며 엔진을 끄고 있다고 답했습니다. NTSB 분석에 따르면 지상 충돌은 2008~2024년 미국 민간 항공 사고 중 세 번째로 흔한 유형이었습니다. 지난달 말 레이건 국립공항에서 아메리칸항공 737 두 대의 날개가 부딪혔고 그 2주 전에는 마이애미에서 코파항공기가 UPS 767의 기수를 때렸으며, 곧 800만 명 가까운 미국인이 국내선을 이용할 연말 연휴가 시작됩니다.",
+     "words": [
+      {
+       "w": "non-life-threatening",
+       "r": "adj.",
+       "m": "생명에 지장 없는"
+      },
+      {
+       "w": "clip wings",
+       "r": "phr.",
+       "m": "날개가 부딪치다"
+      },
+      {
+       "w": "regional jet",
+       "r": "n.",
+       "m": "지역 제트기"
+      },
+      {
+       "w": "tarmac",
+       "r": "n. /ˈtɑːrmæk/",
+       "m": "활주로, 지상"
+      },
+      {
+       "w": "holiday period",
+       "r": "n.",
+       "m": "연휴 기간"
       }
      ]
     }
