@@ -2,9 +2,11 @@
 
 매일 오전 6시에 새 Day가 추가되는 언어 학습 앱 **Fluentia**의 공개 웹앱과 안드로이드 APK 4종입니다.
 
-- **웹앱 허브(GitHub Pages)**: https://byultaeng.github.io/Apuri/
+- **웹앱(GitHub Pages)**: https://byultaeng.github.io/Apuri/
+  - 루트(`docs/index.html`)는 별도 허브 페이지 없이 **Fluentia JP**(`./jp/`)로 바로 이동하는 리다이렉트다
   - 영어 전용 **Fluentia EN**: https://byultaeng.github.io/Apuri/en/
   - 일본어 전용 **Fluentia JP** (N5~N1): https://byultaeng.github.io/Apuri/jp/
+  - 공개 되고 있는 독립 실행형 웹앱은 `/en/`과 `/jp/` 두 개다
 - **안드로이드 APK 4종** (앱을 열면 GitHub Pages 웹앱을 실시간으로 불러옴, 인터넷 필요)
   - 통합 `Fluentia.apk`: https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia.apk
   - 영어 `Fluentia-EN.apk`: https://github.com/byultaeng/Apuri/releases/latest/download/Fluentia-EN.apk
@@ -20,30 +22,30 @@
 | `docs/audio/` | EN·JP 웹앱이 쓰는 mp3 (메인 오디오 36개 + Fluentia JP 급수별 48개) |
 | `docs/fluentia_en_banks.json`, `docs/fluentia_jp_banks.json` | 검수 완료 문법·단어 뱅크 JSON (EN·JP 앱이 fetch) |
 | `fluentia_jp_levels.json`, `fluentia_jp_audio/` | Fluentia JP N5~N2 급수별 학습 데이터와 스프라이트 mp3. N1은 미니앱 `DATA.jp` 연동 |
-| `hanmal_template.html`, `hanmal_levels.json`, `hanmal_audio/` | 태국인용 한국어 학습 Fluentia TH 데이터. 허브에는 노출하지 않고 `docs/th/`(APK 실시간 로딩)와 `apk-src/th/index.html` 원본으로 쓴다 |
-| `docs/th-ios/` | **Fluentia TH 아이폰 전용 PWA** (`https://byultaeng.github.io/Apuri/th-ios/`). `sync_site.py`가 같은 hanmal 템플릿에 iOS 메타·Safe Area·태국어 '홈 화면에 추가' 배너를 입혀 만든다. 허브에는 노출하지 않는다 |
-| `apk-src/fluentia/index.html`, `apk-src/th/index.html` | 통합·태국어 원본 HTML (`sync_site.py`가 생성). 실제 배포본은 `docs/all/`·`docs/th/`이며 허브에는 노출하지 않는다 |
+| `hanmal_template.html`, `hanmal_levels.json`, `hanmal_audio/` | 태국인용 한국어 학습 Fluentia TH 데이터. 루트 페이지에는 노출하지 않고 `docs/th/`(APK 실시간 로딩)와 `apk-src/th/index.html` 원본으로 쓴다 |
+| `docs/th-ios/` | **Fluentia TH 아이폰 전용 PWA** (`https://byultaeng.github.io/Apuri/th-ios/`). `sync_site.py`가 같은 hanmal 템플릿에 iOS 메타·Safe Area·태국어 '홈 화면에 추가' 배너를 입혀 만든다. 루트 페이지에는 노출하지 않는다 |
+| `apk-src/fluentia/index.html`, `apk-src/th/index.html` | 통합·태국어 원본 HTML (`sync_site.py`가 생성). 실제 배포본은 `docs/all/`·`docs/th/`이며 루트 페이지에는 노출하지 않는다 |
 | `android-4apps/` | 4종 APK 빌드용 Gradle 프로젝트 (product flavor: `fluentia` · `english` · `japanese` · `thai`). WebView 가 flavor별 GitHub Pages 주소(`/all/`·`/en/`·`/jp/`·`/th/`)를 실시간으로 불러온다 |
 | `android-app/` | 예전 단일 APK(`lang-study.apk`, GitHub Pages 주소를 여는 껍데기) 소스 — 더 이상 사용하지 않음 |
-| `scripts/sync_site.py` | 피클 미니앱(`mini-apps/lang-study`) → `docs/`(허브·EN·JP·all·th) + `apk-src/` 생성 스크립트 |
+| `scripts/sync_site.py` | 피클 미니앱(`mini-apps/lang-study`) → `docs/`(루트 리다이렉트·EN·JP·all·th) + `apk-src/` 생성 스크립트 |
 
 ## 웹앱 업데이트
 
-- `docs/index.html` 은 통합앱이 아니라 **허브**다. 허브에는 EN·JP만 노출하고, 통합 Fluentia는 `docs/all/`을 APK가 실시간으로 불러온다.
+- `docs/index.html` 은 통합앱도 허브도 아니고 **Fluentia JP**(`./jp/`)로 바로 이동하는 리다이렉트 페이지다. 공개 웹앱은 독립 실행형 `docs/en/`(Fluentia EN)과 `docs/jp/`(Fluentia JP) 두 개이며, 통합 Fluentia는 `docs/all/`을 APK가 실시간으로 불러온다.
 - `Fluentia EN`(`/Apuri/en/`)·`Fluentia JP`(`/Apuri/jp/`)·통합(`/Apuri/all/`)·`Fluentia TH`(`/Apuri/th/`)는 `sync_site.py`가 동기화한다. `docs/kr/` 은 더 이상 만들지 않는다.
 - 아이폰 전용 `Fluentia TH`(`/Apuri/th-ios/`)는 `docs/th/`와 같은 소스에서 iOS Safari 홈 화면 PWA 전용 설정만 추가해 `sync_site.py`가 함께 만든다.
 - `Fluentia JP`(`/Apuri/jp/`)는 상단 `N5 | N4 | N3 | N2 | N1` 급수 탭으로 나뉜다. `N1`은 `DATA.jp`, `N5~N2`는 `fluentia_jp_levels.json` + `fluentia_jp_audio/`.
 - 영어 도감의 급수는 `A2 · 기초`, `B1 · 초중급`, `B2 · 중상급`, `C1 · 고급` 처럼 한국어 난이도 설명을 함께 표시한다(`BANK_LEVEL_LABEL`).
 
 ```bash
-# 미니앱 원본을 docs/(허브·EN·JP)와 apk-src/ 로 반영하고 커밋·푸시
+# 미니앱 원본을 docs/(루트 리다이렉트·EN·JP)와 apk-src/ 로 반영하고 커밋·푸시
 python3 scripts/sync_site.py --push
 ```
 
 ### 새 버전 감지·업데이트 배너
 
 - `sync_site.py` 가 빌드할 때마다 `docs/version.json` 에 `{"version": "<sw.js 캐시 이름>-<원본 지문>"}` 을 쓰고, 각 HTML의 `const APP_VERSION` 에 같은 값을 심습니다.
-- `sw.js` 는 `lang-study-v112` 캐시를 쓰며, `version.json` 요청은 캐시하지 않습니다.
+- `sw.js` 는 `lang-study-v130` 캐시를 쓰며, `version.json` 요청은 캐시하지 않습니다.
 
 ## 안드로이드 APK 4종 빌드
 
