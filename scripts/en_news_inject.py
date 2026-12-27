@@ -45,6 +45,7 @@ NEWS_CSS = """  /* 📰 뉴스 탭 (Fluentia EN·ALL v37) — 6탭 한 줄 + 영
   .news-date-btn { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 10px; }
   .news-date-btn-icon { flex: 0 0 auto; font-size: 15px; line-height: 1; }
   .news-date-btn .day-select-text { font-weight: 800; }
+  #newsDateSheet .day-sheet { max-height: 80vh; }
   .news-date-opt { gap: 6px; }
   .news-opt-chips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
   .news-opt-chip { display: inline-flex; align-items: center; max-width: 100%; padding: 1px 8px; border-radius: 999px; background: #F1F5F9; color: #475569; font-size: 11.5px; font-weight: 700; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
