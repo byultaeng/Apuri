@@ -1583,7 +1583,7 @@ body.fx-course-on .wrap { padding-top: calc(58px + env(safe-area-inset-top)); }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v152-66c97efcc98e';
+const APP_VERSION = 'lang-study-v152-5d3ab63e3a87';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -25837,6 +25837,17 @@ if(!TH){
     if (p.day) return '이어서 · Day ' + p.day;
     return '이어서 보기';
   }
+  function fxSavePosSmart(before) {
+    var nowTab = 'study';
+    try { if (typeof activeTabName === 'function') nowTab = activeTabName(); } catch (e) {}
+    if (nowTab === 'study' && before && before.tab && before.tab !== 'study') {
+      /* 홈(문법)으로 돌아왔을 때는 '이어서 보기'가 직전 학습 화면을 가리키도록 저장 위치 유지 */
+      before.ts = Date.now();
+      fxSet(FX_POS_KEY, JSON.stringify(before));
+      return before;
+    }
+    return fxSavePos();
+  }
   function fxSyncCard() {
     var badge = document.getElementById('fxStudyDaysBadge');
     if (badge) badge.textContent = '이번 달 ' + fxMonthStudyCount() + '일 공부함';
@@ -26122,8 +26133,9 @@ if(!TH){
     try {
       var _sw = switchTab;
       switchTab = function (t) {
+        var before = fxLoadPos();
         var r = _sw.apply(this, arguments);
-        try { fxSavePos(); fxSyncCard(); fxSyncLoopUI(); } catch (e) {}
+        try { fxSavePosSmart(before); fxSyncCard(); fxSyncLoopUI(); } catch (e) {}
         return r;
       };
     } catch (e) {}
@@ -26190,7 +26202,7 @@ if(!TH){
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') fxSyncCard();
     });
-    window.addEventListener('pagehide', function () { try { fxSavePos(); } catch (e) {} });
+    window.addEventListener('pagehide', function () { try { fxSavePosSmart(fxLoadPos()); } catch (e) {} });
   }
 
   fxInit();
