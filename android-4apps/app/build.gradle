@@ -25,13 +25,13 @@ android {
         }
         english {
             dimension "app"
-            applicationId "io.github.byultaeng.fluentia.en"
+            applicationId "com.fluentia.en"
             resValue "string", "app_name", "Fluentia EN"
             resValue "string", "entry_url", "https://byultaeng.github.io/Apuri/en/"
         }
         japanese {
             dimension "app"
-            applicationId "io.github.byultaeng.fluentia.jp"
+            applicationId "com.fluentia.jp"
             resValue "string", "app_name", "Fluentia JP"
             resValue "string", "entry_url", "https://byultaeng.github.io/Apuri/jp/"
         }
