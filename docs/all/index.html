@@ -1157,7 +1157,7 @@ body.fx-focus-on { overflow: hidden; }
 /* 헤더: 얇은 진행 바 + 단계 라벨 + ✕ 닫기 (한 줄) */
 .fx-focus-head { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; min-height: 40px; padding-bottom: 8px; }
 .fx-focus-progress { flex: 1 1 auto; height: 4px; border-radius: 999px; background: var(--surface-sub); overflow: hidden; }
-.fx-focus-progress i { display: block; height: 100%; width: 33%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+.fx-focus-progress i { display: block; height: 100%; width: 25%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
 .fx-focus-step { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; color: var(--ink-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fx-focus-close { flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--surface-sub); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .fx-focus-close:active { filter: brightness(0.94); }
@@ -1172,7 +1172,7 @@ body.fx-focus-on { overflow: hidden; }
 @media (prefers-color-scheme: dark) {
   .fx-focus-btn-primary { color: #0B1220; }
 }
-/* 1/3 뉴스 1편 */
+/* 1/4 뉴스 1편 */
 .fx-focus-news-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
 .fx-focus-pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; border: 1.5px solid var(--line); font-size: 11.5px; font-weight: 800; line-height: 1.5; }
 .fx-focus-pill-tag { border-color: transparent; background: var(--jp-soft); color: var(--jp); }
@@ -1197,7 +1197,29 @@ body.fx-focus-on { overflow: hidden; }
 .fx-focus-ko.hidden { display: none; }
 .fx-focus-ko-title { margin: 0 0 6px; font-size: 15px; line-height: 1.5; font-weight: 800; letter-spacing: -0.2px; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
 .fx-focus-ko-body { margin: 0; font-size: 14px; line-height: 1.75; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
-/* 2/3 단어 5개 — 플래시카드 1장씩 */
+/* fluentia-ux-v90: 집중 모드 2/4 문법 — 현재 Day 문법 2개 카드 */
+.fx-focus-gramhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 10px; }
+.fx-focus-gramcard { padding: 16px 15px 15px; border-radius: 20px; border: 1.5px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.fx-focus-grammeta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.fx-focus-gramtitle { margin: 0 0 6px; font-size: 20px; line-height: 1.45; font-weight: 800; letter-spacing: -0.3px; word-break: keep-all; overflow-wrap: anywhere; }
+.fx-focus-gramdesc { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.65; font-weight: 700; color: var(--accent-ink); word-break: keep-all; overflow-wrap: anywhere; }
+.fx-focus-gramsec { margin: 0 0 13px; }
+.fx-focus-gramsec:last-child { margin-bottom: 0; }
+.fx-focus-gramlabel { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--ink-muted); }
+.fx-focus-gramex { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 7px; padding: 10px 11px 10px 12px; border-radius: 12px; background: var(--surface-sub); }
+.fx-focus-gramex:last-child { margin-bottom: 0; }
+.fx-focus-gramex-main { flex: 1 1 auto; min-width: 0; }
+.fx-focus-gramex-t { margin: 0; font-size: 16px; line-height: 1.9; font-weight: 700; letter-spacing: 0.01em; color: var(--ink); overflow-wrap: anywhere; }
+.fx-focus-gramex-t ruby { ruby-position: over; }
+.fx-focus-gramex-t rt { font-size: 0.55em; font-weight: 600; color: var(--ink-muted); }
+.fx-focus-gramex-ko { margin: 3px 0 0; font-size: 13.5px; line-height: 1.55; font-weight: 500; color: var(--ink-muted); overflow-wrap: anywhere; }
+.fx-focus-gramex-listen { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 34px; min-width: 34px; padding: 5px 10px; margin-top: 1px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+.fx-focus-gramex-listen:active { filter: brightness(0.95); }
+.fx-focus-gramcontrast { padding: 10px 12px; border-radius: 12px; border: 1.5px dashed var(--line); background: var(--surface-sub); font-size: 13.5px; line-height: 1.7; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.fx-focus-gramcontrast strong { font-weight: 800; }
+.fx-focus-gramnote { padding: 10px 12px; border-radius: 12px; background: var(--surface-sub); font-size: 13.5px; line-height: 1.65; font-weight: 500; color: var(--ink-muted); overflow-wrap: anywhere; }
+.fx-focus-gramnote strong { color: var(--ink); font-weight: 800; }
+/* 3/4 단어 5개 — 플래시카드 1장씩 */
 .fx-focus-wordhead, .fx-focus-quizhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 2px 10px; }
 .fx-focus-counter { font-size: 13px; font-weight: 800; letter-spacing: -0.2px; color: var(--accent-ink); background: var(--accent-soft); padding: 3px 11px; border-radius: 999px; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .fx-focus-score { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
@@ -1210,7 +1232,7 @@ body.fx-focus-on { overflow: hidden; }
 .fx-focus-meaning { font-size: 22px; line-height: 1.45; font-weight: 800; letter-spacing: -0.2px; color: var(--accent-ink); overflow-wrap: anywhere; }
 .fx-focus-ex { font-size: 14.5px; line-height: 1.75; color: var(--ink-muted); overflow-wrap: anywhere; }
 .fx-focus-exm { font-size: 13.5px; line-height: 1.65; color: var(--ink-muted); }
-/* 3/3 퀴즈 5개 — 1문제씩 즉시 피드백 */
+/* 4/4 퀴즈 5개 — 1문제씩 즉시 피드백 */
 .fx-focus-question { margin: 4px 2px 14px; font-size: 18px; line-height: 1.6; font-weight: 800; letter-spacing: -0.2px; white-space: pre-line; overflow-wrap: anywhere; }
 .fx-focus-choices { display: flex; flex-direction: column; gap: 9px; }
 .fx-focus-choice { width: 100%; min-height: 52px; padding: 12px 15px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.45; letter-spacing: -0.1px; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
@@ -1310,7 +1332,7 @@ body.fx-focus-on { overflow: hidden; }
   <div class="fx-focus-sheet">
     <div class="fx-focus-head">
       <div class="fx-focus-progress" aria-hidden="true"><i id="fxFocusProgressBar"></i></div>
-      <span class="fx-focus-step" id="fxFocusStep">1/3 · 뉴스</span>
+      <span class="fx-focus-step" id="fxFocusStep">1/4 · 뉴스</span>
       <button type="button" class="fx-focus-close" id="fxFocusClose" aria-label="10분 코스 닫기">✕</button>
     </div>
     <div class="fx-focus-body" id="fxFocusBody"></div>
@@ -1681,7 +1703,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v156-1ab134afa7b5';
+const APP_VERSION = 'lang-study-v157-0405f84c760d';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -26362,7 +26384,7 @@ if(!TH){
     fxApplyPos(pos);
   }
 
-  /* ---- 10분 코스 집중 모드 (v86): 뉴스 1편 → 단어 5개 → 퀴즈 5개 ----
+  /* ---- 10분 코스 집중 모드 (v86 · v90 4단계): 뉴스 1편 → 문법 2개 → 단어 5개 → 퀴즈 5개 ----
    * 탭 이동·상단 고정 바 없이 전체 화면 시트에서 1단계씩 진행한다. (아래 탭은 그대로 유지) */
   var fxCourse = null;
   var fxFocusLastEl = null;
@@ -26569,7 +26591,7 @@ if(!TH){
     try { if (typeof hideToast === 'function') hideToast(); } catch (e) {}
     fxStopMedia();
     fxCourse = {
-      step: 1, news: null, words: [], wordIdx: 0, wordRevealed: false,
+      step: 1, news: null, grammar: [], gramIdx: 0, words: [], wordIdx: 0, wordRevealed: false,
       quiz: [], quizIdx: 0, quizStates: [], score: 0, finished: false
     };
     fxCourseStep = 1;
@@ -26587,21 +26609,23 @@ if(!TH){
     var stepEl = document.getElementById('fxFocusStep');
     var bar = document.getElementById('fxFocusProgressBar');
     if (!body || !foot) return;
-    var pct = 33, label = '1/3 · 뉴스';
+    var pct = 25, label = '1/4 · 뉴스';
     if (c.finished) { pct = 100; label = '완료'; }
-    else if (c.step === 1) { pct = 33; label = '1/3 · 뉴스'; }
-    else if (c.step === 2) { pct = 67; label = '2/3 · 단어'; }
-    else { pct = 100; label = '3/3 · 퀴즈'; }
+    else if (c.step === 1) { pct = 25; label = '1/4 · 뉴스'; }
+    else if (c.step === 2) { pct = 50; label = '2/4 · 문법'; }
+    else if (c.step === 3) { pct = 75; label = '3/4 · 단어'; }
+    else { pct = 100; label = '4/4 · 퀴즈'; }
     if (stepEl) stepEl.textContent = label;
     if (bar) bar.style.width = pct + '%';
     if (c.finished) fxRenderFocusDone(body, foot);
     else if (c.step === 1) fxRenderFocusNews(body, foot);
-    else if (c.step === 2) fxRenderFocusWord(body, foot);
+    else if (c.step === 2) fxRenderFocusGrammar(body, foot);
+    else if (c.step === 3) fxRenderFocusWord(body, foot);
     else fxRenderFocusQuiz(body, foot);
     try { body.scrollTop = 0; } catch (e) {}
   }
 
-  /* 1/3 — 뉴스 1편 */
+  /* 1/4 — 뉴스 1편 */
   function fxRenderFocusNews(body, foot) {
     var c = fxCourse;
     if (!c.news) c.news = fxPickNews();
@@ -26638,7 +26662,7 @@ if(!TH){
     try { if (typeof window.FX_NEWS_SYNC_TOGGLES === 'function') window.FX_NEWS_SYNC_TOGGLES(); } catch (e0) {}
     fxSyncLoopUI();
     fxSyncFocusKo();
-    foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusNext">다음 · 단어 5개 →</button>';
+    foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusNext">다음 · 문법 2개 →</button>';
     var listen = document.getElementById('fxFocusNewsListen');
     if (listen) {
       listen.addEventListener('click', function () {
@@ -26655,15 +26679,214 @@ if(!TH){
       });
     }
     var next = document.getElementById('fxFocusNext');
-    if (next) next.addEventListener('click', function () {
-      c.step = 2; c.wordIdx = 0; c.wordRevealed = false;
-      fxCourseStep = 2;
+    if (next) next.addEventListener('click', fxEnterGrammarStep);
+  }
+
+  /* 2/4 — 문법 2개 (현재 Day 문법 카드 · 이전/다음) */
+  function fxToHira(s) {
+    return String(s == null ? '' : s).replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); });
+  }
+  function fxRubyJa(text, reading) {
+    var src = String(text == null ? '' : text);
+    var rd = fxToHira(String(reading == null ? '' : reading).trim()).replace(/\s+/g, '');
+    if (!src || !rd) return fxEscHtml(src);
+    function isK(ch) { return /[\u4e00-\u9fff\u3005\u3007]/.test(ch); }
+    var out = '', rec = '', i = 0, ri = 0;
+    while (i < src.length) {
+      if (!isK(src.charAt(i))) {
+        var j0 = i;
+        while (j0 < src.length && !isK(src.charAt(j0))) j0++;
+        var seg = src.slice(i, j0);
+        var segH = fxToHira(seg).replace(/\s+/g, '');
+        var p0 = segH ? rd.indexOf(segH, ri) : -1;
+        if (p0 >= 0) { rec += rd.slice(p0, p0 + segH.length); ri = p0 + segH.length; }
+        else {
+          for (var c0 = 0; c0 < seg.length; c0++) {
+            var ch0 = fxToHira(seg.charAt(c0));
+            if (ri < rd.length && rd.charAt(ri) === ch0) { rec += ch0; ri++; }
+          }
+        }
+        out += fxEscHtml(seg);
+        i = j0;
+        continue;
+      }
+      var j = i;
+      while (j < src.length && isK(src.charAt(j))) j++;
+      var run = src.slice(i, j);
+      var k2 = j;
+      while (k2 < src.length && !isK(src.charAt(k2))) k2++;
+      var nextSeg = fxToHira(src.slice(j, k2)).replace(/\s+/g, '');
+      var endPos = rd.length;
+      if (nextSeg) {
+        var pos = rd.indexOf(nextSeg, ri + 1);
+        if (pos > ri) endPos = pos;
+      }
+      var yomi = rd.slice(ri, endPos);
+      if (yomi) { out += '<ruby>' + fxEscHtml(run) + '<rt>' + fxEscHtml(yomi) + '</rt></ruby>'; rec += yomi; ri = endPos; }
+      else out += fxEscHtml(run);
+      i = j;
+    }
+    if (fxToHira(rec).replace(/\s+/g, '') !== rd) return fxEscHtml(src);
+    return out;
+  }
+  function fxGramDetailParts(g) {
+    var contrast = [], notes = [];
+    ((g && g.detail) || []).forEach(function (x) {
+      var s = String(x);
+      if (/<strong>\s*대비\s*예문\s*<\/strong>|^\s*대비\s*예문\s*[:：]/.test(s)) {
+        contrast.push(s.replace(/^\s*<strong>[^<]*<\/strong>\s*[:：]?\s*/, ''));
+      } else if (/<strong>\s*헷갈리는\s*포인트\s*<\/strong>|^\s*헷갈리는\s*포인트\s*[:：]/.test(s)) {
+        notes.push(s.replace(/^\s*<strong>[^<]*<\/strong>\s*[:：]?\s*/, ''));
+      }
+    });
+    if (g && Array.isArray(g.contrast)) contrast = contrast.concat(g.contrast.map(String));
+    return { contrast: contrast, notes: notes };
+  }
+  function fxPickGrammar() {
+    var lang = (typeof curLang !== 'undefined') ? curLang : '';
+    var data = (typeof DATA !== 'undefined' && DATA[lang]) ? DATA[lang] : null;
+    var days = (data && data.days) || {};
+    var keys = Object.keys(days).map(Number).filter(function (n) { return !isNaN(n); }).sort(function (a, b) { return b - a; });
+    var order = [];
+    var cur = (typeof curDay !== 'undefined') ? Number(curDay) : 0;
+    if (cur && days[cur]) order.push(cur);
+    for (var i = 0; i < keys.length; i++) if (order.indexOf(keys[i]) < 0) order.push(keys[i]);
+    var out = []; var seen = {};
+    for (var oi = 0; oi < order.length && out.length < 2; oi++) {
+      var dk = order[oi], dd = days[dk] || {}, gs = dd.grammars || [], ss = dd.sents || [];
+      for (var gi = 0; gi < gs.length && out.length < 2; gi++) {
+        var g = gs[gi];
+        if (!g || !g.grammar) continue;
+        var key = fxNormText(g.grammar) + '|' + fxNormText(g.desc);
+        if (seen[key]) continue;
+        seen[key] = 1;
+        var ex = [];
+        for (var si = 0; si < ss.length && ex.length < 2; si++) {
+          var s = ss[si];
+          if ((s.g || 0) === gi && s.t) ex.push({ id: s.id || '', t: s.t, r: s.r || '', ko: s.ko || '' });
+        }
+        out.push({ grammar: String(g.grammar), desc: g.desc || '', detail: g.detail || [], contrast: g.contrast || null, ex: ex, day: dk });
+      }
+    }
+    return out;
+  }
+  function fxLevelTag() {
+    try {
+      if (typeof curLang === 'undefined') return '';
+      var jpMap = (typeof FLUENTIA_JP_LANG_TO_LEVEL !== 'undefined' && FLUENTIA_JP_LANG_TO_LEVEL) || { n5: 'N5', n4: 'N4', n3: 'N3', n2: 'N2', jp: 'N1' };
+      if (jpMap[curLang]) return jpMap[curLang];
+      var enMap = (typeof FLUENTIA_EN_LANG_TO_LEVEL !== 'undefined' && FLUENTIA_EN_LANG_TO_LEVEL) || { enz: 'starter', eni: 'intro', en: 'beginner', enm: 'intermediate', ena: 'advanced' };
+      if (enMap[curLang]) return ({ starter: '왕초보', intro: '입문', beginner: '초급', intermediate: '중급', advanced: '고급' })[enMap[curLang]] || enMap[curLang];
+    } catch (e) {}
+    return '';
+  }
+  function fxEnterGrammarStep() {
+    var c = fxCourse;
+    if (!c) return;
+    fxStopMedia();
+    c.step = 2; c.gramIdx = 0; fxCourseStep = 2;
+    if (!c.grammar || !c.grammar.length) c.grammar = fxPickGrammar();
+    fxRenderFocus();
+  }
+  function fxEnterWordStep() {
+    var c = fxCourse;
+    if (!c) return;
+    fxStopMedia();
+    c.step = 3; c.wordIdx = 0; c.wordRevealed = false; fxCourseStep = 3;
+    fxRenderFocus();
+  }
+  function fxRenderFocusGrammar(body, foot) {
+    var c = fxCourse;
+    if (!c.grammar || !c.grammar.length) c.grammar = fxPickGrammar();
+    var total = c.grammar.length;
+    if (!total) {
+      body.innerHTML = '<div class="fx-focus-empty"><div class="fx-focus-empty-emoji" aria-hidden="true">📘</div><p>오늘 문법을 불러오지 못했어요.<br>바로 단어 학습으로 넘어가도 좋아요.</p></div>';
+      foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusNext">다음 · 단어 5개 →</button>';
+      var next0 = document.getElementById('fxFocusNext');
+      if (next0) next0.addEventListener('click', fxEnterWordStep);
+      return;
+    }
+    if (c.gramIdx < 0) c.gramIdx = 0;
+    if (c.gramIdx >= total) c.gramIdx = total - 1;
+    var g = c.grammar[c.gramIdx];
+    var isEn = fxIsEnLang(curLang);
+    var parts = fxGramDetailParts(g);
+    var title = String(g.grammar).replace(/\s*\((?:N[1-5]|왕초보|입문|초급|중급|고급|A2|B1|B2|C1)\)\s*$/, '');
+    var meta = [];
+    var lvTag = fxLevelTag();
+    if (lvTag) meta.push(fxEscHtml(lvTag));
+    meta.push('Day ' + fxEscHtml(g.day));
+    var html = '<div class="fx-focus-gramhead">'
+      + '<span class="fx-focus-counter" id="fxFocusGramCount">문법 ' + (c.gramIdx + 1) + ' / ' + total + '</span>'
+      + (isEn ? '' : '<button type="button" class="fx-focus-toggle" data-news-furi aria-pressed="true" aria-label="후리가나 숨기기" title="후리가나 숨기기">あ 후리가나</button>')
+      + '</div>';
+    html += '<article class="fx-focus-gramcard">'
+      + '<div class="fx-focus-grammeta"><span class="fx-focus-pill fx-focus-pill-tag">📘 문법 ' + (c.gramIdx + 1) + '</span>'
+      + '<span class="fx-focus-pill">' + meta.join(' · ') + '</span></div>'
+      + '<h2 class="fx-focus-gramtitle">' + fxEscHtml(title) + '</h2>'
+      + '<p class="fx-focus-gramdesc">' + fxEscHtml(g.desc || '') + '</p>';
+    if (g.ex && g.ex.length) {
+      html += '<div class="fx-focus-gramsec"><div class="fx-focus-gramlabel">예문</div>';
+      for (var ei = 0; ei < g.ex.length; ei++) {
+        var ex = g.ex[ei];
+        var exHtml = (!isEn && ex.r) ? fxRubyJa(ex.t, ex.r) : fxEscHtml(ex.t);
+        html += '<div class="fx-focus-gramex"><div class="fx-focus-gramex-main">'
+          + '<p class="fx-focus-gramex-t" lang="' + (isEn ? 'en' : 'ja') + '">' + exHtml + '</p>'
+          + (ex.ko ? '<p class="fx-focus-gramex-ko">' + fxEscHtml(ex.ko) + '</p>' : '')
+          + '</div>'
+          + (ex.id ? '<button type="button" class="fx-focus-gramex-listen" data-gram-listen="' + fxEscHtml(ex.id) + '" aria-label="예문 듣기" title="예문 듣기">▶</button>' : '')
+          + '</div>';
+      }
+      html += '</div>';
+    }
+    if (parts.contrast.length) {
+      html += '<div class="fx-focus-gramsec"><div class="fx-focus-gramlabel">대비 예문</div>'
+        + '<div class="fx-focus-gramcontrast">' + parts.contrast.join('<br>') + '</div></div>';
+    }
+    if (parts.notes.length) {
+      html += '<div class="fx-focus-gramsec"><div class="fx-focus-gramlabel">💡 헷갈리는 포인트</div>'
+        + '<div class="fx-focus-gramnote">' + parts.notes.join('<br>') + '</div></div>';
+    }
+    html += '</article>';
+    body.innerHTML = html;
+    try { if (typeof window.FX_NEWS_SYNC_TOGGLES === 'function') window.FX_NEWS_SYNC_TOGGLES(); } catch (e0) {}
+    var lbs = body.querySelectorAll('[data-gram-listen]');
+    for (var li = 0; li < lbs.length; li++) {
+      lbs[li].addEventListener('click', function () {
+        var bid = this.getAttribute('data-gram-listen');
+        var ex2 = null;
+        for (var k = 0; k < g.ex.length; k++) if (g.ex[k].id === bid) { ex2 = g.ex[k]; break; }
+        if (!ex2) return;
+        var ttsLang = isEn ? 'en-US' : ((typeof DATA !== 'undefined' && DATA[curLang] && DATA[curLang].ttsLang) ? DATA[curLang].ttsLang : 'ja-JP');
+        if (typeof playItemAudio === 'function') {
+          playItemAudio(ex2.id, ex2.t, ttsLang, this, '▶');
+          try { if (typeof curAudio !== 'undefined' && curAudio) curAudio.playbackRate = fxCourseAudioRate(); } catch (e) {}
+        }
+      });
+    }
+    var last = c.gramIdx >= total - 1;
+    foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-ghost" id="fxFocusPrev"' + (c.gramIdx <= 0 ? ' disabled' : '') + '>← 이전</button>'
+      + '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusNext">' + (last ? '다음 · 단어 5개 →' : '다음 문법 →') + '</button>';
+    var prev = document.getElementById('fxFocusPrev');
+    if (prev) prev.addEventListener('click', function () {
+      if (c.gramIdx <= 0) return;
+      c.gramIdx--;
       fxStopMedia();
       fxRenderFocus();
     });
+    var next = document.getElementById('fxFocusNext');
+    if (next) next.addEventListener('click', function () {
+      if (c.gramIdx < total - 1) {
+        c.gramIdx++;
+        fxStopMedia();
+        fxRenderFocus();
+      } else {
+        fxEnterWordStep();
+      }
+    });
   }
 
-  /* 2/3 — 단어 5개 (플래시카드 1장씩) */
+  /* 3/4 — 단어 5개 (플래시카드 1장씩) */
   function fxWordHasAudio(w) {
     try { if (typeof AUDIO_CLIPS !== 'undefined' && AUDIO_CLIPS && w && w.id && AUDIO_CLIPS[w.id]) return true; } catch (e) {}
     try { if ('speechSynthesis' in window) return true; } catch (e2) {}
@@ -26749,7 +26972,7 @@ if(!TH){
     var c = fxCourse;
     if (!c) return;
     fxStopMedia();
-    c.step = 3; fxCourseStep = 3;
+    c.step = 4; fxCourseStep = 4;
     if (!c.quiz || !c.quiz.length) {
       c.quiz = fxBuildQuiz(c.words || []);
       c.quizIdx = 0;
@@ -26759,7 +26982,7 @@ if(!TH){
     fxRenderFocus();
   }
 
-  /* 3/3 — 퀴즈 5개 (1문제씩 · 즉시 피드백) */
+  /* 4/4 — 퀴즈 5개 (1문제씩 · 즉시 피드백) */
   function fxRenderFocusQuiz(body, foot) {
     var c = fxCourse;
     if (!c.quiz || !c.quiz.length) c.quiz = fxBuildQuiz(c.words || []);
@@ -26826,7 +27049,7 @@ if(!TH){
   }
   function fxAnswerFocusQuiz(idx) {
     var c = fxCourse;
-    if (!c || c.step !== 3) return;
+    if (!c || c.step !== 4) return;
     var q = c.quiz[c.quizIdx];
     var stt = c.quizStates[c.quizIdx];
     if (!q || !stt || stt.answered) return;
