@@ -96,6 +96,45 @@
        "m": "자원"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261227_starter_3",
+     "date": "2026-12-27",
+     "tag": "사회·범죄",
+     "emoji": "🕶️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/27/asia/japan-tokuryu-crime-network-intl-hnk",
+     "sourceTitle": "Japan's yakuza are dying out. What replaces them could be far scarier",
+     "sourceTime": "2026-12-27 14:00 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Japan's Yakuza Are Fewer, but New Gangs Are Growing",
+     "body": "Japan's famous yakuza gangs are getting smaller. More than 180,000 people were members at their peak. Today, fewer than 10,000 remain. New laws made gang life very hard. But crime is rising again. A new kind of group, called tokuryu, finds young people online and pays them to do crimes.",
+     "koTitle": "일본 야쿠자 줄고, 그러나 새 범죄 조직이 커진다",
+     "koBody": "일본의 유명한 야쿠자 조직이 점점 작아지고 있습니다. 전성기에는 18만 명 넘게 조직원이었습니다. 오늘날 남은 사람은 1만 명도 안 됩니다. 새 법 때문에 조직 생활이 매우 힘들어졌습니다. 하지만 범죄는 다시 늘고 있습니다. 도쿠류라고 불리는 새로운 유형의 조직은 온라인에서 젊은이들을 찾아 돈을 주고 범죄를 시킵니다.",
+     "words": [
+      {
+       "w": "gang",
+       "r": "n. /ɡæŋ/",
+       "m": "범죄 조직, 갱"
+      },
+      {
+       "w": "member",
+       "r": "n. /ˈmembər/",
+       "m": "구성원"
+      },
+      {
+       "w": "remain",
+       "r": "v. /rɪˈmeɪn/",
+       "m": "남아 있다"
+      },
+      {
+       "w": "crime",
+       "r": "n. /kraɪm/",
+       "m": "범죄"
+      }
+     ]
     }
    ],
    "intro": [
@@ -174,6 +213,50 @@
        "w": "remark",
        "r": "n. /rɪˈmɑːrk/",
        "m": "한마디, 발언"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261227_intro_3",
+     "date": "2026-12-27",
+     "tag": "사회·범죄",
+     "emoji": "🕶️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/27/asia/japan-tokuryu-crime-network-intl-hnk",
+     "sourceTitle": "Japan's yakuza are dying out. What replaces them could be far scarier",
+     "sourceTime": "2026-12-27 14:00 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Japan's Yakuza Are Dying Out as Online Crime Grows",
+     "body": "Japan's yakuza gangs are dying out. At their peak, more than 180,000 people belonged to them. Today, fewer than 10,000 remain. Part of the reason is Japan's aging population. Another is government policy: laws cut gangsters off from bank accounts, credit cards and apartments. But crime is rising again, led by online groups called tokuryu. They have no clear leader, so police find them hard to track.",
+     "koTitle": "일본 야쿠자 사라지는데 온라인 범죄는 늘어",
+     "koBody": "일본의 야쿠자 조직이 사라져 가고 있습니다. 전성기에는 18만 명 넘게 조직에 속해 있었습니다. 오늘날 남은 사람은 1만 명도 안 됩니다. 이유 중 하나는 일본의 고령화입니다. 또 다른 이유는 정부 정책입니다. 법이 조직원들의 은행 계좌와 신용카드, 집 마련을 막았습니다. 하지만 도쿠류라 불리는 온라인 조직을 중심으로 범죄가 다시 늘고 있습니다. 이들은 뚜렷한 우두머리가 없어 경찰이 추적하기 어렵습니다.",
+     "words": [
+      {
+       "w": "belong to",
+       "r": "phr.",
+       "m": "~에 속하다"
+      },
+      {
+       "w": "aging",
+       "r": "adj. /ˈeɪdʒɪŋ/",
+       "m": "고령화의, 나이 드는"
+      },
+      {
+       "w": "cut off",
+       "r": "phr.",
+       "m": "차단하다, 끊다"
+      },
+      {
+       "w": "leader",
+       "r": "n. /ˈliːdər/",
+       "m": "우두머리, 지도자"
+      },
+      {
+       "w": "track",
+       "r": "v. /træk/",
+       "m": "추적하다"
       }
      ]
     }
@@ -259,6 +342,50 @@
        "w": "nonprofit",
        "r": "n. /ˌnɑːnˈprɑːfɪt/",
        "m": "비영리 단체"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261227_beginner_3",
+     "date": "2026-12-27",
+     "tag": "사회·범죄",
+     "emoji": "🕶️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/27/asia/japan-tokuryu-crime-network-intl-hnk",
+     "sourceTitle": "Japan's yakuza are dying out. What replaces them could be far scarier",
+     "sourceTime": "2026-12-27 14:00 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Japan's Yakuza Shrink, but Online 'Tokuryu' Gangs Take Over",
+     "body": "Japan's yakuza once had more than 180,000 members. Today, fewer than 10,000 remain. The gangs are shrinking because many older members retire and fewer young people join. Strict laws also block gang members from opening bank accounts, getting credit cards or renting apartments. But crime in Japan is rising again. Police blame new networks called tokuryu, which work mostly online and have no clear leader. Police say these groups recruit young people through social media ads that promise easy money for simple part-time jobs. A prison officer said tokuryu 'target everyone, even the elderly.'",
+     "koTitle": "일본 야쿠자 줄지만 온라인 '도쿠류' 조직이 대신한다",
+     "koBody": "일본 야쿠자는 한때 조직원이 18만 명을 넘었습니다. 오늘날 남은 사람은 1만 명도 안 됩니다. 나이 든 조직원들이 은퇴하고 젊은이들이 덜 들어와 조직이 줄고 있습니다. 엄격한 법도 조직원들의 은행 계좌 개설과 신용카드 발급, 집 임대를 막습니다. 하지만 일본의 범죄는 다시 늘고 있습니다. 경찰은 주로 온라인에서 활동하고 뚜렷한 우두머리가 없는 도쿠류라는 새 조직망을 탓합니다. 경찰은 이들이 간단한 아르바이트로 쉽게 돈을 벌 수 있다는 소셜미디어 광고를 통해 젊은이들을 모집한다고 말합니다. 한 교도소 관계자는 도쿠류가 “노인까지, 모두를 겨냥한다”고 말했습니다.",
+     "words": [
+      {
+       "w": "retire",
+       "r": "v. /rɪˈtaɪər/",
+       "m": "은퇴하다"
+      },
+      {
+       "w": "block",
+       "r": "v. /blɑːk/",
+       "m": "막다, 차단하다"
+      },
+      {
+       "w": "blame",
+       "r": "v. /bleɪm/",
+       "m": "~의 탓으로 돌리다"
+      },
+      {
+       "w": "ordinary",
+       "r": "adj. /ˈɔːrdəneri/",
+       "m": "평범한, 일반의"
+      },
+      {
+       "w": "elderly",
+       "r": "n. /ˈeldərli/",
+       "m": "노인, 어르신"
       }
      ]
     }
@@ -351,6 +478,50 @@
        "m": "온실"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261227_intermediate_3",
+     "date": "2026-12-27",
+     "tag": "사회·범죄",
+     "emoji": "🕶️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/27/asia/japan-tokuryu-crime-network-intl-hnk",
+     "sourceTitle": "Japan's yakuza are dying out. What replaces them could be far scarier",
+     "sourceTime": "2026-12-27 14:00 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "As Japan's Yakuza Fade, Loose Online Gangs Are Filling the Gap",
+     "body": "Japan's yakuza, once famous worldwide for their tattoos and strict codes, have shrunk from more than 180,000 members at their peak to fewer than 10,000 today. Japan's aging population is part of the reason, but government policy did most of the work: laws now block gang members from bank accounts, credit cards, rental homes and ordinary jobs. However, crime is rising again thanks to loosely organized networks called tokuryu. These groups operate mostly online, shift constantly and have no fixed membership, making them hard to track. Their crimes range from theft and fraud aimed at older people to murder. Police statistics show people in their 20s are the largest age group investigated for tokuryu crimes. Former yakuza Yuji Ryuzaki, 75, said life in the gangs has become restrictive, and that 'you make more money doing regular work.'",
+     "koTitle": "일본 야쿠자 사라지는 사이 느슨한 온라인 조직이 빈자리 채워",
+     "koBody": "문신과 엄격한 규율로 세계적으로 유명했던 일본 야쿠자는 전성기 18만 명이 넘던 조직원이 오늘날 1만 명도 안 되게 줄었습니다. 일본의 고령화도 이유지만 정부 정책이 주효했습니다. 법이 이제 조직원들의 은행 계좌와 신용카드, 집 임대, 일반 직업을 막습니다. 그러나 도쿠류라 불리는 느슨하게 조직된 네트워크 덕에 범죄는 다시 늘고 있습니다. 이들은 주로 온라인에서 움직이고 끊임없이 바뀌며 고정된 구성원이 없어 추적하기 어렵습니다. 이들의 범죄는 절도와 노인을 노린 사기부터 살인까지 다양합니다. 경찰 통계에 따르면 20대가 도쿠류 범죄 혐의로 조사받은 연령대 중 가장 큽니다. 전직 야쿠자 류자키 유지(75)는 조직 생활이 매우 제한적이 됐고 “보통 직장 일을 하면 돈을 더 번다”고 말했습니다.",
+     "words": [
+      {
+       "w": "shrink",
+       "r": "v. /ʃrɪŋk/",
+       "m": "줄어들다"
+      },
+      {
+       "w": "shift",
+       "r": "v. /ʃɪft/",
+       "m": "바뀌다, 이동하다"
+      },
+      {
+       "w": "fraud",
+       "r": "n. /frɔːd/",
+       "m": "사기"
+      },
+      {
+       "w": "aim at",
+       "r": "phr.",
+       "m": "~을 겨냥하다"
+      },
+      {
+       "w": "investigate",
+       "r": "v. /ɪnˈvestɪɡeɪt/",
+       "m": "조사하다"
+      }
+     ]
     }
    ],
    "advanced": [
@@ -439,6 +610,50 @@
        "w": "advocate",
        "r": "n. /ˈædvəkət/",
        "m": "옹호자"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261227_advanced_3",
+     "date": "2026-12-27",
+     "tag": "사회·범죄",
+     "emoji": "🕶️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/27/asia/japan-tokuryu-crime-network-intl-hnk",
+     "sourceTitle": "Japan's yakuza are dying out. What replaces them could be far scarier",
+     "sourceTime": "2026-12-27 14:00 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Japan's Yakuza Are Dying Out. What Replaces Them Could Be Worse",
+     "body": "For decades, Japan's yakuza ran criminal empires built on gambling, drugs and extortion, and their tattooed image became famous around the world. Police crackdowns and successive laws have changed that. Gangsters are now cut off from bank accounts, credit cards, rental properties and legitimate business, and with an aging population and few young recruits, membership has fallen from more than 180,000 at its peak to fewer than 10,000 today. But crime in Japan has not disappeared. After years of decline, offenses are rising again, fueled in part by loosely organized networks known as tokuryu. Unlike the yakuza, whose offices and identities were publicly disclosed, tokuryu groups have no clear hierarchy, shift constantly and operate largely online, making them much harder for authorities to track. They recruit through social media ads promising easy money for seemingly harmless part-time work, often drawing in young people struggling with debt. Shota Nakata, a corrections officer at Kawagoe Juvenile Prison, told CNN that the yakuza had a code and did not target ordinary people, while 'tokuryu target everyone, even the elderly.' One inmate in his 20s, a university student who could not afford meals, said he regrets his crime every day and will spend at least the next decade behind bars.",
+     "koTitle": "일본 야쿠자는 사라진다, 그 자리를 채우는 쪽이 더 무서울 수 있다",
+     "koBody": "수십 년간 일본의 야쿠자는 도박과 마약, 갈취를 바탕으로 범죄 제국을 운영했고 문신 이미지로 전 세계에 알려졌습니다. 경찰의 단속과 잇따른 법이 상황을 바꿨습니다. 조직원들은 이제 은행 계좌와 신용카드, 임대 부동산, 합법적 사업에서 차단됐고, 고령화와 젊은 신규 조직원 부족으로 조직원 수는 전성기 18만 명 넘던 것이 오늘날 1만 명도 안 되게 줄었습니다. 그러나 일본의 범죄가 사라진 것은 아닙니다. 수년간 감소하던 범죄는 도쿠류로 알려진 느슨한 조직망을 중심으로 다시 늘고 있습니다. 사무실과 신원이 공개됐던 야쿠자와 달리 도쿠류는 뚜렷한 위계가 없고 끊임없이 바뀌며 주로 온라인에서 활동해 당국이 추적하기 훨씬 어렵습니다. 이들은 쉽게 돈을 벌 수 있다며 해가 없어 보이는 아르바이트를 소셜미디어 광고로 모집하고, 빚에 허덕이는 젊은이들을 끌어들입니다. 가와고에소년교도소의 나카타 쇼타 교도관은 CNN에 야쿠자는 규율이 있어 일반인을 노리지 않았지만 “도쿠류는 노인까지 모두를 겨냥한다”고 말했습니다. 끼니를 벌지 못하던 20대 대학생 수감자는 범죄를 매일 후회하며 앞으로 최소 10년을 감옥에서 보내야 한다고 말했습니다.",
+     "words": [
+      {
+       "w": "empire",
+       "r": "n. /ˈempaɪər/",
+       "m": "제국, 조직망"
+      },
+      {
+       "w": "extortion",
+       "r": "n. /ɪkˈstɔːrʃn/",
+       "m": "갈취"
+      },
+      {
+       "w": "crackdown",
+       "r": "n. /ˈkrækdaʊn/",
+       "m": "단속"
+      },
+      {
+       "w": "hierarchy",
+       "r": "n. /ˈhaɪərɑːrki/",
+       "m": "위계, 서열"
+      },
+      {
+       "w": "inmate",
+       "r": "n. /ˈɪnmeɪt/",
+       "m": "수감자"
       }
      ]
     }
