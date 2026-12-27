@@ -5277,6 +5277,45 @@
        "m": "장난감"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261219_starter_3",
+     "date": "2026-12-19",
+     "tag": "자연·과학",
+     "emoji": "🏜️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/travel/abu-dhabi-desert-dunes-sing-spc",
+     "sourceTitle": "Abu Dhabi's desert dunes don't just move — they sing",
+     "sourceTime": "2026-12-19 18:41 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Some Desert Dunes Can 'Sing', Scientists Say",
+     "body": "A sound artist named Bill Fontana put small sensors in the sand dunes of Abu Dhabi's Liwa Desert. When he listened, he heard something strange: the sound of ocean waves. Scientists call these 'singing dunes' or 'booming dunes.' They happen when dry, smooth sand slides down a steep hill all at once. This makes a deep, low sound that people can hear and feel. Scientists have found singing dunes in more than 40 places around the world.",
+     "koTitle": "일부 사막 모래언덕은 ‘노래한다’, 과학자들",
+     "koBody": "빌 폰타나라는 소리 예술가가 아부다비 리와 사막의 모래언덕에 작은 센서를 설치했습니다. 소리를 들어 보니 이상한 것이 들렸습니다. 바다 파도 소리였습니다. 과학자들은 이를 ‘노래하는 모래언덕’ 또는 ‘울부짖는 모래언덕’이라고 부릅니다. 마르고 매끄러운 모래가 가파른 비탈을 한꺼번에 미끄러져 내릴 때 생깁니다. 이때 사람이 듣고 느낄 수 있는 깊고 낮은 소리가 납니다. 과학자들은 세계 40곳 넘게에서 노래하는 모래언덕을 찾았습니다.",
+     "words": [
+      {
+       "w": "dune",
+       "r": "n. /duːn/",
+       "m": "모래언덕, 사구"
+      },
+      {
+       "w": "sensor",
+       "r": "n. /ˈsensər/",
+       "m": "센서, 감지기"
+      },
+      {
+       "w": "steep",
+       "r": "adj. /stiːp/",
+       "m": "가파른"
+      },
+      {
+       "w": "low",
+       "r": "adj. /loʊ/",
+       "m": "낮은"
+      }
+     ]
     }
    ],
    "intro": [
@@ -5355,6 +5394,50 @@
        "w": "affect",
        "r": "v. /əˈfekt/",
        "m": "영향을 주다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261219_intro_3",
+     "date": "2026-12-19",
+     "tag": "자연·과학",
+     "emoji": "🏜️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/travel/abu-dhabi-desert-dunes-sing-spc",
+     "sourceTitle": "Abu Dhabi's desert dunes don't just move — they sing",
+     "sourceTime": "2026-12-19 18:41 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Why Some Desert Dunes Make a Singing Sound",
+     "body": "In Abu Dhabi's Liwa Desert, sound artist Bill Fontana buried sensors in the sand and recorded a deep rumble that sounded like waves on a shore. Such 'singing' or 'booming' dunes have been documented at more than 40 places on Earth. They need dry, smooth, round grains of sand and a steep slope where the sand can suddenly slide down. When millions of grains rush downhill together, they vibrate in sync and create a deep, low sound. Professor Nathalie Vriend of the University of Colorado Boulder says you can feel the vibration in your whole body when you slide down.",
+     "koTitle": "일부 사막 모래언덕이 노래하는 이유",
+     "koBody": "아부다비 리와 사막에서 소리 예술가 빌 폰타나가 모래 속에 센서를 묻고 녹음했더니 해변의 파도처럼 들리는 깊은 우르릉 소리가 담겼습니다. 이런 ‘노래하는’ 또는 ‘울부짖는’ 모래언덕은 지구 40곳 넘게에서 기록됐습니다. 마르고 매끄럽고 둥근 모래 알갱이와, 모래가 갑자기 미끄러져 내릴 수 있는 가파른 경사가 필요합니다. 수백만 알갱이가 한꺼번에 아래로 쏟아지며 같은 박자로 진동해 깊고 낮은 소리를 냅니다. 콜로라도대 볼더의 나탈리 프린드 교수는 비탈을 미끄러져 내리면 온몸으로 진동을 느낄 수 있다고 말합니다.",
+     "words": [
+      {
+       "w": "bury",
+       "r": "v. /ˈberi/",
+       "m": "묻다"
+      },
+      {
+       "w": "rumble",
+       "r": "n. /ˈrʌmbl/",
+       "m": "우르릉거리는 소리"
+      },
+      {
+       "w": "grain",
+       "r": "n. /ɡreɪn/",
+       "m": "알갱이"
+      },
+      {
+       "w": "slope",
+       "r": "n. /sloʊp/",
+       "m": "경사, 비탈"
+      },
+      {
+       "w": "vibrate",
+       "r": "v. /ˈvaɪbreɪt/",
+       "m": "진동하다"
       }
      ]
     }
@@ -5447,6 +5530,50 @@
        "m": "자해"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261219_beginner_3",
+     "date": "2026-12-19",
+     "tag": "자연·과학",
+     "emoji": "🏜️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/travel/abu-dhabi-desert-dunes-sing-spc",
+     "sourceTitle": "Abu Dhabi's desert dunes don't just move — they sing",
+     "sourceTime": "2026-12-19 18:41 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Abu Dhabi's Singing Dunes: When Sand Sounds Like the Sea",
+     "body": "Sound artist Bill Fontana went deep into Abu Dhabi's Liwa Desert in 2013 and buried vibration sensors in its dunes. Playing back the recording, he heard rhythmic hissing and rumbling that sounded like ocean waves — 'almost like the ghost of the sea that had once been there,' he told CNN. Scientists call these singing or booming dunes, and they have documented the sound at no fewer than 40 places worldwide. Not every dune can sing: it needs smooth, rounded, dry grains of sand and a steep slope where the sand builds up and then avalanches. When millions of grains rush down together, they set off vibrations that turn into one deep noise. Nathalie Vriend, a mechanical engineering professor at the University of Colorado Boulder, says the sound is felt as much as heard.",
+     "koTitle": "아부다비의 노래하는 모래언덕…모래가 바다처럼 들릴 때",
+     "koBody": "소리 예술가 빌 폰타나는 2013년 아부다비 리와 사막 깊숙이 들어가 모래언덕에 진동 센서를 묻었습니다. 녹음을 재생하자 바다 파도처럼 들리는 리듬 있는 쉿소리와 우르릉거림이 들렸습니다. 그는 CNN에 “한때 그곳에 있었던 바다의 유령 같은” 소리라고 말했습니다. 과학자들은 이를 노래하는 또는 울부짖는 모래언덕이라 부르며 세계 40곳 넘게에서 소리를 기록했습니다. 모든 모래언덕이 노래하는 것은 아닙니다. 매끄럽고 둥글며 마른 모래 알갱이와, 모래가 쌓였다가 사태처럼 무너지는 가파른 경사가 필요합니다. 수백만 알갱이가 함께 쏟아지면 진동이 일어나 하나의 깊은 소리가 됩니다. 콜로라도대 볼더의 기계공학 교수 나탈리 프린드는 이 소리는 듣는 만큼 몸으로 느껴진다고 말합니다.",
+     "words": [
+      {
+       "w": "vibration",
+       "r": "n. /vaɪˈbreɪʃn/",
+       "m": "진동"
+      },
+      {
+       "w": "rhythmic",
+       "r": "adj. /ˈrɪðmɪk/",
+       "m": "리듬 있는"
+      },
+      {
+       "w": "avalanche",
+       "r": "n. /ˈævəlæntʃ/",
+       "m": "사태, 눈사태"
+      },
+      {
+       "w": "phenomenon",
+       "r": "n. /fəˈnɑːmɪnən/",
+       "m": "현상"
+      },
+      {
+       "w": "mechanical",
+       "r": "adj. /məˈkænɪkl/",
+       "m": "기계의, 기계공학의"
+      }
+     ]
     }
    ],
    "intermediate": [
@@ -5537,6 +5664,50 @@
        "m": "유대, 정"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261219_intermediate_3",
+     "date": "2026-12-19",
+     "tag": "자연·과학",
+     "emoji": "🏜️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/travel/abu-dhabi-desert-dunes-sing-spc",
+     "sourceTitle": "Abu Dhabi's desert dunes don't just move — they sing",
+     "sourceTime": "2026-12-19 18:41 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "The Singing Dunes of the Empty Quarter",
+     "body": "In the Liwa Desert of Abu Dhabi, on the northern edge of the Rub al Khali — the 'Empty Quarter,' the largest continuous sand desert on Earth — sound artist Bill Fontana buried vibration sensors in the dunes in 2013. The recordings, a rhythmic hiss and rumble, became his work 'Desert Soundings' and sounded to him like waves crashing on a shore. Scientists call such dunes 'singing' or 'booming' and have documented the phenomenon at no fewer than 40 sites worldwide. The recipe is specific: smooth, rounded grains that are dry enough to move freely, plus a steep slope where sand can pile up and suddenly avalanche. As millions of grains rush downhill together, they vibrate in sync, creating one deep noise. 'When you slide down the dune, your whole body starts to vibrate,' said Nathalie Vriend, a mechanical engineering professor at the University of Colorado Boulder. Visitors can hear it on guided tours of Liwa.",
+     "koTitle": "‘공백의 사분의’에서 노래하는 모래언덕",
+     "koBody": "지구에서 가장 큰 연속 사막인 룹알할리(‘공백의 사분의’) 북쪽 끝, 아부다비 리와 사막에서 소리 예술가 빌 폰타나는 2013년 모래언덕에 진동 센서를 묻었습니다. 리듬 있는 쉿소리와 우르릉거림이 담긴 녹음은 그의 작품 ‘데저트 사운딩스’가 됐고, 그에게 해변에 부딪히는 파도처럼 들렸습니다. 과학자들은 이런 모래언덕을 ‘노래하는’ 또는 ‘울부짖는’ 모래언덕이라 부르며 세계 40곳 넘게에서 이 현상을 기록했습니다. 조건은 구체적입니다. 자유롭게 움직일 만큼 마르고 매끄럽고 둥근 알갱이, 그리고 모래가 쌓였다가 갑자기 사태처럼 쏟아질 가파른 경사가 필요합니다. 수백만 알갱이가 함께 아래로 쏟아지며 같은 박자로 진동해 하나의 깊은 소리를 만듭니다. 콜로라도대 볼더의 기계공학 교수 나탈리 프린드는 “모래언덕을 미끄러져 내리면 온몸이 진동하기 시작한다”고 말했습니다. 리와의 가이드 투어에서 이 소리를 들을 수 있습니다.",
+     "words": [
+      {
+       "w": "continuous",
+       "r": "adj. /kənˈtɪnjuəs/",
+       "m": "연속적인"
+      },
+      {
+       "w": "document",
+       "r": "v. /ˈdɑːkjument/",
+       "m": "기록하다"
+      },
+      {
+       "w": "pile up",
+       "r": "phr.",
+       "m": "쌓이다"
+      },
+      {
+       "w": "specific",
+       "r": "adj. /spəˈsɪfɪk/",
+       "m": "구체적인, 특정한"
+      },
+      {
+       "w": "in sync",
+       "r": "phr.",
+       "m": "같은 박자로, 동기화되어"
+      }
+     ]
     }
    ],
    "advanced": [
@@ -5625,6 +5796,50 @@
        "w": "wane",
        "r": "v. /weɪn/",
        "m": "약해지다, 시들다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261219_advanced_3",
+     "date": "2026-12-19",
+     "tag": "자연·과학",
+     "emoji": "🏜️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/travel/abu-dhabi-desert-dunes-sing-spc",
+     "sourceTitle": "Abu Dhabi's desert dunes don't just move — they sing",
+     "sourceTime": "2026-12-19 18:41 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Beneath the Sands of Abu Dhabi, Dunes Are Singing",
+     "body": "A single grain of sand is easy to overlook, but gather enough of them together and something extraordinary can happen. Sound artist Bill Fontana discovered this when he buried vibration sensors deep in the dunes of Abu Dhabi's Liwa Desert in 2013 and listened back to a recording that sounded oddly like waves crashing on a shore. The audio, a rhythmic hiss and rumble, became the basis for his work 'Desert Soundings.' 'For me, it was really like the voice of the desert,' Fontana told CNN, describing it as 'almost like the ghost of the sea that had once been there' — long ago, parts of what is now the United Arab Emirates lay underwater. Liwa sits at the northern edge of the Rub al Khali, or 'Empty Quarter,' which covers more than 225,000 square miles. Although rare, the booming has been documented at no fewer than 40 sites worldwide. It requires smooth, rounded, dry grains and a steep slope where an avalanche can form parallel layers; Dr. Nathalie Vriend, a mechanical engineering professor at the University of Colorado Boulder, says booming never happens on the shallow slope on the other side of a dune. When the sand gives way, millions of grains rush downhill together, setting off synchronized vibrations that become one deep noise — felt as much as heard. Whether climate change, which a 2024 UN report says has made nearly 80% of the world's land drier, will change where singing dunes appear remains unclear.",
+     "koTitle": "아부다비 모래 아래에서 모래언덕이 노래한다",
+     "koBody": "모래 한 알은 지나치기 쉽지만, 충분히 모이면 놀라운 일이 벌어질 수 있습니다. 소리 예술가 빌 폰타나는 2013년 아부다비 리와 사막의 모래언덕 깊숙이 진동 센서를 묻고, 해변에 부딪히는 파도처럼 이상하게 들리는 녹음을 재생하며 이를 발견했습니다. 리듬 있는 쉿소리와 우르릉거림이 담긴 소리는 그의 작품 ‘데저트 사운딩스’의 바탕이 됐습니다. 폰타나는 CNN에 “나에게는 정말로 사막의 목소리 같았다”며 “한때 그곳에 있었던 바다의 유령 같다”고 말했습니다. 오래전 지금의 아랍에미리트 일부는 바다 아래였습니다. 리와는 22만 5천 제곱마일 넘게 펼쳐진 룹알할리, 즉 ‘공백의 사분의’ 북쪽 끝에 있습니다. 드물지만 이 울부짖음은 세계 40곳 넘게에서 기록됐습니다. 매끄럽고 둥글며 마른 알갱이와, 사태가 평행한 층을 이루며 일어날 가파른 경사가 필요합니다. 콜로라도대 볼더 기계공학 교수 나탈리 프린드 박사는 모래언덕 반대편의 완만한 경사에서는 절대 울부짖음이 생기지 않는다고 말합니다. 모래가 무너질 때 수백만 알갱이가 함께 쏟아지며 동기화된 진동을 일으켜 하나의 깊은 소리가 되고, 이는 듣는 만큼 몸으로 느껴집니다. 2024년 유엔 보고서에 따르면 전 세계 육지의 약 80%가 더 건조해졌는데, 기후변화가 노래하는 모래언덕이 나타나는 곳을 바꿀지는 아직 불명확합니다.",
+     "words": [
+      {
+       "w": "extraordinary",
+       "r": "adj. /ɪkˈstrɔːrdəneri/",
+       "m": "놀라운, 비범한"
+      },
+      {
+       "w": "oddly",
+       "r": "adv. /ˈɑːdli/",
+       "m": "이상하게"
+      },
+      {
+       "w": "parallel",
+       "r": "adj. /ˈpærəlel/",
+       "m": "평행한"
+      },
+      {
+       "w": "synchronized",
+       "r": "adj. /ˈsɪŋkrənaɪzd/",
+       "m": "동기화된"
+      },
+      {
+       "w": "give way",
+       "r": "phr.",
+       "m": "무너지다, 내려앉다"
       }
      ]
     }
