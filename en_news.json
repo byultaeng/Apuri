@@ -3336,6 +3336,45 @@
        "m": "하늘"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261222_starter_3",
+     "date": "2026-12-22",
+     "tag": "문화·영화",
+     "emoji": "🎬",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/22/entertainment/clint-eastwood-death",
+     "sourceTitle": "Clint Eastwood, icon of machismo and masterful storyteller, dead at 96",
+     "sourceTime": "2026-12-23 10:50 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Clint Eastwood, Famous Movie Star, Dies at 96",
+     "body": "Clint Eastwood died on Tuesday at his home in California. He was 96. He was a famous American actor and director. He played cowboys in Western movies and a police officer in 'Dirty Harry.' Later, he directed many films, including 'Unforgiven,' which won four Oscars. His family said he died peacefully of natural causes.",
+     "koTitle": "유명 영화배우 클린트 이스트우드, 96세로 별세",
+     "koBody": "클린트 이스트우드가 화요일 캘리포니아의 자택에서 세상을 떠났습니다. 향년 96세입니다. 그는 유명한 미국 배우이자 감독이었습니다. 서부극에서 카우보이를, ‘더티 해리’에서 경찰을 연기했습니다. 나중에는 ‘용서받지 못한 자’를 포함해 여러 영화를 감독했고, 이 영화는 오스카상을 4개나 받았습니다. 유족은 그가 노환으로 편안하게 눈을 감았다고 밝혔습니다.",
+     "words": [
+      {
+       "w": "actor",
+       "r": "n. /ˈæktər/",
+       "m": "배우"
+      },
+      {
+       "w": "director",
+       "r": "n. /dəˈrektər/",
+       "m": "감독"
+      },
+      {
+       "w": "cowboy",
+       "r": "n. /ˈkaʊbɔɪ/",
+       "m": "카우보이"
+      },
+      {
+       "w": "peacefully",
+       "r": "adv. /ˈpiːsfəli/",
+       "m": "평온하게, 편안하게"
+      }
+     ]
     }
    ],
    "intro": [
@@ -3421,6 +3460,50 @@
        "m": "지도로 만들다, 관측하다"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261222_intro_3",
+     "date": "2026-12-22",
+     "tag": "문화·영화",
+     "emoji": "🎬",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/22/entertainment/clint-eastwood-death",
+     "sourceTitle": "Clint Eastwood, icon of machismo and masterful storyteller, dead at 96",
+     "sourceTime": "2026-12-23 10:50 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Clint Eastwood, Actor and Director, Dies at 96",
+     "body": "Clint Eastwood, the American actor who starred in classic Westerns and as the cop in 'Dirty Harry,' died on Tuesday at his ranch in Carmel, California, at age 96. He worked in movies for 70 years. He first became famous as the 'Man with No Name' in three Italian Westerns, then won four Academy Awards as a director and producer, including for 'Unforgiven' in 1992. He kept making films into his 90s.",
+     "koTitle": "배우이자 감독 클린트 이스트우드, 96세로 별세",
+     "koBody": "고전 서부극과 ‘더티 해리’의 형사 역으로 주연한 미국 배우 클린트 이스트우드가 화요일 캘리포니아 카멜의 목장에서 향년 96세로 세상을 떠났습니다. 그는 70년간 영화계에서 일했습니다. 이탈리아 서부극 3편의 ‘이름 없는 사나이’로 처음 유명해졌고, 1992년 ‘용서받지 못한 자’를 포함해 감독과 제작자로 아카데미상을 4번 받았습니다. 90대까지도 영화를 만들었습니다.",
+     "words": [
+      {
+       "w": "star",
+       "r": "v. /stɑːr/",
+       "m": "주연하다"
+      },
+      {
+       "w": "ranch",
+       "r": "n. /ræntʃ/",
+       "m": "목장"
+      },
+      {
+       "w": "classic",
+       "r": "adj. /ˈklæsɪk/",
+       "m": "고전적인, 대표적인"
+      },
+      {
+       "w": "Academy Award",
+       "r": "n.",
+       "m": "아카데미상"
+      },
+      {
+       "w": "natural causes",
+       "r": "n.",
+       "m": "노환, 자연사"
+      }
+     ]
     }
    ],
    "beginner": [
@@ -3504,6 +3587,50 @@
        "w": "terabyte",
        "r": "n. /ˈterəbaɪt/",
        "m": "테라바이트"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261222_beginner_3",
+     "date": "2026-12-22",
+     "tag": "문화·영화",
+     "emoji": "🎬",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/22/entertainment/clint-eastwood-death",
+     "sourceTitle": "Clint Eastwood, icon of machismo and masterful storyteller, dead at 96",
+     "sourceTime": "2026-12-23 10:50 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Clint Eastwood, Legend of Westerns and 'Dirty Harry,' Dies at 96",
+     "body": "Clint Eastwood, the actor and director who defined the tough American hero in Westerns and in 'Dirty Harry,' died peacefully at his ranch in Carmel, California, his family said. He was 96. Born in San Francisco in 1930, Eastwood worked in Hollywood for seven decades. He became famous in Sergio Leone's 'Man with No Name' Westerns, then played the police officer Harry Callahan in five 'Dirty Harry' films. He won four Academy Awards, two for directing and two for producing, including 'Unforgiven' in 1992 and 'Million Dollar Baby.' He also directed 'The Bridges of Madison County' and 'Gran Torino,' and kept making movies into his 90s.",
+     "koTitle": "서부극과 ‘더티 해리’의 전설 클린트 이스트우드, 96세로 별세",
+     "koBody": "서부극과 ‘더티 해리’에서 강인한 미국 영웅을 정의한 배우이자 감독 클린트 이스트우드가 캘리포니아 카멜의 목장에서 편안하게 눈을 감았다고 유족이 밝혔습니다. 향년 96세입니다. 1930년 샌프란시스코에서 태어난 그는 할리우드에서 70년을 일했습니다. 세르지오 레오네의 ‘이름 없는 사나이’ 서부극으로 유명해졌고, 이후 ‘더티 해리’ 5편에서 경찰 해리 캘러핸을 연기했습니다. 감독 2회, 제작 2회로 아카데미상을 4번 받았으며 1992년 ‘용서받지 못한 자’와 ‘밀리언 달러 베이비’가 포함됩니다. ‘매디슨 카운티의 다리’와 ‘그랜토리노’도 감독했고 90대까지 영화를 만들었습니다.",
+     "words": [
+      {
+       "w": "define",
+       "r": "v. /dɪˈfaɪn/",
+       "m": "정의하다"
+      },
+      {
+       "w": "tough",
+       "r": "adj. /tʌf/",
+       "m": "강인한, 완강한"
+      },
+      {
+       "w": "western",
+       "r": "n. /ˈwestərn/",
+       "m": "서부극"
+      },
+      {
+       "w": "decade",
+       "r": "n. /ˈdekeɪd/",
+       "m": "10년"
+      },
+      {
+       "w": "legend",
+       "r": "n. /ˈledʒənd/",
+       "m": "전설, 전설적 인물"
       }
      ]
     }
@@ -3596,6 +3723,50 @@
        "m": "정밀한"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261222_intermediate_3",
+     "date": "2026-12-22",
+     "tag": "문화·영화",
+     "emoji": "🎬",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/22/entertainment/clint-eastwood-death",
+     "sourceTitle": "Clint Eastwood, icon of machismo and masterful storyteller, dead at 96",
+     "sourceTime": "2026-12-23 10:50 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Clint Eastwood, Master of the Western and the Director's Chair, Dies at 96",
+     "body": "Clint Eastwood, whose long face, soft voice and slow-burning stare made him one of the most famous stars in American film, died on Tuesday at his ranch in Carmel, California. He was 96. Eastwood rose to fame on the TV series 'Rawhide,' then became an international star in Sergio Leone's 'Man with No Name' Westerns, including 'A Fistful of Dollars' and 'The Good, the Bad and the Ugly.' As 'Dirty Harry' Callahan he gave the 1970s one of its most quoted lines: 'Go ahead, make my day.' He made his directing debut with 'Play Misty for Me' in 1971 and went on to win four Academy Awards as director and producer, for 'Unforgiven' and 'Million Dollar Baby.' He waited about a decade to make 'Unforgiven' — 'so I just waited for myself to grow into it,' he said — and later directed 'The Bridges of Madison County,' 'Flags of Our Fathers,' 'Letters from Iwo Jima,' 'Gran Torino' and 'Jersey Boys.'",
+     "koTitle": "서부극과 감독의 자리 모두를 거머쥔 클린트 이스트우드, 96세로 별세",
+     "koBody": "긴 얼굴과 부드러운 목소리, 천천히 타오르는 눈빛으로 미국 영화 최고의 스타 중 한 명이 된 클린트 이스트우드가 화요일 캘리포니아 카멜의 목장에서 세상을 떠났습니다. 향년 96세입니다. 이스트우드는 TV 드라마 ‘로하이드’로 이름을 알렸고, ‘황야의 무법자’와 ‘석양의 무법자’를 포함한 세르지오 레오네의 ‘이름 없는 사나이’ 서부극으로 국제적 스타가 됐습니다. ‘더티 해리’ 캘러핸으로서 그는 1970년대 가장 많이 인용된 대사 중 하나인 “어디 한번 해 봐, 내 하루를 만들게”를 남겼습니다. 1971년 ‘플레이 미스티 포 미’로 감독에 데뷔한 그는 ‘용서받지 못한 자’와 ‘밀리언 달러 베이비’로 감독과 제작자로서 아카데미상을 4번 받았습니다. ‘용서받지 못한 자’는 약 10년을 기다려 만들었는데 “나이가 들기를 기다렸다”고 말했습니다. 이후 ‘매디슨 카운티의 다리’, ‘아버지의 깃발’, ‘이오지마에서 온 편지’, ‘그랜토리노’, ‘저지 보이즈’를 감독했습니다.",
+     "words": [
+      {
+       "w": "rise to fame",
+       "r": "phr.",
+       "m": "유명해지다"
+      },
+      {
+       "w": "debut",
+       "r": "n. /ˈdeɪbjuː/",
+       "m": "데뷔"
+      },
+      {
+       "w": "quote",
+       "r": "v. /kwoʊt/",
+       "m": "인용하다"
+      },
+      {
+       "w": "acclaim",
+       "r": "n. /əˈkleɪm/",
+       "m": "찬사"
+      },
+      {
+       "w": "gruff",
+       "r": "adj. /ɡrʌf/",
+       "m": "무뚝뚝한, 거친"
+      }
+     ]
     }
    ],
    "advanced": [
@@ -3684,6 +3855,50 @@
        "w": "patch",
        "r": "n. /pætʃ/",
        "m": "작은 구역, 한 조각"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261222_advanced_3",
+     "date": "2026-12-22",
+     "tag": "문화·영화",
+     "emoji": "🎬",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/22/entertainment/clint-eastwood-death",
+     "sourceTitle": "Clint Eastwood, icon of machismo and masterful storyteller, dead at 96",
+     "sourceTime": "2026-12-23 10:50 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "'Go Ahead, Make My Day': Clint Eastwood Dies at 96",
+     "body": "Clint Eastwood, the gruff actor who defined American machismo in some of the most celebrated Westerns ever made and then won wide acclaim as a director, died peacefully of natural causes at his ranch in Carmel, California, his family said. He was 96. Born in San Francisco on May 31, 1930, Eastwood worked in Hollywood for seven decades, moving from small parts and the TV Western 'Rawhide' to Sergio Leone's 'Man with No Name' trilogy, which made him a global star, and then to 'Dirty Harry,' the cop whose lines like 'Go ahead, make my day' became part of the language. He began directing early, with 'Play Misty for Me' in 1971, and later won four Academy Awards — two as director and two as producer — for 'Unforgiven' and 'Million Dollar Baby.' He let the script of 'Unforgiven' sit in a drawer for about a decade so he could play the role at the right age, saying he 'waited for myself to grow into it.' He also directed 'The Bridges of Madison County' with Meryl Streep, 'Flags of Our Fathers,' 'Letters from Iwo Jima' and 'Gran Torino,' and continued making films into his 90s.",
+     "koTitle": "“어디 한번 해 봐”: 클린트 이스트우드, 96세로 별세",
+     "koBody": "역대 최고로 손꼽히는 서부극에서 미국적 남성미를 정의하고 이후 감독으로 넓은 찬사를 받은 거친 배우 클린트 이스트우드가 캘리포니아 카멜의 목장에서 노환으로 편안하게 눈을 감았다고 유족이 밝혔습니다. 향년 96세입니다. 1930년 5월 31일 샌프란시스코에서 태어난 그는 할리우드에서 70년을 일하며 단역과 TV 서부극 ‘로하이드’에서 세르지오 레오네의 ‘이름 없는 사나이’ 3부작으로 옮겨가 세계적 스타가 됐고, 이후 “어디 한번 해 봐, 내 하루를 만들게” 같은 대사가 일상어가 된 형사 ‘더티 해리’에 이르렀습니다. 1971년 ‘플레이 미스티 포 미’로 일찍 감독을 시작한 그는 ‘용서받지 못한 자’와 ‘밀리언 달러 베이비’로 감독 2회, 제작 2회 등 아카데미상을 4번 받았습니다. ‘용서받지 못한 자’ 대본은 알맞은 나이에 역을 맡기 위해 약 10년간 서랍에 두었는데, 그는 “내가 그 역할로 자라나기를 기다렸다”고 말했습니다. 메릴 스트립과 함께한 ‘매디슨 카운티의 다리’, ‘아버지의 깃발’, ‘이오지마에서 온 편지’, ‘그랜토리노’도 감독했고 90대까지 영화를 만들었습니다.",
+     "words": [
+      {
+       "w": "machismo",
+       "r": "n. /mɑːˈtʃiːzmoʊ/",
+       "m": "남성적 기질, 마초성"
+      },
+      {
+       "w": "celebrated",
+       "r": "adj. /ˈselɪbreɪtɪd/",
+       "m": "유명한, 칭송받는"
+      },
+      {
+       "w": "trilogy",
+       "r": "n. /ˈtrɪlədʒi/",
+       "m": "3부작"
+      },
+      {
+       "w": "drawer",
+       "r": "n. /drɔːr/",
+       "m": "서랍"
+      },
+      {
+       "w": "acclaim",
+       "r": "n. /əˈkleɪm/",
+       "m": "찬사"
       }
      ]
     }
