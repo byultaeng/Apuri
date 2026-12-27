@@ -9,6 +9,156 @@
  },
  "note": "Fluentia EN 📰 뉴스 2026-12-27 (왕초보~고급 × 2건). sync_site.py 가 AUDIO_CLIPS 에 주입한다.",
  "clips": {
+  "enews_20261222_starter_1": [
+   "audio/en_news_20261222.mp3",
+   0.0,
+   16.577
+  ],
+  "enews_20261222_starter_2": [
+   "audio/en_news_20261222.mp3",
+   16.847,
+   31.561
+  ],
+  "enews_20261222_intro_1": [
+   "audio/en_news_20261222.mp3",
+   31.832,
+   60.261
+  ],
+  "enews_20261222_intro_2": [
+   "audio/en_news_20261222.mp3",
+   60.531,
+   87.56
+  ],
+  "enews_20261222_beginner_1": [
+   "audio/en_news_20261222.mp3",
+   87.83,
+   120.041
+  ],
+  "enews_20261222_beginner_2": [
+   "audio/en_news_20261222.mp3",
+   120.311,
+   156.693
+  ],
+  "enews_20261222_intermediate_1": [
+   "audio/en_news_20261222.mp3",
+   156.963,
+   204.427
+  ],
+  "enews_20261222_intermediate_2": [
+   "audio/en_news_20261222.mp3",
+   204.697,
+   259.272
+  ],
+  "enews_20261222_advanced_1": [
+   "audio/en_news_20261222.mp3",
+   259.542,
+   321.032
+  ],
+  "enews_20261222_advanced_2": [
+   "audio/en_news_20261222.mp3",
+   321.302,
+   392.736
+  ],
+  "enews_20261223_starter_1": [
+   "audio/en_news_20261223.mp3",
+   0.0,
+   16.018
+  ],
+  "enews_20261223_starter_2": [
+   "audio/en_news_20261223.mp3",
+   16.288,
+   31.583
+  ],
+  "enews_20261223_intro_1": [
+   "audio/en_news_20261223.mp3",
+   31.853,
+   58.114
+  ],
+  "enews_20261223_intro_2": [
+   "audio/en_news_20261223.mp3",
+   58.384,
+   83.909
+  ],
+  "enews_20261223_beginner_1": [
+   "audio/en_news_20261223.mp3",
+   84.179,
+   121.827
+  ],
+  "enews_20261223_beginner_2": [
+   "audio/en_news_20261223.mp3",
+   122.097,
+   153.929
+  ],
+  "enews_20261223_intermediate_1": [
+   "audio/en_news_20261223.mp3",
+   154.199,
+   205.336
+  ],
+  "enews_20261223_intermediate_2": [
+   "audio/en_news_20261223.mp3",
+   205.606,
+   251.696
+  ],
+  "enews_20261223_advanced_1": [
+   "audio/en_news_20261223.mp3",
+   251.966,
+   320.067
+  ],
+  "enews_20261223_advanced_2": [
+   "audio/en_news_20261223.mp3",
+   320.337,
+   390.283
+  ],
+  "enews_20261224_starter_1": [
+   "audio/en_news_20261224.mp3",
+   0.0,
+   15.983
+  ],
+  "enews_20261224_starter_2": [
+   "audio/en_news_20261224.mp3",
+   16.253,
+   36.324
+  ],
+  "enews_20261224_intro_1": [
+   "audio/en_news_20261224.mp3",
+   36.594,
+   64.156
+  ],
+  "enews_20261224_intro_2": [
+   "audio/en_news_20261224.mp3",
+   64.426,
+   100.95
+  ],
+  "enews_20261224_beginner_1": [
+   "audio/en_news_20261224.mp3",
+   101.22,
+   137.46
+  ],
+  "enews_20261224_beginner_2": [
+   "audio/en_news_20261224.mp3",
+   137.73,
+   183.775
+  ],
+  "enews_20261224_intermediate_1": [
+   "audio/en_news_20261224.mp3",
+   184.045,
+   231.125
+  ],
+  "enews_20261224_intermediate_2": [
+   "audio/en_news_20261224.mp3",
+   231.395,
+   292.157
+  ],
+  "enews_20261224_advanced_1": [
+   "audio/en_news_20261224.mp3",
+   292.428,
+   362.133
+  ],
+  "enews_20261224_advanced_2": [
+   "audio/en_news_20261224.mp3",
+   362.403,
+   461.185
+  ],
   "enews_20261225_starter_1": [
    "audio/en_news_20261225.mp3",
    0.0,
