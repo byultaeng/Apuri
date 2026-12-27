@@ -839,7 +839,7 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 .idx-day-toggle { min-width: 0; }
 </style>
 <style id="fluentia-v45-ui">
-/* v45: Day 선택 모달(13~14px·1줄 말줄임·스크롤·10개 단위 접기) + 문장 버튼 2×2 + 한글 keep-all + 퀴즈 3열 + 문법 탭 상단 축소 */
+/* v45: Day 선택 모달(13~14px·스크롤·10개 단위 접기) + 문장 버튼 2×2 + 한글 keep-all + 퀴즈 3열 + 문법 탭 상단 축소 · Day 선택창 스타일은 v56에서 2줄 구조로 개선 */
 .day-sheet-overlay { position: fixed; inset: 0; z-index: 10050; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
 .day-sheet-overlay.hidden { display: none; }
 .day-sheet { width: 100%; max-width: 560px; max-height: 70vh; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border-radius: 20px 20px 0 0; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(0,0,0,.18); }
@@ -848,31 +848,60 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 .day-sheet-title { margin: 0; font-size: 15px; font-weight: 800; }
 .day-sheet-close { flex: 0 0 auto; width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--surface-sub); color: var(--ink); font-family: inherit; font-size: 18px; font-weight: 800; line-height: 1; cursor: pointer; }
 .day-sheet-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 2px 2px; overscroll-behavior: contain; }
-.day-group { margin-bottom: 4px; }
-/* v47: Day 선택창 그룹 버튼 — 영어·일본어 모두 같은 파란색 테마(#2563EB / #eef2ff). v48: 일본어 장미색 오버라이드 제거 */
-.day-group-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 6px 10px; border: 1.5px solid #bfdbfe; border-radius: 11px; background: #eef2ff; color: #1e40af; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; transition: background .15s, border-color .15s, color .15s, box-shadow .15s; }
-.day-group-toggle .dg-caret { font-size: 10px; color: #2563eb; }
-.day-group-toggle:active { filter: brightness(.97); }
-.day-group-toggle:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.day-group:not(.collapsed) > .day-group-toggle { border-color: var(--accent); background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(37, 99, 235, .22); }
-.day-group:not(.collapsed) > .day-group-toggle .dg-caret { color: #fff; }
-@media (prefers-color-scheme: dark) {
-  .day-group-toggle { border-color: #3b82f6; background: var(--accent-soft); color: var(--accent-ink); }
-  .day-group-toggle .dg-caret { color: #93c5fd; }
-  .day-group:not(.collapsed) > .day-group-toggle { border-color: #2563eb; background: #2563eb; color: #fff; box-shadow: none; }
-  .day-group:not(.collapsed) > .day-group-toggle .dg-caret { color: #fff; }
-}
-.day-group-list { display: flex; flex-direction: column; gap: 1px; padding: 3px 0 0; }
+.day-group { margin-bottom: 10px; }
+/* v56: Day 선택 바텀시트 가독성 개선 — 구간 헤더는 연한 회색(#F1F5F9)+진한 글씨(#1E293B),
+   각 Day는 2줄(윗줄 Day·급수·최신 / 아랫줄 대표 표현 2개+외 N개), 얇은 구분선(#E2E8F0),
+   현재 Day 행만 파란 테두리(#2563EB)·체크(✓)·은은한 틴트(#EFF6FF), 오른쪽 가벼운 진도 배지 */
+.day-group-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid #E2E8F0; border-radius: 12px; background: #F1F5F9; color: #1E293B; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.day-group-toggle .dg-caret { font-size: 10px; color: #64748B; }
+.day-group-toggle:active { background: #E2E8F0; }
+.day-group-toggle:focus-visible { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, .18); }
+.day-group:not(.collapsed) > .day-group-toggle { border-color: #CBD5E1; background: #F1F5F9; color: #1E293B; }
+.day-group:not(.collapsed) > .day-group-toggle .dg-caret { color: #64748B; }
+.day-group-list { display: flex; flex-direction: column; gap: 0; padding: 4px 0 0; }
 .day-group.collapsed .day-group-list { display: none; }
-.day-opt { width: 100%; display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 9px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; line-height: 1.3; }
-.day-opt:active { background: var(--surface-sub); }
-.day-opt.current { background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; }
-.jp-mode .day-opt.current { background: var(--jp-soft); color: var(--jp); }
-.day-opt-num { flex: 0 0 auto; min-width: 44px; font-size: 12px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-.day-opt.current .day-opt-num { color: inherit; }
-.day-opt-topic { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; }
-.day-opt-latest { flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10px; font-weight: 800; }
-.jp-mode .day-opt-latest { background: var(--jp-soft); color: var(--jp); }
+.day-opt { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 5px; min-height: 62px; padding: 12px 10px; border: 1.5px solid transparent; border-bottom: 1px solid #E2E8F0; border-radius: 0; background: transparent; color: #1E293B; font-family: inherit; font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer; line-height: 1.3; }
+.day-opt:last-child { border-bottom-color: transparent; }
+.day-opt:active { background: #F8FAFC; }
+.day-opt.current { border: 1.5px solid #2563EB; border-radius: 12px; background: #EFF6FF; }
+.day-opt-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.day-opt-num { flex: 0 0 auto; font-size: 14px; font-weight: 800; color: #1E293B; font-variant-numeric: tabular-nums; }
+.day-opt.current .day-opt-num { color: #1D4ED8; }
+.day-opt-check { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 999px; background: #2563EB; color: #fff; font-size: 10.5px; font-weight: 900; line-height: 1; }
+.day-opt-level { flex: 0 0 auto; padding: 1px 7px; border: 1px solid #CBD5E1; border-radius: 999px; background: #fff; color: #334155; font-size: 10.5px; font-weight: 800; line-height: 1.5; }
+.day-opt.current .day-opt-level { border-color: #93C5FD; color: #1D4ED8; }
+.day-opt-latest { flex: 0 0 auto; padding: 1px 7px; border-radius: 999px; background: #DBEAFE; color: #1D4ED8; font-size: 10.5px; font-weight: 800; line-height: 1.5; }
+.day-opt-progress { flex: 0 0 auto; margin-left: auto; padding: 1px 7px; border-radius: 999px; background: #F1F5F9; color: #475569; font-size: 11px; font-weight: 800; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.day-opt.current .day-opt-progress { background: #DBEAFE; color: #1D4ED8; }
+.day-opt-bottom { display: flex; align-items: baseline; gap: 5px; min-width: 0; color: #475569; font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+.day-opt.current .day-opt-bottom { color: #334155; }
+.day-opt-expr { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-opt-dot { flex: 0 0 auto; color: #94A3B8; }
+.day-opt-more { flex: 0 0 auto; margin-left: 1px; color: #64748B; font-size: 12px; font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .day-group-toggle { border-color: #334155; background: #1E293B; color: #E2E8F0; }
+  .day-group-toggle .dg-caret { color: #94A3B8; }
+  .day-group-toggle:active { background: #293548; }
+  .day-group:not(.collapsed) > .day-group-toggle { border-color: #475569; background: #1E293B; color: #E2E8F0; }
+  .day-group:not(.collapsed) > .day-group-toggle .dg-caret { color: #94A3B8; }
+  .day-opt { color: #E2E8F0; border-bottom-color: #334155; }
+  .day-opt:last-child { border-bottom-color: transparent; }
+  .day-opt:active { background: #172033; }
+  .day-opt.current { border-color: #3B82F6; background: #172554; }
+  .day-opt-num { color: #F1F5F9; }
+  .day-opt.current .day-opt-num { color: #93C5FD; }
+  .day-opt-check { background: #3B82F6; color: #fff; }
+  .day-opt-level { border-color: #475569; background: #0F172A; color: #CBD5E1; }
+  .day-opt.current .day-opt-level { border-color: #3B82F6; color: #93C5FD; }
+  .day-opt-latest { background: #1E3A8A; color: #BFDBFE; }
+  .day-opt-progress { background: #334155; color: #E2E8F0; }
+  .day-opt.current .day-opt-progress { background: #1E3A8A; color: #BFDBFE; }
+  .day-opt-bottom { color: #CBD5E1; }
+  .day-opt.current .day-opt-bottom { color: #DBEAFE; }
+  .day-opt-dot { color: #64748B; }
+  .day-opt-more { color: #94A3B8; }
+  .day-opt.current .day-opt-more { color: #93C5FD; }
+}
 .day-select { display: flex; align-items: center; text-align: left; }
 .day-select-text { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; font-weight: 800; }
 /* 문장 아래 4개 버튼 2×2 */
@@ -1431,7 +1460,7 @@ html[data-theme="mono"] { --bg:#F4F4F5; --surface:#FFFFFF; --surface-sub:#E4E4E7
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v122-44acab039b6b';
+const APP_VERSION = 'lang-study-v123-3ea46267d36f';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -18736,13 +18765,46 @@ function renderDays() {
   if (daySheetIsOpen()) renderDaySheet();
 }
 
-/* v45: Day 선택 모달 — 작은 글자(13.5px)·1줄 말줄임·스크롤, Day가 10개를 넘으면 10개 단위 그룹 접기/펼치기 */
+/* v56: Day 선택 바텀시트 — 구간 헤더는 연한 회색, 각 Day는 2줄(윗줄 Day·급수·최신 / 아랫줄 대표 표현 2개+외 N개),
+   얇은 구분선·넉넉한 행 간격, 현재 보고 있는 Day 행만 파란 테두리·체크(✓)·은은한 파란 틴트,
+   행 오른쪽에 localStorage 학습 기록(단어·문장 done) 기반 가벼운 진도 배지(✓ 또는 N/M).
+   Day가 10개를 넘으면 10개 단위 그룹 접기/펼치기(처음 열 때 현재 Day가 속한 구간만 펼침) */
 let dayGroupOpenMap = {};
 function daySheetIsOpen() {
   const ov = document.getElementById('daySheet');
   return !!(ov && !ov.classList.contains('hidden'));
 }
 function daySheetGroupIndex(d) { return Math.floor((Number(d) - 1) / 10); }
+function daySheetLevelBadge(lang) {
+  const jpMap = (typeof FLUENTIA_JP_LANG_TO_LEVEL !== 'undefined' && FLUENTIA_JP_LANG_TO_LEVEL) || { n5: 'N5', n4: 'N4', n3: 'N3', n2: 'N2', jp: 'N1' };
+  if (jpMap[lang]) return jpMap[lang];
+  const enMap = (typeof FLUENTIA_EN_LANG_TO_LEVEL !== 'undefined' && FLUENTIA_EN_LANG_TO_LEVEL) || { enz: 'starter', eni: 'intro', en: 'beginner', enm: 'intermediate', ena: 'advanced' };
+  const enNames = { starter: '왕초보', intro: '입문', beginner: '초급', intermediate: '중급', advanced: '고급' };
+  return enNames[enMap[lang]] || '';
+}
+function daySheetExprs(d) {
+  const day = (DATA[curLang] && DATA[curLang].days) ? DATA[curLang].days[d] : null;
+  const out = [];
+  ((day && day.grammars) || []).forEach(g => {
+    const name = String((g && g.grammar) || '').replace(/\s*\(N[1-5](?:·N[1-5])?\)\s*$/, '').trim();
+    const lead = name.split(/\s+vs\.?\s+/)[0].trim();
+    if (lead) out.push(lead);
+  });
+  if (!out.length) {
+    const topic = (DAY_TOPICS[curLang] || [])[d - 1] || '';
+    if (topic) out.push(topic);
+  }
+  return out;
+}
+function daySheetProgress(d) {
+  const day = (DATA[curLang] && DATA[curLang].days) ? DATA[curLang].days[d] : null;
+  if (!day) return null;
+  const ids = (day.words || []).map(w => w.id).concat((day.sents || []).map(s => s.id)).filter(Boolean);
+  if (!ids.length) return null;
+  let done = 0;
+  ids.forEach(id => { try { if (getState(id) === 'done') done++; } catch (e) {} });
+  return { done: done, total: ids.length };
+}
 function renderDaySheet() {
   const list = document.getElementById('daySheetList');
   if (!list) return;
@@ -18757,19 +18819,66 @@ function renderDaySheet() {
     btn.setAttribute('role', 'option');
     btn.setAttribute('aria-selected', d === curDay ? 'true' : 'false');
     btn.dataset.day = String(d);
+
+    const top = document.createElement('span');
+    top.className = 'day-opt-top';
     const num = document.createElement('span');
     num.className = 'day-opt-num';
     num.textContent = 'Day ' + String(d).padStart(2, '0');
-    const topic = document.createElement('span');
-    topic.className = 'day-opt-topic';
-    topic.textContent = (DAY_TOPICS[curLang] || [])[d - 1] || '';
-    btn.appendChild(num);
-    btn.appendChild(topic);
+    top.appendChild(num);
+    if (d === curDay) {
+      const chk = document.createElement('span');
+      chk.className = 'day-opt-check';
+      chk.setAttribute('aria-hidden', 'true');
+      chk.textContent = '✓';
+      top.appendChild(chk);
+    }
+    const level = daySheetLevelBadge(curLang);
+    if (level) {
+      const lv = document.createElement('span');
+      lv.className = 'day-opt-level';
+      lv.textContent = level;
+      top.appendChild(lv);
+    }
     if (d === latest) {
       const badge = document.createElement('span');
       badge.className = 'day-opt-latest';
       badge.textContent = '최신';
-      btn.appendChild(badge);
+      top.appendChild(badge);
+    }
+    const prog = daySheetProgress(d);
+    if (prog && prog.done > 0) {
+      const pb = document.createElement('span');
+      pb.className = 'day-opt-progress';
+      pb.textContent = prog.done >= prog.total ? '✓' : (prog.done + '/' + prog.total);
+      top.appendChild(pb);
+    }
+    btn.appendChild(top);
+
+    const exprs = daySheetExprs(d);
+    if (exprs.length) {
+      const bot = document.createElement('span');
+      bot.className = 'day-opt-bottom';
+      exprs.slice(0, 2).forEach((t, i) => {
+        if (i > 0) {
+          const dot = document.createElement('span');
+          dot.className = 'day-opt-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          dot.textContent = '·';
+          bot.appendChild(dot);
+        }
+        const ex = document.createElement('span');
+        ex.className = 'day-opt-expr';
+        ex.textContent = t;
+        bot.appendChild(ex);
+      });
+      if (exprs.length > 2) {
+        const more = document.createElement('span');
+        more.className = 'day-opt-more';
+        more.textContent = '외 ' + (exprs.length - 2) + '개';
+        bot.appendChild(more);
+      }
+      btn.appendChild(bot);
     }
     btn.addEventListener('click', () => { selectDay(d); closeDaySheet(); });
     return btn;
