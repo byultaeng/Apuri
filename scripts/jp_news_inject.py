@@ -33,7 +33,33 @@ NEWS_CSS = """  /* 📰 뉴스 탭 (Fluentia JP v36) — 6탭 한 줄 + 뉴스 �
   .news-rate-label { font-size: 11.5px; color: var(--ink-muted); font-weight: 700; margin-right: 2px; }
   .news-rate-btn { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-muted); border-radius: 999px; padding: 6px 11px; min-height: 36px; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; line-height: 1; }
   .news-rate-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); }
-  .news-date-select { margin-top: 8px; width: 100%; min-height: 40px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 10px; font-family: inherit; font-size: 13.5px; font-weight: 700; background: var(--surface); color: var(--ink); }
+  /* v82: 뉴스 날짜 선택 — 문법 탭 '학습 선택'과 같은 카드형 바텀시트 */
+  .news-date-btn { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .news-date-btn-icon { flex: 0 0 auto; font-size: 15px; line-height: 1; }
+  .news-date-btn .day-select-text { font-weight: 800; }
+  .news-date-opt { gap: 6px; }
+  .news-opt-chips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+  .news-opt-chip { display: inline-flex; align-items: center; max-width: 100%; padding: 1px 8px; border-radius: 999px; background: #F1F5F9; color: #475569; font-size: 11.5px; font-weight: 700; line-height: 1.55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .day-opt.current .news-opt-chip { background: #DBEAFE; color: #1D4ED8; }
+  @media (prefers-color-scheme: dark) {
+    .news-opt-chip { background: #334155; color: #CBD5E1; }
+    .day-opt.current .news-opt-chip { background: #1E3A8A; color: #BFDBFE; }
+  }
+  /* v82: 앱 ↔ 블로그 — 일본 여행 회화 가이드 링크 */
+  .news-travel { margin-top: 14px; padding: 12px 12px 11px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .news-travel.hidden { display: none; }
+  .news-travel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 2px 8px; }
+  .news-travel-title { font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.1px; }
+  .news-travel-sub { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+  .news-travel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .news-travel-link { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 9px 9px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-sub); color: var(--ink); text-decoration: none; }
+  .news-travel-link:active { opacity: .82; }
+  .news-travel-link:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+  .ntl-emoji { flex: 0 0 auto; font-size: 17px; line-height: 1; }
+  .ntl-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .ntl-title { font-size: 12.5px; font-weight: 800; line-height: 1.3; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ntl-sub { font-size: 11px; font-weight: 600; line-height: 1.3; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ntl-arrow { flex: 0 0 auto; margin-left: auto; font-size: 11px; font-weight: 800; color: var(--jp); }
   .news-card { padding: 16px; }
   .news-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: var(--ink-muted); font-weight: 700; }
   .news-tag { background: var(--jp-soft); color: var(--jp); }
@@ -74,11 +100,33 @@ NEWS_SECTION_HTML = """  <!-- TAB 6: 📰 NEWS (NHK 실제 뉴스 레벨별 재�
       <div class="news-tools">
         <button type="button" class="filter-btn news-tool-btn active" id="newsFuriBtn" aria-pressed="true">🈶 후리가나 숨기기</button>
       </div>
-      <select id="newsDateSelect" class="news-date-select hidden" aria-label="뉴스 날짜 선택"></select>
+      <button type="button" class="day-select news-date-btn hidden" id="newsDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="newsDateSheet" aria-label="뉴스 날짜 선택"><span class="news-date-btn-icon" aria-hidden="true">📅</span><span class="day-select-text" id="newsDateBtnText"></span><span class="day-select-caret" aria-hidden="true">▼</span></button>
     </div>
     <div id="newsList"></div>
     <p class="news-foot">※ 실제 NHK 뉴스(NHK NEWS WEB)를 학습용으로 레벨에 맞게 다시 쓴 글입니다. 원문 기사는 각 카드의 링크에서 확인할 수 있어요.</p>
+    <section class="news-travel" id="newsTravelGuide" aria-labelledby="newsTravelTitle">
+      <div class="news-travel-head">
+        <span class="news-travel-title" id="newsTravelTitle">✈️ 일본 여행 회화 가이드</span>
+        <span class="news-travel-sub">상황별 해설 글 · 블로그</span>
+      </div>
+      <div class="news-travel-grid">
+        <a class="news-travel-link" href="https://japanese-survival.tistory.com/10" target="_blank" rel="noopener noreferrer"><span class="ntl-emoji" aria-hidden="true">🛫</span><span class="ntl-text"><span class="ntl-title">공항</span><span class="ntl-sub">입국심사·환승</span></span><span class="ntl-arrow" aria-hidden="true">↗</span></a>
+        <a class="news-travel-link" href="https://japanese-survival.tistory.com/12" target="_blank" rel="noopener noreferrer"><span class="ntl-emoji" aria-hidden="true">🚌</span><span class="ntl-text"><span class="ntl-title">공항→시내</span><span class="ntl-sub">버스·전철</span></span><span class="ntl-arrow" aria-hidden="true">↗</span></a>
+        <a class="news-travel-link" href="https://japanese-survival.tistory.com/23" target="_blank" rel="noopener noreferrer"><span class="ntl-emoji" aria-hidden="true">🏨</span><span class="ntl-text"><span class="ntl-title">호텔</span><span class="ntl-sub">체크인·짐 맡기기</span></span><span class="ntl-arrow" aria-hidden="true">↗</span></a>
+        <a class="news-travel-link" href="https://japanese-survival.tistory.com/24" target="_blank" rel="noopener noreferrer"><span class="ntl-emoji" aria-hidden="true">🍜</span><span class="ntl-text"><span class="ntl-title">식당·편의점</span><span class="ntl-sub">주문·계산</span></span><span class="ntl-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </section>
+  <!-- 📰 뉴스 날짜 선택 바텀시트 (v82 · 문법 탭 '학습 선택'과 같은 카드형) -->
+  <div class="day-sheet-overlay hidden" id="newsDateSheet" role="dialog" aria-modal="true" aria-labelledby="newsDateSheetTitle">
+    <div class="day-sheet">
+      <div class="day-sheet-head">
+        <h2 class="day-sheet-title" id="newsDateSheetTitle">📰 날짜 선택</h2>
+        <button type="button" class="day-sheet-close" id="newsDateSheetClose" aria-label="닫기">×</button>
+      </div>
+      <div class="day-sheet-scroll" id="newsDateSheetList" role="listbox" aria-label="뉴스 날짜 목록"></div>
+    </div>
+  </div>
 
 """
 
@@ -147,6 +195,206 @@ NEWS_JS = r"""
     if (btn) btn.classList.toggle('hidden', !avail);
     if (bar) bar.classList.toggle('tabs-6', NEWS_ALL_MODE ? avail : true);
   }
+  /* v82: 뉴스 날짜 선택 — 문법 탭 '학습 선택'과 같은 카드형 바텀시트 (월~일 주 단위 접기/펼치기) */
+  var newsDateGroupOpen = {};
+  var NEWS_WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  function newsParseDate(s) {
+    var p = String(s || '').split('-');
+    if (p.length < 3) return null;
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !m || !d) return null;
+    return new Date(y, m - 1, d);
+  }
+  function newsDateLabel(s) {
+    var dt = newsParseDate(s);
+    if (!dt) return String(s || '');
+    return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + NEWS_WEEKDAYS_KO[dt.getDay()] + ')';
+  }
+  function newsTodayStr() {
+    var n = new Date();
+    return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+  }
+  function newsShortMd(dt) { return (dt.getMonth() + 1) + '.' + dt.getDate(); }
+  function newsWeekKey(s) {
+    var dt = newsParseDate(s);
+    if (!dt) return String(s || '');
+    var offset = (dt.getDay() + 6) % 7;
+    var mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - offset);
+    return mon.getFullYear() + '-' + (mon.getMonth() + 1) + '-' + mon.getDate();
+  }
+  function newsGroupLabel(dates) {
+    var lo = newsParseDate(dates[dates.length - 1]);
+    var hi = newsParseDate(dates[0]);
+    if (!lo || !hi) return dates[dates.length - 1] + ' – ' + dates[0] + ' · ' + dates.length + '개';
+    var range = lo.getFullYear() !== hi.getFullYear()
+      ? (lo.getFullYear() + '.' + newsShortMd(lo) + '–' + hi.getFullYear() + '.' + newsShortMd(hi))
+      : (newsShortMd(lo) + '–' + newsShortMd(hi));
+    return range + ' · ' + dates.length + '개';
+  }
+  function newsDateCount(d) {
+    var ed = (JP_NEWS.byDate && JP_NEWS.byDate[d]) || {};
+    return (ed[newsLevel()] || []).length;
+  }
+  function newsDateChips(d) {
+    var ed = (JP_NEWS.byDate && JP_NEWS.byDate[d]) || {};
+    var arr = ed[newsLevel()] || [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i] || {};
+      var t = String(it.tag || '').trim();
+      if (t) out.push({ emoji: String(it.emoji || '').trim(), tag: t });
+    }
+    return out;
+  }
+  function updateNewsDateBtn() {
+    var btn = document.getElementById('newsDateBtn');
+    if (!btn) return;
+    var dates = JP_NEWS.dates || [];
+    if (dates.length > 1) btn.classList.remove('hidden');
+    else btn.classList.add('hidden');
+    var label = newsDateLabel(newsDate);
+    var extra = '';
+    if (dates[0] && newsDate === dates[0]) extra = newsDate === newsTodayStr() ? ' · 오늘' : ' · 최신';
+    var cnt = newsDateCount(newsDate);
+    var txt = document.getElementById('newsDateBtnText');
+    if (txt) txt.textContent = label + extra + (cnt ? ' · ' + cnt + '편' : '');
+    btn.setAttribute('aria-label', '뉴스 날짜 선택: ' + label + (cnt ? ', ' + cnt + '편' : ''));
+  }
+  function newsDateSheetIsOpen() {
+    var ov = document.getElementById('newsDateSheet');
+    return !!(ov && !ov.classList.contains('hidden'));
+  }
+  function closeNewsDateSheet(restoreFocus) {
+    var ov = document.getElementById('newsDateSheet');
+    if (!ov || ov.classList.contains('hidden')) return;
+    ov.classList.add('hidden');
+    var btn = document.getElementById('newsDateBtn');
+    if (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus !== false) btn.focus();
+    }
+  }
+  function renderNewsDateSheet() {
+    var list = document.getElementById('newsDateSheetList');
+    if (!list) return;
+    var dates = JP_NEWS.dates || [];
+    var latest = dates[0] || '';
+    var today = newsTodayStr();
+    function makeOpt(d) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-opt news-date-opt' + (d === newsDate ? ' current' : '');
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', d === newsDate ? 'true' : 'false');
+      btn.dataset.newsDate = d;
+      var top = document.createElement('span');
+      top.className = 'day-opt-top';
+      var num = document.createElement('span');
+      num.className = 'day-opt-num';
+      num.textContent = newsDateLabel(d);
+      top.appendChild(num);
+      if (d === newsDate) {
+        var chk = document.createElement('span');
+        chk.className = 'day-opt-check';
+        chk.setAttribute('aria-hidden', 'true');
+        chk.textContent = '✓';
+        top.appendChild(chk);
+      }
+      if (d === latest) {
+        var badge = document.createElement('span');
+        badge.className = 'day-opt-latest';
+        badge.textContent = d === today ? '오늘' : '최신';
+        top.appendChild(badge);
+      }
+      var cnt = newsDateCount(d);
+      if (cnt > 0) {
+        var pb = document.createElement('span');
+        pb.className = 'day-opt-progress';
+        pb.textContent = cnt + '편';
+        top.appendChild(pb);
+      }
+      btn.appendChild(top);
+      var chips = newsDateChips(d);
+      if (chips.length) {
+        var bot = document.createElement('span');
+        bot.className = 'news-opt-chips';
+        for (var i = 0; i < chips.length && i < 3; i++) {
+          var chip = document.createElement('span');
+          chip.className = 'news-opt-chip';
+          chip.textContent = (chips[i].emoji ? chips[i].emoji + ' ' : '') + chips[i].tag;
+          bot.appendChild(chip);
+        }
+        if (chips.length > 3) {
+          var more = document.createElement('span');
+          more.className = 'news-opt-chip news-opt-more';
+          more.textContent = '+' + (chips.length - 3);
+          bot.appendChild(more);
+        }
+        btn.appendChild(bot);
+      }
+      btn.addEventListener('click', function () { selectNewsDate(d); });
+      return btn;
+    }
+    list.innerHTML = '';
+    var groups = [];
+    for (var gi = 0; gi < dates.length; gi++) {
+      var key = newsWeekKey(dates[gi]);
+      var g = groups.length ? groups[groups.length - 1] : null;
+      if (!g || g.key !== key) { g = { key: key, dates: [] }; groups.push(g); }
+      g.dates.push(dates[gi]);
+    }
+    groups.forEach(function (g) {
+      var isOpen = !!newsDateGroupOpen[g.key];
+      var gEl = document.createElement('div');
+      gEl.className = 'day-group' + (isOpen ? '' : ' collapsed');
+      var head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'day-group-toggle';
+      head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      var label = document.createElement('span');
+      label.textContent = newsGroupLabel(g.dates);
+      var caret = document.createElement('span');
+      caret.className = 'dg-caret';
+      caret.setAttribute('aria-hidden', 'true');
+      caret.textContent = isOpen ? '▼' : '▶';
+      head.appendChild(label);
+      head.appendChild(caret);
+      head.addEventListener('click', function () {
+        newsDateGroupOpen[g.key] = !newsDateGroupOpen[g.key];
+        gEl.classList.toggle('collapsed', !newsDateGroupOpen[g.key]);
+        head.setAttribute('aria-expanded', newsDateGroupOpen[g.key] ? 'true' : 'false');
+        caret.textContent = newsDateGroupOpen[g.key] ? '▼' : '▶';
+      });
+      var gl = document.createElement('div');
+      gl.className = 'day-group-list';
+      g.dates.forEach(function (d) { gl.appendChild(makeOpt(d)); });
+      gEl.appendChild(head);
+      gEl.appendChild(gl);
+      list.appendChild(gEl);
+    });
+  }
+  function openNewsDateSheet() {
+    var ov = document.getElementById('newsDateSheet');
+    if (!ov) return;
+    newsDateGroupOpen = {};
+    newsDateGroupOpen[newsWeekKey(newsDate)] = true;
+    renderNewsDateSheet();
+    ov.classList.remove('hidden');
+    var btn = document.getElementById('newsDateBtn');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    var cur = ov.querySelector('.news-date-opt.current');
+    if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'center' }); } catch (e) {} }
+    var close = document.getElementById('newsDateSheetClose');
+    if (close) close.focus();
+  }
+  function selectNewsDate(d) {
+    if (d !== newsDate) {
+      try { stopAudio(); } catch (e) {}
+      newsDate = d;
+    }
+    closeNewsDateSheet();
+    renderNews();
+  }
   function renderNews() {
     var list = document.getElementById('newsList');
     var sec = newsTabEl();
@@ -156,20 +404,8 @@ NEWS_JS = r"""
     if (badge) badge.textContent = newsDate;
     var lvlEl = document.getElementById('newsLevelLabel');
     if (lvlEl) lvlEl.textContent = newsLevel() + ' 맞춤 · NHK 뉴스 3건';
-    var sel = document.getElementById('newsDateSelect');
-    if (sel) {
-      var dates = JP_NEWS.dates || [];
-      if (dates.length > 1) {
-        var opts = '';
-        for (var d = 0; d < dates.length; d++) {
-          opts += '<option value="' + escHtml(dates[d]) + '"' + (dates[d] === newsDate ? ' selected' : '') + '>' + escHtml(dates[d]) + (d === 0 ? ' (최신)' : '') + '</option>';
-        }
-        sel.innerHTML = opts;
-        sel.classList.remove('hidden');
-      } else {
-        sel.classList.add('hidden');
-      }
-    }
+    updateNewsDateBtn();
+    if (newsDateSheetIsOpen()) renderNewsDateSheet();
     var items = newsItems();
     var html = '';
     for (var i = 0; i < items.length; i++) {
@@ -243,7 +479,7 @@ NEWS_JS = r"""
     updateNewsTabVisibility();
     _origSwitchTab(t);
     /* 뉴스에서 다른 탭(특히 문법=study: 원래 switchTab 은 study 전환 때 오디오를 멈추지 않음)으로 나가면 뉴스 오디오 정지 */
-    if (wasNews && t !== 'news') { try { stopAudio(); } catch (e) {} }
+    if (wasNews && t !== 'news') { try { stopAudio(); } catch (e) {} closeNewsDateSheet(false); }
     var row = document.getElementById('dayRow');
     if (row) row.classList.toggle('hidden', t === 'news');
     if (t === 'news') renderNews();
@@ -261,11 +497,18 @@ NEWS_JS = r"""
     try { localStorage.setItem(FURI_KEY, newsFuriOn ? '1' : '0'); } catch (e) {}
     applyFurigana();
   });
-  var dateSel = document.getElementById('newsDateSelect');
-  if (dateSel) dateSel.addEventListener('change', function () {
-    try { stopAudio(); } catch (e) {}
-    newsDate = dateSel.value;
-    renderNews();
+  var newsDateBtnEl = document.getElementById('newsDateBtn');
+  if (newsDateBtnEl) newsDateBtnEl.addEventListener('click', function () {
+    if (newsDateSheetIsOpen()) closeNewsDateSheet(); else openNewsDateSheet();
+  });
+  var newsDateCloseEl = document.getElementById('newsDateSheetClose');
+  if (newsDateCloseEl) newsDateCloseEl.addEventListener('click', function () { closeNewsDateSheet(); });
+  var newsDateSheetEl = document.getElementById('newsDateSheet');
+  if (newsDateSheetEl) newsDateSheetEl.addEventListener('click', function (ev) {
+    if (ev.target && ev.target.id === 'newsDateSheet') closeNewsDateSheet();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && newsDateSheetIsOpen()) closeNewsDateSheet();
   });
   var newsListEl = document.getElementById('newsList');
   if (newsListEl) newsListEl.addEventListener('click', function (ev) {
