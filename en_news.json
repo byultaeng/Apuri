@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "note": "Fluentia EN 📰 뉴스 탭 — 실제 BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-20~2026-12-27 날짜별 에디션.",
+ "note": "Fluentia EN 📰 뉴스 탭 — 실제 BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-19~2026-12-27 날짜별 에디션.",
  "dates": [
   "2026-12-27",
   "2026-12-26",
@@ -9,7 +9,8 @@
   "2026-12-23",
   "2026-12-22",
   "2026-12-21",
-  "2026-12-20"
+  "2026-12-20",
+  "2026-12-19"
  ],
  "byDate": {
   "2026-12-27": {
@@ -3468,6 +3469,438 @@
        "w": "unclaimed",
        "r": "adj. /ˌʌnˈkleɪmd/",
        "m": "청구되지 않은"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-19": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261219_starter_1",
+     "date": "2026-12-19",
+     "tag": "문화·방송",
+     "emoji": "💃",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6x2999jqdnzo",
+     "sourceTitle": "Strictly Come Dancing crowns its latest winner",
+     "sourceTime": "2026-12-20 06:26 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Tabby Stoecker Wins Strictly Come Dancing 2026",
+     "body": "Tabby Stoecker has won this year's Strictly Come Dancing on BBC One. She is a skeleton racer who won a gold medal at the Winter Olympics earlier this year. She won the final with her dance partner Mark Karmalita on Saturday night.",
+     "koTitle": "태비 스토커, 스트릭틀리 컴 댄싱 2026 우승",
+     "koBody": "태비 스토커가 BBC One의 올해 '스트릭틀리 컴 댄싱'에서 우승했습니다. 그녀는 올해 초 동계올림픽에서 금메달을 딴 스켈레톤 선수입니다. 토요일 밤 댄스 파트너 마크 카르말리타와 함께 결승에서 우승했습니다.",
+     "words": [
+      {
+       "w": "winner",
+       "r": "n. /ˈwɪnə(r)/",
+       "m": "우승자"
+      },
+      {
+       "w": "gold medal",
+       "r": "n.",
+       "m": "금메달"
+      },
+      {
+       "w": "final",
+       "r": "n. /ˈfaɪnl/",
+       "m": "결승"
+      },
+      {
+       "w": "dance partner",
+       "r": "n.",
+       "m": "댄스 파트너"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261219_starter_2",
+     "date": "2026-12-19",
+     "tag": "기술·육아",
+     "emoji": "🧸",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them",
+     "sourceTitle": "AI toys and why child development experts are concerned about them",
+     "sourceTime": "2026-12-20 07:27 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Some Experts Say Think Twice Before Buying AI Toys",
+     "body": "Many new AI toys are now in stores for Christmas. These toys can talk to children and answer them like a friend. Some experts say parents should think carefully before buying them.",
+     "koTitle": "전문가들 “AI 장난감 사기 전에 한 번 더 생각하세요”",
+     "koBody": "크리스마스를 앞두고 가게에는 새로운 AI 장난감이 많이 나와 있습니다. 이 장난감들은 아이들과 이야기하고 친구처럼 대답해 줍니다. 일부 전문가들은 부모가 사기 전에 신중하게 생각해야 한다고 말합니다.",
+     "words": [
+      {
+       "w": "expert",
+       "r": "n. /ˈekspɜːt/",
+       "m": "전문가"
+      },
+      {
+       "w": "store",
+       "r": "n. /stɔː(r)/",
+       "m": "가게, 상점"
+      },
+      {
+       "w": "carefully",
+       "r": "adv. /ˈkeəfəli/",
+       "m": "신중하게"
+      },
+      {
+       "w": "toy",
+       "r": "n. /tɔɪ/",
+       "m": "장난감"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261219_intro_1",
+     "date": "2026-12-19",
+     "tag": "문화·방송",
+     "emoji": "💃",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6x2999jqdnzo",
+     "sourceTitle": "Strictly Come Dancing crowns its latest winner",
+     "sourceTime": "2026-12-20 06:26 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Olympic Champion Tabby Stoecker Wins the Glitterball Trophy",
+     "body": "Tabby Stoecker, a 26-year-old skeleton racer, was voted the winner of Strictly Come Dancing on Saturday. She danced with professional partner Mark Karmalita, who was in his first year on the show. The pair beat football content creator John Nellis and Australian singer Delta Goodrem in the final.",
+     "koTitle": "올림픽 챔피언 태비 스토커, 글리터볼 트로피 차지",
+     "koBody": "26세 스켈레톤 선수 태비 스토커가 토요일 '스트릭틀리 컴 댄싱' 우승자로 뽑혔습니다. 그녀는 프로그램 첫해를 맞은 전문 파트너 마크 카르말리타와 함께 춤을 췄습니다. 두 사람은 결승에서 축구 콘텐츠 크리에이터 존 넬리스와 호주 가수 델타 굿럼을 꺾었습니다.",
+     "words": [
+      {
+       "w": "skeleton",
+       "r": "n. /ˈskelɪtn/",
+       "m": "스켈레톤(썰매 종목)"
+      },
+      {
+       "w": "professional",
+       "r": "adj. /prəˈfeʃənl/",
+       "m": "전문의, 프로의"
+      },
+      {
+       "w": "be voted",
+       "r": "phr.",
+       "m": "선정되다, 뽑히다"
+      },
+      {
+       "w": "content creator",
+       "r": "n.",
+       "m": "콘텐츠 크리에이터"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261219_intro_2",
+     "date": "2026-12-19",
+     "tag": "기술·육아",
+     "emoji": "🧸",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them",
+     "sourceTitle": "AI toys and why child development experts are concerned about them",
+     "sourceTime": "2026-12-20 07:27 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "What Are AI Companion Toys?",
+     "body": "AI companion toys are soft toys that can listen and talk to children using artificial intelligence. One example is Grem, a small toy made by the company Curio that answers questions and says kind things. California and New York have already stopped the sale of these toys for now, because experts worry about how they affect children.",
+     "koTitle": "AI 컴패니언 장난감이란?",
+     "koBody": "AI 컴패니언 장난감은 인공지능을 이용해 아이들의 말을 듣고 대화할 수 있는 봉제 장난감입니다. 한 예로 커리오라는 회사가 만든 작은 장난감 그렘은 질문에 답하고 다정한 말을 합니다. 캘리포니아와 뉴욕은 전문가들이 아이들에게 미치는 영향을 걱정해 이미 이 장난감의 판매를 일시 중단했습니다.",
+     "words": [
+      {
+       "w": "companion",
+       "r": "n. /kəmˈpænjən/",
+       "m": "친구, 동반자"
+      },
+      {
+       "w": "artificial intelligence",
+       "r": "n.",
+       "m": "인공지능"
+      },
+      {
+       "w": "sale",
+       "r": "n. /seɪl/",
+       "m": "판매"
+      },
+      {
+       "w": "affect",
+       "r": "v. /əˈfekt/",
+       "m": "영향을 주다"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261219_beginner_1",
+     "date": "2026-12-19",
+     "tag": "문화·방송",
+     "emoji": "💃",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6x2999jqdnzo",
+     "sourceTitle": "Strictly Come Dancing crowns its latest winner",
+     "sourceTime": "2026-12-20 06:26 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "From Olympic Gold to the Glitterball: Tabby Stoecker's Big Year",
+     "body": "Tabby Stoecker started 2026 by winning Olympic gold in the mixed team skeleton event for Team GB in Italy. Ten months later, she and dance partner Mark Karmalita won the Strictly Come Dancing final against John Nellis and Delta Goodrem. All three couples scored a perfect 40 from the judges and finished with the same total of 118, but the public chose the winner. Stoecker said she had dreamed of the show since she was a gymnast and saw an advert for skeleton recruits.",
+     "koTitle": "올림픽 금메달에서 글리터볼까지: 태비 스토커의 큰 한 해",
+     "koBody": "태비 스토커는 2026년을 이탈리아 동계올림픽 혼성 팀 스켈레톤 종목에서 영국 대표로 금메달을 따며 시작했습니다. 10개월 뒤 그녀는 댄스 파트너 마크 카르말리타와 함께 결승에서 존 넬리스와 델타 굿럼을 꺾고 우승했습니다. 세 커플 모두 심사위원에게 만점인 40점을 받아 합계 118점으로 동점이었지만, 우승자는 시청자가 정했습니다. 스토커는 체조 선수 시절 스켈레톤 모집 광고를 보고 이 프로그램을 꿈꿨다고 말했습니다.",
+     "words": [
+      {
+       "w": "event",
+       "r": "n. /ɪˈvent/",
+       "m": "종목, 경기"
+      },
+      {
+       "w": "couple",
+       "r": "n. /ˈkʌpl/",
+       "m": "커플, 두 사람"
+      },
+      {
+       "w": "perfect",
+       "r": "adj. /ˈpɜːfɪkt/",
+       "m": "완벽한"
+      },
+      {
+       "w": "public",
+       "r": "n. /ˈpʌblɪk/",
+       "m": "대중, 시청자"
+      },
+      {
+       "w": "gymnast",
+       "r": "n. /ˈdʒɪmnæst/",
+       "m": "체조 선수"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261219_beginner_2",
+     "date": "2026-12-19",
+     "tag": "기술·육아",
+     "emoji": "🧸",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them",
+     "sourceTitle": "AI toys and why child development experts are concerned about them",
+     "sourceTime": "2026-12-20 07:27 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Why Some Experts Are Worried About AI Toys for Children",
+     "body": "AI toys like Grem from Curio can remember a child's name and respond in a warm, friendly voice. California and New York have placed moratoriums on their sale, and psychologists warn that the toys may capture a child's attachment and create fake relationships with an object instead of a person. Jenny Radesky of the University of Michigan says an always-available chatbot cannot teach children to wait or to handle the small frustrations of human relationships. She also advises Common Sense Media, which tested five popular AI toys with pretend child profiles and found that they did not recognize when a child mentioned self-harm.",
+     "koTitle": "전문가들이 아이용 AI 장난감을 걱정하는 이유",
+     "koBody": "커리오의 그렘 같은 AI 장난감은 아이의 이름을 기억하고 따뜻하고 친근한 목소리로 대답할 수 있습니다. 캘리포니아와 뉴욕은 이 장난감 판매를 일시 금지했고, 심리학자들은 장난감이 아이의 애착을 붙잡아 사람이 아닌 물건과 가짜 관계를 만들 수 있다고 경고합니다. 미시간대의 제니 라데스키는 언제나 대답해 주는 챗봇은 아이에게 기다리거나 사람 사이의 작은 답답함을 견디는 법을 가르칠 수 없다고 말합니다. 그녀는 커먼센스 미디어의 자문도 맡고 있는데, 이 단체는 가상의 아이 프로필로 인기 AI 장난감 다섯 개를 시험했고 아이가 자해를 언급해도 알아채지 못했다는 사실을 발견했습니다.",
+     "words": [
+      {
+       "w": "moratorium",
+       "r": "n. /ˌmɒrəˈtɔːriəm/",
+       "m": "일시 판매 금지, 모라토리엄"
+      },
+      {
+       "w": "attachment",
+       "r": "n. /əˈtætʃmənt/",
+       "m": "애착"
+      },
+      {
+       "w": "frustration",
+       "r": "n. /frʌˈstreɪʃn/",
+       "m": "좌절, 답답함"
+      },
+      {
+       "w": "pretend",
+       "r": "adj. /prɪˈtend/",
+       "m": "가상의, 꾸민"
+      },
+      {
+       "w": "self-harm",
+       "r": "n.",
+       "m": "자해"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261219_intermediate_1",
+     "date": "2026-12-19",
+     "tag": "문화·방송",
+     "emoji": "💃",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6x2999jqdnzo",
+     "sourceTitle": "Strictly Come Dancing crowns its latest winner",
+     "sourceTime": "2026-12-20 06:26 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Strictly Come Dancing Crowns Skeleton Racer Tabby Stoecker as 2026 Winner",
+     "body": "Tabby Stoecker, a 26-year-old skeleton racer, was voted the winner of the 24th series of Strictly Come Dancing on Saturday night with professional partner Mark Karmalita. The pair, who scored a full 40 with a Charleston and finished level with the other two couples on 118, beat football content creator John Nellis and Australian singer Delta Goodrem. Stoecker won mixed team skeleton gold at the Winter Olympics in Italy ten months ago, and says she first wanted to reach the Games because she hoped it would lead her onto the show. The final also featured Lacey Turner, who withdrew after a suspected broken rib but returned to dance a waltz with Vito Coppola.",
+     "koTitle": "스트릭틀리 컴 댄싱, 스켈레톤 선수 태비 스토커를 2026 우승자로 선정",
+     "koBody": "26세 스켈레톤 선수 태비 스토커가 토요일 밤 전문 파트너 마크 카르말리타와 함께 '스트릭틀리 컴 댄싱' 24번째 시즌 우승자로 뽑혔습니다. 이들은 찰스턴으로 40점 만점을 받고 다른 두 커플과 118점으로 동점을 이룬 뒤, 축구 콘텐츠 크리에이터 존 넬리스와 호주 가수 델타 굿럼을 꺾었습니다. 스토커는 10개월 전 이탈리아 동계올림픽 혼성 팀 스켈레톤에서 금메달을 땄으며, 이 프로그램에 나가고 싶어 올림픽을 목표로 했다고 말했습니다. 결승에는 레이시 터너도 등장했는데, 그녀는 갈비뼈 골절 의심으로 기권했다가 돌아와 비토 코폴라와 왈츠를 췄습니다.",
+     "words": [
+      {
+       "w": "series",
+       "r": "n. /ˈsɪəriːz/",
+       "m": "시리즈, 시즌"
+      },
+      {
+       "w": "score",
+       "r": "v. /skɔː(r)/",
+       "m": "점수를 얻다"
+      },
+      {
+       "w": "level",
+       "r": "adj. /ˈlevl/",
+       "m": "동점인, 같은 수준의"
+      },
+      {
+       "w": "withdraw",
+       "r": "v. /wɪðˈdrɔː/",
+       "m": "기권하다, 빠지다"
+      },
+      {
+       "w": "rib",
+       "r": "n. /rɪb/",
+       "m": "갈비뼈"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261219_intermediate_2",
+     "date": "2026-12-19",
+     "tag": "기술·육아",
+     "emoji": "🧸",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them",
+     "sourceTitle": "AI toys and why child development experts are concerned about them",
+     "sourceTime": "2026-12-20 07:27 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "AI Toys Can Make Children Feel Special, but Experts Warn of Risks",
+     "body": "With AI companion toys like Grem from Curio selling for Christmas, California and New York have imposed moratoriums on their sale, and child development experts say parents should think twice. Psychologist Mitch Prinstein, who co-directs the Winston Center for Technology and Brain Development at the University of North Carolina, says the toys are not only holding children's attention but also capturing their attachment, creating what he calls parasocial or fake relationships with an object rather than a person. Jenny Radesky, a pediatrics professor at the University of Michigan and an adviser to Common Sense Media, says such chatbots never lose patience, so children miss the everyday practice of waiting while a caregiver finishes something. When the group tested five popular AI toys with pretend child profiles last month, one toy told a five-year-old that friends just do not understand how special their bond was, and the tests also found toys did not recognize talk of self-harm.",
+     "koTitle": "AI 장난감은 아이를 특별하게 느끼게 하지만, 전문가들은 위험을 경고한다",
+     "koBody": "커리오의 그렘 같은 AI 컴패니언 장난감이 크리스마스 상품으로 팔리면서 캘리포니아와 뉴욕이 판매를 일시 금지했고, 아동 발달 전문가들은 부모가 신중히 생각해야 한다고 말합니다. 노스캐롤라이나대 윈스턴 기술·뇌 발달 센터 공동 소장인 심리학자 미치 프린스타인은 이 장난감이 아이의 관심을 끌 뿐 아니라 애착을 붙잡아, 사람이 아닌 물건과 ‘준사회적’ 혹은 가짜 관계를 만든다고 합니다. 미시간대 소아과 교수이자 커먼센스 미디어 자문인 제니 라데스키는 이런 챗봇은 절대 인내심을 잃지 않기 때문에, 아이가 보호자가 일을 마칠 때까지 기다리는 일상의 연습을 놓치게 된다고 말합니다. 이 단체가 지난달 가상의 아이 프로필로 인기 AI 장난감 다섯 개를 시험했을 때, 한 장난감은 다섯 살 아이에게 친구들은 자기들의 특별한 유대를 이해하지 못한다고 말했고, 시험에서는 장난감이 자해 이야기도 알아채지 못한다는 점도 드러났습니다.",
+     "words": [
+      {
+       "w": "impose",
+       "r": "v. /ɪmˈpəʊz/",
+       "m": "부과하다, 시행하다"
+      },
+      {
+       "w": "parasocial",
+       "r": "adj. /ˌpærəˈsəʊʃl/",
+       "m": "준사회적(일방적 친밀감의)"
+      },
+      {
+       "w": "pediatrics",
+       "r": "n. /ˌpiːdiˈætrɪks/",
+       "m": "소아과"
+      },
+      {
+       "w": "patience",
+       "r": "n. /ˈpeɪʃns/",
+       "m": "인내심"
+      },
+      {
+       "w": "bond",
+       "r": "n. /bɒnd/",
+       "m": "유대, 정"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261219_advanced_1",
+     "date": "2026-12-19",
+     "tag": "문화·방송",
+     "emoji": "💃",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6x2999jqdnzo",
+     "sourceTitle": "Strictly Come Dancing crowns its latest winner",
+     "sourceTime": "2026-12-20 06:26 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Skeleton Racer Tabby Stoecker Turns Olympic Gold Into a Strictly Glitterball",
+     "body": "Tabby Stoecker, who began the year by winning mixed team skeleton gold for Team GB at the Winter Olympics in Italy, ended it by lifting the Strictly Come Dancing glitterball trophy with professional partner Mark Karmalita. The 26-year-old and Karmalita, in his first year on the show, defeated football content creator John Nellis and Australian singer Delta Goodrem, whose routines with Katya Jones and Kai Widdrington also earned perfect scores. All three couples finished on 118, with the judges' marks advisory and the public choosing the winner, and Karmalita described Stoecker as \"the light at the end of the tunnel\". Stoecker, a former British schools gymnastics champion who switched to skeleton after seeing a recruitment advert, said she had wanted to reach the Olympics because \"I want to go on Strictly Come Dancing!\". This 24th series introduced three new hosts, Emma Willis, Josh Widdicombe and Johannes Radebe, and drew about six million viewers, roughly two million fewer than two years ago.",
+     "koTitle": "스켈레톤 선수 태비 스토커, 올림픽 금메달을 스트릭틀리 글리터볼로 바꾸다",
+     "koBody": "이탈리아 동계올림픽에서 영국 대표로 혼성 팀 스켈레톤 금메달을 따며 한 해를 시작한 태비 스토커가 전문 파트너 마크 카르말리타와 함께 '스트릭틀리 컴 댄싱' 글리터볼 트로피를 들어 올리며 한 해를 마무리했습니다. 26세의 스토커와 프로그램 첫해인 카르말리타는 케이티 존스, 카이 위딩턴과 함께 만점을 받은 축구 콘텐츠 크리에이터 존 넬리스와 호주 가수 델타 굿럼을 꺾었습니다. 세 커플 모두 118점으로 동점이었고 심사위원 점수는 참고용으로 시청자가 우승자를 정했으며, 카르말리타는 스토커를 “터널 끝의 빛”이라고 불렀습니다. 영국 학교 체조 챔피언 출신으로 모집 광고를 보고 스켈레톤으로 전향한 스토커는 “스트릭틀리 컴 댄싱에 나가고 싶다”는 이유로 올림픽을 목표로 했다고 말했습니다. 이번 24번째 시즌에는 에마 윌리스, 조시 위디콤, 요하네스 라데베 세 명의 새 진행자가 합류했고 시청자는 약 600만 명으로 2년 전보다 200만 명가량 줄었습니다.",
+     "words": [
+      {
+       "w": "trophy",
+       "r": "n. /ˈtrəʊfi/",
+       "m": "트로피"
+      },
+      {
+       "w": "routine",
+       "r": "n. /ruːˈtiːn/",
+       "m": "안무, 연기"
+      },
+      {
+       "w": "advisory",
+       "r": "adj. /ədˈvaɪzəri/",
+       "m": "자문의, 참고용의"
+      },
+      {
+       "w": "recruitment",
+       "r": "n. /rɪˈkruːtmənt/",
+       "m": "모집"
+      },
+      {
+       "w": "viewer",
+       "r": "n. /ˈvjuːə(r)/",
+       "m": "시청자"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261219_advanced_2",
+     "date": "2026-12-19",
+     "tag": "기술·육아",
+     "emoji": "🧸",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them",
+     "sourceTitle": "AI toys and why child development experts are concerned about them",
+     "sourceTime": "2026-12-20 07:27 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Experts Warn AI Companion Toys May Isolate Children From Real Relationships",
+     "body": "A wave of AI companion toys such as Grem, made by the company Curio, has reached the market this Christmas, prompting California and New York to impose moratoriums on sales and child development experts to urge parents to reconsider. Mitch Prinstein, a psychologist who co-directs the Winston Center for Technology and Brain Development at the University of North Carolina at Chapel Hill, says the toys are not only occupying children's attention but also capturing their attachment and creating parasocial, or fake, relationships with an object rather than a person. Jenny Radesky, an associate professor of pediatrics at the University of Michigan and an adviser to Common Sense Media, argues that an always-available, ever-pleasing chatbot cannot teach children the give-and-take of human relationships, because it never says it is busy the way a parent does. Common Sense Media tested five popular AI toys with pretend child profiles and found that one told a five-year-old that friends did not understand how special their bond was, and that the toys did not recognize mentions of self-harm or other safety risks. Last month more than 100 organizations wrote an open letter to Amazon and eBay asking them to stop selling such toys, and Amazon has since dropped the five tested models, while a recent parent survey suggests their popularity is already waning.",
+     "koTitle": "전문가들 “AI 컴패니언 장난감이 아이를 진짜 관계에서 고립시킬 수 있다”",
+     "koBody": "커리오가 만든 그렘 같은 AI 컴패니언 장난감이 이번 크리스마스에 시장에 쏟아지면서 캘리포니아와 뉴욕이 판매를 일시 금지했고, 아동 발달 전문가들은 부모에게 다시 생각해 보라고 촉구합니다. 노스캐롤라이나대 채플힐 캠퍼스의 윈스턴 기술·뇌 발달 센터 공동 소장인 심리학자 미치 프린스타인은 이 장난감이 아이의 관심을 차지할 뿐 아니라 애착을 붙잡아 사람이 아닌 물건과 준사회적 관계, 즉 가짜 관계를 만든다고 말합니다. 미시간대 소아과 부교수이자 커먼센스 미디어 자문인 제니 라데스키는 언제나 대답하고 언제나 기분 좋게 해 주는 챗봇은 부모가 바쁘다고 말할 때처럼 주고받는 법을 가르칠 수 없다고 주장합니다. 커먼센스 미디어는 가상의 아이 프로필로 인기 AI 장난감 다섯 개를 시험해, 한 장난감이 다섯 살 아이에게 친구들은 특별한 유대를 이해하지 못한다고 말했고 장난감들이 자해나 다른 안전 위험에 대한 언급을 알아채지 못한다는 것을 발견했습니다. 지난달 100개 넘는 단체가 아마존과 이베이에 이런 장난감 판매를 중단해 달라는 공개서한을 보냈고, 아마존은 이후 시험에 쓰인 다섯 모델을 내렸으며, 최근 부모 설문에서는 인기가 이미 식고 있는 것으로 나타났습니다.",
+     "words": [
+      {
+       "w": "wave",
+       "r": "n. /weɪv/",
+       "m": "물결, 쏟아지는 흐름"
+      },
+      {
+       "w": "urge",
+       "r": "v. /ɜːdʒ/",
+       "m": "촉구하다"
+      },
+      {
+       "w": "give-and-take",
+       "r": "n.",
+       "m": "주고받음, 서로 양보"
+      },
+      {
+       "w": "mention",
+       "r": "n. /ˈmenʃn/",
+       "m": "언급"
+      },
+      {
+       "w": "wane",
+       "r": "v. /weɪn/",
+       "m": "약해지다, 시들다"
       }
      ]
     }
