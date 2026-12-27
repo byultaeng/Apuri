@@ -1,13 +1,14 @@
 {
  "date": "2026-12-27",
- "note": "Fluentia EN 📰 뉴스 탭 — 실제 BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-22~27 날짜별 에디션.",
+ "note": "Fluentia EN 📰 뉴스 탭 — 실제 BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-21~2026-12-27 날짜별 에디션.",
  "dates": [
   "2026-12-27",
   "2026-12-26",
   "2026-12-25",
   "2026-12-24",
   "2026-12-23",
-  "2026-12-22"
+  "2026-12-22",
+  "2026-12-21"
  ],
  "byDate": {
   "2026-12-27": {
@@ -2602,6 +2603,443 @@
        "w": "patch",
        "r": "n. /pætʃ/",
        "m": "작은 구역, 한 조각"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-21": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261221_starter_1",
+     "date": "2026-12-21",
+     "tag": "자연",
+     "emoji": "🐟",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmdeey54xyj5o",
+     "sourceTitle": "Scientists examine giant fish found by dog walker",
+     "sourceTime": "2026-12-21 20:53 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "A Giant Fish Washes Up on a British Beach",
+     "body": "A dog walker found a huge fish on a beach in England. It is an ocean sunfish, a fish that usually lives in warm water. Scientists are now studying the 56kg fish to learn how it died.",
+     "koTitle": "영국 해변에 떠밀려 온 거대한 물고기",
+     "koBody": "영국의 한 해변에서 개를 산책시키던 사람이 거대한 물고기를 발견했습니다. 평소 따뜻한 물에 사는 개복치입니다. 과학자들은 이 56kg짜리 물고기가 어떻게 죽었는지 알아보려고 연구하고 있습니다.",
+     "words": [
+      {
+       "w": "ocean sunfish",
+       "r": "n.",
+       "m": "개복치"
+      },
+      {
+       "w": "huge",
+       "r": "adj. /hjuːdʒ/",
+       "m": "거대한"
+      },
+      {
+       "w": "beach",
+       "r": "n. /biːtʃ/",
+       "m": "해변"
+      },
+      {
+       "w": "study",
+       "r": "v. /ˈstʌdi/",
+       "m": "연구하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261221_starter_2",
+     "date": "2026-12-21",
+     "tag": "환경",
+     "emoji": "🌊",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/21/nx-s1-6062399/el-nino-flooding-san-rafael",
+     "sourceTitle": "El Niño flooding raises a tough question: should communities move?",
+     "sourceTime": "2026-12-21 19:00 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "High Tides Bring Floods to a California Neighborhood",
+     "body": "Very high tides flooded streets in San Rafael, California, in late November. This year's tides are extra high because of a strong El Niño. Now the city is thinking about how to protect homes near the water.",
+     "koTitle": "높은 조수가 캘리포니아 한 동네에 물난리를 일으키다",
+     "koBody": "지난 11월 말 미국 캘리포니아주 샌러파엘에서 매우 높은 조수로 거리가 물에 잠겼습니다. 올해는 강한 엘니뇨 때문에 조수가 유난히 높습니다. 이제 시는 물가 근처의 집들을 어떻게 보호할지 고민하고 있습니다.",
+     "words": [
+      {
+       "w": "tide",
+       "r": "n. /taɪd/",
+       "m": "조수, 밀물"
+      },
+      {
+       "w": "flood",
+       "r": "v. /flʌd/",
+       "m": "침수시키다"
+      },
+      {
+       "w": "protect",
+       "r": "v. /prəˈtekt/",
+       "m": "보호하다"
+      },
+      {
+       "w": "home",
+       "r": "n. /həʊm/",
+       "m": "집"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261221_intro_1",
+     "date": "2026-12-21",
+     "tag": "자연",
+     "emoji": "🐟",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmdeey54xyj5o",
+     "sourceTitle": "Scientists examine giant fish found by dog walker",
+     "sourceTime": "2026-12-21 20:53 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Scientists Study a Sunfish Found on an Essex Beach",
+     "body": "A dog walker discovered a young ocean sunfish on Clacton beach in Essex on Thursday. The fish was 1.3 metres long, weighed 56 kilograms and was covered in parasites. Marine scientists at the University of Essex are trying to find out how it died and why it came to Britain in winter.",
+     "koTitle": "에식스 해변에서 발견된 개복치를 연구하는 과학자들",
+     "koBody": "목요일 에식스주 클랙턴 해변에서 개를 산책시키던 사람이 어린 개복치를 발견했습니다. 물고기는 길이 1.3m, 무게 56kg이었고 기생충이 가득했습니다. 에식스대 해양과학자들은 이것이 어떻게 죽었고 왜 겨울에 영국에 왔는지 알아내려고 합니다.",
+     "words": [
+      {
+       "w": "discover",
+       "r": "v. /dɪˈskʌvə(r)/",
+       "m": "발견하다"
+      },
+      {
+       "w": "parasite",
+       "r": "n. /ˈpærəsaɪt/",
+       "m": "기생충"
+      },
+      {
+       "w": "marine",
+       "r": "adj. /məˈriːn/",
+       "m": "바다의"
+      },
+      {
+       "w": "winter",
+       "r": "n. /ˈwɪntə(r)/",
+       "m": "겨울"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261221_intro_2",
+     "date": "2026-12-21",
+     "tag": "환경",
+     "emoji": "🌊",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/21/nx-s1-6062399/el-nino-flooding-san-rafael",
+     "sourceTitle": "El Niño flooding raises a tough question: should communities move?",
+     "sourceTime": "2026-12-21 19:00 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "California City Weighs How to Protect Homes From Rising Water",
+     "body": "In late November, San Francisco Bay rose nearly a foot higher than normal during a king tide, and water spilled into an apartment complex in San Rafael. Two more king tides are expected this winter because of El Niño. The city is considering sea walls and other projects to protect the waterfront, but some buildings may have to be moved.",
+     "koTitle": "캘리포니아 도시, 불어나는 물로부터 집을 지킬 방법을 고민하다",
+     "koBody": "지난 11월 말 킹타이드 동안 샌프란시스코만의 수위가 평소보다 약 30cm 높아지면서 샌러파엘의 한 아파트 단지로 물이 넘쳐 들어왔습니다. 엘니뇨 때문에 이번 겨울에도 킹타이드가 두 번 더 예상됩니다. 시는 해벽 등 물가를 보호할 사업을 검토하고 있지만, 일부 건물은 옮겨야 할 수도 있습니다.",
+     "words": [
+      {
+       "w": "rise",
+       "r": "v. /raɪz/",
+       "m": "오르다"
+      },
+      {
+       "w": "spill",
+       "r": "v. /spɪl/",
+       "m": "넘치다"
+      },
+      {
+       "w": "apartment",
+       "r": "n. /əˈpɑːtmənt/",
+       "m": "아파트"
+      },
+      {
+       "w": "sea wall",
+       "r": "n.",
+       "m": "방파제, 해벽"
+      },
+      {
+       "w": "waterfront",
+       "r": "n. /ˈwɔːtəfrʌnt/",
+       "m": "수변, 물가"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261221_beginner_1",
+     "date": "2026-12-21",
+     "tag": "자연",
+     "emoji": "🐟",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmdeey54xyj5o",
+     "sourceTitle": "Scientists examine giant fish found by dog walker",
+     "sourceTime": "2026-12-21 20:53 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Why Did a Giant Tropical Fish Turn Up in England in December?",
+     "body": "Ocean sunfish usually swim in warm waters and visit Britain in summer to eat jellyfish, so finding one on an Essex beach in December was a real surprise. The young female was 1.3 metres long and weighed 56 kilograms, about as much as a typical adult German shepherd. Scientists at the University of Essex are now studying the fish and will examine its stomach to see what it ate and whether plastic pollution played a part. The species is the second largest bony fish in the world.",
+     "koTitle": "12월 영국에 거대한 열대 물고기가 나타난 이유는?",
+     "koBody": "개복치는 보통 따뜻한 바다에서 헤엄치며 여름에 해파리를 먹으러 영국을 찾습니다. 그래서 12월 에식스 해변에서 발견된 것은 정말 놀라운 일이었습니다. 어린 암컷은 길이 1.3m, 무게 56kg으로 보통 성인 저먼 셰퍼드만 했습니다. 에식스대 과학자들은 위 내용물을 조사해 무엇을 먹었는지, 플라스틱 오염이 영향을 줬는지 살펴봅니다. 개복치는 세계에서 두 번째로 큰 경골어류입니다.",
+     "words": [
+      {
+       "w": "jellyfish",
+       "r": "n. /ˈdʒelifɪʃ/",
+       "m": "해파리"
+      },
+      {
+       "w": "surprise",
+       "r": "n. /səˈpraɪz/",
+       "m": "놀라움"
+      },
+      {
+       "w": "examine",
+       "r": "v. /ɪɡˈzæmɪn/",
+       "m": "조사하다"
+      },
+      {
+       "w": "pollution",
+       "r": "n. /pəˈluːʃn/",
+       "m": "오염"
+      },
+      {
+       "w": "species",
+       "r": "n. /ˈspiːʃiːz/",
+       "m": "종"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261221_beginner_2",
+     "date": "2026-12-21",
+     "tag": "환경",
+     "emoji": "🌊",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/21/nx-s1-6062399/el-nino-flooding-san-rafael",
+     "sourceTitle": "El Niño flooding raises a tough question: should communities move?",
+     "sourceTime": "2026-12-21 19:00 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "El Niño Floods Force a California City to Ask: Should People Move?",
+     "body": "San Rafael's Canal neighborhood sits below the high tide line, and late November's king tide pushed bay water into its apartment buildings. With two more king tides expected this winter, the city is planning shoreline protections that could cost hundreds of millions of dollars. Because so much of the waterfront is already built, some buildings might need to be elevated or moved. Community groups say the city should build new housing first so that residents are not forced out.",
+     "koTitle": "엘니뇨 홍수로 캘리포니아 한 도시가 던진 질문: 사람들이 이사 가야 하나?",
+     "koBody": "샌러파엘의 캐널 동네는 만조선보다 낮은 곳에 있고, 지난 11월 말 킹타이드로 만의 물이 아파트 건물로 밀려들었습니다. 이번 겨울에도 킹타이드가 두 번 더 올 전망이라 시는 수억 달러가 들 수 있는 해안 보호 계획을 세우고 있습니다. 물가가 이미 많이 지어져 있어 일부 건물은 높이거나 옮겨야 할 수 있습니다. 주민 단체들은 주민들이 쫓겨나지 않도록 새 주택을 먼저 지어야 한다고 말합니다.",
+     "words": [
+      {
+       "w": "neighborhood",
+       "r": "n. /ˈneɪbəhʊd/",
+       "m": "동네, 지역"
+      },
+      {
+       "w": "shoreline",
+       "r": "n. /ˈʃɔːlaɪn/",
+       "m": "해안선"
+      },
+      {
+       "w": "elevate",
+       "r": "v. /ˈelɪveɪt/",
+       "m": "높이다"
+      },
+      {
+       "w": "housing",
+       "r": "n. /ˈhaʊzɪŋ/",
+       "m": "주택"
+      },
+      {
+       "w": "resident",
+       "r": "n. /ˈrezɪdənt/",
+       "m": "주민"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261221_intermediate_1",
+     "date": "2026-12-21",
+     "tag": "자연",
+     "emoji": "🐟",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmdeey54xyj5o",
+     "sourceTitle": "Scientists examine giant fish found by dog walker",
+     "sourceTime": "2026-12-21 20:53 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "A Rare Winter Stranding of an Ocean Sunfish",
+     "body": "A dog walker found a young female ocean sunfish on Clacton beach in Essex last Thursday. At 1.3 metres long and 56 kilograms, the fish was riddled with parasites, and its appearance in December surprised local scientists. Dr Anna Sturrock from the University of Essex said the animal was a long way from home, since ocean sunfish normally visit British waters in summer to feed on jellyfish. She added that strandings like this give researchers a rare window into animals that spend almost their whole lives far out at sea, and the fish's stomach will be tested for signs of plastic pollution.",
+     "koTitle": "드문 겨울 개복치 좌초",
+     "koBody": "지난 목요일 에식스주 클랙턴 해변에서 개를 산책시키던 사람이 어린 암컷 개복치를 발견했습니다. 길이 1.3m, 무게 56kg인 이 물고기는 기생충이 가득했고, 12월에 나타난 것이 지역 과학자들을 놀라게 했습니다. 에식스대 안나 스터록 박사는 개복치가 보통 여름에 해파리를 먹으러 영국 바다를 찾기 때문에 이 개체가 집에서 멀리 왔다고 말했습니다. 그녀는 이런 좌초가 거의 평생 먼 바다에서 사는 동물을 들여다볼 드문 창이 된다며, 위를 검사해 플라스틱 오염의 흔적을 확인할 것이라고 덧붙였습니다.",
+     "words": [
+      {
+       "w": "riddled with",
+       "r": "phr.",
+       "m": "~로 가득한"
+      },
+      {
+       "w": "stranding",
+       "r": "n. /ˈstrændɪŋ/",
+       "m": "좌초, 떠밀려 옴"
+      },
+      {
+       "w": "feed on",
+       "r": "phr.",
+       "m": "~을 먹다"
+      },
+      {
+       "w": "rare",
+       "r": "adj. /reə(r)/",
+       "m": "드문"
+      },
+      {
+       "w": "sign",
+       "r": "n. /saɪn/",
+       "m": "징후, 흔적"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261221_intermediate_2",
+     "date": "2026-12-21",
+     "tag": "환경",
+     "emoji": "🌊",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/21/nx-s1-6062399/el-nino-flooding-san-rafael",
+     "sourceTitle": "El Niño flooding raises a tough question: should communities move?",
+     "sourceTime": "2026-12-21 19:00 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "A Flooded California Neighborhood Faces a Hard Choice",
+     "body": "When a king tide supercharged by El Niño raised San Francisco Bay nearly a foot above normal in late November, water spilled over the shoreline at an apartment complex in San Rafael's Canal neighborhood, where much of the land already lies below high tide level. The city is developing flood protection plans that could include sea walls, levees or pulling back from the waterfront, but a project of that scale would involve around 100 property owners, take decades and cost between 600 million and 1.8 billion dollars. Some buildings and apartments may need to be removed or elevated, raising fears that residents could be displaced in a county where housing is already scarce and expensive. Community groups are asking the city to build new housing before the shoreline work begins, and residents say the king tides have turned a distant worry about sea level rise into an emergency happening now.",
+     "koTitle": "물에 잠긴 캘리포니아 동네가 마주한 어려운 선택",
+     "koBody": "지난 11월 말 엘니뇨로 힘을 받은 킹타이드가 샌프란시스코만의 수위를 평소보다 약 30cm 높였을 때, 대부분이 이미 만조선 아래에 있는 샌러파엘 캐널 동네의 한 아파트 단지로 물이 넘쳐 해안선을 넘었습니다. 시는 해벽이나 제방, 물가에서 물러나는 방안 등을 담은 홍수 방지 계획을 세우고 있지만, 그 정도 규모의 사업은 소유주 약 100명이 참여해야 하고 수십 년이 걸리며 비용은 6억~18억 달러에 이릅니다. 일부 건물과 아파트는 철거하거나 높여야 할 수 있어 주택이 이미 부족하고 비싼 이 카운티에서 주민들이 밀려날 수 있다는 우려가 커지고 있습니다. 주민 단체들은 해안 공사 전에 새 주택을 먼저 지으라고 요구하며, 주민들은 킹타이드 때문에 해수면 상승이라는 먼 걱정이 지금 벌어지는 긴급 상황이 됐다고 말합니다.",
+     "words": [
+      {
+       "w": "supercharge",
+       "r": "v. /ˈsuːpətʃɑːdʒ/",
+       "m": "강화하다, 가중시키다"
+      },
+      {
+       "w": "levee",
+       "r": "n. /ˈlevi/",
+       "m": "제방"
+      },
+      {
+       "w": "displace",
+       "r": "v. /dɪsˈpleɪs/",
+       "m": "쫓아내다, 떠나게 하다"
+      },
+      {
+       "w": "scarce",
+       "r": "adj. /skeəs/",
+       "m": "부족한"
+      },
+      {
+       "w": "emergency",
+       "r": "n. /ɪˈmɜːdʒənsi/",
+       "m": "긴급 상황"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261221_advanced_1",
+     "date": "2026-12-21",
+     "tag": "자연",
+     "emoji": "🐟",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmdeey54xyj5o",
+     "sourceTitle": "Scientists examine giant fish found by dog walker",
+     "sourceTime": "2026-12-21 20:53 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Essex Scientists Investigate How a Tropical Sunfish Died in Winter",
+     "body": "Marine scientists are investigating how an ocean sunfish, a species that normally lives in warm seas, came to be washed up on Clacton beach in Essex, where a dog walker found it last Thursday. The young female measured 1.3 metres and weighed 56 kilograms, and was riddled with parasites; Dr Anna Sturrock, from the University of Essex, described the December stranding as a real surprise and said the fish was a long way from home. Sunfish, the second largest bony fish in the world, are more commonly seen near Cornwall in summer, and adults tend to be about two metres long, while the largest can weigh over two tonnes. The Kent and Essex Inshore Fisheries and Conservation Authority collected the fish with help from Essex Wildlife Trust and university students, and its stomach contents will be analysed to establish what it had been eating and whether plastic pollution had affected it. Sturrock said such strandings, though sad, offer a unique window into the lives of animals that spend almost all their time far out at sea.",
+     "koTitle": "에식스 과학자들, 겨울에 죽은 열대 개복치의 미스터리를 조사",
+     "koBody": "에식스주 클랙턴 해변에 떠밀려 온 개복치—보통 따뜻한 바다에 사는 종—가 어떻게 겨울에 이곳에 오게 됐는지 해양과학자들이 조사하고 있습니다. 지난 목요일 개를 산책시키던 사람이 발견한 이 어린 암컷은 길이 1.3m, 무게 56kg에 기생충이 가득했고, 에식스대 안나 스터록 박사는 12월의 좌초를 ‘정말 놀라운 일’이라며 집에서 먼 곳까지 왔다고 말했습니다. 세계에서 두 번째로 큰 경골어류인 개복치는 여름에 콘월 근처에서 더 흔히 보이며 성체는 보통 2m가량, 큰 것은 2t을 넘습니다. 켄트·에식스 연안수산보전청이 에식스야생동물신탁과 대학생들의 도움으로 물고기를 수거했고, 위 내용물을 분석해 무엇을 먹었는지, 플라스틱 오염이 영향을 줬는지 밝힐 예정입니다. 스터록 박사는 이런 좌초가 슬프긴 해도 거의 모든 시간을 먼 바다에서 보내는 동물의 삶을 들여다볼 드문 창이라고 말했습니다.",
+     "words": [
+      {
+       "w": "investigate",
+       "r": "v. /ɪnˈvestɪɡeɪt/",
+       "m": "조사하다"
+      },
+      {
+       "w": "be washed up",
+       "r": "phr.",
+       "m": "떠밀려 오다"
+      },
+      {
+       "w": "tend to",
+       "r": "phr.",
+       "m": "~하는 경향이 있다"
+      },
+      {
+       "w": "unique",
+       "r": "adj. /juˈniːk/",
+       "m": "독특한, 드문"
+      },
+      {
+       "w": "establish",
+       "r": "v. /ɪˈstæblɪʃ/",
+       "m": "확인하다, 규명하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261221_advanced_2",
+     "date": "2026-12-21",
+     "tag": "환경",
+     "emoji": "🌊",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/12/21/nx-s1-6062399/el-nino-flooding-san-rafael",
+     "sourceTitle": "El Niño flooding raises a tough question: should communities move?",
+     "sourceTime": "2026-12-21 19:00 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "El Niño Flooding Raises a Tough Question: Should Communities Move?",
+     "body": "Late last month, a king tide supercharged by a powerful El Niño lifted San Francisco Bay nearly a foot above normal, sending water over the shoreline and through cracks in a parking lot at an apartment complex in San Rafael, California. The city's Canal neighborhood, which is about 90% Latino and one of the few low-income communities in wealthy Marin County, was built on filled tidal marsh that has been sinking, and a city study projects that 16,000 people will live below the high tide line by 2050. With two more king tides due this winter, San Rafael is weighing sea walls and levees against a strategy known as managed retreat, in which buildings are elevated or removed, at a cost estimated at 600 million to 1.8 billion dollars. Because that is several times the city's municipal budget, the project would need state or federal partners, and community groups such as Canal Alliance argue that new housing should be built first to avoid displacing residents. Resident and advocate Karla Valdez said people had thought sea level rise would happen in about 50 years, but with the king tides they are seeing the emergency now.",
+     "koTitle": "엘니뇨 홍수가 던진 어려운 질문: 주민들이 떠나야 할까?",
+     "koBody": "지난달 말 강한 엘니뇨로 힘을 받은 킹타이드가 샌프란시스코만의 수위를 평소보다 약 30cm 올려, 캘리포니아주 샌러파엘의 한 아파트 단지 주차장 틈새로까지 물이 넘쳐 들어왔습니다. 라틴계가 약 90%이고 부유한 매린 카운티에서 드문 저소득 동네 중 하나인 캐널 동네는 가라앉고 있는 매립 조수 습지 위에 지어졌으며, 시 연구는 2050년까지 16,000명이 만조선 아래에서 살게 될 것으로 내다봅니다. 이번 겨울에도 킹타이드가 두 번 더 예정돼 있어, 샌러파엘은 해벽·제방과 함께 건물을 높이거나 철거하는 ‘계획적 후퇴’ 전략을 비교하며 비용은 6억~18억 달러로 추정됩니다. 이는 시 예산의 몇 배나 되기 때문에 주나 연방의 협력이 필요하고, 캐널 얼라이언스 같은 주민 단체들은 주민들이 밀려나지 않도록 새 주택을 먼저 지어야 한다고 주장합니다. 주민이자 활동가인 칼라 발데스는 사람들이 해수면 상승이 50년쯤 뒤 일어날 일이라고 생각했지만 킹타이드 때문에 지금 긴급 상황을 겪고 있다고 말했습니다.",
+     "words": [
+      {
+       "w": "tidal marsh",
+       "r": "n.",
+       "m": "조수 습지"
+      },
+      {
+       "w": "managed retreat",
+       "r": "n.",
+       "m": "계획적 후퇴(이주)"
+      },
+      {
+       "w": "municipal",
+       "r": "adj. /mjuːˈnɪsɪpl/",
+       "m": "시의, 지방자치의"
+      },
+      {
+       "w": "displace",
+       "r": "v. /dɪsˈpleɪs/",
+       "m": "쫓아내다, 떠나게 하다"
+      },
+      {
+       "w": "estimate",
+       "r": "v. /ˈestɪmeɪt/",
+       "m": "추정하다"
       }
      ]
     }
