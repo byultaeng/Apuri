@@ -738,6 +738,45 @@
        "m": "역사"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261226_starter_3",
+     "date": "2026-12-26",
+     "tag": "교육·기술",
+     "emoji": "🎓",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/26/china/ai-killing-arts-degrees-china-intl-hnk",
+     "sourceTitle": "If you fear AI will kill arts degrees, you'll hate what's happening in China",
+     "sourceTime": "2026-12-26 14:05 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "China Cuts Art Classes and Teaches AI Instead",
+     "body": "Many universities in China are closing classes in art, literature and languages. They are opening classes in AI, robots and computers instead. The government says China needs these skills. In the past five years, more than 12,000 university programs have closed. Most of them were in the arts and humanities.",
+     "koTitle": "중국, 예술 수업 줄이고 AI 가르친다",
+     "koBody": "중국의 많은 대학이 미술과 문학, 언어 수업을 없애고 있습니다. 대신 AI와 로봇, 컴퓨터 수업을 엽니다. 정부는 중국에 이런 기술이 필요하다고 말합니다. 지난 5년간 1만 2천 개 넘는 대학 전공 과정이 폐지됐습니다. 대부분 예술과 인문학이었습니다.",
+     "words": [
+      {
+       "w": "degree",
+       "r": "n. /dɪˈɡriː/",
+       "m": "학위, 전공 과정"
+      },
+      {
+       "w": "literature",
+       "r": "n. /ˈlɪtərətʃər/",
+       "m": "문학"
+      },
+      {
+       "w": "instead",
+       "r": "adv. /ɪnˈsted/",
+       "m": "대신"
+      },
+      {
+       "w": "government",
+       "r": "n. /ˈɡʌvərnmənt/",
+       "m": "정부"
+      }
+     ]
     }
    ],
    "intro": [
@@ -816,6 +855,50 @@
        "w": "reach",
        "r": "v. /riːtʃ/",
        "m": "도달하다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261226_intro_3",
+     "date": "2026-12-26",
+     "tag": "교육·기술",
+     "emoji": "🎓",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/26/china/ai-killing-arts-degrees-china-intl-hnk",
+     "sourceTitle": "If you fear AI will kill arts degrees, you'll hate what's happening in China",
+     "sourceTime": "2026-12-26 14:05 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "China Is Cutting Many Art Degrees to Make Room for AI",
+     "body": "Chinese universities are cutting programs in art, languages and politics. In the past five years, more than 12,000 university degrees have closed, and most were in the arts and humanities. The government wants schools to focus on AI, robots and quantum computing to help China compete with the United States. One professor in southern China learned last year that his university would close its political science graduate school.",
+     "koTitle": "중국, AI 자리 만들려 예술 전공 대거 줄여",
+     "koBody": "중국 대학들이 미술과 언어, 정치학 전공을 줄이고 있습니다. 지난 5년간 1만 2천 개 넘는 전공이 폐지됐고 대부분 예술과 인문학이었습니다. 정부는 중국이 미국과 경쟁하는 데 도움이 되도록 AI와 로봇, 양자컴퓨팅에 집중하라고 학교들에 요구합니다. 중국 남부의 한 교수는 지난해 자신의 대학이 정치학 대학원을 폐지한다는 사실을 알게 됐습니다.",
+     "words": [
+      {
+       "w": "cut",
+       "r": "v. /kʌt/",
+       "m": "줄이다, 삭감하다"
+      },
+      {
+       "w": "humanities",
+       "r": "n. /hjuːˈmænətiz/",
+       "m": "인문학"
+      },
+      {
+       "w": "compete",
+       "r": "v. /kəmˈpiːt/",
+       "m": "경쟁하다"
+      },
+      {
+       "w": "professor",
+       "r": "n. /prəˈfesər/",
+       "m": "교수"
+      },
+      {
+       "w": "graduate school",
+       "r": "n.",
+       "m": "대학원"
       }
      ]
     }
@@ -908,6 +991,50 @@
        "m": "최다 스트리밍의"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261226_beginner_3",
+     "date": "2026-12-26",
+     "tag": "교육·기술",
+     "emoji": "🎓",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/26/china/ai-killing-arts-degrees-china-intl-hnk",
+     "sourceTitle": "If you fear AI will kill arts degrees, you'll hate what's happening in China",
+     "sourceTime": "2026-12-26 14:05 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "China Replaces Arts Majors With AI as Universities Change Course",
+     "body": "Across China, universities are closing degrees in art, literature and foreign languages and opening programs in AI, robots and quantum computing. China's Education Ministry says more than 12,000 degrees have been cut over the past five years, and most were in the arts and humanities. The government says it wants programs that meet 'national strategic priorities.' Some Beijing universities have almost doubled their AI classes. This year, new majors include one called 'Embodied Intelligence,' where students spend four years learning to make robots act more like humans. A professor in southern China called the rush to AI 'superficial, reckless, and shortsighted.'",
+     "koTitle": "중국 대학, AI로 예술 전공 대체하며 진로 바꿔",
+     "koBody": "중국 전역의 대학들이 미술과 문학, 외국어 전공을 없애고 AI와 로봇, 양자컴퓨팅 과정을 엽니다. 중국 교육부는 지난 5년간 1만 2천 개 넘는 전공이 폐지됐고 대부분 예술과 인문학이었다고 밝혔습니다. 정부는 “국가 전략적 우선순위”에 맞는 과정을 원한다고 말합니다. 베이징의 일부 대학은 AI 반을 거의 두 배로 늘렸습니다. 올해 새로 생긴 전공 중에는 ‘체화 지능’이 있는데, 학생들은 4년간 로봇이 더 인간처럼 행동하도록 만드는 법을 배웁니다. 중국 남부의 한 교수는 AI로의 돌진을 “피상적이고 무모하며 근시안적”이라고 비판했습니다.",
+     "words": [
+      {
+       "w": "major",
+       "r": "n. /ˈmeɪdʒər/",
+       "m": "전공"
+      },
+      {
+       "w": "priority",
+       "r": "n. /praɪˈɔːrəti/",
+       "m": "우선순위"
+      },
+      {
+       "w": "double",
+       "r": "v. /ˈdʌbl/",
+       "m": "두 배로 늘리다"
+      },
+      {
+       "w": "reckless",
+       "r": "adj. /ˈrekləs/",
+       "m": "무모한"
+      },
+      {
+       "w": "shortsighted",
+       "r": "adj. /ˌʃɔːrtˈsaɪtɪd/",
+       "m": "근시안적인"
+      }
+     ]
     }
    ],
    "intermediate": [
@@ -998,6 +1125,50 @@
        "m": "밝히다"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261226_intermediate_3",
+     "date": "2026-12-26",
+     "tag": "교육·기술",
+     "emoji": "🎓",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/26/china/ai-killing-arts-degrees-china-intl-hnk",
+     "sourceTitle": "If you fear AI will kill arts degrees, you'll hate what's happening in China",
+     "sourceTime": "2026-12-26 14:05 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "In China, AI Is Replacing the Humanities at Thousands of Universities",
+     "body": "As artificial intelligence spreads through every part of life, China is reshaping its universities at a scale few countries can match. The Education Ministry says more than 12,000 degrees have been cut over the past five years, most of them in the arts and humanities, while AI, robotics, drones and quantum computing get new money and new students. Professor Chu, who asked CNN to use only his last name, learned last year that his university in southern China was closing its graduate school for political science; business English is gone too, and most foreign language and design courses 'are on borrowed time.' Some top universities have nearly doubled the size of their AI classes, and this year the ministry approved 15 new technology-focused majors, including one in 'Embodied Intelligence.' Harvard historian William Kirby told CNN the shift fits a long tradition of state-led change in China, and warned that the 1950s Soviet-style universities left little room for the humanities.",
+     "koTitle": "중국, 수천 개 대학에서 AI가 인문학을 대신한다",
+     "koBody": "인공지능이 삶 전반으로 퍼지는 가운데 중국은 어느 나라도 따라오기 힘든 규모로 대학을 재편하고 있습니다. 교육부는 지난 5년간 1만 2천 개 넘는 전공이 폐지됐고 대부분 예술과 인문학이었다며, AI와 로봇공학, 드론, 양자컴퓨팅에는 새 예산과 새 학생이 배정된다고 밝혔습니다. 성만 밝혀 달라는 주(朱) 교수는 지난해 중국 남부의 자신의 대학이 정치학 대학원을 폐지한다는 것을 알게 됐습니다. 비즈니스 영어도 사라졌고 대부분의 외국어·디자인 과목은 “시한부” 신세입니다. 일부 명문대는 AI 반 규모를 거의 두 배로 늘렸고, 올해 교육부는 ‘체화 지능’을 포함해 기술 중심의 새 전공 15개를 승인했습니다. 하버드대 역사학자 윌리엄 커비는 CNN에 이 같은 변화가 중국의 국가 주도 개혁 전통과 맞닿아 있다고 말하며, 1950년대 소련식 대학은 인문학의 자리를 거의 남기지 않았다고 경고했습니다.",
+     "words": [
+      {
+       "w": "reshape",
+       "r": "v. /ˌriːˈʃeɪp/",
+       "m": "재편하다"
+      },
+      {
+       "w": "scale",
+       "r": "n. /skeɪl/",
+       "m": "규모"
+      },
+      {
+       "w": "on borrowed time",
+       "r": "phr.",
+       "m": "시한부인, 얼마 안 남은"
+      },
+      {
+       "w": "shift",
+       "r": "n. /ʃɪft/",
+       "m": "변화, 전환"
+      },
+      {
+       "w": "warn",
+       "r": "v. /wɔːrn/",
+       "m": "경고하다"
+      }
+     ]
     }
    ],
    "advanced": [
@@ -1086,6 +1257,50 @@
        "w": "charitable",
        "r": "adj. /ˈtʃærətəbl/",
        "m": "자선의"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261226_advanced_3",
+     "date": "2026-12-26",
+     "tag": "교육·기술",
+     "emoji": "🎓",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/26/china/ai-killing-arts-degrees-china-intl-hnk",
+     "sourceTitle": "If you fear AI will kill arts degrees, you'll hate what's happening in China",
+     "sourceTime": "2026-12-26 14:05 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "China's Universities Are Cutting the Arts to Bet on AI",
+     "body": "While humanities teachers in the United States worry that AI may one day empty their classrooms, many of their colleagues in China no longer have to imagine it. More than 12,000 university degrees have been eliminated in China over the past five years, the Education Ministry says, with the vast majority in the arts and humanities. The ministry is steering money and students toward subjects that 'respond to national strategic priorities' — above all AI, robots, drones and quantum computing — as Beijing tries to win its technology race with Washington. Professor Chu, who asked only his last name be used, learned last year that his university in southern China was closing its graduate political science program; business English has already been cut, and most foreign language and design courses are on borrowed time. Some Beijing universities have grown their AI programs from about 30 or 40 students a year to as many as 70, and one new major, Embodied Intelligence, spends four years teaching students to make robots act more like humans. Harvard's William Kirby called the changes consistent with long traditions of state-led restructuring, while Chu said the rush is 'superficial, reckless, and shortsighted.'",
+     "koTitle": "중국 대학, AI에 걸기 위해 인문학을 잘라낸다",
+     "koBody": "미국의 인문학 교수들이 AI가 언젠가 강의실을 비울까 봐 걱정하는 동안, 중국의 동료 교수들은 더 이상 상상할 필요가 없습니다. 교육부에 따르면 지난 5년간 중국에서 1만 2천 개 넘는 대학 전공이 사라졌고 대다수가 예술과 인문학입니다. 교육부는 “국가 전략적 우선순위에 대응하는” 학문, 특히 AI와 로봇, 드론, 양자컴퓨팅으로 돈과 학생을 이끄는 중이며, 베이징은 워싱턴과의 기술 경쟁에서 이기려 하고 있습니다. 성만 밝혀 달라는 주 교수는 지난해 중국 남부의 자신의 대학이 정치학 대학원 과정을 폐지한다는 것을 알았습니다. 비즈니스 영어는 이미 잘렸고 대부분의 외국어와 디자인 과목은 시한부입니다. 베이징의 일부 대학은 AI 과정을 연 30~40명에서 70명까지 늘렸고, 새 전공인 ‘체화 지능’은 4년간 로봇을 더 인간처럼 행동하게 만드는 법을 가르칩니다. 하버드대 윌리엄 커비는 이 변화가 국가 주도 구조조정의 오랜 전통과 일관된다고 했고, 주 교수는 돌진이 “피상적이고 무모하며 근시안적”이라고 말했습니다.",
+     "words": [
+      {
+       "w": "eliminate",
+       "r": "v. /ɪˈlɪmɪneɪt/",
+       "m": "없애다, 폐지하다"
+      },
+      {
+       "w": "steer",
+       "r": "v. /stɪr/",
+       "m": "이끌다, 돌리다"
+      },
+      {
+       "w": "strategic",
+       "r": "adj. /strəˈtiːdʒɪk/",
+       "m": "전략적인"
+      },
+      {
+       "w": "consistent with",
+       "r": "phr.",
+       "m": "~와 일관된"
+      },
+      {
+       "w": "restructuring",
+       "r": "n. /ˌriːˈstrʌktʃərɪŋ/",
+       "m": "구조조정"
       }
      ]
     }
