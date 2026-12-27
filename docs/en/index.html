@@ -1224,6 +1224,26 @@ body.fx-focus-on { overflow: hidden; }
 /* 한 문장 반복(🔁) 버튼 — 뉴스 카드 배속 줄 오른쪽 */
 .news-loop-btn { min-width: 38px; padding: 6px 9px; font-size: 13px; letter-spacing: 0; }
 .news-loop-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+/* fluentia-ux-v87: 상단 헤더 10분 pill · 뉴스 후리가나 숨김 · 스크립트 가리기(블라인드 청해) */
+.top-actions { gap: 5px; }
+.fx-top-course { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 40px; padding: 0 8px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer; line-height: 1; }
+.fx-top-course:active { background: var(--surface-sub); }
+.fx-top-course:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.fx-top-course.fx-active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.fx-top-course.fx-done { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.fx-top-course-ico { font-size: 12px; line-height: 1; }
+.fx-top-course-txt { font-variant-numeric: tabular-nums; }
+.fx-backup-days { display: inline-flex; align-items: center; gap: 4px; margin: 6px 0 0; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.fx-hide-furi rt, .fx-hide-furi rp { display: none !important; }
+.news-card-rate { flex-wrap: wrap; row-gap: 6px; }
+.news-furi-btn, .news-blind-btn { padding: 6px 9px; font-size: 11.5px; }
+.news-furi-btn.active { border-color: var(--jp); background: var(--jp-soft); color: var(--jp); }
+.news-blind-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.fx-hide-script .news-body, .fx-hide-script .fx-focus-news-body { filter: blur(6px); -webkit-user-select: none; user-select: none; cursor: pointer; transition: filter .15s ease; }
+.fx-hide-script .news-card.script-peek .news-body, .fx-hide-script .fx-focus-news.fx-peek .fx-focus-news-body { filter: none; -webkit-user-select: text; user-select: text; cursor: text; }
+.news-blind-hint, .fx-focus-blind-hint { display: none; margin: -2px 0 10px; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+.fx-hide-script .news-card:not(.script-closed):not(.script-peek) .news-blind-hint,
+.fx-hide-script .fx-focus-news:not(.fx-peek) .fx-focus-blind-hint { display: block; }
 
 /* 설정 하단: 학습 기록 백업/불러오기 */
 .fx-backup-sec .fx-backup-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
@@ -1291,6 +1311,7 @@ body.fx-focus-on { overflow: hidden; }
       <h1>📚 Fluentia EN</h1>
     </div>
     <div class="top-actions">
+      <button type="button" class="fx-top-course" id="fxCourseBtn" aria-pressed="false" aria-label="10분 코스 시작"><span class="fx-top-course-ico" aria-hidden="true">⏱</span><span class="fx-top-course-txt" id="fxCourseBtnTxt">10분</span></button>
       <button type="button" class="reminder-btn" id="reminderBtn" aria-label="학습 알림 설정" aria-haspopup="dialog">🔔 알림</button>
       <button type="button" class="settings-btn" id="settingsBtn" aria-label="설정 열기" aria-haspopup="dialog">⚙️</button>
     </div>
@@ -1390,17 +1411,6 @@ body.fx-focus-on { overflow: hidden; }
 
   <!-- TAB 2: GRAMMAR + SENTENCES -->
   <section id="tab-study">
-    <!-- fluentia-ux-v85: 상단 요약 카드 -->
-    <div class="fx-home-card" id="fxHomeCard" aria-label="학습 요약">
-      <div class="fx-home-top">
-        <span class="fx-days-badge" id="fxStudyDaysBadge">이번 달 0일 공부함</span>
-        <span class="fx-course-done hidden" id="fxCourseDoneChip">✓ 오늘 코스 완료</span>
-      </div>
-      <div class="fx-home-actions">
-        <button type="button" class="fx-home-btn fx-resume-btn" id="fxResumeBtn" aria-label="마지막 학습 이어서 보기"><span id="fxResumeLabel">이어서 보기</span></button>
-        <button type="button" class="fx-home-btn fx-course-btn" id="fxCourseBtn"><span aria-hidden="true">⏱</span> 10분 코스</button>
-      </div>
-    </div>
     <div class="grammar-banner">
       <div class="grammar-tabs hidden" id="grammarTabs"></div>
       <p class="g-head" id="grammarHead"></p>
@@ -1623,6 +1633,7 @@ body.fx-focus-on { overflow: hidden; }
       <!-- fluentia-ux-v85: 학습 기록 백업/불러오기 -->
       <div class="settings-sec fx-backup-sec" id="fxBackupSec">
         <h3>💾 학습 기록 백업</h3>
+        <p class="fx-backup-days" id="fxStudyDaysBadge">이번 달 0일 공부함</p>
         <p>이 기기의 진도·퀴즈·즐겨찾기를 JSON 파일로 내보내거나 불러올 수 있어요.</p>
         <div class="fx-backup-row">
           <button type="button" class="fx-backup-btn" id="fxBackupExportBtn">📤 백업 내보내기</button>
@@ -1642,7 +1653,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v153-71b552451787';
+const APP_VERSION = 'lang-study-v154-e8a75014d9fa';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -23468,9 +23479,16 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
   };
   var newsKoOpen = {};
   var newsScriptOpen = {};
+  var NEWS_HIDE_FURI_KEY = 'fluentia_news_hide_furi';
+  var NEWS_HIDE_SCRIPT_KEY = 'fluentia_news_hide_script';
   var newsFuriOn = true;
+  var newsHideScript = false;
+  { var _hfRaw = null; try { _hfRaw = localStorage.getItem(NEWS_HIDE_FURI_KEY); } catch (e) {}
+    if (_hfRaw === '1') newsFuriOn = false;
+    else if (_hfRaw === '0') newsFuriOn = true;
+    else { try { newsFuriOn = localStorage.getItem(FURI_KEY) !== '0'; } catch (e) {} } }
+  try { newsHideScript = localStorage.getItem(NEWS_HIDE_SCRIPT_KEY) === '1'; } catch (e) {}
   var newsLangRendered = '';
-  try { newsFuriOn = localStorage.getItem(FURI_KEY) !== '0'; } catch (e) {}
 
   function newsTabEl() { return document.getElementById('tab-news'); }
   function newsHas(lang) { return lang === 'en' ? !!EN_NEWS : !!JP_NEWS; }
@@ -23526,12 +23544,49 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     var el = newsTabEl();
     if (!el) return;
     el.classList.toggle('hide-furi', !newsFuriOn);
+    document.body.classList.toggle('fx-hide-furi', !newsFuriOn);
     var btn = document.getElementById('newsFuriBtn');
     if (btn) {
       btn.textContent = newsFuriOn ? '🈶 후리가나 숨기기' : '🈶 후리가나 보기';
       btn.setAttribute('aria-pressed', newsFuriOn ? 'true' : 'false');
       btn.classList.toggle('active', newsFuriOn);
     }
+    var fbs = document.querySelectorAll('[data-news-furi]');
+    for (var i = 0; i < fbs.length; i++) {
+      fbs[i].textContent = newsFuriOn ? 'あ 후리가나' : 'あ OFF';
+      fbs[i].setAttribute('aria-pressed', newsFuriOn ? 'true' : 'false');
+      fbs[i].classList.toggle('active', newsFuriOn);
+      fbs[i].setAttribute('aria-label', newsFuriOn ? '후리가나 숨기기' : '후리가나 보기');
+      fbs[i].title = newsFuriOn ? '후리가나 숨기기' : '후리가나 보기';
+    }
+  }
+  function applyNewsBlind() {
+    document.body.classList.toggle('fx-hide-script', newsHideScript);
+    var bbs = document.querySelectorAll('[data-news-blind]');
+    for (var i = 0; i < bbs.length; i++) {
+      bbs[i].textContent = newsHideScript ? '👁 보기' : '🙈 가리기';
+      bbs[i].setAttribute('aria-pressed', newsHideScript ? 'true' : 'false');
+      bbs[i].classList.toggle('active', newsHideScript);
+      bbs[i].setAttribute('aria-label', newsHideScript ? '스크립트 가리기 끄기' : '스크립트 가리기');
+      bbs[i].title = newsHideScript ? '스크립트 가리기 끄기' : '스크립트 가리기';
+    }
+  }
+  function toggleNewsFuri() {
+    newsFuriOn = !newsFuriOn;
+    try { localStorage.setItem(FURI_KEY, newsFuriOn ? '1' : '0'); } catch (e) {}
+    try { localStorage.setItem(NEWS_HIDE_FURI_KEY, newsFuriOn ? '0' : '1'); } catch (e) {}
+    applyFurigana();
+  }
+  function toggleNewsBlind() {
+    newsHideScript = !newsHideScript;
+    try { localStorage.setItem(NEWS_HIDE_SCRIPT_KEY, newsHideScript ? '1' : '0'); } catch (e) {}
+    if (!newsHideScript) {
+      var peeks = document.querySelectorAll('.news-card.script-peek');
+      for (var i = 0; i < peeks.length; i++) peeks[i].classList.remove('script-peek');
+      var fpeeks = document.querySelectorAll('.fx-focus-news.fx-peek');
+      for (var j = 0; j < fpeeks.length; j++) fpeeks[j].classList.remove('fx-peek');
+    }
+    applyNewsBlind();
   }
   function updateNewsTabVisibility() {
     var btn = document.getElementById('tabNewsBtn');
@@ -23793,6 +23848,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
         + '</div>';
       html += '<h3 class="news-title">' + titleHtml + '</h3>';
       html += '<p class="news-body">' + bodyHtml + '</p>';
+      html += '<p class="news-blind-hint">🙈 본문을 가린 상태예요 · 본문을 탭하면 이 기사만 보여요</p>';
       html += '<p class="news-script-hint">🎧 스크립트가 숨겨져 있어요 · 아래 "📜 스크립트 보기" 버튼으로 확인</p>';
       html += '<div class="news-actions">'
         + '<button type="button" class="btn primary news-audio-btn" data-news-audio="' + escHtml(it.audioKey) + '">🔊 뉴스 듣기</button>'
@@ -23806,6 +23862,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
         + '<button type="button" class="news-rate-btn" data-audio-rate="1" aria-pressed="false">1.0x</button>'
         + '<button type="button" class="news-rate-btn" data-audio-rate="1.2" aria-pressed="false">1.2x</button>'
         + '<button type="button" class="news-rate-btn news-loop-btn" data-loop-toggle aria-pressed="false" aria-label="한 문장 반복 켜기" title="한 문장 반복 켜기">🔁</button>'
+        + '<button type="button" class="news-rate-btn news-blind-btn" data-news-blind aria-pressed="false" aria-label="스크립트 가리기" title="스크립트 가리기">🙈 가리기</button>'
         + '</div>';
       html += '<div class="news-ko' + (open ? '' : ' hidden') + '" id="newsKo' + i + '">'
         + '<div class="news-ko-title">' + escHtml(it.koTitle) + '</div>'
@@ -23822,6 +23879,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     }
     list.innerHTML = html;
     markNewsRate();
+    applyNewsBlind();
   }
   function findNewsItem(key) {
     var items = newsItems();
@@ -23865,11 +23923,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
   };
 
   var furiBtn = document.getElementById('newsFuriBtn');
-  if (furiBtn) furiBtn.addEventListener('click', function () {
-    newsFuriOn = !newsFuriOn;
-    try { localStorage.setItem(FURI_KEY, newsFuriOn ? '1' : '0'); } catch (e) {}
-    applyFurigana();
-  });
+  if (furiBtn) furiBtn.addEventListener('click', toggleNewsFuri);
   var newsDateBtnEl = document.getElementById('newsDateBtn');
   if (newsDateBtnEl) newsDateBtnEl.addEventListener('click', function () {
     if (newsDateSheetIsOpen()) closeNewsDateSheet(); else openNewsDateSheet();
@@ -23886,6 +23940,16 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
   var newsListEl = document.getElementById('newsList');
   if (newsListEl) newsListEl.addEventListener('click', function (ev) {
     var target = ev.target;
+    var furiToggle = target && target.closest ? target.closest('[data-news-furi]') : null;
+    if (furiToggle) { toggleNewsFuri(); return; }
+    var blindToggle = target && target.closest ? target.closest('[data-news-blind]') : null;
+    if (blindToggle) { toggleNewsBlind(); return; }
+    var bodyTap = target && target.closest ? target.closest('.news-body') : null;
+    if (bodyTap && newsHideScript) {
+      var bcard = bodyTap.closest('.news-card');
+      if (bcard && !bcard.classList.contains('script-closed')) bcard.classList.toggle('script-peek');
+      return;
+    }
     /* 카드별 배속 버튼: fluentia_audio_rate 에 저장 + 재생 중이면 즉시 반영 + 모든 카드·설정 버튼 active 동기화 */
     var rateBtn = target && target.closest ? target.closest('.news-rate-btn[data-audio-rate]') : null;
     if (rateBtn) {
@@ -23967,6 +24031,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
   updateNewsTabVisibility();
   applyFurigana();
   markNewsRate();
+  applyNewsBlind();
 
   /* fluentia-ux-v86: 10분 코스 집중 모드용 — 활성 언어·급수의 최신 날짜 기사 1편 (없으면 첫 기사로 폴백) */
   window.FX_NEWS_PICK = function () {
@@ -25950,12 +26015,18 @@ if(!TH){
   function fxSyncCard() {
     var badge = document.getElementById('fxStudyDaysBadge');
     if (badge) badge.textContent = '이번 달 ' + fxMonthStudyCount() + '일 공부함';
-    var chip = document.getElementById('fxCourseDoneChip');
-    if (chip) chip.classList.toggle('hidden', !fxCourseDoneToday());
-    var lbl = document.getElementById('fxResumeLabel');
-    if (lbl) lbl.textContent = fxResumeLabel();
     var btn = document.getElementById('fxCourseBtn');
-    if (btn) btn.classList.toggle('fx-active', fxCourseStep > 0);
+    if (btn) {
+      var done = fxCourseDoneToday();
+      btn.classList.toggle('fx-done', done);
+      btn.classList.toggle('fx-active', fxCourseStep > 0);
+      btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+      btn.setAttribute('aria-label', done ? '오늘의 10분 코스 완료 · 다시 하기' : '10분 코스 시작');
+      var ico = btn.querySelector('.fx-top-course-ico');
+      var txt = btn.querySelector('.fx-top-course-txt');
+      if (ico) ico.textContent = done ? '✓' : '⏱';
+      if (txt) txt.textContent = '10분';
+    }
   }
 
   function fxSelectNewsDate(d) {
@@ -26289,6 +26360,7 @@ if(!TH){
         + '<div class="fx-focus-news-meta">' + meta + '</div>'
         + '<h2 class="fx-focus-news-title">' + (it.titleHtml || fxEscHtml(it.title)) + '</h2>'
         + '<p class="fx-focus-news-body">' + (it.bodyHtml || fxEscHtml(it.body)) + '</p>'
+        + '<p class="fx-focus-blind-hint">🙈 본문을 가린 상태예요 · 본문을 탭하면 보여요</p>'
         + '<div class="fx-focus-news-actions"><button type="button" class="fx-focus-listen" id="fxFocusNewsListen" aria-label="뉴스 듣기">▶ 듣기</button></div>'
         + '</article>';
     }
@@ -26703,6 +26775,15 @@ if(!TH){
     if (courseBtn) courseBtn.addEventListener('click', fxStartCourse);
     var focusClose = document.getElementById('fxFocusClose');
     if (focusClose) focusClose.addEventListener('click', fxCloseFocus);
+    var fxBodyEl = document.getElementById('fxFocusBody');
+    if (fxBodyEl) fxBodyEl.addEventListener('click', function (ev) {
+      var ft = ev.target;
+      if (!ft || !ft.closest || !document.body.classList.contains('fx-hide-script')) return;
+      if (ft.closest('.fx-focus-news-body') || ft.closest('.fx-focus-blind-hint')) {
+        var art = ft.closest('.fx-focus-news');
+        if (art) art.classList.toggle('fx-peek');
+      }
+    });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && fxCourse) fxCloseFocus();
     });
