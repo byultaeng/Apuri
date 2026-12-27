@@ -1385,6 +1385,45 @@
        "m": "보통의, 평소의"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261225_starter_3",
+     "date": "2026-12-25",
+     "tag": "종교·기술",
+     "emoji": "⛪",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/25/world/pope-leo-christmas-message-ai-intl",
+     "sourceTitle": "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
+     "sourceTime": "2026-12-25 20:18 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "The Pope Says the World Needs a 'Wake-Up Call' on AI",
+     "body": "Pope Leo gave his Christmas message on Friday. He spoke from St. Peter's Basilica in Rome. He said the world needs a wake-up call about new technology and about countries that ignore international law. He warned that artificial intelligence and the misuse of power are dangerous. He asked people to remember what it means to be human.",
+     "koTitle": "교황, AI 두고 세계에 ‘각성’ 촉구",
+     "koBody": "레오 교황은 금요일 성탄 메시지를 전했습니다. 그는 로마 성 베드로 대성당에서 말했습니다. 세계는 새 기술과 국제법을 무시하는 나라들에 대해 각성이 필요하다고 말했습니다. 인공지능과 권력의 오용이 위험하다고 경고했습니다. 그리고 인간답다는 것이 무엇인지 기억하자고 사람들에게 당부했습니다.",
+     "words": [
+      {
+       "w": "pope",
+       "r": "n. /poʊp/",
+       "m": "교황"
+      },
+      {
+       "w": "message",
+       "r": "n. /ˈmesɪdʒ/",
+       "m": "메시지"
+      },
+      {
+       "w": "warn",
+       "r": "v. /wɔːrn/",
+       "m": "경고하다"
+      },
+      {
+       "w": "technology",
+       "r": "n. /tekˈnɑːlədʒi/",
+       "m": "기술"
+      }
+     ]
     }
    ],
    "intro": [
@@ -1463,6 +1502,50 @@
        "w": "on record",
        "r": "phr. /ɑːn ˈrekərd/",
        "m": "기록상, 기록에 남을 만큼"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261225_intro_3",
+     "date": "2026-12-25",
+     "tag": "종교·기술",
+     "emoji": "⛪",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/25/world/pope-leo-christmas-message-ai-intl",
+     "sourceTitle": "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
+     "sourceTime": "2026-12-25 20:18 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Pope Leo Uses Christmas Message to Warn About AI",
+     "body": "In his Christmas Day message, Pope Leo XIV said the world needs a wake-up call about rapid technological change and the disregard for international law. Speaking from the balcony of St. Peter's Basilica, he warned about the risks of artificial intelligence and the misuse of power. He also mentioned the suffering of children in Ukraine and Gaza and of hungry people in Sudan. Earlier this year, the pope published a major document on AI called 'Magnifica Humanitas.'",
+     "koTitle": "교황 레오, 성탄 메시지로 AI 경고",
+     "koBody": "성탄절 메시지에서 레오 14세 교황은 세계가 빠른 기술 변화와 국제법 무시에 대해 각성해야 한다고 말했습니다. 성 베드로 대성당 발코니에서 말하면서 인공지능과 권력 남용의 위험을 경고했습니다. 그는 우크라이나와 가자지구의 아이들, 수단의 굶주리는 사람들의 고통도 언급했습니다. 교황은 올해 초 AI에 관한 중요한 문헌 ‘마니피카 휴마니타스’를 발표했습니다.",
+     "words": [
+      {
+       "w": "rapid",
+       "r": "adj. /ˈræpɪd/",
+       "m": "빠른, 급속한"
+      },
+      {
+       "w": "disregard",
+       "r": "n. /ˌdɪsrɪˈɡɑːrd/",
+       "m": "무시"
+      },
+      {
+       "w": "balcony",
+       "r": "n. /ˈbælkəni/",
+       "m": "발코니"
+      },
+      {
+       "w": "publish",
+       "r": "v. /ˈpʌblɪʃ/",
+       "m": "발표하다, 출간하다"
+      },
+      {
+       "w": "suffering",
+       "r": "n. /ˈsʌfərɪŋ/",
+       "m": "고통"
       }
      ]
     }
@@ -1548,6 +1631,50 @@
        "w": "record-breaker",
        "r": "n. /ˈrekərd ˌbreɪkər/",
        "m": "기록을 깨는 사람·것"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261225_beginner_3",
+     "date": "2026-12-25",
+     "tag": "종교·기술",
+     "emoji": "⛪",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/25/world/pope-leo-christmas-message-ai-intl",
+     "sourceTitle": "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
+     "sourceTime": "2026-12-25 20:18 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Pope Leo's Christmas Message Calls for a 'Wake-Up Call' on AI",
+     "body": "Pope Leo XIV used his Christmas Day message to warn about artificial intelligence and the misuse of power. From the balcony of St. Peter's Basilica, he said the world is marked by 'extraordinary technological advances but also by so many contradictions,' and that people need an 'awakening of our consciences.' He called attention to the 'darkness and cold' suffered by children in Ukraine and Gaza and to hunger in Sudan. Earlier in 2026, the pope issued a document on AI called 'Magnifica Humanitas,' which called for international cooperation to 'disarm' AI and strict ethical limits on its use in war. He also urged families to 'rediscover the beauty of family life.'",
+     "koTitle": "교황 레오 성탄 메시지, AI 두고 ‘각성’ 촉구",
+     "koBody": "레오 14세 교황은 성탄절 메시지로 인공지능과 권력 남용을 경고했습니다. 성 베드로 대성당 발코니에서 교황은 세계가 “놀라운 기술 발전이자 그러나 너무나 많은 모순”으로 특징지어지며 사람들에게 “양심의 각성”이 필요하다고 말했습니다. 우크라이나와 가자지구 아이들이 겪는 “어둠과 추위”, 수단의 기아에도 주의를 환기했습니다. 교황은 2026년 초 AI 문헌 ‘마니피카 휴마니타스’를 발표해 AI를 “무장 해제”하기 위한 국제 협력과 전쟁에서의 엄격한 윤리적 제한을 촉구했습니다. 가정에는 “가정 생활의 아름다움을 되찾으라”고 당부했습니다.",
+     "words": [
+      {
+       "w": "advance",
+       "r": "n. /ədˈvæns/",
+       "m": "발전, 진보"
+      },
+      {
+       "w": "contradiction",
+       "r": "n. /ˌkɑːntrəˈdɪkʃn/",
+       "m": "모순"
+      },
+      {
+       "w": "conscience",
+       "r": "n. /ˈkɑːnʃəns/",
+       "m": "양심"
+      },
+      {
+       "w": "ethical",
+       "r": "adj. /ˈeθɪkl/",
+       "m": "윤리적인"
+      },
+      {
+       "w": "urge",
+       "r": "v. /ɜːrdʒ/",
+       "m": "촉구하다"
       }
      ]
     }
@@ -1640,6 +1767,50 @@
        "m": "조언하다, 당부하다"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261225_intermediate_3",
+     "date": "2026-12-25",
+     "tag": "종교·기술",
+     "emoji": "⛪",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/25/world/pope-leo-christmas-message-ai-intl",
+     "sourceTitle": "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
+     "sourceTime": "2026-12-25 20:18 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Pope Leo Calls for a 'Wake-Up Call' on AI in Christmas Message",
+     "body": "In his second Christmas as pope, Leo XIV used his 'Urbi et Orbi' blessing to warn that the world has not woken up to the dangers of artificial intelligence and the disregard for international law. 'The age in which we live, marked by extraordinary technological advances but also by so many contradictions, demands an awakening of our consciences,' he told the crowd in St. Peter's Square. He lamented 'grave violations of international humanitarian law' in conflicts around the world, pointing to children suffering in Ukraine and Gaza and to people going hungry in Sudan. The first American pope has repeatedly defended international law, criticizing the US war in Iran and pushing for peace in Ukraine — positions that have sometimes put him at odds with President Donald Trump. Earlier in 2026 he published 'Magnifica Humanitas,' a landmark teaching document that insisted AI be 'disarmed' through international cooperation.",
+     "koTitle": "교황 레오, 성탄 메시지에서 AI에 ‘각성’ 촉구",
+     "koBody": "교황으로 두 번째 맞는 성탄절에 레오 14세는 ‘우르비 에트 오르비’ 축복을 통해 세계가 인공지능의 위험과 국제법 무시에 아직 눈뜨지 못했다고 경고했습니다. 교황은 성 베드로 광장의 군중에게 “놀라운 기술 발전과 동시에 너무나 많은 모순으로 특징지어지는 우리 시대는 양심의 각성을 요구한다”고 말했습니다. 그는 세계 분쟁에서 자행되는 “국제인도법의 심각한 위반”을 한탄하며 우크라이나와 가자지구의 고통받는 아이들, 수단의 굶주리는 이들을 짚었습니다. 첫 미국인 교황인 그는 국제법을 거듭 옹호하며 미국의 이란전을 비판하고 우크라이나 평화를 촉구해 왔고, 이는 때때로 도널드 트럼프 대통령과 갈등을 빚었습니다. 그는 2026년 초 AI를 국제 협력으로 “무장 해제”해야 한다고 주장한 획기적 교도 문헌 ‘마니피카 휴마니타스’를 발표했습니다.",
+     "words": [
+      {
+       "w": "blessing",
+       "r": "n. /ˈblesɪŋ/",
+       "m": "축복"
+      },
+      {
+       "w": "lament",
+       "r": "v. /ləˈment/",
+       "m": "한탄하다, 개탄하다"
+      },
+      {
+       "w": "violation",
+       "r": "n. /ˌvaɪəˈleɪʃn/",
+       "m": "위반"
+      },
+      {
+       "w": "at odds with",
+       "r": "phr.",
+       "m": "~와 갈등을 빚다"
+      },
+      {
+       "w": "insist",
+       "r": "v. /ɪnˈsɪst/",
+       "m": "주장하다, 요구하다"
+      }
+     ]
     }
    ],
    "advanced": [
@@ -1728,6 +1899,50 @@
        "w": "urge",
        "r": "v. /ɜːrdʒ/",
        "m": "촉구하다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261225_advanced_3",
+     "date": "2026-12-25",
+     "tag": "종교·기술",
+     "emoji": "⛪",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/25/world/pope-leo-christmas-message-ai-intl",
+     "sourceTitle": "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
+     "sourceTime": "2026-12-25 20:18 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Pope Leo's Christmas 'Wake-Up Call' on AI and the Law of Power",
+     "body": "Pope Leo XIV marked his second Christmas as pontiff by telling the world it needs a 'wake-up call' — about runaway technology and about those who believe 'in the law of power' rather than 'the power of law.' From the balcony of St. Peter's Basilica, the pope spoke of an age 'marked by extraordinary technological advances but also by so many contradictions' and called for 'an awakening of our consciences.' At Mass earlier in the day he said the challenges posed by artificial intelligence had become 'increasingly complex and urgent,' and he warned against the 'tendency to subjugate human life to economic interests and the pursuit of power.' His message also pointed to 'grave violations of international humanitarian law' in today's conflicts, highlighting children in Ukraine and Gaza and people going hungry in Sudan. The Chicago-born pope, who issued a landmark 2026 teaching document on AI titled 'Magnifica Humanitas,' has repeatedly clashed with President Donald Trump over the war in Iran and international law. He ended by wishing listeners a happy Christmas in 10 languages and urging humanity to 'recover our awareness of what it means to be human and to act with humanity.'",
+     "koTitle": "교황 레오의 성탄 ‘각성’ 촉구…AI와 힘의 법칙에 대하여",
+     "koBody": "레오 14세 교황은 교황으로 맞는 두 번째 성탄절에 세계에 ‘각성’이 필요하다고 말했습니다. 걷잡을 수 없는 기술과 “법의 힘”이 아닌 “힘의 법칙”을 믿는 이들에 대해서입니다. 교황은 성 베드로 대성당 발코니에서 “놀라운 기술 발전과 동시에 너무나 많은 모순으로 특징지어지는 시대”를 언급하며 “양심의 각성”을 촉구했습니다. 이날 미사에서 그는 인공지능이 던지는 도전이 “점점 더 복잡하고 긴박해졌다”고 말하며 “인간의 삶을 경제적 이익과 권력 추구에 종속시키려는 경향”을 경고했습니다. 메시지는 오늘날 분쟁의 “국제인도법의 심각한 위반”을 짚으며 우크라이나와 가자지구의 아이들, 수단의 굶주리는 이들을 강조했습니다. 시카고 태생인 교황은 2026년 AI에 관한 획기적 교도 문헌 ‘마니피카 휴마니타스’를 발표했고, 이란전과 국제법 문제로 도널드 트럼프 대통령과 거듭 충돌해 왔습니다. 그는 10개 언어로 성탄 인사를 전하며 인류가 “인간답다는 것의 의미를 되찾고 인간답게 행동하자”고 호소했습니다.",
+     "words": [
+      {
+       "w": "runaway",
+       "r": "adj. /ˈrʌnəweɪ/",
+       "m": "걷잡을 수 없는"
+      },
+      {
+       "w": "subjugate",
+       "r": "v. /ˈsʌbdʒuɡeɪt/",
+       "m": "종속시키다"
+      },
+      {
+       "w": "highlight",
+       "r": "v. /ˈhaɪlaɪt/",
+       "m": "강조하다"
+      },
+      {
+       "w": "clash",
+       "r": "v. /klæʃ/",
+       "m": "충돌하다"
+      },
+      {
+       "w": "awareness",
+       "r": "n. /əˈwernəs/",
+       "m": "인식, 자각"
       }
      ]
     }
