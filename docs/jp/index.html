@@ -1698,7 +1698,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v158-24d14fb6b5e6';
+const APP_VERSION = 'lang-study-v159-e34ad0de908f';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -23779,7 +23779,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     if (btn) btn.classList.toggle('hidden', !avail);
     if (bar) bar.classList.toggle('tabs-6', NEWS_ALL_MODE ? avail : true);
   }
-  /* v82: 뉴스 날짜 선택 — 문법 탭 '학습 선택'과 같은 카드형 바텀시트 (월~일 주 단위 접기/펼치기) */
+  /* v82: 뉴스 날짜 선택 — 문법 탭 '학습 선택'과 같은 카드형 바텀시트 (최신순 10개씩 묶어 접기/펼치기 · v92) */
   var newsDateGroupOpen = {};
   var NEWS_WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
   function newsParseDate(s) {
@@ -23799,12 +23799,14 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
   }
   function newsShortMd(dt) { return (dt.getMonth() + 1) + '.' + dt.getDate(); }
-  function newsWeekKey(s) {
-    var dt = newsParseDate(s);
-    if (!dt) return String(s || '');
-    var offset = (dt.getDay() + 6) % 7;
-    var mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - offset);
-    return mon.getFullYear() + '-' + (mon.getMonth() + 1) + '-' + mon.getDate();
+  /* v92: 달력 주(월~일) 대신 최신순 10개씩 묶는다 (i = 0, 10, 20, ...) */
+  var NEWS_DATE_CHUNK_SIZE = 10;
+  function newsChunkKey(dates, s) {
+    var arr = dates || [];
+    var idx = arr.indexOf(String(s || ''));
+    if (idx < 0) idx = 0;
+    var start = Math.floor(idx / NEWS_DATE_CHUNK_SIZE) * NEWS_DATE_CHUNK_SIZE;
+    return 'c' + start + ':' + (arr[start] || '');
   }
   function newsGroupLabel(dates) {
     var lo = newsParseDate(dates[dates.length - 1]);
@@ -23921,11 +23923,9 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     }
     list.innerHTML = '';
     var groups = [];
-    for (var gi = 0; gi < dates.length; gi++) {
-      var key = newsWeekKey(dates[gi]);
-      var g = groups.length ? groups[groups.length - 1] : null;
-      if (!g || g.key !== key) { g = { key: key, dates: [] }; groups.push(g); }
-      g.dates.push(dates[gi]);
+    for (var gi = 0; gi < dates.length; gi += NEWS_DATE_CHUNK_SIZE) {
+      var chunk = dates.slice(gi, gi + NEWS_DATE_CHUNK_SIZE);
+      groups.push({ key: 'c' + gi + ':' + (chunk[0] || ''), dates: chunk });
     }
     groups.forEach(function (g) {
       var isOpen = !!newsDateGroupOpen[g.key];
@@ -23974,7 +23974,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
     var ov = document.getElementById('newsDateSheet');
     if (!ov) return;
     newsDateGroupOpen = {};
-    newsDateGroupOpen[newsWeekKey(newsDate)] = true;
+    newsDateGroupOpen[newsChunkKey((JP_NEWS.dates || []), newsDate)] = true;
     renderNewsDateSheet();
     ov.classList.remove('hidden');
     var btn = document.getElementById('newsDateBtn');

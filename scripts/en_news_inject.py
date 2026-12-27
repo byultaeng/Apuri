@@ -254,7 +254,7 @@ NEWS_JS = r"""
     if (btn) btn.classList.toggle('hidden', !avail);
     if (bar) bar.classList.toggle('tabs-6', avail);
   }
-  /* v82: 뉴스 날짜 선택 — 문법 탭 '학습 선택'과 같은 카드형 바텀시트 (월~일 주 단위 접기/펼치기) */
+  /* v82: 뉴스 날짜 선택 — 문법 탭 '학습 선택'과 같은 카드형 바텀시트 (최신순 10개씩 묶어 접기/펼치기 · v92) */
   var newsDateGroupOpen = {};
   var NEWS_WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
   function newsParseDate(s) {
@@ -274,12 +274,14 @@ NEWS_JS = r"""
     return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
   }
   function newsShortMd(dt) { return (dt.getMonth() + 1) + '.' + dt.getDate(); }
-  function newsWeekKey(s) {
-    var dt = newsParseDate(s);
-    if (!dt) return String(s || '');
-    var offset = (dt.getDay() + 6) % 7;
-    var mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - offset);
-    return mon.getFullYear() + '-' + (mon.getMonth() + 1) + '-' + mon.getDate();
+  /* v92: 달력 주(월~일) 대신 최신순 10개씩 묶는다 (i = 0, 10, 20, ...) */
+  var NEWS_DATE_CHUNK_SIZE = 10;
+  function newsChunkKey(dates, s) {
+    var arr = dates || [];
+    var idx = arr.indexOf(String(s || ''));
+    if (idx < 0) idx = 0;
+    var start = Math.floor(idx / NEWS_DATE_CHUNK_SIZE) * NEWS_DATE_CHUNK_SIZE;
+    return 'c' + start + ':' + (arr[start] || '');
   }
   function newsGroupLabel(dates) {
     var lo = newsParseDate(dates[dates.length - 1]);
@@ -402,11 +404,9 @@ NEWS_JS = r"""
     }
     list.innerHTML = '';
     var groups = [];
-    for (var gi = 0; gi < dates.length; gi++) {
-      var key = newsWeekKey(dates[gi]);
-      var g = groups.length ? groups[groups.length - 1] : null;
-      if (!g || g.key !== key) { g = { key: key, dates: [] }; groups.push(g); }
-      g.dates.push(dates[gi]);
+    for (var gi = 0; gi < dates.length; gi += NEWS_DATE_CHUNK_SIZE) {
+      var chunk = dates.slice(gi, gi + NEWS_DATE_CHUNK_SIZE);
+      groups.push({ key: 'c' + gi + ':' + (chunk[0] || ''), dates: chunk });
     }
     groups.forEach(function (g) {
       var isOpen = !!newsDateGroupOpen[g.key];
@@ -455,7 +455,8 @@ NEWS_JS = r"""
     var ov = document.getElementById('newsDateSheet');
     if (!ov) return;
     newsDateGroupOpen = {};
-    newsDateGroupOpen[newsWeekKey(newsDate())] = true;
+    var allDates = ((newsDataset() || {}).dates) || [];
+    newsDateGroupOpen[newsChunkKey(allDates, newsDate())] = true;
     renderNewsDateSheet();
     ov.classList.remove('hidden');
     var btn = document.getElementById('newsDateBtn');
