@@ -2679,6 +2679,45 @@
        "m": "규칙"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261223_starter_3",
+     "date": "2026-12-23",
+     "tag": "우주·과학",
+     "emoji": "🛸",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/23/science/voyager-1-resumes-science-data",
+     "sourceTitle": "Voyager 1 comes back to life thanks to a 45-year-old fix",
+     "sourceTime": "2026-12-23 22:35 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "NASA's Voyager 1 Is Sending Data Again After a Month",
+     "body": "Voyager 1 is the farthest spacecraft from Earth. It is 49 years old and flying through space between the stars. In November, it suddenly stopped sending data. For three weeks, NASA received only a quiet signal with no information. Then engineers found a way to fix it. They used old notes from a similar problem in 1981. On December 22, Voyager 1 started sending science data again.",
+     "koTitle": "NASA 보이저 1호, 한 달 만에 다시 데이터 전송",
+     "koBody": "보이저 1호는 지구에서 가장 먼 우주선입니다. 49살이고 별들 사이의 우주를 날고 있습니다. 11월에 갑자기 데이터 전송을 멈췄습니다. 3주 동안 NASA는 정보가 없는 조용한 신호만 받았습니다. 그러다 엔지니어들이 고칠 방법을 찾았습니다. 1981년 비슷한 문제 때의 오래된 기록을 이용했습니다. 12월 22일 보이저 1호는 다시 과학 데이터를 보내기 시작했습니다.",
+     "words": [
+      {
+       "w": "spacecraft",
+       "r": "n. /ˈspeɪskræft/",
+       "m": "우주선"
+      },
+      {
+       "w": "farthest",
+       "r": "adj. /ˈfɑːrðɪst/",
+       "m": "가장 먼"
+      },
+      {
+       "w": "engineer",
+       "r": "n. /ˌendʒɪˈnɪr/",
+       "m": "엔지니어"
+      },
+      {
+       "w": "signal",
+       "r": "n. /ˈsɪɡnəl/",
+       "m": "신호"
+      }
+     ]
     }
    ],
    "intro": [
@@ -2769,6 +2808,50 @@
        "m": "중력"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261223_intro_3",
+     "date": "2026-12-23",
+     "tag": "우주·과학",
+     "emoji": "🛸",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/23/science/voyager-1-resumes-science-data",
+     "sourceTitle": "Voyager 1 comes back to life thanks to a 45-year-old fix",
+     "sourceTime": "2026-12-23 22:35 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Voyager 1 Comes Back to Life With a 45-Year-Old Fix",
+     "body": "NASA's Voyager 1 stopped sending data on November 17, just days before it became the first human-made object to travel one light-day from Earth. For three weeks it sent only an empty 'carrier signal.' Engineers partially fixed it on December 8, and now the 49-year-old probe is sending science data again, thanks to records from a similar glitch in 1981. Commands take 24 hours to reach the spacecraft, which is more than 16 billion miles away. One problem remains: the clocks in two of its three computers are out of sync.",
+     "koTitle": "보이저 1호, 45년 전 해법으로 되살아나",
+     "koBody": "NASA의 보이저 1호는 지구에서 1광일 거리를 간 최초의 인공물이 되기 불과 며칠 전인 11월 17일 데이터 전송을 멈췄습니다. 3주 동안 빈 ‘반송파 신호’만 보냈습니다. 엔지니어들은 12월 8일 부분적으로 문제를 고쳤고, 이제 49살의 탐사선은 1981년 비슷한 고장 때의 기록 덕분에 다시 과학 데이터를 보내고 있습니다. 160억 마일 넘게 떨어진 우주선에 명령이 닿는 데 24시간이 걸립니다. 문제가 하나 남았습니다. 세 대의 컴퓨터 중 두 대의 시계가 동기화되지 않은 것입니다.",
+     "words": [
+      {
+       "w": "probe",
+       "r": "n. /proʊb/",
+       "m": "탐사선"
+      },
+      {
+       "w": "empty",
+       "r": "adj. /ˈempti/",
+       "m": "빈, 내용 없는"
+      },
+      {
+       "w": "glitch",
+       "r": "n. /ɡlɪtʃ/",
+       "m": "일시적 고장"
+      },
+      {
+       "w": "out of sync",
+       "r": "phr.",
+       "m": "동기화되지 않은"
+      },
+      {
+       "w": "carrier signal",
+       "r": "n.",
+       "m": "반송파 신호"
+      }
+     ]
     }
    ],
    "beginner": [
@@ -2852,6 +2935,50 @@
        "w": "prop up",
        "r": "phr. v.",
        "m": "받쳐 주다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261223_beginner_3",
+     "date": "2026-12-23",
+     "tag": "우주·과학",
+     "emoji": "🛸",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/23/science/voyager-1-resumes-science-data",
+     "sourceTitle": "Voyager 1 comes back to life thanks to a 45-year-old fix",
+     "sourceTime": "2026-12-23 22:35 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Voyager 1 Resumes Sending Science Data Thanks to 1981 Records",
+     "body": "NASA's Voyager 1, the most distant spacecraft from Earth, is sending science data again after a month-long interruption. The 49-year-old probe went silent on November 17, just before it became the first human-made object to reach one light-day from Earth, and for three weeks it returned only an empty carrier signal. Engineers restored some data on December 8 and then solved the rest using documents from a remarkably similar problem in 1981. Because Voyager 1 is more than 16 billion miles away, a command takes 24 hours to arrive and a reply takes another 24 hours. One issue remains: clocks in two of the probe's three computers are no longer synchronized, so NASA plans more work in the new year.",
+     "koTitle": "보이저 1호, 1981년 기록 덕에 과학 데이터 전송 재개",
+     "koBody": "지구에서 가장 먼 우주선인 NASA의 보이저 1호가 한 달 넘는 중단 끝에 다시 과학 데이터를 보내고 있습니다. 49살의 탐사선은 지구에서 1광일 거리에 처음 도달하기 직전인 11월 17일 조용해졌고, 3주 동안 빈 반송파 신호만 돌려보냈습니다. 엔지니어들은 12월 8일 일부 데이터를 복구한 뒤, 1981년 놀랍도록 비슷한 문제 때의 문서를 이용해 나머지도 해결했습니다. 보이저 1호는 160억 마일 넘게 떨어져 있어 명령이 도착하는 데 24시간, 응답이 돌아오는 데 또 24시간이 걸립니다. 문제가 하나 남았습니다. 탐사선의 컴퓨터 세 대 중 두 대의 시계가 더 이상 동기화되지 않아, NASA는 새해에 추가 작업을 계획하고 있습니다.",
+     "words": [
+      {
+       "w": "distant",
+       "r": "adj. /ˈdɪstənt/",
+       "m": "먼, 멀리 떨어진"
+      },
+      {
+       "w": "interruption",
+       "r": "n. /ˌɪntəˈrʌpʃn/",
+       "m": "중단"
+      },
+      {
+       "w": "restore",
+       "r": "v. /rɪˈstɔːr/",
+       "m": "복구하다"
+      },
+      {
+       "w": "document",
+       "r": "n. /ˈdɑːkjumənt/",
+       "m": "문서, 기록"
+      },
+      {
+       "w": "synchronized",
+       "r": "adj. /ˈsɪŋkrənaɪzd/",
+       "m": "동기화된"
       }
      ]
     }
@@ -2944,6 +3071,50 @@
        "m": "불안정한"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261223_intermediate_3",
+     "date": "2026-12-23",
+     "tag": "우주·과학",
+     "emoji": "🛸",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/23/science/voyager-1-resumes-science-data",
+     "sourceTitle": "Voyager 1 comes back to life thanks to a 45-year-old fix",
+     "sourceTime": "2026-12-23 22:35 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Voyager 1 Sends Science Data Again After Fix Found in Its Own History",
+     "body": "NASA's Voyager 1, launched in 1977 and now the farthest human-made object from Earth, has resumed sending science data after an interruption of more than a month. The 49-year-old probe stopped sending data of any kind on November 17, days before it became the first spacecraft to travel one light-day from Earth. For three weeks it returned only an empty 'carrier signal.' Engineers partly restored communications on December 8, then found a full fix by studying their own records of a similar glitch in 1981. 'The 1981 documentation was extremely helpful because it gave us a hypothesis for what was wrong and a procedure for fixing it,' Voyager mission manager Kareem Badaruddin told CNN. Each command takes 24 hours to reach the spacecraft, which is more than 16 billion miles away. One problem remains: two of its three computer clocks are unsynchronized.",
+     "koTitle": "보이저 1호, 자신의 역사에서 찾은 해법으로 과학 데이터 재전송",
+     "koBody": "1977년 발사돼 지금은 지구에서 가장 먼 인공물인 NASA의 보이저 1호가 한 달 넘는 중단 끝에 과학 데이터 전송을 재개했습니다. 49살의 탐사선은 지구에서 1광일을 달린 최초의 우주선이 되기 며칠 전인 11월 17일 모든 데이터를 멈췄습니다. 3주간 빈 ‘반송파 신호’만 보냈습니다. 엔지니어들은 12월 8일 통신을 부분적으로 복구한 뒤, 1981년 유사한 고장 때의 자신들의 기록을 살펴 완전한 해법을 찾았습니다. 보이저 임무 관리자 캐림 바다루딘은 CNN에 “1981년 문서가 무엇이 잘못됐는지에 대한 가설과 고치는 절차를 주었기 때문에 대단히 도움이 됐다”고 말했습니다. 우주선은 160억 마일 넘게 떨어져 있어 명령 하나가 도달하는 데 24시간이 걸립니다. 컴퓨터 세 대 중 두 대의 시계가 아직 동기화되지 않은 것이 남은 문제입니다.",
+     "words": [
+      {
+       "w": "resume",
+       "r": "v. /rɪˈzuːm/",
+       "m": "재개하다"
+      },
+      {
+       "w": "hypothesis",
+       "r": "n. /haɪˈpɑːθəsɪs/",
+       "m": "가설"
+      },
+      {
+       "w": "procedure",
+       "r": "n. /prəˈsiːdʒər/",
+       "m": "절차"
+      },
+      {
+       "w": "record",
+       "r": "n. /ˈrekərd/",
+       "m": "기록"
+      },
+      {
+       "w": "launch",
+       "r": "v. /lɔːntʃ/",
+       "m": "발사하다"
+      }
+     ]
     }
    ],
    "advanced": [
@@ -3032,6 +3203,50 @@
        "w": "irony",
        "r": "n. /ˈaɪrəni/",
        "m": "아이러니, 역설"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261223_advanced_3",
+     "date": "2026-12-23",
+     "tag": "우주·과학",
+     "emoji": "🛸",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/23/science/voyager-1-resumes-science-data",
+     "sourceTitle": "Voyager 1 comes back to life thanks to a 45-year-old fix",
+     "sourceTime": "2026-12-23 22:35 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Voyager 1 Is Talking Again, Thanks to a 45-Year-Old Fix",
+     "body": "NASA's Voyager 1 — the farthest spacecraft from Earth, now traveling through interstellar space — has resumed sending science data after an interruption that lasted more than a month. The 49-year-old probe went silent on November 17, just days before becoming the first human-made object to travel one light-day from Earth, and for the next three weeks it returned only an empty 'carrier signal.' Engineers restored engineering data on December 8, and then turned to the spacecraft's own history: Voyager 1 had suffered a remarkably similar glitch in 1981, caused by a list of settings called state vectors. 'The 1981 documentation was extremely helpful because it gave us a hypothesis for what was wrong and a procedure for fixing it,' said Kareem Badaruddin, the Voyager mission manager at NASA's Jet Propulsion Laboratory. Fixing anything is slow when the probe is more than 16 billion miles away — every command takes 24 hours to arrive and every reply another 24 hours to return. Engineers still need to resynchronize the clocks in two of the three onboard computers, with timing tests planned in the first weeks of the new year.",
+     "koTitle": "보이저 1호 다시 말을 걸다…45년 전 해법 덕분에",
+     "koBody": "지구에서 가장 먼 우주선이자 지금 성간 우주를 통과하는 NASA의 보이저 1호가 한 달 넘게 이어진 중단 끝에 과학 데이터 전송을 재개했습니다. 49살의 탐사선은 지구에서 1광일 거리를 달린 최초의 인공물이 되기 불과 며칠 전인 11월 17일 조용해졌고, 그 뒤 3주간 빈 ‘반송파 신호’만 보냈습니다. 엔지니어들은 12월 8일 엔지니어링 데이터를 복구한 뒤 우주선 자신의 역사로 눈을 돌렸습니다. 보이저 1호는 1981년 상태 벡터라는 설정 목록 때문에 놀랍도록 비슷한 고장을 겪은 적이 있었습니다. NASA 제트추진연구소의 보이저 임무 관리자 캐림 바다루딘은 “1981년 문서가 무엇이 잘못됐는지에 대한 가설과 고치는 절차를 줬기에 대단히 도움이 됐다”고 말했습니다. 탐사선이 160억 마일 넘게 떨어져 있으니 무슨 수리든 느립니다. 명령이 도착하는 데 24시간, 응답이 돌아오는 데 또 24시간이 걸립니다. 엔지니어들은 탑재 컴퓨터 세 대 중 두 대의 시계를 재동기화해야 하며, 새해 첫 몇 주에 타이밍 시험을 할 계획입니다.",
+     "words": [
+      {
+       "w": "interstellar",
+       "r": "adj. /ˌɪntərˈstelər/",
+       "m": "성간의"
+      },
+      {
+       "w": "documentation",
+       "r": "n. /ˌdɑːkjumenˈteɪʃn/",
+       "m": "문서 자료, 기록"
+      },
+      {
+       "w": "suffer",
+       "r": "v. /ˈsʌfər/",
+       "m": "겪다"
+      },
+      {
+       "w": "onboard",
+       "r": "adj. /ˈɑːnbɔːrd/",
+       "m": "탑재된"
+      },
+      {
+       "w": "resynchronize",
+       "r": "v. /ˌriːˈsɪŋkrənaɪz/",
+       "m": "재동기화하다"
       }
      ]
     }

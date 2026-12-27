@@ -858,6 +858,31 @@
    "audio/en_news_20261224.mp3",
    616.282,
    687.223
+  ],
+  "enews_20261223_starter_3": [
+   "audio/en_news_20261223.mp3",
+   390.553,
+   422.931
+  ],
+  "enews_20261223_intro_3": [
+   "audio/en_news_20261223.mp3",
+   423.201,
+   462.722
+  ],
+  "enews_20261223_beginner_3": [
+   "audio/en_news_20261223.mp3",
+   462.992,
+   512.472
+  ],
+  "enews_20261223_intermediate_3": [
+   "audio/en_news_20261223.mp3",
+   512.742,
+   578.597
+  ],
+  "enews_20261223_advanced_3": [
+   "audio/en_news_20261223.mp3",
+   578.867,
+   652.684
   ]
  }
 }
