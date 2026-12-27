@@ -3983,6 +3983,45 @@
        "m": "집"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261221_starter_3",
+     "date": "2026-12-21",
+     "tag": "우주",
+     "emoji": "🌠",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/21/science/ursids-cold-moon-2026",
+     "sourceTitle": "The Ursid meteor shower and cold moon offer one final celestial show of 2026",
+     "sourceTime": "2026-12-21 18:00 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "One Last Meteor Shower and a Big Full Moon for 2026",
+     "body": "Sky watchers get one more show before 2026 ends. The Ursid meteor shower peaks on Tuesday night. If the sky is dark, people in the Northern Hemisphere may see five to ten meteors an hour. But the moon will be almost full and very bright, so the show may be weak. Soon after, a big full moon called the cold moon rises on Wednesday night. It is the closest supermoon of the year.",
+     "koTitle": "2026년 마지막 유성우와 큰 보름달",
+     "koBody": "하늘을 보는 사람들은 2026년이 끝나기 전에 한 번 더 볼거리를 얻었습니다. 유르시드 유성우가 화요일 밤 정점을 찍습니다. 하늘이 어두우면 북반구 사람들은 한 시간에 5~10개의 유성을 볼 수 있습니다. 하지만 달이 거의 보름달이고 매우 밝아서 보이는 유성은 적을 수 있습니다. 곧이어 ‘콜드 문’이라 불리는 큰 보름달이 수요일 밤 떠오릅니다. 올해 가장 가까운 슈퍼문입니다.",
+     "words": [
+      {
+       "w": "meteor",
+       "r": "n. /ˈmiːtiər/",
+       "m": "유성, 별똥별"
+      },
+      {
+       "w": "shower",
+       "r": "n. /ˈʃaʊər/",
+       "m": "유성우, 소나기"
+      },
+      {
+       "w": "peak",
+       "r": "v. /piːk/",
+       "m": "정점을 찍다"
+      },
+      {
+       "w": "bright",
+       "r": "adj. /braɪt/",
+       "m": "밝은"
+      }
+     ]
     }
    ],
    "intro": [
@@ -4066,6 +4105,50 @@
        "w": "waterfront",
        "r": "n. /ˈwɔːtəfrʌnt/",
        "m": "수변, 물가"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261221_intro_3",
+     "date": "2026-12-21",
+     "tag": "우주",
+     "emoji": "🌠",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/21/science/ursids-cold-moon-2026",
+     "sourceTitle": "The Ursid meteor shower and cold moon offer one final celestial show of 2026",
+     "sourceTime": "2026-12-21 18:00 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "The Ursids: The Last Meteor Shower of 2026",
+     "body": "The Ursid meteor shower, the final one of the year, peaks around 3:59 p.m. ET on Tuesday, the winter solstice. Under perfect conditions, viewers in the Northern Hemisphere could see five to 10 meteors an hour late Tuesday and early Wednesday. This year, however, a nearly full moon about 89% lit will wash out the fainter meteors, and NASA's Bill Cooke expects only one or two per hour. Just after the shower, December's full moon — the cold moon — becomes the biggest supermoon of the year on Wednesday night.",
+     "koTitle": "유르시드 유성우, 2026년 마지막 유성우",
+     "koBody": "올해 마지막 유성우인 유르시드 유성우가 동지인 화요일 미 동부시간 오후 3시 59분쯤 정점을 찍습니다. 조건이 완벽하면 북반구 관측자들은 화요일 늦은 밤부터 수요일 이른 아침까지 한 시간에 5~10개의 유성을 볼 수 있습니다. 하지만 올해는 약 89% 밝은 거의 보름달이 희미한 유성을 가려버려, NASA의 빌 쿡은 한 시간에 1~2개만 보일 것으로 예상합니다. 유성우 직후 수요일 밤에는 12월의 보름달인 ‘콜드 문’이 올해 가장 큰 슈퍼문이 됩니다.",
+     "words": [
+      {
+       "w": "solstice",
+       "r": "n. /ˈsɑːlstɪs/",
+       "m": "지점(동지·하지)"
+      },
+      {
+       "w": "faint",
+       "r": "adj. /feɪnt/",
+       "m": "희미한"
+      },
+      {
+       "w": "wash out",
+       "r": "phr.",
+       "m": "가리다, 희석하다"
+      },
+      {
+       "w": "lit",
+       "r": "adj. /lɪt/",
+       "m": "빛을 받은, 밝아진"
+      },
+      {
+       "w": "supermoon",
+       "r": "n. /ˈsuːpərmuːn/",
+       "m": "슈퍼문"
       }
      ]
     }
@@ -4158,6 +4241,50 @@
        "m": "주민"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261221_beginner_3",
+     "date": "2026-12-21",
+     "tag": "우주",
+     "emoji": "🌠",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/21/science/ursids-cold-moon-2026",
+     "sourceTitle": "The Ursid meteor shower and cold moon offer one final celestial show of 2026",
+     "sourceTime": "2026-12-21 18:00 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Ursid Meteor Shower and the 'Cold Moon' Close Out 2026's Sky",
+     "body": "Sky watchers have one last chance to see a meteor shower in 2026. The Ursids peak around 3:59 p.m. ET Tuesday, near the winter solstice, and should produce five to 10 meteors an hour under ideal skies late Tuesday and early Wednesday. But a nearly full moon, about 89% illuminated, will brighten the sky and cut that number to one or two an hour, said Bill Cooke of NASA's Meteoroid Environment Office. The meteors come from comet 8P/Tuttle and appear to come from the Little Dipper. Right after the shower, December's full moon, called the cold moon, will be the biggest and closest supermoon of the year, peaking at 8:28 p.m. ET Wednesday.",
+     "koTitle": "유성우와 ‘콜드 문’, 2026년 하늘 마무리",
+     "koBody": "하늘을 보는 이들에게 2026년에 유성우를 볼 마지막 기회가 남았습니다. 유르시드 유성우는 동지 무렵인 화요일 미 동부시간 오후 3시 59분쯤 정점을 찍으며, 이상적인 하늘에서 화요일 늦은 밤부터 수요일 이른 아침까지 한 시간에 5~10개의 유성을 보여줄 것입니다. 하지만 약 89% 빛나는 거의 보름달이 하늘을 밝혀 이 수를 한 시간에 1~2개로 줄일 것이라고 NASA 유성체환경실의 빌 쿡은 말했습니다. 유성은 8P/터틀 혜성에서 나오며 작은곰자리 부근에서 보입니다. 유성우 직후 12월의 보름달인 ‘콜드 문’은 수요일 미 동부시간 오후 8시 28분에 정점을 찍으며 올해 가장 크고 가까운 슈퍼문이 됩니다.",
+     "words": [
+      {
+       "w": "illuminate",
+       "r": "v. /ɪˈluːmɪneɪt/",
+       "m": "비추다, 밝히다"
+      },
+      {
+       "w": "cut",
+       "r": "v. /kʌt/",
+       "m": "줄이다"
+      },
+      {
+       "w": "comet",
+       "r": "n. /ˈkɑːmɪt/",
+       "m": "혜성"
+      },
+      {
+       "w": "appear",
+       "r": "v. /əˈpɪr/",
+       "m": "나타나다, 보이다"
+      },
+      {
+       "w": "closest",
+       "r": "adj. /ˈkloʊsɪst/",
+       "m": "가장 가까운"
+      }
+     ]
     }
    ],
    "intermediate": [
@@ -4248,6 +4375,50 @@
        "m": "긴급 상황"
       }
      ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261221_intermediate_3",
+     "date": "2026-12-21",
+     "tag": "우주",
+     "emoji": "🌠",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/21/science/ursids-cold-moon-2026",
+     "sourceTitle": "The Ursid meteor shower and cold moon offer one final celestial show of 2026",
+     "sourceTime": "2026-12-21 18:00 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "The Ursids and a Christmas Supermoon: 2026's Last Celestial Shows",
+     "body": "The Ursids, the final meteor shower of 2026, are expected to peak around 3:59 p.m. ET Tuesday, timed with the winter solstice, the longest night of the year. With ideal conditions, sky watchers in the Northern Hemisphere could count five to 10 meteors an hour from Tuesday evening into early Wednesday. This year, though, a nearly full moon — about 89% lit — will wash out the faint streaks, and NASA's Bill Cooke thinks viewers will see only one or two an hour. The shower comes from comet 8P/Tuttle and radiates from the bowl of the Little Dipper; experts advise finding a dark spot and looking northeast, halfway up the sky, to keep the moon out of view. Shortly afterward, the cold moon, December's full moon, reaches its peak at 8:28 p.m. ET Wednesday as the year's biggest and closest supermoon.",
+     "koTitle": "유르시드 유성우와 성탄 슈퍼문…2026년 마지막 천체 쇼",
+     "koBody": "2026년 마지막 유성우인 유르시드 유성우는 해가 가장 긴 밤인 동지에 맞춰 화요일 미 동부시간 오후 3시 59분쯤 정점을 찍을 것으로 예상됩니다. 조건이 이상적이라면 북반구 관측자들은 화요일 저녁부터 수요일 이른 아침까지 한 시간에 5~10개의 유성을 셀 수 있습니다. 하지만 올해는 약 89% 밝은 거의 보름달이 희미한 빛줄기를 가려버려, NASA의 빌 쿡은 관측자들이 한 시간에 1~2개만 볼 것으로 봅니다. 유성우는 8P/터틀 혜성에서 비롯되며 작은곰자리의 국자 부분에서 퍼져 나옵니다. 전문가들은 달이 시야에 들지 않도록 어두운 곳에서 북동쪽 하늘 중간 높이를 보라고 조언합니다. 곧이어 12월의 보름달인 콜드 문이 수요일 미 동부시간 오후 8시 28분 올해 가장 크고 가까운 슈퍼문으로 정점에 이릅니다.",
+     "words": [
+      {
+       "w": "time",
+       "r": "v. /taɪm/",
+       "m": "맞추다, 시기를 맞추다"
+      },
+      {
+       "w": "streak",
+       "r": "n. /striːk/",
+       "m": "빛줄기, 줄기"
+      },
+      {
+       "w": "radiate",
+       "r": "v. /ˈreɪdieɪt/",
+       "m": "퍼져 나오다, 발산하다"
+      },
+      {
+       "w": "advise",
+       "r": "v. /ədˈvaɪz/",
+       "m": "조언하다"
+      },
+      {
+       "w": "shortly afterward",
+       "r": "phr.",
+       "m": "곧이어, 얼마 지나지 않아"
+      }
+     ]
     }
    ],
    "advanced": [
@@ -4336,6 +4507,50 @@
        "w": "estimate",
        "r": "v. /ˈestɪmeɪt/",
        "m": "추정하다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261221_advanced_3",
+     "date": "2026-12-21",
+     "tag": "우주",
+     "emoji": "🌠",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/21/science/ursids-cold-moon-2026",
+     "sourceTitle": "The Ursid meteor shower and cold moon offer one final celestial show of 2026",
+     "sourceTime": "2026-12-21 18:00 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "'Cursed Ursids' and a Christmas Supermoon Bid Farewell to 2026",
+     "body": "Sky watchers have one more meteor shower to look forward to before 2026 comes to a close. Set to coincide with the winter solstice, the Ursid meteor shower is expected to peak around 3:59 p.m. ET Tuesday, according to EarthSky, and viewers in the Northern Hemisphere may catch a handful of meteors late Tuesday into early Wednesday. Under ideal viewing conditions, the rate would be five to 10 meteors an hour — but the moon will be about 89% illuminated, and Bill Cooke, head of NASA's Meteoroid Environment Office, estimates that bright moonlight will reduce the visible rate to one or two an hour. The shower comes from comet 8P/Tuttle and appears to radiate from the bowl of the Little Dipper. Astronomers call them the 'cursed Ursids' because so few people want to delay getting home for Christmas to watch them. Shortly after the peak, December's full moon, the cold moon, arrives at 8:28 p.m. ET Wednesday as the biggest and closest supermoon of the year, when the moon reaches perigee, its nearest point to Earth.",
+     "koTitle": "‘저주받은 유르시드’와 성탄 슈퍼문, 2026년과 작별",
+     "koBody": "하늘을 보는 이들은 2026년이 저물기 전에 한 번 더 유성우를 기대할 수 있습니다. 동지에 맞춰 찾아오는 유르시드 유성우는 EarthSky에 따르면 화요일 미 동부시간 오후 3시 59분쯤 정점을 찍을 예정이며, 북반구 관측자들은 화요일 늦은 밤부터 수요일 이른 아침까지 몇 개의 유성을 볼 수 있습니다. 관측 조건이 이상적이면 한 시간에 5~10개가 되지만, 달이 약 89% 빛나는 상태여서 NASA 유성체환경실 책임자 빌 쿡은 밝은 달빛이 눈에 보이는 수를 한 시간에 1~2개로 줄일 것으로 추정합니다. 유성우는 8P/터틀 혜성에서 나오며 작은곰자리 국자에서 퍼져 나오는 것처럼 보입니다. 천문학자들은 성탄에 집으로 가는 길을 미루고 이 유성우를 지켜보려는 사람이 거의 없어 이들을 ‘저주받은 유르시드’라고 부릅니다. 정점 직후인 수요일 미 동부시간 오후 8시 28분에는 12월의 보름달인 콜드 문이 달이 지구에 가장 가까운 근지점에 이르며 올해 가장 크고 가까운 슈퍼문이 됩니다.",
+     "words": [
+      {
+       "w": "coincide with",
+       "r": "phr.",
+       "m": "~와 동시에 일어나다"
+      },
+      {
+       "w": "illuminated",
+       "r": "adj. /ɪˈluːmɪneɪtɪd/",
+       "m": "빛을 받은"
+      },
+      {
+       "w": "perigee",
+       "r": "n. /ˈperɪdʒiː/",
+       "m": "근지점"
+      },
+      {
+       "w": "delay",
+       "r": "v. /dɪˈleɪ/",
+       "m": "미루다, 늦추다"
+      },
+      {
+       "w": "bid farewell",
+       "r": "phr.",
+       "m": "작별하다"
       }
      ]
     }
