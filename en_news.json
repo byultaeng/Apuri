@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "note": "Fluentia EN 📰 뉴스 탭 — 실제 CNN·BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-27 날짜별 에디션.",
+ "note": "Fluentia EN 📰 뉴스 탭 — 실제 CNN·CNN·BBC News·NPR 기사를 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-27 날짜별 에디션.",
  "dates": [
   "2026-12-27",
   "2026-12-26",
@@ -11,7 +11,8 @@
   "2026-12-21",
   "2026-12-20",
   "2026-12-19",
-  "2026-12-18"
+  "2026-12-18",
+  "2026-12-17"
  ],
  "byDate": {
   "2026-12-27": {
@@ -4544,6 +4545,653 @@
        "w": "narrative",
        "r": "n. /ˈnærətɪv/",
        "m": "이야기, 서사"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-17": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261217_starter_1",
+     "date": "2026-12-17",
+     "tag": "정치",
+     "emoji": "🗳️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/politics/epstein-files-veto-override-house-votes-vis",
+     "sourceTitle": "How each member of Congress voted on overriding Trump's Epstein files veto",
+     "sourceTime": "2026-12-18 01:37 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Congress Says Yes to the Epstein Files, Again",
+     "body": "Congress voted on Thursday to make the Epstein files bill a law. President Donald Trump had said no to the bill. Lawmakers said yes again. The Senate vote was 98 to 1. The House vote was 415 to 5. Now the Justice Department must release more records about Jeffrey Epstein.",
+     "koTitle": "의회, 다시 엡스타인 파일에 찬성",
+     "koBody": "의회는 목요일 엡스타인 파일 법안을 법으로 만들기로 투표했습니다. 도널드 트럼프 대통령은 법안을 거부했습니다. 의원들은 다시 찬성했습니다. 상원 표결은 98 대 1, 하원은 415 대 5였습니다. 이제 법무부는 제프리 엡스타인 관련 기록을 더 공개해야 합니다.",
+     "words": [
+      {
+       "w": "lawmaker",
+       "r": "n. /ˈlɔːmeɪkər/",
+       "m": "의원, 입법자"
+      },
+      {
+       "w": "release",
+       "r": "v. /rɪˈliːs/",
+       "m": "공개하다"
+      },
+      {
+       "w": "record",
+       "r": "n. /ˈrekərd/",
+       "m": "기록"
+      },
+      {
+       "w": "vote",
+       "r": "v. /voʊt/",
+       "m": "투표하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261217_starter_2",
+     "date": "2026-12-17",
+     "tag": "경제·노동",
+     "emoji": "📦",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/economy/amazon-delivery-new-york",
+     "sourceTitle": "New York City Council passes Mamdani-backed bill on Amazon's delivery practices",
+     "sourceTime": "2026-12-18 07:59 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "New York City Makes a New Rule for Delivery Drivers",
+     "body": "The New York City Council passed a new bill on Thursday about delivery drivers. Many Amazon drivers are not paid directly by Amazon. They work for smaller companies. The new rules make Amazon take more responsibility for these drivers. The vote was 41 to 8. Mayor Zohran Mamdani supports the bill.",
+     "koTitle": "뉴욕시, 배달 기사에 대한 새 규칙 마련",
+     "koBody": "뉴욕시의회는 목요일 배달 기사들에 관한 새 법안을 통과시켰습니다. 많은 아마존 배달 기사는 아마존이 직접 고용하지 않고, 작은 회사에서 일합니다. 새 규칙은 아마존이 이 기사들에 더 책임을 지도록 합니다. 표결은 41 대 8이었습니다. 조런 맘다니 시장이 법안을 지지합니다.",
+     "words": [
+      {
+       "w": "council",
+       "r": "n. /ˈkaʊnsl/",
+       "m": "의회, 시의회"
+      },
+      {
+       "w": "delivery",
+       "r": "n. /dɪˈlɪvəri/",
+       "m": "배달"
+      },
+      {
+       "w": "driver",
+       "r": "n. /ˈdraɪvər/",
+       "m": "기사, 운전자"
+      },
+      {
+       "w": "mayor",
+       "r": "n. /ˈmeɪər/",
+       "m": "시장"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261217_starter_3",
+     "date": "2026-12-17",
+     "tag": "해외·보건",
+     "emoji": "🦛",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/africa/hippo-anthrax-meat-kenya-scli-intl",
+     "sourceTitle": "Anthrax-infected hippo meat kills 5 people in Kenya",
+     "sourceTime": "2026-12-17 19:36 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Bad Hippo Meat Kills Five People in Kenya",
+     "body": "Five people in Kenya died after they ate meat from a hippo. The hippo had a dangerous disease called anthrax. Twenty-three other people went to the hospital. In Kenya, some people sometimes eat meat from wild animals they find. Health workers are now checking more than 1,000 people.",
+     "koTitle": "케냐에서 상한 하마 고기를 먹은 5명 사망",
+     "koBody": "케냐에서 하마 고기를 먹은 5명이 숨졌습니다. 그 하마는 탄저병이라는 위험한 병에 걸려 있었습니다. 다른 23명은 병원에 갔습니다. 케냐에서는 어떤 사람들이 가끔 야생동물 고기를 먹습니다. 보건 요원들은 지금 1,000명 넘는 사람을 확인하고 있습니다.",
+     "words": [
+      {
+       "w": "hippo",
+       "r": "n. /ˈhɪpoʊ/",
+       "m": "하마"
+      },
+      {
+       "w": "disease",
+       "r": "n. /dɪˈziːz/",
+       "m": "병, 질병"
+      },
+      {
+       "w": "wild animal",
+       "r": "n.",
+       "m": "야생동물"
+      },
+      {
+       "w": "dead",
+       "r": "adj. /ded/",
+       "m": "죽은"
+      },
+      {
+       "w": "health worker",
+       "r": "n.",
+       "m": "보건 요원"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261217_intro_1",
+     "date": "2026-12-17",
+     "tag": "정치",
+     "emoji": "🗳️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/politics/epstein-files-veto-override-house-votes-vis",
+     "sourceTitle": "How each member of Congress voted on overriding Trump's Epstein files veto",
+     "sourceTime": "2026-12-18 01:37 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Congress Overrides Trump's Veto of the Epstein Files Bill",
+     "body": "On Thursday, the House and the Senate voted to override President Donald Trump's veto of a bill that forces the Justice Department to release more records about Jeffrey Epstein. The Senate vote was 98 to 1, with Senator Tommy Tuberville of Alabama voting no. The House vote was 415 to 5. Only five Republicans voted no in the House, and one Republican voted no in the Senate. The bill is now law.",
+     "koTitle": "의회, 트럼프의 엡스타인 파일 법안 거부권 무효화",
+     "koBody": "목요일 하원과 상원은 법무부가 제프리 엡스타인 관련 기록을 더 공개하도록 하는 법안에 대한 도널드 트럼프 대통령의 거부권을 무효화하는 투표를 했습니다. 상원은 98 대 1로 앨라배마주 톰 터버빌 상원의원이 반대했습니다. 하원은 415 대 5였습니다. 하원에서 공화당은 5명, 상원에서는 1명만 반대했습니다. 이 법안은 이제 법이 됐습니다.",
+     "words": [
+      {
+       "w": "override",
+       "r": "v. /ˌoʊvərˈraɪd/",
+       "m": "무효화하다, 뒤엎다"
+      },
+      {
+       "w": "Justice Department",
+       "r": "n.",
+       "m": "법무부"
+      },
+      {
+       "w": "Republican",
+       "r": "n. /rɪˈpʌblɪkən/",
+       "m": "공화당원"
+      },
+      {
+       "w": "senator",
+       "r": "n. /ˈsenətər/",
+       "m": "상원의원"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261217_intro_2",
+     "date": "2026-12-17",
+     "tag": "경제·노동",
+     "emoji": "📦",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/economy/amazon-delivery-new-york",
+     "sourceTitle": "New York City Council passes Mamdani-backed bill on Amazon's delivery practices",
+     "sourceTime": "2026-12-18 07:59 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "New York City Passes a Bill About Amazon Delivery Workers",
+     "body": "The New York City Council voted 41 to 8 on Thursday to pass the Delivery Protection Act. The bill controls how large delivery companies like Amazon employ their drivers. Many Amazon drivers work for third-party companies, not for Amazon directly. The bill now goes to Mayor Zohran Mamdani, who supports it. New York would be the first US city to pass a law like this. Amazon says the bill will raise prices and cost jobs.",
+     "koTitle": "뉴욕시, 아마존 배달 기사 관련 법안 통과",
+     "koBody": "뉴욕시의회는 목요일 41 대 8로 ‘배달 보호법’을 통과시켰습니다. 이 법안은 아마존 같은 대형 배달 회사가 운전자를 어떻게 고용하는지 규율합니다. 많은 아마존 배달 기사는 아마존이 아니라 제3자 회사 소속입니다. 법안은 이제 이를 지지하는 조런 맘다니 시장에게 갑니다. 뉴욕은 이런 법을 통과시키는 미국 첫 도시가 됩니다. 아마존은 이 법이 물가를 올리고 일자리를 없앨 것이라고 말합니다.",
+     "words": [
+      {
+       "w": "employ",
+       "r": "v. /ɪmˈplɔɪ/",
+       "m": "고용하다"
+      },
+      {
+       "w": "third-party",
+       "r": "adj.",
+       "m": "제3자의"
+      },
+      {
+       "w": "support",
+       "r": "v. /səˈpɔːrt/",
+       "m": "지지하다"
+      },
+      {
+       "w": "raise",
+       "r": "v. /reɪz/",
+       "m": "올리다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261217_intro_3",
+     "date": "2026-12-17",
+     "tag": "해외·보건",
+     "emoji": "🦛",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/africa/hippo-anthrax-meat-kenya-scli-intl",
+     "sourceTitle": "Anthrax-infected hippo meat kills 5 people in Kenya",
+     "sourceTime": "2026-12-17 19:36 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Hippo Meat With Anthrax Kills Five People in Kenya",
+     "body": "Five people died and 23 others went to the hospital in Kenya after eating meat from a hippo infected with anthrax, health officials said. Villagers found the sick hippo in the Sabaki River, killed it and shared the meat. Another 156 people showed signs of illness, and more than 1,000 people are being watched by health workers. Anthrax is a disease that usually affects farm animals but can spread to humans.",
+     "koTitle": "탄저병 걸린 하마 고기 먹고 케냐에서 5명 사망",
+     "koBody": "보건 당국에 따르면 케냐에서 탄저병에 감염된 하마 고기를 먹은 5명이 숨지고 23명이 병원에 갔습니다. 마을 주민들은 사바키강에서 병든 하마를 발견해 죽인 뒤 고기를 나눠 먹었습니다. 또 156명이 증상을 보였고 1,000명 넘는 사람을 보건 요원들이 지켜보고 있습니다. 탄저병은 주로 가축에게 생기는 병이지만 사람에게 옮을 수도 있습니다.",
+     "words": [
+      {
+       "w": "anthrax",
+       "r": "n. /ˈænθræks/",
+       "m": "탄저병"
+      },
+      {
+       "w": "infected",
+       "r": "adj. /ɪnˈfektɪd/",
+       "m": "감염된"
+      },
+      {
+       "w": "symptom",
+       "r": "n. /ˈsɪmptəm/",
+       "m": "증상"
+      },
+      {
+       "w": "spread",
+       "r": "v. /spred/",
+       "m": "퍼지다, 전파되다"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261217_beginner_1",
+     "date": "2026-12-17",
+     "tag": "정치",
+     "emoji": "🗳️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/politics/epstein-files-veto-override-house-votes-vis",
+     "sourceTitle": "How each member of Congress voted on overriding Trump's Epstein files veto",
+     "sourceTime": "2026-12-18 01:37 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Both Chambers Override Trump's Veto of Epstein Files Bill",
+     "body": "The House and the Senate voted on Thursday to override President Donald Trump's veto of a bill that forces the Justice Department to release more records about Jeffrey Epstein. The Senate voted 98 to 1, with Alabama Senator Tommy Tuberville as the only no vote. The House voted 415 to 5. Five Republicans voted no: Chuck Edwards, Clay Higgins, Tom McClintock, Andy Ogles and John Rutherford. Another 12 members did not vote. The House had earlier passed the original bill 419 to 4, and the Senate passed it with no votes against.",
+     "koTitle": "양원, 트럼프의 엡스타인 파일 법안 거부권 무효화",
+     "koBody": "하원과 상원은 목요일 법무부가 제프리 엡스타인 관련 기록을 더 공개하도록 하는 법안에 대한 도널드 트럼프 대통령의 거부권을 무효화했습니다. 상원은 98 대 1로 앨라배마주 톰 터버빌 상원의원만 반대했습니다. 하원은 415 대 5였습니다. 척 에드워즈, 클레이 히긴스, 톰 맥클린톡, 앤디 오글스, 존 러더퍼드 등 공화당 5명이 반대했습니다. 12명은 투표하지 않았습니다. 하원은 앞서 원래 법안을 419 대 4로 통과시켰고, 상원은 반대 없이 통과시켰습니다.",
+     "words": [
+      {
+       "w": "chamber",
+       "r": "n. /ˈtʃeɪmbər/",
+       "m": "(의회의) 원"
+      },
+      {
+       "w": "no vote",
+       "r": "n.",
+       "m": "반대표"
+      },
+      {
+       "w": "original",
+       "r": "adj. /əˈrɪdʒənl/",
+       "m": "원래의"
+      },
+      {
+       "w": "bipartisan",
+       "r": "adj. /ˌbaɪˈpɑːrtɪzən/",
+       "m": "초당적인"
+      },
+      {
+       "w": "rebuke",
+       "r": "n. /rɪˈbjuːk/",
+       "m": "질책, 비판"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261217_beginner_2",
+     "date": "2026-12-17",
+     "tag": "경제·노동",
+     "emoji": "📦",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/economy/amazon-delivery-new-york",
+     "sourceTitle": "New York City Council passes Mamdani-backed bill on Amazon's delivery practices",
+     "sourceTime": "2026-12-18 07:59 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "New York City Council Backs a Bill Regulating Amazon Delivery",
+     "body": "The New York City Council voted 41 to 8 on Thursday to pass the Delivery Protection Act, despite strong lobbying from Amazon. The bill controls how last-mile delivery companies employ their drivers, many of whom work for third-party contractors. Supporters say Amazon sets impossible quotas and hides behind subcontractors when workers get hurt. Amazon has warned users in their carts that the law could add up to $5 per order and says it will cost 5,000 jobs. The bill now goes to Mayor Zohran Mamdani, who plans to sign it.",
+     "koTitle": "뉴욕시의회, 아마존 배달 규제 법안 지지",
+     "koBody": "뉴욕시의회는 목요일 아마존의 거센 로비에도 41 대 8로 ‘배달 보호법’을 통과시켰습니다. 이 법은 라스트마일 배달 회사들이 운전자를 고용하는 방식을 규율하며, 운전자 상당수는 제3자 하청업체 소속입니다. 지지자들은 아마존이 불가능한 할당량을 정하고 일꾼이 다쳐도 하청업체 뒤에 숨는다고 말합니다. 아마존은 장바구니에 법이 주문당 최대 5달러를 더할 수 있다고 경고하며 5,000개 일자리가 없어질 것이라고 말합니다. 법안은 이제 서명할 예정인 조런 맘다니 시장에게 갑니다.",
+     "words": [
+      {
+       "w": "lobbying",
+       "r": "n. /ˈlɑːbiɪŋ/",
+       "m": "로비 활동"
+      },
+      {
+       "w": "quota",
+       "r": "n. /ˈkwoʊtə/",
+       "m": "할당량"
+      },
+      {
+       "w": "subcontractor",
+       "r": "n. /ˌsʌbkənˈtræktər/",
+       "m": "하청업체"
+      },
+      {
+       "w": "warn",
+       "r": "v. /wɔːrn/",
+       "m": "경고하다"
+      },
+      {
+       "w": "contractor",
+       "r": "n. /kənˈtræktər/",
+       "m": "계약업체, 도급업자"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261217_beginner_3",
+     "date": "2026-12-17",
+     "tag": "해외·보건",
+     "emoji": "🦛",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/africa/hippo-anthrax-meat-kenya-scli-intl",
+     "sourceTitle": "Anthrax-infected hippo meat kills 5 people in Kenya",
+     "sourceTime": "2026-12-17 19:36 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Anthrax From a Hippo Kills Five in Coastal Kenya",
+     "body": "Five people died and 23 others were hospitalized in Kenya's Kilifi County after eating meat from a hippo infected with anthrax, officials said. Villagers found the sick hippo in the Sabaki River, killed it and shared the meat. Another 156 people showed symptoms, and more than 1,000 residents are being monitored. The first patients went to a clinic on December 7, and the most recent death was on December 13. Health workers opened two treatment centers and are giving antibiotics to people who may have been exposed.",
+     "koTitle": "케냐 해안 지역에서 하마 탄저병으로 5명 사망",
+     "koBody": "당국에 따르면 케냐 킬리피 카운티에서 탄저병에 감염된 하마 고기를 먹은 5명이 숨지고 23명이 입원했습니다. 주민들은 사바키강에서 병든 하마를 발견해 죽이고 고기를 나눴습니다. 또 156명이 증상을 보였고 1,000명 넘는 주민을 관찰하고 있습니다. 첫 환자는 12월 7일 진료를 받았고 마지막 사망자는 12월 13일에 나왔습니다. 보건 요원들은 치료소 두 곳을 열고 감염 가능성이 있는 사람들에게 항생제를 투여하고 있습니다.",
+     "words": [
+      {
+       "w": "hospitalize",
+       "r": "v. /ˈhɑːspɪtəlaɪz/",
+       "m": "입원시키다"
+      },
+      {
+       "w": "resident",
+       "r": "n. /ˈrezɪdənt/",
+       "m": "주민"
+      },
+      {
+       "w": "monitor",
+       "r": "v. /ˈmɑːnɪtər/",
+       "m": "관찰하다, 추적하다"
+      },
+      {
+       "w": "exposed",
+       "r": "adj. /ɪkˈspoʊzd/",
+       "m": "노출된"
+      },
+      {
+       "w": "antibiotic",
+       "r": "n. /ˌæntibaɪˈɑːtɪk/",
+       "m": "항생제"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261217_intermediate_1",
+     "date": "2026-12-17",
+     "tag": "정치",
+     "emoji": "🗳️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/politics/epstein-files-veto-override-house-votes-vis",
+     "sourceTitle": "How each member of Congress voted on overriding Trump's Epstein files veto",
+     "sourceTime": "2026-12-18 01:37 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "A Rare Bipartisan Rebuke: Congress Overrides the Epstein Veto",
+     "body": "The House and Senate voted on Thursday to override President Donald Trump's veto of a bill aimed at forcing the Justice Department to release more records from the Jeffrey Epstein investigation. The votes were a remarkable bipartisan rebuke: the Senate passed the override 98-1, with Alabama Senator Tommy Tuberville the only no vote, and the House voted 415-5. Five Republicans voted no in the House: Chuck Edwards of North Carolina, Clay Higgins of Louisiana, Tom McClintock of California, Andy Ogles of Tennessee and John Rutherford of Florida. Twelve members did not vote. Higgins, McClintock and Rutherford had also opposed the original bill, which the House passed 419-4 before the veto; the Senate approved it unanimously earlier this month.",
+     "koTitle": "드문 초당적 비판…의회, 엡스타인 거부권 무효화",
+     "koBody": "하원과 상원은 목요일 제프리 엡스타인 수사 기록을 더 공개하도록 법무부에 요구하는 법안에 대한 도널드 트럼프 대통령의 거부권을 무효화했습니다. 이는 놀라운 초당적 비판이었습니다. 상원은 98 대 1로 터버빌 의원만 반대했고, 하원은 415 대 5였습니다. 하원에서 반대한 공화당은 노스캐롤라이나주 척 에드워즈, 루이지애나주 클레이 히긴스, 캘리포니아주 톰 맥클린톡, 테네시주 앤디 오글스, 플로리다주 존 러더퍼드였습니다. 12명은 투표하지 않았습니다. 히긴스·맥클린톡·러더퍼드는 거부권 전 하원이 419 대 4로 통과시킨 원래 법안에도 반대했고, 상원은 이달 초 만장일치로 승인했습니다.",
+     "words": [
+      {
+       "w": "aimed at",
+       "r": "phr.",
+       "m": "~을 목표로 한"
+      },
+      {
+       "w": "investigation",
+       "r": "n. /ɪnˌvestɪˈɡeɪʃn/",
+       "m": "수사, 조사"
+      },
+      {
+       "w": "remarkable",
+       "r": "adj. /rɪˈmɑːrkəbl/",
+       "m": "놀라운"
+      },
+      {
+       "w": "oppose",
+       "r": "v. /əˈpoʊz/",
+       "m": "반대하다"
+      },
+      {
+       "w": "unanimously",
+       "r": "adv. /juˈnænɪməsli/",
+       "m": "만장일치로"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261217_intermediate_2",
+     "date": "2026-12-17",
+     "tag": "경제·노동",
+     "emoji": "📦",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/economy/amazon-delivery-new-york",
+     "sourceTitle": "New York City Council passes Mamdani-backed bill on Amazon's delivery practices",
+     "sourceTime": "2026-12-18 07:59 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "New York City Votes to Regulate Amazon's Delivery Network",
+     "body": "The New York City Council voted 41-8 on Thursday to pass the Delivery Protection Act, a first-of-its-kind rule for large delivery companies like Amazon. Mayor Zohran Mamdani, who supports the bill, said Amazon spent more than $10 million on lobbyists, ads and push notifications to scare New Yorkers. The bill targets how last-mile delivery companies employ drivers who are often third-party contractors. Amazon, which says the law could add up to $5 per order and cost 5,000 jobs, warned that it will push for changes during the rulemaking process. City Council Speaker Julie Menin said the bill had gone through \"months and months and months of negotiations\" and included amendments to protect jobs.",
+     "koTitle": "뉴욕시, 아마존 배달망 규제에 투표",
+     "koBody": "뉴욕시의회는 목요일 41 대 8로 ‘배달 보호법’을 통과시켰습니다. 아마존 같은 대형 배달 회사에 대한 첫 규제입니다. 법안을 지지하는 조런 맘다니 시장은 아마존이 뉴요커를 겁주려고 로비스트, 광고, 푸시 알림에 1,000만 달러 넘게 썼다고 말했습니다. 이 법안은 라스트마일 배달 회사가 주로 제3자 하청업체 소속인 운전자를 고용하는 방식을 겨냥합니다. 법이 주문당 최대 5달러를 더하고 5,000개 일자리를 없앨 수 있다고 말하는 아마존은 규칙 제정 과정에서 변경을 요구하겠다고 경고했습니다. 줄리 메닌 시의회 의장은 법안이 “몇 달, 몇 달, 또 몇 달의 협상”을 거쳤으며 일자리를 지키기 위한 수정이 있었다고 말했습니다.",
+     "words": [
+      {
+       "w": "first-of-its-kind",
+       "r": "adj.",
+       "m": "전례 없는, 첫 번째인"
+      },
+      {
+       "w": "lobbyist",
+       "r": "n. /ˈlɑːbiɪst/",
+       "m": "로비스트"
+      },
+      {
+       "w": "target",
+       "r": "v. /ˈtɑːrɡɪt/",
+       "m": "겨냥하다"
+      },
+      {
+       "w": "amendment",
+       "r": "n. /əˈmendmənt/",
+       "m": "수정안"
+      },
+      {
+       "w": "negotiation",
+       "r": "n. /nɪˌɡoʊʃiˈeɪʃn/",
+       "m": "협상"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261217_intermediate_3",
+     "date": "2026-12-17",
+     "tag": "해외·보건",
+     "emoji": "🦛",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/africa/hippo-anthrax-meat-kenya-scli-intl",
+     "sourceTitle": "Anthrax-infected hippo meat kills 5 people in Kenya",
+     "sourceTime": "2026-12-17 19:36 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "One Hippo, a Deadly Germ and a Health Alert in Kenya",
+     "body": "Health officials in Kenya's coastal Kilifi County said five people died and 23 others were hospitalized after they ate meat from a hippo contaminated with anthrax. Villagers found a sick hippo floating in the Sabaki River, killed it and shared the meat; lab tests confirmed anthrax in the animal and in infected people. Another 156 people from nearby villages showed symptoms, and more than 1,000 residents are being monitored. The first patients sought care on December 7, and five died days later, the most recent on December 13. Health workers opened two treatment centers, searched door to door and began giving preventive antibiotics. Officials are considering a mass anthrax vaccination campaign for livestock.",
+     "koTitle": "하마 한 마리, 치명적 세균, 그리고 케냐의 보건 경보",
+     "koBody": "케냐 해안 킬리피 카운티 보건 당국은 탄저병에 오염된 하마 고기를 먹은 5명이 숨지고 23명이 입원했다고 밝혔습니다. 주민들은 사바키강에 떠 있던 병든 하마를 발견해 죽이고 고기를 나눴고, 실험실 검사에서 하마와 감염자에게서 탄저균이 확인됐습니다. 인근 마을의 156명이 증상을 보였고 1,000명 넘는 주민이 관찰 대상입니다. 첫 환자는 12월 7일 진료를 받았고 5명은 며칠 뒤 숨졌으며 가장 최근 사망은 12월 13일입니다. 보건 요원들은 치료소 두 곳을 열고 집집마다 찾아다니며 예방적 항생제를 투여하기 시작했습니다. 당국은 가축에 대한 대규모 탄저 예방접종도 검토하고 있습니다.",
+     "words": [
+      {
+       "w": "contaminated",
+       "r": "adj. /kənˈtæmɪneɪtɪd/",
+       "m": "오염된"
+      },
+      {
+       "w": "confirm",
+       "r": "v. /kənˈfɜːrm/",
+       "m": "확인하다"
+      },
+      {
+       "w": "preventive",
+       "r": "adj. /prɪˈventɪv/",
+       "m": "예방의"
+      },
+      {
+       "w": "livestock",
+       "r": "n. /ˈlaɪvstɑːk/",
+       "m": "가축"
+      },
+      {
+       "w": "vaccination",
+       "r": "n. /ˌvæksɪˈneɪʃn/",
+       "m": "예방접종"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261217_advanced_1",
+     "date": "2026-12-17",
+     "tag": "정치",
+     "emoji": "🗳️",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/politics/epstein-files-veto-override-house-votes-vis",
+     "sourceTitle": "How each member of Congress voted on overriding Trump's Epstein files veto",
+     "sourceTime": "2026-12-18 01:37 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "How Every Member of Congress Voted to Override the Epstein Files Veto",
+     "body": "The House and Senate voted on Thursday to override President Donald Trump's veto of a bill aimed at forcing the Justice Department to release more records related to the investigation of Jeffrey Epstein. The two votes were a remarkable bipartisan rebuke of Trump, with only five Republicans voting no in the House and one in the Senate. The Senate passed the override 98-1, with Alabama Senator Tommy Tuberville casting the only no vote. The House voted 415-5: the five Republicans were Chuck Edwards of North Carolina, Clay Higgins of Louisiana, Tom McClintock of California, Andy Ogles of Tennessee and John Rutherford of Florida, while another 12 members did not vote. Higgins, McClintock and Rutherford had also voted no on the original measure, which the House approved 419-4 before the veto; earlier this month, senators had voted unanimously to pass that original bill. The vote margins rank among the largest veto overrides in US history.",
+     "koTitle": "의원들은 모두 어떻게 엡스타인 파일 거부권 무효화에 투표했나",
+     "koBody": "하원과 상원은 목요일 제프리 엡스타인 수사와 관련된 기록을 더 공개하도록 법무부에 요구하는 법안에 대한 도널드 트럼프 대통령의 거부권을 무효화했습니다. 이번 두 표결은 공화당에서 하원 5명, 상원 1명만 반대한 놀라운 초당적 비판이었습니다. 상원은 98 대 1로 무효화를 통과시켰고, 앨라배마주 톰 터버빌 의원이 유일한 반대표를 던졌습니다. 하원은 415 대 5였습니다. 반대한 공화당 5명은 노스캐롤라이나주 척 에드워즈, 루이지애나주 클레이 히긴스, 캘리포니아주 톰 맥클린톡, 테네시주 앤디 오글스, 플로리다주 존 러더퍼드였고 12명은 투표하지 않았습니다. 히긴스·맥클린톡·러더퍼드는 거부권 전 하원이 419 대 4로 통과시킨 원래 법안에도 반대했으며, 이달 초 상원은 그 원래 법안을 만장일치로 통과시켰습니다. 이번 표 차이는 미국 역사상 가장 큰 거부권 무효화 중 하나로 꼽힙니다.",
+     "words": [
+      {
+       "w": "cast a vote",
+       "r": "phr.",
+       "m": "표를 던지다"
+      },
+      {
+       "w": "measure",
+       "r": "n. /ˈmeʒər/",
+       "m": "법안, 조치"
+      },
+      {
+       "w": "margin",
+       "r": "n. /ˈmɑːrdʒɪn/",
+       "m": "표 차이, 격차"
+      },
+      {
+       "w": "rank among",
+       "r": "phr.",
+       "m": "~중 하나로 꼽히다"
+      },
+      {
+       "w": "override",
+       "r": "n. /ˈoʊvərraɪd/",
+       "m": "무효화, 번복"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261217_advanced_2",
+     "date": "2026-12-17",
+     "tag": "경제·노동",
+     "emoji": "📦",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/economy/amazon-delivery-new-york",
+     "sourceTitle": "New York City Council passes Mamdani-backed bill on Amazon's delivery practices",
+     "sourceTime": "2026-12-18 07:59 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "New York City Takes On Amazon's Delivery Network With a First-in-Nation Law",
+     "body": "The New York City Council voted 41-8 on Thursday to pass the Delivery Protection Act, defying an intense lobbying campaign by Amazon and making New York the first US city to regulate large last-mile delivery companies. The bill targets how firms employ drivers who are often third-party contractors: while Amazon \"maintains operational control\" over these workers, it does not directly hire them, and the city says the company could instead hire them directly, let contractors manage them, use established carriers like UPS and FedEx, or rely on Amazon Flex. Mayor Zohran Mamdani said Amazon spent more than $10 million on lobbyists, ads and push notifications to scare New Yorkers, and accused the company of setting impossible quotas and hiding behind subcontractors when people got hurt. Amazon, which warned shoppers that the law could add up to $5 per order, said it would keep pushing for changes through rulemaking. Speaker Julie Menin said the bill followed months of negotiations and included amendments meant to protect jobs.",
+     "koTitle": "뉴욕시, 미국 첫 법으로 아마존 배달망에 맞서다",
+     "koBody": "뉴욕시의회는 목요일 41 대 8로 ‘배달 보호법’을 통과시켜 아마존의 거센 로비를 물리쳤고, 뉴욕은 대형 라스트마일 배달 회사를 규제하는 미국 첫 도시가 됐습니다. 이 법은 주로 제3자 하청업체 소속인 운전자를 회사가 어떻게 고용하는지를 겨냥합니다. 아마존은 이들에 대해 “운영상 통제를 유지”하지만 직접 고용하지는 않는데, 시는 아마존이 직접 고용하거나, 하청업체가 관리하게 두거나, UPS·페덱스 같은 기존 운송사를 쓰거나, 아마존 플렉스의 독립 계약 운전자를 쓸 수 있다고 밝혔습니다. 조런 맘다니 시장은 아마존이 뉴요커를 겁주려고 로비스트·광고·푸시 알림에 1,000만 달러 넘게 썼다며, 불가능한 할당량을 정하고 사람들이 다쳐도 하청업체 뒤에 숨는다고 비판했습니다. 법이 주문당 최대 5달러를 더할 수 있다고 경고해 온 아마존은 규칙 제정을 통해 계속 변경을 요구하겠다고 말했습니다. 줄리 메닌 의장은 법안이 몇 달간의 협상을 거쳤고 일자리를 지키기 위한 수정이 담겼다고 했습니다.",
+     "words": [
+      {
+       "w": "defy",
+       "r": "v. /dɪˈfaɪ/",
+       "m": "무시하다, 맞서다"
+      },
+      {
+       "w": "operational control",
+       "r": "n.",
+       "m": "운영상 통제"
+      },
+      {
+       "w": "quota",
+       "r": "n. /ˈkwoʊtə/",
+       "m": "할당량"
+      },
+      {
+       "w": "rulemaking",
+       "r": "n. /ˈruːlmeɪkɪŋ/",
+       "m": "규칙 제정"
+      },
+      {
+       "w": "subcontractor",
+       "r": "n. /ˌsʌbkənˈtræktər/",
+       "m": "하청업체"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261217_advanced_3",
+     "date": "2026-12-17",
+     "tag": "해외·보건",
+     "emoji": "🦛",
+     "source": "CNN",
+     "url": "https://www.cnn.com/2026/12/17/africa/hippo-anthrax-meat-kenya-scli-intl",
+     "sourceTitle": "Anthrax-infected hippo meat kills 5 people in Kenya",
+     "sourceTime": "2026-12-17 19:36 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Anthrax in a Hippo Kills Five in Kenya as Officials Race to Find the Exposed",
+     "body": "Five people died and 23 others were hospitalized after eating meat from a hippo contaminated with anthrax in Kenya's coastal Kilifi County, health officials said. Villagers found a sick hippo floating in the Sabaki River, killed it and shared the meat; laboratory tests on the animal and on infected people confirmed anthrax. Another 156 people near the river showed symptoms, and more than 1,000 residents are believed to have eaten the meat and are being monitored. The first patients sought treatment on December 7 and five died days later, the most recent on December 13. Health workers opened two treatment centers, conducted door-to-door searches and began giving preventive antibiotics to those believed to have been exposed. The World Health Organization describes anthrax as a disease that mainly affects herbivorous animals but can pass from infected animals to humans, and the US Centers for Disease Control and Prevention says it can cause severe illness or death if left untreated. Officials are considering a mass vaccination campaign for livestock and urged residents not to slaughter animals at home during the holidays.",
+     "koTitle": "하마의 탄저병으로 케냐에서 5명 숨져…당국, 노출자 찾기 분주",
+     "koBody": "케냐 해안 킬리피 카운티 보건 당국에 따르면 탄저병에 오염된 하마 고기를 먹은 5명이 숨지고 23명이 입원했습니다. 주민들은 사바키강에 떠 있던 병든 하마를 발견해 죽이고 고기를 나눴고, 하마와 감염자에 대한 실험실 검사에서 탄저균이 확인됐습니다. 강 근처의 156명이 증상을 보였고, 고기를 먹은 것으로 보이는 1,000명 넘는 주민을 관찰하고 있습니다. 첫 환자는 12월 7일 진료를 받았고 5명은 며칠 뒤 숨졌으며 가장 최근 사망은 12월 13일입니다. 보건 요원들은 치료소 두 곳을 열고 집집마다 찾아다니며 감염 가능성이 있는 사람들에게 예방적 항생제를 투여했습니다. 세계보건기구는 탄저병을 주로 초식동물에 생기지만 감염된 동물에서 사람으로 옮을 수 있는 병으로 설명하며, 미국 질병통제예방센터는 치료하지 않으면 중증이나 사망에 이를 수 있다고 말합니다. 당국은 가축에 대한 대규모 예방접종을 검토하며 연휴 기간 집에서 가축을 도살하지 말라고 당부했습니다.",
+     "words": [
+      {
+       "w": "contaminated",
+       "r": "adj. /kənˈtæmɪneɪtɪd/",
+       "m": "오염된"
+      },
+      {
+       "w": "herbivorous",
+       "r": "adj. /hɜːrˈbɪvərəs/",
+       "m": "초식성의"
+      },
+      {
+       "w": "exposed",
+       "r": "adj. /ɪkˈspoʊzd/",
+       "m": "노출된"
+      },
+      {
+       "w": "slaughter",
+       "r": "v. /ˈslɔːtər/",
+       "m": "도살하다"
+      },
+      {
+       "w": "vaccination",
+       "r": "n. /ˌvæksɪˈneɪʃn/",
+       "m": "예방접종"
       }
      ]
     }
