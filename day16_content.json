@@ -1,0 +1,1687 @@
+{
+ "day": 16,
+ "date": "2026-12-30",
+ "note": "Fluentia Day 16 EN 5단계 + JP N1 콘텐츠. JP N5~N2는 fluentia_jp_levels.json에 반영. 배포본 HTML에 제자리 패치한다.",
+ "en": {
+  "levels": {
+   "enz": {
+    "grammars": [
+     {
+      "grammar": "head vs headache",
+      "desc": "\"머리 vs 두통\" (신체 부위 명사 vs 아픈 증상)",
+      "detail": [
+       "<strong>형태</strong>: head는 명사 (My head hurts.) / headache는 명사 (I have a headache.)",
+       "<strong>뜻</strong>: head는 ‘머리’라는 부위, headache는 ‘두통’이라는 증상이에요.",
+       "<strong>헷갈리는 포인트</strong>: My head hurts.(머리가 아프다: 부위) / I have a headache.(두통이 있다: 증상) — ‘~가 아프다’는 증상 이름 headache를 써요.",
+       "<strong>기본 예문</strong>: My head hurts after work. (일이 끝나고 머리가 아파요.) / I have a headache today. (오늘은 두통이 있어요.)"
+      ]
+     },
+     {
+      "grammar": "arm vs hand",
+      "desc": "\"팔 vs 손\" (팔 전체 vs 손)",
+      "detail": [
+       "<strong>형태</strong>: arm은 어깨에서 손목까지 (My arm is tired.) / hand는 손목 아래 (Raise your hand.)",
+       "<strong>뜻</strong>: arm은 ‘팔’ 전체, hand는 ‘손’이에요.",
+       "<strong>헷갈리는 포인트</strong>: My arm is tired.(팔이 피곤하다: 팔 전체) / Raise your hand.(손을 들다: 손) — 손가락이 있는 곳은 hand예요.",
+       "<strong>기본 예문</strong>: My left arm is tired. (왼팔이 피곤해요.) / Raise your hand if you know. (알면 손을 드세요.)"
+      ]
+     },
+     {
+      "grammar": "foot vs feet",
+      "desc": "\"발 vs 두 발\" (단수 vs 복수)",
+      "detail": [
+       "<strong>형태</strong>: foot은 한쪽 (My foot is cold.) / feet는 두 쪽 (My feet are cold.)",
+       "<strong>뜻</strong>: foot은 ‘발 하나’, feet는 ‘발 두 개’예요. foot의 복수형은 feet예요.",
+       "<strong>헷갈리는 포인트</strong>: My right foot is cold.(오른발이 차갑다: 하나) / My feet hurt.(두 발이 아프다: 복수) — 두 개면 feet, 동사도 are를 써요.",
+       "<strong>기본 예문</strong>: My right foot is cold. (오른발이 차가워요.) / My feet hurt when I stand. (서 있으면 두 발이 아파요.)"
+      ]
+     },
+     {
+      "grammar": "hurt vs sore",
+      "desc": "\"아프게 하다·아프다 vs 아픈\" (동사 vs 형용사)",
+      "detail": [
+       "<strong>형태</strong>: hurt는 동사 (He hurt his leg.) / sore는 형용사 (My throat is sore.)",
+       "<strong>뜻</strong>: hurt는 ‘다치게 하다·아프다’, sore는 ‘쓰라리고 아픈’ 상태를 말해요.",
+       "<strong>헷갈리는 포인트</strong>: He hurt his leg.(다리를 다치게 했다: 동작) / My throat is sore.(목이 아프다: 상태) — be동사 뒤에서 상태를 말하면 sore예요.",
+       "<strong>기본 예문</strong>: He hurt his leg at work. (일하다가 다리를 다쳤어요.) / My throat is sore. (목이 아파요.)"
+      ]
+     },
+     {
+      "grammar": "What's wrong? vs What's the matter?",
+      "desc": "\"무슨 일이에요? vs 어디가 안 좋아요?\" (증상·상황 묻기)",
+      "detail": [
+       "<strong>형태</strong>: What's wrong? (What's wrong with you?) / What's the matter? (What's the matter with him?)",
+       "<strong>뜻</strong>: 둘 다 ‘무슨 일이에요?’이지만, What's the matter?는 몸 상태가 안 좋을 때 더 자주 써요.",
+       "<strong>헷갈리는 포인트</strong>: What's wrong?(무슨 일이에요: 상황) / What's the matter?(어디가 안 좋아요: 몸 상태) — 아플 때는 What's the matter?가 자연스러워요.",
+       "<strong>기본 예문</strong>: What's wrong? Your face is pale. (무슨 일이에요? 얼굴이 창백해요.) / What's the matter? My stomach hurts. (무슨 일이에요? 배가 아파요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enzw151",
+      "w": "head",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "머리",
+      "ex": "My head hurts after work.",
+      "exm": "일이 끝나고 머리가 아파요."
+     },
+     {
+      "id": "enzw152",
+      "w": "face",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "얼굴",
+      "ex": "Wash your face before bed.",
+      "exm": "자기 전에 얼굴을 씻으세요."
+     },
+     {
+      "id": "enzw153",
+      "w": "eye",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "눈",
+      "ex": "Close your eyes for a minute.",
+      "exm": "잠깐 눈을 감으세요."
+     },
+     {
+      "id": "enzw154",
+      "w": "mouth",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "입",
+      "ex": "Open your mouth, please.",
+      "exm": "입을 벌려 주세요."
+     },
+     {
+      "id": "enzw155",
+      "w": "hand",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "손",
+      "ex": "Raise your hand if you know.",
+      "exm": "알면 손을 드세요."
+     },
+     {
+      "id": "enzw156",
+      "w": "arm",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "팔",
+      "ex": "My left arm is tired.",
+      "exm": "왼팔이 피곤해요."
+     },
+     {
+      "id": "enzw157",
+      "w": "leg",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "다리",
+      "ex": "He hurt his leg at work.",
+      "exm": "그는 일하다가 다리를 다쳤어요."
+     },
+     {
+      "id": "enzw158",
+      "w": "foot",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "발",
+      "ex": "My right foot is cold.",
+      "exm": "오른발이 차가워요."
+     },
+     {
+      "id": "enzw159",
+      "w": "stomach",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "배, 위",
+      "ex": "My stomach hurts after lunch.",
+      "exm": "점심 먹고 배가 아파요."
+     },
+     {
+      "id": "enzw160",
+      "w": "fever",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "열",
+      "ex": "The child has a fever.",
+      "exm": "아이가 열이 나요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enzs115",
+      "g": 0,
+      "ko": "일이 끝나고 머리가 아파요.",
+      "t": "My head hurts after work.",
+      "r": ""
+     },
+     {
+      "id": "enzs116",
+      "g": 0,
+      "ko": "오늘은 두통이 있고 열도 나요.",
+      "t": "I have a headache and a fever today.",
+      "r": ""
+     },
+     {
+      "id": "enzs117",
+      "g": 1,
+      "ko": "왼팔이 피곤해요.",
+      "t": "My left arm is tired.",
+      "r": ""
+     },
+     {
+      "id": "enzs118",
+      "g": 1,
+      "ko": "알면 손을 드세요.",
+      "t": "Raise your hand if you know.",
+      "r": ""
+     },
+     {
+      "id": "enzs119",
+      "g": 2,
+      "ko": "오른발이 차가워요.",
+      "t": "My right foot is cold.",
+      "r": ""
+     },
+     {
+      "id": "enzs120",
+      "g": 2,
+      "ko": "서 있으면 두 발이 아파요.",
+      "t": "My feet hurt when I stand.",
+      "r": ""
+     },
+     {
+      "id": "enzs121",
+      "g": 3,
+      "ko": "일하다가 다리를 다쳤어요.",
+      "t": "He hurt his leg at work.",
+      "r": ""
+     },
+     {
+      "id": "enzs122",
+      "g": 3,
+      "ko": "입을 벌려 보세요. 목이 아파요?",
+      "t": "Open your mouth. Is your throat sore?",
+      "r": ""
+     },
+     {
+      "id": "enzs123",
+      "g": 4,
+      "ko": "무슨 일이에요? 얼굴이 창백해요.",
+      "t": "What's wrong? Your face is pale.",
+      "r": ""
+     },
+     {
+      "id": "enzs124",
+      "g": 4,
+      "ko": "무슨 일이에요? 배가 아프고 눈이 빨개요.",
+      "t": "What's the matter? My stomach hurts and my eyes are red.",
+      "r": ""
+     }
+    ]
+   },
+   "eni": {
+    "grammars": [
+     {
+      "grammar": "have a headache vs get a headache",
+      "desc": "\"두통이 있다 vs 두통이 생기다\" (상태 vs 발생)",
+      "detail": [
+       "<strong>형태</strong>: have a headache (I have a headache.) / get a headache (I get a headache in the sun.)",
+       "<strong>뜻</strong>: have a headache는 지금 두통이 있는 상태, get a headache는 두통이 생기는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I have a headache.(지금 두통이 있다: 상태) / I get a headache when I read.(읽으면 두통이 생긴다: 생김) — 반복해서 생길 때는 get을 써요.",
+       "<strong>기본 예문</strong>: I have a headache since this morning. (오늘 아침부터 두통이 있어요.) / I get a headache when I look at my phone for too long. (휴대폰을 너무 오래 보면 두통이 생겨요.)"
+      ]
+     },
+     {
+      "grammar": "take medicine vs take a rest",
+      "desc": "\"약을 먹다 vs 쉬다\" (take + 명사)",
+      "detail": [
+       "<strong>형태</strong>: take medicine (Take this medicine after lunch.) / take a rest (Please take a rest here.)",
+       "<strong>뜻</strong>: take medicine은 약을 복용하는 것, take a rest는 쉬는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Take this medicine three times a day.(약을 하루 세 번 먹으세요: 복용) / You should take a rest.(쉬세요: 휴식) — ‘약을 먹다’는 eat이 아니라 take예요.",
+       "<strong>기본 예문</strong>: Take this medicine three times a day. (이 약을 하루 세 번 드세요.) / You should take a rest and drink warm water. (쉬면서 따뜻한 물을 마시세요.)"
+      ]
+     },
+     {
+      "grammar": "How often do you ~? vs How long have you ~?",
+      "desc": "\"얼마나 자주 ~? vs 얼마나 오래 ~해 왔어요?\" (빈도 vs 기간)",
+      "detail": [
+       "<strong>형태</strong>: How often do you + 동사? (How often do you take it?) / How long have you + p.p.? (How long have you had it?)",
+       "<strong>뜻</strong>: How often은 횟수·빈도를 묻고, How long have you는 지금까지 이어진 기간을 물어요.",
+       "<strong>헷갈리는 포인트</strong>: How often do you take a pill?(얼마나 자주 약을 먹나요: 빈도) / How long have you had a cough?(얼마나 오래 기침했나요: 기간) — 기간이면 How long have you예요.",
+       "<strong>기본 예문</strong>: How often do you take a pill for your allergy? (알레르기 약은 얼마나 자주 드세요?) / How long have you had a sore throat and a runny nose? (목 통증과 콧물은 얼마나 오래됐어요?)"
+      ]
+     },
+     {
+      "grammar": "feel better vs get better",
+      "desc": "\"기분이 나아지다 vs 병이 낫다\" (몸 상태 vs 회복)",
+      "detail": [
+       "<strong>형태</strong>: feel better (I feel better today.) / get better (The cough will get better.)",
+       "<strong>뜻</strong>: feel better는 지금 몸 상태가 좋아진 느낌, get better는 병이 점차 나아지는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I feel better after a nap.(자고 나니 기분이 나아졌다: 느낌) / The cough will get better soon.(기침이 곧 나을 거다: 회복) — 병이 낫는 과정은 get better예요.",
+       "<strong>기본 예문</strong>: I feel better after a short nap. (짧게 자고 나니 기분이 나아졌어요.) / Your cough will get better in a few days. (기침은 며칠 안에 나을 거예요.)"
+      ]
+     },
+     {
+      "grammar": "pharmacy vs clinic",
+      "desc": "\"약국 vs 병원·진료소\" (약 vs 진료)",
+      "detail": [
+       "<strong>형태</strong>: pharmacy (The pharmacy is next to the bank.) / clinic (I go to the clinic for a checkup.)",
+       "<strong>뜻</strong>: pharmacy는 약을 조제·판매하는 약국, clinic은 진찰을 받는 병원·진료소예요.",
+       "<strong>헷갈리는 포인트</strong>: The pharmacy gave me a bandage.(약국에서 붕대를 줬다: 약국) / I have a checkup at the clinic.(병원에서 검진을 받는다: 진료) — 진찰은 clinic, 약은 pharmacy예요.",
+       "<strong>기본 예문</strong>: The pharmacy gave me a bandage and a prescription. (약국에서 붕대와 처방전을 챙겨 줬어요.) / I have a checkup at the clinic tomorrow. (내일 병원에서 건강검진을 받아요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "eniw151",
+      "w": "headache",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "두통",
+      "ex": "I have a headache since this morning.",
+      "exm": "오늘 아침부터 두통이 있어요."
+     },
+     {
+      "id": "eniw152",
+      "w": "cough",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "기침",
+      "ex": "A dry cough keeps me awake at night.",
+      "exm": "마른기침 때문에 밤에 잠을 못 자요."
+     },
+     {
+      "id": "eniw153",
+      "w": "sore throat",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "인후통, 목 통증",
+      "ex": "A sore throat makes it hard to swallow.",
+      "exm": "목이 아파서 삼키기 힘들어요."
+     },
+     {
+      "id": "eniw154",
+      "w": "runny nose",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "콧물",
+      "ex": "My son has a runny nose and a slight fever.",
+      "exm": "아들이 콧물이 나고 열이 조금 있어요."
+     },
+     {
+      "id": "eniw155",
+      "w": "pharmacy",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "약국",
+      "ex": "The pharmacy is next to the clinic.",
+      "exm": "약국은 병원 옆에 있어요."
+     },
+     {
+      "id": "eniw156",
+      "w": "prescription",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "처방전",
+      "ex": "The doctor gave me a prescription for cough medicine.",
+      "exm": "의사가 기침약 처방전을 줬어요."
+     },
+     {
+      "id": "eniw157",
+      "w": "pill",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "알약",
+      "ex": "Take one pill after each meal.",
+      "exm": "식사 후에 알약을 한 알씩 드세요."
+     },
+     {
+      "id": "eniw158",
+      "w": "bandage",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "붕대",
+      "ex": "Change the bandage every day.",
+      "exm": "붕대는 매일 갈아 주세요."
+     },
+     {
+      "id": "eniw159",
+      "w": "allergy",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "알레르기",
+      "ex": "I have an allergy to dust.",
+      "exm": "저는 먼지 알레르기가 있어요."
+     },
+     {
+      "id": "eniw160",
+      "w": "checkup",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "건강검진",
+      "ex": "I go to the clinic for a checkup every year.",
+      "exm": "저는 매년 건강검진을 받으러 병원에 가요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enis115",
+      "g": 0,
+      "ko": "오늘 아침부터 두통이 있어요.",
+      "t": "I have a headache since this morning.",
+      "r": ""
+     },
+     {
+      "id": "enis116",
+      "g": 0,
+      "ko": "휴대폰을 너무 오래 보면 두통이 생겨요.",
+      "t": "I get a headache when I look at my phone for too long.",
+      "r": ""
+     },
+     {
+      "id": "enis117",
+      "g": 1,
+      "ko": "이 약을 하루 세 번 드세요.",
+      "t": "Take this medicine three times a day.",
+      "r": ""
+     },
+     {
+      "id": "enis118",
+      "g": 1,
+      "ko": "쉬면서 따뜻한 물을 마시세요.",
+      "t": "You should take a rest and drink warm water.",
+      "r": ""
+     },
+     {
+      "id": "enis119",
+      "g": 2,
+      "ko": "알레르기 약은 얼마나 자주 드세요?",
+      "t": "How often do you take a pill for your allergy?",
+      "r": ""
+     },
+     {
+      "id": "enis120",
+      "g": 2,
+      "ko": "목 통증과 콧물은 얼마나 오래됐어요?",
+      "t": "How long have you had a sore throat and a runny nose?",
+      "r": ""
+     },
+     {
+      "id": "enis121",
+      "g": 3,
+      "ko": "짧게 자고 나니 기분이 나아졌어요.",
+      "t": "I feel better after a short nap.",
+      "r": ""
+     },
+     {
+      "id": "enis122",
+      "g": 3,
+      "ko": "기침은 며칠 안에 나을 거예요.",
+      "t": "Your cough will get better in a few days.",
+      "r": ""
+     },
+     {
+      "id": "enis123",
+      "g": 4,
+      "ko": "약국에서 붕대와 처방전을 챙겨 줬어요.",
+      "t": "The pharmacy gave me a bandage and a prescription.",
+      "r": ""
+     },
+     {
+      "id": "enis124",
+      "g": 4,
+      "ko": "내일 병원에서 건강검진을 받아요.",
+      "t": "I have a checkup at the clinic tomorrow.",
+      "r": ""
+     }
+    ]
+   },
+   "en": {
+    "grammars": [
+     {
+      "grammar": "turn left vs turn right",
+      "desc": "\"왼쪽으로 돌다 vs 오른쪽으로 돌다\" (방향)",
+      "detail": [
+       "<strong>형태</strong>: turn left (Turn left at the bank.) / turn right (Turn right here.)",
+       "<strong>뜻</strong>: turn left는 왼쪽으로, turn right는 오른쪽으로 방향을 바꾸는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Turn left at the traffic light.(신호등에서 왼쪽으로: 왼쪽) / Turn right at the corner.(모퉁이에서 오른쪽으로: 오른쪽) — 길을 알려 줄 때는 방향이 먼저예요.",
+       "<strong>기본 예문</strong>: Turn left at the traffic light. (신호등에서 왼쪽으로 도세요.) / Turn right at the corner near the railway station. (철도역 근처 모퉁이에서 오른쪽으로 도세요.)"
+      ]
+     },
+     {
+      "grammar": "go straight vs go along",
+      "desc": "\"곧장 가다 vs ~을 따라 가다\" (직진 vs 경로)",
+      "detail": [
+       "<strong>형태</strong>: go straight (Go straight for two blocks.) / go along + 길 (Go along this lane.)",
+       "<strong>뜻</strong>: go straight는 방향을 바꾸지 않고 곧장 가는 것, go along은 길·강을 따라 가는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Go straight for two blocks.(두 블록 곧장: 직진) / Go along this lane.(이 차선을 따라: 경로) — ‘~을 따라’는 along을 써요.",
+       "<strong>기본 예문</strong>: Go straight for two blocks and you will see the subway. (두 블록 곧장 가면 지하철이 보여요.) / Go along this lane and watch the speed limit sign. (이 차선을 따라 가며 제한 속도 표지판을 보세요.)"
+      ]
+     },
+     {
+      "grammar": "transfer to vs change to",
+      "desc": "\"~로 환승하다 vs ~로 갈아타다\" (노선 갈아타기)",
+      "detail": [
+       "<strong>형태</strong>: transfer to + 노선 (Transfer to Line 2.) / change to + 열차·노선 (Change to the express train.)",
+       "<strong>뜻</strong>: 둘 다 갈아탄다는 뜻이지만, transfer to는 지하철·버스 노선 환승, change to는 열차 종류를 바꿀 때 자주 써요.",
+       "<strong>헷갈리는 포인트</strong>: Transfer to Line 2 at City Hall.(시청에서 2호선으로 환승: 노선) / Change to the express train.(급행 열차로 갈아타기: 열차) — 역 안에서 노선을 바꾸면 transfer to예요.",
+       "<strong>기본 예문</strong>: Transfer to Line 2 at the interchange. (환승역에서 2호선으로 갈아타세요.) / Change to the express train at the next station. (다음 역에서 급행 열차로 갈아타세요.)"
+      ]
+     },
+     {
+      "grammar": "wait for vs wait at",
+      "desc": "\"~을 기다리다 vs ~에서 기다리다\" (대상 vs 장소)",
+      "detail": [
+       "<strong>형태</strong>: wait for + 사람·것 (Wait for the green light.) / wait at + 장소 (Wait at the gate.)",
+       "<strong>뜻</strong>: wait for는 기다리는 대상을, wait at은 기다리는 장소를 말해요.",
+       "<strong>헷갈리는 포인트</strong>: Wait for the green light.(초록불을 기다리세요: 대상) / Wait at the platform door.(승강장 문에서 기다리세요: 장소) — 장소 앞에는 at을 써요.",
+       "<strong>기본 예문</strong>: Wait for the green light at the crosswalk. (횡단보도에서 초록불을 기다리세요.) / Wait at the platform door for your window seat. (창가 좌석을 타려면 승강장 문에서 기다리세요.)"
+      ]
+     },
+     {
+      "grammar": "miss vs catch",
+      "desc": "\"놓치다 vs 타다·잡다\" (버스·기차)",
+      "detail": [
+       "<strong>형태</strong>: miss + 교통수단 (miss the last subway) / catch + 교통수단 (catch a taxi)",
+       "<strong>뜻</strong>: miss는 타려던 버스·기차를 놓치는 것, catch는 시간 맞춰 타는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: We will miss the last subway.(막차를 놓친다: 놓침) / We need to catch a taxi.(택시를 잡아야 한다: 탐) — 타면 catch, 못 타면 miss예요.",
+       "<strong>기본 예문</strong>: Hurry, or we will miss the last subway during rush hour. (서두르지 않으면 출퇴근 시간 막차를 놓쳐요.) / We need to catch a taxi and show the driver our fare card. (택시를 잡아서 기사님께 교통카드를 보여 드려야 해요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "ew251",
+      "w": "subway",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "지하철",
+      "ex": "I take the subway to work every day.",
+      "exm": "저는 매일 지하철을 타고 출근해요."
+     },
+     {
+      "id": "ew252",
+      "w": "taxi",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "택시",
+      "ex": "We took a taxi from the station to the hotel.",
+      "exm": "우리는 역에서 호텔까지 택시를 탔어요."
+     },
+     {
+      "id": "ew253",
+      "w": "traffic light",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "신호등",
+      "ex": "Turn right at the next traffic light.",
+      "exm": "다음 신호등에서 오른쪽으로 도세요."
+     },
+     {
+      "id": "ew254",
+      "w": "interchange",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "환승역, 인터체인지",
+      "ex": "Change lines at the City Hall interchange.",
+      "exm": "시청 환승역에서 갈아타세요."
+     },
+     {
+      "id": "ew255",
+      "w": "lane",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "차선, 도로 한 줄",
+      "ex": "Stay in the right lane for the exit.",
+      "exm": "출구 쪽으로 가려면 오른쪽 차선에 있으세요."
+     },
+     {
+      "id": "ew256",
+      "w": "speed limit",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "제한 속도",
+      "ex": "The speed limit on this road is 50 kilometers per hour.",
+      "exm": "이 도로의 제한 속도는 시속 50킬로미터예요."
+     },
+     {
+      "id": "ew257",
+      "w": "rush hour",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "출퇴근 시간, 러시아워",
+      "ex": "The subway is very crowded during rush hour.",
+      "exm": "출퇴근 시간에는 지하철이 아주 붐벼요."
+     },
+     {
+      "id": "ew258",
+      "w": "railway",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "철도",
+      "ex": "The railway station is behind the mall.",
+      "exm": "기차역은 쇼핑몰 뒤에 있어요."
+     },
+     {
+      "id": "ew259",
+      "w": "fare card",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "교통카드",
+      "ex": "Tap your fare card when you get on the bus.",
+      "exm": "버스에 탈 때 교통카드를 찍으세요."
+     },
+     {
+      "id": "ew260",
+      "w": "window seat",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "창가 좌석",
+      "ex": "I asked for a window seat on the train.",
+      "exm": "기차에서 창가 좌석을 부탁했어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "es123",
+      "g": 0,
+      "ko": "신호등에서 왼쪽으로 도세요.",
+      "t": "Turn left at the traffic light.",
+      "r": ""
+     },
+     {
+      "id": "es124",
+      "g": 0,
+      "ko": "철도역 근처 모퉁이에서 오른쪽으로 도세요.",
+      "t": "Turn right at the corner near the railway station.",
+      "r": ""
+     },
+     {
+      "id": "es125",
+      "g": 1,
+      "ko": "두 블록 곧장 가면 지하철이 보여요.",
+      "t": "Go straight for two blocks and you will see the subway.",
+      "r": ""
+     },
+     {
+      "id": "es126",
+      "g": 1,
+      "ko": "이 차선을 따라 가며 제한 속도 표지판을 보세요.",
+      "t": "Go along this lane and watch the speed limit sign.",
+      "r": ""
+     },
+     {
+      "id": "es127",
+      "g": 2,
+      "ko": "환승역에서 2호선으로 갈아타세요.",
+      "t": "Transfer to Line 2 at the interchange.",
+      "r": ""
+     },
+     {
+      "id": "es128",
+      "g": 2,
+      "ko": "다음 역에서 급행 열차로 갈아타세요.",
+      "t": "Change to the express train at the next station.",
+      "r": ""
+     },
+     {
+      "id": "es129",
+      "g": 3,
+      "ko": "횡단보도에서 초록불을 기다리세요.",
+      "t": "Wait for the green light at the crosswalk.",
+      "r": ""
+     },
+     {
+      "id": "es130",
+      "g": 3,
+      "ko": "창가 좌석을 타려면 승강장 문에서 기다리세요.",
+      "t": "Wait at the platform door for your window seat.",
+      "r": ""
+     },
+     {
+      "id": "es131",
+      "g": 4,
+      "ko": "서두르지 않으면 출퇴근 시간 막차를 놓쳐요.",
+      "t": "Hurry, or we will miss the last subway during rush hour.",
+      "r": ""
+     },
+     {
+      "id": "es132",
+      "g": 4,
+      "ko": "택시를 잡아서 기사님께 교통카드를 보여 드려야 해요.",
+      "t": "We need to catch a taxi and show the driver our fare card.",
+      "r": ""
+     }
+    ]
+   },
+   "enm": {
+    "grammars": [
+     {
+      "grammar": "beside vs besides",
+      "desc": "\"~ 옆에 vs 게다가·~ 외에\" (위치 vs 추가)",
+      "detail": [
+       "<strong>형태</strong>: beside + 명사 (She sat beside the window.) / besides + 명사 (Besides the fare, ...)",
+       "<strong>뜻</strong>: beside는 ‘~ 옆에’, besides는 ‘게다가·~ 외에’라는 추가의 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: She sat beside the window.(창가 옆에 앉았다: 위치) / Besides the fare, you need parking money.(요금 외에 주차비도 필요하다: 추가) — s가 붙으면 ‘추가’의 뜻이에요.",
+       "<strong>기본 예문</strong>: She sat beside the window during the trip. (그녀는 여행 동안 창가 옆에 앉았어요.) / Besides the fare, you need money for parking. (요금 외에 주차비도 필요해요.)"
+      ]
+     },
+     {
+      "grammar": "rise vs raise",
+      "desc": "\"오르다 vs 올리다\" (자동사 vs 타동사)",
+      "detail": [
+       "<strong>형태</strong>: rise (Prices rise.) / raise + 목적어 (The company will raise salaries.)",
+       "<strong>뜻</strong>: rise는 스스로 오르는 것, raise는 누군가가 올리는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Prices rise every winter.(가격이 오른다: 스스로) / The company will raise salaries.(회사가 급여를 올린다: 올림) — 목적어가 있으면 raise예요.",
+       "<strong>기본 예문</strong>: Prices rise every winter. (가격은 매년 겨울에 올라요.) / The company will raise salaries next year. (회사는 내년에 급여를 인상할 거예요.)"
+      ]
+     },
+     {
+      "grammar": "lay vs lie",
+      "desc": "\"눕히다·놓다 vs 눕다\" (타동사 vs 자동사)",
+      "detail": [
+       "<strong>형태</strong>: lay + 목적어 (lay the documents / lay-laid-laid) / lie (lie on the sofa / lie-lay-lain)",
+       "<strong>뜻</strong>: lay는 무언가를 눕히거나 놓는 것, lie는 스스로 눕는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Please lay the documents on the desk.(서류를 책상에 놓아라: 목적어) / I like to lie on the sofa.(소파에 눕는다: 스스로) — 목적어가 있으면 lay예요.",
+       "<strong>기본 예문</strong>: Please lay the documents on the desk. (서류를 책상 위에 놓아 주세요.) / I like to lie on the sofa after dinner. (저는 저녁 식사 후에 소파에 눕는 걸 좋아해요.)"
+      ]
+     },
+     {
+      "grammar": "piece vs peace",
+      "desc": "\"조각·한 개 vs 평화\" (발음이 같은 혼동어)",
+      "detail": [
+       "<strong>형태</strong>: a piece of + 불가산명사 (a piece of paper) / peace (peace and quiet)",
+       "<strong>뜻</strong>: piece는 ‘한 조각·한 개’, peace는 ‘평화·평온함’이에요. 발음은 둘 다 /piːs/예요.",
+       "<strong>헷갈리는 포인트</strong>: Can I have a piece of paper?(종이 한 장: 조각) / The park is full of peace.(평온함이 가득: 평화) — ‘한 장’은 piece of, ‘평화’는 peace예요.",
+       "<strong>기본 예문</strong>: Can I have a piece of paper? (종이 한 장 주시겠어요?) / The park is full of peace in the morning. (아침의 공원은 평온함이 가득해요.)"
+      ]
+     },
+     {
+      "grammar": "breath vs breathe",
+      "desc": "\"숨(명사) vs 숨 쉬다(동사)\" (명사 vs 동사)",
+      "detail": [
+       "<strong>형태</strong>: take a deep breath (명사) / breathe in and out (동사)",
+       "<strong>뜻</strong>: breath는 ‘숨·호흡’이라는 명사, breathe는 ‘숨 쉬다’라는 동사예요.",
+       "<strong>헷갈리는 포인트</strong>: Take a deep breath.(심호흡을 해라: 명사) / Open the window and breathe fresh air.(신선한 공기를 마셔라: 동사) — 동사 자리면 breathe예요.",
+       "<strong>기본 예문</strong>: Take a deep breath before you speak. (말하기 전에 심호흡을 하세요.) / Open the window and breathe fresh air. (창문을 열고 신선한 공기를 마시세요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enmw151",
+      "w": "beside",
+      "sub": "전치사",
+      "pos": "전치사",
+      "m": "~ 옆에",
+      "ex": "She sat beside the window during the trip.",
+      "exm": "그녀는 여행 동안 창가 옆에 앉았어요."
+     },
+     {
+      "id": "enmw152",
+      "w": "besides",
+      "sub": "부사·전치사",
+      "pos": "전치사",
+      "m": "게다가, ~ 외에",
+      "ex": "Besides the fare, you need money for parking.",
+      "exm": "요금 외에 주차비도 필요해요."
+     },
+     {
+      "id": "enmw153",
+      "w": "rise",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "오르다, 상승하다",
+      "ex": "Prices rise every winter.",
+      "exm": "가격은 매년 겨울에 올라요."
+     },
+     {
+      "id": "enmw154",
+      "w": "raise",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "올리다, 인상하다",
+      "ex": "The company will raise salaries next year.",
+      "exm": "회사는 내년에 급여를 인상할 거예요."
+     },
+     {
+      "id": "enmw155",
+      "w": "lay",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "눕히다, 놓다",
+      "ex": "Please lay the documents on the desk.",
+      "exm": "서류를 책상 위에 놓아 주세요."
+     },
+     {
+      "id": "enmw156",
+      "w": "lie",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "눕다, 누워 있다",
+      "ex": "I like to lie on the sofa after dinner.",
+      "exm": "저는 저녁 식사 후에 소파에 눕는 걸 좋아해요."
+     },
+     {
+      "id": "enmw157",
+      "w": "piece",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "조각, 한 개",
+      "ex": "Can I have a piece of paper?",
+      "exm": "종이 한 장 주시겠어요?"
+     },
+     {
+      "id": "enmw158",
+      "w": "peace",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "평화, 평온",
+      "ex": "The park is full of peace in the morning.",
+      "exm": "아침의 공원은 평온함이 가득해요."
+     },
+     {
+      "id": "enmw159",
+      "w": "breath",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "숨, 호흡",
+      "ex": "Take a deep breath before you speak.",
+      "exm": "말하기 전에 심호흡을 하세요."
+     },
+     {
+      "id": "enmw160",
+      "w": "breathe",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "숨 쉬다",
+      "ex": "Open the window and breathe fresh air.",
+      "exm": "창문을 열고 신선한 공기를 마시세요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enms115",
+      "g": 0,
+      "ko": "그녀는 여행 동안 창가 옆에 앉았어요.",
+      "t": "She sat beside the window during the trip.",
+      "r": ""
+     },
+     {
+      "id": "enms116",
+      "g": 0,
+      "ko": "요금 외에 주차비도 필요해요.",
+      "t": "Besides the fare, you need money for parking.",
+      "r": ""
+     },
+     {
+      "id": "enms117",
+      "g": 1,
+      "ko": "가격은 매년 겨울에 올라요.",
+      "t": "Prices rise every winter.",
+      "r": ""
+     },
+     {
+      "id": "enms118",
+      "g": 1,
+      "ko": "회사는 내년에 급여를 인상할 거예요.",
+      "t": "The company will raise salaries next year.",
+      "r": ""
+     },
+     {
+      "id": "enms119",
+      "g": 2,
+      "ko": "서류를 책상 위에 놓아 주세요.",
+      "t": "Please lay the documents on the desk.",
+      "r": ""
+     },
+     {
+      "id": "enms120",
+      "g": 2,
+      "ko": "저는 저녁 식사 후에 소파에 눕는 걸 좋아해요.",
+      "t": "I like to lie on the sofa after dinner.",
+      "r": ""
+     },
+     {
+      "id": "enms121",
+      "g": 3,
+      "ko": "종이 한 장 주시겠어요?",
+      "t": "Can I have a piece of paper?",
+      "r": ""
+     },
+     {
+      "id": "enms122",
+      "g": 3,
+      "ko": "아침의 공원은 평온함이 가득해요.",
+      "t": "The park is full of peace in the morning.",
+      "r": ""
+     },
+     {
+      "id": "enms123",
+      "g": 4,
+      "ko": "말하기 전에 심호흡을 하세요.",
+      "t": "Take a deep breath before you speak.",
+      "r": ""
+     },
+     {
+      "id": "enms124",
+      "g": 4,
+      "ko": "창문을 열고 신선한 공기를 마시세요.",
+      "t": "Open the window and breathe fresh air.",
+      "r": ""
+     }
+    ]
+   },
+   "ena": {
+    "grammars": [
+     {
+      "grammar": "censure vs reprimand",
+      "desc": "\"공개적으로 질책하다 vs 공식적으로 견책하다\" (정도·형식)",
+      "detail": [
+       "<strong>형태</strong>: censure + 사람·행동 (The committee censured the official.) / reprimand + 사람 + for (The manager reprimanded the clerk for arriving late.)",
+       "<strong>뜻</strong>: censure는 공개적·강한 비난, reprimand는 상사·기관이 공식적으로 꾸짖는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The committee censured the official.(위원회가 공개 질책: 강한 비난) / The manager reprimanded the clerk.(상사가 공식 견책: 직무상 꾸중) — 직장·기관의 공식 꾸중은 reprimand예요.",
+       "<strong>기본 예문</strong>: The committee censured the official for misusing public funds. (위원회는 공적 자금을 오용한 공무원을 질책했어요.) / The manager reprimanded the clerk for arriving late. (매니저는 지각한 직원을 견책했어요.)"
+      ]
+     },
+     {
+      "grammar": "extol vs laud",
+      "desc": "\"극찬하다 vs 칭송하다\" (칭찬의 강도·격식)",
+      "detail": [
+       "<strong>형태</strong>: extol + 사람·것 + for (Critics extol the novel for its vivid language.) / laud + 사람 + for (The mayor lauded the volunteers for their courage.)",
+       "<strong>뜻</strong>: 둘 다 ‘칭찬하다’지만, extol은 작품·미덕을 높이 평가하고, laud는 업적·용기를 격식 있게 칭송해요.",
+       "<strong>헷갈리는 포인트</strong>: Critics extol the novel.(작품을 극찬: 평가) / The mayor lauded the volunteers.(시장이 용기를 칭송: 업적) — 사람의 업적을 격식 있게 칭송할 때는 laud예요.",
+       "<strong>기본 예문</strong>: Critics extol the novel for its vivid language. (평론가들은 그 소설의 생생한 문체를 극찬해요.) / The mayor lauded the volunteers for their courage. (시장은 용기를 낸 자원봉사자들을 칭송했어요.)"
+      ]
+     },
+     {
+      "grammar": "denigrate vs belittle",
+      "desc": "\"폄하하다 vs 얕보다\" (공격 vs 깎아내림)",
+      "detail": [
+       "<strong>형태</strong>: denigrate + 사람·업적 (denigrate a rival's effort) / belittle + 사람·아이디어 (belittle ideas)",
+       "<strong>뜻</strong>: denigrate는 명예·가치를 깎아내리도록 공격하는 것, belittle은 ‘대수롭지 않다’고 얕보는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Do not denigrate a rival's effort.(경쟁자의 노력을 폄하: 공격) / He tends to belittle new ideas.(새 아이디어를 얕봄: 깎아내림) — 작게 만들어 말하는 느낌이면 belittle예요.",
+       "<strong>기본 예문</strong>: You should not denigrate a rival's honest effort. (경쟁자의 정직한 노력을 폄하해서는 안 돼요.) / He tends to belittle ideas that are not his own. (그는 자기 생각이 아니면 깎아내리는 경향이 있어요.)"
+      ]
+     },
+     {
+      "grammar": "placate vs appease",
+      "desc": "\"달래다 vs 유화하다\" (기분 vs 요구)",
+      "detail": [
+       "<strong>형태</strong>: placate + 화난 사람 (placate angry customers) / appease + 요구·상대 (appease the protesters)",
+       "<strong>뜻</strong>: placate는 화난 사람의 기분을 가라앉히는 것, appease는 상대의 요구를 들어 주며 갈등을 누그러뜨리는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The company tried to placate angry customers.(화난 고객 달래기: 기분) / The government refused to appease the protesters.(시위자 요구에 유화: 요구) — 양보·요구를 들어 주는 느낌이면 appease예요.",
+       "<strong>기본 예문</strong>: The company tried to placate angry customers with refunds. (회사는 환불로 화난 고객들을 달래려 했어요.) / The government refused to appease the protesters. (정부는 시위자들을 유화하려 하지 않았어요.)"
+      ]
+     },
+     {
+      "grammar": "castigate vs rebuke",
+      "desc": "\"혹독하게 비판하다 vs 호되게 꾸짖다\" (공개 비판 vs 직접 꾸중)",
+      "detail": [
+       "<strong>형태</strong>: castigate + 기관·사람 + for (The report castigates the agency.) / rebuke + 사람 + for (The judge rebuked the lawyer.)",
+       "<strong>뜻</strong>: castigate는 보고서·연설에서 혹독하게 비판하는 것, rebuke는 윗사람이 직접 호되게 꾸짖는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The report castigates the agency.(보고서가 기관을 혹독 비판: 공개 비판) / The judge rebuked the lawyer.(판사가 변호사를 꾸짖음: 직접 꾸중) — 눈앞의 사람을 꾸짖으면 rebuke예요.",
+       "<strong>기본 예문</strong>: The report castigates the agency for ignoring warnings. (보고서는 경고를 무시한 기관을 혹독하게 비판해요.) / The judge rebuked the lawyer for his rude remarks. (판사는 무례한 발언을 한 변호사를 호되게 꾸짖었어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enaw151",
+      "w": "censure",
+      "sub": "동사·명사",
+      "pos": "동사",
+      "m": "질책하다, 비난",
+      "ex": "The committee censured the official for misusing public funds.",
+      "exm": "위원회는 공적 자금을 오용한 공무원을 질책했어요."
+     },
+     {
+      "id": "enaw152",
+      "w": "reprimand",
+      "sub": "동사·명사",
+      "pos": "동사",
+      "m": "(공식적으로) 견책하다",
+      "ex": "The manager reprimanded the clerk for arriving late.",
+      "exm": "매니저는 지각한 직원을 견책했어요."
+     },
+     {
+      "id": "enaw153",
+      "w": "extol",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "극찬하다",
+      "ex": "Critics extol the novel for its vivid language.",
+      "exm": "평론가들은 그 소설의 생생한 문체를 극찬해요."
+     },
+     {
+      "id": "enaw154",
+      "w": "laud",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "칭송하다",
+      "ex": "The mayor lauded the volunteers for their courage.",
+      "exm": "시장은 용기를 낸 자원봉사자들을 칭송했어요."
+     },
+     {
+      "id": "enaw155",
+      "w": "denigrate",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "폄하하다",
+      "ex": "You should not denigrate a rival's honest effort.",
+      "exm": "경쟁자의 정직한 노력을 폄하해서는 안 돼요."
+     },
+     {
+      "id": "enaw156",
+      "w": "belittle",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "얕보다, 깎아내리다",
+      "ex": "He tends to belittle ideas that are not his own.",
+      "exm": "그는 자기 생각이 아니면 깎아내리는 경향이 있어요."
+     },
+     {
+      "id": "enaw157",
+      "w": "placate",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "달래다, 진정시키다",
+      "ex": "The company tried to placate angry customers with refunds.",
+      "exm": "회사는 환불로 화난 고객들을 달래려 했어요."
+     },
+     {
+      "id": "enaw158",
+      "w": "appease",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "(요구를 들어) 달래다, 유화하다",
+      "ex": "The government refused to appease the protesters.",
+      "exm": "정부는 시위자들을 유화하려 하지 않았어요."
+     },
+     {
+      "id": "enaw159",
+      "w": "castigate",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "혹독하게 비판하다",
+      "ex": "The report castigates the agency for ignoring warnings.",
+      "exm": "보고서는 경고를 무시한 기관을 혹독하게 비판해요."
+     },
+     {
+      "id": "enaw160",
+      "w": "rebuke",
+      "sub": "동사·명사",
+      "pos": "동사",
+      "m": "호되게 꾸짖다",
+      "ex": "The judge rebuked the lawyer for his rude remarks.",
+      "exm": "판사는 무례한 발언을 한 변호사를 호되게 꾸짖었어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enas115",
+      "g": 0,
+      "ko": "위원회는 공적 자금을 오용한 공무원을 질책했어요.",
+      "t": "The committee censured the official for misusing public funds.",
+      "r": ""
+     },
+     {
+      "id": "enas116",
+      "g": 0,
+      "ko": "매니저는 지각한 직원을 견책했어요.",
+      "t": "The manager reprimanded the clerk for arriving late.",
+      "r": ""
+     },
+     {
+      "id": "enas117",
+      "g": 1,
+      "ko": "평론가들은 그 소설의 생생한 문체를 극찬해요.",
+      "t": "Critics extol the novel for its vivid language.",
+      "r": ""
+     },
+     {
+      "id": "enas118",
+      "g": 1,
+      "ko": "시장은 용기를 낸 자원봉사자들을 칭송했어요.",
+      "t": "The mayor lauded the volunteers for their courage.",
+      "r": ""
+     },
+     {
+      "id": "enas119",
+      "g": 2,
+      "ko": "경쟁자의 정직한 노력을 폄하해서는 안 돼요.",
+      "t": "You should not denigrate a rival's honest effort.",
+      "r": ""
+     },
+     {
+      "id": "enas120",
+      "g": 2,
+      "ko": "그는 자기 생각이 아니면 깎아내리는 경향이 있어요.",
+      "t": "He tends to belittle ideas that are not his own.",
+      "r": ""
+     },
+     {
+      "id": "enas121",
+      "g": 3,
+      "ko": "회사는 환불로 화난 고객들을 달래려 했어요.",
+      "t": "The company tried to placate angry customers with refunds.",
+      "r": ""
+     },
+     {
+      "id": "enas122",
+      "g": 3,
+      "ko": "정부는 시위자들을 유화하려 하지 않았어요.",
+      "t": "The government refused to appease the protesters.",
+      "r": ""
+     },
+     {
+      "id": "enas123",
+      "g": 4,
+      "ko": "보고서는 경고를 무시한 기관을 혹독하게 비판해요.",
+      "t": "The report castigates the agency for ignoring warnings.",
+      "r": ""
+     },
+     {
+      "id": "enas124",
+      "g": 4,
+      "ko": "판사는 무례한 발언을 한 변호사를 호되게 꾸짖었어요.",
+      "t": "The judge rebuked the lawyer for his rude remarks.",
+      "r": ""
+     }
+    ]
+   }
+  },
+  "quizzes": {
+   "enz": [
+    {
+     "id": "enzq58",
+     "q": "My ___ hurts after work. I need some rest.",
+     "choices": [
+      "head",
+      "hand",
+      "foot",
+      "arm"
+     ],
+     "ans": 0,
+     "exp": "머리를 뜻하는 head예요."
+    },
+    {
+     "id": "enzq59",
+     "q": "I have a ___. My head feels heavy.",
+     "choices": [
+      "headache",
+      "head",
+      "hand",
+      "face"
+     ],
+     "ans": 0,
+     "exp": "증상 이름 ‘두통’은 headache예요."
+    },
+    {
+     "id": "enzq60",
+     "q": "My left ___ is tired from lifting boxes.",
+     "choices": [
+      "arm",
+      "hand",
+      "leg",
+      "eye"
+     ],
+     "ans": 0,
+     "exp": "어깨에서 손목까지는 arm이에요."
+    },
+    {
+     "id": "enzq61",
+     "q": "One ___, two feet.",
+     "choices": [
+      "foot",
+      "feet",
+      "hand",
+      "arm"
+     ],
+     "ans": 0,
+     "exp": "발 하나는 foot, 두 개는 feet예요."
+    },
+    {
+     "id": "enzq62",
+     "q": "___ wrong? Your face is pale.",
+     "choices": [
+      "What's",
+      "What",
+      "How",
+      "Who's"
+     ],
+     "ans": 0,
+     "exp": "‘무슨 일이에요?’는 What's wrong?이에요."
+    }
+   ],
+   "eni": [
+    {
+     "id": "eniq58",
+     "q": "I have a ___ and a runny nose.",
+     "choices": [
+      "cough",
+      "pharmacy",
+      "bandage",
+      "checkup"
+     ],
+     "ans": 0,
+     "exp": "기침은 cough예요."
+    },
+    {
+     "id": "eniq59",
+     "q": "Take one ___ after each meal.",
+     "choices": [
+      "pill",
+      "prescription",
+      "clinic",
+      "allergy"
+     ],
+     "ans": 0,
+     "exp": "알약 한 알은 one pill이에요."
+    },
+    {
+     "id": "eniq60",
+     "q": "The doctor wrote a ___ for my cough medicine.",
+     "choices": [
+      "prescription",
+      "pharmacy",
+      "bandage",
+      "checkup"
+     ],
+     "ans": 0,
+     "exp": "처방전은 prescription이에요."
+    },
+    {
+     "id": "eniq61",
+     "q": "___ often do you take this medicine?",
+     "choices": [
+      "How",
+      "How long",
+      "What",
+      "Why"
+     ],
+     "ans": 0,
+     "exp": "빈도는 How often이에요."
+    },
+    {
+     "id": "eniq62",
+     "q": "I go to the clinic for a ___ every year.",
+     "choices": [
+      "checkup",
+      "cough",
+      "pill",
+      "bandage"
+     ],
+     "ans": 0,
+     "exp": "건강검진은 checkup이에요."
+    }
+   ],
+   "en": [
+    {
+     "id": "enq77",
+     "q": "___ left at the traffic light.",
+     "choices": [
+      "Turn",
+      "Take",
+      "Go",
+      "Get"
+     ],
+     "ans": 0,
+     "exp": "방향을 바꿀 때는 Turn left예요."
+    },
+    {
+     "id": "enq78",
+     "q": "___ straight for two blocks.",
+     "choices": [
+      "Go",
+      "Take",
+      "Turn",
+      "Get"
+     ],
+     "ans": 0,
+     "exp": "곧장 가다는 Go straight예요."
+    },
+    {
+     "id": "enq79",
+     "q": "Transfer ___ Line 2 at the interchange.",
+     "choices": [
+      "to",
+      "at",
+      "for",
+      "with"
+     ],
+     "ans": 0,
+     "exp": "~로 환승은 transfer to예요."
+    },
+    {
+     "id": "enq80",
+     "q": "Hurry, or we will ___ the last subway.",
+     "choices": [
+      "miss",
+      "catch",
+      "wait",
+      "change"
+     ],
+     "ans": 0,
+     "exp": "놓치다는 miss예요."
+    },
+    {
+     "id": "enq81",
+     "q": "Tap your ___ when you get on the bus.",
+     "choices": [
+      "fare card",
+      "window seat",
+      "speed limit",
+      "traffic light"
+     ],
+     "ans": 0,
+     "exp": "교통카드는 fare card예요."
+    }
+   ],
+   "enm": [
+    {
+     "id": "enmq64",
+     "q": "She sat ___ the window during the trip.",
+     "choices": [
+      "beside",
+      "besides",
+      "between",
+      "among"
+     ],
+     "ans": 0,
+     "exp": "~ 옆에는 beside예요."
+    },
+    {
+     "id": "enmq65",
+     "q": "___ the fare, you need money for parking.",
+     "choices": [
+      "Besides",
+      "Beside",
+      "Except",
+      "Without"
+     ],
+     "ans": 0,
+     "exp": "게다가·~ 외에는 besides예요."
+    },
+    {
+     "id": "enmq66",
+     "q": "The company will ___ salaries next year.",
+     "choices": [
+      "raise",
+      "rise",
+      "arise",
+      "arouse"
+     ],
+     "ans": 0,
+     "exp": "목적어가 있으면 raise예요."
+    },
+    {
+     "id": "enmq67",
+     "q": "I like to ___ on the sofa after dinner.",
+     "choices": [
+      "lie",
+      "lay",
+      "laid",
+      "lain"
+     ],
+     "ans": 0,
+     "exp": "스스로 눕는 것은 lie예요."
+    },
+    {
+     "id": "enmq68",
+     "q": "Take a deep ___ before you speak.",
+     "choices": [
+      "breath",
+      "breathe",
+      "breadth",
+      "breaths"
+     ],
+     "ans": 0,
+     "exp": "명사 ‘숨’은 breath예요."
+    }
+   ],
+   "ena": [
+    {
+     "id": "enaq62",
+     "q": "The committee ___ the official for misusing public funds.",
+     "choices": [
+      "censured",
+      "praised",
+      "lauded",
+      "placated"
+     ],
+     "ans": 0,
+     "exp": "공개적으로 질책하는 것은 censure예요."
+    },
+    {
+     "id": "enaq63",
+     "q": "The manager ___ the clerk for arriving late.",
+     "choices": [
+      "reprimanded",
+      "extolled",
+      "lauded",
+      "appeased"
+     ],
+     "ans": 0,
+     "exp": "상사가 공식적으로 꾸짖는 것은 reprimand예요."
+    },
+    {
+     "id": "enaq64",
+     "q": "Critics ___ the novel for its vivid language.",
+     "choices": [
+      "extol",
+      "censure",
+      "rebuke",
+      "belittle"
+     ],
+     "ans": 0,
+     "exp": "작품을 극찬하는 것은 extol이에요."
+    },
+    {
+     "id": "enaq65",
+     "q": "The company tried to ___ angry customers with refunds.",
+     "choices": [
+      "placate",
+      "castigate",
+      "denigrate",
+      "rebuke"
+     ],
+     "ans": 0,
+     "exp": "화난 사람을 달래는 것은 placate예요."
+    },
+    {
+     "id": "enaq66",
+     "q": "The report ___ the agency for ignoring warnings.",
+     "choices": [
+      "castigates",
+      "lauds",
+      "extols",
+      "placates"
+     ],
+     "ans": 0,
+     "exp": "혹독하게 비판하는 것은 castigate예요."
+    }
+   ]
+  }
+ },
+ "jp": {
+  "N1": {
+   "day": {
+    "grammars": [
+     {
+      "grammar": "〜ならいざ知らず vs 〜はさておき (N1)",
+      "desc": "\"~라면야 모를까 vs ~은 제쳐 두고\" (예외 vs 보류)",
+      "detail": [
+       "<strong>접속</strong>: 명사·보통형 + ならいざ知らず (初歩的な誤りならいざ知らず) / 명사 + はさておき (結論はさておき)",
+       "<strong>뜻</strong>: 〜ならいざ知らず는 ‘~라면야 모를까’라는 예외를 인정하고, 〜はさておき는 ‘~은 일단 제쳐 두고’라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: 初歩的な誤りならいざ知らず、断定は許されない(초보적 오류라면야 모를까 단정은 용납되지 않는다: 예외) / 結論はさておき、推論を吟味しよう(결론은 제쳐 두고 추론을 검토하자: 보류) — 일단 미루면 〜はさておき예요.",
+       "<strong>기본 예문</strong>: 初歩的な誤りならいざ知らず、考察のない断定は許されない。（초보적인 오류라면야 모를까, 고찰 없는 단정은 용납되지 않는다.） / 結論はさておき、まずは推論の過程を吟味しよう。（결론은 제쳐 두고, 먼저 추론의 과정을 검토하자.）"
+      ]
+     },
+     {
+      "grammar": "〜べくして vs 〜べく (N1)",
+      "desc": "\"~할 수밖에 없이 vs ~하기 위해\" (필연 vs 목적)",
+      "detail": [
+       "<strong>접속</strong>: 동사 사전형 + べくして (起こるべくして起こる) / 동사 사전형 + べく (立証すべく)",
+       "<strong>뜻</strong>: 〜べくして는 ‘일어날 것은 일어났다’는 필연, 〜べく는 ‘~하기 위해’라는 격식 있는 목적이에요.",
+       "<strong>헷갈리는 포인트</strong>: 起こるべくして起こった(일어날 일이 일어났다: 필연) / 立証すべく証拠を集めた(입증하기 위해 증거를 모았다: 목적) — 목적이면 〜べく예요.",
+       "<strong>기본 예문</strong>: 彼の失敗は起こるべくして起こったと言える。（그의 실패는 당연히 일어날 일이 일어난 것이라고 할 수 있다.） / 自説を立証すべく、彼は反証を丁寧に検討した。（자기 주장을 입증하고자 그는 반증을 꼼꼼히 검토했다.）"
+      ]
+     },
+     {
+      "grammar": "〜たるや vs 〜たるもの (N1)",
+      "desc": "\"~됨은 정말 vs ~된 자로서\" (감탄 vs 자격)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + たるや (過信たるや) / 명사 + たるもの (学者たるもの)",
+       "<strong>뜻</strong>: 〜たるや는 ‘그 정도가 정말 대단하다’는 감탄, 〜たるもの는 ‘~된 사람이라면 마땅히’라는 자격·의무예요.",
+       "<strong>헷갈리는 포인트</strong>: 彼の過信たるや、周囲が驚くほどだった(그의 과신이란 주위가 놀랄 정도였다: 감탄) / 学者たるもの、偏見を排すべきだ(학자라면 편견을 배제해야 한다: 자격) — ‘~된 자로서’면 〜たるもの예요.",
+       "<strong>기본 예문</strong>: 彼の過信たるや、周囲が驚くほどだった。（그의 과신이란 주위가 놀랄 정도였다.） / 学者たるもの、偏見を排して事実を見るべきだ。（학자라면 편견을 배제하고 사실을 봐야 한다.）"
+      ]
+     },
+     {
+      "grammar": "〜に難くない vs 〜に忍びない (N1)",
+      "desc": "\"~하기 어렵지 않다 vs ~하기 차마 어렵다\" (쉽게 짐작 vs 차마 못 함)",
+      "detail": [
+       "<strong>접속</strong>: 동사 사전형 + に難くない (想像に難くない) / 동사 사전형 + に忍びない (批判するに忍びない)",
+       "<strong>뜻</strong>: 〜に難くない는 ‘~하기 어렵지 않다’는 뜻으로 감정·상황을 쉽게 짐작할 수 있을 때, 〜に忍びない는 차마 ~할 수 없다는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: 先入観にとらわれた発言だとは想像に難くない(선입관에 사로잡힌 발언이라고 상상하기 어렵지 않다: 짐작) / 軽々しく批判するに忍びない(가볍게 비판하기는 차마 어렵다: 차마 못 함) — ‘차마’가 들어가면 〜に忍びない예요.",
+       "<strong>기본 예문</strong>: 先入観にとらわれた発言だとは想像に難くない。（선입관에 사로잡힌 발언이라고 상상하기 어렵지 않다.） / 彼の心情を思うと、軽々しく批判するに忍びない。（그의 심정을 생각하면 가볍게 비판하기는 차마 어렵다.）"
+      ]
+     },
+     {
+      "grammar": "〜めいた vs 〜じみた (N1)",
+      "desc": "\"~처럼 보이는 vs ~같은\" (겉모습 vs 성질)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + めいた (逆説めいたこと) / 명사 + じみた (言い訳じみた説明)",
+       "<strong>뜻</strong>: 〜めいた는 ‘~처럼 들리는·보이는’ 겉모습, 〜じみた는 ‘~같은 성질을 띠는’ 부정적 분위기예요.",
+       "<strong>헷갈리는 포인트</strong>: 逆説めいたことを言う(역설처럼 들리는 말을 한다: 겉모습) / 言い訳じみた説明(변명 같은 설명: 부정적 성질) — 부정적 느낌이면 〜じみた예요.",
+       "<strong>기본 예문</strong>: 彼は逆説めいたことを言って、皆を考えさせた。（그는 역설처럼 들리는 말을 해서 모두를 생각하게 했다.） / その説明は言い訳じみており、含蓄はほとんどなかった。（그 설명은 변명처럼 들렸고, 함축은 거의 없었다.）"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "jw151",
+      "w": "吟味",
+      "sub": "ぎんみ",
+      "m": "음미, 검토",
+      "ex": "提案の内容を十分に吟味する必要がある。（제안 내용을 충분히 검토할 필요가 있다.）"
+     },
+     {
+      "id": "jw152",
+      "w": "反証",
+      "sub": "はんしょう",
+      "m": "반증",
+      "ex": "その仮説にはまだ反証がない。（그 가설에는 아직 반증이 없다.）"
+     },
+     {
+      "id": "jw153",
+      "w": "立証",
+      "sub": "りっしょう",
+      "m": "입증",
+      "ex": "彼は自分の無実を立証しようとした。（그는 자신의 무죄를 입증하려 했다.）"
+     },
+     {
+      "id": "jw154",
+      "w": "偏見",
+      "sub": "へんけん",
+      "m": "편견",
+      "ex": "偏見だけで人を判断してはいけない。（편견만으로 사람을 판단해서는 안 된다.）"
+     },
+     {
+      "id": "jw155",
+      "w": "先入観",
+      "sub": "せんにゅうかん",
+      "m": "선입관",
+      "ex": "先入観を持たずに話を聞こう。（선입관을 갖지 않고 이야기를 들으려 한다.）"
+     },
+     {
+      "id": "jw156",
+      "w": "過信",
+      "sub": "かしん",
+      "m": "과신",
+      "ex": "自分の記憶を過信しないほうがいい。（자신의 기억을 과신하지 않는 편이 좋다.）"
+     },
+     {
+      "id": "jw157",
+      "w": "含蓄",
+      "sub": "がんちく",
+      "m": "함축",
+      "ex": "彼の言葉には深い含蓄がある。（그의 말에는 깊은 함축이 있다.）"
+     },
+     {
+      "id": "jw158",
+      "w": "考察",
+      "sub": "こうさつ",
+      "m": "고찰",
+      "ex": "データをもとに原因を考察する。（데이터를 바탕으로 원인을 고찰한다.）"
+     },
+     {
+      "id": "jw159",
+      "w": "推論",
+      "sub": "すいろん",
+      "m": "추론",
+      "ex": "観察した事実から推論を立てる。（관찰한 사실에서 추론을 세운다.）"
+     },
+     {
+      "id": "jw160",
+      "w": "逆説",
+      "sub": "ぎゃくせつ",
+      "m": "역설",
+      "ex": "逆説めいた表現だが、実は正しい。（역설처럼 들리는 표현이지만 실은 맞다.）"
+     }
+    ],
+    "sents": [
+     {
+      "id": "js120",
+      "g": 0,
+      "ko": "초보적인 오류라면야 모를까, 고찰 없는 단정은 용납되지 않는다.",
+      "t": "初歩的な誤りならいざ知らず、考察のない断定は許されない。",
+      "r": "しょほてきなあやまりならいざしらず、こうさつのないだんていはゆるされない。"
+     },
+     {
+      "id": "js121",
+      "g": 0,
+      "ko": "결론은 제쳐 두고, 먼저 추론의 과정을 검토하자.",
+      "t": "結論はさておき、まずは推論の過程を吟味しよう。",
+      "r": "けつろんはさておき、まずはすいろんのかていをぎんみしよう。"
+     },
+     {
+      "id": "js122",
+      "g": 1,
+      "ko": "그의 실패는 당연히 일어날 일이 일어난 것이라고 할 수 있다.",
+      "t": "彼の失敗は起こるべくして起こったと言える。",
+      "r": "かれのしっぱいはおこるべくしておこったといえる。"
+     },
+     {
+      "id": "js123",
+      "g": 1,
+      "ko": "자기 주장을 입증하고자 그는 반증을 꼼꼼히 검토했다.",
+      "t": "自説を立証すべく、彼は反証を丁寧に検討した。",
+      "r": "じせつをりっしょうすべく、かれははんしょうをていねいにけんとうした。"
+     },
+     {
+      "id": "js124",
+      "g": 2,
+      "ko": "그의 과신이란 주위가 놀랄 정도였다.",
+      "t": "彼の過信たるや、周囲が驚くほどだった。",
+      "r": "かれのかしんたるや、しゅういがおどろくほどだった。"
+     },
+     {
+      "id": "js125",
+      "g": 2,
+      "ko": "학자라면 편견을 배제하고 사실을 봐야 한다.",
+      "t": "学者たるもの、偏見を排して事実を見るべきだ。",
+      "r": "がくしゃたるもの、へんけんをはいしてじじつをみるべきだ。"
+     },
+     {
+      "id": "js126",
+      "g": 3,
+      "ko": "선입관에 사로잡힌 발언이라고 상상하기 어렵지 않다.",
+      "t": "先入観にとらわれた発言だとは想像に難くない。",
+      "r": "せんにゅうかんにとらわれたはつげんだとはそうぞうにかたくない。"
+     },
+     {
+      "id": "js127",
+      "g": 3,
+      "ko": "그의 심정을 생각하면 가볍게 비판하기는 차마 어렵다.",
+      "t": "彼の心情を思うと、軽々しく批判するに忍びない。",
+      "r": "かれのしんじょうをおもうと、かるがるしくひはんするにしのびない。"
+     },
+     {
+      "id": "js128",
+      "g": 4,
+      "ko": "그는 역설처럼 들리는 말을 해서 모두를 생각하게 했다.",
+      "t": "彼は逆説めいたことを言って、皆を考えさせた。",
+      "r": "かれはぎゃくせつめいたことをいって、みなをかんがえさせた。"
+     },
+     {
+      "id": "js129",
+      "g": 4,
+      "ko": "그 설명은 변명처럼 들렸고, 함축은 거의 없었다.",
+      "t": "その説明は言い訳じみており、含蓄はほとんどなかった。",
+      "r": "そのせつめいはいいわけじみており、がんちくはほとんどなかった。"
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "jpq77",
+     "q": "「初歩的な誤り___、考察のない断定は許されない。」 (라면야 모를까)",
+     "choices": [
+      "ならいざ知らず",
+      "はさておき",
+      "であればこそ",
+      "ならともかく"
+     ],
+     "ans": 0,
+     "exp": "예외를 인정하는 ‘~라면야 모를까’는 〜ならいざ知らず예요."
+    },
+    {
+     "id": "jpq78",
+     "q": "「結論___、まずは推論の過程を吟味しよう。」 (은 제쳐 두고)",
+     "choices": [
+      "はさておき",
+      "ならいざ知らず",
+      "をよそに",
+      "にひきかえ"
+     ],
+     "ans": 0,
+     "exp": "‘~은 제쳐 두고’는 〜はさておき예요."
+    },
+    {
+     "id": "jpq79",
+     "q": "「自説を立証___、彼は反証を丁寧に検討した。」 (하기 위해 — 격식)",
+     "choices": [
+      "すべく",
+      "べくして",
+      "んがため",
+      "すべからく"
+     ],
+     "ans": 0,
+     "exp": "격식 있는 목적은 〜べく예요."
+    },
+    {
+     "id": "jpq80",
+     "q": "「学者___、偏見を排して事実を見るべきだ。」 (라면)",
+     "choices": [
+      "たるもの",
+      "たるや",
+      "ともなると",
+      "にあって"
+     ],
+     "ans": 0,
+     "exp": "자격·의무는 〜たるもの예요."
+    },
+    {
+     "id": "jpq81",
+     "q": "「彼の心情を思うと、軽々しく批判するに___。」 (차마 어렵다)",
+     "choices": [
+      "忍びない",
+      "難くない",
+      "堪えない",
+      "たえない"
+     ],
+     "ans": 0,
+     "exp": "차마 ~할 수 없다는 〜に忍びない예요."
+    }
+   ]
+  }
+ },
+ "topics": {
+  "enz": "head·arm·hand·foot·hurt",
+  "eni": "headache·cough·pharmacy·prescription·checkup",
+  "en": "subway·taxi·interchange·rush hour·fare card",
+  "enm": "beside·besides·rise·raise·piece·peace",
+  "ena": "censure·reprimand·extol·laud·placate",
+  "n5": "色·赤·青·丸い·四角い",
+  "n4": "乗り換える·方面·乗り遅れる·降りる·急行",
+  "n3": "といったら·にしたら·ないうちに·たばかり·どころではない",
+  "n2": "であれ·ようとまいと·に至っては·を境に·とすれば",
+  "jp": "ならいざ知らず·べくして·たるや·に難くない·めいた"
+ }
+}

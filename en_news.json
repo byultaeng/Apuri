@@ -1,7 +1,8 @@
 {
- "date": "2026-12-28",
- "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-28 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-28 날짜별 에디션.",
+ "date": "2026-12-29",
+ "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-29 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-29 날짜별 에디션.",
  "dates": [
+  "2026-12-29",
   "2026-12-28",
   "2026-12-27",
   "2026-12-26",
@@ -18,6 +19,618 @@
   "2026-12-15"
  ],
  "byDate": {
+  "2026-12-29": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261229_starter_1",
+     "date": "2026-12-29",
+     "tag": "과학",
+     "emoji": "🌠",
+     "source": "BBC Weather",
+     "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo",
+     "sourceTitle": "'Fireball' meteor shower to end the year and start 2027",
+     "sourceTime": "2026-12-28 23:16 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "A 'Fireball' Meteor Shower Is Coming Before 2027",
+     "body": "The Quadrantid meteor shower is active from tonight until 12 January. It will be at its best on 3 and 4 January. On a clear night, you can see up to 120 meteors an hour.",
+     "koTitle": "2027년 전에 ‘불덩이’ 유성우가 옵니다",
+     "koBody": "사분의자리 유성우가 오늘 밤부터 1월 12일까지 활동합니다. 1월 3일과 4일에 가장 잘 보입니다. 맑은 밤에는 한 시간에 유성 120개까지 볼 수 있습니다.",
+     "words": [
+      {
+       "w": "meteor",
+       "r": "n. /ˈmiːtiər/",
+       "m": "유성, 별똥별"
+      },
+      {
+       "w": "shower",
+       "r": "n. /ˈʃaʊər/",
+       "m": "소나기 (meteor shower 유성우)"
+      },
+      {
+       "w": "clear",
+       "r": "adj. /klɪr/",
+       "m": "맑은, 깨끗한"
+      },
+      {
+       "w": "active",
+       "r": "adj. /ˈæktɪv/",
+       "m": "활동 중인"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261229_starter_2",
+     "date": "2026-12-29",
+     "tag": "생활",
+     "emoji": "🎁",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro",
+     "sourceTitle": "'I'm not a size 10!' - Your rights to return Christmas presents",
+     "sourceTime": "2026-12-28 09:45 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "What Can You Do If a Christmas Present Does Not Fit?",
+     "body": "Many people get Christmas presents they do not like or that do not fit. Shops do not always have to take the gift back. But if the gift is broken, the shop must help you.",
+     "koTitle": "크리스마스 선물이 안 맞으면 어떻게 해야 할까?",
+     "koBody": "많은 사람이 마음에 들지 않거나 몸에 맞지 않는 크리스마스 선물을 받습니다. 가게가 선물을 항상 되받아 줘야 하는 것은 아닙니다. 하지만 선물이 고장 났다면 가게는 도와주어야 합니다.",
+     "words": [
+      {
+       "w": "gift",
+       "r": "n. /ɡɪft/",
+       "m": "선물"
+      },
+      {
+       "w": "fit",
+       "r": "v. /fɪt/",
+       "m": "맞다, 크기가 맞다"
+      },
+      {
+       "w": "broken",
+       "r": "adj. /ˈbroʊkən/",
+       "m": "고장 난, 망가진"
+      },
+      {
+       "w": "shop",
+       "r": "n. /ʃɑːp/",
+       "m": "가게"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261229_starter_3",
+     "date": "2026-12-29",
+     "tag": "스포츠",
+     "emoji": "🏃",
+     "source": "BBC Sport",
+     "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o",
+     "sourceTitle": "The athlete who made history 11 seconds too late",
+     "sourceTime": "2026-12-28 20:14 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "A Runner Broke Two Hours at the London Marathon",
+     "body": "Yomif Kejelcha ran the London Marathon in under two hours this year, and it was his first marathon. But he was not the winner. Another runner finished just 11 seconds earlier.",
+     "koTitle": "한 러너, 런던 마라톤에서 2시간 벽을 깨다",
+     "koBody": "요미프 케젤차는 올해 런던 마라톤을 2시간 이내로 달렸고, 이는 그의 첫 마라톤이었습니다. 하지만 그는 우승자가 아니었습니다. 다른 선수가 불과 11초 먼저 결승선을 통과했습니다.",
+     "words": [
+      {
+       "w": "marathon",
+       "r": "n. /ˈmærəθɑːn/",
+       "m": "마라톤"
+      },
+      {
+       "w": "winner",
+       "r": "n. /ˈwɪnər/",
+       "m": "우승자"
+      },
+      {
+       "w": "finish",
+       "r": "v. /ˈfɪnɪʃ/",
+       "m": "완주하다, 끝내다"
+      },
+      {
+       "w": "under",
+       "r": "prep. /ˈʌndər/",
+       "m": "~ 미만으로"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261229_intro_1",
+     "date": "2026-12-29",
+     "tag": "과학",
+     "emoji": "🌠",
+     "source": "BBC Weather",
+     "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo",
+     "sourceTitle": "'Fireball' meteor shower to end the year and start 2027",
+     "sourceTime": "2026-12-28 23:16 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "The Quadrantid Meteor Shower Will Peak on 3 and 4 January",
+     "body": "The Quadrantid meteor shower is one of the strongest showers of the year. It peaks near 120 meteors per hour, and some are bright fireballs with blue or yellow-white trails. The peak lasts only a few hours, so clear skies and good timing matter.",
+     "koTitle": "사분의자리 유성우, 1월 3~4일에 정점",
+     "koBody": "사분의자리 유성우는 한 해 가장 강한 유성우 중 하나입니다. 시간당 120개 가까이 정점에 이르며, 일부는 파란색이나 노란빛이 도는 밝은 화구와 궤적을 남깁니다. 정점은 몇 시간만 이어지므로 맑은 하늘과 좋은 시기가 중요합니다.",
+     "words": [
+      {
+       "w": "peak",
+       "r": "v. /piːk/",
+       "m": "정점에 이르다"
+      },
+      {
+       "w": "fireball",
+       "r": "n. /ˈfaɪərbɔːl/",
+       "m": "불덩이, 화구(火球)"
+      },
+      {
+       "w": "trail",
+       "r": "n. /treɪl/",
+       "m": "궤적, 자국"
+      },
+      {
+       "w": "timing",
+       "r": "n. /ˈtaɪmɪŋ/",
+       "m": "시기, 타이밍"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261229_intro_2",
+     "date": "2026-12-29",
+     "tag": "생활",
+     "emoji": "🎁",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro",
+     "sourceTitle": "'I'm not a size 10!' - Your rights to return Christmas presents",
+     "sourceTime": "2026-12-28 09:45 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Your Rights to Return a Christmas Present",
+     "body": "Your rights usually depend on how and where the present was bought. If something is damaged or faulty, returns and exchanges should be fairly easy, but if it is not to your taste, there are fewer rights. Many shops are more flexible at this time of year because goodwill can bring customer loyalty.",
+     "koTitle": "크리스마스 선물을 돌려줄 권리",
+     "koBody": "여러분의 권리는 보통 선물을 어떻게, 어디서 샀는지에 달려 있습니다. 물건이 망가졌거나 결함이 있다면 반품과 교환은 비교적 쉬워야 하지만, 마음에 들지 않는 경우라면 권리가 더 적습니다. 많은 가게가 연말에는 호의가 고객 충성도로 이어질 수 있어 더 유연하게 대응합니다.",
+     "words": [
+      {
+       "w": "faulty",
+       "r": "adj. /ˈfɔːlti/",
+       "m": "결함이 있는"
+      },
+      {
+       "w": "exchange",
+       "r": "n. /ɪksˈtʃeɪndʒ/",
+       "m": "교환"
+      },
+      {
+       "w": "flexible",
+       "r": "adj. /ˈfleksəbl/",
+       "m": "유연한"
+      },
+      {
+       "w": "loyalty",
+       "r": "n. /ˈlɔɪəlti/",
+       "m": "충성도"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261229_intro_3",
+     "date": "2026-12-29",
+     "tag": "스포츠",
+     "emoji": "🏃",
+     "source": "BBC Sport",
+     "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o",
+     "sourceTitle": "The athlete who made history 11 seconds too late",
+     "sourceTime": "2026-12-28 20:14 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Yomif Kejelcha Ran a Marathon in Under Two Hours, but Finished Second",
+     "body": "When Yomif Kejelcha crossed the line at this year's London Marathon, he became the first runner to finish a marathon in under two hours at his debut. But just 11 seconds earlier, Kenya's Sabastian Sawe had won the race. Months later, Kejelcha says those 11 seconds do not keep him awake at night.",
+     "koTitle": "요미프 케젤차, 2시간 안에 마라톤 완주했지만 2위",
+     "koBody": "요미프 케젤차가 올해 런던 마라톤에서 결승선을 통과했을 때, 그는 데뷔전에서 2시간 안에 마라톤을 완주한 첫 선수가 되었습니다. 하지만 불과 11초 먼저 케냐의 사바스티안 사웨가 레이스에서 우승했습니다. 몇 달이 지난 뒤 케젤차는 그 11초 때문에 밤에 잠을 못 자지는 않는다고 말합니다.",
+     "words": [
+      {
+       "w": "cross the line",
+       "r": "v.",
+       "m": "결승선을 통과하다"
+      },
+      {
+       "w": "debut",
+       "r": "n. /deɪˈbjuː/",
+       "m": "데뷔, 첫 출전"
+      },
+      {
+       "w": "race",
+       "r": "n. /reɪs/",
+       "m": "경주, 레이스"
+      },
+      {
+       "w": "awake",
+       "r": "adj. /əˈweɪk/",
+       "m": "깨어 있는"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261229_beginner_1",
+     "date": "2026-12-29",
+     "tag": "과학",
+     "emoji": "🌠",
+     "source": "BBC Weather",
+     "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo",
+     "sourceTitle": "'Fireball' meteor shower to end the year and start 2027",
+     "sourceTime": "2026-12-28 23:16 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Fireball Meteor Shower to End the Year and Start 2027",
+     "body": "The Quadrantid meteor shower is active until 12 January and will peak on 3 and 4 January. It is one of the strongest annual showers, with peak rates near 120 meteors per hour, known for bright fireballs that have a blue or yellow-white tinge. The peak usually lasts just a few hours, so timing and clear skies are important. The Quadrantids come from dust left by an asteroid called 2003 EH1, which orbits the Sun once every 5.5 years.",
+     "koTitle": "화구 유성우, 한 해를 마무리하고 2027년 시작",
+     "koBody": "사분의자리 유성우는 1월 12일까지 활동하며 1월 3일과 4일에 정점에 이릅니다. 한 해 가장 강한 유성우 중 하나로 시간당 120개 가까운 비율을 보이며, 파란색이나 노란빛이 도는 밝은 화구로 유명합니다. 정점은 보통 몇 시간만 이어져 시기와 맑은 하늘이 중요합니다. 사분의자리 유성우는 5.5년마다 태양을 한 바퀴 도는 소행성 2003 EH1이 남긴 먼지에서 나옵니다.",
+     "words": [
+      {
+       "w": "annual",
+       "r": "adj. /ˈænjuəl/",
+       "m": "매년의, 연례의"
+      },
+      {
+       "w": "tinge",
+       "r": "n. /tɪndʒ/",
+       "m": "기미, 색조"
+      },
+      {
+       "w": "orbit",
+       "r": "v. /ˈɔːrbɪt/",
+       "m": "궤도를 돌다"
+      },
+      {
+       "w": "dust",
+       "r": "n. /dʌst/",
+       "m": "먼지"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261229_beginner_2",
+     "date": "2026-12-29",
+     "tag": "생활",
+     "emoji": "🎁",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro",
+     "sourceTitle": "'I'm not a size 10!' - Your rights to return Christmas presents",
+     "sourceTime": "2026-12-28 09:45 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Your Rights to Return or Exchange Christmas Presents",
+     "body": "Your rights to return a Christmas present usually depend on how and where it was bought, because the customer with any rights is the person who bought the gift, not the one who received it. A shop or online retailer must take back something that is faulty, not as described, or not fit for its purpose, and you can get a full refund within 30 days of it being bought. If you do not like something or it does not fit, and it was bought in a shop, you have no automatic right to a refund or exchange, though many retailers are flexible at this time of year.",
+     "koTitle": "크리스마스 선물 반품·교환, 내 권리는?",
+     "koBody": "크리스마스 선물을 돌려줄 권리는 보통 어떻게, 어디서 샀는지에 달려 있습니다. 권리를 가진 고객은 선물을 받은 사람이 아니라 산 사람이기 때문입니다. 가게나 온라인 소매업체는 결함이 있거나 설명과 다르거나 용도에 맞지 않는 물건을 반드시 되받아야 하며, 구입 후 30일 안에는 전액 환불을 받을 수 있습니다. 마음에 들지 않거나 맞지 않는 물건을 가게에서 샀다면 자동으로 환불이나 교환을 받을 권리는 없지만, 많은 소매업체가 연말에는 유연하게 대응합니다.",
+     "words": [
+      {
+       "w": "refund",
+       "r": "n. /ˈriːfʌnd/",
+       "m": "환불"
+      },
+      {
+       "w": "retailer",
+       "r": "n. /ˈriːteɪlər/",
+       "m": "소매업체"
+      },
+      {
+       "w": "automatic",
+       "r": "adj. /ˌɔːtəˈmætɪk/",
+       "m": "자동적인, 당연한"
+      },
+      {
+       "w": "purpose",
+       "r": "n. /ˈpɜːrpəs/",
+       "m": "용도, 목적"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261229_beginner_3",
+     "date": "2026-12-29",
+     "tag": "스포츠",
+     "emoji": "🏃",
+     "source": "BBC Sport",
+     "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o",
+     "sourceTitle": "The athlete who made history 11 seconds too late",
+     "sourceTime": "2026-12-28 20:14 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "The Other Runner Who Broke Two Hours at the London Marathon",
+     "body": "When Yomif Kejelcha crossed the line at this year's London Marathon, he had achieved a feat once thought impossible by running 26.2 miles in under two hours in his first marathon. But just 11 seconds earlier, Kenya's Sabastian Sawe had won the race and sealed his place in the history books. Kejelcha, a 29-year-old Ethiopian and the 10km road world record holder, chose London for his debut because it was his dream marathon. Months later, he says those 11 seconds do not keep him awake at night.",
+     "koTitle": "런던 마라톤에서 2시간 벽을 깬 또 다른 러너",
+     "koBody": "요미프 케젤차가 올해 런던 마라톤에서 결승선을 통과했을 때, 그는 첫 마라톤에서 42.195km를 2시간 안에 달려 한때 불가능하다고 여겨진 위업을 이뤘습니다. 하지만 불과 11초 먼저 케냐의 사바스티안 사웨가 레이스에서 우승하며 역사책에 이름을 새겼습니다. 29세 에티오피아 선수이자 10km 도로 세계기록 보유자인 케젤차는 꿈의 마라톤이었던 런던을 데뷔 무대로 택했습니다. 몇 달이 지난 뒤 그는 그 11초 때문에 밤에 잠을 못 자지는 않는다고 말합니다.",
+     "words": [
+      {
+       "w": "feat",
+       "r": "n. /fiːt/",
+       "m": "위업, 큰 성취"
+      },
+      {
+       "w": "impossible",
+       "r": "adj. /ɪmˈpɑːsəbl/",
+       "m": "불가능한"
+      },
+      {
+       "w": "seal",
+       "r": "v. /siːl/",
+       "m": "확정짓다, 굳히다"
+      },
+      {
+       "w": "debut",
+       "r": "n. /deɪˈbjuː/",
+       "m": "데뷔, 첫 출전"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261229_intermediate_1",
+     "date": "2026-12-29",
+     "tag": "과학",
+     "emoji": "🌠",
+     "source": "BBC Weather",
+     "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo",
+     "sourceTitle": "'Fireball' meteor shower to end the year and start 2027",
+     "sourceTime": "2026-12-28 23:16 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Quadrantid Meteor Shower to Bring Bright Fireballs Between 3 and 4 January",
+     "body": "The Quadrantid meteor shower, one of the strongest annual showers, is active until 12 January and peaks on 3 and 4 January with rates near 120 meteors per hour. The shooting stars are known for bright fireballs that have a blue or yellow-white tinge and fine trails, and fireballs are larger explosions of light and color that can last longer than an average meteor streak. The peak usually lasts just a few hours, so timing and clear skies are important. The Quadrantids originate from dust left behind by an asteroid called 2003 EH1, which orbits the Sun once every 5.5 years.",
+     "koTitle": "사분의자리 유성우, 1월 3~4일 밝은 화구 쏟아져",
+     "koBody": "한 해 가장 강한 유성우 중 하나인 사분의자리 유성우가 1월 12일까지 활동하며 1월 3일과 4일에 시간당 120개 가까운 비율로 정점에 이릅니다. 이 별똥별은 파란색이나 노란빛이 도는 밝은 화구와 가는 궤적으로 유명하며, 화구는 보통 유성 줄기보다 오래가는 빛과 색의 큰 폭발입니다. 정점은 보통 몇 시간만 이어져 시기와 맑은 하늘이 중요합니다. 사분의자리 유성우는 5.5년마다 태양을 도는 소행성 2003 EH1이 남긴 먼지에서 유래합니다.",
+     "words": [
+      {
+       "w": "originate",
+       "r": "v. /əˈrɪdʒɪneɪt/",
+       "m": "유래하다, 비롯되다"
+      },
+      {
+       "w": "streak",
+       "r": "n. /striːk/",
+       "m": "줄기, 섬광"
+      },
+      {
+       "w": "explosion",
+       "r": "n. /ɪkˈsploʊʒn/",
+       "m": "폭발"
+      },
+      {
+       "w": "rate",
+       "r": "n. /reɪt/",
+       "m": "비율, 속도"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261229_intermediate_2",
+     "date": "2026-12-29",
+     "tag": "생활",
+     "emoji": "🎁",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro",
+     "sourceTitle": "'I'm not a size 10!' - Your rights to return Christmas presents",
+     "sourceTime": "2026-12-28 09:45 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Christmas Gift Returns: What Shops Must Do and What They Do Not Have To",
+     "body": "Your rights to return a Christmas present depend on how and where it was bought, and technically the customer with any rights is the person who bought the gift, not the one who received it. A shop or online retailer must take back something that is faulty, not as described, or not fit for its purpose, and by law you can get a full refund within 30 days of it being bought; after that, you are entitled to a repair or replacement. If you do not like something or it does not fit, and the present was bought in a shop, you have no automatic right to a refund or exchange, though many retailers will be flexible at this time of year. For online purchases, there is a 14-day window from when the item arrives to return it for a refund without giving any reason, but personalised items and perishable goods such as flowers are not eligible.",
+     "koTitle": "크리스마스 선물 반품, 가게가 해야 할 일과 안 해도 되는 일",
+     "koBody": "크리스마스 선물 반품 권리는 어떻게, 어디서 샀는지에 달려 있으며, 엄밀히 말해 권리가 있는 고객은 선물을 받은 사람이 아니라 산 사람입니다. 가게나 온라인 소매업체는 결함이 있거나 설명과 다르거나 용도에 맞지 않는 물건을 반드시 되받아야 하고, 법에 따라 구입 후 30일 안에는 전액 환불을 받을 수 있으며 그 뒤에는 수리나 교체를 받을 자격이 있습니다. 마음에 들지 않거나 맞지 않아 가게에서 산 선물이라면 자동 환불·교환 권리는 없지만, 많은 소매업체가 연말에 유연하게 대응합니다. 온라인 구매는 물건이 도착한 때부터 14일 안에 이유 없이 환불을 받을 수 있지만, 맞춤 제작 상품이나 꽃처럼 상하기 쉬운 물건은 대상이 아닙니다.",
+     "words": [
+      {
+       "w": "entitled",
+       "r": "adj. /ɪnˈtaɪtld/",
+       "m": "자격이 있는"
+      },
+      {
+       "w": "replacement",
+       "r": "n. /rɪˈpleɪsmənt/",
+       "m": "교체품"
+      },
+      {
+       "w": "perishable",
+       "r": "adj. /ˈperɪʃəbl/",
+       "m": "상하기 쉬운"
+      },
+      {
+       "w": "purchase",
+       "r": "n. /ˈpɜːrtʃəs/",
+       "m": "구매"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261229_intermediate_3",
+     "date": "2026-12-29",
+     "tag": "스포츠",
+     "emoji": "🏃",
+     "source": "BBC Sport",
+     "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o",
+     "sourceTitle": "The athlete who made history 11 seconds too late",
+     "sourceTime": "2026-12-28 20:14 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Yomif Kejelcha: The Runner Who Broke Two Hours 11 Seconds Too Late",
+     "body": "When Yomif Kejelcha crossed the line at this year's London Marathon, he had achieved a feat once thought impossible by running 26.2 miles in under two hours in his first marathon. Unfortunately for him, just 11 seconds earlier, Kenya's Sabastian Sawe had won the race, sealed his place in the history books, picked up the awards and signed the subsequent lucrative deals. Kejelcha, a 29-year-old Ethiopian who is the 10km road world record holder and an avid Chelsea fan, had chosen London for his debut because it was his dream marathon. Months later, he says the 11 seconds do not keep him awake at night and that proving people wrong is something he has been doing for a long time.",
+     "koTitle": "요미프 케젤차, 11초 늦게 2시간 벽을 깬 러너",
+     "koBody": "요미프 케젤차가 올해 런던 마라톤에서 결승선을 통과했을 때, 그는 첫 마라톤에서 42.195km를 2시간 안에 달려 한때 불가능하다고 여겨진 위업을 이뤘습니다. 안타깝게도 불과 11초 먼저 케냐의 사바스티안 사웨가 우승하며 역사책에 이름을 새기고 상을 받았으며 이후 수익성 큰 계약을 맺었습니다. 10km 도로 세계기록 보유자이자 열성적인 첼시 팬인 29세 에티오피아 선수 케젤차는 꿈의 마라톤이었던 런던을 데뷔 무대로 택했습니다. 몇 달이 지난 뒤 그는 11초 때문에 밤에 잠을 못 자지는 않으며, 사람들의 예상을 뒤엎는 일을 오래 해 왔다고 말합니다.",
+     "words": [
+      {
+       "w": "achieve",
+       "r": "v. /əˈtʃiːv/",
+       "m": "달성하다, 이루다"
+      },
+      {
+       "w": "lucrative",
+       "r": "adj. /ˈluːkrətɪv/",
+       "m": "수익성이 큰"
+      },
+      {
+       "w": "avid",
+       "r": "adj. /ˈævɪd/",
+       "m": "열성적인"
+      },
+      {
+       "w": "subsequent",
+       "r": "adj. /ˈsʌbsɪkwənt/",
+       "m": "그 뒤의, 이후의"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261229_advanced_1",
+     "date": "2026-12-29",
+     "tag": "과학",
+     "emoji": "🌠",
+     "source": "BBC Weather",
+     "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo",
+     "sourceTitle": "'Fireball' meteor shower to end the year and start 2027",
+     "sourceTime": "2026-12-28 23:16 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "'Fireball' Quadrantid Meteor Shower to End the Year and Start 2027",
+     "body": "The Quadrantid meteor shower is active until 12 January and will peak on 3 and 4 January, with rates near 120 meteors per hour from dust left behind by asteroid 2003 EH1, which orbits the Sun once every 5.5 years. The tiny particles, roughly the size of a grain of sand, enter Earth's atmosphere at speeds of up to 70 km per second and vaporise, creating visible streaks of light that are often bright fireballs with a blue or yellow-white tinge. The peak usually lasts just a few hours, so timing and clear skies matter, which is why observers are advised to move away from light pollution and let their eyes adjust for 15 to 20 minutes between midnight and predawn. The shower is named after the former constellation Quadrans Muralis, which was discovered in 1795 by a French astronomer and was left out of the International Astronomical Union's list of recognised constellations in 1922, so its meteors now appear to come from Boötes, near the bright orange star Arcturus.",
+     "koTitle": "‘불덩이’ 사분의자리 유성우, 연말을 장식하고 2027년 시작",
+     "koBody": "사분의자리 유성우는 1월 12일까지 활동하며 1월 3일과 4일에 정점에 이르는데, 5.5년마다 태양을 도는 소행성 2003 EH1이 남긴 먼지에서 시간당 120개 가까운 유성이 쏟아집니다. 모래알 크기인 작은 입자는 초당 최대 70km의 속도로 지구 대기에 들어와 증발하며, 파란색이나 노란빛이 도는 밝은 화구로 자주 보이는 빛의 줄기를 만듭니다. 정점은 보통 몇 시간만 이어져 시기와 맑은 하늘이 중요하며, 관측자들은 자정부터 동트기 전 사이에 빛공해를 피하고 눈을 15~20분 적응시키라고 권고받습니다. 이 유성우는 1795년 프랑스 천문학자가 발견했으나 1922년 국제천문연맹 공인 별자리 목록에서 빠진 옛 별자리 콰드란스 무랄리스의 이름을 따랐고, 지금은 밝은 주황색 별 아르크투루스 근처의 목동자리에서 유성이 나오는 것처럼 보입니다.",
+     "words": [
+      {
+       "w": "particle",
+       "r": "n. /ˈpɑːrtɪkl/",
+       "m": "입자"
+      },
+      {
+       "w": "vaporise",
+       "r": "v. /ˈveɪpəraɪz/",
+       "m": "증발하다, 기화하다"
+      },
+      {
+       "w": "constellation",
+       "r": "n. /ˌkɑːnstəˈleɪʃn/",
+       "m": "별자리"
+      },
+      {
+       "w": "adjust",
+       "r": "v. /əˈdʒʌst/",
+       "m": "적응하다, 조정하다"
+      },
+      {
+       "w": "pollution",
+       "r": "n. /pəˈluːʃn/",
+       "m": "오염"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261229_advanced_2",
+     "date": "2026-12-29",
+     "tag": "생활",
+     "emoji": "🎁",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro",
+     "sourceTitle": "'I'm not a size 10!' - Your rights to return Christmas presents",
+     "sourceTime": "2026-12-28 09:45 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "'I'm Not a Size 10!' - Know Your Rights When Returning Christmas Presents",
+     "body": "Your rights to return a Christmas present usually depend on how and where it was bought, and technically the customer with any rights is the person who bought the gift rather than the one who received it, which is why gift receipts help. A shop or online retailer must take back something that is faulty, not as described, or not fit for its purpose, and by law you can get a full refund within 30 days of it being bought, after which you are entitled to a repair or replacement; importantly, the burden is on the retailer, not the manufacturer. If you simply do not like something or it does not fit, and the present was bought in a shop, you have no automatic right to a refund or exchange, though many retailers go the extra mile at this time of year because goodwill can bring customer loyalty. For online purchases there is a 14-day window from when the item arrives with the buyer, not from Christmas Day, to return it for a refund without giving any reason, although personalised items and perishable goods such as flowers are exempt.",
+     "koTitle": "‘난 10사이즈가 아니야!’ 크리스마스 선물 반품할 때 알아야 할 권리",
+     "koBody": "크리스마스 선물 반품 권리는 보통 어떻게, 어디서 샀는지에 달려 있으며, 엄밀히 말해 권리를 가진 고객은 선물을 받은 사람이 아니라 산 사람이기에 선물 영수증이 도움이 됩니다. 가게나 온라인 소매업체는 결함이 있거나 설명과 다르거나 용도에 맞지 않는 물건을 반드시 되받아야 하고, 법에 따라 구입 후 30일 안에는 전액 환불을 받을 수 있으며 그 뒤에는 수리나 교체를 받을 자격이 있습니다. 중요한 점은 책임이 제조사가 아니라 소매업체에 있다는 것입니다. 마음에 들지 않거나 맞지 않아 가게에서 산 선물이라면 자동 환불·교환 권리는 없지만, 많은 소매업체는 호의가 고객 충성도로 이어질 수 있어 연말에 한 걸음 더 나서기도 합니다. 온라인 구매는 크리스마스날이 아니라 물건이 구매자에게 도착한 때부터 14일 안에 이유 없이 환불받을 수 있지만, 맞춤 제작 상품이나 꽃처럼 상하기 쉬운 물건은 예외입니다.",
+     "words": [
+      {
+       "w": "burden",
+       "r": "n. /ˈbɜːrdn/",
+       "m": "부담, 의무"
+      },
+      {
+       "w": "manufacturer",
+       "r": "n. /ˌmænjuˈfæktʃərər/",
+       "m": "제조사"
+      },
+      {
+       "w": "exempt",
+       "r": "adj. /ɪɡˈzempt/",
+       "m": "면제되는, 예외인"
+      },
+      {
+       "w": "goodwill",
+       "r": "n. /ˌɡʊdˈwɪl/",
+       "m": "호의, 신뢰"
+      },
+      {
+       "w": "personalised",
+       "r": "adj. /ˈpɜːrsnəlaɪzd/",
+       "m": "맞춤 제작된"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261229_advanced_3",
+     "date": "2026-12-29",
+     "tag": "스포츠",
+     "emoji": "🏃",
+     "source": "BBC Sport",
+     "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o",
+     "sourceTitle": "The athlete who made history 11 seconds too late",
+     "sourceTime": "2026-12-28 20:14 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "The Athlete Who Made History 11 Seconds Too Late",
+     "body": "When Yomif Kejelcha crossed the line at this year's London Marathon, he had achieved a feat once thought impossible by running 26.2 miles in under two hours, not only doing it in his first marathon but doing it 11 seconds after Kenya's Sabastian Sawe had already won the race and sealed his place in the history books. Sawe picked up the awards and signed the subsequent lucrative deals, because not many people tend to remember the name of the person who was second to do something. Kejelcha, a 29-year-old Ethiopian and the 10km road world record holder, had chosen London for his debut because it was his dream marathon, and he sensed his opponents were underestimating him as the new guy. Months later, he says those 11 seconds do not keep him awake at night, and proving people wrong is something he has been doing for a long time.",
+     "koTitle": "11초 늦게 역사를 쓴 선수",
+     "koBody": "요미프 케젤차가 올해 런던 마라톤에서 결승선을 통과했을 때, 그는 첫 마라톤에서 42.195km를 2시간 안에 달려 한때 불가능하다고 여겨진 위업을 이뤘지만, 케냐의 사바스티안 사웨가 이미 우승하며 역사책에 이름을 새긴 뒤 불과 11초 늦었습니다. 사웨는 상을 받고 이후 수익성 큰 계약을 맺었습니다. 무언가를 두 번째로 해낸 사람의 이름은 기억되지 않는 경우가 많기 때문입니다. 10km 도로 세계기록 보유자인 29세 에티오피아 선수 케젤차는 꿈의 마라톤이었던 런던을 데뷔 무대로 택했고, 신인으로서 상대들이 자신을 얕본다고 느꼈습니다. 몇 달이 지난 뒤 그는 그 11초 때문에 밤에 잠을 못 자지는 않으며, 사람들의 예상을 뒤엎는 일을 오래 해 왔다고 말합니다.",
+     "words": [
+      {
+       "w": "opponent",
+       "r": "n. /əˈpoʊnənt/",
+       "m": "상대, 경쟁자"
+      },
+      {
+       "w": "underestimate",
+       "r": "v. /ˌʌndərˈestɪmeɪt/",
+       "m": "과소평가하다"
+      },
+      {
+       "w": "lucrative",
+       "r": "adj. /ˈluːkrətɪv/",
+       "m": "수익성이 큰"
+      },
+      {
+       "w": "feat",
+       "r": "n. /fiːt/",
+       "m": "위업, 큰 성취"
+      },
+      {
+       "w": "debut",
+       "r": "n. /deɪˈbjuː/",
+       "m": "데뷔, 첫 출전"
+      }
+     ]
+    }
+   ]
+  },
   "2026-12-28": {
    "starter": [
     {

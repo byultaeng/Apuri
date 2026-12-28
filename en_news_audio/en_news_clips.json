@@ -1,13 +1,13 @@
 {
- "date": "2026-12-28",
- "sprite": "en_news_20261228.mp3",
+ "date": "2026-12-29",
+ "sprite": "en_news_20261229.mp3",
  "voice": "Kore",
  "pitch": {
   "semitones": 1.5,
   "ratio": 1.09,
   "filter": "asetrate=24000*1.09,aresample=24000,atempo=0.91743"
  },
- "note": "Fluentia EN 📰 뉴스 2026-12-28 (왕초보~고급 × 3건). 배포본 AUDIO_CLIPS 에 추가한다.",
+ "note": "Fluentia EN 📰 뉴스 2026-12-29 (왕초보~고급 × 3건). 배포본 AUDIO_CLIPS 에 추가한다.",
  "clips": {
   "enews_20261219_starter_1": [
    "audio/en_news_20261219.mp3",
@@ -1058,6 +1058,81 @@
    "audio/en_news_20261228.mp3",
    434.288,
    497.075
+  ],
+  "enews_20261229_starter_1": [
+   "audio/en_news_20261229.mp3",
+   0.0,
+   16.527
+  ],
+  "enews_20261229_starter_2": [
+   "audio/en_news_20261229.mp3",
+   16.797,
+   33.586
+  ],
+  "enews_20261229_starter_3": [
+   "audio/en_news_20261229.mp3",
+   33.856,
+   49.916
+  ],
+  "enews_20261229_intro_1": [
+   "audio/en_news_20261229.mp3",
+   50.186,
+   73.169
+  ],
+  "enews_20261229_intro_2": [
+   "audio/en_news_20261229.mp3",
+   73.439,
+   95.505
+  ],
+  "enews_20261229_intro_3": [
+   "audio/en_news_20261229.mp3",
+   95.775,
+   118.795
+  ],
+  "enews_20261229_beginner_1": [
+   "audio/en_news_20261229.mp3",
+   119.065,
+   155.356
+  ],
+  "enews_20261229_beginner_2": [
+   "audio/en_news_20261229.mp3",
+   155.626,
+   192.261
+  ],
+  "enews_20261229_beginner_3": [
+   "audio/en_news_20261229.mp3",
+   192.531,
+   232.323
+  ],
+  "enews_20261229_intermediate_1": [
+   "audio/en_news_20261229.mp3",
+   232.593,
+   279.167
+  ],
+  "enews_20261229_intermediate_2": [
+   "audio/en_news_20261229.mp3",
+   279.437,
+   331.674
+  ],
+  "enews_20261229_intermediate_3": [
+   "audio/en_news_20261229.mp3",
+   331.944,
+   382.05
+  ],
+  "enews_20261229_advanced_1": [
+   "audio/en_news_20261229.mp3",
+   382.32,
+   451.043
+  ],
+  "enews_20261229_advanced_2": [
+   "audio/en_news_20261229.mp3",
+   451.313,
+   517.344
+  ],
+  "enews_20261229_advanced_3": [
+   "audio/en_news_20261229.mp3",
+   517.614,
+   575.634
   ]
  }
 }
