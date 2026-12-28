@@ -28129,8 +28129,8 @@ var TRAVEL_PACKS_EN = [{"id":101,"label":"공항","emoji":"🛫","sub":"체크�
   var lastTrigger = null;
 
   function packById(id) {
-    for (var i = 0; i < TRAVEL_PACKS.length; i++) {
-      if (String(TRAVEL_PACKS[i].id) === String(id)) return TRAVEL_PACKS[i];
+    for (var i = 0; i < TRAVEL_PACKS_EN.length; i++) {
+      if (String(TRAVEL_PACKS_EN[i].id) === String(id)) return TRAVEL_PACKS_EN[i];
     }
     return null;
   }
@@ -28261,8 +28261,8 @@ var TRAVEL_PACKS_EN = [{"id":101,"label":"공항","emoji":"🛫","sub":"체크�
     body.innerHTML = '';
     body.scrollTop = 0;
     var list = el('div', 'tp-list');
-    for (var i = 0; i < TRAVEL_PACKS.length; i++) {
-      var p = TRAVEL_PACKS[i];
+    for (var i = 0; i < TRAVEL_PACKS_EN.length; i++) {
+      var p = TRAVEL_PACKS_EN[i];
       var row = el('button', 'tp-pack-row');
       row.type = 'button';
       row.setAttribute('data-travel-pack', p.id);
