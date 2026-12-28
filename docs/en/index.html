@@ -685,6 +685,52 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .news-src { display: inline-flex; align-items: center; min-height: 36px; font-size: 13px; font-weight: 800; color: var(--nv); text-decoration: none; }
   .news-src:hover, .news-src:active { text-decoration: underline; }
   .news-foot { font-size: 12px; color: var(--ink-muted); line-height: 1.55; margin: 4px 2px 0; }
+  /* build 165: 🧳 상황별 여행 회화 팩 — 타일 버튼 + 앱 내 학습 시트 */
+  button.news-travel-link { width: 100%; font-family: inherit; text-align: left; cursor: pointer; }
+  .news-travel-grid .news-travel-link:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .day-sheet.travel-pack-sheet { max-height: 86vh; }
+  /* build 166: 뉴스 탭 첫 줄 — 날짜 선택 + ✈️ 여행 5편 › pill → 5편 목록 → 상세 시트 */
+  .news-top-row { display: flex; gap: 8px; align-items: stretch; margin: 0 0 10px; }
+  .news-top-row .news-date-btn { flex: 1 1 auto; min-width: 0; margin: 0; height: 44px; min-height: 44px; border-radius: 13px; }
+  .news-travel-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--warn); border-radius: 13px; background: var(--warn-soft); color: var(--warn); font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .news-travel-btn:active { transform: scale(.97); }
+  .news-travel-btn:focus-visible { outline: none; border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
+  .news-travel-btn.hidden { display: none; }
+  .day-sheet.travel-pack-sheet .day-sheet-title { flex: 1 1 auto; min-width: 0; }
+  .tp-pack-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; padding: 13px 13px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface-sub); color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; }
+  .tp-pack-row:active { opacity: .82; }
+  .tp-pack-row:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+  .tp-pack-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tp-pack-name { font-size: 14.5px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+  .tp-pack-sub { font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--ink-muted); }
+  .tp-pack-count { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--warn); white-space: nowrap; }
+  .tp-hero { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 2px 8px; }
+  .tp-hero-title { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.2px; }
+  .tp-hero-meta { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+  .tp-tip { margin: 0 2px 10px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-sub); color: var(--ink-muted); font-size: 12.5px; font-weight: 600; line-height: 1.55; }
+  .tp-sec-title { margin: 14px 2px 7px; font-size: 13px; font-weight: 800; color: var(--ink); }
+  .tp-phrase { margin-bottom: 7px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-sub); }
+  .tp-phrase-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .tp-jp { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 800; line-height: 1.45; color: var(--ink); word-break: break-word; }
+  .tp-kana { margin-top: 1px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--ink-muted); }
+  .tp-pron { margin-top: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.45; color: var(--accent-ink); }
+  .tp-ko { margin-top: 3px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  .tp-note { margin-top: 4px; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--ink-muted); }
+  .tp-words { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-sub); overflow: hidden; }
+  .tp-word { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-bottom: 1px solid var(--line); }
+  .tp-word:last-child { border-bottom: 0; }
+  .tp-word-main { flex: 1 1 auto; min-width: 0; }
+  .tp-word-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .tp-w { font-size: 14.5px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+  .tp-r { font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--ink-muted); }
+  .tp-m { font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .tp-star { flex: 0 0 auto; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 17px; line-height: 1; cursor: pointer; }
+  .tp-star.on { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+  .tp-star:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+  .tp-blog-link { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; margin: 14px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--jp); color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; }
+  .tp-blog-link:active { opacity: .86; }
+  .tp-blog-link:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--jp-soft); }
+  .tp-foot { margin: 8px 2px 2px; font-size: 11.5px; font-weight: 600; line-height: 1.5; color: var(--ink-muted); text-align: center; }
 
   /* UI 정리 (진도칸 제거 기준): 여백·탭·카드·버튼 정렬, 첫 화면 동선 */
   .wrap { max-width: 720px; padding: 18px 16px calc(40px + env(safe-area-inset-bottom)); }
@@ -1600,7 +1646,10 @@ body.fx-focus-on { overflow: hidden; }
 
   <!-- TAB 6: 📰 NEWS (영어 실제 뉴스 레벨별 재작성 · 날짜별 에디션) -->
   <section id="tab-news" class="hidden news-en">
-    <button type="button" class="day-select news-date-btn hidden" id="newsDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="newsDateSheet" aria-label="뉴스 날짜 선택"><span class="news-date-btn-icon" aria-hidden="true">📅</span><span class="day-select-text" id="newsDateBtnText"></span><span class="day-select-caret" aria-hidden="true">▼</span></button>
+    <div class="news-top-row">
+      <button type="button" class="day-select news-date-btn hidden" id="newsDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="newsDateSheet" aria-label="뉴스 날짜 선택"><span class="news-date-btn-icon" aria-hidden="true">📅</span><span class="day-select-text" id="newsDateBtnText"></span><span class="day-select-caret" aria-hidden="true">▼</span></button>
+      <button type="button" class="news-travel-btn" id="newsTravelBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="travelPackSheet" aria-label="여행 회화 5편 열기"><span aria-hidden="true">✈️</span>여행 5편<span aria-hidden="true">›</span></button>
+    </div>
     <div class="card news-top">
       <div class="news-top-head">
         <div class="news-heading"><span id="newsHeadingText">📰 오늘의 영어 뉴스</span> <span class="news-date-badge" id="newsDateBadge">2026-12-25</span></div>
@@ -1750,7 +1799,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v167-2ca5f8513e84';
+const APP_VERSION = 'lang-study-v168-2a196eec18fc';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -28050,6 +28099,290 @@ if(!TH){
       t = t.parentNode;
     }
   }, true);
+})();
+</script>
+
+<!-- build 168: 🧳 상황별 여행 회화 팩 시트 (뉴스 탭 상단 ✈️ 여행 5편 › → 5편 목록 → 상세 · EN 5편, en-US TTS, 블로그 원문 링크 숨김) -->
+<div class="day-sheet-overlay hidden" id="travelPackSheet" role="dialog" aria-modal="true" aria-labelledby="travelPackTitle">
+  <div class="day-sheet travel-pack-sheet">
+    <div class="day-sheet-head">
+      <button type="button" class="day-sheet-close hidden" id="travelPackBack" aria-label="여행 5편 목록으로 돌아가기">‹</button>
+      <h2 class="day-sheet-title" id="travelPackTitle">🧳 상황별 여행 회화 · 5편</h2>
+      <button type="button" class="day-sheet-close" id="travelPackClose" aria-label="닫기">×</button>
+    </div>
+    <div class="day-sheet-scroll" id="travelPackBody"></div>
+  </div>
+</div>
+<script>
+/* build 168: 🧳 영어 여행 회화 5편(공항·공항→시내·호텔·식당·카페·쇼핑·택스리펀) — 표현 15개 · 단어 12~13개,
+   en-US TTS(rate 0.92), ☆/★ 는 기존 fluentia_favs_en 구조 재사용. 블로그 대응 글이 없어 원문 링크(url "")는 숨긴다. */
+var TRAVEL_PACKS_EN = [{"id":101,"label":"공항","emoji":"🛫","sub":"체크인·입국심사","title":"미국 공항에서 바로 쓰는 영어, 체크인부터 입국심사까지","url":"","tip":"입국심사에서는 여권과 항공권을 보여 주며 방문 목적과 체류 일수를 짧게 답하세요. 잘 알아듣지 못했을 때는 'Could you say that again?' 한 문장이면 충분합니다. 탑승구는 바뀌는 일이 잦으니 화면을 한 번 더 확인하세요.","phrases":[{"en":"I'm here to check in for my flight to Los Angeles.","ipa":"/aɪm hɪr tə ˈtʃɛk ɪn fər maɪ flaɪt tə lɔːs ˈændʒələs/","pron":"아임 히어 투 체크 인 포 마이 플라이트 투 로스앤젤레스","ko":"로스앤젤레스행 비행기 체크인하러 왔습니다.","note":"체크인 카운터에서 — 목적지만 바꿔 'I'm here to check in for my flight to New York.'처럼"},{"en":"I'd like an aisle seat, please.","ipa":"/aɪd laɪk ən aɪl siːt pliːz/","pron":"아이드 라이크 언 아일 시트 플리즈","ko":"통로 쪽 자리로 주세요.","note":"좌석 지정 — 창가석은 'a window seat' (체크인 카운터·탑승구에서)"},{"en":"How many bags are you checking?","ipa":"/haʊ ˈmɛni bæɡz ər ju ˈtʃɛkɪŋ/","pron":"하우 매니 배그즈 아 유 체킹","ko":"부치실 짐은 몇 개인가요?","note":"직원이 묻는 말 — 부치는 짐 개수 (짐 한 개면 'Just one.'으로 답하기)"},{"en":"I have one carry-on and one checked bag.","ipa":"/aɪ hæv wʌn ˈkæri ɑːn ænd wʌn tʃɛkt bæɡ/","pron":"아이 해브 원 캐리온 앤 원 체크트 배그","ko":"기내 반입 짐 하나와 부칠 짐 하나가 있습니다.","note":"체크인 — 직접 들고 타는 짐은 'carry-on', 부치는 짐은 'checked bag'"},{"en":"Is this bag under the weight limit?","ipa":"/ɪz ðɪs bæɡ ˈʌndər ðə weɪt ˈlɪmɪt/","pron":"이즈 디스 배그 언더 더 웨이트 리밋","ko":"이 가방은 무게 제한 이하인가요?","note":"수하물 무게 확인 — 초과하면 'over the weight limit'"},{"en":"How much is the excess baggage fee?","ipa":"/haʊ mʌtʃ ɪz ði ˈɛksɛs ˈbæɡɪdʒ fiː/","pron":"하우 머치 이즈 디 엑세스 배기지 피","ko":"초과 수하물 요금은 얼마인가요?","note":"짐이 무게·개수 제한을 넘었을 때 — 'excess baggage fee'"},{"en":"What's the purpose of your visit?","ipa":"/wʌts ðə ˈpɜːrpəs əv jʊr ˈvɪzɪt/","pron":"왓츠 더 퍼퍼스 어브 유어 비짓","ko":"방문 목적이 무엇인가요?","note":"입국심사 직원이 묻는 말 — 'Tourism.'·'Vacation.'(관광), 'Business.'(출장)으로 짧게 답하기"},{"en":"I'm here on vacation for ten days.","ipa":"/aɪm hɪr ɑːn veɪˈkeɪʃn fər tɛn deɪz/","pron":"아임 히어 온 베케이션 포 텐 데이즈","ko":"10일간 휴가로 왔습니다.","note":"입국심사 — 숫자만 바꾸기 (출장은 'on business', 유학은 'for study')"},{"en":"I'm staying at the Hilton downtown.","ipa":"/aɪm ˈsteɪɪŋ æt ðə ˈhɪltən ˈdaʊntaʊn/","pron":"아임 스테잉 앳 더 힐턴 다운타운","ko":"시내 힐튼에 묵습니다.","note":"입국심사 — 숙소 이름 말하기, 어려우면 예약 확인서를 보여 주며 'Here's my reservation.'"},{"en":"Sorry, could you say that again?","ipa":"/ˈsɑːri kʊd ju seɪ ðæt əˈɡɛn/","pron":"쏘리 쿠쥬 세이 댓 어겐","ko":"죄송하지만 다시 한 번 말씀해 주시겠어요?","note":"못 알아들었을 때 되묻기 — 더 짧게는 'Come again?'·'Sorry?' (여행 내내 씀)"},{"en":"Where is the baggage claim area?","ipa":"/wɛr ɪz ðə ˈbæɡɪdʒ kleɪm ˈɛriə/","pron":"웨어 이즈 더 배기지 클레임 에어리어","ko":"수하물 찾는 곳은 어디인가요?","note":"입국한 뒤 짐 찾는 곳을 물을 때"},{"en":"My suitcase didn't come out on the belt.","ipa":"/maɪ ˈsuːtkeɪs ˈdɪdnt kʌm aʊt ɑːn ðə bɛlt/","pron":"마이 수트케이스 디든트 컴 아웃 온 더 벨트","ko":"제 캐리어가 벨트에서 안 나왔어요.","note":"짐이 안 나올 때 — 항공사 수하물 카운터에서 수하물표를 함께 보여 주기"},{"en":"Is the flight delayed?","ipa":"/ɪz ðə flaɪt dɪˈleɪd/","pron":"이즈 더 플라이트 딜레이드","ko":"비행기가 연착되었나요?","note":"연착 확인 — 얼마나 늦는지는 'How long is the delay?'"},{"en":"Which gate is the flight boarding at?","ipa":"/wɪtʃ ɡeɪt ɪz ðə flaɪt ˈbɔːrdɪŋ æt/","pron":"위치 게이트 이즈 더 플라이트 보딩 앳","ko":"비행기는 몇 번 탑승구에서 타나요?","note":"탑승구 확인 — 더 짧고 흔한 말은 'What's the gate number?'"},{"en":"Where do I catch my connecting flight to Chicago?","ipa":"/wɛr du aɪ kætʃ maɪ kəˈnɛktɪŋ flaɪt tə ʃɪˈkɑːɡoʊ/","pron":"웨어 두 아이 캐치 마이 커넥팅 플라이트 투 시카고","ko":"시카고로 가는 환승편은 어디에서 타나요?","note":"환승 — 'connecting flight'는 갈아타는 비행기, 'Where is the gate for my connecting flight?'도 같은 뜻"}],"words":[{"w":"boarding pass","r":"/ˈbɔːrdɪŋ pæs/","m":"탑승권"},{"w":"baggage claim","r":"/ˈbæɡɪdʒ kleɪm/","m":"수하물 찾는 곳"},{"w":"carry-on","r":"/ˈkæri ɑːn/","m":"기내 반입 짐"},{"w":"checked bag","r":"/tʃɛkt bæɡ/","m":"부치는 짐, 위탁 수하물"},{"w":"gate","r":"/ɡeɪt/","m":"탑승구"},{"w":"aisle seat","r":"/aɪl siːt/","m":"통로 쪽 좌석"},{"w":"window seat","r":"/ˈwɪndoʊ siːt/","m":"창가 좌석"},{"w":"customs","r":"/ˈkʌstəmz/","m":"세관"},{"w":"immigration","r":"/ˌɪmɪˈɡreɪʃn/","m":"입국심사"},{"w":"connecting flight","r":"/kəˈnɛktɪŋ flaɪt/","m":"환승편"},{"w":"delay","r":"/dɪˈleɪ/","m":"연착, 지연"},{"w":"baggage allowance","r":"/ˈbæɡɪdʒ əˈlaʊəns/","m":"수하물 허용량"}]},{"id":102,"label":"공항→시내","emoji":"🚆","sub":"열차·택시·우버","title":"미국 공항에서 시내까지, 열차·버스·택시·우버 탈 때 쓰는 영어","url":"","tip":"미국 공항은 공항 전용 열차·버스, 일반 택시, 우버·리프트 승차 구역이 따로 있어요. 탈 때는 목적지를 말하고 요금과 결제 방식을 먼저 확인하세요. 우버는 앱에 목적지를 넣고 차량 번호판을 확인한 뒤 타야 안전합니다.","phrases":[{"en":"How do I get downtown from here?","ipa":"/haʊ du aɪ ɡɛt ˈdaʊntaʊn frəm hɪr/","pron":"하우 두 아이 겟 투 다운타운 프럼 히어","ko":"여기서 시내까지 어떻게 가나요?","note":"공항에서 시내로 갈 때 가장 기본 문장 — 'downtown' 자리에 호텔·역 이름을 넣어도 됨"},{"en":"Which bus goes downtown?","ipa":"/wɪtʃ bʌs ɡoʊz ˈdaʊntaʊn/","pron":"위치 버스 고즈 투 다운타운","ko":"시내에 가는 버스는 어느 것인가요?","note":"공항버스 확인 — 노선 번호와 마지막 버스 시간을 함께 확인 (예: 'Route 42')"},{"en":"Which train goes to Union Station?","ipa":"/wɪtʃ treɪn ɡoʊz tə ˈjuːnjən ˈsteɪʃn/","pron":"위치 트레인 고즈 투 유니언 스테이션","ko":"유니언 스테이션에 가는 열차는 어느 것인가요?","note":"열차 노선 확인 — 같은 승강장에 반대 방향 열차가 오니 타기 전에 확인"},{"en":"Does this train stop at 42nd Street?","ipa":"/dʌz ðɪs treɪn stɑːp æt ˈfɔːrti ˈsɛkənd striːt/","pron":"더즈 디스 트레인 스탑 앳 포티 세컨드 스트릿","ko":"이 열차는 42번가에 서나요?","note":"타기 전 정차역 확인 — 급행('express')은 중간역을 건너뜀"},{"en":"How many stops is it to the hotel?","ipa":"/haʊ ˈmɛni stɑːps ɪz ɪt tə ðə hoʊˈtɛl/","pron":"하우 매니 스탑스 이즈 잇 투 더 호텔","ko":"호텔까지 몇 정거장인가요?","note":"정거장 수 확인 — 정류장·역 수는 'stops', 지하철 노선은 'line'"},{"en":"Where do I transfer to the Red Line?","ipa":"/wɛr du aɪ ˈtrænsfər tə ðə rɛd laɪn/","pron":"웨어 두 아이 트랜스퍼 투 더 레드 라인","ko":"레드 라인으로 갈아타는 곳은 어디인가요?","note":"갈아타기 — 미국 지하철은 노선을 색 이름으로 부름 ('Red Line', 'Blue Line')"},{"en":"Do I need to buy a ticket before I board?","ipa":"/du aɪ nid tə baɪ ə ˈtɪkɪt bɪˈfɔːr aɪ bɔːrd/","pron":"두 아이 니드 투 바이 어 티킷 비포어 아이 보드","ko":"타기 전에 표를 사야 하나요?","note":"승차 전 발매기에서 표를 사는지 확인 — 뉴욕 지하철은 OMNY(컨택리스 카드·휴대폰 태그)로 타고, 다른 도시는 발매기에서 티켓 구매"},{"en":"Can I pay with a credit card?","ipa":"/kæn aɪ peɪ wɪð ə ˈkrɛdɪt kɑːrd/","pron":"캔 아이 페이 위드 어 크레딧 카드","ko":"신용카드로 결제할 수 있나요?","note":"발매기에서 결제 수단 확인 — 기계마다 카드·현금 가능 여부가 다름"},{"en":"Where can I add money to my transit card?","ipa":"/wɛr kæn aɪ ˌriːˈloʊd maɪ ˈtrænzɪt kɑːrd/","pron":"애드 머니 투 마이 트랜짓 카드","ko":"교통카드를 충전할 수 있는 곳은 어디인가요?","note":"교통카드 충전 — 뉴욕 'OMNY', 샌프란시스코 'Clipper', 워싱턴 'SmarTrip'"},{"en":"How much is a one-way ticket?","ipa":"/haʊ mʌtʃ ɪz ə ˈwʌn weɪ ˈtɪkɪt/","pron":"하우 머치 이즈 어 원 웨이 티킷","ko":"편도 표는 얼마인가요?","note":"요금 확인 — 왕복 표는 'a round-trip ticket'"},{"en":"Is there a flat fare to downtown?","ipa":"/ɪz ðɛr ə flæt fɛr tə ˈdaʊntaʊn/","pron":"이즈 데어 어 플랫 페어 투 다운타운","ko":"시내까지 정액 요금인가요?","note":"택시·공항버스 — 'flat fare'는 거리와 상관없이 정해진 요금"},{"en":"Could you turn on the meter, please?","ipa":"/kʊd ju tɜːrn ɑːn ðə ˈmiːtər pliːz/","pron":"쿠쥬 턴 온 더 미터 플리즈","ko":"미터기 좀 켜 주시겠어요?","note":"택시 탈 때 — 정액 요금('flat rate')이 아니면 미터기를 켜 달라고 요청"},{"en":"Please drop me off at this address.","ipa":"/pliːz drɑːp mi ɔːf æt ðɪs ˈædrɛs/","pron":"플리즈 드랍 미 오프 앳 디스 어드레스","ko":"이 주소에서 내려 주세요.","note":"택시·우버에서 — 주소를 화면으로 보여 주며 말하기"},{"en":"Is the tip included in the fare?","ipa":"/ɪz ðə tɪp ɪnˈkluːdɪd ɪn ðə fɛr/","pron":"이즈 더 팁 인클루디드 인 더 페어","ko":"요금에 팁이 포함되어 있나요?","note":"결제 전 확인 — 미국 택시는 보통 요금의 15~20%를 팁으로 더 줌"},{"en":"I'm waiting for my Uber at the rideshare pickup zone.","ipa":"/aɪm ˈweɪtɪŋ fər maɪ ˈuːbər æt ðə ˈraɪdʃɛr ˈpɪkʌp zoʊn/","pron":"아임 웨이팅 포 마이 우버 앳 더 라이드셰어 픽업 존","ko":"우버 승차 구역에서 우버를 기다리고 있어요.","note":"공항 우버·리프트 — 일반 택시 승강장이 아니라 'rideshare pickup' 구역으로 가야 함 (Lyft 등 앱 이름은 바꿔 말하면 됨)"}],"words":[{"w":"fare","r":"/fɛr/","m":"요금"},{"w":"one-way ticket","r":"/ˈwʌn weɪ ˈtɪkɪt/","m":"편도 표"},{"w":"round-trip ticket","r":"/ˈraʊnd trɪp ˈtɪkɪt/","m":"왕복 표"},{"w":"transfer","r":"/ˈtrænsfər/","m":"갈아타기, 환승"},{"w":"platform","r":"/ˈplætfɔːrm/","m":"승강장"},{"w":"express","r":"/ɪkˈsprɛs/","m":"급행"},{"w":"local","r":"/ˈloʊkl/","m":"완행"},{"w":"transit card","r":"/ˈtrænzɪt kɑːrd/","m":"교통카드"},{"w":"reload","r":"/ˌriːˈloʊd/","m":"충전하다, 재충전"},{"w":"meter","r":"/ˈmiːtər/","m":"미터기"},{"w":"flat fare","r":"/flæt fɛr/","m":"정액 요금"},{"w":"rideshare pickup","r":"/ˈraɪdʃɛr ˈpɪkʌp/","m":"우버·리프트 승차 구역"},{"w":"taxi stand","r":"/ˈtæksi stænd/","m":"택시 승강장"}]},{"id":103,"label":"호텔","emoji":"🏨","sub":"체크인·짐 보관","title":"미국 호텔에서 바로 쓰는 영어, 체크인부터 체크아웃까지","url":"","tip":"체크인 때는 예약 이름과 여권을 보여 주고 숙박 일수·인원·조식 포함 여부를 확인하세요. 미국 호텔은 체크인할 때 카드에 보증금(deposit)을 잡아 두는 경우가 많고, 체크아웃 뒤 일정이 남으면 짐 보관을 미리 물어보면 됩니다.","phrases":[{"en":"Hi, I have a reservation under the name Kim.","ipa":"/haɪ aɪ hæv ə ˌrɛzərˈveɪʃn ˈʌndər ðə neɪm kɪm/","pron":"하이 아이 해브 어 레저베이션 언더 더 네임 킴","ko":"안녕하세요, 김 이름으로 예약했습니다.","note":"체크인 — 예약 이름은 여권 철자 그대로 보여 주기 회화에선 under Kim으로도 짧게 말해요."},{"en":"I'm checking in. Here's my passport.","ipa":"/aɪm ˈtʃɛkɪŋ ɪn hɪrz maɪ ˈpæspɔːrt/","pron":"아임 체킹 인 히어즈 마이 패스포트","ko":"체크인하러 왔습니다. 여권 여기 있습니다.","note":"프런트에서 — 여권·신분증을 함께 건네면 체크인이 빨라짐"},{"en":"What time is check-out?","ipa":"/wʌt taɪm ɪz ˈtʃɛk aʊt/","pron":"왓 타임 이즈 체크아웃","ko":"체크아웃은 몇 시인가요?","note":"체크아웃 시간 확인 — 체크인 시간은 'What time is check-in?'"},{"en":"Is breakfast included?","ipa":"/ɪz ˈbrɛkfəst ɪnˈkluːdɪd/","pron":"이즈 브렉퍼스트 인클루디드","ko":"조식이 포함되어 있나요?","note":"조식 포함 여부 — 포함이면 'What time is breakfast?'로 시간 확인"},{"en":"Could I have a late check-out?","ipa":"/kʊd aɪ hæv ə leɪt ˈtʃɛk aʊt/","pron":"쿠드 아이 해브 어 레이트 체크아웃","ko":"늦게 체크아웃할 수 있을까요?","note":"체크아웃 연장 요청 — 유료일 수 있으니 'Is there a fee?'로 요금 확인"},{"en":"Could I leave my luggage here until this evening?","ipa":"/kʊd aɪ liːv maɪ ˈlʌɡɪdʒ hɪr ənˈtɪl ðɪs ˈiːvnɪŋ/","pron":"쿠드 아이 리브 마이 러기지 히어 언틸 디스 이브닝","ko":"저녁까지 짐을 맡길 수 있을까요?","note":"체크아웃 뒤 짐 보관 — 체크인 전에는 'Could I store my bags before check-in?'"},{"en":"What's the Wi-Fi password?","ipa":"/wʌts ðə ˈwaɪfaɪ ˈpæswɜːrd/","pron":"왓츠 더 와이파이 패스워드","ko":"와이파이 비밀번호가 뭐예요?","note":"와이파이 — 호텔마다 객실별 비밀번호가 다른 경우가 있어 체크인 때 함께 확인"},{"en":"Could you send up some extra towels?","ipa":"/kʊd ju sɛnd ʌp sʌm ˈɛkstrə ˈtaʊəlz/","pron":"쿠쥬 센드 업 썸 엑스트라 타월즈","ko":"수건을 더 보내 주시겠어요?","note":"객실로 요청할 때 — 'extra pillows'·'toilet paper'처럼 물건만 바꿔 말하기"},{"en":"The air conditioner isn't working.","ipa":"/ði ˈɛr kəndɪʃənər ˈɪznt ˈwɜːrkɪŋ/","pron":"디 에어 컨디셔너 이즌트 워킹","ko":"에어컨이 작동하지 않아요.","note":"객실 트러블 — 'The heater isn't working.'·'The hot water isn't working.'처럼 주어만 바꾸기"},{"en":"Could I get a room away from the street? It's noisy.","ipa":"/kʊd aɪ ɡɛt ə ruːm əˈweɪ frəm ðə striːt ɪts ˈnɔɪzi/","pron":"쿠드 아이 겟 어 룸 어웨이 프럼 더 스트릿 잇츠 노이지","ko":"길에서 먼 방으로 바꿀 수 있을까요? 너무 시끄러워요.","note":"방 교체 요청 — 에어컨·온수 고장도 'Could I change rooms?'로 요청 가능"},{"en":"Does the room have a hair dryer?","ipa":"/dʌz ðə ruːm hæv ə ˈhɛr draɪər/","pron":"더즈 더 룸 해브 어 헤어 드라이어","ko":"객실에 드라이기가 있나요?","note":"어메니티 확인 — 'an iron'·'a kettle'처럼 물건만 바꿔 묻기"},{"en":"Could I get a wake-up call at seven?","ipa":"/kʊd aɪ ɡɛt ə ˈweɪk ʌp kɔːl æt ˈsɛvn/","pron":"쿠드 아이 겟 어 웨이크 업 콜 앳 세븐","ko":"7시에 모닝콜을 받을 수 있을까요?","note":"프런트에 모닝콜 요청 — 시간은 숫자만 바꾸기"},{"en":"I think I left my charger in the room.","ipa":"/aɪ θɪŋk aɪ lɛft maɪ ˈtʃɑːrdʒər ɪn ðə ruːm/","pron":"아이 씽크 아이 레프트 마이 차저 인 더 룸","ko":"충전기를 방에 두고 온 것 같아요.","note":"체크아웃 뒤 분실물 확인 — 'Did housekeeping find a charger in room 512?'처럼 방 번호·물건 말하기"},{"en":"Could I have the invoice for my stay, please?","ipa":"/kʊd aɪ hæv ði ˈɪnvɔɪs fər maɪ steɪ pliːz/","pron":"쿠드 아이 해브 디 인보이스 포 마이 스테이 플리즈","ko":"숙박 영수증을 받을 수 있을까요?","note":"영수증 요청 — 'receipt'도 통하지만 호텔에서는 'invoice'·'folio'가 더 정확함"},{"en":"Is a deposit required at check-in?","ipa":"/ɪz ə dɪˈpɑːzɪt rɪˈkwaɪərd æt ˈtʃɛk ɪn/","pron":"이즈 어 디파짓 리콰이어드 앳 체크 인","ko":"체크인할 때 보증금이 필요한가요?","note":"체크인 보증금 — 카드에 일시적으로 잡히는 금액 확인 deposit은 바로 빠지는 돈이 아니라 카드에 잠깐 잡아 두는 돈(가승인)이에요."}],"words":[{"w":"reservation","r":"/ˌrɛzərˈveɪʃn/","m":"예약"},{"w":"front desk","r":"/frʌnt dɛsk/","m":"프런트"},{"w":"check-in","r":"/ˈtʃɛk ɪn/","m":"체크인"},{"w":"check-out","r":"/ˈtʃɛk aʊt/","m":"체크아웃"},{"w":"deposit","r":"/dɪˈpɑːzɪt/","m":"보증금"},{"w":"room key","r":"/ruːm kiː/","m":"객실 키(카드키)"},{"w":"housekeeping","r":"/ˈhaʊskiːpɪŋ/","m":"객실 청소 담당 부서"},{"w":"extra towels","r":"/ˈɛkstrə ˈtaʊəlz/","m":"수건 추가분"},{"w":"air conditioner","r":"/ˈɛr kəndɪʃənər/","m":"에어컨"},{"w":"wake-up call","r":"/ˈweɪk ʌp kɔːl/","m":"모닝콜"},{"w":"luggage storage","r":"/ˈlʌɡɪdʒ ˈstɔːrɪdʒ/","m":"짐 보관"},{"w":"invoice","r":"/ˈɪnvɔɪs/","m":"영수증, 계산서"},{"w":"amenity","r":"/əˈmɛnəti/","m":"어메니티, 편의용품"}]},{"id":104,"label":"식당·카페","emoji":"☕","sub":"주문·계산·팁","title":"미국 식당·카페에서 바로 쓰는 영어, 주문부터 팁까지","url":"","tip":"미국 식당은 자리에 앉으면 물과 메뉴를 먼저 주고, 계산서를 테이블에 두는 방식이 많아요. 팁은 보통 세전 금액의 15~20%이고 카드로 계산할 때 직접 적어요. 카운터에서 주문하는 카페는 팁이 필수가 아니에요. 계산서에 gratuity(자동 봉사료)가 이미 붙어 있으면 팁을 따로 안 줘도 돼요.","phrases":[{"en":"Do you have a table for two?","ipa":"/du ju hæv ə ˈteɪbl fər tuː/","pron":"두 유 해브 어 테이블 포 투","ko":"두 명 자리 있나요?","note":"식당 입구에서 — 인원수는 'for three'·'for four'처럼 숫자만 바꾸기"},{"en":"How long is the wait?","ipa":"/haʊ lɔːŋ ɪz ðə weɪt/","pron":"하우 롱 이즈 더 웨이트","ko":"기다려야 한다면 얼마나 걸리나요?","note":"자리가 없을 때 대기 시간 확인 — 'About 20 minutes.'처럼 답함"},{"en":"What do you recommend?","ipa":"/wʌt du ju ˌrɛkəˈmɛnd/","pron":"왓 두 유 레커맨드","ko":"뭐가 맛있나요?","note":"주문 전 추천 메뉴 묻기 — 캐주얼하게는 'What's good here?'"},{"en":"I'll have the chicken sandwich, please.","ipa":"/aɪl hæv ðə ˈtʃɪkɪn ˈsænwɪtʃ pliːz/","pron":"아일 해브 더 치킨 샌드위치 플리즈","ko":"치킨 샌드위치로 할게요.","note":"주문 — 미국에서 가장 자연스러운 주문 표현 'I'll have ~'"},{"en":"I'll have a large iced latte with oat milk.","ipa":"/aɪl hæv ə lɑːrdʒ aɪst ˈlɑːteɪ wɪð oʊt mɪlk/","pron":"아일 해브 어 라지 아이스드 라테 위드 오트 밀크","ko":"큰 사이즈 아이스 라테를 귀리 우유로 주세요.","note":"카페 주문 — 사이즈는 'small·medium·large', 우유 변경은 'with oat milk'·'with almond milk'"},{"en":"Could I get that with no ice?","ipa":"/kʊd aɪ ɡɛt ðæt wɪð noʊ aɪs/","pron":"쿠드 아이 겟 댓 위드 노 아이스","ko":"얼음 없이 주실 수 있나요?","note":"커스텀 요청 — 'with no onions'처럼 'with no + 재료'로 바꿔 말하기"},{"en":"Can I get it less sweet?","ipa":"/kæn aɪ ɡɛt ɪt lɛs swiːt/","pron":"캔 아이 겟 잇 레스 스위트","ko":"덜 달게 해 주실 수 있나요?","note":"카페 커스텀 — 'less ice'(얼음 적게)·'extra shot'(샷 추가)도 같은 틀"},{"en":"Could I have the sauce on the side?","ipa":"/kʊd aɪ hæv ðə sɔːs ɑːn ðə saɪd/","pron":"쿠드 아이 해브 더 소스 온 더 사이드","ko":"소스는 따로 주실 수 있나요?","note":"소스·드레싱을 따로 받을 때 — 'on the side'는 음식 옆에 따로"},{"en":"I'm allergic to peanuts. Does this contain any?","ipa":"/aɪm əˈlɜːrdʒɪk tə ˈpiːnʌts dʌz ðɪs kənˈteɪn ˈɛni/","pron":"아임 얼러직 투 피넛츠 더즈 디스 컨테인 애니","ko":"땅콩 알레르기가 있는데, 이거에 땅콩이 들어 있나요?","note":"알레르기 확인 — 'I'm allergic to shellfish.'처럼 재료 이름을 바꿔 말하기"},{"en":"Could I get a box for the rest?","ipa":"/kʊd aɪ ɡɛt ə bɑːks fər ðə rɛst/","pron":"쿠드 아이 겟 어 박스 포 더 레스트","ko":"남은 음식 포장해 갈 수 있나요?","note":"남은 음식 포장 — 'to-go box'·'takeout box'도 같은 뜻"},{"en":"Could we get the check, please?","ipa":"/kʊd wi ɡɛt ðə tʃɛk pliːz/","pron":"쿠드 위 겟 더 체크 플리즈","ko":"계산서 좀 주세요.","note":"계산 요청 — 영국식 'bill'보다 미국에서는 'check'"},{"en":"Can we split the check?","ipa":"/kæn wi splɪt ðə tʃɛk/","pron":"캔 위 스플릿 더 체크","ko":"따로 계산할 수 있나요?","note":"각자 계산 — 카드 2장은 'Can we split it two ways?'처럼 인원을 말하면 분명함"},{"en":"Can I pay by card?","ipa":"/kæn aɪ peɪ baɪ kɑːrd/","pron":"캔 아이 페이 바이 카드","ko":"카드로 계산할 수 있나요?","note":"결제 수단 확인 — 현금만 받는 가게도 있으니 주문 전에 확인"},{"en":"How much should I tip?","ipa":"/haʊ mʌtʃ ʃʊd aɪ tɪp/","pron":"하우 머치 슈드 아이 팁","ko":"팁은 얼마나 줘야 하나요?","note":"팁 기준 — 보통 세전 금액의 15~20%, 서비스가 좋으면 20%"},{"en":"Is the tip included on the check?","ipa":"/ɪz ðə tɪp ɪnˈkluːdɪd ɑːn ðə tʃɛk/","pron":"이즈 더 팁 인클루디드 온 더 체크","ko":"계산서에 팁이 포함되어 있나요?","note":"팁 포함 여부 — 6명 이상 단체는 '18% gratuity included'처럼 팁이 미리 붙기도 함"}],"words":[{"w":"table for two","r":"/ˈteɪbl fər tuː/","m":"두 명 자리"},{"w":"recommendation","r":"/ˌrɛkəmɛnˈdeɪʃn/","m":"추천"},{"w":"order","r":"/ˈɔːrdər/","m":"주문, 주문하다"},{"w":"on the side","r":"/ɑːn ðə saɪd/","m":"(소스 등을) 따로"},{"w":"allergy","r":"/ˈælɜːrdʒi/","m":"알레르기"},{"w":"to-go box","r":"/təˈɡoʊ bɑːks/","m":"포장 용기"},{"w":"check","r":"/tʃɛk/","m":"계산서"},{"w":"split","r":"/splɪt/","m":"나누다, 따로 계산하다"},{"w":"tip","r":"/tɪp/","m":"팁"},{"w":"gratuity","r":"/ɡrəˈtuːəti/","m":"봉사료, 팁"},{"w":"refill","r":"/ˈriːfɪl/","m":"리필"},{"w":"decaf","r":"/ˈdiːkæf/","m":"디카페인"},{"w":"oat milk","r":"/oʊt mɪlk/","m":"귀리 우유"}]},{"id":105,"label":"쇼핑·택스리펀","emoji":"🛍️","sub":"사이즈·환불·면세","title":"미국 쇼핑·택스 리펀, 사이즈 묻기부터 교환·환불까지 쓰는 영어","url":"","tip":"미국은 연방 부가세(VAT) 환급 제도가 없고 세일즈택스는 주·도시마다 달라요. 대부분의 주는 관광객 세금 환급이 없으므로 세일즈택스가 없는 오리건·델라웨어·몬태나·뉴햄프셔에서 사는 게 가장 확실해요. 텍사스처럼 30일 안에 미국 밖으로 반출하는 미사용 물품에 한해 일부 주·매장에서 환급해 주는 곳도 있으니(제도가 바뀔 수 있음) 결제 전에 'Do you offer a sales tax refund for international visitors?'라고 꼭 확인하세요. 공항 면세점은 세금 없이 판매해요. 일부 환급 가능 지역은 수수료가 빠지고 여권·출국 증빙이 필요해요. 9번으로 먼저 묻고 된다고 할 때만 10번을 쓰세요.","phrases":[{"en":"Do you have this in a medium?","ipa":"/du ju hæv ðɪs ɪn ə ˈmiːdiəm/","pron":"두 유 해브 디스 인 어 미디엄","ko":"이거 미디엄 사이즈 있나요?","note":"사이즈 확인 — 'in a small'·'in a large'·'in a size 8'처럼 바꿔 말하기"},{"en":"Could I try this on?","ipa":"/kʊd aɪ traɪ ðɪs ɑːn/","pron":"쿠드 아이 트라이 디스 온","ko":"이거 입어 봐도 될까요?","note":"피팅 — 옷·신발 모두 'try on'"},{"en":"Where is the fitting room?","ipa":"/wɛr ɪz ðə ˈfɪtɪŋ ruːm/","pron":"웨어 이즈 더 피팅 룸","ko":"피팅룸은 어디인가요?","note":"피팅룸 — 미국에서는 'fitting room'·'dressing room' 둘 다 씀"},{"en":"Do you have this in another color?","ipa":"/du ju hæv ðɪs ɪn əˈnʌðər ˈkʌlər/","pron":"두 유 해브 디스 인 어나더 컬러","ko":"다른 색상 있나요?","note":"색상 확인 — 'in black'·'in white'·'in navy'처럼 색 이름을 넣어도 됨"},{"en":"How much is this?","ipa":"/haʊ mʌtʃ ɪz ðɪs/","pron":"하우 머치 이즈 디스","ko":"이거 얼마예요?","note":"가격 확인 — 가격표가 없거나 계산대 가격과 다를 수 있음"},{"en":"Is this on sale?","ipa":"/ɪz ðɪs ɑːn seɪl/","pron":"이즈 디스 온 세일","ko":"이거 세일 중인가요?","note":"할인 확인 — 'on sale'은 할인 중, 'for sale'은 판매 중이라는 뜻"},{"en":"Is tax included in the price?","ipa":"/ɪz tæks ɪnˈkluːdɪd ɪn ðə praɪs/","pron":"이즈 택스 인클루디드 인 더 프라이스","ko":"가격에 세금이 포함되어 있나요?","note":"미국 매장은 보통 가격표에 세일즈택스가 별도 — 계산 직전에 더해짐"},{"en":"What's the sales tax here?","ipa":"/wʌts ðə ˈseɪlz tæks hɪr/","pron":"왓츠 더 세일즈 택스 히어","ko":"여기 세일즈택스는 몇 퍼센트인가요?","note":"세율 확인 — 주·도시마다 달라 같은 물건도 계산 금액이 다름"},{"en":"Do you offer a sales tax refund for international visitors?","ipa":"/du ju ˈɔːfər ə ˈseɪlz tæks ˈriːfʌnd fər ˌɪntərˈnæʃənl ˈvɪzɪtərz/","pron":"두 유 오퍼 어 세일즈 택스 리펀드 포 인터내셔널 비지터즈","ko":"외국인 관광객 세금 환급을 해 주나요?","note":"택스 리펀 가능 여부 — 주·매장마다 다르므로 결제 전에 확인 (미국은 대부분 환급 없음)"},{"en":"Where is the tax refund counter?","ipa":"/wɛr ɪz ðə tæks ˈriːfʌnd ˈkaʊntər/","pron":"웨어 이즈 더 택스 리펀드 카운터","ko":"택스 리펀 데스크가 어디인가요?","note":"공항·매장 안 환급 창구 위치 — 운영 시간을 함께 확인"},{"en":"What do I need to bring for the refund?","ipa":"/wʌt du aɪ nid tə brɪŋ fər ðə ˈriːfʌnd/","pron":"왓 두 아이 니드 투 브링 포 더 리펀드","ko":"환급받으려면 뭘 챙겨야 하나요?","note":"환급 서류 확인 — 보통 여권·영수증·미사용 물품·항공권이 필요"},{"en":"Do you take credit cards?","ipa":"/du ju teɪk ˈkrɛdɪt kɑːrdz/","pron":"두 유 테이크 크레딧 카즈?","ko":"신용카드 되나요?","note":"결제 수단 — 'Do you take Apple Pay?'·'Do you take cash?'처럼 바꿔 묻기"},{"en":"Can I exchange this for a larger size?","ipa":"/kæn aɪ ɪksˈtʃeɪndʒ ðɪs fər ə ˈlɑːrdʒər saɪz/","pron":"캔 아이 익스체인지 디스 포 어 라저 사이즈","ko":"한 사이즈 큰 걸로 교환할 수 있나요?","note":"교환 — 태그와 영수증을 그대로 챙기고 'I'd like to exchange this.'로 먼저 말하기"},{"en":"What's your return policy?","ipa":"/wʌts jʊr rɪˈtɜːrn ˈpɑːləsi/","pron":"왓츠 유어 리턴 폴리시","ko":"환불 규정이 어떻게 되나요?","note":"환불·교환 규정 확인 — 보통 영수증·미사용 물품·30일 이내인 경우가 많음"},{"en":"I'd like a refund on this, please.","ipa":"/aɪd laɪk ə ˈriːfʌnd ɑːn ðɪs pliːz/","pron":"아이드 라이크 어 리펀드 온 디스 플리즈","ko":"이거 환불받고 싶습니다.","note":"환불 요청 — 'store credit'(상품권)만 가능한 가게도 있으니 'Can I get it back on my card?'로 환불 수단 확인"}],"words":[{"w":"fitting room","r":"/ˈfɪtɪŋ ruːm/","m":"피팅룸"},{"w":"try on","r":"/traɪ ɑːn/","m":"입어 보다"},{"w":"size","r":"/saɪz/","m":"사이즈"},{"w":"exchange","r":"/ɪksˈtʃeɪndʒ/","m":"교환, 교환하다"},{"w":"refund","r":"/ˈriːfʌnd/","m":"환불"},{"w":"return policy","r":"/rɪˈtɜːrn ˈpɑːləsi/","m":"환불·반품 규정"},{"w":"receipt","r":"/rɪˈsiːt/","m":"영수증"},{"w":"sales tax","r":"/ˈseɪlz tæks/","m":"세일즈택스(판매세)"},{"w":"tax refund","r":"/ˈtæks ˈriːfʌnd/","m":"세금 환급"},{"w":"duty-free shop","r":"/ˈduːti friː ʃɑːp/","m":"면세점"},{"w":"discount","r":"/ˈdɪskaʊnt/","m":"할인"},{"w":"store credit","r":"/stɔːr ˈkrɛdɪt/","m":"환불 대신 주는 상품권 크레딧"},{"w":"price tag","r":"/ˈpraɪs tæɡ/","m":"가격표"}]}];
+(function () {
+  var overlay = document.getElementById('travelPackSheet');
+  if (!overlay) return;
+  var body = document.getElementById('travelPackBody');
+  var closeBtn = document.getElementById('travelPackClose');
+  var backBtn = document.getElementById('travelPackBack');
+  var titleEl = document.getElementById('travelPackTitle');
+  var topBtn = document.getElementById('newsTravelBtn');
+  var LIST_TITLE = '🧳 상황별 여행 회화 · 5편';
+  var lastTrigger = null;
+
+  function packById(id) {
+    for (var i = 0; i < TRAVEL_PACKS.length; i++) {
+      if (String(TRAVEL_PACKS[i].id) === String(id)) return TRAVEL_PACKS[i];
+    }
+    return null;
+  }
+  function isSheetOpen() { return !overlay.classList.contains('hidden'); }
+  function langNow() {
+    try { return (typeof curLang !== 'undefined' && curLang) ? curLang : 'en'; } catch (e) { return 'en'; }
+  }
+  function favStorageKey() {
+    var lang = langNow();
+    var en = false;
+    try { en = (typeof isEnLang === 'function') ? !!isEnLang(lang) : false; } catch (e) {}
+    return 'fluentia_favs_' + (en ? 'en' : lang);
+  }
+  function loadFavList() {
+    try { var a = JSON.parse(localStorage.getItem(favStorageKey()) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function saveFavList(a) { try { localStorage.setItem(favStorageKey(), JSON.stringify(a)); } catch (e) {} }
+  function favOn(key) {
+    var a = loadFavList();
+    for (var i = 0; i < a.length; i++) { if (a[i] && a[i].key === key) return true; }
+    return false;
+  }
+  function toggleTravelFav(key, title, sub) {
+    var a = loadFavList();
+    var idx = -1;
+    for (var i = 0; i < a.length; i++) { if (a[i] && a[i].key === key) { idx = i; break; } }
+    if (idx >= 0) a.splice(idx, 1); else a.unshift({ key: key, type: 'travel', title: title, sub: sub || '' });
+    saveFavList(a);
+    return idx < 0;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  /* build 167: 🔊 표현·단어별 듣기(TTS) — 브라우저 내장 speechSynthesis, 새 오디오 파일 없음 */
+  var tpTtsBtn = null;
+  var tpTtsTimer = null;
+  function tpTtsSupported() {
+    return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  }
+  function tpTtsReset() {
+    if (tpTtsTimer) { clearTimeout(tpTtsTimer); tpTtsTimer = null; }
+    if (tpTtsBtn) {
+      tpTtsBtn.classList.remove('playing');
+      tpTtsBtn.setAttribute('aria-pressed', 'false');
+      tpTtsBtn.textContent = '🔊';
+      tpTtsBtn = null;
+    }
+  }
+  function tpStopTts() {
+    tpTtsReset();
+    if (tpTtsSupported()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  }
+  function tpSpeak(text, btn) {
+    if (!tpTtsSupported()) {
+      if (btn) btn.disabled = true;
+      try { if (typeof showToast === 'function') showToast('이 기기·브라우저에서는 듣기를 지원하지 않아요'); } catch (e) {}
+      return;
+    }
+    if (btn && tpTtsBtn === btn && btn.classList.contains('playing')) { tpStopTts(); return; }
+    tpStopTts();
+    var u;
+    try { u = new SpeechSynthesisUtterance(text); } catch (e) { return; }
+    u.lang = 'en-US';
+    u.rate = 0.92;
+    tpTtsBtn = btn || null;
+    if (btn) { btn.classList.add('playing'); btn.setAttribute('aria-pressed', 'true'); btn.textContent = '⏹'; }
+    u.onend = function () { if (tpTtsBtn === btn) tpTtsReset(); };
+    u.onerror = function () { if (tpTtsBtn === btn) tpTtsReset(); };
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) { tpTtsReset(); return; }
+    var waitMs = Math.max(2600, String(text || '').length * 230 + 1400);
+    var deadline = Date.now() + waitMs + 12000;
+    function checkDone() {
+      if (tpTtsBtn !== btn) return;
+      var speaking = false;
+      try { speaking = !!(window.speechSynthesis && window.speechSynthesis.speaking); } catch (e) {}
+      if (speaking && Date.now() < deadline) { tpTtsTimer = setTimeout(checkDone, 500); return; }
+      tpTtsReset();
+    }
+    tpTtsTimer = setTimeout(checkDone, waitMs);
+  }
+  function makeListen(text, label) {
+    var b = el('button', 'tp-listen');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    if (!tpTtsSupported()) {
+      b.disabled = true;
+      b.textContent = '🔇';
+      b.setAttribute('aria-label', label + ' (이 기기에서는 지원 안 됨)');
+      return b;
+    }
+    b.textContent = '🔊';
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      tpSpeak(text, b);
+    });
+    return b;
+  }
+  function makeStar(key, title, sub) {
+    var b = el('button', 'tp-star');
+    b.type = 'button';
+    b.setAttribute('data-fav', key);
+    b.setAttribute('aria-label', '즐겨찾기: ' + title);
+    function sync() {
+      var on = favOn(key);
+      b.textContent = on ? '★' : '☆';
+      if (on) b.classList.add('on'); else b.classList.remove('on');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    sync();
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      toggleTravelFav(key, title, sub);
+      sync();
+    });
+    return b;
+  }
+  function renderList() {
+    tpStopTts();
+    if (titleEl) titleEl.textContent = LIST_TITLE;
+    if (backBtn) backBtn.classList.add('hidden');
+    body.innerHTML = '';
+    body.scrollTop = 0;
+    var list = el('div', 'tp-list');
+    for (var i = 0; i < TRAVEL_PACKS.length; i++) {
+      var p = TRAVEL_PACKS[i];
+      var row = el('button', 'tp-pack-row');
+      row.type = 'button';
+      row.setAttribute('data-travel-pack', p.id);
+      row.setAttribute('aria-label', p.label + ' 여행 회화 팩 열기');
+      var txt = el('span', 'tp-pack-text');
+      txt.appendChild(el('span', 'tp-pack-name', p.emoji + ' ' + p.label));
+      if (p.sub) txt.appendChild(el('span', 'tp-pack-sub', p.sub));
+      row.appendChild(txt);
+      row.appendChild(el('span', 'tp-pack-count', p.phrases.length + '표현 · ' + p.words.length + '단어 ›'));
+      list.appendChild(row);
+    }
+    body.appendChild(list);
+    body.appendChild(el('p', 'tp-foot', '상황을 고르면 핵심 표현과 단어를 바로 공부할 수 있어요.'));
+  }
+  function renderPack(pack) {
+    if (!pack) return;
+    tpStopTts();
+    if (titleEl) titleEl.textContent = pack.emoji + ' ' + pack.label;
+    if (backBtn) backBtn.classList.remove('hidden');
+    body.innerHTML = '';
+    body.scrollTop = 0;
+    var hero = el('div', 'tp-hero');
+    hero.appendChild(el('div', 'tp-hero-meta', '표현 ' + pack.phrases.length + '개 · 단어 ' + pack.words.length + '개'));
+    body.appendChild(hero);
+    if (pack.tip) body.appendChild(el('p', 'tp-tip', '💡 ' + pack.tip));
+
+    body.appendChild(el('h3', 'tp-sec-title', '🗣️ 핵심 표현 ' + pack.phrases.length));
+    var plist = el('div', 'tp-phrases');
+    for (var i = 0; i < pack.phrases.length; i++) {
+      var ph = pack.phrases[i];
+      var card = el('div', 'tp-phrase');
+      var top = el('div', 'tp-phrase-top');
+      top.appendChild(el('div', 'tp-jp', ph.en));
+      var pacts = el('div', 'tp-actions');
+      pacts.appendChild(makeListen(ph.en, '표현 듣기: ' + ph.en));
+      pacts.appendChild(makeStar(langNow() + '-travel-' + pack.id + '-p-' + i, ph.en, ph.ko));
+      top.appendChild(pacts);
+      card.appendChild(top);
+      if (ph.ipa) card.appendChild(el('div', 'tp-kana', ph.ipa));
+      if (ph.pron) card.appendChild(el('div', 'tp-pron', ph.pron));
+      if (ph.ko) card.appendChild(el('div', 'tp-ko', ph.ko));
+      if (ph.note) card.appendChild(el('div', 'tp-note', ph.note));
+      plist.appendChild(card);
+    }
+    body.appendChild(plist);
+
+    body.appendChild(el('h3', 'tp-sec-title', '📖 핵심 단어 ' + pack.words.length));
+    var wlist = el('div', 'tp-words');
+    for (var j = 0; j < pack.words.length; j++) {
+      var wd = pack.words[j];
+      var row = el('div', 'tp-word');
+      var main = el('div', 'tp-word-main');
+      var line1 = el('div', 'tp-word-top');
+      line1.appendChild(el('span', 'tp-w', wd.w));
+      if (wd.r) line1.appendChild(el('span', 'tp-r', wd.r));
+      main.appendChild(line1);
+      if (wd.m) main.appendChild(el('div', 'tp-m', wd.m));
+      row.appendChild(main);
+      var wacts = el('div', 'tp-actions');
+      wacts.appendChild(makeListen(wd.w, '단어 듣기: ' + wd.w));
+      wacts.appendChild(makeStar(langNow() + '-travel-' + pack.id + '-w-' + j, wd.w, wd.m || ''));
+      row.appendChild(wacts);
+      wlist.appendChild(row);
+    }
+    body.appendChild(wlist);
+
+    if (pack.url) {
+      var link = el('a', 'tp-blog-link', '📝 블로그 원문 보기 ↗');
+      link.href = pack.url + '?utm_source=fluentia&utm_medium=app&utm_campaign=travel_pack';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      body.appendChild(link);
+    }
+    body.appendChild(el('p', 'tp-foot', '☆ 를 누르면 즐겨찾기에 저장돼요. 복습 탭의 ⭐ 즐겨찾기 목록에 함께 보여요.'));
+  }
+  function openList(trigger) {
+    lastTrigger = trigger || null;
+    renderList();
+    overlay.classList.remove('hidden');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closePack() {
+    if (!isSheetOpen()) return;
+    tpStopTts();
+    overlay.classList.add('hidden');
+    renderList();
+    var t = (lastTrigger && lastTrigger.isConnected) ? lastTrigger : topBtn;
+    if (t && t.focus && !t.classList.contains('hidden')) { try { t.focus(); } catch (e) {} }
+    lastTrigger = null;
+  }
+  function findTile(target) {
+    var t = target;
+    while (t && t !== document) {
+      if (t.getAttribute && t.getAttribute('data-travel-pack')) return t;
+      t = t.parentNode;
+    }
+    return null;
+  }
+  if (topBtn) topBtn.addEventListener('click', function (e) { e.preventDefault(); openList(topBtn); });
+  document.addEventListener('click', function (e) {
+    var tile = findTile(e.target);
+    if (tile) {
+      e.preventDefault();
+      var pack = packById(tile.getAttribute('data-travel-pack'));
+      if (!pack) return;
+      if (!isSheetOpen()) { lastTrigger = tile; overlay.classList.remove('hidden'); }
+      renderPack(pack);
+      return;
+    }
+    if (e.target === overlay) closePack();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closePack);
+  if (backBtn) backBtn.addEventListener('click', function () { renderList(); if (closeBtn) closeBtn.focus(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isSheetOpen()) closePack();
+  });
+  window.addEventListener('pagehide', tpStopTts);
+  window.addEventListener('popstate', tpStopTts);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) tpStopTts(); });
+  renderList();
 })();
 </script>
 </body>
