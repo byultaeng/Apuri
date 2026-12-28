@@ -1698,7 +1698,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v161-fb7e3b295f01';
+const APP_VERSION = 'lang-study-v162-5c85b9749aba';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -19797,8 +19797,8 @@ let curLang = 'jp';
 let curDay = getLastDay('jp');
 let wordIdx = 0;
 let sentIdx = 0;
-let grammarDetailKey = null;
 let grammarDetailOpen = false;
+try { grammarDetailOpen = localStorage.getItem('fluentia_grammar_detail_open') === '1'; } catch (e) {}
 let curAudio = null;
 let curAudioBtn = null;
 let curAudioLabel = '';
@@ -20689,13 +20689,8 @@ function renderSent(opts) {
   document.getElementById('grammarDesc').textContent = gObj.desc;
   const detEl = document.getElementById('grammarDetail');
   detEl.innerHTML = '<ul>' + (gObj.detail || []).map(x => `<li>${x}</li>`).join('') + '</ul>';
-  // 문법 설명은 처음 열 때 접힌 상태로 시작한다. 같은 문법을 보는 동안에는 사용자가 펼친 상태를 유지하고,
-  // Day·언어·문법이 바뀌면 다시 접는다.
-  const detailKey = `${curLang}:${curDay}:${gIdx}`;
-  if (detailKey !== grammarDetailKey) {
-    grammarDetailKey = detailKey;
-    grammarDetailOpen = false;
-  }
+  // v95: 문법 설명 펼침/접힘 상태는 앱 전역(grammarDetailOpen) + localStorage에 저장해,
+  // 다른 문법·Day·급수·탭으로 이동하거나 새로고침해도 사용자가 고른 상태를 그대로 유지한다.
   applyGrammarDetailUI();
   document.getElementById('sentTag').textContent = `${dayLabel(curLang, curDay)} · 문장 ${sentIdx + 1} / ${d.sents.length}`;
   document.getElementById('sentCounter').textContent = `${sentIdx + 1} / ${d.sents.length}`;
@@ -23999,6 +23994,7 @@ document.getElementById('listenCurrentBtn').onclick = () => {
 
 document.getElementById('grammarToggleBtn').onclick = () => {
   grammarDetailOpen = !grammarDetailOpen;
+  try { localStorage.setItem('fluentia_grammar_detail_open', grammarDetailOpen ? '1' : '0'); } catch (e) {}
   applyGrammarDetailUI();
 };
 
