@@ -660,6 +660,21 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   button.news-travel-link { width: 100%; font-family: inherit; text-align: left; cursor: pointer; }
   .news-travel-grid .news-travel-link:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .day-sheet.travel-pack-sheet { max-height: 86vh; }
+  /* build 166: 뉴스 탭 첫 줄 — 날짜 선택 + ✈️ 여행 5편 › pill → 5편 목록 → 상세 시트 */
+  .news-top-row { display: flex; gap: 8px; align-items: stretch; margin: 0 0 10px; }
+  .news-top-row .news-date-btn { flex: 1 1 auto; min-width: 0; margin: 0; }
+  .news-travel-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--warn); border-radius: 13px; background: var(--warn-soft); color: var(--warn); font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1; letter-spacing: -0.2px; white-space: nowrap; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .news-travel-btn:active { transform: scale(.97); }
+  .news-travel-btn:focus-visible { outline: none; border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
+  .news-travel-btn.hidden { display: none; }
+  .day-sheet.travel-pack-sheet .day-sheet-title { flex: 1 1 auto; min-width: 0; }
+  .tp-pack-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; padding: 13px 13px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface-sub); color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; }
+  .tp-pack-row:active { opacity: .82; }
+  .tp-pack-row:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+  .tp-pack-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tp-pack-name { font-size: 14.5px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+  .tp-pack-sub { font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--ink-muted); }
+  .tp-pack-count { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--warn); white-space: nowrap; }
   .tp-hero { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 2px 8px; }
   .tp-hero-title { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.2px; }
   .tp-hero-meta { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
@@ -1607,7 +1622,10 @@ body.fx-focus-on { overflow: hidden; }
 
   <!-- TAB 6: 📰 NEWS (JP NHK N1 · EN 왕초보~고급 실제 뉴스 재작성 · 날짜별 에디션) -->
   <section id="tab-news" class="hidden news-jp">
-    <button type="button" class="day-select news-date-btn hidden" id="newsDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="newsDateSheet" aria-label="뉴스 날짜 선택"><span class="news-date-btn-icon" aria-hidden="true">📅</span><span class="day-select-text" id="newsDateBtnText"></span><span class="day-select-caret" aria-hidden="true">▼</span></button>
+    <div class="news-top-row">
+      <button type="button" class="day-select news-date-btn hidden" id="newsDateBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="newsDateSheet" aria-label="뉴스 날짜 선택"><span class="news-date-btn-icon" aria-hidden="true">📅</span><span class="day-select-text" id="newsDateBtnText"></span><span class="day-select-caret" aria-hidden="true">▼</span></button>
+      <button type="button" class="news-travel-btn hidden" id="newsTravelBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="travelPackSheet" aria-label="여행 회화 5편 열기"><span aria-hidden="true">✈️</span>여행 5편<span aria-hidden="true">›</span></button>
+    </div>
     <div class="card news-top">
       <div class="news-top-head">
         <div class="news-heading"><span id="newsHeadingText">📰 오늘의 NHK 뉴스</span> <span class="news-date-badge" id="newsDateBadge">2026-12-25</span></div>
@@ -1619,19 +1637,6 @@ body.fx-focus-on { overflow: hidden; }
     </div>
     <div id="newsList"></div>
     <p class="news-foot" id="newsFoot">※ 실제 NHK 뉴스(NHK NEWS WEB)를 학습용으로 레벨에 맞게 다시 쓴 글입니다. 원문 기사는 각 카드의 링크에서 확인할 수 있어요.</p>
-    <section class="news-travel hidden" id="newsTravelGuide" aria-labelledby="newsTravelTitle">
-      <div class="news-travel-head">
-        <span class="news-travel-title" id="newsTravelTitle">✈️ 일본 여행 회화 가이드</span>
-        <span class="news-travel-sub">5편 · 탭하면 바로 공부</span>
-      </div>
-      <div class="news-travel-grid">
-        <button type="button" class="news-travel-link" data-travel-pack="10" aria-label="공항 여행 회화 팩 열기"><span class="ntl-emoji" aria-hidden="true">🛫</span><span class="ntl-text"><span class="ntl-title">공항</span><span class="ntl-sub">입국심사·환승</span></span><span class="ntl-arrow" aria-hidden="true">›</span></button>
-        <button type="button" class="news-travel-link" data-travel-pack="12" aria-label="공항→시내 여행 회화 팩 열기"><span class="ntl-emoji" aria-hidden="true">🚌</span><span class="ntl-text"><span class="ntl-title">공항→시내</span><span class="ntl-sub">버스·전철</span></span><span class="ntl-arrow" aria-hidden="true">›</span></button>
-        <button type="button" class="news-travel-link" data-travel-pack="23" aria-label="호텔 여행 회화 팩 열기"><span class="ntl-emoji" aria-hidden="true">🏨</span><span class="ntl-text"><span class="ntl-title">호텔</span><span class="ntl-sub">체크인·짐 맡기기</span></span><span class="ntl-arrow" aria-hidden="true">›</span></button>
-        <button type="button" class="news-travel-link" data-travel-pack="24" aria-label="식당·편의점 여행 회화 팩 열기"><span class="ntl-emoji" aria-hidden="true">🍜</span><span class="ntl-text"><span class="ntl-title">식당·편의점</span><span class="ntl-sub">주문·계산</span></span><span class="ntl-arrow" aria-hidden="true">›</span></button>
-        <button type="button" class="news-travel-link" data-travel-pack="25" aria-label="쇼핑·면세 여행 회화 팩 열기"><span class="ntl-emoji" aria-hidden="true">🛍️</span><span class="ntl-text"><span class="ntl-title">쇼핑·면세</span><span class="ntl-sub">사이즈·면세 환급</span></span><span class="ntl-arrow" aria-hidden="true">›</span></button>
-      </div>
-    </section>
   </section>
   <!-- 📰 뉴스 날짜 선택 바텀시트 (v82 · 문법 탭 '학습 선택'과 같은 카드형) -->
   <div class="day-sheet-overlay hidden" id="newsDateSheet" role="dialog" aria-modal="true" aria-labelledby="newsDateSheetTitle">
@@ -1773,7 +1778,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v165-a193dc86af94';
+const APP_VERSION = 'lang-study-v166-4363940402b9';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -24764,8 +24769,8 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
       : '※ 실제 NHK 뉴스(NHK NEWS WEB)를 학습용으로 레벨에 맞게 다시 쓴 글입니다. 원문 기사는 각 카드의 링크에서 확인할 수 있어요.';
     var furiBtn = document.getElementById('newsFuriBtn');
     if (furiBtn) furiBtn.classList.toggle('hidden', lang !== 'jp');
-    var travelEl = document.getElementById('newsTravelGuide');
-    if (travelEl) travelEl.classList.toggle('hidden', lang !== 'jp');
+    var travelBtn = document.getElementById('newsTravelBtn');
+    if (travelBtn) travelBtn.classList.toggle('hidden', lang !== 'jp');
     applyFurigana();
     updateNewsDateBtn();
     if (newsDateSheetIsOpen()) renderNewsDateSheet();
@@ -28118,11 +28123,12 @@ if(!TH){
 /* fluentia-ux-v86 end */
 </script>
 
-<!-- build 165: 🧳 상황별 여행 회화 팩 시트 (뉴스 탭 하단 타일에서 열기) -->
+<!-- build 166: 🧳 상황별 여행 회화 팩 시트 (뉴스 탭 상단 ✈️ 여행 5편 › → 5편 목록 → 상세) -->
 <div class="day-sheet-overlay hidden" id="travelPackSheet" role="dialog" aria-modal="true" aria-labelledby="travelPackTitle">
   <div class="day-sheet travel-pack-sheet">
     <div class="day-sheet-head">
-      <h2 class="day-sheet-title" id="travelPackTitle">🧳 상황별 여행 회화</h2>
+      <button type="button" class="day-sheet-close hidden" id="travelPackBack" aria-label="여행 5편 목록으로 돌아가기">‹</button>
+      <h2 class="day-sheet-title" id="travelPackTitle">🧳 상황별 여행 회화 · 5편</h2>
       <button type="button" class="day-sheet-close" id="travelPackClose" aria-label="닫기">×</button>
     </div>
     <div class="day-sheet-scroll" id="travelPackBody"></div>
@@ -28138,6 +28144,10 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
   if (!overlay) return;
   var body = document.getElementById('travelPackBody');
   var closeBtn = document.getElementById('travelPackClose');
+  var backBtn = document.getElementById('travelPackBack');
+  var titleEl = document.getElementById('travelPackTitle');
+  var topBtn = document.getElementById('newsTravelBtn');
+  var LIST_TITLE = '🧳 상황별 여행 회화 · 5편';
   var lastTrigger = null;
 
   function packById(id) {
@@ -28198,11 +28208,35 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
     });
     return b;
   }
+  function renderList() {
+    if (titleEl) titleEl.textContent = LIST_TITLE;
+    if (backBtn) backBtn.classList.add('hidden');
+    body.innerHTML = '';
+    body.scrollTop = 0;
+    var list = el('div', 'tp-list');
+    for (var i = 0; i < TRAVEL_PACKS.length; i++) {
+      var p = TRAVEL_PACKS[i];
+      var row = el('button', 'tp-pack-row');
+      row.type = 'button';
+      row.setAttribute('data-travel-pack', p.id);
+      row.setAttribute('aria-label', p.label + ' 여행 회화 팩 열기');
+      var txt = el('span', 'tp-pack-text');
+      txt.appendChild(el('span', 'tp-pack-name', p.emoji + ' ' + p.label));
+      if (p.sub) txt.appendChild(el('span', 'tp-pack-sub', p.sub));
+      row.appendChild(txt);
+      row.appendChild(el('span', 'tp-pack-count', p.phrases.length + '표현 · ' + p.words.length + '단어 ›'));
+      list.appendChild(row);
+    }
+    body.appendChild(list);
+    body.appendChild(el('p', 'tp-foot', '상황을 고르면 핵심 표현과 단어를 바로 공부할 수 있어요.'));
+  }
   function renderPack(pack) {
+    if (!pack) return;
+    if (titleEl) titleEl.textContent = pack.emoji + ' ' + pack.label;
+    if (backBtn) backBtn.classList.remove('hidden');
     body.innerHTML = '';
     body.scrollTop = 0;
     var hero = el('div', 'tp-hero');
-    hero.appendChild(el('div', 'tp-hero-title', pack.emoji + ' ' + pack.label));
     hero.appendChild(el('div', 'tp-hero-meta', '표현 ' + pack.phrases.length + '개 · 단어 ' + pack.words.length + '개'));
     body.appendChild(hero);
     if (pack.tip) body.appendChild(el('p', 'tp-tip', '💡 ' + pack.tip));
@@ -28248,18 +28282,19 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
     body.appendChild(link);
     body.appendChild(el('p', 'tp-foot', '☆ 를 누르면 즐겨찾기에 저장돼요. 복습 탭의 ⭐ 즐겨찾기 목록에 함께 보여요.'));
   }
-  function openPack(id, trigger) {
-    var pack = packById(id);
-    if (!pack) return;
+  function openList(trigger) {
     lastTrigger = trigger || null;
-    renderPack(pack);
+    renderList();
     overlay.classList.remove('hidden');
     if (closeBtn) closeBtn.focus();
   }
   function closePack() {
     if (!isSheetOpen()) return;
     overlay.classList.add('hidden');
-    if (lastTrigger && lastTrigger.focus) { try { lastTrigger.focus(); } catch (e) {} }
+    renderList();
+    var t = (lastTrigger && lastTrigger.isConnected) ? lastTrigger : topBtn;
+    if (t && t.focus && !t.classList.contains('hidden')) { try { t.focus(); } catch (e) {} }
+    lastTrigger = null;
   }
   function findTile(target) {
     var t = target;
@@ -28269,15 +28304,25 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
     }
     return null;
   }
+  if (topBtn) topBtn.addEventListener('click', function (e) { e.preventDefault(); openList(topBtn); });
   document.addEventListener('click', function (e) {
     var tile = findTile(e.target);
-    if (tile) { e.preventDefault(); openPack(tile.getAttribute('data-travel-pack'), tile); return; }
+    if (tile) {
+      e.preventDefault();
+      var pack = packById(tile.getAttribute('data-travel-pack'));
+      if (!pack) return;
+      if (!isSheetOpen()) { lastTrigger = tile; overlay.classList.remove('hidden'); }
+      renderPack(pack);
+      return;
+    }
     if (e.target === overlay) closePack();
   });
   if (closeBtn) closeBtn.addEventListener('click', closePack);
+  if (backBtn) backBtn.addEventListener('click', function () { renderList(); if (closeBtn) closeBtn.focus(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && isSheetOpen()) closePack();
   });
+  renderList();
 })();
 </script>
 </body>
