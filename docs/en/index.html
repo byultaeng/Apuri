@@ -1271,6 +1271,8 @@ body.fx-focus-on { overflow: hidden; }
 .fx-top-course-ico { font-size: 12px; line-height: 1; }
 .fx-top-course-txt { font-variant-numeric: tabular-nums; }
 .fx-backup-days { display: inline-flex; align-items: center; gap: 4px; margin: 6px 0 0; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+/* build 165: 설정 맨 위 스트릭 배지 */
+.fx-backup-days.fx-study-top { margin: 2px 0 10px; padding: 5px 12px; font-size: 12.5px; }
 .fx-hide-furi rt, .fx-hide-furi rp { display: none !important; }
 .news-card-rate { flex-wrap: wrap; row-gap: 6px; }
 .news-furi-btn, .news-blind-btn { padding: 6px 9px; font-size: 11.5px; }
@@ -1602,6 +1604,7 @@ body.fx-focus-on { overflow: hidden; }
         <h2 id="settingsTitle">⚙️ 설정</h2>
         <button type="button" class="settings-close" id="settingsCloseBtn" aria-label="설정 닫기">×</button>
       </div>
+      <p class="fx-backup-days fx-study-top" id="fxStudyDaysBadge">이번 달 0일 · 🔥 0일 연속</p>
       <div class="settings-sec">
         <h3>📢 공지사항</h3>
         <div class="notice-tabs" role="tablist" aria-label="공지 분류">
@@ -1672,7 +1675,6 @@ body.fx-focus-on { overflow: hidden; }
       <!-- fluentia-ux-v85: 학습 기록 백업/불러오기 -->
       <div class="settings-sec fx-backup-sec" id="fxBackupSec">
         <h3>💾 학습 기록 백업</h3>
-        <p class="fx-backup-days" id="fxStudyDaysBadge">이번 달 0일 · 🔥 0일 연속</p>
         <p>이 기기의 진도·퀴즈·즐겨찾기를 JSON 파일로 내보내거나 불러올 수 있어요.</p>
         <div class="fx-backup-row">
           <button type="button" class="fx-backup-btn" id="fxBackupExportBtn">📤 백업 내보내기</button>
@@ -1692,7 +1694,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v164-81f30728a30d';
+const APP_VERSION = 'lang-study-v165-aea14946fcb7';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],

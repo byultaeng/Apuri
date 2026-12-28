@@ -654,6 +654,38 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .ntl-title { font-size: 12.5px; font-weight: 800; line-height: 1.3; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ntl-sub { font-size: 11px; font-weight: 600; line-height: 1.3; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ntl-arrow { flex: 0 0 auto; margin-left: auto; font-size: 11px; font-weight: 800; color: var(--jp); }
+
+  /* build 165: 🧳 상황별 여행 회화 팩 — 타일 버튼 + 앱 내 학습 시트 */
+  button.news-travel-link { width: 100%; font-family: inherit; text-align: left; cursor: pointer; }
+  .news-travel-grid .news-travel-link:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .travel-pack-sheet { max-height: 86vh; }
+  .tp-hero { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 2px 8px; }
+  .tp-hero-title { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.2px; }
+  .tp-hero-meta { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+  .tp-tip { margin: 0 2px 10px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-sub); color: var(--ink-muted); font-size: 12.5px; font-weight: 600; line-height: 1.55; }
+  .tp-sec-title { margin: 14px 2px 7px; font-size: 13px; font-weight: 800; color: var(--ink); }
+  .tp-phrase { margin-bottom: 7px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-sub); }
+  .tp-phrase-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .tp-jp { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 800; line-height: 1.45; color: var(--ink); word-break: break-word; }
+  .tp-kana { margin-top: 1px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--ink-muted); }
+  .tp-pron { margin-top: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.45; color: var(--accent-ink); }
+  .tp-ko { margin-top: 3px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  .tp-note { margin-top: 4px; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--ink-muted); }
+  .tp-words { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-sub); overflow: hidden; }
+  .tp-word { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-bottom: 1px solid var(--line); }
+  .tp-word:last-child { border-bottom: 0; }
+  .tp-word-main { flex: 1 1 auto; min-width: 0; }
+  .tp-word-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .tp-w { font-size: 14.5px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+  .tp-r { font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--ink-muted); }
+  .tp-m { font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .tp-star { flex: 0 0 auto; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-muted); font-family: inherit; font-size: 17px; line-height: 1; cursor: pointer; }
+  .tp-star.on { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+  .tp-star:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+  .tp-blog-link { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; margin: 14px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--jp); color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; }
+  .tp-blog-link:active { opacity: .86; }
+  .tp-blog-link:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--jp-soft); }
+  .tp-foot { margin: 8px 2px 2px; font-size: 11.5px; font-weight: 600; line-height: 1.5; color: var(--ink-muted); text-align: center; }
   .news-card { padding: 16px; }
   .news-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: var(--ink-muted); font-weight: 700; }
   .news-tag { background: var(--jp-soft); color: var(--jp); }
@@ -1268,6 +1300,8 @@ body.fx-focus-on { overflow: hidden; }
 .fx-top-course-ico { font-size: 12px; line-height: 1; }
 .fx-top-course-txt { font-variant-numeric: tabular-nums; }
 .fx-backup-days { display: inline-flex; align-items: center; gap: 4px; margin: 6px 0 0; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+/* build 165: 설정 맨 위 스트릭 배지 */
+.fx-backup-days.fx-study-top { margin: 2px 0 10px; padding: 5px 12px; font-size: 12.5px; }
 .fx-hide-furi rt, .fx-hide-furi rp { display: none !important; }
 .news-card-rate { flex-wrap: wrap; row-gap: 6px; }
 .news-furi-btn, .news-blind-btn { padding: 6px 9px; font-size: 11.5px; }
@@ -1553,13 +1587,14 @@ body.fx-focus-on { overflow: hidden; }
     <section class="news-travel" id="newsTravelGuide" aria-labelledby="newsTravelTitle">
       <div class="news-travel-head">
         <span class="news-travel-title" id="newsTravelTitle">✈️ 일본 여행 회화 가이드</span>
-        <span class="news-travel-sub">상황별 해설 글 · 블로그</span>
+        <span class="news-travel-sub">5편 · 탭하면 바로 공부</span>
       </div>
       <div class="news-travel-grid">
-        <a class="news-travel-link" href="https://japanese-survival.tistory.com/10" target="_blank" rel="noopener noreferrer"><span class="ntl-emoji" aria-hidden="true">🛫</span><span class="ntl-text"><span class="ntl-title">공항</span><span class="ntl-sub">입국심사·환승</span></span><span class="ntl-arrow" aria-hidden="true">↗</span></a>
-        <a class="news-travel-link" href="https://japanese-survival.tistory.com/12" target="_blank" rel="noopener noreferrer"><span class="ntl-emoji" aria-hidden="true">🚌</span><span class="ntl-text"><span class="ntl-title">공항→시내</span><span class="ntl-sub">버스·전철</span></span><span class="ntl-arrow" aria-hidden="true">↗</span></a>
-        <a class="news-travel-link" href="https://japanese-survival.tistory.com/23" target="_blank" rel="noopener noreferrer"><span class="ntl-emoji" aria-hidden="true">🏨</span><span class="ntl-text"><span class="ntl-title">호텔</span><span class="ntl-sub">체크인·짐 맡기기</span></span><span class="ntl-arrow" aria-hidden="true">↗</span></a>
-        <a class="news-travel-link" href="https://japanese-survival.tistory.com/24" target="_blank" rel="noopener noreferrer"><span class="ntl-emoji" aria-hidden="true">🍜</span><span class="ntl-text"><span class="ntl-title">식당·편의점</span><span class="ntl-sub">주문·계산</span></span><span class="ntl-arrow" aria-hidden="true">↗</span></a>
+        <button type="button" class="news-travel-link" data-travel-pack="10" aria-label="공항 여행 회화 팩 열기"><span class="ntl-emoji" aria-hidden="true">🛫</span><span class="ntl-text"><span class="ntl-title">공항</span><span class="ntl-sub">입국심사·환승</span></span><span class="ntl-arrow" aria-hidden="true">›</span></button>
+        <button type="button" class="news-travel-link" data-travel-pack="12" aria-label="공항→시내 여행 회화 팩 열기"><span class="ntl-emoji" aria-hidden="true">🚌</span><span class="ntl-text"><span class="ntl-title">공항→시내</span><span class="ntl-sub">버스·전철</span></span><span class="ntl-arrow" aria-hidden="true">›</span></button>
+        <button type="button" class="news-travel-link" data-travel-pack="23" aria-label="호텔 여행 회화 팩 열기"><span class="ntl-emoji" aria-hidden="true">🏨</span><span class="ntl-text"><span class="ntl-title">호텔</span><span class="ntl-sub">체크인·짐 맡기기</span></span><span class="ntl-arrow" aria-hidden="true">›</span></button>
+        <button type="button" class="news-travel-link" data-travel-pack="24" aria-label="식당·편의점 여행 회화 팩 열기"><span class="ntl-emoji" aria-hidden="true">🍜</span><span class="ntl-text"><span class="ntl-title">식당·편의점</span><span class="ntl-sub">주문·계산</span></span><span class="ntl-arrow" aria-hidden="true">›</span></button>
+        <button type="button" class="news-travel-link" data-travel-pack="25" aria-label="쇼핑·면세 여행 회화 팩 열기"><span class="ntl-emoji" aria-hidden="true">🛍️</span><span class="ntl-text"><span class="ntl-title">쇼핑·면세</span><span class="ntl-sub">사이즈·면세 환급</span></span><span class="ntl-arrow" aria-hidden="true">›</span></button>
       </div>
     </section>
   </section>
@@ -1613,6 +1648,7 @@ body.fx-focus-on { overflow: hidden; }
         <h2 id="settingsTitle">⚙️ 설정</h2>
         <button type="button" class="settings-close" id="settingsCloseBtn" aria-label="설정 닫기">×</button>
       </div>
+      <p class="fx-backup-days fx-study-top" id="fxStudyDaysBadge">이번 달 0일 · 🔥 0일 연속</p>
       <div class="settings-sec">
         <h3>📢 공지사항</h3>
         <div class="notice-tabs" role="tablist" aria-label="공지 분류">
@@ -1683,7 +1719,6 @@ body.fx-focus-on { overflow: hidden; }
       <!-- fluentia-ux-v85: 학습 기록 백업/불러오기 -->
       <div class="settings-sec fx-backup-sec" id="fxBackupSec">
         <h3>💾 학습 기록 백업</h3>
-        <p class="fx-backup-days" id="fxStudyDaysBadge">이번 달 0일 · 🔥 0일 연속</p>
         <p>이 기기의 진도·퀴즈·즐겨찾기를 JSON 파일로 내보내거나 불러올 수 있어요.</p>
         <div class="fx-backup-row">
           <button type="button" class="fx-backup-btn" id="fxBackupExportBtn">📤 백업 내보내기</button>
@@ -1703,7 +1738,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v164-81f30728a30d';
+const APP_VERSION = 'lang-study-v165-aea14946fcb7';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -21870,7 +21905,7 @@ function renderRecord() {
       const row = document.createElement('div'); row.className = 'review-item';
       const left = document.createElement('div'); left.style.minWidth = '0';
       const t = document.createElement('div'); t.style.cssText = 'font-size:16px;font-weight:700;line-height:1.65;';
-      const badge = document.createElement('span'); badge.className = 'fav-badge'; badge.style.cssText = 'margin:0 6px 0 0;'; badge.textContent = (f.type === 'vocab' || f.type === 'word') ? '단어' : '문법';
+      const badge = document.createElement('span'); badge.className = 'fav-badge'; badge.style.cssText = 'margin:0 6px 0 0;'; badge.textContent = f.type === 'travel' ? '여행' : ((f.type === 'vocab' || f.type === 'word') ? '단어' : '문법');
       t.appendChild(badge); t.appendChild(document.createTextNode(f.title));
       const sub = document.createElement('div'); sub.style.cssText = 'font-size:14.5px;color:var(--ink-muted);line-height:1.65;'; sub.textContent = f.sub || '';
       left.appendChild(t); left.appendChild(sub); row.appendChild(left);
@@ -27893,6 +27928,169 @@ if(!TH){
   fxInit();
 })();
 /* fluentia-ux-v86 end */
+</script>
+
+<!-- build 165: 🧳 상황별 여행 회화 팩 시트 (뉴스 탭 하단 타일에서 열기) -->
+<div class="day-sheet-overlay hidden" id="travelPackSheet" role="dialog" aria-modal="true" aria-labelledby="travelPackTitle">
+  <div class="day-sheet travel-pack-sheet">
+    <div class="day-sheet-head">
+      <h2 class="day-sheet-title" id="travelPackTitle">🧳 상황별 여행 회화</h2>
+      <button type="button" class="day-sheet-close" id="travelPackClose" aria-label="닫기">×</button>
+    </div>
+    <div class="day-sheet-scroll" id="travelPackBody"></div>
+  </div>
+</div>
+<script>
+/* build 165: 🧳 상황별 여행 회화 팩 — 블로그 여행 회화 5편(공항·공항→시내·호텔·식당·편의점·쇼핑·면세)의
+   핵심 표현 15개 · 핵심 단어 12~14개를 앱 안에서 바로 보여 준다. ☆/★ 는 기존 즐겨찾기 구조
+   (fluentia_favs_<lang>, {key,type:'travel',title,sub}) 를 그대로 재사용한다. */
+var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사·환승","title":"공항에서 바로 쓰는 일본어, 입국심사부터 환승까지","url":"https://japanese-survival.tistory.com/10","tip":"막히면 すみません、もう一度お願いします 한 문장부터 꺼내세요. 예약 화면과 수하물표는 미리 캡처해 두면 말보다 빠릅니다.","phrases":[{"jp":"観光で来ました。","kana":"かんこうできました。","pron":"칸코-데 키마시타","ko":"관광으로 왔습니다.","note":"입국심사 — 방문 목적 말하기"},{"jp":"3泊4日です。","kana":"さんぱくよっかです。","pron":"산파쿠 욧카데스","ko":"3박 4일입니다.","note":"입국심사 — 체류 기간 말하기"},{"jp":"4泊5日です。","kana":"よんぱくいつかです。","pron":"욘파쿠 이츠카데스","ko":"4박 5일입니다.","note":"입국심사 — 체류 기간 말하기"},{"jp":"ホテルは新宿です。","kana":"ほてるはしんじゅくです。","pron":"호테루와 신주쿠데스","ko":"호텔은 신주쿠입니다.","note":"입국심사 — 숙소 말하기 (이름을 말하기 어려우면 예약 화면을 보여주며 これです)"},{"jp":"これです","kana":"これです","pron":"코레데스","ko":"이겁니다","note":"예약 화면을 보여주면서 — 숙소 이름을 정확히 말하기 어려울 때"},{"jp":"荷物が出てきません。","kana":"にもつがでてきません。","pron":"니모츠가 데테키마셍","ko":"짐이 나오지 않습니다.","note":"수하물 벨트에서 짐이 안 보일 때 — 항공사 카운터에서 (수하물표를 같이 보여주기)"},{"jp":"スーツケースは黒いです。","kana":"すーつけーすはくろいです。","pron":"스-츠케-스와 쿠로이데스","ko":"캐리어는 검은색입니다.","note":"짐을 못 찾았을 때 — 캐리어 색 설명"},{"jp":"スーツケースはシルバーです。","kana":"すーつけーすはしるばーです。","pron":"스-츠케-스와 시루바-데스","ko":"캐리어는 은색입니다.","note":"짐을 못 찾았을 때 — 캐리어 색 설명"},{"jp":"電車乗り場はどこですか。","kana":"でんしゃのりばはどこですか。","pron":"덴샤 노리바와 도코데스카","ko":"전철 타는 곳은 어디입니까?","note":"길·교통편을 물을 때"},{"jp":"市内行きのバスはありますか。","kana":"しないゆきのばすはありますか。","pron":"시나이유키노 바스와 아리마스카","ko":"시내행 버스는 있습니까?","note":"길·교통편을 물을 때"},{"jp":"この切符で乗れますか。","kana":"このきっぷでのれますか。","pron":"코노 킷푸데 노레마스카","ko":"이 표로 탈 수 있습니까?","note":"표·승차권으로 탈 수 있는지 확인"},{"jp":"すみません、もう一度お願いします","kana":"すみません、もういちどおねがいします","pron":"스미마셍, 모- 이치도 오네가이시마스","ko":"죄송합니다. 한 번만 더 말씀해 주세요.","note":"답이 길어 못 알아들었을 때 되묻기 — 공항뿐 아니라 여행 내내 사용"},{"jp":"乗り継ぎはどこですか。","kana":"のりつぎはどこですか。","pron":"노리츠기와 도코데스카","ko":"환승하는 곳은 어디입니까?","note":"환승 — 비행기를 갈아탈 때 (乗り継ぎ)"},{"jp":"国際線から国内線へ乗り継ぎます。","kana":"こくさいせんからこくないせんへのりつぎます。","pron":"코쿠사이센카라 코쿠나이센에 노리츠기마스","ko":"국제선에서 국내선으로 갈아탑니다.","note":"환승 — 국제선에서 국내선으로"},{"jp":"荷物はもう一度受け取りますか。","kana":"にもつはもういちどうけとりますか。","pron":"니모츠와 모- 이치도 우케토리마스카","ko":"짐은 다시 찾아야 합니까?","note":"환승 — 짐을 다시 찾아야 하는지 확인"}],"words":[{"w":"観光","r":"かんこう","m":"관광"},{"w":"荷物","r":"にもつ","m":"짐, 수하물"},{"w":"スーツケース","r":"すーつけーす","m":"캐리어"},{"w":"電車","r":"でんしゃ","m":"전철"},{"w":"乗り場","r":"のりば","m":"타는 곳, 승강장"},{"w":"切符","r":"きっぷ","m":"표, 승차권"},{"w":"乗り継ぎ","r":"のりつぎ","m":"환승 (비행기 갈아타기)"},{"w":"乗り換え","r":"のりかえ","m":"갈아타기 (전철·버스)"},{"w":"国際線","r":"こくさいせん","m":"국제선"},{"w":"国内線","r":"こくないせん","m":"국내선"},{"w":"市内行き","r":"しないゆき","m":"시내행"},{"w":"受け取る","r":"うけとる","m":"받다, 찾다"}]},{"id":12,"label":"공항→시내","emoji":"🚌","sub":"버스·전철","title":"일본 공항에서 시내까지, 버스·전철 탈 때 쓰는 일본어","url":"https://japanese-survival.tistory.com/12","tip":"역 이름·장수·금액만 바꿔 넣고, 모르면 창구에서 新宿まで一枚ください처럼 목적지부터 짧게 말하세요. 큰 지폐는 타기 전에 両替できますか로 잔돈을 만들어 두면 운임함 앞에서 막히는 일이 줄어듭니다.","phrases":[{"jp":"新宿まで一枚ください。","kana":"しんじゅくまでいちまいくらさい。","pron":"신주쿠마데 이치마이 쿠다사이","ko":"신주쿠까지 한 장 주세요.","note":"역무원 창구에서 표 살 때 — 목적지·장수를 바꿔 難波まで二枚ください(난바마데 니마이 쿠다사이)처럼"},{"jp":"片道ですか、往復ですか。","kana":"かたみちですか、おうふくですか。","pron":"카타미치데스카, 오-후쿠데스카","ko":"편도입니까, 왕복입니까?","note":"표 살 때 직원이 묻는 말"},{"jp":"片道でお願いします。","kana":"かたみちでおねがいします。","pron":"카타미치데 오네가이시마스","ko":"편도로 부탁합니다.","note":"편도로 살 때 대답"},{"jp":"往復でお願いします。","kana":"おうふくでおねがいします。","pron":"오-후쿠데 오네가이시마스","ko":"왕복으로 부탁합니다.","note":"왕복으로 살 때 대답"},{"jp":"チャージをお願いします。","kana":"ちゃーじをおねがいします。","pron":"챠-지오 오네가이시마스","ko":"충전 부탁합니다.","note":"IC카드 충전 — 역 발매기·편의점에서"},{"jp":"千円分お願いします。","kana":"せんえんぶんおねがいします。","pron":"센엔분 오네가이시마스","ko":"천 엔어치 부탁합니다.","note":"IC카드 충전 금액 말하기 — 二千円(니센엔)처럼 숫자만 바꿔 말하기"},{"jp":"残高はいくらですか。","kana":"ざんだかはいくらですか。","pron":"잔다카와 이쿠라데스카","ko":"잔액은 얼마입니까?","note":"IC카드 잔액 확인"},{"jp":"このカードは使えますか。","kana":"このかーどはつかえますか。","pron":"코노 카-도와 츠카에마스카","ko":"이 카드는 쓸 수 있습니까?","note":"IC카드 사용 가능 여부 확인"},{"jp":"この電車は新宿に行きますか。","kana":"このでんしゃはしんじゅくにいきますか。","pron":"코노 덴샤와 신주쿠니 이키마스카","ko":"이 전철은 신주쿠에 갑니까?","note":"타기 전에 확인 — 같은 승강장에서 방향·종류가 갈리는 경우가 많음"},{"jp":"乗り換えはどこですか。","kana":"のりかえはどこですか。","pron":"노리카에와 도코데스카","ko":"갈아타는 곳은 어디입니까?","note":"전철·버스를 갈아탈 때 (비행기는 乗り継ぎ)"},{"jp":"何番線ですか。","kana":"なんばんせんですか。","pron":"난반센데스카","ko":"몇 번 승강장입니까?","note":"승강장(홈) 번호 확인"},{"jp":"あと何駅ですか。","kana":"あとなんえきですか。","pron":"아토 난에키데스카","ko":"앞으로 몇 역 남았습니까?","note":"내릴 역까지 남은 역 수 확인"},{"jp":"次で降ります。","kana":"つぎでおります。","pron":"츠기데 오리마스","ko":"다음에서 내립니다.","note":"버스에서 내릴 정류장이 가까워졌을 때"},{"jp":"お釣りは出ますか。","kana":"おつりはでますか。","pron":"오츠리와 데마스카","ko":"거스름돈이 나옵니까?","note":"자동 발매기·운임함 앞에서 — 기사님이나 가게 직원에게는 お釣りはありますか(오츠리와 아리마스카)"},{"jp":"両替できますか。","kana":"りょうがえできますか。","pron":"료-가에 데키마스카","ko":"돈을 바꿀 수 있습니까?","note":"창구에서 지폐를 잔돈으로 바꿔 달라고 할 때 — 더 격식 있는 말, 짧게 묻는 말투는 くずせますか(쿠즈세마스카)"}],"words":[{"w":"一枚","r":"いちまい","m":"한 장"},{"w":"片道","r":"かたみち","m":"편도"},{"w":"往復","r":"おうふく","m":"왕복"},{"w":"チャージ","r":"ちゃーじ","m":"충전"},{"w":"千円","r":"せんえん","m":"천 엔"},{"w":"残高","r":"ざんだか","m":"잔액"},{"w":"カード","r":"かーど","m":"카드"},{"w":"電車","r":"でんしゃ","m":"전철"},{"w":"乗り換え","r":"のりかえ","m":"갈아타기"},{"w":"何番線","r":"なんばんせん","m":"몇 번 승강장"},{"w":"お釣り","r":"おつり","m":"거스름돈"},{"w":"両替","r":"りょうがえ","m":"돈 바꾸기, 환전"},{"w":"次","r":"つぎ","m":"다음"}]},{"id":23,"label":"호텔","emoji":"🏨","sub":"체크인·짐 맡기기","title":"일본 호텔에서 바로 쓰는 일본어, 체크인부터 짐 맡기기까지","url":"https://japanese-survival.tistory.com/23","tip":"호텔 회화는 예약 이름, 숙박 일수, 필요한 물건 이름 세 가지가 핵심입니다. 이름은 여권에 적힌 철자 그대로 보여 주는 게 가장 확실합니다.","phrases":[{"jp":"チェックインをお願いします。","kana":"ちぇっくいんをおねがいします。","pron":"첵쿠인오 오네가이시마스","ko":"체크인 부탁합니다.","note":"프런트 도착 — 예약했다는 말과 이름 순서로 꺼내기"},{"jp":"予約しています。キムです。","kana":"よやくしています。きむです。","pron":"요야쿠시테이마스, 키무데스","ko":"예약했습니다. 김입니다.","note":"체크인 — 이름은 여권 철자 그대로 보여 주기 (キム는 예시 이름)"},{"jp":"三泊です。","kana":"さんぱくです。","pron":"산파쿠데스","ko":"3박입니다.","note":"체크인 — 숙박 일수 (숫자만 바꿔 四泊です=욘하쿠데스)"},{"jp":"二人です。","kana":"ふたりです。","pron":"후타리데스","ko":"두 명입니다.","note":"체크인 — 인원수"},{"jp":"朝食を付けますか。","kana":"ちょうしょくをつけますか。","pron":"쵸-쇼쿠오 츠케마스카","ko":"조식 추가하시겠습니까?","note":"체크인 때 직원이 묻는 말"},{"jp":"朝食付きでお願いします。","kana":"ちょうしょくつきでおねがいします。","pron":"쵸-쇼쿠츠키데 오네가이시마스","ko":"조식 포함으로 부탁합니다.","note":"직원 질문에 조식 포함으로 답할 때 (필요 없으면 朝食は要りません=쵸-쇼쿠와 이리마셍)"},{"jp":"荷物を預けられますか。","kana":"にもつをあずけられますか。","pron":"니모츠오 아즈케라레마스카","ko":"짐을 맡길 수 있습니까?","note":"체크인 전이나 체크아웃 뒤에 짐 맡기기"},{"jp":"チェックアウトの後も預かってもらえますか。","kana":"ちぇっくあうとのあともあずかってもらえますか。","pron":"첵쿠아우토노 아토모 아즈캇테 모라에마스카","ko":"체크아웃한 뒤에도 맡아 주실 수 있습니까?","note":"체크아웃 뒤에 일정이 남아 있을 때"},{"jp":"チェックアウトは何時ですか。","kana":"ちぇっくあうとはなんじですか。","pron":"첵쿠아우토와 난지데스카","ko":"체크아웃은 몇 시입니까?","note":"체크아웃 시간 확인"},{"jp":"Wi-Fiのパスワードを教えてください。","kana":"わいふぁいのぱすわーどをおしえてください。","pron":"와이파이노 파스와-도오 오시에테 쿠다사이","ko":"와이파이 비밀번호를 알려 주세요.","note":"프런트에 와이파이 비밀번호 요청"},{"jp":"タオルをもう一枚ください。","kana":"たおるをもういちまいくらさい。","pron":"타오루오 모- 이치마이 쿠다사이","ko":"수건을 한 장 더 주세요.","note":"방에서 필요한 게 생겼을 때 — 물건 이름만 또박또박 말하기 (물은 水をもう一本ください)"},{"jp":"エアコンが動きません。","kana":"えあこんがうごきません。","pron":"에아콘가 우고키마셍","ko":"에어컨이 작동하지 않습니다.","note":"방에서 문제가 생겼을 때 — 전화 한 통으로 해결되는 요청"},{"jp":"チェックアウトをお願いします。","kana":"ちぇっくあうとをおねがいします。","pron":"첵쿠아우토오 오네가이시마스","ko":"체크아웃 부탁합니다.","note":"카드키를 반납하면서"},{"jp":"忘れ物は届いていませんか。","kana":"わすれものはとどいていませんか。","pron":"와스레모노와 토도이테이마셍카","ko":"두고 간 물건이 들어오지 않았습니까?","note":"체크아웃 뒤 두고 온 게 생각날 때 손님이 프런트에 확인 — 직원이 묻는 忘れ物はありませんか와 구분"},{"jp":"カードキーをなくしました。","kana":"かーどきーをなくしました。","pron":"카-도키-오 나쿠시마시타","ko":"카드키를 잃어버렸습니다.","note":"카드키 분실 — 뒤에 どうすればいいですか(도- 스레바 이-데스카)를 붙이면 좋음"}],"words":[{"w":"予約","r":"よやく","m":"예약"},{"w":"朝食","r":"ちょうしょく","m":"조식, 아침 식사"},{"w":"荷物","r":"にもつ","m":"짐"},{"w":"チェックアウト","r":"ちぇっくあうと","m":"체크아웃"},{"w":"部屋","r":"へや","m":"방"},{"w":"部屋番号","r":"へやばんごう","m":"방 번호"},{"w":"領収書","r":"りょうしゅうしょ","m":"영수증"},{"w":"忘れ物","r":"わすれもの","m":"두고 간 물건, 분실물"},{"w":"カードキー","r":"かーどきー","m":"카드키"},{"w":"エアコン","r":"えあこん","m":"에어컨"},{"w":"タオル","r":"たおる","m":"수건"},{"w":"預ける","r":"あずける","m":"맡기다"}]},{"id":24,"label":"식당·편의점","emoji":"🍜","sub":"주문·계산","title":"일본 식당·편의점에서 바로 쓰는 일본어, 주문부터 계산까지","url":"https://japanese-survival.tistory.com/24","tip":"식당은 인원수·메뉴·개수, 편의점은 데우기·봉투·젓가락 질문에 답하기. 편의점은 내가 말하는 것보다 직원이 묻는 말을 알아듣는 게 더 중요합니다.","phrases":[{"jp":"空いている席はありますか。","kana":"あいているせきはありますか。","pron":"아이테이루 세키와 아리마스카","ko":"빈자리 있습니까?","note":"식당에 들어가서 자리 확인"},{"jp":"これを一つください。","kana":"これをひとつください。","pron":"코레오 히토츠 쿠다사이","ko":"이거 하나 주세요.","note":"메뉴판을 손가락으로 짚으면서 주문 (두 개는 これを二つください)"},{"jp":"おすすめは何ですか。","kana":"おすすめはなんですか。","pron":"오스스메와 난데스카","ko":"추천 메뉴는 무엇입니까?","note":"주문할 때 추천 메뉴 묻기"},{"jp":"辛くしないでください。","kana":"からくしないでください。","pron":"카라쿠 시나이데 쿠다사이","ko":"맵지 않게 해 주세요.","note":"취향대로 맵기 조절 (더 맵게는 もう少し辛くできますか)"},{"jp":"大盛りでお願いします。","kana":"おおもりでおねがいします。","pron":"오-모리데 오네가이시마스","ko":"곱빼기로 부탁합니다.","note":"양 조절 — 적게는 ご飯を少なめにしてください"},{"jp":"卵は入っていますか。","kana":"たまごははいっていますか。","pron":"타마고와 하잇테이마스카","ko":"달걀이 들어 있습니까?","note":"못 먹는 재료·알레르기 확인 — 〜は入っていますか(와 하잇테이마스카)"},{"jp":"アレルギーがあります。","kana":"あれるぎーがあります。","pron":"아레루기-가 아리마스","ko":"알레르기가 있습니다.","note":"주문 전에 알리기 — えびのアレルギーがあります(에비노 아레루기-가 아리마스, 새우 알레르기)"},{"jp":"お会計をお願いします。","kana":"おかいけいをおねがいします。","pron":"오카이케이오 오네가이시마스","ko":"계산 부탁합니다.","note":"식당에서 계산할 때"},{"jp":"別々に払えますか。","kana":"べつべつにはらえますか。","pron":"베츠베츠니 하라에마스카","ko":"따로따로 계산할 수 있습니까?","note":"따로 계산 — 가게마다 되는 곳과 안 되는 곳이 갈림"},{"jp":"温めますか。","kana":"あたためますか。","pron":"아타타메마스카","ko":"데워 드릴까요?","note":"편의점 계산대에서 직원이 묻는 말 (도시락·삼각김밥)"},{"jp":"温めてください。","kana":"あたためてください。","pron":"아타타메테 쿠다사이","ko":"데워 주세요.","note":"温めますか에 대한 대답 — 데워 달라고 할 때"},{"jp":"そのままで大丈夫です。","kana":"そのままでだいじょうぶです。","pron":"소노 마마데 다이죠-부데스","ko":"그대로 괜찮습니다.","note":"温めますか에 대한 대답 — 안 데워도 될 때"},{"jp":"袋は要りますか。","kana":"ふくろはいりますか。","pron":"후쿠로와 이리마스카","ko":"봉투 필요하십니까?","note":"편의점 계산대에서 직원이 묻는 말"},{"jp":"袋は要りません。","kana":"ふくろはいりません。","pron":"후쿠로와 이리마셍","ko":"봉투는 필요 없습니다.","note":"袋は要りますか에 대한 대답 — 필요 없을 때 (필요하면 袋をください=후쿠로오 쿠다사이)"},{"jp":"お箸はお付けしますか。","kana":"おはしはおつけしますか。","pron":"오하시와 오츠케시마스카","ko":"젓가락 넣어 드릴까요?","note":"편의점 계산대에서 직원이 묻는 말 (두 벌은 お箸を二膳ください=오하시오 니젠 쿠다사이)"}],"words":[{"w":"席","r":"せき","m":"자리"},{"w":"おすすめ","r":"おすすめ","m":"추천"},{"w":"辛い","r":"からい","m":"맵다"},{"w":"大盛り","r":"おおもり","m":"곱빼기"},{"w":"少なめ","r":"すくなめ","m":"적게 (양)"},{"w":"卵","r":"たまご","m":"달걀"},{"w":"アレルギー","r":"あれるぎー","m":"알레르기"},{"w":"お会計","r":"おかいけい","m":"계산"},{"w":"領収書","r":"りょうしゅうしょ","m":"영수증"},{"w":"袋","r":"ふくろ","m":"봉투"},{"w":"お箸","r":"おはし","m":"젓가락"},{"w":"ポイントカード","r":"ぽいんとかーど","m":"포인트 카드"},{"w":"トイレ","r":"といれ","m":"화장실"},{"w":"温める","r":"あたためる","m":"데우다"}]},{"id":25,"label":"쇼핑·면세","emoji":"🛍️","sub":"사이즈·면세 환급","title":"일본 쇼핑·면세 회화, 사이즈 묻기부터 면세 환급까지 쓰는 표현","url":"https://japanese-survival.tistory.com/25","tip":"2026년 11월 1일 구매분부터 면세는 계산대에서 빼 주는 방식이 아니라 세금까지 내고 출국할 때 돌려받는 환급 방식입니다. 공항에서는 짐을 맡기기 전에 국제선 출발 로비의 면세 수속 키오스크에서 여권을 스캔하세요(초록색이면 확인 끝, 빨간색이면 면세품을 들고 세관 검사). 세관 확인은 영수증 한 장 단위입니다.","phrases":[{"jp":"試着してもいいですか。","kana":"しちゃくしてもいいですか。","pron":"시차쿠시테모 이-데스카","ko":"입어 봐도 됩니까?","note":"옷·신발을 볼 때 — 옷가게에서"},{"jp":"もう一つ大きいサイズはありますか。","kana":"もうひとつおおきいさいずはありますか。","pron":"모- 히토츠 오-키- 사이즈와 아리마스카","ko":"한 치수 큰 사이즈 있습니까?","note":"사이즈 바꿔 달라고 할 때"},{"jp":"もう一つ小さいサイズはありますか。","kana":"もうひとつちいさいさいずはありますか。","pron":"모- 히토츠 치이사이 사이즈와 아리마스카","ko":"한 치수 작은 사이즈 있습니까?","note":"사이즈 바꿔 달라고 할 때"},{"jp":"別の色はありますか。","kana":"べつのいろはありますか。","pron":"베츠노 이로와 아리마스카","ko":"다른 색상 있습니까?","note":"색상 바꿔 달라고 할 때 — 黒はありますか·白はありますか·紺色はありますか처럼 색 이름만 바꿔 넣기"},{"jp":"黒はありますか。","kana":"くろはありますか。","pron":"쿠로와 아리마스카","ko":"검은색 있습니까?","note":"색상 묻기 예시 (남색은 紺色はありますか, 하늘색은 水色はありますか)"},{"jp":"白はありますか。","kana":"しろはありますか。","pron":"시로와 아리마스카","ko":"흰색 있습니까?","note":"색상 묻기 예시 (베이지는 ベージュはありますか, 회색은 グレーはありますか)"},{"jp":"これはいくらですか。","kana":"これはいくらですか。","pron":"코레와 이쿠라데스카","ko":"이거 얼마입니까?","note":"가격 물을 때"},{"jp":"在庫はありますか。","kana":"ざいこはありますか。","pron":"자이코와 아리마스카","ko":"재고 있습니까?","note":"재고가 있는지 확인"},{"jp":"新しいものはありますか。","kana":"あたらしいものはありますか。","pron":"아타라시- 모노와 아리마스카","ko":"새 상품 있습니까?","note":"진열된 것 말고 새 재고가 있는지 물을 때"},{"jp":"未開封のものはありますか。","kana":"みかいふうのものはありますか。","pron":"미카이후-노 모노와 아리마스카","ko":"미개봉 상품 있습니까?","note":"포장이 뜯기지 않은 새 상품 — 선물용·전자제품 살 때"},{"jp":"プレゼント用に包んでください。","kana":"ぷれぜんとようにつつんでください。","pron":"프레젠토요-니 츠츤데 쿠다사이","ko":"선물용으로 포장해 주세요.","note":"선물 포장 요청"},{"jp":"ちょっと考えます","kana":"ちょっとかんがえます","pron":"춋토 캉가에마스","ko":"조금 생각해 보겠습니다.","note":"마음에 안 들어 내려놓을 때 부드럽게 빠져나오기"},{"jp":"免税できますか。","kana":"めんぜいできますか。","pron":"멘제이 데키마스카","ko":"면세 됩니까?","note":"가게에서 면세 가능 여부 확인 (2026-11-01 구매분부터 출국 때 환급 방식)"},{"jp":"パスポートを見せればいいですか。","kana":"ぱすぽーとをみせればいいですか。","pron":"파스포-토오 미세레바 이-데스카","ko":"여권 보여 주면 됩니까?","note":"계산할 때 여권을 보여 주면 되는지 확인 — 환급 방법 등록은 가게 안내대로"},{"jp":"返金はどうやって受け取れますか。","kana":"へんきんはどうやってうけとれますか。","pron":"헨킨와 도-얏테 우케토레마스카","ko":"환급은 어떻게 받을 수 있습니까?","note":"환급 방법 확인 — 카드·계좌·앱·공항 현금 등 가게·환급 업체마다 다름"}],"words":[{"w":"試着","r":"しちゃく","m":"입어 보기"},{"w":"サイズ","r":"さいず","m":"사이즈"},{"w":"色","r":"いろ","m":"색"},{"w":"紺色","r":"こんいろ","m":"남색"},{"w":"水色","r":"みずいろ","m":"하늘색"},{"w":"銀色","r":"ぎんいろ","m":"은색"},{"w":"在庫","r":"ざいこ","m":"재고"},{"w":"未開封","r":"みかいふう","m":"미개봉"},{"w":"プレゼント","r":"ぷれぜんと","m":"선물"},{"w":"免税","r":"めんぜい","m":"면세"},{"w":"パスポート","r":"ぱすぽーと","m":"여권"},{"w":"返金","r":"へんきん","m":"환급, 환불"},{"w":"受け取る","r":"うけとる","m":"받다"}]}];
+(function () {
+  var overlay = document.getElementById('travelPackSheet');
+  if (!overlay) return;
+  var body = document.getElementById('travelPackBody');
+  var closeBtn = document.getElementById('travelPackClose');
+  var lastTrigger = null;
+
+  function packById(id) {
+    for (var i = 0; i < TRAVEL_PACKS.length; i++) {
+      if (String(TRAVEL_PACKS[i].id) === String(id)) return TRAVEL_PACKS[i];
+    }
+    return null;
+  }
+  function isSheetOpen() { return !overlay.classList.contains('hidden'); }
+  function langNow() {
+    try { return (typeof curLang !== 'undefined' && curLang) ? curLang : 'jp'; } catch (e) { return 'jp'; }
+  }
+  function favStorageKey() {
+    var lang = langNow();
+    var en = false;
+    try { en = (typeof isEnLang === 'function') ? !!isEnLang(lang) : false; } catch (e) {}
+    return 'fluentia_favs_' + (en ? 'en' : lang);
+  }
+  function loadFavList() {
+    try { var a = JSON.parse(localStorage.getItem(favStorageKey()) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function saveFavList(a) { try { localStorage.setItem(favStorageKey(), JSON.stringify(a)); } catch (e) {} }
+  function favOn(key) {
+    var a = loadFavList();
+    for (var i = 0; i < a.length; i++) { if (a[i] && a[i].key === key) return true; }
+    return false;
+  }
+  function toggleTravelFav(key, title, sub) {
+    var a = loadFavList();
+    var idx = -1;
+    for (var i = 0; i < a.length; i++) { if (a[i] && a[i].key === key) { idx = i; break; } }
+    if (idx >= 0) a.splice(idx, 1); else a.unshift({ key: key, type: 'travel', title: title, sub: sub || '' });
+    saveFavList(a);
+    return idx < 0;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function makeStar(key, title, sub) {
+    var b = el('button', 'tp-star');
+    b.type = 'button';
+    b.setAttribute('data-fav', key);
+    b.setAttribute('aria-label', '즐겨찾기: ' + title);
+    function sync() {
+      var on = favOn(key);
+      b.textContent = on ? '★' : '☆';
+      if (on) b.classList.add('on'); else b.classList.remove('on');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    sync();
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      toggleTravelFav(key, title, sub);
+      sync();
+    });
+    return b;
+  }
+  function renderPack(pack) {
+    body.innerHTML = '';
+    body.scrollTop = 0;
+    var hero = el('div', 'tp-hero');
+    hero.appendChild(el('div', 'tp-hero-title', pack.emoji + ' ' + pack.label));
+    hero.appendChild(el('div', 'tp-hero-meta', '표현 ' + pack.phrases.length + '개 · 단어 ' + pack.words.length + '개'));
+    body.appendChild(hero);
+    if (pack.tip) body.appendChild(el('p', 'tp-tip', '💡 ' + pack.tip));
+
+    body.appendChild(el('h3', 'tp-sec-title', '🗣️ 핵심 표현 ' + pack.phrases.length));
+    var plist = el('div', 'tp-phrases');
+    for (var i = 0; i < pack.phrases.length; i++) {
+      var ph = pack.phrases[i];
+      var card = el('div', 'tp-phrase');
+      var top = el('div', 'tp-phrase-top');
+      top.appendChild(el('div', 'tp-jp', ph.jp));
+      top.appendChild(makeStar(langNow() + '-travel-' + pack.id + '-p-' + i, ph.jp, ph.ko));
+      card.appendChild(top);
+      if (ph.kana) card.appendChild(el('div', 'tp-kana', ph.kana));
+      if (ph.pron) card.appendChild(el('div', 'tp-pron', ph.pron));
+      if (ph.ko) card.appendChild(el('div', 'tp-ko', ph.ko));
+      if (ph.note) card.appendChild(el('div', 'tp-note', ph.note));
+      plist.appendChild(card);
+    }
+    body.appendChild(plist);
+
+    body.appendChild(el('h3', 'tp-sec-title', '📖 핵심 단어 ' + pack.words.length));
+    var wlist = el('div', 'tp-words');
+    for (var j = 0; j < pack.words.length; j++) {
+      var wd = pack.words[j];
+      var row = el('div', 'tp-word');
+      var main = el('div', 'tp-word-main');
+      var line1 = el('div', 'tp-word-top');
+      line1.appendChild(el('span', 'tp-w', wd.w));
+      if (wd.r) line1.appendChild(el('span', 'tp-r', wd.r));
+      main.appendChild(line1);
+      if (wd.m) main.appendChild(el('div', 'tp-m', wd.m));
+      row.appendChild(main);
+      row.appendChild(makeStar(langNow() + '-travel-' + pack.id + '-w-' + j, wd.w, wd.m || ''));
+      wlist.appendChild(row);
+    }
+    body.appendChild(wlist);
+
+    var link = el('a', 'tp-blog-link', '📝 블로그 원문 보기 ↗');
+    link.href = pack.url + '?utm_source=fluentia&utm_medium=app&utm_campaign=travel_pack';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    body.appendChild(link);
+    body.appendChild(el('p', 'tp-foot', '☆ 를 누르면 즐겨찾기에 저장돼요. 복습 탭의 ⭐ 즐겨찾기 목록에 함께 보여요.'));
+  }
+  function openPack(id, trigger) {
+    var pack = packById(id);
+    if (!pack) return;
+    lastTrigger = trigger || null;
+    renderPack(pack);
+    overlay.classList.remove('hidden');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closePack() {
+    if (!isSheetOpen()) return;
+    overlay.classList.add('hidden');
+    if (lastTrigger && lastTrigger.focus) { try { lastTrigger.focus(); } catch (e) {} }
+  }
+  function findTile(target) {
+    var t = target;
+    while (t && t !== document) {
+      if (t.getAttribute && t.getAttribute('data-travel-pack')) return t;
+      t = t.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var tile = findTile(e.target);
+    if (tile) { e.preventDefault(); openPack(tile.getAttribute('data-travel-pack'), tile); return; }
+    if (e.target === overlay) closePack();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closePack);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isSheetOpen()) closePack();
+  });
+})();
 </script>
 </body>
 </html>
