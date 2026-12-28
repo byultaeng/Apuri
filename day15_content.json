@@ -1,0 +1,1687 @@
+{
+ "day": 15,
+ "date": "2026-12-29",
+ "note": "Fluentia Day 15 EN 5단계 + JP N1 콘텐츠. JP N5~N2는 fluentia_jp_levels.json에 반영. 배포본 HTML에 제자리 패치한다.",
+ "en": {
+  "levels": {
+   "enz": {
+    "grammars": [
+     {
+      "grammar": "wind vs windy",
+      "desc": "\"바람 vs 바람이 부는\" (명사 vs 날씨 형용사)",
+      "detail": [
+       "<strong>형태</strong>: wind는 명사 (The wind is strong.) / windy는 형용사 (It is windy today.)",
+       "<strong>뜻</strong>: wind는 ‘바람’이라는 것, windy는 ‘바람이 많이 부는’ 날씨를 말해요.",
+       "<strong>헷갈리는 포인트</strong>: The wind is strong near the river.(강가 근처는 바람이 세다: 명사) / It is windy on the beach.(해변은 바람이 많이 분다: 날씨) — 날씨를 말할 때는 windy를 써요.",
+       "<strong>기본 예문</strong>: The wind is strong near the river. (강가 근처는 바람이 세요.) / It is windy on the beach. (해변은 바람이 많이 불어요.)"
+      ]
+     },
+     {
+      "grammar": "sun vs sunny",
+      "desc": "\"해 vs 맑은\" (명사 vs 날씨 형용사)",
+      "detail": [
+       "<strong>형태</strong>: sun은 명사 (The sun is hot at noon.) / sunny는 형용사 (It is sunny after the rain.)",
+       "<strong>뜻</strong>: sun은 ‘해·태양’이라는 것, sunny는 ‘햇빛이 좋은·맑게 갠’ 날씨예요.",
+       "<strong>헷갈리는 포인트</strong>: The sun is hot at noon.(정오에는 해가 뜨겁다: 해) / It is sunny after the rain.(비가 그치고 날씨가 맑다: 날씨) — 날씨 앞에는 sunny를 써요.",
+       "<strong>기본 예문</strong>: The sun is hot at noon. (정오에는 해가 뜨거워요.) / It is sunny after the rain. (비가 그치고 날씨가 맑아요.)"
+      ]
+     },
+     {
+      "grammar": "cloud vs cloudy",
+      "desc": "\"구름 vs 흐린\" (명사 vs 날씨 형용사)",
+      "detail": [
+       "<strong>형태</strong>: cloud는 명사 (There is one cloud in the sky.) / cloudy는 형용사 (It is cloudy before the rain.)",
+       "<strong>뜻</strong>: cloud는 ‘구름’, cloudy는 ‘구름이 낀·흐린’ 날씨예요.",
+       "<strong>헷갈리는 포인트</strong>: There is one cloud in the sky.(하늘에 구름이 하나 있다: 구름) / It is cloudy before the rain.(비 오기 전에 흐리다: 날씨) — 날씨가 흐리면 cloudy예요.",
+       "<strong>기본 예문</strong>: There is one cloud in the sky. (하늘에 구름이 하나 있어요.) / It is cloudy before the rain. (비 오기 전에 흐려요.)"
+      ]
+     },
+     {
+      "grammar": "warm vs cool",
+      "desc": "\"따뜻한 vs 선선한\" (뜻의 온도 차이)",
+      "detail": [
+       "<strong>형태</strong>: be warm (The room is warm in winter.) / be cool (The water is cool in summer.)",
+       "<strong>뜻</strong>: warm은 ‘따뜻한’, cool은 ‘시원한·선선한’이에요. cool은 hot보다 덜 덥고 warm보다 서늘해요.",
+       "<strong>헷갈리는 포인트</strong>: The room is warm in winter.(겨울에도 방은 따뜻하다: 따뜻함) / The water is cool in summer.(여름에는 물이 시원하다: 선선함) — 덥지 않고 서늘하면 cool이에요.",
+       "<strong>기본 예문</strong>: The room is warm in winter. (겨울에도 방은 따뜻해요.) / The water is cool in summer. (여름에는 물이 시원해요.)"
+      ]
+     },
+     {
+      "grammar": "What is the weather like? vs How is the weather?",
+      "desc": "\"날씨가 어떤지 묻기 vs 날씨가 어떤지 간단히 묻기\" (질문 방식)",
+      "detail": [
+       "<strong>형태</strong>: What is the weather like + 장소·계절? (What is the weather like in Busan?) / How is the weather + 시간? (How is the weather now?)",
+       "<strong>뜻</strong>: What is the weather like?는 날씨가 ‘어떤지’ 자세히 묻고, How is the weather?는 ‘어때?’라고 간단히 물어요.",
+       "<strong>헷갈리는 포인트</strong>: What is the weather like in Busan?(부산 날씨는 어떤가요: 자세히) / How is the weather now?(지금 날씨는 어때요: 간단히) — what ~ like를 쓰면 더 자세히 묻는 느낌이에요.",
+       "<strong>기본 예문</strong>: What is the weather like in Busan? (부산 날씨는 어때요?) / How is the weather now? (지금 날씨는 어때요?)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enzw141",
+      "w": "wind",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "바람",
+      "ex": "The wind is cold this morning.",
+      "exm": "오늘 아침은 바람이 차가워요."
+     },
+     {
+      "id": "enzw142",
+      "w": "cloud",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "구름",
+      "ex": "A white cloud is in the sky.",
+      "exm": "하얀 구름이 하늘에 있어요."
+     },
+     {
+      "id": "enzw143",
+      "w": "sun",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "해, 태양",
+      "ex": "The sun is bright today.",
+      "exm": "오늘은 해가 밝아요."
+     },
+     {
+      "id": "enzw144",
+      "w": "warm",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "따뜻한",
+      "ex": "It is warm in spring.",
+      "exm": "봄에는 따뜻해요."
+     },
+     {
+      "id": "enzw145",
+      "w": "cool",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "선선한, 시원한",
+      "ex": "The evening air is cool.",
+      "exm": "저녁 공기가 선선해요."
+     },
+     {
+      "id": "enzw146",
+      "w": "umbrella",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "우산",
+      "ex": "Take an umbrella with you.",
+      "exm": "우산을 챙겨 가세요."
+     },
+     {
+      "id": "enzw147",
+      "w": "spring",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "봄",
+      "ex": "Spring is my favorite season.",
+      "exm": "봄은 내가 가장 좋아하는 계절이에요."
+     },
+     {
+      "id": "enzw148",
+      "w": "summer",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "여름",
+      "ex": "Summer is hot in Korea.",
+      "exm": "한국의 여름은 더워요."
+     },
+     {
+      "id": "enzw149",
+      "w": "fall",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "가을",
+      "ex": "The leaves turn red in fall.",
+      "exm": "가을에는 나뭇잎이 붉게 물들어요."
+     },
+     {
+      "id": "enzw150",
+      "w": "winter",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "겨울",
+      "ex": "It snows a lot in winter.",
+      "exm": "겨울에는 눈이 많이 와요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enzs105",
+      "g": 0,
+      "ko": "오늘 아침은 바람이 차가워요.",
+      "t": "The wind is cold this morning.",
+      "r": ""
+     },
+     {
+      "id": "enzs106",
+      "g": 0,
+      "ko": "가을에는 바람이 많이 불어요.",
+      "t": "It is windy in fall.",
+      "r": ""
+     },
+     {
+      "id": "enzs107",
+      "g": 1,
+      "ko": "오늘은 해가 밝아요.",
+      "t": "The sun is bright today.",
+      "r": ""
+     },
+     {
+      "id": "enzs108",
+      "g": 1,
+      "ko": "봄에는 날씨가 맑아요.",
+      "t": "It is sunny in spring.",
+      "r": ""
+     },
+     {
+      "id": "enzs109",
+      "g": 2,
+      "ko": "하늘에 하얀 구름이 있어요.",
+      "t": "There is a white cloud in the sky.",
+      "r": ""
+     },
+     {
+      "id": "enzs110",
+      "g": 2,
+      "ko": "오늘은 흐리고 선선해요.",
+      "t": "It is cloudy and cool today.",
+      "r": ""
+     },
+     {
+      "id": "enzs111",
+      "g": 3,
+      "ko": "봄에는 따뜻해요.",
+      "t": "It is warm in spring.",
+      "r": ""
+     },
+     {
+      "id": "enzs112",
+      "g": 3,
+      "ko": "여름은 덥고 가을은 선선해요.",
+      "t": "Summer is hot and fall is cool.",
+      "r": ""
+     },
+     {
+      "id": "enzs113",
+      "g": 4,
+      "ko": "겨울 날씨는 어때요?",
+      "t": "What is the weather like in winter?",
+      "r": ""
+     },
+     {
+      "id": "enzs114",
+      "g": 4,
+      "ko": "오늘 날씨는 어때요? 우산을 챙겨 가세요.",
+      "t": "How is the weather today? Take an umbrella with you.",
+      "r": ""
+     }
+    ]
+   },
+   "eni": {
+    "grammars": [
+     {
+      "grammar": "for here vs to go",
+      "desc": "\"매장에서 먹기 vs 포장해서 가기\" (레스토랑·카페 주문)",
+      "detail": [
+       "<strong>형태</strong>: for here (Is this for here?) / to go (I would like this to go.)",
+       "<strong>뜻</strong>: for here는 가게에서 먹는 것, to go는 포장해서 가져가는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Is this for here?(드시고 가세요: 매장) / I would like the dessert to go.(후식은 포장해 주세요: 포장) — 가져가면 to go예요.",
+       "<strong>기본 예문</strong>: Is this for here? (드시고 가세요?) / One coffee to go, please. (커피 한 잔 포장해 주세요.)"
+      ]
+     },
+     {
+      "grammar": "How would you like vs How do you like",
+      "desc": "\"어떻게 해 드릴까요 vs 어떠세요\" (주문 방식 vs 감상)",
+      "detail": [
+       "<strong>형태</strong>: How would you like + 명사? (How would you like your tea?) / How do you like + 명사? (How do you like this soup?)",
+       "<strong>뜻</strong>: How would you like는 앞으로 해 드릴 방식을 묻고, How do you like는 이미 나온 것에 대한 감상을 물어요.",
+       "<strong>헷갈리는 포인트</strong>: How would you like your tea?(차는 어떻게 드릴까요: 주문) / How do you like this soup?(이 수프는 어떠세요: 감상) — 주문이면 would를 써요.",
+       "<strong>기본 예문</strong>: How would you like your tea? (차는 어떻게 드릴까요?) / How do you like this soup? (이 수프는 어떠세요?)"
+      ]
+     },
+     {
+      "grammar": "take an order vs take a seat",
+      "desc": "\"주문을 받다 vs 자리에 앉다\" (take + 명사)",
+      "detail": [
+       "<strong>형태</strong>: take an order (The waiter took an order.) / take a seat (Please take a seat.)",
+       "<strong>뜻</strong>: take an order는 주문을 받는 것, take a seat는 자리에 앉는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The waitress took our order.(여자 종업원이 우리 주문을 받았다: 주문) / Please take a seat by the window.(창가 자리에 앉으세요: 착석) — 자리에 앉는 것은 take a seat예요.",
+       "<strong>기본 예문</strong>: The waiter came to take our order. (웨이터가 우리 주문을 받으러 왔어요.) / Please take a seat over there. (저쪽 자리에 앉아 주세요.)"
+      ]
+     },
+     {
+      "grammar": "tip vs bill",
+      "desc": "\"팁 vs 계산서\" (계산과 관련된 말)",
+      "detail": [
+       "<strong>형태</strong>: leave a tip (We left a tip.) / pay the bill (Could we have the bill?)",
+       "<strong>뜻</strong>: tip은 서비스에 대한 감사의 돈, bill은 음식값을 적은 계산서예요.",
+       "<strong>헷갈리는 포인트</strong>: We left a tip for the kind waiter.(친절한 웨이터에게 팁을 남겼다: 별도 감사 돈) / Could we have the bill?(계산서 좀 주시겠어요: 낼 금액) — 낼 금액표는 bill이에요.",
+       "<strong>기본 예문</strong>: How much should I leave as a tip? (팁으로 얼마를 남겨야 해요?) / The bill was thirty dollars. (계산서는 30달러였어요.)"
+      ]
+     },
+     {
+      "grammar": "order vs ask",
+      "desc": "\"주문하다 vs 묻다\" (음식점에서)",
+      "detail": [
+       "<strong>형태</strong>: order + 음식 (I ordered a dish.) / ask + 사람 + for + 물건 (I asked the waiter for a napkin.)",
+       "<strong>뜻</strong>: order는 음식을 고르는 것, ask는 사람에게 무언가를 달라고 묻는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I ordered a spicy dish.(매운 요리를 주문했다: 주문) / I asked the waiter for a napkin.(웨이터에게 냅킨을 달라고 했다: 질문) — 음식을 고르면 order예요.",
+       "<strong>기본 예문</strong>: We ordered two dishes and a beverage. (우리는 요리 두 개와 음료를 주문했어요.) / She asked the waiter for a plate. (그녀는 웨이터에게 접시를 달라고 했어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "eniw141",
+      "w": "waiter",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "웨이터, 남자 종업원",
+      "ex": "The waiter brought us a menu.",
+      "exm": "웨이터가 우리에게 메뉴를 가져왔어요."
+     },
+     {
+      "id": "eniw142",
+      "w": "waitress",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "여자 종업원",
+      "ex": "The waitress took our order.",
+      "exm": "여자 종업원이 우리 주문을 받았어요."
+     },
+     {
+      "id": "eniw143",
+      "w": "tip",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "팁",
+      "ex": "We left a tip on the table.",
+      "exm": "우리는 탁자에 팁을 두고 왔어요."
+     },
+     {
+      "id": "eniw144",
+      "w": "bill",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "계산서",
+      "ex": "Could we have the bill, please?",
+      "exm": "계산서 좀 주시겠어요?"
+     },
+     {
+      "id": "eniw145",
+      "w": "dish",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "요리",
+      "ex": "This dish is very popular here.",
+      "exm": "이 요리는 여기서 아주 인기가 많아요."
+     },
+     {
+      "id": "eniw146",
+      "w": "dessert",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "후식, 디저트",
+      "ex": "We ordered ice cream for dessert.",
+      "exm": "우리는 후식으로 아이스크림을 주문했어요."
+     },
+     {
+      "id": "eniw147",
+      "w": "beverage",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "음료",
+      "ex": "The beverage is not included in the meal.",
+      "exm": "음료는 식사에 포함되지 않아요."
+     },
+     {
+      "id": "eniw148",
+      "w": "spicy",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "매운",
+      "ex": "This soup is too spicy for me.",
+      "exm": "이 수프는 제게 너무 매워요."
+     },
+     {
+      "id": "eniw149",
+      "w": "napkin",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "냅킨",
+      "ex": "Please put a napkin on your lap.",
+      "exm": "냅킨을 무릎에 올려놓으세요."
+     },
+     {
+      "id": "eniw150",
+      "w": "plate",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "접시",
+      "ex": "The plate is hot, so be careful.",
+      "exm": "접시가 뜨거우니 조심하세요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enis105",
+      "g": 0,
+      "ko": "드시고 가세요, 아니면 포장해 가세요?",
+      "t": "Is this for here or to go?",
+      "r": ""
+     },
+     {
+      "id": "enis106",
+      "g": 0,
+      "ko": "후식은 포장해 가겠습니다.",
+      "t": "I would like the dessert to go.",
+      "r": ""
+     },
+     {
+      "id": "enis107",
+      "g": 1,
+      "ko": "음료는 어떻게 드릴까요?",
+      "t": "How would you like your beverage?",
+      "r": ""
+     },
+     {
+      "id": "enis108",
+      "g": 1,
+      "ko": "이 매운 요리는 어떠세요?",
+      "t": "How do you like this spicy dish?",
+      "r": ""
+     },
+     {
+      "id": "enis109",
+      "g": 2,
+      "ko": "웨이터가 곧 주문을 받을 거예요.",
+      "t": "The waiter will take your order soon.",
+      "r": ""
+     },
+     {
+      "id": "enis110",
+      "g": 2,
+      "ko": "창가 자리에 앉으세요.",
+      "t": "Please take a seat by the window.",
+      "r": ""
+     },
+     {
+      "id": "enis111",
+      "g": 3,
+      "ko": "우리는 탁자 위에 팁을 남겼어요.",
+      "t": "We left a tip on the table.",
+      "r": ""
+     },
+     {
+      "id": "enis112",
+      "g": 3,
+      "ko": "계산서 좀 주시겠어요?",
+      "t": "Could we have the bill, please?",
+      "r": ""
+     },
+     {
+      "id": "enis113",
+      "g": 4,
+      "ko": "그녀는 웨이터에게 냅킨을 달라고 했어요.",
+      "t": "She asked the waiter for a napkin.",
+      "r": ""
+     },
+     {
+      "id": "enis114",
+      "g": 4,
+      "ko": "여자 종업원이 우리에게 접시를 가져다주었어요.",
+      "t": "The waitress brought us a plate.",
+      "r": ""
+     }
+    ]
+   },
+   "en": {
+    "grammars": [
+     {
+      "grammar": "reuse vs recycle",
+      "desc": "\"다시 쓰다 vs 재활용하다\" (그대로 쓰기 vs 새것으로 되살리기)",
+      "detail": [
+       "<strong>형태</strong>: reuse + 물건 (We reuse shopping bags.) / recycle + 물건 (The city recycles plastic bottles.)",
+       "<strong>뜻</strong>: reuse는 같은 모양 그대로 여러 번 쓰는 것, recycle은 재료를 다시 가공해 새 물건을 만드는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: We reuse the same bottle every day.(같은 병을 매일 다시 쓴다: 그대로) / We recycle old paper into new notebooks.(헌 종이를 새 공책으로 재활용한다: 가공) — 가공해서 새것이 되면 recycle이에요.",
+       "<strong>기본 예문</strong>: We reuse shopping bags at home. (우리는 집에서 장바구니를 다시 써요.) / The city recycles plastic bottles. (도시는 플라스틱병을 재활용해요.)"
+      ]
+     },
+     {
+      "grammar": "litter vs trash",
+      "desc": "\"길에 버린 쓰레기 vs 쓰레기\" (버리는 행동 vs 쓰레기 자체)",
+      "detail": [
+       "<strong>형태</strong>: litter (Do not litter.) / trash (Put the trash in the bin.)",
+       "<strong>뜻</strong>: litter는 공공장소에 버린 쓰레기·버리는 행동, trash는 집·가게에서 나온 쓰레기 일반이에요.",
+       "<strong>헷갈리는 포인트</strong>: Do not leave litter in the park.(공원에 쓰레기를 버리지 마세요: 버린 것) / Put the trash in that bin.(쓰레기는 저 통에 버리세요: 쓰레기 일반) — 버리는 행동이면 litter예요.",
+       "<strong>기본 예문</strong>: Never litter on the street. (거리에 쓰레기를 버리지 마세요.) / The trash is full, so take it out. (쓰레기가 가득 차서 내다 버려야 해요.)"
+      ]
+     },
+     {
+      "grammar": "wildlife vs wild animals",
+      "desc": "\"야생 동물 (총칭) vs 야생 동물들 (개별)\" (단수 취급 vs 셀 수 있음)",
+      "detail": [
+       "<strong>형태</strong>: wildlife는 셀 수 없는 단수 취급 (The forest is full of wildlife.) / wild animals는 복수 명사 (We must protect wild animals.)",
+       "<strong>뜻</strong>: wildlife는 모든 야생 동물을 한데 묶은 말, wild animals는 한 마리 한 마리를 가리키는 말이에요.",
+       "<strong>헷갈리는 포인트</strong>: This park is full of wildlife.(이 공원에는 야생 동물이 가득하다: 총칭) / We must protect wild animals.(우리는 야생 동물을 보호해야 한다: 개별 복수) — 종류 전체를 말하면 wildlife예요.",
+       "<strong>기본 예문</strong>: This park is full of wildlife. (이 공원에는 야생 동물이 가득해요.) / We must protect wild animals near the ocean. (우리는 바다 근처 야생 동물을 보호해야 해요.)"
+      ]
+     },
+     {
+      "grammar": "renewable vs nonrenewable",
+      "desc": "\"재생 가능한 vs 재생 불가능한\" (다시 채워짐 vs 한 번뿐)",
+      "detail": [
+       "<strong>형태</strong>: renewable + energy·resource (Solar power is a renewable source.) / nonrenewable + energy·resource (Oil is a nonrenewable resource.)",
+       "<strong>뜻</strong>: renewable은 자연이 다시 채워 주는 것, nonrenewable은 한 번 쓰면 다시 생기지 않는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Solar power is a renewable source.(태양광은 재생 가능한 에너지원이다: 다시 채워짐) / Oil is a nonrenewable resource.(석유는 재생 불가능한 자원이다: 한 번뿐) — 다시 채워지지 않으면 nonrenewable이에요.",
+       "<strong>기본 예문</strong>: Solar power is a renewable source of energy. (태양광은 재생 가능한 에너지원이에요.) / Oil and coal are nonrenewable resources. (석유와 석탄은 재생 불가능한 자원이에요.)"
+      ]
+     },
+     {
+      "grammar": "electricity vs electric",
+      "desc": "\"전기 (명사) vs 전기의 (형용사)\" (명사 vs 수식어)",
+      "detail": [
+       "<strong>형태</strong>: electricity는 명사 (We save electricity.) / electric는 명사 앞 형용사 (an electric bus)",
+       "<strong>뜻</strong>: electricity는 ‘전기’라는 것, electric은 ‘전기로 움직이는’이라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: We save electricity by using less power.(전기를 덜 써서 아낀다: 명사) / There are more electric buses.(전기 버스가 더 많아지고 있다: 형용사) — 명사 앞에서 꾸미면 electric이에요.",
+       "<strong>기본 예문</strong>: We save electricity by using less power. (우리는 전기를 덜 써서 아껴요.) / The city has many electric buses. (도시에는 전기 버스가 많아요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "ew241",
+      "w": "reuse",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "재사용하다, 다시 쓰다",
+      "ex": "We reuse old bottles at home.",
+      "exm": "우리는 집에서 오래된 병을 재사용해요."
+     },
+     {
+      "id": "ew242",
+      "w": "wildlife",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "야생 동물",
+      "ex": "The forest is full of wildlife.",
+      "exm": "그 숲에는 야생 동물이 가득해요."
+     },
+     {
+      "id": "ew243",
+      "w": "forest",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "숲",
+      "ex": "The forest is quiet in the morning.",
+      "exm": "아침에는 숲이 조용해요."
+     },
+     {
+      "id": "ew244",
+      "w": "ocean",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "바다",
+      "ex": "Plastic trash harms the ocean.",
+      "exm": "플라스틱 쓰레기는 바다를 해쳐요."
+     },
+     {
+      "id": "ew245",
+      "w": "trash",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "쓰레기",
+      "ex": "Please put the trash in the bin.",
+      "exm": "쓰레기는 통에 버려 주세요."
+     },
+     {
+      "id": "ew246",
+      "w": "litter",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "길에 버린 쓰레기",
+      "ex": "Do not leave litter in the park.",
+      "exm": "공원에 쓰레기를 버리지 마세요."
+     },
+     {
+      "id": "ew247",
+      "w": "greenhouse",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "온실",
+      "ex": "The greenhouse gas problem is serious.",
+      "exm": "온실가스 문제는 심각해요."
+     },
+     {
+      "id": "ew248",
+      "w": "renewable",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "재생 가능한",
+      "ex": "Solar power is a renewable energy source.",
+      "exm": "태양광은 재생 가능한 에너지원이에요."
+     },
+     {
+      "id": "ew249",
+      "w": "electricity",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "전기",
+      "ex": "We save electricity by turning off lights.",
+      "exm": "우리는 불을 꺼서 전기를 아껴요."
+     },
+     {
+      "id": "ew250",
+      "w": "smog",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "스모그",
+      "ex": "The smog is thick in the city today.",
+      "exm": "오늘 도시에는 스모그가 짙어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "es113",
+      "g": 0,
+      "ko": "우리는 집에서 오래된 병을 다시 써요.",
+      "t": "We reuse old bottles at home.",
+      "r": ""
+     },
+     {
+      "id": "es114",
+      "g": 0,
+      "ko": "도시는 플라스틱을 새 의자로 재활용해요.",
+      "t": "The city recycles plastic into new chairs.",
+      "r": ""
+     },
+     {
+      "id": "es115",
+      "g": 1,
+      "ko": "공원에 쓰레기를 버리지 마세요.",
+      "t": "Do not leave litter in the park.",
+      "r": ""
+     },
+     {
+      "id": "es116",
+      "g": 1,
+      "ko": "쓰레기는 저 통에 버려 주세요.",
+      "t": "Please put the trash in that bin.",
+      "r": ""
+     },
+     {
+      "id": "es117",
+      "g": 2,
+      "ko": "그 숲에는 야생 동물이 가득해요.",
+      "t": "The forest is full of wildlife.",
+      "r": ""
+     },
+     {
+      "id": "es118",
+      "g": 2,
+      "ko": "우리는 바다에 사는 야생 동물을 보호해야 해요.",
+      "t": "We must protect the wildlife in the ocean.",
+      "r": ""
+     },
+     {
+      "id": "es119",
+      "g": 3,
+      "ko": "우리는 재생 가능한 에너지로 온실가스를 줄일 수 있어요.",
+      "t": "We can reduce greenhouse gas with renewable energy.",
+      "r": ""
+     },
+     {
+      "id": "es120",
+      "g": 3,
+      "ko": "오늘 도시에는 스모그가 짙어요.",
+      "t": "The smog is thick in the city today.",
+      "r": ""
+     },
+     {
+      "id": "es121",
+      "g": 4,
+      "ko": "우리는 불을 꺼서 전기를 아껴요.",
+      "t": "We save electricity by turning off lights.",
+      "r": ""
+     },
+     {
+      "id": "es122",
+      "g": 4,
+      "ko": "도시에는 전기 버스가 점점 더 많아지고 있어요.",
+      "t": "There are more and more electric buses in the city.",
+      "r": ""
+     }
+    ]
+   },
+   "enm": {
+    "grammars": [
+     {
+      "grammar": "prescribe vs proscribe",
+      "desc": "\"처방·지시하다 vs 금지하다\" (pre- vs pro-)",
+      "detail": [
+       "<strong>형태</strong>: prescribe + 약·규칙 (The doctor prescribes medicine.) / proscribe + 행위 (The rule proscribes smoking.)",
+       "<strong>뜻</strong>: prescribe는 약을 처방하거나 규칙으로 정하는 것, proscribe는 법으로 금지하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The doctor prescribed a new medicine.(의사가 새 약을 처방했다: 허용·지시) / The regulation proscribes smoking inside.(규정은 실내 흡연을 금지한다: 금지) — 금지면 proscribe예요.",
+       "<strong>기본 예문</strong>: The doctor prescribed a new medicine. (의사가 새 약을 처방했어요.) / The rule proscribes parking in front of the gate. (그 규칙은 정문 앞 주차를 금지해요.)"
+      ]
+     },
+     {
+      "grammar": "council vs counsel",
+      "desc": "\"의회·위원회 vs 조언\" (council은 사람들, counsel은 조언)",
+      "detail": [
+       "<strong>형태</strong>: council은 명사 (The city council met.) / counsel은 명사·동사 (ask for counsel)",
+       "<strong>뜻</strong>: council은 사람들이 모인 의회·위원회, counsel은 조언이나 조언을 구하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The city council met on Monday.(시의회가 월요일에 열렸다: 사람들) / He asked his lawyer for counsel.(그는 변호사에게 조언을 구했다: 조언) — 조언이면 counsel이에요.",
+       "<strong>기본 예문</strong>: The city council met on Monday. (시의회가 월요일에 열렸어요.) / He asked his lawyer for counsel. (그는 변호사에게 조언을 구했어요.)"
+      ]
+     },
+     {
+      "grammar": "allusion vs illusion",
+      "desc": "\"넌지시 언급 vs 착각\" (allude의 명사 vs 착각)",
+      "detail": [
+       "<strong>형태</strong>: make an allusion to + 명사 (an allusion to the old policy) / create an illusion of + 명사 (an illusion of water)",
+       "<strong>뜻</strong>: allusion은 대상을 직접 말하지 않고 넌지시 가리키는 것, illusion은 실제와 다른 착각·환상이에요.",
+       "<strong>헷갈리는 포인트</strong>: Her speech included an allusion to the old policy.(그녀의 연설에는 옛 정책을 넌지시 언급하는 말이 있었다: 언급) / The light creates an illusion of water on the road.(그 빛은 도로에 물이 있는 듯한 착각을 만든다: 착각) — 착각이면 illusion이에요.",
+       "<strong>기본 예문</strong>: Her speech included an allusion to the old policy. (그녀의 연설에는 옛 정책을 넌지시 언급하는 말이 있었어요.) / The light creates an illusion of water on the road. (그 빛은 도로에 물이 있는 듯한 착각을 만들어요.)"
+      ]
+     },
+     {
+      "grammar": "persecute vs prosecute",
+      "desc": "\"박해하다 vs 기소하다\" (persecute는 괴롭힘, prosecute는 법적 기소)",
+      "detail": [
+       "<strong>형태</strong>: persecute + 사람 (persecute workers) / prosecute + 사람 + for + 죄 (prosecute him for fraud)",
+       "<strong>뜻</strong>: persecute는 사람을 계속 괴롭히고 박해하는 것, prosecute는 법원에 고소해 재판에 넘기는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The law protects workers from anyone who tries to persecute them.(법은 근로자를 박해하려는 누구로부터도 보호한다: 괴롭힘) / The firm will prosecute the former manager for fraud.(회사는 사기를 친 전 매니저를 기소할 것이다: 법적 기소) — 법정에 넘기면 prosecute예요.",
+       "<strong>기본 예문</strong>: The law protects workers from anyone who tries to persecute them. (법은 근로자를 박해하려는 누구로부터도 보호해요.) / The firm will prosecute the former manager for fraud. (회사는 사기를 친 전 매니저를 기소할 거예요.)"
+      ]
+     },
+     {
+      "grammar": "receptive vs recipient",
+      "desc": "\"잘 받아들이는 vs 받는 사람\" (receptive는 형용사, recipient는 명사)",
+      "detail": [
+       "<strong>형태</strong>: be receptive to + 명사 (was receptive to the new plan) / recipient of + 명사 (the recipient of the package)",
+       "<strong>뜻</strong>: receptive는 새로운 것을 잘 받아들이는 태도, recipient는 물건을 받는 사람이에요.",
+       "<strong>헷갈리는 포인트</strong>: The audience was receptive to the new plan.(청중은 새 계획을 잘 받아들였다: 태도) / Please write the name of the recipient on the box.(상자에 받는 사람의 이름을 적어 주세요: 사람) — 받는 사람은 recipient예요.",
+       "<strong>기본 예문</strong>: The audience was receptive to the new plan. (청중은 새 계획을 잘 받아들였어요.) / Please write the name of the recipient on the box. (상자에 받는 사람의 이름을 적어 주세요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enmw141",
+      "w": "prescribe",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "처방하다, 규정하다",
+      "ex": "The doctor decided to prescribe a new medicine.",
+      "exm": "의사는 새 약을 처방하기로 했어요."
+     },
+     {
+      "id": "enmw142",
+      "w": "proscribe",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "금지하다",
+      "ex": "The company proscribes using phones in the lab.",
+      "exm": "회사는 실험실에서 휴대폰 사용을 금지해요."
+     },
+     {
+      "id": "enmw143",
+      "w": "council",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "위원회, 의회",
+      "ex": "The city council approved the new budget.",
+      "exm": "시의회가 새 예산을 승인했어요."
+     },
+     {
+      "id": "enmw144",
+      "w": "counsel",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "조언, 변호사",
+      "ex": "She asked her lawyer for counsel.",
+      "exm": "그녀는 변호사에게 조언을 구했어요."
+     },
+     {
+      "id": "enmw145",
+      "w": "allusion",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "암시, 넌지시 언급",
+      "ex": "His speech made an allusion to the old contract.",
+      "exm": "그의 연설은 오래된 계약을 넌지시 언급했어요."
+     },
+     {
+      "id": "enmw146",
+      "w": "illusion",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "착각, 환상",
+      "ex": "The mirror creates an illusion of a bigger room.",
+      "exm": "그 거울은 방이 더 커 보이는 착각을 만들어요."
+     },
+     {
+      "id": "enmw147",
+      "w": "persecute",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "박해하다",
+      "ex": "The law does not allow anyone to persecute workers.",
+      "exm": "법은 누구도 근로자를 박해하도록 허용하지 않아요."
+     },
+     {
+      "id": "enmw148",
+      "w": "prosecute",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "기소하다",
+      "ex": "The firm decided to prosecute the former manager.",
+      "exm": "회사는 전 매니저를 기소하기로 했어요."
+     },
+     {
+      "id": "enmw149",
+      "w": "receptive",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "잘 받아들이는, 수용적인",
+      "ex": "The team was receptive to the new idea.",
+      "exm": "팀은 새 아이디어를 잘 받아들였어요."
+     },
+     {
+      "id": "enmw150",
+      "w": "recipient",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "수령인, 받는 사람",
+      "ex": "Please confirm the recipient of the package.",
+      "exm": "소포의 수령인을 확인해 주세요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enms105",
+      "g": 0,
+      "ko": "의사는 새 약을 처방하기로 했어요.",
+      "t": "The doctor decided to prescribe a new medicine.",
+      "r": ""
+     },
+     {
+      "id": "enms106",
+      "g": 0,
+      "ko": "회사는 실험실에서 휴대폰 사용을 금지해요.",
+      "t": "The company proscribes using phones in the lab.",
+      "r": ""
+     },
+     {
+      "id": "enms107",
+      "g": 1,
+      "ko": "시의회가 새 예산을 승인했어요.",
+      "t": "The city council approved the new budget.",
+      "r": ""
+     },
+     {
+      "id": "enms108",
+      "g": 1,
+      "ko": "그녀는 변호사에게 조언을 구했어요.",
+      "t": "She asked her lawyer for counsel.",
+      "r": ""
+     },
+     {
+      "id": "enms109",
+      "g": 2,
+      "ko": "그의 연설은 오래된 계약을 넌지시 언급했어요.",
+      "t": "His speech made an allusion to the old contract.",
+      "r": ""
+     },
+     {
+      "id": "enms110",
+      "g": 2,
+      "ko": "그 거울은 방이 더 커 보이는 착각을 만들어요.",
+      "t": "The mirror creates an illusion of a bigger room.",
+      "r": ""
+     },
+     {
+      "id": "enms111",
+      "g": 3,
+      "ko": "법은 누구도 근로자를 박해하도록 허용하지 않아요.",
+      "t": "The law does not allow anyone to persecute workers.",
+      "r": ""
+     },
+     {
+      "id": "enms112",
+      "g": 3,
+      "ko": "회사는 전 매니저를 기소하기로 했어요.",
+      "t": "The firm decided to prosecute the former manager.",
+      "r": ""
+     },
+     {
+      "id": "enms113",
+      "g": 4,
+      "ko": "팀은 새 아이디어를 잘 받아들였어요.",
+      "t": "The team was receptive to the new idea.",
+      "r": ""
+     },
+     {
+      "id": "enms114",
+      "g": 4,
+      "ko": "소포의 수령인을 확인해 주세요.",
+      "t": "Please confirm the recipient of the package.",
+      "r": ""
+     }
+    ]
+   },
+   "ena": {
+    "grammars": [
+     {
+      "grammar": "pragmatic vs dogmatic",
+      "desc": "\"실용적인 vs 독단적인\" (현실 해결 vs 원칙 고집)",
+      "detail": [
+       "<strong>형태</strong>: pragmatic + 명사·사람 (a pragmatic approach) / dogmatic + 명사·사람 (a dogmatic style)",
+       "<strong>뜻</strong>: pragmatic은 현실의 결과를 중시하는 것, dogmatic은 자기 원칙만 옳다고 고집하는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Her pragmatic approach solved the problem.(그녀의 실용적인 접근이 문제를 풀었다: 현실) / The manager's dogmatic style discouraged new ideas.(매니저의 독단적 방식이 새 아이디어를 위축시켰다: 원칙 고집) — 원칙만 고집하면 dogmatic이에요.",
+       "<strong>기본 예문</strong>: A pragmatic plan focuses on real results. (실용적인 계획은 실제 결과에 집중해요.) / A dogmatic leader rarely changes his mind. (독단적인 리더는 좀처럼 생각을 바꾸지 않아요.)"
+      ]
+     },
+     {
+      "grammar": "ambiguous vs ambivalent",
+      "desc": "\"모호한 vs 양가적인\" (뜻이 애매 vs 감정이 두 갈래)",
+      "detail": [
+       "<strong>형태</strong>: ambiguous + 말·문장 (an ambiguous sentence) / ambivalent + about·toward + 대상 (ambivalent about the offer)",
+       "<strong>뜻</strong>: ambiguous는 뜻이 여러 가지로 해석돼 애매한 것, ambivalent는 사랑과 싫음처럼 반대 감정이 함께 있는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The contract wording was ambiguous.(계약 문구가 모호했다: 뜻) / She felt ambivalent about leaving.(그녀는 떠나는 것에 양가적 감정을 느꼈다: 감정) — 감정이 두 갈래면 ambivalent예요.",
+       "<strong>기본 예문</strong>: The instructions were ambiguous and confused everyone. (지시문이 모호해서 모두를 혼란스럽게 했어요.) / She felt ambivalent about moving abroad: excited but also sad. (그녀는 해외 이사에 양가적 감정을 느꼈어요. 설레면서도 슬펐죠.)"
+      ]
+     },
+     {
+      "grammar": "skeptical vs cynical",
+      "desc": "\"회의적인 vs 냉소적인\" (의심 vs 사람 불신)",
+      "detail": [
+       "<strong>형태</strong>: be skeptical of·about + 명사 (skeptical of the forecast) / be cynical about + 명사 (cynical about people)",
+       "<strong>뜻</strong>: skeptical은 증거가 부족해 의심하는 것, cynical은 사람의 동기를 믿지 않고 비웃는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Investors were skeptical of the forecast.(투자자들은 전망을 의심했다: 증거 부족) / His cynical comment lowered the mood.(그의 냉소적인 말이 분위기를 가라앉혔다: 비웃음) — 비웃는 태도면 cynical이에요.",
+       "<strong>기본 예문</strong>: He was skeptical about the offer and asked for more proof. (그는 제안을 의심하며 증거를 더 요구했어요.) / Her cynical remark made the team lose hope. (그녀의 냉소적인 말이 팀의 희망을 꺾었어요.)"
+      ]
+     },
+     {
+      "grammar": "meticulous vs negligent",
+      "desc": "\"꼼꼼한 vs 태만한\" (세밀함 vs 소홀함)",
+      "detail": [
+       "<strong>형태</strong>: meticulous + 명사·사람 (meticulous records) / negligent + 사람·행동 (a negligent driver)",
+       "<strong>뜻</strong>: meticulous은 작은 것까지 세심하게 챙기는 것, negligent은 마땅히 할 일을 소홀히 해 놓치는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The auditor kept meticulous records.(감사자는 기록을 꼼꼼하게 남겼다: 세밀함) / The judge called the driver negligent.(판사는 운전자의 과실을 지적했다: 소홀함) — 일을 소홀히 하면 negligent예요.",
+       "<strong>기본 예문</strong>: The meticulous clerk checked every number twice. (꼼꼼한 직원은 모든 숫자를 두 번 확인했어요.) / The judge called the driver negligent for the crash. (판사는 그 사고에서 운전자의 과실을 지적했어요.)"
+      ]
+     },
+     {
+      "grammar": "astute vs obtuse",
+      "desc": "\"현명한 vs 둔감한\" (눈치 빠름 vs 느림)",
+      "detail": [
+       "<strong>형태</strong>: astute + 명사·사람 (an astute investor) / obtuse + 사람 (too obtuse to notice)",
+       "<strong>뜻</strong>: astute는 상황을 빠르게 읽는 현명함, obtuse는 눈치가 느리고 둔한 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: An astute reader notices small changes in the report.(현명한 독자는 보고서의 작은 변화를 알아차린다: 빠름) / He was too obtuse to understand the joke.(그는 너무 둔감해서 농담을 이해하지 못했다: 느림) — 눈치가 느리면 obtuse예요.",
+       "<strong>기본 예문</strong>: An astute reader notices small changes in the report. (현명한 독자는 보고서의 작은 변화를 알아차려요.) / He was too obtuse to understand the joke. (그는 너무 둔감해서 농담을 이해하지 못했어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enaw141",
+      "w": "pragmatic",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "실용적인",
+      "ex": "Her pragmatic approach solved the budget problem quickly.",
+      "exm": "그녀의 실용적인 접근이 예산 문제를 빨리 해결했어요."
+     },
+     {
+      "id": "enaw142",
+      "w": "dogmatic",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "독단적인",
+      "ex": "The manager's dogmatic style discouraged new ideas.",
+      "exm": "매니저의 독단적인 방식은 새 아이디어를 위축시켰어요."
+     },
+     {
+      "id": "enaw143",
+      "w": "ambiguous",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "모호한",
+      "ex": "The contract wording was ambiguous and caused a dispute.",
+      "exm": "계약 문구가 모호해서 분쟁이 생겼어요."
+     },
+     {
+      "id": "enaw144",
+      "w": "ambivalent",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "양가적인, 애매한 감정의",
+      "ex": "She felt ambivalent about leaving her old job.",
+      "exm": "그녀는 옛 직장을 떠나는 것에 양가적인 감정을 느꼈어요."
+     },
+     {
+      "id": "enaw145",
+      "w": "skeptical",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "회의적인",
+      "ex": "Investors were skeptical of the sudden forecast.",
+      "exm": "투자자들은 갑작스러운 전망에 회의적이었어요."
+     },
+     {
+      "id": "enaw146",
+      "w": "cynical",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "냉소적인",
+      "ex": "His cynical comment lowered the team's mood.",
+      "exm": "그의 냉소적인 말이 팀 분위기를 가라앉혔어요."
+     },
+     {
+      "id": "enaw147",
+      "w": "meticulous",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "꼼꼼한",
+      "ex": "The auditor kept meticulous records of every payment.",
+      "exm": "감사자는 모든 지출을 꼼꼼하게 기록했어요."
+     },
+     {
+      "id": "enaw148",
+      "w": "negligent",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "태만한, 부주의한",
+      "ex": "The court found the driver negligent in the accident.",
+      "exm": "법원은 사고에서 운전자에게 과실이 있다고 판단했어요."
+     },
+     {
+      "id": "enaw149",
+      "w": "astute",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "현명한, 눈치 빠른",
+      "ex": "An astute investor reads the market carefully.",
+      "exm": "현명한 투자자는 시장을 신중하게 읽어요."
+     },
+     {
+      "id": "enaw150",
+      "w": "obtuse",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "둔감한, 이해가 느린",
+      "ex": "He was too obtuse to notice the warning signs.",
+      "exm": "그는 너무 둔감해서 경고 신호를 눈치채지 못했어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enas105",
+      "g": 0,
+      "ko": "그녀의 실용적인 접근이 예산 문제를 빨리 해결했어요.",
+      "t": "Her pragmatic approach solved the budget problem quickly.",
+      "r": ""
+     },
+     {
+      "id": "enas106",
+      "g": 0,
+      "ko": "매니저의 독단적인 방식은 새 아이디어를 위축시켰어요.",
+      "t": "The manager's dogmatic style discouraged new ideas.",
+      "r": ""
+     },
+     {
+      "id": "enas107",
+      "g": 1,
+      "ko": "계약 문구가 모호해서 분쟁이 생겼어요.",
+      "t": "The contract wording was ambiguous and caused a dispute.",
+      "r": ""
+     },
+     {
+      "id": "enas108",
+      "g": 1,
+      "ko": "그녀는 옛 직장을 떠나는 것에 양가적인 감정을 느꼈어요.",
+      "t": "She felt ambivalent about leaving her old job.",
+      "r": ""
+     },
+     {
+      "id": "enas109",
+      "g": 2,
+      "ko": "투자자들은 갑작스러운 전망에 회의적이었어요.",
+      "t": "Investors were skeptical of the sudden forecast.",
+      "r": ""
+     },
+     {
+      "id": "enas110",
+      "g": 2,
+      "ko": "그의 냉소적인 말이 팀 분위기를 가라앉혔어요.",
+      "t": "His cynical comment lowered the team's mood.",
+      "r": ""
+     },
+     {
+      "id": "enas111",
+      "g": 3,
+      "ko": "감사자는 모든 지출을 꼼꼼하게 기록했어요.",
+      "t": "The auditor kept meticulous records of every payment.",
+      "r": ""
+     },
+     {
+      "id": "enas112",
+      "g": 3,
+      "ko": "법원은 사고에서 운전자에게 과실이 있다고 판단했어요.",
+      "t": "The court found the driver negligent in the accident.",
+      "r": ""
+     },
+     {
+      "id": "enas113",
+      "g": 4,
+      "ko": "현명한 투자자는 시장을 신중하게 읽어요.",
+      "t": "An astute investor reads the market carefully.",
+      "r": ""
+     },
+     {
+      "id": "enas114",
+      "g": 4,
+      "ko": "그는 너무 둔감해서 경고 신호를 눈치채지 못했어요.",
+      "t": "He was too obtuse to notice the warning signs.",
+      "r": ""
+     }
+    ]
+   }
+  },
+  "quizzes": {
+   "enz": [
+    {
+     "id": "enzq53",
+     "q": "It is ___ today. I need my umbrella.",
+     "choices": [
+      "rainy",
+      "rain",
+      "rains",
+      "rained"
+     ],
+     "ans": 0,
+     "exp": "날씨가 ‘비 오는’은 rainy예요."
+    },
+    {
+     "id": "enzq54",
+     "q": "The ___ is strong in winter.",
+     "choices": [
+      "wind",
+      "windy",
+      "sun",
+      "cloud"
+     ],
+     "ans": 0,
+     "exp": "‘바람’이라는 명사는 wind예요."
+    },
+    {
+     "id": "enzq55",
+     "q": "It is ___ in spring. The sky is clear.",
+     "choices": [
+      "sun",
+      "sunny",
+      "snow",
+      "cloud"
+     ],
+     "ans": 1,
+     "exp": "날씨가 ‘맑은’은 sunny예요."
+    },
+    {
+     "id": "enzq56",
+     "q": "It is ___ today. There are many gray clouds.",
+     "choices": [
+      "cloud",
+      "cloudy",
+      "sunny",
+      "windy"
+     ],
+     "ans": 1,
+     "exp": "날씨가 ‘흐린’은 cloudy예요."
+    },
+    {
+     "id": "enzq57",
+     "q": "The evening air is ___, not hot.",
+     "choices": [
+      "cold",
+      "cool",
+      "warm",
+      "boiling"
+     ],
+     "ans": 1,
+     "exp": "덥지 않고 선선하면 cool이에요."
+    }
+   ],
+   "eni": [
+    {
+     "id": "eniq53",
+     "q": "___ this for here or to go?",
+     "choices": [
+      "Is",
+      "Are",
+      "Do",
+      "Does"
+     ],
+     "ans": 0,
+     "exp": "‘이것’은 단수라서 Is this ~?예요."
+    },
+    {
+     "id": "eniq54",
+     "q": "How ___ you like your steak?",
+     "choices": [
+      "would",
+      "do",
+      "are",
+      "is"
+     ],
+     "ans": 0,
+     "exp": "주문 방식을 물을 때는 How would you like ~?예요."
+    },
+    {
+     "id": "eniq55",
+     "q": "Please take a ___ by the window.",
+     "choices": [
+      "seat",
+      "order",
+      "tip",
+      "bill"
+     ],
+     "ans": 0,
+     "exp": "자리에 앉다는 take a seat예요."
+    },
+    {
+     "id": "eniq56",
+     "q": "We left a ___ for the waitress.",
+     "choices": [
+      "tip",
+      "bill",
+      "plate",
+      "napkin"
+     ],
+     "ans": 0,
+     "exp": "서비스에 대한 감사의 돈은 tip이에요."
+    },
+    {
+     "id": "eniq57",
+     "q": "Could we have the ___, please?",
+     "choices": [
+      "bill",
+      "tip",
+      "dish",
+      "dessert"
+     ],
+     "ans": 0,
+     "exp": "낼 금액이 적힌 계산서는 bill이에요."
+    }
+   ],
+   "en": [
+    {
+     "id": "enq72",
+     "q": "We can ___ old jars as pencil holders.",
+     "choices": [
+      "reuse",
+      "recycle",
+      "litter",
+      "pollute"
+     ],
+     "ans": 0,
+     "exp": "모양 그대로 다시 쓰는 것은 reuse예요."
+    },
+    {
+     "id": "enq73",
+     "q": "Do not ___ in the park.",
+     "choices": [
+      "litter",
+      "reuse",
+      "recycle",
+      "save"
+     ],
+     "ans": 0,
+     "exp": "길·공원에 쓰레기를 버리는 것은 litter예요."
+    },
+    {
+     "id": "enq74",
+     "q": "Solar power is a ___ energy source.",
+     "choices": [
+      "renewable",
+      "renew",
+      "renewed",
+      "renewal"
+     ],
+     "ans": 0,
+     "exp": "재생 가능한은 renewable이에요."
+    },
+    {
+     "id": "enq75",
+     "q": "Turning off lights saves ___.",
+     "choices": [
+      "electricity",
+      "electric",
+      "electrician",
+      "electrical"
+     ],
+     "ans": 0,
+     "exp": "전기(명사)는 electricity예요."
+    },
+    {
+     "id": "enq76",
+     "q": "The forest is full of ___.",
+     "choices": [
+      "wildlife",
+      "wild",
+      "wildly",
+      "wilder"
+     ],
+     "ans": 0,
+     "exp": "야생 동물(총칭)은 wildlife예요."
+    }
+   ],
+   "enm": [
+    {
+     "id": "enmq59",
+     "q": "The new rule ___ smoking in all company cars.",
+     "choices": [
+      "proscribes",
+      "prescribes",
+      "subscribes",
+      "describes"
+     ],
+     "ans": 0,
+     "exp": "법·규칙으로 금지하는 것은 proscribe예요."
+    },
+    {
+     "id": "enmq60",
+     "q": "The ___ met to discuss the new budget.",
+     "choices": [
+      "council",
+      "counsel",
+      "console",
+      "cancel"
+     ],
+     "ans": 0,
+     "exp": "사람들이 모인 위원회·의회는 council이에요."
+    },
+    {
+     "id": "enmq61",
+     "q": "The dark window gave an ___ of a second room.",
+     "choices": [
+      "illusion",
+      "allusion",
+      "elusion",
+      "delusion"
+     ],
+     "ans": 0,
+     "exp": "착각·환상은 illusion이에요."
+    },
+    {
+     "id": "enmq62",
+     "q": "The company will ___ the former manager in court.",
+     "choices": [
+      "prosecute",
+      "persecute",
+      "execute",
+      "proclaim"
+     ],
+     "ans": 0,
+     "exp": "법정에서 기소하는 것은 prosecute예요."
+    },
+    {
+     "id": "enmq63",
+     "q": "Please sign as the ___ of this package.",
+     "choices": [
+      "recipient",
+      "receptive",
+      "receipt",
+      "recipe"
+     ],
+     "ans": 0,
+     "exp": "받는 사람은 recipient예요."
+    }
+   ],
+   "ena": [
+    {
+     "id": "enaq57",
+     "q": "Her ___ approach focused on practical results, not theory.",
+     "choices": [
+      "pragmatic",
+      "dogmatic",
+      "ambiguous",
+      "obtuse"
+     ],
+     "ans": 0,
+     "exp": "실용적인은 pragmatic이에요."
+    },
+    {
+     "id": "enaq58",
+     "q": "The instructions were ___ and confused everyone.",
+     "choices": [
+      "ambiguous",
+      "ambivalent",
+      "astute",
+      "meticulous"
+     ],
+     "ans": 0,
+     "exp": "뜻이 모호한은 ambiguous예요."
+    },
+    {
+     "id": "enaq59",
+     "q": "She felt ___ about moving abroad: excited but also sad.",
+     "choices": [
+      "ambivalent",
+      "ambiguous",
+      "skeptical",
+      "cynical"
+     ],
+     "ans": 0,
+     "exp": "두 가지 감정이 함께 드는 것은 ambivalent예요."
+    },
+    {
+     "id": "enaq60",
+     "q": "He was ___ about the offer and asked for more proof.",
+     "choices": [
+      "skeptical",
+      "cynical",
+      "negligent",
+      "obtuse"
+     ],
+     "ans": 0,
+     "exp": "의심하며 회의적인 것은 skeptical이에요."
+    },
+    {
+     "id": "enaq61",
+     "q": "The ___ clerk checked every number twice.",
+     "choices": [
+      "meticulous",
+      "negligent",
+      "cynical",
+      "obtuse"
+     ],
+     "ans": 0,
+     "exp": "꼼꼼한은 meticulous예요."
+    }
+   ]
+  }
+ },
+ "jp": {
+  "N1": {
+   "day": {
+    "grammars": [
+     {
+      "grammar": "〜と思いきや vs 〜かと思ったら (N1)",
+      "desc": "\"~인 줄 알았더니 vs ~했더니\" (기대 밖의 반전 vs 실제 회상)",
+      "detail": [
+       "<strong>접속</strong>: 문장 + と思いきや (高いと思いきや) / 동사 た형 + かと思ったら (取れたかと思ったら)",
+       "<strong>뜻</strong>: 둘 다 예상과 반대되는 결과를 말하지만, と思いきや는 놀람·문어적 표현, かと思ったら는 실제로 일어난 일 회상에 가까워요.",
+       "<strong>헷갈리는 포인트</strong>: 蓋然性が高いと思いきや、結果は逆だった(개연성이 높은 줄 알았더니 결과는 반대였다: 기대 밖) / 整合性が取れたかと思ったら、誤りが残っていた(정합성이 맞았나 했더니 오류가 남아 있었다: 실제 회상) — 실제로 겪은 일이면 かと思ったら예요.",
+       "<strong>기본 예문</strong>: 結論が出たと思いきや、新しい課題が浮上した。（결론이 나온 줄 알았더니 새 과제가 떠올랐다.） / 書類が届いたかと思ったら、中身は空だった。（서류가 도착했나 했더니 내용은 비어 있었다.）"
+      ]
+     },
+     {
+      "grammar": "〜なりとも vs 〜たりとも (N1)",
+      "desc": "\"~이라도 (최소한) vs ~조차 (하나도)\" (긍정 최소 vs 부정 최소)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + なりとも (知見なりとも) / 명사 + たりとも + 부정 (一分たりとも)",
+       "<strong>뜻</strong>: なりとも는 ‘아주 작은 것이라도’라는 최소한의 긍정, たりとも는 ‘~조차도 (안 된다)’라는 강한 부정이에요.",
+       "<strong>헷갈리는 포인트</strong>: 知見なりとも得られたら嬉しい(지견이라도 얻을 수 있으면 기쁘다: 최소한 긍정) / 一分たりとも無駄にできない(1분조차 허비할 수 없다: 강한 부정) — 뒤에 ない가 오면 たりとも예요.",
+       "<strong>기본 예문</strong>: 一言なりとも意見を聞かせてください。（한마디라도 의견을 들려 주세요.） / その日は一分たりとも席を離れなかった。（그날은 1분조차 자리를 뜨지 않았다.）"
+      ]
+     },
+     {
+      "grammar": "〜ごとき vs 〜ごとく (N1)",
+      "desc": "\"~따위 vs ~처럼·~같이\" (명사 수식 vs 부사)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + の + ごとき (素人のごとき) / 명사 + の + ごとく (水のごとく)",
+       "<strong>뜻</strong>: ごとき는 ‘~따위·~쯤’으로 명사를 꾸미고, ごとく는 ‘~처럼’으로 동작을 꾸며요. ごとし로 끝나면 문장이 돼요.",
+       "<strong>헷갈리는 포인트</strong>: 素人のごとき発言(초보자 따위의 발언: 명사 수식) / 水のごとく流れる(물처럼 흐른다: 부사) — 동사를 꾸미면 ごとく예요.",
+       "<strong>기본 예문</strong>: 彼のごとき専門家でも間違えることがある。（그 같은 전문가도 실수할 때가 있다.） / 本物のごとく巧みに作られている。（진품처럼 교묘하게 만들어져 있다.）"
+      ]
+     },
+     {
+      "grammar": "〜きらいがある vs 〜おそれがある (N1)",
+      "desc": "\"~하는 경향이 있다 (부정적) vs ~할 우려가 있다\" (성향 vs 위험)",
+      "detail": [
+       "<strong>접속</strong>: 동사 원형·ない형 + きらいがある (急ぐきらいがある) / 명사 の·동사 원형 + おそれがある (残るおそれがある)",
+       "<strong>뜻</strong>: きらいがある는 좋지 않은 성향이 있다는 것, おそれがある는 위험·우려가 든다는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: 結論を急ぐきらいがある(결론을 서두르는 경향이 있다: 성향) / 脆弱性が残るおそれがある(취약성이 남을 우려가 있다: 위험) — 위험이면 おそれがある예요.",
+       "<strong>기본 예문</strong>: この資料は細部を飛ばすきらいがある。（이 자료는 세부를 건너뛰는 경향이 있다.） / 抜け穴が残るおそれがあるため、再確認が必要だ。（허점이 남을 우려가 있어 재확인이 필요하다.）"
+      ]
+     },
+     {
+      "grammar": "〜てからというもの vs 〜てこのかた (N1)",
+      "desc": "\"~하고 나서 줄곧 vs ~한 이래 (격식)\" (변화 강조 vs 격식)",
+      "detail": [
+       "<strong>접속</strong>: 동사 て형 + からというもの (調べてからというもの) / 동사 て형 + このかた (担当してこのかた)",
+       "<strong>뜻</strong>: 둘 다 ‘~한 뒤로 줄곧’이지만, からというもの은 그 뒤 크게 달라졌다는 느낌, このかた는 격식 있는 글에서 ‘~한 이래’예요.",
+       "<strong>헷갈리는 포인트</strong>: 実効性を調べてからというもの、方針が変わった(실효성을 조사한 뒤로 줄곧 방침이 바뀌었다: 변화 강조) / 担当してこのかた、一度も遅れていない(담당한 이래 한 번도 늦지 않았다: 격식) — 격식 있는 글에는 このかた예요.",
+       "<strong>기본 예문</strong>: 新しい手法を取り入れてからというもの、作業が速くなった。（새 방식을 도입한 뒤로 줄곧 작업이 빨라졌다.） / 担当してこのかた、一度も事故は起きていない。（담당한 이래 한 번도 사고는 일어나지 않았다.）"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "jw141",
+      "w": "蓋然性",
+      "sub": "がいぜんせい",
+      "m": "개연성",
+      "ex": "その予測の蓋然性は高い。（그 예측의 개연성은 높다.）"
+     },
+     {
+      "id": "jw142",
+      "w": "実効性",
+      "sub": "じっこうせい",
+      "m": "실효성",
+      "ex": "対策の実効性を検証する必要がある。（대책의 실효성을 검증할 필요가 있다.）"
+     },
+     {
+      "id": "jw143",
+      "w": "妥当性",
+      "sub": "だとうせい",
+      "m": "타당성",
+      "ex": "提案の妥当性を慎重に判断すべきだ。（제안의 타당성을 신중히 판단해야 한다.）"
+     },
+     {
+      "id": "jw144",
+      "w": "整合性",
+      "sub": "せいごうせい",
+      "m": "정합성",
+      "ex": "資料の整合性に疑問が残る。（자료의 정합성에 의문이 남는다.）"
+     },
+     {
+      "id": "jw145",
+      "w": "脆弱性",
+      "sub": "ぜいじゃくせい",
+      "m": "취약성",
+      "ex": "システムの脆弱性を早急に補う必要がある。（시스템의 취약성을 조속히 보완할 필요가 있다.）"
+     },
+     {
+      "id": "jw146",
+      "w": "知見",
+      "sub": "ちけん",
+      "m": "지견, 지식·견해",
+      "ex": "現場から得た知見を共有する。（현장에서 얻은 지견을 공유한다.）"
+     },
+     {
+      "id": "jw147",
+      "w": "抜け穴",
+      "sub": "ぬけあな",
+      "m": "맹점, 허점",
+      "ex": "規則の抜け穴をふさぐよう見直す。（규칙의 허점을 막도록 재검토한다.）"
+     },
+     {
+      "id": "jw148",
+      "w": "眼目",
+      "sub": "がんもく",
+      "m": "급소, 요점",
+      "ex": "計画の眼目は費用の削減にある。（계획의 요점은 비용 절감에 있다.）"
+     },
+     {
+      "id": "jw149",
+      "w": "要諦",
+      "sub": "ようてい",
+      "m": "요체, 핵심",
+      "ex": "交渉の要諦は相手の立場を理解することだ。（협상의 요체는 상대의 입장을 이해하는 것이다.）"
+     },
+     {
+      "id": "jw150",
+      "w": "勘所",
+      "sub": "かんどころ",
+      "m": "요긴한 곳, 요점",
+      "ex": "業務の勘所を若手に伝える。（업무의 요점을 후배에게 전한다.）"
+     }
+    ],
+    "sents": [
+     {
+      "id": "js110",
+      "g": 0,
+      "ko": "개연성이 높은 줄 알았더니 결과는 반대였다.",
+      "t": "蓋然性が高いと思いきや、結果は逆だった。",
+      "r": "がいぜんせいがたかいとおもいきや、けっかはぎゃくだった。"
+     },
+     {
+      "id": "js111",
+      "g": 0,
+      "ko": "정합성이 맞았나 했더니 아직 오류가 남아 있었다.",
+      "t": "整合性が取れたかと思ったら、まだ誤りが残っていた。",
+      "r": "せいごうせいがとれたかとおもったら、まだあやまりがのこっていた。"
+     },
+     {
+      "id": "js112",
+      "g": 1,
+      "ko": "현장에서 얻은 지견이라도 함께 나누고 싶다.",
+      "t": "現場から得た知見なりとも共有したい。",
+      "r": "げんばからえたちけんなりともきょうゆうしたい。"
+     },
+     {
+      "id": "js113",
+      "g": 1,
+      "ko": "그날은 1분조차 자리를 뜰 수 없었다.",
+      "t": "その日は一分たりとも席を離れられなかった。",
+      "r": "そのひはいっぷんたりともせきをはなれられなかった。"
+     },
+     {
+      "id": "js114",
+      "g": 2,
+      "ko": "초보자 따위의 발언이라도 요체를 찌르는 경우가 있다.",
+      "t": "素人のごとき発言でも、要諦を突いていることがある。",
+      "r": "しろうとのごときはつげんでも、ようていをついていることがある。"
+     },
+     {
+      "id": "js115",
+      "g": 2,
+      "ko": "대책은 물처럼 현장에 스며들게 하지 않으면 실효성이 없다.",
+      "t": "対策は水のごとく現場に浸透させなければ実効性はない。",
+      "r": "たいさくはみずのごとくげんばにしんとうさせなければじっこうせいはない。"
+     },
+     {
+      "id": "js116",
+      "g": 3,
+      "ko": "결론을 서두르는 경향이 있으므로 타당성 확인을 생략하지 않도록 하겠다.",
+      "t": "結論を急ぐきらいがあるので、妥当性の確認を省かないようにしたい。",
+      "r": "けつろんをいそぐきらいがあるので、だとうせいのかくにんをはぶかないようにしたい。"
+     },
+     {
+      "id": "js117",
+      "g": 3,
+      "ko": "시스템의 취약성과 허점이 남을 우려가 있어 재확인이 필요하다.",
+      "t": "システムの脆弱性と抜け穴が残るおそれがあるため、再確認が必要だ。",
+      "r": "しすてむのぜいじゃくせいとぬけあながのこるおそれがあるため、さいかくにんがひつようだ。"
+     },
+     {
+      "id": "js118",
+      "g": 4,
+      "ko": "실효성을 조사한 뒤로 줄곧 계획의 요점이 분명해졌다.",
+      "t": "実効性を調べてからというもの、計画の眼目がはっきりした。",
+      "r": "じっこうせいをしらべてからというもの、けいかくのがんもくがはっきりした。"
+     },
+     {
+      "id": "js119",
+      "g": 4,
+      "ko": "담당한 이래 업무의 요점을 후배에게 전해 왔다.",
+      "t": "担当してこのかた、業務の勘所を若手に伝えてきた。",
+      "r": "たんとうしてこのかた、ぎょうむのかんどころをわかてにつたえてきた。"
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "jpq72",
+     "q": "「結論が出た___、新しい課題が浮上した。」 (인 줄 알았더니)",
+     "choices": [
+      "と思いきや",
+      "と思えば",
+      "かと思ったら",
+      "ともなく"
+     ],
+     "ans": 0,
+     "exp": "기대 밖의 반전은 〜と思いきや예요."
+    },
+    {
+     "id": "jpq73",
+     "q": "「一日___無駄にできない。」 (조차 — 강한 부정)",
+     "choices": [
+      "たりとも",
+      "なりとも",
+      "ごとき",
+      "ごとく"
+     ],
+     "ans": 0,
+     "exp": "부정과 함께 ‘~조차’는 〜たりとも예요."
+    },
+    {
+     "id": "jpq74",
+     "q": "「水の___流れる。」 (처럼 — 부사)",
+     "choices": [
+      "ごとく",
+      "ごとき",
+      "なりとも",
+      "たりとも"
+     ],
+     "ans": 0,
+     "exp": "동사를 꾸미는 ‘~처럼’은 〜ごとく예요."
+    },
+    {
+     "id": "jpq75",
+     "q": "「結論を急ぐ___がある。」 (경향 — 부정적 성향)",
+     "choices": [
+      "きらい",
+      "おそれ",
+      "はず",
+      "つもり"
+     ],
+     "ans": 0,
+     "exp": "좋지 않은 성향은 〜きらいがある예요."
+    },
+    {
+     "id": "jpq76",
+     "q": "「就任して___、一度も遅れていない。」 (한 이래 — 격식)",
+     "choices": [
+      "このかた",
+      "このごろ",
+      "このたび",
+      "このほど"
+     ],
+     "ans": 0,
+     "exp": "격식 있는 ‘~한 이래’는 〜てこのかた예요."
+    }
+   ]
+  }
+ },
+ "topics": {
+  "enz": "wind·sunny·cloudy·warm·cool",
+  "eni": "for here·to go·take an order·tip·bill",
+  "en": "reuse·recycle·litter·wildlife·renewable",
+  "enm": "prescribe·proscribe·council·counsel·allusion",
+  "ena": "pragmatic·dogmatic·ambiguous·ambivalent·skeptical",
+  "n5": "向こう·手前·奥·隅·そば",
+  "n4": "にする·とする·ていただく·なくちゃ·ばいい",
+  "n3": "うえに·うえで·つつ·に限って·にかけて",
+  "n2": "を踏まえて·を前提に·一方だ·ないものか·ともあれ",
+  "jp": "と思いきや·なりとも·ごとき·きらいがある·てこのかた"
+ }
+}
