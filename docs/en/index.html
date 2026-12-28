@@ -1254,7 +1254,7 @@ body.fx-focus-on { overflow: hidden; }
 .fx-focus-done-days { font-size: 13.5px; font-weight: 700; color: var(--ink-muted); }
 /* build 164: 단어 탭 필터 칩(오늘/★북마크/🔁오답/상세)이 390px 한 줄에 들어가게 */
 #wordFilterRow { flex-wrap: wrap; }
-#wordFilterRow .filter-btn { min-height: 40px; padding: 6px 8px; font-size: 12.5px; }
+#wordFilterRow .filter-btn { flex: 0 1 auto; white-space: nowrap; min-height: 40px; padding: 6px 9px; font-size: 12.5px; }
 .fx-focus-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; min-height: 360px; padding: 24px 10px; color: var(--ink-muted); font-size: 14.5px; font-weight: 600; line-height: 1.7; }
 .fx-focus-empty-emoji { font-size: 44px; line-height: 1; }
 
@@ -1692,7 +1692,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v164-d41ac38f8ed2';
+const APP_VERSION = 'lang-study-v164-81f30728a30d';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
