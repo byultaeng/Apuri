@@ -1,7 +1,8 @@
 {
- "date": "2026-12-28",
- "note": "Fluentia JP 📰 뉴스 탭 — 실제 NHK 뉴스 3건을 N5~N1 레벨별로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-28 날짜별 에디션.",
+ "date": "2026-12-29",
+ "note": "Fluentia JP 📰 뉴스 탭 — 실제 NHK 뉴스 3건을 N5~N1 레벨별로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-29 날짜별 에디션.",
  "dates": [
+  "2026-12-29",
   "2026-12-28",
   "2026-12-27",
   "2026-12-26",
@@ -18,6 +19,708 @@
   "2026-12-15"
  ],
  "byDate": {
+  "2026-12-29": {
+   "N5": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261229_n5_1",
+     "date": "2026-12-29",
+     "tag": "경제",
+     "emoji": "💴",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99079",
+     "sourceTitle": "2026年の食料品値上げは2年連続2万品目超に 減税前に値上げも",
+     "sourceTime": "2026-12-28 19:43",
+     "level": "N5",
+     "title": "食料品の値上げが多い",
+     "titleHtml": "<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>値上げ<rt>ねあげ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い",
+     "body": "今年、食料品の値段がたくさん上がりました。2万品目を超えました。来年も上がる食料品があります。",
+     "bodyHtml": "<ruby>今年<rt>ことし</rt></ruby>、<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>値段<rt>ねだん</rt></ruby>がたくさん<ruby>上<rt>あ</rt></ruby>がりました。<ruby>2万品目<rt>にまんひんもく</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えました。<ruby>来年<rt>らいねん</rt></ruby>も<ruby>上<rt>あ</rt></ruby>がる<ruby>食料品<rt>しょくりょうひん</rt></ruby>があります。",
+     "koTitle": "식료품 가격 인상이 많아",
+     "koBody": "올해 식료품 가격이 많이 올랐습니다. 2만 품목을 넘었습니다. 내년에도 오르는 식료품이 있습니다.",
+     "words": [
+      {
+       "w": "食料品",
+       "r": "しょくりょうひん",
+       "m": "식료품"
+      },
+      {
+       "w": "値上げ",
+       "r": "ねあげ",
+       "m": "가격 인상"
+      },
+      {
+       "w": "値段",
+       "r": "ねだん",
+       "m": "가격"
+      },
+      {
+       "w": "超える",
+       "r": "こえる",
+       "m": "넘다"
+      },
+      {
+       "w": "来年",
+       "r": "らいねん",
+       "m": "내년"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261229_n5_2",
+     "date": "2026-12-29",
+     "tag": "문화",
+     "emoji": "🐑",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99060",
+     "sourceTitle": "「うま」から「ひつじ」へ 牧場でえとの引き継ぎ 静岡 富士宮",
+     "sourceTime": "2026-12-28 18:46",
+     "level": "N5",
+     "title": "干支の「馬」から「羊」へ",
+     "titleHtml": "<ruby>干支<rt>えと</rt></ruby>の「<ruby>馬<rt>うま</rt></ruby>」から「<ruby>羊<rt>ひつじ</rt></ruby>」へ",
+     "body": "静岡県富士宮市の牧場で、干支の引き継ぎが行われました。今年の「馬」から来年の「羊」に代わります。牧場の人は「来年もよろしく」と言いました。",
+     "bodyHtml": "<ruby>静岡県<rt>しずおかけん</rt></ruby><ruby>富士宮市<rt>ふじのみやし</rt></ruby>の<ruby>牧場<rt>ぼくじょう</rt></ruby>で、<ruby>干支<rt>えと</rt></ruby>の<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎが<ruby>行<rt>おこな</rt></ruby>われました。<ruby>今年<rt>ことし</rt></ruby>の「<ruby>馬<rt>うま</rt></ruby>」から<ruby>来年<rt>らいねん</rt></ruby>の「<ruby>羊<rt>ひつじ</rt></ruby>」に<ruby>代<rt>か</rt></ruby>わります。<ruby>牧場<rt>ぼくじょう</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は「<ruby>来年<rt>らいねん</rt></ruby>もよろしく」と<ruby>言<rt>い</rt></ruby>いました。",
+     "koTitle": "간지 '말'에서 '양'으로",
+     "koBody": "시즈오카현 후지노미야시의 목장에서 간지 이어받기 행사가 열렸습니다. 올해 '말'에서 내년 '양'으로 바뀝니다. 목장 사람은 \"내년에도 잘 부탁해요\"라고 말했습니다.",
+     "words": [
+      {
+       "w": "干支",
+       "r": "えと",
+       "m": "간지, 띠"
+      },
+      {
+       "w": "牧場",
+       "r": "ぼくじょう",
+       "m": "목장"
+      },
+      {
+       "w": "引き継ぎ",
+       "r": "ひきつぎ",
+       "m": "인계, 이어받기"
+      },
+      {
+       "w": "来年",
+       "r": "らいねん",
+       "m": "내년"
+      },
+      {
+       "w": "代わる",
+       "r": "かわる",
+       "m": "바뀌다"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261229_n5_3",
+     "date": "2026-12-29",
+     "tag": "IT",
+     "emoji": "📜",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99086",
+     "sourceTitle": "中国「AI法」が審議入り 世界のルール作り主導もねらいか",
+     "sourceTime": "2026-12-28 19:23",
+     "level": "N5",
+     "title": "中国でAIの法律を話し合い始める",
+     "titleHtml": "<ruby>中国<rt>ちゅうごく</rt></ruby>でAIの<ruby>法律<rt>ほうりつ</rt></ruby>を<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>い<ruby>始<rt>はじ</rt></ruby>める",
+     "body": "中国で、AIの法律を作る話が始まりました。AIは、コンピューターが人間のように考える技術です。国はAIを安全に使えるようにしたいと言っています。",
+     "bodyHtml": "<ruby>中国<rt>ちゅうごく</rt></ruby>で、AIの<ruby>法律<rt>ほうりつ</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>話<rt>はなし</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まりました。AIは、コンピューターが<ruby>人間<rt>にんげん</rt></ruby>のように<ruby>考<rt>かんが</rt></ruby>える<ruby>技術<rt>ぎじゅつ</rt></ruby>です。<ruby>国<rt>くに</rt></ruby>はAIを<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えるようにしたいと<ruby>言<rt>い</rt></ruby>っています。",
+     "koTitle": "중국, AI 법률 논의 시작",
+     "koBody": "중국에서 AI 법을 만드는 논의가 시작됐습니다. AI는 컴퓨터가 인간처럼 생각하는 기술입니다. 중국은 AI를 안전하게 사용할 수 있게 하고 싶다고 말했습니다.",
+     "words": [
+      {
+       "w": "法律",
+       "r": "ほうりつ",
+       "m": "법률"
+      },
+      {
+       "w": "技術",
+       "r": "ぎじゅつ",
+       "m": "기술"
+      },
+      {
+       "w": "安全",
+       "r": "あんぜん",
+       "m": "안전"
+      },
+      {
+       "w": "人間",
+       "r": "にんげん",
+       "m": "인간"
+      },
+      {
+       "w": "始まる",
+       "r": "はじまる",
+       "m": "시작되다"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N4": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261229_n4_1",
+     "date": "2026-12-29",
+     "tag": "경제",
+     "emoji": "💴",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99079",
+     "sourceTitle": "2026年の食料品値上げは2年連続2万品目超に 減税前に値上げも",
+     "sourceTime": "2026-12-28 19:43",
+     "level": "N4",
+     "title": "食料品の値上げ 2年続けて2万品目を超える",
+     "titleHtml": "<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>値上<rt>ねあ</rt></ruby>げ <ruby>2年<rt>にねん</rt></ruby><ruby>続<rt>つづ</rt></ruby>けて<ruby>2万品目<rt>にまんひんもく</rt></ruby>を<ruby>超<rt>こ</rt></ruby>える",
+     "body": "今年、食料品の値上げは2万品目を超えました。2025年に続いて2年連続です。来年の4月に食料品の消費税が下がる前にも、値上げが予定されています。",
+     "bodyHtml": "<ruby>今年<rt>ことし</rt></ruby>、<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>値上<rt>ねあ</rt></ruby>げは<ruby>2万品目<rt>にまんひんもく</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えました。<ruby>2025年<rt>にせんにじゅうごねん</rt></ruby>に<ruby>続<rt>つづ</rt></ruby>いて<ruby>2年連続<rt>にねんれんぞく</rt></ruby>です。<ruby>来年<rt>らいねん</rt></ruby>の4<ruby>月<rt>がつ</rt></ruby>に<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>消費税<rt>しょうひぜい</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がる<ruby>前<rt>まえ</rt></ruby>にも、<ruby>値上<rt>ねあ</rt></ruby>げが<ruby>予定<rt>よてい</rt></ruby>されています。",
+     "koTitle": "식료품 가격 인상, 2년 연속 2만 품목 넘어",
+     "koBody": "올해 식료품 가격 인상은 2만 품목을 넘었습니다. 2025년에 이어 2년 연속입니다. 내년 4월 식료품 소비세가 내려가기 전에도 가격 인상이 예정되어 있습니다.",
+     "words": [
+      {
+       "w": "品目",
+       "r": "ひんもく",
+       "m": "품목"
+      },
+      {
+       "w": "連続",
+       "r": "れんぞく",
+       "m": "연속"
+      },
+      {
+       "w": "消費税",
+       "r": "しょうひぜい",
+       "m": "소비세"
+      },
+      {
+       "w": "予定",
+       "r": "よてい",
+       "m": "예정"
+      },
+      {
+       "w": "続く",
+       "r": "つづく",
+       "m": "계속되다"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261229_n4_2",
+     "date": "2026-12-29",
+     "tag": "문화",
+     "emoji": "🐑",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99060",
+     "sourceTitle": "「うま」から「ひつじ」へ 牧場でえとの引き継ぎ 静岡 富士宮",
+     "sourceTime": "2026-12-28 18:46",
+     "level": "N4",
+     "title": "静岡 富士宮の牧場で干支の引き継ぎ 「馬」から「羊」へ",
+     "titleHtml": "<ruby>静岡<rt>しずおか</rt></ruby> <ruby>富士宮<rt>ふじのみや</rt></ruby>の<ruby>牧場<rt>ぼくじょう</rt></ruby>で<ruby>干支<rt>えと</rt></ruby>の<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎ 「<ruby>馬<rt>うま</rt></ruby>」から「<ruby>羊<rt>ひつじ</rt></ruby>」へ",
+     "body": "新年を前に、静岡県富士宮市の観光牧場で、2026年の干支の「馬」から2027年の「羊」への引き継ぎ式が行われました。今年の「馬」を代表するポニーと来年の「羊」が、飼育員と一緒に登場しました。飼育員はポニーに掛けていた「今年の主役」と書かれたたすきを外し、羊に掛けました。",
+     "bodyHtml": "<ruby>新年<rt>しんねん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に、<ruby>静岡県<rt>しずおかけん</rt></ruby><ruby>富士宮市<rt>ふじのみやし</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby><ruby>牧場<rt>ぼくじょう</rt></ruby>で、<ruby>2026年<rt>にせんにじゅうろくねん</rt></ruby>の<ruby>干支<rt>えと</rt></ruby>の「<ruby>馬<rt>うま</rt></ruby>」から<ruby>2027年<rt>にせんにじゅうななねん</rt></ruby>の「<ruby>羊<rt>ひつじ</rt></ruby>」への<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎ<ruby>式<rt>しき</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われました。<ruby>今年<rt>ことし</rt></ruby>の「<ruby>馬<rt>うま</rt></ruby>」を<ruby>代表<rt>だいひょう</rt></ruby>するポニーと<ruby>来年<rt>らいねん</rt></ruby>の「<ruby>羊<rt>ひつじ</rt></ruby>」が、<ruby>飼育員<rt>しいくいん</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>登場<rt>とうじょう</rt></ruby>しました。<ruby>飼育員<rt>しいくいん</rt></ruby>はポニーに<ruby>掛<rt>か</rt></ruby>けていた「<ruby>今年<rt>ことし</rt></ruby>の<ruby>主役<rt>しゅやく</rt></ruby>」と<ruby>書<rt>か</rt></ruby>かれたたすきを<ruby>外<rt>はず</rt></ruby>し、<ruby>羊<rt>ひつじ</rt></ruby>に<ruby>掛<rt>か</rt></ruby>けました。",
+     "koTitle": "시즈오카 후지노미야 목장에서 간지 이어받기…'말'에서 '양'으로",
+     "koBody": "새해를 앞두고 시즈오카현 후지노미야시의 관광 목장에서 2026년 간지 '말'에서 2027년 '양'으로의 이어받기 행사가 열렸습니다. 올해 '말'을 대표하는 조랑말과 내년 '양'이 사육사와 함께 등장했습니다. 사육사는 조랑말에게 걸려 있던 '올해의 주인공'이라고 적힌 띠를 떼어 양에게 걸었습니다.",
+     "words": [
+      {
+       "w": "新年",
+       "r": "しんねん",
+       "m": "새해"
+      },
+      {
+       "w": "観光",
+       "r": "かんこう",
+       "m": "관광"
+      },
+      {
+       "w": "飼育員",
+       "r": "しいくいん",
+       "m": "사육사"
+      },
+      {
+       "w": "登場",
+       "r": "とうじょう",
+       "m": "등장"
+      },
+      {
+       "w": "主役",
+       "r": "しゅやく",
+       "m": "주인공"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261229_n4_3",
+     "date": "2026-12-29",
+     "tag": "IT",
+     "emoji": "📜",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99086",
+     "sourceTitle": "中国「AI法」が審議入り 世界のルール作り主導もねらいか",
+     "sourceTime": "2026-12-28 19:23",
+     "level": "N4",
+     "title": "中国でAIの法案の審議が始まる",
+     "titleHtml": "<ruby>中国<rt>ちゅうごく</rt></ruby>でAIの<ruby>法案<rt>ほうあん</rt></ruby>の<ruby>審議<rt>しんぎ</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まる",
+     "body": "中国の立法機関である全人代の常務委員会に28日、AIの法案が初めて提出され、審議が始まりました。草案では、AIの発展と安全を一緒に考えるとしています。国が中心になってAIの技術を育てることも決めました。",
+     "bodyHtml": "<ruby>中国<rt>ちゅうごく</rt></ruby>の<ruby>立法機関<rt>りっぽうきかん</rt></ruby>である<ruby>全人代<rt>ぜんじんだい</rt></ruby>の<ruby>常務委員会<rt>じょうむいいんかい</rt></ruby>に<ruby>28日<rt>にじゅうはちにち</rt></ruby>、AIの<ruby>法案<rt>ほうあん</rt></ruby>が<ruby>初<rt>はじ</rt></ruby>めて<ruby>提出<rt>ていしゅつ</rt></ruby>され、<ruby>審議<rt>しんぎ</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まりました。<ruby>草案<rt>そうあん</rt></ruby>では、AIの<ruby>発展<rt>はってん</rt></ruby>と<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>えるとしています。<ruby>国<rt>くに</rt></ruby>が<ruby>中心<rt>ちゅうしん</rt></ruby>になってAIの<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てることも<ruby>決<rt>き</rt></ruby>めました。",
+     "koTitle": "중국, AI 법안 심의 시작",
+     "koBody": "중국 입법기관인 전인대 상무위원회에 28일 AI 법안이 처음 제출되어 심의가 시작됐습니다. 초안은 AI의 발전과 안전을 함께 고려한다고 하고 있습니다. 국가가 중심이 되어 AI 기술을 키운다는 것도 정했습니다.",
+     "words": [
+      {
+       "w": "法案",
+       "r": "ほうあん",
+       "m": "법안"
+      },
+      {
+       "w": "提出",
+       "r": "ていしゅつ",
+       "m": "제출"
+      },
+      {
+       "w": "審議",
+       "r": "しんぎ",
+       "m": "심의"
+      },
+      {
+       "w": "草案",
+       "r": "そうあん",
+       "m": "초안"
+      },
+      {
+       "w": "発展",
+       "r": "はってん",
+       "m": "발전"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N3": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261229_n3_1",
+     "date": "2026-12-29",
+     "tag": "경제",
+     "emoji": "💴",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99079",
+     "sourceTitle": "2026年の食料品値上げは2年連続2万品目超に 減税前に値上げも",
+     "sourceTime": "2026-12-28 19:43",
+     "level": "N3",
+     "title": "食料品の値上げ 今年は2万368品目 2年連続で2万品目超え",
+     "titleHtml": "<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>値上<rt>ねあ</rt></ruby>げ <ruby>今年<rt>ことし</rt></ruby>は<ruby>2万368品目<rt>にまんさんびゃくろくじゅうはちひんもく</rt></ruby> <ruby>2年連続<rt>にねんれんぞく</rt></ruby>で<ruby>2万品目<rt>にまんひんもく</rt></ruby><ruby>超<rt>こ</rt></ruby>え",
+     "body": "民間の調査会社・帝国データバンクが11月末に公表した調査によると、2026年に値上げされた食料品は2万368品目でした。加工食品は2177品目増えて6968品目、菓子は130品目増えて1456品目でした。人件費や物流費の増加に、中東情勢の悪化による原材料価格の上昇が重なりました。",
+     "bodyHtml": "<ruby>民間<rt>みんかん</rt></ruby>の<ruby>調査会社<rt>ちょうさがいしゃ</rt></ruby>・<ruby>帝国<rt>ていこく</rt></ruby>データバンクが<ruby>11月末<rt>じゅういちがつまつ</rt></ruby>に<ruby>公表<rt>こうひょう</rt></ruby>した<ruby>調査<rt>ちょうさ</rt></ruby>によると、<ruby>2026年<rt>にせんにじゅうろくねん</rt></ruby>に<ruby>値上<rt>ねあ</rt></ruby>げされた<ruby>食料品<rt>しょくりょうひん</rt></ruby>は<ruby>2万368品目<rt>にまんさんびゃくろくじゅうはちひんもく</rt></ruby>でした。<ruby>加工食品<rt>かこうしょくひん</rt></ruby>は<ruby>2177品目<rt>にせんひゃくななじゅうななひんもく</rt></ruby><ruby>増<rt>ふ</rt></ruby>えて<ruby>6968品目<rt>ろくせんきゅうひゃくろくじゅうはちひんもく</rt></ruby>、<ruby>菓子<rt>かし</rt></ruby>は<ruby>130品目<rt>ひゃくさんじゅっぴんもく</rt></ruby><ruby>増<rt>ふ</rt></ruby>えて<ruby>1456品目<rt>せんよんひゃくごじゅうろくひんもく</rt></ruby>でした。<ruby>人件費<rt>じんけんひ</rt></ruby>や<ruby>物流費<rt>ぶつりゅうひ</rt></ruby>の<ruby>増加<rt>ぞうか</rt></ruby>に、<ruby>中東情勢<rt>ちゅうとうじょうせい</rt></ruby>の<ruby>悪化<rt>あっか</rt></ruby>による<ruby>原材料価格<rt>げんざいりょうかかく</rt></ruby>の<ruby>上昇<rt>じょうしょう</rt></ruby>が<ruby>重<rt>かさ</rt></ruby>なりました。",
+     "koTitle": "식료품 가격 인상…올해 2만 368품목, 2년 연속 2만 품목 넘어",
+     "koBody": "민간 조사업체 데이코쿠데이터뱅크가 11월 말 공표한 조사에 따르면 2026년 가격이 오른 식료품은 2만 368품목이었습니다. 가공식품은 2177품목 늘어 6968품목, 과자는 130품목 늘어 1456품목이었습니다. 인건비·물류비 증가에 중동 정세 악화로 인한 원자재 가격 상승이 겹쳤습니다.",
+     "words": [
+      {
+       "w": "調査",
+       "r": "ちょうさ",
+       "m": "조사"
+      },
+      {
+       "w": "公表",
+       "r": "こうひょう",
+       "m": "공표"
+      },
+      {
+       "w": "加工食品",
+       "r": "かこうしょくひん",
+       "m": "가공식품"
+      },
+      {
+       "w": "原材料",
+       "r": "げんざいりょう",
+       "m": "원자재"
+      },
+      {
+       "w": "上昇",
+       "r": "じょうしょう",
+       "m": "상승"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261229_n3_2",
+     "date": "2026-12-29",
+     "tag": "문화",
+     "emoji": "🐑",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99060",
+     "sourceTitle": "「うま」から「ひつじ」へ 牧場でえとの引き継ぎ 静岡 富士宮",
+     "sourceTime": "2026-12-28 18:46",
+     "level": "N3",
+     "title": "富士宮の牧場で干支の引き継ぎ 馬から羊へたすきを渡す",
+     "titleHtml": "<ruby>富士宮<rt>ふじのみや</rt></ruby>の<ruby>牧場<rt>ぼくじょう</rt></ruby>で<ruby>干支<rt>えと</rt></ruby>の<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎ <ruby>馬<rt>うま</rt></ruby>から<ruby>羊<rt>ひつじ</rt></ruby>へたすきを<ruby>渡<rt>わた</rt></ruby>す",
+     "body": "静岡県富士宮市の観光牧場で干支の引き継ぎ式が行われ、今年の「馬」を代表するポニーと来年の「羊」が飼育員と登場しました。飼育員は「今年の主役」と書かれたたすきをポニーから外して羊に掛け、集まった人たちから大きな拍手が送られました。神奈川県から訪れた夫婦は「『馬』と『羊』が一緒にいる姿が見られてよかったです」と話していました。",
+     "bodyHtml": "<ruby>静岡県<rt>しずおかけん</rt></ruby><ruby>富士宮市<rt>ふじのみやし</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby><ruby>牧場<rt>ぼくじょう</rt></ruby>で<ruby>干支<rt>えと</rt></ruby>の<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎ<ruby>式<rt>しき</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われ、<ruby>今年<rt>ことし</rt></ruby>の「<ruby>馬<rt>うま</rt></ruby>」を<ruby>代表<rt>だいひょう</rt></ruby>するポニーと<ruby>来年<rt>らいねん</rt></ruby>の「<ruby>羊<rt>ひつじ</rt></ruby>」が<ruby>飼育員<rt>しいくいん</rt></ruby>と<ruby>登場<rt>とうじょう</rt></ruby>しました。<ruby>飼育員<rt>しいくいん</rt></ruby>は「<ruby>今年<rt>ことし</rt></ruby>の<ruby>主役<rt>しゅやく</rt></ruby>」と<ruby>書<rt>か</rt></ruby>かれたたすきをポニーから<ruby>外<rt>はず</rt></ruby>して<ruby>羊<rt>ひつじ</rt></ruby>に<ruby>掛<rt>か</rt></ruby>け、<ruby>集<rt>あつ</rt></ruby>まった<ruby>人<rt>ひと</rt></ruby>たちから<ruby>大<rt>おお</rt></ruby>きな<ruby>拍手<rt>はくしゅ</rt></ruby>が<ruby>送<rt>おく</rt></ruby>られました。<ruby>神奈川県<rt>かながわけん</rt></ruby>から<ruby>訪<rt>おとず</rt></ruby>れた<ruby>夫婦<rt>ふうふ</rt></ruby>は「『<ruby>馬<rt>うま</rt></ruby>』と『<ruby>羊<rt>ひつじ</rt></ruby>』が<ruby>一緒<rt>いっしょ</rt></ruby>にいる<ruby>姿<rt>すがた</rt></ruby>が<ruby>見<rt>み</rt></ruby>られてよかったです」と<ruby>話<rt>はな</rt></ruby>していました。",
+     "koTitle": "후지노미야 목장 간지 이어받기…'말'에서 '양'으로 띠를 넘기다",
+     "koBody": "시즈오카현 후지노미야시의 관광 목장에서 간지 이어받기 행사가 열려 올해 '말'을 대표하는 조랑말과 내년 '양'이 사육사와 등장했습니다. 사육사는 '올해의 주인공'이라고 적힌 띠를 조랑말에서 떼어 양에게 걸었고, 모인 사람들로부터 큰 박수가 쏟아졌습니다. 가나가와현에서 찾아온 부부는 \"'말'과 '양'이 함께 있는 모습을 볼 수 있어 좋았습니다\"라고 말했습니다.",
+     "words": [
+      {
+       "w": "拍手",
+       "r": "はくしゅ",
+       "m": "박수"
+      },
+      {
+       "w": "訪れる",
+       "r": "おとずれる",
+       "m": "찾아오다, 방문하다"
+      },
+      {
+       "w": "夫婦",
+       "r": "ふうふ",
+       "m": "부부"
+      },
+      {
+       "w": "姿",
+       "r": "すがた",
+       "m": "모습"
+      },
+      {
+       "w": "集まる",
+       "r": "あつまる",
+       "m": "모이다"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261229_n3_3",
+     "date": "2026-12-29",
+     "tag": "IT",
+     "emoji": "📜",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99086",
+     "sourceTitle": "中国「AI法」が審議入り 世界のルール作り主導もねらいか",
+     "sourceTime": "2026-12-28 19:23",
+     "level": "N3",
+     "title": "中国 「AI法案」が審議入り 国が主導する姿勢を強調",
+     "titleHtml": "<ruby>中国<rt>ちゅうごく</rt></ruby> 「AI<ruby>法案<rt>ほうあん</rt></ruby>」が<ruby>審議入<rt>しんぎい</rt></ruby>り <ruby>国<rt>くに</rt></ruby>が<ruby>主導<rt>しゅどう</rt></ruby>する<ruby>姿勢<rt>しせい</rt></ruby>を<ruby>強調<rt>きょうちょう</rt></ruby>",
+     "body": "中国の国営メディアによりますと、28日、立法機関にあたる全人代の常務委員会に、AIの基礎的で総合的な法律と位置づける「AI法案」が初めて提出され、審議入りしました。草案では、AIについて「発展と安全を統一的に考慮する」としたうえで、国が主導的な役割を果たすことを強調しています。技術革新のための能力構築や産業基盤の強化を進めるとともに、倫理やガバナンスに関する規定を設けるとしています。",
+     "bodyHtml": "<ruby>中国<rt>ちゅうごく</rt></ruby>の<ruby>国営<rt>こくえい</rt></ruby>メディアによりますと、<ruby>28日<rt>にじゅうはちにち</rt></ruby>、<ruby>立法機関<rt>りっぽうきかん</rt></ruby>にあたる<ruby>全人代<rt>ぜんじんだい</rt></ruby>の<ruby>常務委員会<rt>じょうむいいんかい</rt></ruby>に、AIの<ruby>基礎的<rt>きそてき</rt></ruby>で<ruby>総合的<rt>そうごうてき</rt></ruby>な<ruby>法律<rt>ほうりつ</rt></ruby>と<ruby>位置<rt>いち</rt></ruby>づける「AI<ruby>法案<rt>ほうあん</rt></ruby>」が<ruby>初<rt>はじ</rt></ruby>めて<ruby>提出<rt>ていしゅつ</rt></ruby>され、<ruby>審議入<rt>しんぎい</rt></ruby>りしました。<ruby>草案<rt>そうあん</rt></ruby>では、AIについて「<ruby>発展<rt>はってん</rt></ruby>と<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>統一的<rt>とういつてき</rt></ruby>に<ruby>考慮<rt>こうりょ</rt></ruby>する」としたうえで、<ruby>国<rt>くに</rt></ruby>が<ruby>主導的<rt>しゅどうてき</rt></ruby>な<ruby>役割<rt>やくわり</rt></ruby>を<ruby>果<rt>は</rt></ruby>たすことを<ruby>強調<rt>きょうちょう</rt></ruby>しています。<ruby>技術革新<rt>ぎじゅつかくしん</rt></ruby>のための<ruby>能力<rt>のうりょく</rt></ruby><ruby>構築<rt>こうちく</rt></ruby>や<ruby>産業基盤<rt>さんぎょうきばん</rt></ruby>の<ruby>強化<rt>きょうか</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めるとともに、<ruby>倫理<rt>りんり</rt></ruby>やガバナンスに<ruby>関<rt>かん</rt></ruby>する<ruby>規定<rt>きてい</rt></ruby>を<ruby>設<rt>もう</rt></ruby>けるとしています。",
+     "koTitle": "중국 'AI 법안' 심의 착수…국가 주도 역할 강조",
+     "koBody": "중국 국영 미디어에 따르면 28일 입법기관인 전인대 상무위원회에 AI의 기초적·종합적 법률로 자리매김하는 'AI 법안'이 처음 제출되어 심의에 들어갔습니다. 초안은 AI에 대해 \"발전과 안전을 통일적으로 고려한다\"고 한 뒤 국가가 주도적 역할을 한다는 점을 강조하고 있습니다. 기술혁신을 위한 역량 구축과 산업 기반 강화를 추진하는 동시에 윤리와 거버넌스에 관한 규정을 둔다고 하고 있습니다.",
+     "words": [
+      {
+       "w": "強調",
+       "r": "きょうちょう",
+       "m": "강조"
+      },
+      {
+       "w": "役割",
+       "r": "やくわり",
+       "m": "역할"
+      },
+      {
+       "w": "技術革新",
+       "r": "ぎじゅつかくしん",
+       "m": "기술혁신"
+      },
+      {
+       "w": "倫理",
+       "r": "りんり",
+       "m": "윤리"
+      },
+      {
+       "w": "規定",
+       "r": "きてい",
+       "m": "규정"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N2": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261229_n2_1",
+     "date": "2026-12-29",
+     "tag": "경제",
+     "emoji": "💴",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99079",
+     "sourceTitle": "2026年の食料品値上げは2年連続2万品目超に 減税前に値上げも",
+     "sourceTime": "2026-12-28 19:43",
+     "level": "N2",
+     "title": "食料品の値上げ2万368品目 減税前の値上げ予定も",
+     "titleHtml": "<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>値上<rt>ねあ</rt></ruby>げ<ruby>2万368品目<rt>にまんさんびゃくろくじゅうはちひんもく</rt></ruby> <ruby>減税<rt>げんぜい</rt></ruby><ruby>前<rt>まえ</rt></ruby>の<ruby>値上<rt>ねあ</rt></ruby>げ<ruby>予定<rt>よてい</rt></ruby>も",
+     "body": "帝国データバンクが国内の主な食品メーカー195社を対象に行った調査では、2026年の食料品の値上げは2万368品目に上りました。値上げが2万品目を超えるのは2年連続です。来年4月に食料品の消費税が引き下げられるのを前に、2027年3月までに予定されている値上げは11月末の時点で3600品目あまりにのぼります。調査会社は、減税のあとはメーカーが値上げしにくくなるとみて、減税前に値上げに踏み切る動きはさらに増えるのではないかと指摘しています。",
+     "bodyHtml": "<ruby>帝国<rt>ていこく</rt></ruby>データバンクが<ruby>国内<rt>こくない</rt></ruby>の<ruby>主<rt>おも</rt></ruby>な<ruby>食品<rt>しょくひん</rt></ruby>メーカー195<ruby>社<rt>しゃ</rt></ruby>を<ruby>対象<rt>たいしょう</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>った<ruby>調査<rt>ちょうさ</rt></ruby>では、<ruby>2026年<rt>にせんにじゅうろくねん</rt></ruby>の<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>値上<rt>ねあ</rt></ruby>げは<ruby>2万368品目<rt>にまんさんびゃくろくじゅうはちひんもく</rt></ruby>に<ruby>上<rt>のぼ</rt></ruby>りました。<ruby>値上<rt>ねあ</rt></ruby>げが<ruby>2万品目<rt>にまんひんもく</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えるのは2<ruby>年<rt>ねん</rt></ruby><ruby>連続<rt>れんぞく</rt></ruby>です。<ruby>来年<rt>らいねん</rt></ruby>4<ruby>月<rt>がつ</rt></ruby>に<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>消費税<rt>しょうひぜい</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>き<ruby>下<rt>さ</rt></ruby>げられるのを<ruby>前<rt>まえ</rt></ruby>に、<ruby>2027年<rt>にせんにじゅうななねん</rt></ruby>3<ruby>月<rt>がつ</rt></ruby>までに<ruby>予定<rt>よてい</rt></ruby>されている<ruby>値上<rt>ねあ</rt></ruby>げは<ruby>11月末<rt>じゅういちがつまつ</rt></ruby>の<ruby>時点<rt>じてん</rt></ruby>で<ruby>3600品目<rt>さんぜんろっぴゃくひんもく</rt></ruby>あまりにのぼります。<ruby>調査会社<rt>ちょうさがいしゃ</rt></ruby>は、<ruby>減税<rt>げんぜい</rt></ruby>のあとはメーカーが<ruby>値上<rt>ねあ</rt></ruby>げしにくくなるとみて、<ruby>減税<rt>げんぜい</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>値上<rt>ねあ</rt></ruby>げに<ruby>踏<rt>ふ</rt></ruby>み<ruby>切<rt>き</rt></ruby>る<ruby>動<rt>うご</rt></ruby>きはさらに<ruby>増<rt>ふ</rt></ruby>えるのではないかと<ruby>指摘<rt>してき</rt></ruby>しています。",
+     "koTitle": "식료품 가격 인상 2만 368품목…감세 전 인상 예정도",
+     "koBody": "데이코쿠데이터뱅크가 국내 주요 식품업체 195곳을 대상으로 한 조사에서 2026년 식료품 가격 인상은 2만 368품목에 달했습니다. 가격 인상이 2만 품목을 넘는 것은 2년 연속입니다. 내년 4월 식료품 소비세 인하를 앞두고 2027년 3월까지 예정된 인상은 11월 말 기준 3600품목이 넘습니다. 조사업체는 감세 후에는 업체들이 가격을 올리기 어려워질 것으로 보고, 감세 전에 인상에 나서는 움직임이 더 늘어날 것으로 지적했습니다.",
+     "words": [
+      {
+       "w": "対象",
+       "r": "たいしょう",
+       "m": "대상"
+      },
+      {
+       "w": "減税",
+       "r": "げんぜい",
+       "m": "감세"
+      },
+      {
+       "w": "時点",
+       "r": "じてん",
+       "m": "시점"
+      },
+      {
+       "w": "指摘",
+       "r": "してき",
+       "m": "지적"
+      },
+      {
+       "w": "踏み切る",
+       "r": "ふみきる",
+       "m": "단행하다"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261229_n2_2",
+     "date": "2026-12-29",
+     "tag": "문화",
+     "emoji": "🐑",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99060",
+     "sourceTitle": "「うま」から「ひつじ」へ 牧場でえとの引き継ぎ 静岡 富士宮",
+     "sourceTime": "2026-12-28 18:46",
+     "level": "N2",
+     "title": "牧場で「馬」から「羊」へ 新年を前に干支の引き継ぎ式",
+     "titleHtml": "<ruby>牧場<rt>ぼくじょう</rt></ruby>で「<ruby>馬<rt>うま</rt></ruby>」から「<ruby>羊<rt>ひつじ</rt></ruby>」へ <ruby>新年<rt>しんねん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に<ruby>干支<rt>えと</rt></ruby>の<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎ<ruby>式<rt>しき</rt></ruby>",
+     "body": "静岡県富士宮市の観光牧場で28日、干支の引き継ぎ式が行われました。今年の「馬」を代表するポニーの飼育員は「ことしもたくさん会いに来てくれてありがとう。来年もよろしくウマ」とあいさつし、羊の飼育員は「来年はめぇーいっぱいおやつを食べて、めぇーいっぱい遊んで、めぇーいっぱい幸せにしてもらいたい」と意気込みを語りました。飼育員がポニーに掛けられていた「今年の主役」と書かれたたすきを外して羊に掛けると、集まった人たちから大きな拍手が送られました。",
+     "bodyHtml": "<ruby>静岡県<rt>しずおかけん</rt></ruby><ruby>富士宮市<rt>ふじのみやし</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby><ruby>牧場<rt>ぼくじょう</rt></ruby>で<ruby>28日<rt>にじゅうはちにち</rt></ruby>、<ruby>干支<rt>えと</rt></ruby>の<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎ<ruby>式<rt>しき</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われました。<ruby>今年<rt>ことし</rt></ruby>の「<ruby>馬<rt>うま</rt></ruby>」を<ruby>代表<rt>だいひょう</rt></ruby>するポニーの<ruby>飼育員<rt>しいくいん</rt></ruby>は「ことしもたくさん<ruby>会<rt>あ</rt></ruby>いに<ruby>来<rt>き</rt></ruby>てくれてありがとう。<ruby>来年<rt>らいねん</rt></ruby>もよろしくウマ」とあいさつし、<ruby>羊<rt>ひつじ</rt></ruby>の<ruby>飼育員<rt>しいくいん</rt></ruby>は「<ruby>来年<rt>らいねん</rt></ruby>はめぇーいっぱいおやつを<ruby>食<rt>た</rt></ruby>べて、めぇーいっぱい<ruby>遊<rt>あそ</rt></ruby>んで、めぇーいっぱい<ruby>幸<rt>しあわ</rt></ruby>せにしてもらいたい」と<ruby>意気込<rt>いきご</rt></ruby>みを<ruby>語<rt>かた</rt></ruby>りました。<ruby>飼育員<rt>しいくいん</rt></ruby>がポニーに<ruby>掛<rt>か</rt></ruby>けられていた「<ruby>今年<rt>ことし</rt></ruby>の<ruby>主役<rt>しゅやく</rt></ruby>」と<ruby>書<rt>か</rt></ruby>かれたたすきを<ruby>外<rt>はず</rt></ruby>して<ruby>羊<rt>ひつじ</rt></ruby>に<ruby>掛<rt>か</rt></ruby>けると、<ruby>集<rt>あつ</rt></ruby>まった<ruby>人<rt>ひと</rt></ruby>たちから<ruby>大<rt>おお</rt></ruby>きな<ruby>拍手<rt>はくしゅ</rt></ruby>が<ruby>送<rt>おく</rt></ruby>られました。",
+     "koTitle": "목장에서 '말'에서 '양'으로…새해 앞두고 간지 이어받기 행사",
+     "koBody": "시즈오카현 후지노미야시의 관광 목장에서 28일 간지 이어받기 행사가 열렸습니다. 올해 '말'을 대표하는 조랑말의 사육사는 \"올해도 많이 만나러 와 줘서 고마워요. 내년에도 잘 부탁해요, 말\"이라고 인사했고, 양의 사육사는 \"내년에는 메에에 간식도 많이 먹고, 메에에 많이 놀고, 메에에 많이 행복해지길 바랍니다\"라고 포부를 밝혔습니다. 사육사가 조랑말에게 걸려 있던 '올해의 주인공'이라고 적힌 띠를 떼어 양에게 걸자, 모인 사람들에게서 큰 박수가 쏟아졌습니다.",
+     "words": [
+      {
+       "w": "意気込み",
+       "r": "いきごみ",
+       "m": "포부"
+      },
+      {
+       "w": "語る",
+       "r": "かたる",
+       "m": "말하다"
+      },
+      {
+       "w": "拍手",
+       "r": "はくしゅ",
+       "m": "박수"
+      },
+      {
+       "w": "主役",
+       "r": "しゅやく",
+       "m": "주인공"
+      },
+      {
+       "w": "幸せ",
+       "r": "しあわせ",
+       "m": "행복"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261229_n2_3",
+     "date": "2026-12-29",
+     "tag": "IT",
+     "emoji": "📜",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99086",
+     "sourceTitle": "中国「AI法」が審議入り 世界のルール作り主導もねらいか",
+     "sourceTime": "2026-12-28 19:23",
+     "level": "N2",
+     "title": "中国 「AI法案」審議入り 世界のルール作り主導の狙いも",
+     "titleHtml": "<ruby>中国<rt>ちゅうごく</rt></ruby> 「AI<ruby>法案<rt>ほうあん</rt></ruby>」<ruby>審議入<rt>しんぎい</rt></ruby>り <ruby>世界<rt>せかい</rt></ruby>のルール<ruby>作<rt>づく</rt></ruby>り<ruby>主導<rt>しゅどう</rt></ruby>の<ruby>狙<rt>ねら</rt></ruby>いも",
+     "body": "中国では、AIの開発促進と安全管理を総合的に進めるための法案が立法機関に初めて提出され、審議入りしました。草案では、技術革新のための能力構築や産業基盤の強化を進めるほか、倫理やガバナンスに関する規定も設けるとしています。安全上の義務を履行せず、リスクや深刻な結果を引き起こす企業などの行為については、法的な責任を明確にするとしています。各国が広く参加するグローバルなルール体系の構築を提案するともしています。",
+     "bodyHtml": "<ruby>中国<rt>ちゅうごく</rt></ruby>では、AIの<ruby>開発<rt>かいはつ</rt></ruby><ruby>促進<rt>そくしん</rt></ruby>と<ruby>安全管理<rt>あんぜんかんり</rt></ruby>を<ruby>総合的<rt>そうごうてき</rt></ruby>に<ruby>進<rt>すす</rt></ruby>めるための<ruby>法案<rt>ほうあん</rt></ruby>が<ruby>立法機関<rt>りっぽうきかん</rt></ruby>に<ruby>初<rt>はじ</rt></ruby>めて<ruby>提出<rt>ていしゅつ</rt></ruby>され、<ruby>審議入<rt>しんぎい</rt></ruby>りしました。<ruby>草案<rt>そうあん</rt></ruby>では、<ruby>技術革新<rt>ぎじゅつかくしん</rt></ruby>のための<ruby>能力<rt>のうりょく</rt></ruby><ruby>構築<rt>こうちく</rt></ruby>や<ruby>産業基盤<rt>さんぎょうきばん</rt></ruby>の<ruby>強化<rt>きょうか</rt></ruby>を<ruby>進<rt>すす</rt></ruby>めるほか、<ruby>倫理<rt>りんり</rt></ruby>やガバナンスに<ruby>関<rt>かん</rt></ruby>する<ruby>規定<rt>きてい</rt></ruby>も<ruby>設<rt>もう</rt></ruby>けるとしています。<ruby>安全上<rt>あんぜんじょう</rt></ruby>の<ruby>義務<rt>ぎむ</rt></ruby>を<ruby>履行<rt>りこう</rt></ruby>せず、リスクや<ruby>深刻<rt>しんこく</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>起<rt>お</rt></ruby>こす<ruby>企業<rt>きぎょう</rt></ruby>などの<ruby>行為<rt>こうい</rt></ruby>については、<ruby>法的<rt>ほうてき</rt></ruby>な<ruby>責任<rt>せきにん</rt></ruby>を<ruby>明確<rt>めいかく</rt></ruby>にするとしています。<ruby>各国<rt>かっこく</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>く<ruby>参加<rt>さんか</rt></ruby>するグローバルなルール<ruby>体系<rt>たいけい</rt></ruby>の<ruby>構築<rt>こうちく</rt></ruby>を<ruby>提案<rt>ていあん</rt></ruby>するともしています。",
+     "koTitle": "중국 'AI 법안' 심의 착수…세계 규칙 만들기 주도 노림수도",
+     "koBody": "중국에서는 AI 개발 촉진과 안전 관리를 종합적으로 추진하기 위한 법안이 입법기관에 처음 제출되어 심의에 들어갔습니다. 초안은 기술혁신을 위한 역량 구축과 산업 기반 강화를 추진하는 한편 윤리와 거버넌스에 관한 규정도 둔다고 하고 있습니다. 안전상 의무를 이행하지 않고 리스크나 심각한 결과를 일으키는 기업 등의 행위에 대해서는 법적 책임을 명확히 한다고 하고 있습니다. 각국이 폭넓게 참여하는 글로벌 규칙 체계 구축을 제안한다고도 하고 있습니다.",
+     "words": [
+      {
+       "w": "履行",
+       "r": "りこう",
+       "m": "이행"
+      },
+      {
+       "w": "深刻",
+       "r": "しんこく",
+       "m": "심각"
+      },
+      {
+       "w": "明確",
+       "r": "めいかく",
+       "m": "명확"
+      },
+      {
+       "w": "提案",
+       "r": "ていあん",
+       "m": "제안"
+      },
+      {
+       "w": "体系",
+       "r": "たいけい",
+       "m": "체계"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ],
+   "N1": [
+    {
+     "id": "a",
+     "audioKey": "jnews_20261229_n1_1",
+     "date": "2026-12-29",
+     "tag": "경제",
+     "emoji": "💴",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99079",
+     "sourceTitle": "2026年の食料品値上げは2年連続2万品目超に 減税前に値上げも",
+     "sourceTime": "2026-12-28 19:43",
+     "level": "N1",
+     "title": "食料品の値上げ2年連続で2万品目超え 来年の減税前に値上げ相次ぐ見通し",
+     "titleHtml": "<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>値上<rt>ねあ</rt></ruby>げ2<ruby>年<rt>ねん</rt></ruby><ruby>連続<rt>れんぞく</rt></ruby>で<ruby>2万品目<rt>にまんひんもく</rt></ruby><ruby>超<rt>こ</rt></ruby>え <ruby>来年<rt>らいねん</rt></ruby>の<ruby>減税<rt>げんぜい</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>値上<rt>ねあ</rt></ruby>げ<ruby>相次<rt>あいつ</rt></ruby>ぐ<ruby>見通<rt>みとお</rt></ruby>し",
+     "body": "中東情勢の悪化に伴う原材料価格の高騰や人件費・物流費の上昇を背景に、2026年の食料品の値上げは2万368品目にのぼり、2年連続で2万品目を超えました。帝国データバンクの調査によると、加工食品が前年より2177品目多い6968品目、菓子が130品目多い1456品目となり、夏から秋にかけて値上げが増えました。一方、2027年も4月の食料品の消費税減税を前に値上げの動きが広がっており、3月までに予定される値上げは11月末時点で3600品目あまりにのぼっています。調査会社は、減税後は値上げしにくいとみて、減税前に値上げに踏み切る動きがさらに増えるおそれがあると指摘しています。",
+     "bodyHtml": "<ruby>中東情勢<rt>ちゅうとうじょうせい</rt></ruby>の<ruby>悪化<rt>あっか</rt></ruby>に<ruby>伴<rt>ともな</rt></ruby>う<ruby>原材料価格<rt>げんざいりょうかかく</rt></ruby>の<ruby>高騰<rt>こうとう</rt></ruby>や<ruby>人件費<rt>じんけんひ</rt></ruby>・<ruby>物流費<rt>ぶつりゅうひ</rt></ruby>の<ruby>上昇<rt>じょうしょう</rt></ruby>を<ruby>背景<rt>はいけい</rt></ruby>に、<ruby>2026年<rt>にせんにじゅうろくねん</rt></ruby>の<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>値上<rt>ねあ</rt></ruby>げは<ruby>2万368品目<rt>にまんさんびゃくろくじゅうはちひんもく</rt></ruby>にのぼり、2<ruby>年<rt>ねん</rt></ruby><ruby>連続<rt>れんぞく</rt></ruby>で2<ruby>万品目<rt>にまんひんもく</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えました。<ruby>帝国<rt>ていこく</rt></ruby>データバンクの<ruby>調査<rt>ちょうさ</rt></ruby>によると、<ruby>加工食品<rt>かこうしょくひん</rt></ruby>が<ruby>前年<rt>ぜんねん</rt></ruby>より<ruby>2177品目<rt>にせんひゃくななじゅうななひんもく</rt></ruby><ruby>多<rt>おお</rt></ruby>い<ruby>6968品目<rt>ろくせんきゅうひゃくろくじゅうはちひんもく</rt></ruby>、<ruby>菓子<rt>かし</rt></ruby>が<ruby>130品目<rt>ひゃくさんじゅっぴんもく</rt></ruby><ruby>多<rt>おお</rt></ruby>い<ruby>1456品目<rt>せんよんひゃくごじゅうろくひんもく</rt></ruby>となり、<ruby>夏<rt>なつ</rt></ruby>から<ruby>秋<rt>あき</rt></ruby>にかけて<ruby>値上<rt>ねあ</rt></ruby>げが<ruby>増<rt>ふ</rt></ruby>えました。<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>2027年<rt>にせんにじゅうななねん</rt></ruby>も4<ruby>月<rt>がつ</rt></ruby>の<ruby>食料品<rt>しょくりょうひん</rt></ruby>の<ruby>消費税<rt>しょうひぜい</rt></ruby><ruby>減税<rt>げんぜい</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に<ruby>値上<rt>ねあ</rt></ruby>げの<ruby>動<rt>うご</rt></ruby>きが<ruby>広<rt>ひろ</rt></ruby>がっており、3<ruby>月<rt>がつ</rt></ruby>までに<ruby>予定<rt>よてい</rt></ruby>される<ruby>値上<rt>ねあ</rt></ruby>げは<ruby>11月末<rt>じゅういちがつまつ</rt></ruby><ruby>時点<rt>じてん</rt></ruby>で<ruby>3600品目<rt>さんぜんろっぴゃくひんもく</rt></ruby>あまりにのぼっています。<ruby>調査会社<rt>ちょうさがいしゃ</rt></ruby>は、<ruby>減税<rt>げんぜい</rt></ruby><ruby>後<rt>ご</rt></ruby>は<ruby>値上<rt>ねあ</rt></ruby>げしにくいとみて、<ruby>減税<rt>げんぜい</rt></ruby><ruby>前<rt>まえ</rt></ruby>に<ruby>値上<rt>ねあ</rt></ruby>げに<ruby>踏<rt>ふ</rt></ruby>み<ruby>切<rt>き</rt></ruby>る<ruby>動<rt>うご</rt></ruby>きがさらに<ruby>増<rt>ふ</rt></ruby>えるおそれがあると<ruby>指摘<rt>してき</rt></ruby>しています。",
+     "koTitle": "식료품 가격 인상 2년 연속 2만 품목 넘어…내년 감세 전 인상 잇따를 전망",
+     "koBody": "중동 정세 악화에 따른 원자재 가격 급등과 인건비·물류비 상승을 배경으로 2026년 식료품 가격 인상은 2만 368품목에 달해 2년 연속 2만 품목을 넘었습니다. 데이코쿠데이터뱅크 조사에 따르면 가공식품은 전년보다 2177품목 많은 6968품목, 과자는 130품목 많은 1456품목이 되어 여름부터 가을에 걸쳐 인상이 늘었습니다. 한편 2027년에도 4월 식료품 소비세 감세를 앞두고 가격 인상 움직임이 퍼지고 있어, 3월까지 예정된 인상은 11월 말 기준 3600품목이 넘습니다. 조사업체는 감세 후에는 가격을 올리기 어려울 것으로 보고 감세 전에 인상을 단행하는 움직임이 더 늘어날 우려가 있다고 지적했습니다.",
+     "words": [
+      {
+       "w": "高騰",
+       "r": "こうとう",
+       "m": "급등"
+      },
+      {
+       "w": "背景",
+       "r": "はいけい",
+       "m": "배경"
+      },
+      {
+       "w": "前年",
+       "r": "ぜんねん",
+       "m": "전년"
+      },
+      {
+       "w": "一方",
+       "r": "いっぽう",
+       "m": "한편"
+      },
+      {
+       "w": "見通し",
+       "r": "みとおし",
+       "m": "전망"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "b",
+     "audioKey": "jnews_20261229_n1_2",
+     "date": "2026-12-29",
+     "tag": "문화",
+     "emoji": "🐑",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99060",
+     "sourceTitle": "「うま」から「ひつじ」へ 牧場でえとの引き継ぎ 静岡 富士宮",
+     "sourceTime": "2026-12-28 18:46",
+     "level": "N1",
+     "title": "静岡・富士宮で干支の引き継ぎ 馬から羊へ主役のたすきを継承",
+     "titleHtml": "<ruby>静岡<rt>しずおか</rt></ruby>・<ruby>富士宮<rt>ふじのみや</rt></ruby>で<ruby>干支<rt>えと</rt></ruby>の<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎ <ruby>馬<rt>うま</rt></ruby>から<ruby>羊<rt>ひつじ</rt></ruby>へ<ruby>主役<rt>しゅやく</rt></ruby>のたすきを<ruby>継承<rt>けいしょう</rt></ruby>",
+     "body": "新年を前に、静岡県富士宮市の観光牧場で28日、2026年の干支「馬」から2027年の「羊」への引き継ぎ式が行われました。今年の主役を務めたポニーと来年の干支の羊が飼育員とともに登場し、「今年の主役」と記されたたすきがポニーから羊へ受け渡されました。羊の飼育員は「来年はめぇーいっぱいおやつを食べて、めぇーいっぱい遊んで、めぇーいっぱい幸せにしてもらいたい」と抱負を語りました。飼育員は「2種類の動物が同時に干支に関係するのはなかなかなく、そのタイミングで引き継ぎができてよかった」と話していました。訪れた人たちは「馬と羊が一緒にいる姿が見られてよかった」と喜んでいました。",
+     "bodyHtml": "<ruby>新年<rt>しんねん</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に、<ruby>静岡県<rt>しずおかけん</rt></ruby><ruby>富士宮市<rt>ふじのみやし</rt></ruby>の<ruby>観光<rt>かんこう</rt></ruby><ruby>牧場<rt>ぼくじょう</rt></ruby>で<ruby>28日<rt>にじゅうはちにち</rt></ruby>、<ruby>2026年<rt>にせんにじゅうろくねん</rt></ruby>の<ruby>干支<rt>えと</rt></ruby>「<ruby>馬<rt>うま</rt></ruby>」から<ruby>2027年<rt>にせんにじゅうななねん</rt></ruby>の「<ruby>羊<rt>ひつじ</rt></ruby>」への<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎ<ruby>式<rt>しき</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われました。<ruby>今年<rt>ことし</rt></ruby>の<ruby>主役<rt>しゅやく</rt></ruby>を<ruby>務<rt>つと</rt></ruby>めたポニーと<ruby>来年<rt>らいねん</rt></ruby>の<ruby>干支<rt>えと</rt></ruby>の<ruby>羊<rt>ひつじ</rt></ruby>が<ruby>飼育員<rt>しいくいん</rt></ruby>とともに<ruby>登場<rt>とうじょう</rt></ruby>し、「<ruby>今年<rt>ことし</rt></ruby>の<ruby>主役<rt>しゅやく</rt></ruby>」と<ruby>記<rt>しる</rt></ruby>されたたすきがポニーから<ruby>羊<rt>ひつじ</rt></ruby>へ<ruby>受<rt>う</rt></ruby>け<ruby>渡<rt>わた</rt></ruby>されました。<ruby>羊<rt>ひつじ</rt></ruby>の<ruby>飼育員<rt>しいくいん</rt></ruby>は「<ruby>来年<rt>らいねん</rt></ruby>はめぇーいっぱいおやつを<ruby>食<rt>た</rt></ruby>べて、めぇーいっぱい<ruby>遊<rt>あそ</rt></ruby>んで、めぇーいっぱい<ruby>幸<rt>しあわ</rt></ruby>せにしてもらいたい」と<ruby>抱負<rt>ほうふ</rt></ruby>を<ruby>語<rt>かた</rt></ruby>りました。<ruby>飼育員<rt>しいくいん</rt></ruby>は「2<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>動物<rt>どうぶつ</rt></ruby>が<ruby>同時<rt>どうじ</rt></ruby>に<ruby>干支<rt>えと</rt></ruby>に<ruby>関係<rt>かんけい</rt></ruby>するのはなかなかなく、そのタイミングで<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>ぎができてよかった」と<ruby>話<rt>はな</rt></ruby>していました。<ruby>訪<rt>おとず</rt></ruby>れた<ruby>人<rt>ひと</rt></ruby>たちは「<ruby>馬<rt>うま</rt></ruby>と<ruby>羊<rt>ひつじ</rt></ruby>が<ruby>一緒<rt>いっしょ</rt></ruby>にいる<ruby>姿<rt>すがた</rt></ruby>が<ruby>見<rt>み</rt></ruby>られてよかった」と<ruby>喜<rt>よろこ</rt></ruby>んでいました。",
+     "koTitle": "시즈오카 후지노미야 간지 이어받기…'말'에서 '양'으로 주인공 띠 계승",
+     "koBody": "새해를 앞두고 시즈오카현 후지노미야시의 관광 목장에서 28일 2026년 간지 '말'에서 2027년 '양'으로의 이어받기 행사가 열렸습니다. 올해 주인공을 맡은 조랑말과 내년 간지인 양이 사육사와 함께 등장해 '올해의 주인공'이라고 적힌 띠가 조랑말에서 양으로 넘겨졌습니다. 양 사육사는 \"내년에는 메에에 간식도 많이 먹고, 메에에 많이 놀고, 메에에 많이 행복해지길 바랍니다\"라고 포부를 밝혔습니다. 사육사는 \"두 종류의 동물이 동시에 간지와 관계되는 건 좀처럼 없는 일이라 그 시점에 이어받기를 할 수 있어 좋았다\"고 말했고, 찾아온 사람들은 \"말과 양이 함께 있는 모습을 볼 수 있어 좋았다\"며 기뻐했습니다.",
+     "words": [
+      {
+       "w": "抱負",
+       "r": "ほうふ",
+       "m": "포부"
+      },
+      {
+       "w": "継承",
+       "r": "けいしょう",
+       "m": "계승"
+      },
+      {
+       "w": "務める",
+       "r": "つとめる",
+       "m": "맡다"
+      },
+      {
+       "w": "受け渡す",
+       "r": "うけわたす",
+       "m": "건네다, 넘겨주다"
+      },
+      {
+       "w": "喜ぶ",
+       "r": "よろこぶ",
+       "m": "기뻐하다"
+      }
+     ],
+     "ttsMatched": true
+    },
+    {
+     "id": "c",
+     "audioKey": "jnews_20261229_n1_3",
+     "date": "2026-12-29",
+     "tag": "IT",
+     "emoji": "📜",
+     "source": "NHK",
+     "url": "https://news.web.nhk/newsweb/na/nd-20261228de99086",
+     "sourceTitle": "中国「AI法」が審議入り 世界のルール作り主導もねらいか",
+     "sourceTime": "2026-12-28 19:23",
+     "level": "N1",
+     "title": "中国「AI法案」が審議入り 開発促進と安全管理を両輪に 世界のルール主導も視野",
+     "titleHtml": "<ruby>中国<rt>ちゅうごく</rt></ruby>「AI<ruby>法案<rt>ほうあん</rt></ruby>」が<ruby>審議入<rt>しんぎい</rt></ruby>り <ruby>開発<rt>かいはつ</rt></ruby><ruby>促進<rt>そくしん</rt></ruby>と<ruby>安全管理<rt>あんぜんかんり</rt></ruby>を<ruby>両輪<rt>りょうりん</rt></ruby>に <ruby>世界<rt>せかい</rt></ruby>のルール<ruby>主導<rt>しゅどう</rt></ruby>も<ruby>視野<rt>しや</rt></ruby>",
+     "body": "AI＝人工知能の開発が急速に進むとともに、安全性をめぐる議論も活発になる中、中国では28日、全人代の常務委員会に、AIの基礎的・総合的な法律と位置づける「AI法案」が初めて提出され、審議入りしました。草案は「発展と安全を統一的に考慮する」としたうえで、国が主導的な役割を果たすことを打ち出しています。技術革新のための能力構築や産業基盤の強化を進める一方、倫理やガバナンスに関する規定を設け、安全上の義務を履行せずリスクや深刻な結果を引き起こす企業などの法的責任を明確にしています。さらに各国が広く参加するグローバルなルール体系の構築を提案しており、法律の整備によって安全性を確保しつつ技術や産業の育成を推し進めるとともに、世界のルール作りを主導して競争で優位に立つねらいがあると見られます。",
+     "bodyHtml": "AI＝<ruby>人工知能<rt>じんこうちのう</rt></ruby>の<ruby>開発<rt>かいはつ</rt></ruby>が<ruby>急速<rt>きゅうそく</rt></ruby>に<ruby>進<rt>すす</rt></ruby>むとともに、<ruby>安全性<rt>あんぜんせい</rt></ruby>をめぐる<ruby>議論<rt>ぎろん</rt></ruby>も<ruby>活発<rt>かっぱつ</rt></ruby>になる<ruby>中<rt>なか</rt></ruby>、<ruby>中国<rt>ちゅうごく</rt></ruby>では<ruby>28日<rt>にじゅうはちにち</rt></ruby>、<ruby>全人代<rt>ぜんじんだい</rt></ruby>の<ruby>常務委員会<rt>じょうむいいんかい</rt></ruby>に、AIの<ruby>基礎的<rt>きそてき</rt></ruby>・<ruby>総合的<rt>そうごうてき</rt></ruby>な<ruby>法律<rt>ほうりつ</rt></ruby>と<ruby>位置<rt>いち</rt></ruby>づける「AI<ruby>法案<rt>ほうあん</rt></ruby>」が<ruby>初<rt>はじ</rt></ruby>めて<ruby>提出<rt>ていしゅつ</rt></ruby>され、<ruby>審議入<rt>しんぎい</rt></ruby>りしました。<ruby>草案<rt>そうあん</rt></ruby>は「<ruby>発展<rt>はってん</rt></ruby>と<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>統一的<rt>とういつてき</rt></ruby>に<ruby>考慮<rt>こうりょ</rt></ruby>する」としたうえで、<ruby>国<rt>くに</rt></ruby>が<ruby>主導的<rt>しゅどうてき</rt></ruby>な<ruby>役割<rt>やくわり</rt></ruby>を<ruby>果<rt>は</rt></ruby>たすことを<ruby>打<rt>う</rt></ruby>ち<ruby>出<rt>だ</rt></ruby>しています。<ruby>技術革新<rt>ぎじゅつかくしん</rt></ruby>のための<ruby>能力<rt>のうりょく</rt></ruby><ruby>構築<rt>こうちく</rt></ruby>や<ruby>産業基盤<rt>さんぎょうきばん</rt></ruby>の<ruby>強化<rt>きょうか</rt></ruby>を<ruby>進<rt>すす</rt></ruby>める<ruby>一方<rt>いっぽう</rt></ruby>、<ruby>倫理<rt>りんり</rt></ruby>やガバナンスに<ruby>関<rt>かん</rt></ruby>する<ruby>規定<rt>きてい</rt></ruby>を<ruby>設<rt>もう</rt></ruby>け、<ruby>安全上<rt>あんぜんじょう</rt></ruby>の<ruby>義務<rt>ぎむ</rt></ruby>を<ruby>履行<rt>りこう</rt></ruby>せずリスクや<ruby>深刻<rt>しんこく</rt></ruby>な<ruby>結果<rt>けっか</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>起<rt>お</rt></ruby>こす<ruby>企業<rt>きぎょう</rt></ruby>などの<ruby>法的<rt>ほうてき</rt></ruby><ruby>責任<rt>せきにん</rt></ruby>を<ruby>明確<rt>めいかく</rt></ruby>にしています。さらに<ruby>各国<rt>かっこく</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>く<ruby>参加<rt>さんか</rt></ruby>するグローバルなルール<ruby>体系<rt>たいけい</rt></ruby>の<ruby>構築<rt>こうちく</rt></ruby>を<ruby>提案<rt>ていあん</rt></ruby>しており、<ruby>法律<rt>ほうりつ</rt></ruby>の<ruby>整備<rt>せいび</rt></ruby>によって<ruby>安全性<rt>あんぜんせい</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>しつつ<ruby>技術<rt>ぎじゅつ</rt></ruby>や<ruby>産業<rt>さんぎょう</rt></ruby>の<ruby>育成<rt>いくせい</rt></ruby>を<ruby>推<rt>お</rt></ruby>し<ruby>進<rt>すす</rt></ruby>めるとともに、<ruby>世界<rt>せかい</rt></ruby>のルール<ruby>作<rt>づく</rt></ruby>りを<ruby>主導<rt>しゅどう</rt></ruby>して<ruby>競争<rt>きょうそう</rt></ruby>で<ruby>優位<rt>ゆうい</rt></ruby>に<ruby>立<rt>た</rt></ruby>つねらいがあると<ruby>見<rt>み</rt></ruby>られます。",
+     "koTitle": "중국 'AI 법안' 심의 착수…개발 촉진·안전 관리 양축으로 세계 규칙 주도도 겨냥",
+     "koBody": "AI(인공지능) 개발이 급속히 진행되는 가운데 안전성을 둘러싼 논의도 활발해지는 가운데, 중국에서는 28일 전인대 상무위원회에 AI의 기초적·종합적 법률로 자리매김하는 'AI 법안'이 처음 제출되어 심의에 들어갔습니다. 초안은 \"발전과 안전을 통일적으로 고려한다\"고 한 뒤 국가가 주도적 역할을 한다는 점을 내세우고 있습니다. 기술혁신을 위한 역량 구축과 산업 기반 강화를 추진하는 한편 윤리와 거버넌스에 관한 규정을 두고, 안전상 의무를 이행하지 않고 리스크나 심각한 결과를 일으키는 기업 등의 법적 책임을 명확히 하고 있습니다. 나아가 각국이 폭넓게 참여하는 글로벌 규칙 체계 구축을 제안하고 있어, 법률 정비로 안전성을 확보하면서 기술·산업 육성을 추진하는 동시에 세계 규칙 만들기를 주도해 경쟁에서 우위에 서려는 노림수가 있다고 보입니다.",
+     "words": [
+      {
+       "w": "急速",
+       "r": "きゅうそく",
+       "m": "급속"
+      },
+      {
+       "w": "活発",
+       "r": "かっぱつ",
+       "m": "활발"
+      },
+      {
+       "w": "打ち出す",
+       "r": "うちだす",
+       "m": "내세우다"
+      },
+      {
+       "w": "確保",
+       "r": "かくほ",
+       "m": "확보"
+      },
+      {
+       "w": "優位",
+       "r": "ゆうい",
+       "m": "우위"
+      }
+     ],
+     "ttsMatched": true
+    }
+   ]
+  },
   "2026-12-28": {
    "N5": [
     {

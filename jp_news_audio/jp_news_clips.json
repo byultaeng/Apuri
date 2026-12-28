@@ -1,13 +1,13 @@
 {
- "date": "2026-12-28",
- "sprite": "jp_news_20261228.mp3",
+ "date": "2026-12-29",
+ "sprite": "jp_news_20261229.mp3",
  "voice": "Kore",
  "pitch": {
   "semitones": 1.5,
   "ratio": 1.09,
   "filter": "asetrate=24000*1.09,aresample=24000,atempo=0.91743"
  },
- "note": "Fluentia JP 📰 뉴스 2026-12-28 (N5~N1 × 3건). sync_site.py 가 AUDIO_CLIPS 에 주입한다.",
+ "note": "Fluentia JP 📰 뉴스 2026-12-29 (N5~N1 × 3건). sync_site.py 가 AUDIO_CLIPS 에 주입한다.",
  "clips": {
   "jnews_20261225_n5_1": [
    "audio/jp_news_20261225.mp3",
@@ -1058,6 +1058,81 @@
    "audio/jp_news_20261228.mp3",
    556.091,
    645.545
+  ],
+  "jnews_20261229_n5_1": [
+   "audio/jp_news_20261229.mp3",
+   0.001,
+   14.068
+  ],
+  "jnews_20261229_n5_2": [
+   "audio/jp_news_20261229.mp3",
+   14.338,
+   33.139
+  ],
+  "jnews_20261229_n5_3": [
+   "audio/jp_news_20261229.mp3",
+   33.409,
+   51.292
+  ],
+  "jnews_20261229_n4_1": [
+   "audio/jp_news_20261229.mp3",
+   51.562,
+   73.053
+  ],
+  "jnews_20261229_n4_2": [
+   "audio/jp_news_20261229.mp3",
+   73.323,
+   107.257
+  ],
+  "jnews_20261229_n4_3": [
+   "audio/jp_news_20261229.mp3",
+   107.527,
+   134.929
+  ],
+  "jnews_20261229_n3_1": [
+   "audio/jp_news_20261229.mp3",
+   135.199,
+   178.098
+  ],
+  "jnews_20261229_n3_2": [
+   "audio/jp_news_20261229.mp3",
+   178.368,
+   215.259
+  ],
+  "jnews_20261229_n3_3": [
+   "audio/jp_news_20261229.mp3",
+   215.529,
+   256.948
+  ],
+  "jnews_20261229_n2_1": [
+   "audio/jp_news_20261229.mp3",
+   257.218,
+   306.663
+  ],
+  "jnews_20261229_n2_2": [
+   "audio/jp_news_20261229.mp3",
+   306.933,
+   352.545
+  ],
+  "jnews_20261229_n2_3": [
+   "audio/jp_news_20261229.mp3",
+   352.815,
+   397.457
+  ],
+  "jnews_20261229_n1_1": [
+   "audio/jp_news_20261229.mp3",
+   397.727,
+   463.255
+  ],
+  "jnews_20261229_n1_2": [
+   "audio/jp_news_20261229.mp3",
+   463.525,
+   527.671
+  ],
+  "jnews_20261229_n1_3": [
+   "audio/jp_news_20261229.mp3",
+   527.941,
+   603.364
   ]
  }
 }
