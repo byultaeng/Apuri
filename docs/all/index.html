@@ -1252,6 +1252,9 @@ body.fx-focus-on { overflow: hidden; }
 .fx-focus-done-score { margin-top: 6px; padding: 12px 22px; border-radius: 16px; background: var(--accent-soft); color: var(--accent-ink); font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .fx-focus-done-score strong { font-weight: 800; }
 .fx-focus-done-days { font-size: 13.5px; font-weight: 700; color: var(--ink-muted); }
+/* build 164: 단어 탭 필터 칩(오늘/★북마크/🔁오답/상세)이 390px 한 줄에 들어가게 */
+#wordFilterRow { flex-wrap: wrap; }
+#wordFilterRow .filter-btn { min-height: 40px; padding: 6px 8px; font-size: 12.5px; }
 .fx-focus-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; min-height: 360px; padding: 24px 10px; color: var(--ink-muted); font-size: 14.5px; font-weight: 600; line-height: 1.7; }
 .fx-focus-empty-emoji { font-size: 44px; line-height: 1; }
 
@@ -1403,6 +1406,8 @@ body.fx-focus-on { overflow: hidden; }
   <section id="tab-words" class="hidden">
     <div class="filter-row" id="wordFilterRow">
       <button class="filter-btn active" id="wordFilterAll">오늘 단어 10</button>
+      <button class="filter-btn" id="wordFilterBookmark" aria-pressed="false">★ 북마크 (0)</button>
+      <button class="filter-btn" id="wordFilterWrong" aria-pressed="false">🔁 오답 (0)</button>
       <button class="filter-btn" id="wordFilterReview">상세</button>
     </div>
     <div class="empty-box hidden" id="wordEmpty">
@@ -1683,7 +1688,7 @@ body.fx-focus-on { overflow: hidden; }
       <!-- fluentia-ux-v85: 학습 기록 백업/불러오기 -->
       <div class="settings-sec fx-backup-sec" id="fxBackupSec">
         <h3>💾 학습 기록 백업</h3>
-        <p class="fx-backup-days" id="fxStudyDaysBadge">이번 달 0일 공부함</p>
+        <p class="fx-backup-days" id="fxStudyDaysBadge">이번 달 0일 · 🔥 0일 연속</p>
         <p>이 기기의 진도·퀴즈·즐겨찾기를 JSON 파일로 내보내거나 불러올 수 있어요.</p>
         <div class="fx-backup-row">
           <button type="button" class="fx-backup-btn" id="fxBackupExportBtn">📤 백업 내보내기</button>
@@ -1703,7 +1708,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v163-f12a9e9acfbd';
+const APP_VERSION = 'lang-study-v164-d41ac38f8ed2';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -19518,6 +19523,122 @@ function buildHighlightEntries(words) {
 }
 
 let wordFilter = 'all';
+/* build 164: 단어 탭 모아 보기 필터 — all(오늘 단어) / bookmark(★ 북마크) / wrong(🔁 오답) */
+let wordSource = 'all';
+let wordSourceLoaded = false;
+function fluentiaWordSrcKey() {
+  var sc = '';
+  try {
+    var p = String(location.pathname || '');
+    if (/\/all-ios\//.test(p) || /\/all\//.test(p) || /fluentia\/index\.html$/.test(p)) sc = 'all';
+    else if (/\/en-ios\//.test(p) || /\/en\//.test(p)) sc = 'en';
+    else if (/\/jp-ios\//.test(p) || /\/jp\//.test(p)) sc = 'jp';
+  } catch (e) {}
+  if (!sc && typeof FLUENTIA_POS_SCOPE !== 'undefined' && FLUENTIA_POS_SCOPE) sc = FLUENTIA_POS_SCOPE;
+  return (sc || 'app') + '|' + bankLangKey();
+}
+function fluentiaLoadWordSource() {
+  if (wordSourceLoaded) return;
+  wordSourceLoaded = true;
+  try {
+    const m = JSON.parse(localStorage.getItem('fluentia_word_src_v1') || '{}') || {};
+    const v = m[fluentiaWordSrcKey()];
+    if (v === 'bookmark' || v === 'wrong') wordSource = v;
+  } catch (e) {}
+}
+function setWordSource(src) {
+  wordSource = (src === 'bookmark' || src === 'wrong') ? src : 'all';
+  wordSourceLoaded = true;
+  try {
+    const m = JSON.parse(localStorage.getItem('fluentia_word_src_v1') || '{}') || {};
+    m[fluentiaWordSrcKey()] = wordSource;
+    localStorage.setItem('fluentia_word_src_v1', JSON.stringify(m));
+  } catch (e) {}
+}
+function fluentiaNormBankLang() {
+  const l = String(typeof curLang !== 'undefined' ? curLang : '');
+  return (l === 'jp' || /^n[1-5]$/.test(l)) ? 'jp' : 'en';
+}
+function fluentiaAllWordMap() {
+  const bl = (typeof bankLangKey === 'function') ? bankLangKey() : fluentiaNormBankLang();
+  const map = {};
+  function addWord(w, id, extra) {
+    if (!w || !w.w || !w.m) return;
+    const wid = id || w.id;
+    if (!wid || map[wid]) return;
+    map[wid] = Object.assign({
+      id: wid, w: w.w, sub: w.sub || w.r || w.pos || '', m: w.m,
+      ex: w.ex || '', exm: w.exm || ''
+    }, extra || {});
+  }
+  try {
+    Object.keys(DATA || {}).forEach(function (k) {
+      const kl = (k === 'jp' || /^n[1-5]$/.test(k)) ? 'jp' : 'en';
+      if (kl !== bl) return;
+      const days = (DATA[k] && DATA[k].days) || {};
+      Object.keys(days).forEach(function (dk) {
+        (days[dk].words || []).forEach(function (w) { addWord(w, w.id, { originDay: Number(dk) || 0 }); });
+      });
+    });
+  } catch (e) {}
+  try {
+    if (typeof BANK_VOCAB !== 'undefined' && BANK_VOCAB) {
+      (BANK_VOCAB[bl] || []).forEach(function (w, i) {
+        addWord(w, 'bank_' + bl + '_' + i, { bank: true, originDay: 0, sub: w.r || w.pos || '' });
+      });
+    }
+  } catch (e2) {}
+  return map;
+}
+function getBookmarkWordList() {
+  const favs = (typeof loadFavs === 'function') ? loadFavs() : [];
+  if (!favs.length) return [];
+  const map = fluentiaAllWordMap();
+  const all = Object.keys(map).map(function (k) { return map[k]; });
+  const out = []; const seen = {};
+  favs.forEach(function (f) {
+    if (!f || (f.type !== 'word' && f.type !== 'vocab')) return;
+    let w = null;
+    if (f.type === 'word' && typeof f.key === 'string') {
+      const i = f.key.indexOf('-word-');
+      const id = i >= 0 ? f.key.slice(i + 6) : '';
+      w = id ? map[id] : null;
+    }
+    if (!w && f.type === 'vocab') {
+      for (let j = 0; j < all.length; j++) {
+        if (all[j].w === f.title && (!f.sub || all[j].m === f.sub)) { w = all[j]; break; }
+      }
+      if (!w) { for (let j2 = 0; j2 < all.length; j2++) { if (all[j2].w === f.title) { w = all[j2]; break; } } }
+    }
+    if (!w || seen[w.id]) return;
+    seen[w.id] = 1;
+    out.push(Object.assign({}, w, { fromReview: false }));
+  });
+  return out;
+}
+function getWrongWordList() {
+  const nl = (typeof bankLangKey === 'function') ? bankLangKey() : fluentiaNormBankLang();
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem('fluentia_wrongnote_' + nl) || '[]'); } catch (e) { arr = []; }
+  if (!Array.isArray(arr)) return [];
+  const open = arr.filter(function (e) { return e && !e.resolved; });
+  if (!open.length) return [];
+  const map = fluentiaAllWordMap();
+  const ids = Object.keys(map);
+  const out = []; const seen = {};
+  open.forEach(function (e) {
+    const eid = String(e.id || '');
+    for (let i = 0; i < ids.length; i++) {
+      const wid = ids[i];
+      if (eid.indexOf('_' + wid + '_') < 0) continue;
+      if (seen[wid]) return;
+      seen[wid] = 1;
+      out.push(Object.assign({}, map[wid], { fromReview: true, quizWrong: true }));
+      return;
+    }
+  });
+  return out;
+}
 
 function getDayWordList() {
   const dayWords = DATA[curLang].days[curDay].words.map(w => ({ ...w, fromReview: false }));
@@ -19560,6 +19681,9 @@ function getReviewWordList(lang) {
 }
 
 function getWordList() {
+  fluentiaLoadWordSource();
+  if (wordSource === 'bookmark') return getBookmarkWordList();
+  if (wordSource === 'wrong') return getWrongWordList();
   return getDayWordList();
 }
 
@@ -19578,14 +19702,27 @@ function getWordCounts() {
   return { today: dayWords.length, review: reviewExtra, total: dayWords.length + reviewExtra };
 }
 function updateWordFilterUI() {
+  fluentiaLoadWordSource();
   const allBtn = document.getElementById('wordFilterAll');
   const revBtn = document.getElementById('wordFilterReview');
   if (!allBtn || !revBtn) return;
   const wc = getWordCounts();
   allBtn.textContent = wc.review ? `오늘 단어 ${wc.today} + 복습 ${wc.review}` : `오늘 단어 ${wc.today}`;
   revBtn.textContent = '상세';
-  allBtn.classList.toggle('active', wordFilter !== 'detail');
+  allBtn.classList.toggle('active', wordSource === 'all' && wordFilter !== 'detail');
   revBtn.classList.toggle('active', wordFilter === 'detail');
+  const bmBtn = document.getElementById('wordFilterBookmark');
+  const wrBtn = document.getElementById('wordFilterWrong');
+  if (bmBtn) {
+    bmBtn.textContent = '★ 북마크 (' + getBookmarkWordList().length + ')';
+    bmBtn.classList.toggle('active', wordSource === 'bookmark');
+    bmBtn.setAttribute('aria-pressed', wordSource === 'bookmark' ? 'true' : 'false');
+  }
+  if (wrBtn) {
+    wrBtn.textContent = '🔁 오답 (' + getWrongWordList().length + ')';
+    wrBtn.classList.toggle('active', wordSource === 'wrong');
+    wrBtn.setAttribute('aria-pressed', wordSource === 'wrong' ? 'true' : 'false');
+  }
 }
 function getState(id) { return localStorage.getItem('lang_' + id) || ''; }
 function setState(id, val) {
@@ -19888,6 +20025,11 @@ function renderWord() {
   const navRow = document.getElementById('wordNavRow');
   const empty = document.getElementById('wordEmpty');
   const layout = document.getElementById('wordLayout');
+  if (empty) {
+    if (wordSource === 'bookmark') empty.innerHTML = '<strong>아직 별표한 단어가 없어요</strong> 단어 옆 ☆를 누르면 여기에 모여요.';
+    else if (wordSource === 'wrong') empty.innerHTML = '<strong>틀린 퀴즈 단어가 없어요</strong> 퀴즈에서 틀린 단어가 여기에 모여요.';
+    else empty.innerHTML = '<strong>다시 보기로 표시한 단어가 없어요</strong> 🔁 다시 보기를 누른 단어가 모여요.';
+  }
   if (!list.length) {
     card.classList.add('hidden');
     navRow.classList.add('hidden');
@@ -24002,8 +24144,18 @@ document.getElementById('nextWordBtn').onclick = () => {
   const n = getWordList().length; if (!n) return; wordIdx = (wordIdx + 1) % n; renderWord();
 };
 document.getElementById('wordFilterAll').onclick = () => {
-  if (wordFilter === 'all') return;
+  const changed = wordSource !== 'all';
+  setWordSource('all');
+  if (wordFilter === 'all' && !changed) return;
   wordFilter = 'all'; renderWord();
+};
+document.getElementById('wordFilterBookmark').onclick = () => {
+  setWordSource('bookmark');
+  wordFilter = 'all'; wordIdx = 0; renderWord();
+};
+document.getElementById('wordFilterWrong').onclick = () => {
+  setWordSource('wrong');
+  wordFilter = 'all'; wordIdx = 0; renderWord();
 };
 document.getElementById('wordFilterReview').onclick = () => {
   if (wordFilter === 'detail') return;
@@ -25571,7 +25723,8 @@ window.fluentiaCheckForUpdate = checkForUpdate;
 .wn-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .wn-empty{font-size:14px;color:var(--ink-muted,#6b7280);line-height:1.6}
 .wn-toggle{font-size:13px;display:flex;align-items:center;gap:6px}
-#wnQuizBtn{margin:0 0 12px}
+#wnQuizBtn{margin:0 0 12px;border-radius:999px;min-height:38px;padding:6px 12px;font-size:12.5px}
+#wnQuizBtn:disabled{opacity:.55}
 /* fluentia-wn-delete-v4 */
 .wn-entry{position:relative}
 .wn-meta{padding-right:44px}
@@ -25597,7 +25750,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     empty: '아직 틀린 문제가 없어요. 퀴즈에서 틀리면 여기에 자동으로 기록돼요.',
     my: '내 답', ans: '정답', exp: '해설', times: '{n}번 틀림',
     resolved: '✅ 해결했어요', showResolved: '해결한 문제도 보기', more: '더 보기',
-    confirmClear: '오답노트를 전부 지울까요?', old: '기존 기록', view: '📓 오답노트 {n}개 보기'
+    confirmClear: '오답노트를 전부 지울까요?', old: '기존 기록', view: '🔁 오답 복습 ({n})'
   };
   function normLang(lang) {
     lang = String(lang || '');
@@ -25696,7 +25849,8 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   function retry() {
     var lang = curNorm();
     var items = unresolved(lang).slice(0, 10).map(function (e) {
-      return { id: e.id, q: e.q, choices: e.choices, ans: e.ans, exp: e.exp, dyn: 1 };
+      var isDyn = /^(dyn_|rev_)/.test(String(e.id || ''));
+      return { id: e.id, q: e.q, choices: e.choices, ans: e.ans, exp: e.exp, dyn: isDyn ? 1 : 0 };
     });
     if (!items.length) return;
     var st = {
@@ -25772,7 +25926,12 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     var all = load(lang);
     var open = all.filter(function (e) { return !e.resolved; });
     var qb = document.getElementById('wnQuizBtn');
-    if (qb) qb.textContent = L.view.replace('{n}', open.length);
+    if (qb) {
+      qb.textContent = L.view.replace('{n}', open.length);
+      qb.disabled = !open.length;
+      qb.title = open.length ? (TH ? '' : '틀린 문제만 다시 풀어요') : (TH ? '' : '아직 틀린 문제가 없어요');
+      qb.setAttribute('aria-disabled', open.length ? 'false' : 'true');
+    }
     if (!host) return;
     host.innerHTML = '';
     var head = el('div', 'wn-head');
@@ -25842,7 +26001,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
     if (quiz && !document.getElementById('wnQuizBtn')) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.id = 'wnQuizBtn';
-      b.onclick = function () { if (typeof switchTab === 'function') switchTab('record'); renderNote(); };
+      b.onclick = function () { retry(); };
       var sw = document.getElementById('quizModeSwitch');
       if (sw && sw.nextSibling) quiz.insertBefore(b, sw.nextSibling);
       else quiz.insertBefore(b, quiz.firstChild);
@@ -26698,21 +26857,44 @@ if(!TH){
     }
     fxSyncCard();
   }
-  function fxMonthStudyCount() {
-    var now = new Date();
-    var ym = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-';
+  function fxStudyDaySet() {
     var seen = {};
-    fxStudyDays().forEach(function (d) { if (d.indexOf(ym) === 0) seen[d] = 1; });
+    fxStudyDays().forEach(function (d) { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) seen[d] = 1; });
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
         if (k && k.indexOf('lang_day_') === 0) {
           var d = k.slice(9);
-          if (d.indexOf(ym) === 0 && fxGet(k) === '1') seen[d] = 1;
+          if (/^\d{4}-\d{2}-\d{2}$/.test(d) && fxGet(k) === '1') seen[d] = 1;
         }
       }
     } catch (e2) {}
-    return Object.keys(seen).length;
+    return seen;
+  }
+  function fxMonthStudyCount() {
+    var now = new Date();
+    var ym = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-';
+    var seen = fxStudyDaySet();
+    var n = 0;
+    Object.keys(seen).forEach(function (d) { if (d.indexOf(ym) === 0) n++; });
+    return n;
+  }
+  /* build 164: 🔥 연속 학습일 — 오늘(아직 안 했으면 어제)부터 끊기지 않고 이어진 날 수 */
+  function fxStreakCount() {
+    var seen = fxStudyDaySet();
+    var now = new Date();
+    var streak = 0;
+    for (var i = 0; i < 3650; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      var ds = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      if (seen[ds]) streak++;
+      else if (i === 0) continue;
+      else break;
+    }
+    return streak;
+  }
+  function fxStudyDaysLabel() {
+    return '이번 달 ' + fxMonthStudyCount() + '일 · 🔥 ' + fxStreakCount() + '일 연속';
   }
   function fxCourseDoneToday() { return fxGet(FX_COURSE_DONE_KEY) === fxToday(); }
 
@@ -26769,7 +26951,7 @@ if(!TH){
   }
   function fxSyncCard() {
     var badge = document.getElementById('fxStudyDaysBadge');
-    if (badge) badge.textContent = '이번 달 ' + fxMonthStudyCount() + '일 공부함';
+    if (badge) badge.textContent = fxStudyDaysLabel();
     var btn = document.getElementById('fxCourseBtn');
     if (btn) {
       var done = fxCourseDoneToday();
@@ -27573,7 +27755,7 @@ if(!TH){
       + '<div class="fx-focus-done-emoji" aria-hidden="true">🎉</div>'
       + '<h2 class="fx-focus-done-title">오늘의 10분 코스 완료!</h2>'
       + '<div class="fx-focus-done-score">퀴즈 <strong>' + c.score + ' / ' + total + '</strong> 정답</div>'
-      + '<div class="fx-focus-done-days">이번 달 ' + fxMonthStudyCount() + '일 공부함</div>'
+      + '<div class="fx-focus-done-days">' + fxStudyDaysLabel() + '</div>'
       + '</div>';
     foot.innerHTML = '<button type="button" class="fx-focus-btn fx-focus-btn-primary" id="fxFocusDoneClose">닫기</button>';
     var btn = document.getElementById('fxFocusDoneClose');
