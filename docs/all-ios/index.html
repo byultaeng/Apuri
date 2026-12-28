@@ -1370,6 +1370,46 @@ body.fx-focus-on { overflow: hidden; }
 .fx-backup-status:empty { display: none; }
 </style>
 
+<style>
+
+  /* build 167: 🔎 문법·단어 검색창 */
+  .tab-search-wrap { margin: 0 0 10px; }
+  .tab-search-box { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px 0 11px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .tab-search-box:focus-within { border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+  .tab-search-ico { flex: 0 0 auto; font-size: 14px; line-height: 1; }
+  .tab-search-input { flex: 1 1 auto; min-width: 0; width: 100%; border: 0; outline: none; background: transparent; color: var(--ink); padding: 11px 0; font-family: inherit; font-size: 15px; font-weight: 600; -webkit-appearance: none; appearance: none; }
+  .tab-search-input::placeholder { color: var(--ink-muted); font-weight: 500; opacity: .9; }
+  .tab-search-input::-webkit-search-cancel-button, .tab-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+  .tab-search-clear { flex: 0 0 auto; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 999px; background: var(--surface-sub); color: var(--ink-muted); font-family: inherit; font-size: 18px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .tab-search-clear.hidden { display: none; }
+  .tab-search-clear:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--jp-soft); }
+  .tab-search-results { margin-top: 2px; }
+  .tab-searching > :not(.tab-search-wrap) { display: none !important; }
+  .ts-summary { margin: 2px 2px 8px; font-size: 12px; font-weight: 700; line-height: 1.45; color: var(--ink-muted); }
+  .ts-empty { margin: 22px 8px; text-align: center; font-size: 13.5px; font-weight: 600; line-height: 1.55; color: var(--ink-muted); }
+  .ts-list { display: flex; flex-direction: column; gap: 8px; }
+  .ts-card { width: 100%; display: block; text-align: left; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 13px; background: var(--surface); color: var(--ink); font-family: inherit; cursor: pointer; }
+  .ts-card:active { opacity: .85; }
+  .ts-card:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+  .ts-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 5px; }
+  .ts-badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.45; white-space: nowrap; }
+  .ts-day { background: var(--jp-soft); color: var(--jp); }
+  .ts-kind-grammar { background: var(--warn-soft); color: var(--warn); }
+  .ts-kind-word { background: var(--accent-soft); color: var(--accent-ink); }
+  .ts-title { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.42; color: var(--ink); word-break: break-word; }
+  .ts-sub { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--ink-muted); word-break: break-word; }
+  .ts-snippet { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--accent-ink); word-break: break-word; }
+  @keyframes tsFlash { 0% { box-shadow: 0 0 0 0 var(--jp-soft); } 35% { box-shadow: 0 0 0 5px var(--jp-soft); } 100% { box-shadow: 0 0 0 0 var(--jp-soft); } }
+  .ts-flash { animation: tsFlash 1.3s ease; }
+
+  /* build 167: 🔊 여행 회화 표현·단어 듣기(TTS) 버튼 */
+  .tp-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; }
+  .tp-listen { flex: 0 0 auto; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--jp); font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .tp-listen:active { opacity: .82; }
+  .tp-listen:focus-visible { outline: none; border-color: var(--jp); box-shadow: 0 0 0 3px var(--jp-soft); }
+  .tp-listen.playing { background: var(--jp-soft); border-color: var(--jp); }
+  .tp-listen:disabled { opacity: .38; cursor: default; color: var(--ink-muted); }
+</style>
 </head>
 <body>
 <div id="splash" role="status" aria-label="Fluentia 시작 중" style="--sp-bg1:#FCFBFF;--sp-bg2:#F0EEF5;--sp-accent:#4338CA;--sp-glow:rgba(67,56,202,.10);--sp-shadow:rgba(67,56,202,.22);--sp-track:rgba(67,56,202,.16)">
@@ -1483,6 +1523,14 @@ body.fx-focus-on { overflow: hidden; }
 
   <!-- TAB 1: DAILY 10 WORDS -->
   <section id="tab-words" class="hidden">
+    <div class="tab-search-wrap" id="wordSearchWrap">
+      <div class="tab-search-box">
+        <span class="tab-search-ico" aria-hidden="true">🔎</span>
+        <input class="tab-search-input" id="wordSearchInput" type="search" placeholder="문법·단어 검색 (표제어·뜻·발음)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="문법·단어 검색">
+        <button type="button" class="tab-search-clear hidden" id="wordSearchClear" aria-label="검색어 지우기">×</button>
+      </div>
+      <div class="tab-search-results hidden" id="wordSearchResults" aria-live="polite"></div>
+    </div>
     <div class="filter-row" id="wordFilterRow">
       <button class="filter-btn active" id="wordFilterAll">오늘 단어 10</button>
       <button class="filter-btn" id="wordFilterBookmark" aria-pressed="false">★ 북마크 (0)</button>
@@ -1530,6 +1578,14 @@ body.fx-focus-on { overflow: hidden; }
 
   <!-- TAB 2: GRAMMAR + SENTENCES -->
   <section id="tab-study">
+    <div class="tab-search-wrap" id="studySearchWrap">
+      <div class="tab-search-box">
+        <span class="tab-search-ico" aria-hidden="true">🔎</span>
+        <input class="tab-search-input" id="studySearchInput" type="search" placeholder="문법·단어 검색 (표제어·뜻·발음)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="문법·단어 검색">
+        <button type="button" class="tab-search-clear hidden" id="studySearchClear" aria-label="검색어 지우기">×</button>
+      </div>
+      <div class="tab-search-results hidden" id="studySearchResults" aria-live="polite"></div>
+    </div>
     <div class="grammar-banner">
       <div class="grammar-tabs hidden" id="grammarTabs"></div>
       <p class="g-head" id="grammarHead"></p>
@@ -1778,7 +1834,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v166-4363940402b9';
+const APP_VERSION = 'lang-study-v167-2ca5f8513e84';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -28189,6 +28245,74 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
     if (text !== undefined && text !== null) e.textContent = text;
     return e;
   }
+  /* build 167: 🔊 표현·단어별 듣기(TTS) — 브라우저 내장 speechSynthesis, 새 오디오 파일 없음 */
+  var tpTtsBtn = null;
+  var tpTtsTimer = null;
+  function tpTtsSupported() {
+    return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  }
+  function tpTtsReset() {
+    if (tpTtsTimer) { clearTimeout(tpTtsTimer); tpTtsTimer = null; }
+    if (tpTtsBtn) {
+      tpTtsBtn.classList.remove('playing');
+      tpTtsBtn.setAttribute('aria-pressed', 'false');
+      tpTtsBtn.textContent = '🔊';
+      tpTtsBtn = null;
+    }
+  }
+  function tpStopTts() {
+    tpTtsReset();
+    if (tpTtsSupported()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  }
+  function tpSpeak(text, btn) {
+    if (!tpTtsSupported()) {
+      if (btn) btn.disabled = true;
+      try { if (typeof showToast === 'function') showToast('이 기기·브라우저에서는 듣기를 지원하지 않아요'); } catch (e) {}
+      return;
+    }
+    if (btn && tpTtsBtn === btn && btn.classList.contains('playing')) { tpStopTts(); return; }
+    tpStopTts();
+    var u;
+    try { u = new SpeechSynthesisUtterance(text); } catch (e) { return; }
+    u.lang = 'ja-JP';
+    u.rate = 0.92;
+    tpTtsBtn = btn || null;
+    if (btn) { btn.classList.add('playing'); btn.setAttribute('aria-pressed', 'true'); btn.textContent = '⏹'; }
+    u.onend = function () { if (tpTtsBtn === btn) tpTtsReset(); };
+    u.onerror = function () { if (tpTtsBtn === btn) tpTtsReset(); };
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) { tpTtsReset(); return; }
+    var waitMs = Math.max(2600, String(text || '').length * 230 + 1400);
+    var deadline = Date.now() + waitMs + 12000;
+    function checkDone() {
+      if (tpTtsBtn !== btn) return;
+      var speaking = false;
+      try { speaking = !!(window.speechSynthesis && window.speechSynthesis.speaking); } catch (e) {}
+      if (speaking && Date.now() < deadline) { tpTtsTimer = setTimeout(checkDone, 500); return; }
+      tpTtsReset();
+    }
+    tpTtsTimer = setTimeout(checkDone, waitMs);
+  }
+  function makeListen(text, label) {
+    var b = el('button', 'tp-listen');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    if (!tpTtsSupported()) {
+      b.disabled = true;
+      b.textContent = '🔇';
+      b.setAttribute('aria-label', label + ' (이 기기에서는 지원 안 됨)');
+      return b;
+    }
+    b.textContent = '🔊';
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      tpSpeak(text, b);
+    });
+    return b;
+  }
   function makeStar(key, title, sub) {
     var b = el('button', 'tp-star');
     b.type = 'button';
@@ -28209,6 +28333,7 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
     return b;
   }
   function renderList() {
+    tpStopTts();
     if (titleEl) titleEl.textContent = LIST_TITLE;
     if (backBtn) backBtn.classList.add('hidden');
     body.innerHTML = '';
@@ -28232,6 +28357,7 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
   }
   function renderPack(pack) {
     if (!pack) return;
+    tpStopTts();
     if (titleEl) titleEl.textContent = pack.emoji + ' ' + pack.label;
     if (backBtn) backBtn.classList.remove('hidden');
     body.innerHTML = '';
@@ -28248,7 +28374,10 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
       var card = el('div', 'tp-phrase');
       var top = el('div', 'tp-phrase-top');
       top.appendChild(el('div', 'tp-jp', ph.jp));
-      top.appendChild(makeStar(langNow() + '-travel-' + pack.id + '-p-' + i, ph.jp, ph.ko));
+      var pacts = el('div', 'tp-actions');
+      pacts.appendChild(makeListen(ph.jp, '표현 듣기: ' + ph.jp));
+      pacts.appendChild(makeStar(langNow() + '-travel-' + pack.id + '-p-' + i, ph.jp, ph.ko));
+      top.appendChild(pacts);
       card.appendChild(top);
       if (ph.kana) card.appendChild(el('div', 'tp-kana', ph.kana));
       if (ph.pron) card.appendChild(el('div', 'tp-pron', ph.pron));
@@ -28270,7 +28399,10 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
       main.appendChild(line1);
       if (wd.m) main.appendChild(el('div', 'tp-m', wd.m));
       row.appendChild(main);
-      row.appendChild(makeStar(langNow() + '-travel-' + pack.id + '-w-' + j, wd.w, wd.m || ''));
+      var wacts = el('div', 'tp-actions');
+      wacts.appendChild(makeListen(wd.w, '단어 듣기: ' + wd.w));
+      wacts.appendChild(makeStar(langNow() + '-travel-' + pack.id + '-w-' + j, wd.w, wd.m || ''));
+      row.appendChild(wacts);
       wlist.appendChild(row);
     }
     body.appendChild(wlist);
@@ -28290,6 +28422,7 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
   }
   function closePack() {
     if (!isSheetOpen()) return;
+    tpStopTts();
     overlay.classList.add('hidden');
     renderList();
     var t = (lastTrigger && lastTrigger.isConnected) ? lastTrigger : topBtn;
@@ -28322,7 +28455,275 @@ var TRAVEL_PACKS = [{"id":10,"label":"공항","emoji":"🛫","sub":"입국심사
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && isSheetOpen()) closePack();
   });
+  window.addEventListener('pagehide', tpStopTts);
+  window.addEventListener('popstate', tpStopTts);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) tpStopTts(); });
   renderList();
+})();
+</script>
+
+<script>
+/* build 167: 🔎 문법·단어 검색창 — 단어 탭·문법 탭 맨 위에서 현재 언어·급수의 전체 Day 데이터를 실시간 검색 */
+(function () {
+  var MAX_RESULTS = 80;
+  var cacheLang = null;
+  var cacheItems = null;
+  var flashTimer = null;
+
+  function normText(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function plainText(s) {
+    return String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function currentLangSafe() {
+    try { return (typeof curLang !== 'undefined' && curLang) ? curLang : ''; } catch (e) { return ''; }
+  }
+  function currentLevelName() {
+    try {
+      var lang = currentLangSafe();
+      if (typeof FLUENTIA_JP_LANG_TO_LEVEL !== 'undefined' && FLUENTIA_JP_LANG_TO_LEVEL[lang]) return FLUENTIA_JP_LANG_TO_LEVEL[lang];
+      if (typeof FLUENTIA_EN_LANG_TO_LEVEL !== 'undefined' && FLUENTIA_EN_LANG_TO_LEVEL[lang]) {
+        var m = { starter: '왕초보', intro: '입문', beginner: '초급', intermediate: '중급', advanced: '고급' };
+        return m[FLUENTIA_EN_LANG_TO_LEVEL[lang]] || FLUENTIA_EN_LANG_TO_LEVEL[lang];
+      }
+    } catch (e) {}
+    return '';
+  }
+  function buildIndex() {
+    var lang = currentLangSafe();
+    if (cacheLang === lang && cacheItems) return cacheItems;
+    var items = [];
+    var data = null;
+    try { data = (typeof DATA !== 'undefined' && DATA && DATA[lang]) ? DATA[lang] : null; } catch (e) {}
+    var days = (data && data.days) ? data.days : {};
+    var dayKeys = Object.keys(days).map(Number).filter(function (n) { return !isNaN(n); }).sort(function (a, b) { return a - b; });
+    dayKeys.forEach(function (dk) {
+      var d = days[dk] || (days[String(dk)] || {});
+      var sents = Array.isArray(d.sents) ? d.sents : [];
+      var grammars = Array.isArray(d.grammars) ? d.grammars : [];
+      grammars.forEach(function (g, gi) {
+        var explainParts = [];
+        var exampleParts = [];
+        var detail = Array.isArray(g.detail) ? g.detail : (typeof g.detail === 'string' ? [g.detail] : []);
+        detail.forEach(function (x) {
+          var t = plainText(x);
+          if (/기본\s*예문/.test(t)) exampleParts.push(t.replace(/^기본\s*예문\s*[:：]?\s*/, ''));
+          else explainParts.push(t);
+        });
+        sents.forEach(function (s) {
+          if ((s.g || 0) === gi) exampleParts.push([plainText(s.t), plainText(s.r), plainText(s.ko)].filter(Boolean).join(' '));
+        });
+        var title = plainText(g.grammar || g.t || '');
+        var sub = plainText(g.desc || '');
+        var fields = [title, sub, explainParts.join(' '), exampleParts.join(' ')];
+        items.push({
+          kind: 'grammar', day: dk, gIdx: gi,
+          title: title, sub: sub,
+          fields: fields,
+          text: normText(fields.join(' '))
+        });
+      });
+      var words = Array.isArray(d.words) ? d.words : [];
+      words.forEach(function (w, wi) {
+        var title = plainText(w.w || '');
+        var subText = plainText(w.sub || '');
+        var meanText = plainText(w.m || '');
+        var sub = subText && meanText ? (subText + ' — ' + meanText) : (subText || meanText);
+        var wfields = [title, subText, plainText(w.pos || ''), meanText];
+        items.push({
+          kind: 'word', day: dk, wIdx: wi, wId: (w.id != null ? String(w.id) : ''),
+          title: title, sub: sub,
+          fields: wfields,
+          text: normText(wfields.join(' '))
+        });
+      });
+    });
+    cacheLang = lang;
+    cacheItems = items;
+    return items;
+  }
+  function setSearching(tabKey, on) {
+    var sec = document.getElementById(tabKey === 'word' ? 'tab-words' : 'tab-study');
+    var res = document.getElementById(tabKey + 'SearchResults');
+    if (sec) sec.classList.toggle('tab-searching', !!on);
+    if (res) res.classList.toggle('hidden', !on);
+  }
+  function clearSearch(tabKey) {
+    var inp = document.getElementById(tabKey + 'SearchInput');
+    if (inp) inp.value = '';
+    var clr = document.getElementById(tabKey + 'SearchClear');
+    if (clr) clr.classList.add('hidden');
+    var res = document.getElementById(tabKey + 'SearchResults');
+    if (res) res.innerHTML = '';
+    setSearching(tabKey, false);
+  }
+  function clearBothSearches() {
+    cacheLang = null;
+    cacheItems = null;
+    clearSearch('word');
+    clearSearch('study');
+  }
+  function makeBadge(cls, text) {
+    var b = document.createElement('span');
+    b.className = 'ts-badge ' + cls;
+    b.textContent = text;
+    return b;
+  }
+  function buildSnippet(item, q) {
+    for (var i = 0; i < item.fields.length; i++) {
+      var f = item.fields[i] || '';
+      if (!f) continue;
+      var idx = f.toLowerCase().indexOf(q);
+      if (idx === -1) continue;
+      if (i === 0 || i === 1) return '';
+      var start = Math.max(0, idx - 16);
+      var end = Math.min(f.length, idx + q.length + 30);
+      return (start > 0 ? '…' : '') + f.slice(start, end) + (end < f.length ? '…' : '');
+    }
+    return '';
+  }
+  function flashElement(el) {
+    if (!el) return;
+    if (flashTimer) { clearTimeout(flashTimer); flashTimer = null; }
+    el.classList.remove('ts-flash');
+    void el.offsetWidth;
+    el.classList.add('ts-flash');
+    flashTimer = setTimeout(function () { try { el.classList.remove('ts-flash'); } catch (e) {} }, 1400);
+  }
+  function goToResult(item) {
+    var kind = item.getAttribute('data-ts-kind');
+    var day = Number(item.getAttribute('data-ts-day'));
+    var tabKey = item.getAttribute('data-ts-tab') || 'word';
+    clearSearch(tabKey);
+    try {
+      if (kind === 'grammar') {
+        if (typeof switchTab === 'function') switchTab('study');
+        if (typeof selectDay === 'function') selectDay(day);
+        var gi = Number(item.getAttribute('data-ts-gidx'));
+        var d = (typeof DATA !== 'undefined' && DATA[curLang] && DATA[curLang].days) ? DATA[curLang].days[day] : null;
+        if (d && d.sents && d.sents.length) {
+          var ti = -1;
+          for (var i = 0; i < d.sents.length; i++) { if ((d.sents[i].g || 0) === gi) { ti = i; break; } }
+          if (ti >= 0) { sentIdx = ti; if (typeof renderSent === 'function') renderSent(); }
+        }
+        var banner = document.querySelector('#tab-study .grammar-banner');
+        flashElement(banner);
+        try { if (banner && banner.scrollIntoView) banner.scrollIntoView({ block: 'nearest' }); } catch (e2) {}
+      } else {
+        var wid = item.getAttribute('data-ts-wid');
+        if (typeof switchTab === 'function') switchTab('words');
+        if (typeof setWordSource === 'function') setWordSource('all');
+        if (typeof selectDay === 'function') selectDay(day);
+        wordFilter = 'detail';
+        var list = (typeof getWordList === 'function') ? getWordList() : [];
+        var wi = -1;
+        for (var k = 0; k < list.length; k++) { if (list[k] && String(list[k].id) === String(wid)) { wi = k; break; } }
+        if (wi >= 0) wordIdx = wi;
+        if (typeof renderWord === 'function') renderWord();
+        var card = document.getElementById('wordCard');
+        flashElement(card);
+        try { if (card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' }); } catch (e3) {}
+      }
+    } catch (e) {}
+  }
+  function renderResults(tabKey, rawQuery) {
+    var inp = document.getElementById(tabKey + 'SearchInput');
+    var clr = document.getElementById(tabKey + 'SearchClear');
+    var res = document.getElementById(tabKey + 'SearchResults');
+    if (!res) return;
+    var raw = (rawQuery != null ? rawQuery : (inp ? inp.value : ''));
+    var q = normText(raw);
+    if (clr) clr.classList.toggle('hidden', !raw);
+    if (!q) {
+      res.innerHTML = '';
+      setSearching(tabKey, false);
+      return;
+    }
+    setSearching(tabKey, true);
+    res.innerHTML = '';
+    var all = buildIndex();
+    var hits = [];
+    for (var i = 0; i < all.length; i++) { if (all[i].text.indexOf(q) !== -1) hits.push(all[i]); }
+    var summary = document.createElement('p');
+    summary.className = 'ts-summary';
+    var lv = currentLevelName();
+    summary.textContent = '🔎 "' + raw.trim() + '"' + (lv ? ' · ' + lv : '') + ' 전체 Day 검색 결과 ' + hits.length + '개' + (hits.length > MAX_RESULTS ? ' (상위 ' + MAX_RESULTS + '개 표시)' : '');
+    res.appendChild(summary);
+    if (!hits.length) {
+      var empty = document.createElement('div');
+      empty.className = 'ts-empty';
+      empty.textContent = '검색 결과가 없어요. 문법 제목·설명·예문이나 단어 표제어·읽기·뜻으로 다시 검색해 보세요.';
+      res.appendChild(empty);
+      return;
+    }
+    var listEl = document.createElement('div');
+    listEl.className = 'ts-list';
+    var limit = Math.min(hits.length, MAX_RESULTS);
+    for (var h = 0; h < limit; h++) {
+      var it = hits[h];
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ts-card';
+      card.setAttribute('data-ts-kind', it.kind);
+      card.setAttribute('data-ts-day', String(it.day));
+      card.setAttribute('data-ts-tab', tabKey);
+      if (it.kind === 'grammar') card.setAttribute('data-ts-gidx', String(it.gIdx));
+      else card.setAttribute('data-ts-wid', it.wId);
+      card.setAttribute('aria-label', 'Day ' + it.day + ' ' + (it.kind === 'grammar' ? '문법' : '단어') + ' ' + it.title + '로 이동');
+      var badges = document.createElement('div');
+      badges.className = 'ts-badges';
+      badges.appendChild(makeBadge('ts-day', 'Day ' + it.day));
+      badges.appendChild(makeBadge(it.kind === 'grammar' ? 'ts-kind ts-kind-grammar' : 'ts-kind ts-kind-word', it.kind === 'grammar' ? '문법' : '단어'));
+      card.appendChild(badges);
+      var title = document.createElement('div');
+      title.className = 'ts-title';
+      title.textContent = it.title;
+      card.appendChild(title);
+      if (it.sub) {
+        var sub = document.createElement('div');
+        sub.className = 'ts-sub';
+        sub.textContent = it.sub;
+        card.appendChild(sub);
+      }
+      var snip = buildSnippet(it, q);
+      if (snip) {
+        var sn = document.createElement('div');
+        sn.className = 'ts-snippet';
+        sn.textContent = snip;
+        card.appendChild(sn);
+      }
+      card.addEventListener('click', (function (cardEl) {
+        return function (ev) { ev.preventDefault(); goToResult(cardEl); };
+      })(card));
+      listEl.appendChild(card);
+    }
+    res.appendChild(listEl);
+  }
+  function initSearchTab(tabKey) {
+    var inp = document.getElementById(tabKey + 'SearchInput');
+    var clr = document.getElementById(tabKey + 'SearchClear');
+    if (!inp) return;
+    inp.addEventListener('input', function () { renderResults(tabKey, inp.value); });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && inp.value) { e.preventDefault(); e.stopPropagation(); clearSearch(tabKey); }
+      if (e.key === 'Enter') { e.preventDefault(); }
+    });
+    if (clr) clr.addEventListener('click', function () { clearSearch(tabKey); try { inp.focus(); } catch (e) {} });
+  }
+  initSearchTab('word');
+  initSearchTab('study');
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      var id = t.id || '';
+      if (id === 'langEnBtn' || id === 'langJpBtn' || (t.classList && t.classList.contains('level-btn'))) {
+        clearBothSearches();
+        break;
+      }
+      t = t.parentNode;
+    }
+  }, true);
 })();
 </script>
 </body>
