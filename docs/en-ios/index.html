@@ -1277,6 +1277,8 @@ body.fx-focus-on { overflow: hidden; }
 .fx-focus-news-body { margin: 0 0 14px; font-size: 16px; line-height: 2.05; letter-spacing: 0.01em; overflow-wrap: anywhere; }
 .fx-focus-news-title ruby, .fx-focus-news-body ruby { ruby-position: over; }
 .fx-focus-news-title rt, .fx-focus-news-body rt { font-size: 0.55em; font-weight: 600; color: var(--ink-muted); }
+  .gr-ko { font-size: 0.86em; font-weight: 600; color: var(--ink-muted); }
+  .fx-hide-furi .grammar-detail rt, .fx-hide-furi .idx-detail rt, .fx-hide-furi .gd-detail rt, .fx-hide-furi .fx-focus-gramnote rt, .fx-hide-furi .fx-focus-gramcontrast rt { display: inline !important; }
 .fx-focus-news-actions { display: flex; }
 .fx-focus-listen { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 8px 16px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-family: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px; cursor: pointer; white-space: nowrap; }
 .fx-focus-listen:active { filter: brightness(0.95); }
@@ -1795,6 +1797,7 @@ body.fx-focus-on { overflow: hidden; }
       <div class="settings-sec" id="settingsExtraSec">
         <h3>🔊 음성 속도</h3>
         <div class="settings-row" role="group" aria-label="음성 속도 선택">
+          <button type="button" class="settings-opt" data-audio-rate="0.5" aria-pressed="false">아주 느리게</button>
           <button type="button" class="settings-opt" data-audio-rate="0.8" aria-pressed="false">느리게</button>
           <button type="button" class="settings-opt" data-audio-rate="1" aria-pressed="false">보통</button>
           <button type="button" class="settings-opt" data-audio-rate="1.2" aria-pressed="false">빠르게</button>
@@ -1849,7 +1852,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v179-a59017a7ce4a';
+const APP_VERSION = 'lang-study-v180-211b4cfcb667';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -22381,7 +22384,7 @@ function toggleAllIndexDays() {
 function indexKey(type, day, id) { return curLang + '-' + type + '-' + day + '-' + id; }
 
 function indexPlain(s) {
-  return String(s == null ? '' : s).replace(/<[^>]+>/g, ' ');
+  return String(s == null ? '' : s).replace(/<rt>[^<]*<\/rt>/g, '').replace(/<\/?ruby[^>]*>/g, '').replace(/<[^>]+>/g, ' ');
 }
 
 function indexGrammarParts(g) {
@@ -22801,7 +22804,7 @@ function renderGrammarBank(q) {
         lines.forEach(line => {
           const p = document.createElement('p');
           p.className = 'idx-ex-line';
-          p.textContent = line;
+          p.innerHTML = line;
           box.appendChild(p);
         });
         detail.appendChild(box);
@@ -23249,7 +23252,7 @@ function renderIndex() {
           lines.forEach(line => {
             const p = document.createElement('p');
             p.className = 'idx-ex-line';
-            p.textContent = line;
+            p.innerHTML = line;
             box.appendChild(p);
           });
           detail.appendChild(box);
@@ -25482,7 +25485,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
   function newsRate() {
     var r = 1;
     try { r = parseFloat(localStorage.getItem(RATE_KEY_NEWS)); } catch (e) {}
-    return (r === 0.8 || r === 1.2) ? r : 1;
+    return (r === 0.5 || r === 0.8 || r === 1.2) ? r : 1;
   }
   function markNewsRate() {
     /* 카드별 배속 버튼 + 설정창 배속 버튼 모두 같은 fluentia_audio_rate 값으로 동기화 */
@@ -25947,6 +25950,7 @@ document.querySelectorAll('#levelSwitch .level-btn').forEach(b => {
         + '</div>';
       html += '<div class="news-rate news-card-rate" role="group" aria-label="이 뉴스 듣기 속도">'
         + '<span class="news-rate-label">속도</span>'
+        + '<button type="button" class="news-rate-btn" data-audio-rate="0.5" aria-pressed="false">0.5x</button>'
         + '<button type="button" class="news-rate-btn" data-audio-rate="0.8" aria-pressed="false">0.8x</button>'
         + '<button type="button" class="news-rate-btn" data-audio-rate="1" aria-pressed="false">1.0x</button>'
         + '<button type="button" class="news-rate-btn" data-audio-rate="1.2" aria-pressed="false">1.2x</button>'
@@ -26590,7 +26594,7 @@ window.fluentiaCheckForUpdate = checkForUpdate;
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function getRate() {
     var r = parseFloat(lsGet(RATE_KEY));
-    return (r === 0.8 || r === 1.2) ? r : 1;
+    return (r === 0.5 || r === 0.8 || r === 1.2) ? r : 1;
   }
   function getGoal() {
     var g = parseInt(lsGet(GOAL_KEY), 10);
@@ -27354,7 +27358,7 @@ function gdAudioClipId(lang, speak) {
 var TH = !document.querySelector('.idx-subtab');
 var GD = { letter:'ALL', limit:60, open:{} };
 window.__gdState = GD;
-function gdPlain(x){ return String(x==null?'':x).replace(/<[^>]+>/g,' '); }
+function gdPlain(x){ return String(x==null?'':x).replace(/<rt>[^<]*<\/rt>/g,'').replace(/<\/?ruby[^>]*>/g,'').replace(/<[^>]+>/g,' '); }
 function gdNorm(x){ return gdPlain(x).toLowerCase().replace(/\((?:n[1-5]|초급|중급|고급)\)/g,'').replace(/[\s〜~～\-–—·.,!?'"“”‘’()\[\]\/]/g,''); }
 function gdEsc(x){ return gdPlain(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function gdLang(){ if(TH) return 'th'; return (typeof curLang!=='undefined' && curLang==='jp') ? 'jp' : 'en'; }
@@ -28337,7 +28341,7 @@ if(!TH){
   function fxCourseAudioRate() {
     var r = 1;
     try { r = parseFloat(fxGet('fluentia_audio_rate')); } catch (e) {}
-    return (r === 0.8 || r === 1.2) ? r : 1;
+    return (r === 0.5 || r === 0.8 || r === 1.2) ? r : 1;
   }
   function fxShuffle(a) {
     var arr = a.slice();
