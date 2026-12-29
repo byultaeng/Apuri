@@ -1,7 +1,8 @@
 {
- "date": "2026-12-29",
- "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-29 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-29 날짜별 에디션.",
+ "date": "2026-12-30",
+ "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-30 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-30 날짜별 에디션.",
  "dates": [
+  "2026-12-30",
   "2026-12-29",
   "2026-12-28",
   "2026-12-27",
@@ -19,6 +20,705 @@
   "2026-12-15"
  ],
  "byDate": {
+  "2026-12-30": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261230_starter_1",
+     "date": "2026-12-30",
+     "tag": "IT·과학",
+     "emoji": "🥽",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno",
+     "sourceTitle": "VR glasses, Xbox's Project Helix and 116-inch TVs - five gadgets to look out for in 2027",
+     "sourceTime": "2026-12-29 10:44 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "New Gadgets Are Coming in 2027",
+     "body": "A big tech show opens in Las Vegas in January. 2027 will bring new gadgets, like VR glasses from Meta and a new Xbox. The VR glasses look like normal glasses and cost $1,299.",
+     "koTitle": "2027년, 새 기기들이 옵니다",
+     "koBody": "1월에 라스베이거스에서 큰 기술 전시회가 열립니다. 2027년에는 메타의 VR 안경과 새 엑스박스 같은 새 기기가 나옵니다. VR 안경은 보통 안경처럼 생겼고 가격은 1,299달러입니다.",
+     "koSents": [
+      "1월에 라스베이거스에서 큰 기술 전시회가 열립니다.",
+      "2027년에는 메타의 VR 안경과 새 엑스박스 같은 새 기기가 나옵니다.",
+      "VR 안경은 보통 안경처럼 생겼고 가격은 1,299달러입니다."
+     ],
+     "words": [
+      {
+       "w": "gadget",
+       "r": "n. /ˈɡædʒɪt/",
+       "m": "신기한 기기, 작은 장치"
+      },
+      {
+       "w": "glasses",
+       "r": "n. /ˈɡlæsɪz/",
+       "m": "안경"
+      },
+      {
+       "w": "cost",
+       "r": "v. /kɔːst/",
+       "m": "~의 가격이다, 들다"
+      },
+      {
+       "w": "normal",
+       "r": "adj. /ˈnɔːrml/",
+       "m": "평범한, 보통의"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261230_starter_2",
+     "date": "2026-12-30",
+     "tag": "생활·날씨",
+     "emoji": "💓",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo",
+     "sourceTitle": "Heart attacks spike at the end of the year, NHS warns",
+     "sourceTime": "2026-12-29 12:21 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Be Careful With Your Heart at the End of the Year",
+     "body": "Hospitals in England see more heart attacks on 30 and 31 December. The NHS says cold weather and holiday stress can be bad for your heart. If someone has chest pain, call 999 at once.",
+     "koTitle": "연말에는 심장을 더 조심하세요",
+     "koBody": "잉글랜드의 병원은 12월 30일과 31일에 심장마비 환자가 더 많아집니다. 영국 공공의료 NHS는 추운 날씨와 연휴 스트레스가 심장에 나쁠 수 있다고 말합니다. 누군가 가슴 통증을 느끼면 바로 999에 전화하세요.",
+     "koSents": [
+      "잉글랜드의 병원은 12월 30일과 31일에 심장마비 환자가 더 많아집니다.",
+      "영국 공공의료 NHS는 추운 날씨와 연휴 스트레스가 심장에 나쁠 수 있다고 말합니다.",
+      "누군가 가슴 통증을 느끼면 바로 999에 전화하세요."
+     ],
+     "words": [
+      {
+       "w": "heart attack",
+       "r": "n. /hɑːrt əˈtæk/",
+       "m": "심장마비"
+      },
+      {
+       "w": "stress",
+       "r": "n. /stres/",
+       "m": "스트레스"
+      },
+      {
+       "w": "chest",
+       "r": "n. /tʃest/",
+       "m": "가슴"
+      },
+      {
+       "w": "at once",
+       "r": "phr. /ət wʌns/",
+       "m": "즉시, 바로"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261230_starter_3",
+     "date": "2026-12-30",
+     "tag": "문화·스포츠",
+     "emoji": "🧙",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo",
+     "sourceTitle": "Harry Potter series reaches 46.8m global viewers, Skydance says",
+     "sourceTime": "2026-12-29 20:27 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "A New Harry Potter Show Is a Big Hit",
+     "body": "A new Harry Potter TV show came out on Christmas Day. More than 46.8 million people around the world have watched it. That is a new record for HBO.",
+     "koTitle": "새 해리 포터 드라마, 큰 인기를 얻다",
+     "koBody": "새 해리 포터 TV 드라마가 크리스마스 날 공개됐습니다. 전 세계에서 4,680만 명이 넘는 사람이 시청했습니다. HBO의 새 기록입니다.",
+     "koSents": [
+      "새 해리 포터 TV 드라마가 크리스마스 날 공개됐습니다.",
+      "전 세계에서 4,680만 명이 넘는 사람이 시청했습니다.",
+      "HBO의 새 기록입니다."
+     ],
+     "words": [
+      {
+       "w": "show",
+       "r": "n. /ʃoʊ/",
+       "m": "드라마, 프로그램"
+      },
+      {
+       "w": "record",
+       "r": "n. /ˈrekərd/",
+       "m": "기록"
+      },
+      {
+       "w": "come out",
+       "r": "phr. /kʌm aʊt/",
+       "m": "공개되다, 나오다"
+      },
+      {
+       "w": "around the world",
+       "r": "phr. /əˈraʊnd ðə wɜːrld/",
+       "m": "전 세계에서"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261230_intro_1",
+     "date": "2026-12-30",
+     "tag": "IT·과학",
+     "emoji": "🥽",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno",
+     "sourceTitle": "VR glasses, Xbox's Project Helix and 116-inch TVs - five gadgets to look out for in 2027",
+     "sourceTime": "2026-12-29 10:44 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "VR Glasses and a New Xbox: What to Expect in 2027",
+     "body": "The year 2027 will bring many new gadgets. Meta plans to launch VR glasses that look like a normal pair of glasses and cost $1,299. Microsoft is also working on a new Xbox that can play both console and PC games.",
+     "koTitle": "VR 안경부터 새 엑스박스까지, 2027년 기대 기기",
+     "koBody": "2027년에는 새로운 기기가 많이 나옵니다. 메타는 보통 안경처럼 생기고 1,299달러인 VR 안경을 출시할 계획입니다. 마이크로소프트도 콘솔 게임과 PC 게임을 모두 할 수 있는 새 엑스박스를 만들고 있습니다.",
+     "koSents": [
+      "2027년에는 새로운 기기가 많이 나옵니다.",
+      "메타는 보통 안경처럼 생기고 1,299달러인 VR 안경을 출시할 계획입니다.",
+      "마이크로소프트도 콘솔 게임과 PC 게임을 모두 할 수 있는 새 엑스박스를 만들고 있습니다."
+     ],
+     "words": [
+      {
+       "w": "launch",
+       "r": "v. /lɔːntʃ/",
+       "m": "출시하다, 선보이다"
+      },
+      {
+       "w": "pair",
+       "r": "n. /per/",
+       "m": "한 켤레, 한 쌍"
+      },
+      {
+       "w": "console",
+       "r": "n. /ˈkɑːnsoʊl/",
+       "m": "게임기, 콘솔"
+      },
+      {
+       "w": "plan",
+       "r": "v. /plæn/",
+       "m": "계획하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261230_intro_2",
+     "date": "2026-12-30",
+     "tag": "생활·날씨",
+     "emoji": "💓",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo",
+     "sourceTitle": "Heart attacks spike at the end of the year, NHS warns",
+     "sourceTime": "2026-12-29 12:21 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "NHS Warns That Heart Attacks Rise at the End of the Year",
+     "body": "In England, hospital admissions for heart attacks and cardiac arrests are nearly a fifth higher than normal on 30 and 31 December. Doctors say cold weather, flu and the stress of the holidays can raise the risk. Early signs include chest discomfort, shortness of breath and feeling sick.",
+     "koTitle": "NHS “연말에 심장마비 늘어난다”",
+     "koBody": "잉글랜드에서는 12월 30일과 31일 심장마비와 심정지 입원이 평소보다 거의 5분의 1 많아집니다. 의사들은 추운 날씨와 독감, 연휴 스트레스가 위험을 높일 수 있다고 말합니다. 초기 징후로는 가슴 불편함, 숨이 참, 메스꺼움이 있습니다.",
+     "koSents": [
+      "잉글랜드에서는 12월 30일과 31일 심장마비와 심정지 입원이 평소보다 거의 5분의 1 많아집니다.",
+      "의사들은 추운 날씨와 독감, 연휴 스트레스가 위험을 높일 수 있다고 말합니다.",
+      "초기 징후로는 가슴 불편함, 숨이 참, 메스꺼움이 있습니다."
+     ],
+     "words": [
+      {
+       "w": "admission",
+       "r": "n. /ədˈmɪʃn/",
+       "m": "입원"
+      },
+      {
+       "w": "risk",
+       "r": "n. /rɪsk/",
+       "m": "위험"
+      },
+      {
+       "w": "sign",
+       "r": "n. /saɪn/",
+       "m": "징후, 신호"
+      },
+      {
+       "w": "discomfort",
+       "r": "n. /dɪsˈkʌmfərt/",
+       "m": "불편함, 불쾌감"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261230_intro_3",
+     "date": "2026-12-30",
+     "tag": "문화·스포츠",
+     "emoji": "🧙",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo",
+     "sourceTitle": "Harry Potter series reaches 46.8m global viewers, Skydance says",
+     "sourceTime": "2026-12-29 20:27 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Harry Potter TV Series Draws 46.8 Million Viewers",
+     "body": "The new Harry Potter TV series has reached more than 46.8 million viewers since it came out on Christmas Day. HBO owners Skydance say it broke the previous record held by House of the Dragon by nearly 20 million. The show stars Dominic McLaughlin as Harry, Alastair Stout as Ron and Arabella Stanton as Hermione.",
+     "koTitle": "해리 포터 드라마, 시청자 4,680만 명 모았다",
+     "koBody": "새 해리 포터 TV 드라마는 크리스마스 날 공개된 뒤 시청자 4,680만 명을 넘어섰습니다. HBO를 소유한 스카이댄스는 이전 기록인 하우스 오브 더 드래곤을 거의 2,000만 명 차이로 넘어섰다고 밝혔습니다. 이 드라마에는 도미닉 맥로클린이 해리 역으로, 알래스테어 스타우트가 론 역으로, 아라벨라 스탠턴이 헤르미온느 역으로 출연합니다.",
+     "koSents": [
+      "새 해리 포터 TV 드라마는 크리스마스 날 공개된 뒤 시청자 4,680만 명을 넘어섰습니다.",
+      "HBO를 소유한 스카이댄스는 이전 기록인 하우스 오브 더 드래곤을 거의 2,000만 명 차이로 넘어섰다고 밝혔습니다.",
+      "이 드라마에는 도미닉 맥로클린이 해리 역으로, 알래스테어 스타우트가 론 역으로, 아라벨라 스탠턴이 헤르미온느 역으로 출연합니다."
+     ],
+     "words": [
+      {
+       "w": "viewer",
+       "r": "n. /ˈvjuːər/",
+       "m": "시청자"
+      },
+      {
+       "w": "previous",
+       "r": "adj. /ˈpriːviəs/",
+       "m": "이전의"
+      },
+      {
+       "w": "break a record",
+       "r": "phr. /breɪk ə ˈrekərd/",
+       "m": "기록을 깨다"
+      },
+      {
+       "w": "star",
+       "r": "v. /stɑːr/",
+       "m": "주연하다"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261230_beginner_1",
+     "date": "2026-12-30",
+     "tag": "IT·과학",
+     "emoji": "🥽",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno",
+     "sourceTitle": "VR glasses, Xbox's Project Helix and 116-inch TVs - five gadgets to look out for in 2027",
+     "sourceTime": "2026-12-29 10:44 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "New Gadgets for 2027: VR Glasses, a New Xbox and 116-inch TVs",
+     "body": "Tech companies will show many new gadgets in 2027, starting with the Consumer Electronics Show in Las Vegas in January. Meta plans to launch lightweight VR glasses in early 2027 for $1,299, which is much cheaper than Apple's Vision Pro at $3,499. Microsoft is developing a new Xbox called Project Helix that can play both console and PC games, and early versions will go to developers in 2027. LG has also unveiled a 116-inch TV that adds a fourth color, cyan, to red, green and blue.",
+     "koTitle": "2027년 새 기기: VR 안경, 새 엑스박스, 116인치 TV",
+     "koBody": "기술 기업들은 1월 라스베이거스에서 열리는 CES(소비자 전자제품 전시회)를 시작으로 2027년에 많은 새 기기를 선보입니다. 메타는 2027년 초에 1,299달러의 가벼운 VR 안경을 출시할 계획인데, 3,499달러인 애플 비전 프로보다 훨씬 쌉니다. 마이크로소프트는 콘솔 게임과 PC 게임을 모두 할 수 있는 프로젝트 헬릭스라는 새 엑스박스를 개발하고 있으며, 초기 버전은 2027년 개발자들에게 전달됩니다. LG는 빨강, 초록, 파랑에 네 번째 색인 청록색을 더한 116인치 TV도 공개했습니다.",
+     "koSents": [
+      "기술 기업들은 1월 라스베이거스에서 열리는 CES(소비자 전자제품 전시회)를 시작으로 2027년에 많은 새 기기를 선보입니다.",
+      "메타는 2027년 초에 1,299달러의 가벼운 VR 안경을 출시할 계획인데, 3,499달러인 애플 비전 프로보다 훨씬 쌉니다.",
+      "마이크로소프트는 콘솔 게임과 PC 게임을 모두 할 수 있는 프로젝트 헬릭스라는 새 엑스박스를 개발하고 있으며, 초기 버전은 2027년 개발자들에게 전달됩니다.",
+      "LG는 빨강, 초록, 파랑에 네 번째 색인 청록색을 더한 116인치 TV도 공개했습니다."
+     ],
+     "words": [
+      {
+       "w": "lightweight",
+       "r": "adj. /ˈlaɪtweɪt/",
+       "m": "가벼운"
+      },
+      {
+       "w": "developer",
+       "r": "n. /dɪˈveləpər/",
+       "m": "개발자"
+      },
+      {
+       "w": "unveil",
+       "r": "v. /ʌnˈveɪl/",
+       "m": "공개하다, 선보이다"
+      },
+      {
+       "w": "inch",
+       "r": "n. /ɪntʃ/",
+       "m": "인치"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261230_beginner_2",
+     "date": "2026-12-30",
+     "tag": "생활·날씨",
+     "emoji": "💓",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo",
+     "sourceTitle": "Heart attacks spike at the end of the year, NHS warns",
+     "sourceTime": "2026-12-29 12:21 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Heart Attacks Spike at the End of the Year, NHS Warns",
+     "body": "Hospital admissions for heart attacks and cardiac arrests in England were nearly a fifth higher than normal on 30 and 31 December over the last two years, with an average of 275 a day. Doctors say heart problems are more common in cold weather because blood vessels narrow to keep in heat, and flu and other winter viruses can add to the risk. Stress and changes to routine and diet over the holidays may also play a part. The NHS says early signs include chest discomfort, shortness of breath, nausea, and pale, blue or gray skin.",
+     "koTitle": "연말에 심장마비 늘어…NHS 경고",
+     "koBody": "잉글랜드에서 지난 2년간 12월 30일과 31일의 심장마비와 심정지 입원은 평소보다 거의 5분의 1 많았고, 하루 평균 275명이었습니다. 의사들은 추운 날씨에 혈관이 좁아져 열을 덜 잃게 되기 때문에 심장 문제가 더 흔해지며, 독감과 다른 겨울 바이러스도 위험을 높일 수 있다고 말합니다. 연휴 동안의 스트레스와 생활 리듬, 식습관 변화도 한몫할 수 있습니다. NHS는 초기 징후로 가슴 불편함, 숨이 참, 메스꺼움, 창백하거나 파랗거나 회색빛인 피부를 꼽습니다.",
+     "koSents": [
+      "잉글랜드에서 지난 2년간 12월 30일과 31일의 심장마비와 심정지 입원은 평소보다 거의 5분의 1 많았고, 하루 평균 275명이었습니다.",
+      "의사들은 추운 날씨에 혈관이 좁아져 열을 덜 잃게 되기 때문에 심장 문제가 더 흔해지며, 독감과 다른 겨울 바이러스도 위험을 높일 수 있다고 말합니다.",
+      "연휴 동안의 스트레스와 생활 리듬, 식습관 변화도 한몫할 수 있습니다.",
+      "NHS는 초기 징후로 가슴 불편함, 숨이 참, 메스꺼움, 창백하거나 파랗거나 회색빛인 피부를 꼽습니다."
+     ],
+     "words": [
+      {
+       "w": "cardiac arrest",
+       "r": "n. /ˈkɑːrdiæk əˈrest/",
+       "m": "심정지"
+      },
+      {
+       "w": "blood vessel",
+       "r": "n. /blʌd ˈvesl/",
+       "m": "혈관"
+      },
+      {
+       "w": "nausea",
+       "r": "n. /ˈnɔːziə/",
+       "m": "메스꺼움"
+      },
+      {
+       "w": "routine",
+       "r": "n. /ruːˈtiːn/",
+       "m": "일상, 생활 리듬"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261230_beginner_3",
+     "date": "2026-12-30",
+     "tag": "문화·스포츠",
+     "emoji": "🧙",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo",
+     "sourceTitle": "Harry Potter series reaches 46.8m global viewers, Skydance says",
+     "sourceTime": "2026-12-29 20:27 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Harry Potter TV Series Breaks HBO Record With 46.8 Million Viewers",
+     "body": "The Harry Potter TV series has reached more than 46.8 million viewers since its Christmas Day release, HBO owners Skydance say. The figure breaks HBO's record for a series premiere by nearly 20 million; the previous record was held by Game of Thrones spin-off House of the Dragon, which drew 28.8 million viewers in its first three days in 2022. Dominic McLaughlin, Alastair Stout and Arabella Stanton play Harry, Ron and Hermione in the show, which is based on the first of JK Rowling's seven novels. HBO says the series will run to seven series, and the second episode got 43.1 million viewers worldwide in its first three days.",
+     "koTitle": "해리 포터 드라마, HBO 기록 깨고 시청자 4,680만 명",
+     "koBody": "HBO를 소유한 스카이댄스에 따르면 해리 포터 TV 드라마는 크리스마스 날 공개된 뒤 시청자 4,680만 명을 넘어섰습니다. 이 수치는 HBO 드라마 첫 방송 기록을 거의 2,000만 명 차이로 깼으며, 이전 기록은 2022년 첫 3일 동안 시청자 2,880만 명을 모은 스핀오프 드라마 하우스 오브 더 드래곤이 가지고 있었습니다. 도미닉 맥로클린, 알래스테어 스타우트, 아라벨라 스탠턴이 해리, 론, 헤르미온느를 연기하는 이 드라마는 J.K. 롤링의 일곱 소설 중 첫 번째 작품을 바탕으로 합니다. HBO는 드라마를 일곱 시즌까지 이어 갈 예정이며, 두 번째 에피소드는 첫 3일 동안 전 세계에서 시청자 4,310만 명을 모았습니다.",
+     "koSents": [
+      "HBO를 소유한 스카이댄스에 따르면 해리 포터 TV 드라마는 크리스마스 날 공개된 뒤 시청자 4,680만 명을 넘어섰습니다.",
+      "이 수치는 HBO 드라마 첫 방송 기록을 거의 2,000만 명 차이로 깼으며, 이전 기록은 2022년 첫 3일 동안 시청자 2,880만 명을 모은 스핀오프 드라마 하우스 오브 더 드래곤이 가지고 있었습니다.",
+      "도미닉 맥로클린, 알래스테어 스타우트, 아라벨라 스탠턴이 해리, 론, 헤르미온느를 연기하는 이 드라마는 J.K. 롤링의 일곱 소설 중 첫 번째 작품을 바탕으로 합니다.",
+      "HBO는 드라마를 일곱 시즌까지 이어 갈 예정이며, 두 번째 에피소드는 첫 3일 동안 전 세계에서 시청자 4,310만 명을 모았습니다."
+     ],
+     "words": [
+      {
+       "w": "premiere",
+       "r": "n. /prɪˈmɪr/",
+       "m": "첫 방송, 초연"
+      },
+      {
+       "w": "spin-off",
+       "r": "n. /ˈspɪnɔːf/",
+       "m": "스핀오프(본편에서 갈라져 나온 작품)"
+      },
+      {
+       "w": "episode",
+       "r": "n. /ˈepɪsoʊd/",
+       "m": "에피소드, 회차"
+      },
+      {
+       "w": "based on",
+       "r": "phr. /beɪst ɑːn/",
+       "m": "~을 바탕으로 한"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261230_intermediate_1",
+     "date": "2026-12-30",
+     "tag": "IT·과학",
+     "emoji": "🥽",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno",
+     "sourceTitle": "VR glasses, Xbox's Project Helix and 116-inch TVs - five gadgets to look out for in 2027",
+     "sourceTime": "2026-12-29 10:44 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "From VR Glasses to 116-inch TVs: Five Gadgets to Watch in 2027",
+     "body": "From smart glasses to game consoles, 2027 is shaping up to be another big year for gadget fans, beginning with the Consumer Electronics Show in Las Vegas in January. Meta says its VR glasses, which weigh around 100g and run on a pocket-sized puck, will launch in early 2027 for $1,299, well below the $3,499 price of Apple's Vision Pro. Microsoft's next-generation Xbox, codenamed Project Helix, is designed to play both console and PC games, and early hardware is expected to reach developers in 2027. Meanwhile, LG has unveiled a 116-inch TV that adds cyan as a fourth color alongside red, green and blue, while Samsung is expected to show a new AI-powered TV at CES.",
+     "koTitle": "VR 안경부터 116인치 TV까지, 2027년 주목할 기기",
+     "koBody": "스마트 안경부터 게임기까지, 2027년은 1월 라스베이거스에서 열리는 CES를 시작으로 기기 팬들에게 또 한 번 큰 해가 될 전망입니다. 메타는 약 100g에 주머니 크기의 기기(퍽)로 구동되는 VR 안경을 2027년 초에 1,299달러로 출시한다고 밝혔는데, 애플 비전 프로의 3,499달러보다 훨씬 낮습니다. 프로젝트 헬릭스라는 코드명이 붙은 마이크로소프트의 차세대 엑스박스는 콘솔 게임과 PC 게임을 모두 할 수 있게 설계됐으며, 초기 하드웨어는 2027년 개발자들에게 전달될 예정입니다. 한편 LG는 빨강, 초록, 파랑에 청록색을 네 번째 색으로 더한 116인치 TV를 공개했고, 삼성도 CES에서 AI 기능을 갖춘 새 TV를 선보일 것으로 예상됩니다.",
+     "koSents": [
+      "스마트 안경부터 게임기까지, 2027년은 1월 라스베이거스에서 열리는 CES를 시작으로 기기 팬들에게 또 한 번 큰 해가 될 전망입니다.",
+      "메타는 약 100g에 주머니 크기의 기기(퍽)로 구동되는 VR 안경을 2027년 초에 1,299달러로 출시한다고 밝혔는데, 애플 비전 프로의 3,499달러보다 훨씬 낮습니다.",
+      "프로젝트 헬릭스라는 코드명이 붙은 마이크로소프트의 차세대 엑스박스는 콘솔 게임과 PC 게임을 모두 할 수 있게 설계됐으며, 초기 하드웨어는 2027년 개발자들에게 전달될 예정입니다.",
+      "한편 LG는 빨강, 초록, 파랑에 청록색을 네 번째 색으로 더한 116인치 TV를 공개했고, 삼성도 CES에서 AI 기능을 갖춘 새 TV를 선보일 것으로 예상됩니다."
+     ],
+     "words": [
+      {
+       "w": "shape up",
+       "r": "phr. /ʃeɪp ʌp/",
+       "m": "~이 되어 가다, 전망이다"
+      },
+      {
+       "w": "pocket-sized",
+       "r": "adj. /ˈpɑːkɪt saɪzd/",
+       "m": "주머니 크기의"
+      },
+      {
+       "w": "codename",
+       "r": "v. /ˈkoʊdneɪm/",
+       "m": "코드명을 붙이다"
+      },
+      {
+       "w": "alongside",
+       "r": "prep. /əˌlɔːŋˈsaɪd/",
+       "m": "~와 함께, 나란히"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261230_intermediate_2",
+     "date": "2026-12-30",
+     "tag": "생활·날씨",
+     "emoji": "💓",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo",
+     "sourceTitle": "Heart attacks spike at the end of the year, NHS warns",
+     "sourceTime": "2026-12-29 12:21 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "NHS Warns of End-of-Year Heart Attack Spike as Cold and Stress Raise Risk",
+     "body": "Over the last two years, hospital admissions for heart attacks and cardiac arrests in England have been nearly a fifth higher than normal on 30 and 31 December, averaging 275 a day. Doctors say heart problems are more common in colder weather because blood vessels narrow to reduce heat loss, while flu and other respiratory viruses tend to circulate at higher levels in winter, and stress as well as changes to routine and diet over the festive period may also increase the risk. The NHS says the early signs of a heart attack can include chest discomfort, shortness of breath, feelings of nausea, and pale, blue or gray skin, which may be easier to see on the palms of the hands in people with black or brown skin. It urges anyone who notices these signs to call 999 straight away, because every minute matters.",
+     "koTitle": "연말 심장마비 증가, 추위와 스트레스가 위험 높여…NHS 경고",
+     "koBody": "지난 2년간 잉글랜드에서 12월 30일과 31일의 심장마비와 심정지 입원은 평소보다 거의 5분의 1 많았고, 하루 평균 275명이었습니다. 의사들은 추운 날씨에 혈관이 좁아져 열 손실을 줄이기 때문에 심장 문제가 더 흔해지며, 독감과 다른 호흡기 바이러스가 겨울에 더 많이 돌고, 연휴 기간의 스트레스와 생활 리듬·식습관 변화도 위험을 높일 수 있다고 말합니다. NHS는 심장마비 초기 징후로 가슴 불편함, 숨이 참, 메스꺼움, 창백하거나 파랗거나 회색빛인 피부를 꼽으며, 피부가 검거나 갈색인 사람은 손바닥에서 이런 변화가 더 쉽게 보일 수 있다고 설명합니다. NHS는 1분 1초가 중요하므로 이런 징후를 느끼면 바로 999에 전화하라고 당부합니다.",
+     "koSents": [
+      "지난 2년간 잉글랜드에서 12월 30일과 31일의 심장마비와 심정지 입원은 평소보다 거의 5분의 1 많았고, 하루 평균 275명이었습니다.",
+      "의사들은 추운 날씨에 혈관이 좁아져 열 손실을 줄이기 때문에 심장 문제가 더 흔해지며, 독감과 다른 호흡기 바이러스가 겨울에 더 많이 돌고, 연휴 기간의 스트레스와 생활 리듬·식습관 변화도 위험을 높일 수 있다고 말합니다.",
+      "NHS는 심장마비 초기 징후로 가슴 불편함, 숨이 참, 메스꺼움, 창백하거나 파랗거나 회색빛인 피부를 꼽으며, 피부가 검거나 갈색인 사람은 손바닥에서 이런 변화가 더 쉽게 보일 수 있다고 설명합니다.",
+      "NHS는 1분 1초가 중요하므로 이런 징후를 느끼면 바로 999에 전화하라고 당부합니다."
+     ],
+     "words": [
+      {
+       "w": "respiratory",
+       "r": "adj. /ˈrespərətɔːri/",
+       "m": "호흡기의"
+      },
+      {
+       "w": "circulate",
+       "r": "v. /ˈsɜːrkjəleɪt/",
+       "m": "돌다, 유행하다"
+      },
+      {
+       "w": "festive",
+       "r": "adj. /ˈfestɪv/",
+       "m": "축제 분위기의, 연휴의"
+      },
+      {
+       "w": "palm",
+       "r": "n. /pɑːm/",
+       "m": "손바닥"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261230_intermediate_3",
+     "date": "2026-12-30",
+     "tag": "문화·스포츠",
+     "emoji": "🧙",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo",
+     "sourceTitle": "Harry Potter series reaches 46.8m global viewers, Skydance says",
+     "sourceTime": "2026-12-29 20:27 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Harry Potter TV Series Draws 46.8 Million Viewers and Breaks HBO Record",
+     "body": "The new Harry Potter TV series has reached more than 46.8 million viewers since its Christmas Day release, according to HBO owners Skydance, breaking HBO's record for a series premiere by nearly 20 million. Game of Thrones spin-off House of the Dragon previously held the record with 28.8 million viewers in its first three days in 2022. The show, which stars Dominic McLaughlin, Alastair Stout and Arabella Stanton as Harry, Ron and Hermione, will run to seven series and is based on Harry Potter and the Philosopher's Stone, the first of JK Rowling's seven novels. Its second episode drew 43.1 million global viewers in its first three days, and the original Harry Potter films were watched more than twice as much during the week the show came out.",
+     "koTitle": "해리 포터 드라마, 시청자 4,680만·HBO 기록 경신",
+     "koBody": "HBO를 소유한 스카이댄스에 따르면 새 해리 포터 TV 드라마는 크리스마스 날 공개된 뒤 시청자 4,680만 명을 넘어서 HBO 드라마 첫 방송 기록을 거의 2,000만 명 차이로 깼습니다. 이전 기록은 2022년 첫 3일 동안 시청자 2,880만 명을 모은 스핀오프 드라마 하우스 오브 더 드래곤이 가지고 있었습니다. 도미닉 맥로클린, 알래스테어 스타우트, 아라벨라 스탠턴이 해리, 론, 헤르미온느 역으로 출연하는 이 드라마는 일곱 시즌까지 이어 가며 J.K. 롤링의 일곱 소설 중 첫 번째 작품을 바탕으로 합니다. 두 번째 에피소드는 첫 3일 동안 전 세계에서 시청자 4,310만 명을 모았고, 원래 해리 포터 영화들도 드라마가 공개된 주에 시청량이 두 배 넘게 늘었습니다.",
+     "koSents": [
+      "HBO를 소유한 스카이댄스에 따르면 새 해리 포터 TV 드라마는 크리스마스 날 공개된 뒤 시청자 4,680만 명을 넘어서 HBO 드라마 첫 방송 기록을 거의 2,000만 명 차이로 깼습니다.",
+      "이전 기록은 2022년 첫 3일 동안 시청자 2,880만 명을 모은 스핀오프 드라마 하우스 오브 더 드래곤이 가지고 있었습니다.",
+      "도미닉 맥로클린, 알래스테어 스타우트, 아라벨라 스탠턴이 해리, 론, 헤르미온느 역으로 출연하는 이 드라마는 일곱 시즌까지 이어 가며 J.K. 롤링의 일곱 소설 중 첫 번째 작품을 바탕으로 합니다.",
+      "두 번째 에피소드는 첫 3일 동안 전 세계에서 시청자 4,310만 명을 모았고, 원래 해리 포터 영화들도 드라마가 공개된 주에 시청량이 두 배 넘게 늘었습니다."
+     ],
+     "words": [
+      {
+       "w": "premiere",
+       "r": "n. /prɪˈmɪr/",
+       "m": "첫 방송, 초연"
+      },
+      {
+       "w": "spin-off",
+       "r": "n. /ˈspɪnɔːf/",
+       "m": "스핀오프(본편에서 갈라져 나온 작품)"
+      },
+      {
+       "w": "episode",
+       "r": "n. /ˈepɪsoʊd/",
+       "m": "에피소드, 회차"
+      },
+      {
+       "w": "original",
+       "r": "adj. /əˈrɪdʒənl/",
+       "m": "원래의, 최초의"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261230_advanced_1",
+     "date": "2026-12-30",
+     "tag": "IT·과학",
+     "emoji": "🥽",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno",
+     "sourceTitle": "VR glasses, Xbox's Project Helix and 116-inch TVs - five gadgets to look out for in 2027",
+     "sourceTime": "2026-12-29 10:44 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "VR Glasses, Project Helix and a 116-inch TV: Gadgets to Watch in 2027",
+     "body": "From smart glasses to next-generation consoles, 2027 is shaping up to be another bumper year for gadget fans, kicking off with the Consumer Electronics Show in Las Vegas in January. Meta's VR glasses, which weigh about 100g and keep much of their computing power and battery in a separate pocket-sized puck, will launch in early 2027 at $1,299, far below Apple's $3,499 Vision Pro. Apple itself is reportedly preparing a 20th-anniversary iPhone redesign for autumn 2027, while Microsoft's next-generation Xbox, codenamed Project Helix, is designed to play both console and PC games and is due to reach developers in 2027. OpenAI's first hardware device, developed with former Apple designer Jony Ive after a 2025 deal, is also expected to be revealed in 2027. Meanwhile, LG's 116-inch TV adds cyan as a fourth color alongside red, green and blue, though rising component costs may mean delays and setbacks.",
+     "koTitle": "VR 안경·프로젝트 헬릭스·116인치 TV…2027년 기기 전망",
+     "koBody": "스마트 안경부터 차세대 게임기까지, 2027년은 1월 라스베이거스에서 열리는 CES를 시작으로 기기 팬들에게 또 한 번 풍성한 해가 될 전망입니다. 약 100g이며 컴퓨팅 성능과 배터리의 상당 부분을 주머니 크기의 별도 기기(퍽)에 담은 메타의 VR 안경은 2027년 초에 1,299달러로 출시되는데, 애플 비전 프로의 3,499달러보다 훨씬 낮습니다. 애플은 2027년 가을에 20주년 기념 아이폰을 새로 디자인할 것으로 알려졌고, 프로젝트 헬릭스라는 코드명의 마이크로소프트 차세대 엑스박스는 콘솔 게임과 PC 게임을 모두 할 수 있게 설계돼 2027년 개발자들에게 전달될 예정입니다. 2025년 계약으로 전 애플 디자이너 조니 아이브와 함께 개발한 오픈AI의 첫 하드웨어 기기도 2027년에 공개될 것으로 예상됩니다. 한편 LG의 116인치 TV는 빨강, 초록, 파랑에 청록색을 네 번째 색으로 더했지만, 부품 가격 상승으로 출시가 늦어지거나 차질이 생길 수 있습니다.",
+     "koSents": [
+      "스마트 안경부터 차세대 게임기까지, 2027년은 1월 라스베이거스에서 열리는 CES를 시작으로 기기 팬들에게 또 한 번 풍성한 해가 될 전망입니다.",
+      "약 100g이며 컴퓨팅 성능과 배터리의 상당 부분을 주머니 크기의 별도 기기(퍽)에 담은 메타의 VR 안경은 2027년 초에 1,299달러로 출시되는데, 애플 비전 프로의 3,499달러보다 훨씬 낮습니다.",
+      "애플은 2027년 가을에 20주년 기념 아이폰을 새로 디자인할 것으로 알려졌고, 프로젝트 헬릭스라는 코드명의 마이크로소프트 차세대 엑스박스는 콘솔 게임과 PC 게임을 모두 할 수 있게 설계돼 2027년 개발자들에게 전달될 예정입니다.",
+      "2025년 계약으로 전 애플 디자이너 조니 아이브와 함께 개발한 오픈AI의 첫 하드웨어 기기도 2027년에 공개될 것으로 예상됩니다.",
+      "한편 LG의 116인치 TV는 빨강, 초록, 파랑에 청록색을 네 번째 색으로 더했지만, 부품 가격 상승으로 출시가 늦어지거나 차질이 생길 수 있습니다."
+     ],
+     "words": [
+      {
+       "w": "bumper",
+       "r": "adj. /ˈbʌmpər/",
+       "m": "(한 해가) 풍성한, 큰"
+      },
+      {
+       "w": "reportedly",
+       "r": "adv. /rɪˈpɔːrtɪdli/",
+       "m": "~로 알려진"
+      },
+      {
+       "w": "redesign",
+       "r": "n. /ˌriːdɪˈzaɪn/",
+       "m": "재설계, 새 디자인"
+      },
+      {
+       "w": "component",
+       "r": "n. /kəmˈpoʊnənt/",
+       "m": "부품"
+      },
+      {
+       "w": "setback",
+       "r": "n. /ˈsetbæk/",
+       "m": "차질, 지연"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261230_advanced_2",
+     "date": "2026-12-30",
+     "tag": "생활·날씨",
+     "emoji": "💓",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo",
+     "sourceTitle": "Heart attacks spike at the end of the year, NHS warns",
+     "sourceTime": "2026-12-29 12:21 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Heart Attacks Spike at the End of the Year, NHS Warns: Know the Early Signs",
+     "body": "Hospital admissions for heart attacks and cardiac arrests in England have been nearly a fifth higher than normal on 30 and 31 December over the last two years, with an average of 275 a day, prompting NHS England to warn people to be extra vigilant for the early signs in loved ones. Doctors say heart problems are more common in colder weather because blood vessels narrow to reduce heat loss, while flu and other respiratory viruses circulate at higher levels in winter, and stress alongside changes to routine and diet over the festive period may also raise the risk. The NHS lists chest discomfort, shortness of breath, feelings of nausea and pale, blue or gray skin as warning signs, noting that on black or brown skin these may be easier to see on the palms of the hands. Its deputy medical director, Prof Ramani Moonesinghe, stresses that calling 999 straight away dramatically increases the chance of survival, whereas delaying help risks causing more damage to the heart muscle. Prof Bryan Williams of the British Heart Foundation adds that simple precautions such as keeping warm can help, and that anyone who thinks they are having a heart attack should call 999 immediately because every minute matters.",
+     "koTitle": "연말 심장마비 급증…NHS “초기 징후를 아세요”",
+     "koBody": "지난 2년간 잉글랜드에서 12월 30일과 31일의 심장마비와 심정지 입원은 평소보다 거의 5분의 1 많았고 하루 평균 275명이었으며, NHS 잉글랜드는 가족의 초기 징후를 더욱 주의 깊게 살피라고 당부했습니다. 의사들은 추운 날씨에 혈관이 좁아져 열 손실을 줄이기 때문에 심장 문제가 더 흔해지며, 독감과 다른 호흡기 바이러스가 겨울에 더 많이 돌고, 연휴 기간의 스트레스와 생활 리듬·식습관 변화도 위험을 높일 수 있다고 말합니다. NHS는 가슴 불편함, 숨이 참, 메스꺼움, 창백하거나 파랗거나 회색빛인 피부를 경고 징후로 꼽으며, 피부가 검거나 갈색인 사람은 손바닥에서 이런 변화가 더 쉽게 보일 수 있다고 설명합니다. NHS 잉글랜드의 부의료책임자 라마니 무네싱게 교수는 바로 999에 전화하면 살 확률이 크게 높아지지만, 도움을 미루면 심장 근육에 더 큰 손상이 생길 수 있다고 강조합니다. 영국심장재단의 브라이언 윌리엄스 교수는 몸을 따뜻하게 유지하는 같은 간단한 예방 조치가 도움이 될 수 있으며, 심장마비라고 생각되면 1분 1초가 중요하므로 즉시 999에 전화해야 한다고 덧붙입니다.",
+     "koSents": [
+      "지난 2년간 잉글랜드에서 12월 30일과 31일의 심장마비와 심정지 입원은 평소보다 거의 5분의 1 많았고 하루 평균 275명이었으며, NHS 잉글랜드는 가족의 초기 징후를 더욱 주의 깊게 살피라고 당부했습니다.",
+      "의사들은 추운 날씨에 혈관이 좁아져 열 손실을 줄이기 때문에 심장 문제가 더 흔해지며, 독감과 다른 호흡기 바이러스가 겨울에 더 많이 돌고, 연휴 기간의 스트레스와 생활 리듬·식습관 변화도 위험을 높일 수 있다고 말합니다.",
+      "NHS는 가슴 불편함, 숨이 참, 메스꺼움, 창백하거나 파랗거나 회색빛인 피부를 경고 징후로 꼽으며, 피부가 검거나 갈색인 사람은 손바닥에서 이런 변화가 더 쉽게 보일 수 있다고 설명합니다.",
+      "NHS 잉글랜드의 부의료책임자 라마니 무네싱게 교수는 바로 999에 전화하면 살 확률이 크게 높아지지만, 도움을 미루면 심장 근육에 더 큰 손상이 생길 수 있다고 강조합니다.",
+      "영국심장재단의 브라이언 윌리엄스 교수는 몸을 따뜻하게 유지하는 같은 간단한 예방 조치가 도움이 될 수 있으며, 심장마비라고 생각되면 1분 1초가 중요하므로 즉시 999에 전화해야 한다고 덧붙입니다."
+     ],
+     "words": [
+      {
+       "w": "vigilant",
+       "r": "adj. /ˈvɪdʒɪlənt/",
+       "m": "경계하는, 주의 깊은"
+      },
+      {
+       "w": "survival",
+       "r": "n. /sərˈvaɪvl/",
+       "m": "생존"
+      },
+      {
+       "w": "dramatically",
+       "r": "adv. /drəˈmætɪkli/",
+       "m": "극적으로, 크게"
+      },
+      {
+       "w": "muscle",
+       "r": "n. /ˈmʌsl/",
+       "m": "근육"
+      },
+      {
+       "w": "precaution",
+       "r": "n. /prɪˈkɔːʃn/",
+       "m": "예방 조치"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261230_advanced_3",
+     "date": "2026-12-30",
+     "tag": "문화·스포츠",
+     "emoji": "🧙",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo",
+     "sourceTitle": "Harry Potter series reaches 46.8m global viewers, Skydance says",
+     "sourceTime": "2026-12-29 20:27 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Harry Potter TV Series Draws 46.8 Million Viewers, Smashing HBO's Premiere Record",
+     "body": "The Harry Potter TV series has drawn more than 46.8 million viewers since its Christmas Day release, HBO owners Skydance say, smashing HBO's record for a series premiere by nearly 20 million. The previous record was held by Game of Thrones spin-off House of the Dragon, which attracted 28.8 million viewers in its first three days in 2022. The show, which stars Dominic McLaughlin, Alastair Stout and Arabella Stanton as Harry, Ron and Hermione, is based on Harry Potter and the Philosopher's Stone and is set to run to seven series, with the first two episodes debuting worldwide on Christmas Day. Warner Bros said the second episode drew 43.1 million global viewers in its first three days, while in the UK the show was the eighth most-watched program on Christmas Day with 2.7 million streams, the first stream-only show to make the festive top 10. HBO Max recorded its highest number of new sign-ups in a 24-hour period when the show launched, and viewing of the original film series, which ran from 2001 to 2011, more than doubled that week.",
+     "koTitle": "해리 포터 드라마, 시청자 4,680만 명…HBO 첫 방송 기록 깼다",
+     "koBody": "HBO를 소유한 스카이댄스에 따르면 해리 포터 TV 드라마는 크리스마스 날 공개된 뒤 시청자 4,680만 명을 넘어서 HBO 드라마 첫 방송 기록을 거의 2,000만 명 차이로 깨부쉈습니다. 이전 기록은 2022년 첫 3일 동안 시청자 2,880만 명을 끌어모은 스핀오프 드라마 하우스 오브 더 드래곤이 가지고 있었습니다. 도미닉 맥로클린, 알래스테어 스타우트, 아라벨라 스탠턴이 해리, 론, 헤르미온느 역으로 출연하는 이 드라마는 해리 포터와 마법사의 돌을 바탕으로 일곱 시즌까지 이어 가며, 첫 두 에피소드는 크리스마스 날 전 세계에 동시에 공개됐습니다. 워너 브러더스에 따르면 두 번째 에피소드는 첫 3일 동안 전 세계에서 시청자 4,310만 명을 모았고, 영국에서는 크리스마스 날 270만 회 스트리밍으로 8번째로 많이 본 프로그램이 되며 연휴 상위 10위에 든 첫 스트리밍 전용 프로그램이 됐습니다. HBO 맥스는 드라마가 공개됐을 때 하루 동안 가장 많은 신규 가입자를 기록했고, 2001년부터 2011년까지 이어진 원래 영화 시리즈의 시청량도 그 주에 두 배 넘게 늘었습니다.",
+     "koSents": [
+      "HBO를 소유한 스카이댄스에 따르면 해리 포터 TV 드라마는 크리스마스 날 공개된 뒤 시청자 4,680만 명을 넘어서 HBO 드라마 첫 방송 기록을 거의 2,000만 명 차이로 깨부쉈습니다.",
+      "이전 기록은 2022년 첫 3일 동안 시청자 2,880만 명을 끌어모은 스핀오프 드라마 하우스 오브 더 드래곤이 가지고 있었습니다.",
+      "도미닉 맥로클린, 알래스테어 스타우트, 아라벨라 스탠턴이 해리, 론, 헤르미온느 역으로 출연하는 이 드라마는 해리 포터와 마법사의 돌을 바탕으로 일곱 시즌까지 이어 가며, 첫 두 에피소드는 크리스마스 날 전 세계에 동시에 공개됐습니다.",
+      "워너 브러더스에 따르면 두 번째 에피소드는 첫 3일 동안 전 세계에서 시청자 4,310만 명을 모았고, 영국에서는 크리스마스 날 270만 회 스트리밍으로 8번째로 많이 본 프로그램이 되며 연휴 상위 10위에 든 첫 스트리밍 전용 프로그램이 됐습니다.",
+      "HBO 맥스는 드라마가 공개됐을 때 하루 동안 가장 많은 신규 가입자를 기록했고, 2001년부터 2011년까지 이어진 원래 영화 시리즈의 시청량도 그 주에 두 배 넘게 늘었습니다."
+     ],
+     "words": [
+      {
+       "w": "smash",
+       "r": "v. /smæʃ/",
+       "m": "깨부수다, 돌파하다"
+      },
+      {
+       "w": "attract",
+       "r": "v. /əˈtrækt/",
+       "m": "끌어모으다, 끌다"
+      },
+      {
+       "w": "stream",
+       "r": "n. /striːm/",
+       "m": "스트리밍 시청"
+      },
+      {
+       "w": "sign-up",
+       "r": "n. /ˈsaɪn ʌp/",
+       "m": "가입"
+      },
+      {
+       "w": "debut",
+       "r": "v. /deɪˈbjuː/",
+       "m": "첫선을 보이다"
+      }
+     ]
+    }
+   ]
+  },
   "2026-12-29": {
    "starter": [
     {

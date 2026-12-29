@@ -1,13 +1,13 @@
 {
- "date": "2026-12-29",
- "sprite": "en_news_20261229.mp3",
+ "date": "2026-12-30",
+ "sprite": "en_news_20261230.mp3",
  "voice": "Kore",
  "pitch": {
   "semitones": 1.5,
   "ratio": 1.09,
   "filter": "asetrate=24000*1.09,aresample=24000,atempo=0.91743"
  },
- "note": "Fluentia EN 📰 뉴스 2026-12-29 (왕초보~고급 × 3건). 배포본 AUDIO_CLIPS 에 추가한다.",
+ "note": "Fluentia EN 📰 뉴스 2026-12-30 (왕초보~고급 × 3건). 배포본 AUDIO_CLIPS 에 추가한다.",
  "clips": {
   "enews_20261219_starter_1": [
    "audio/en_news_20261219.mp3",
@@ -1133,6 +1133,81 @@
    "audio/en_news_20261229.mp3",
    517.614,
    575.634
+  ],
+  "enews_20261230_starter_1": [
+   "audio/en_news_20261230.mp3",
+   0.0,
+   18.827
+  ],
+  "enews_20261230_starter_2": [
+   "audio/en_news_20261230.mp3",
+   19.097,
+   35.989
+  ],
+  "enews_20261230_starter_3": [
+   "audio/en_news_20261230.mp3",
+   36.259,
+   49.558
+  ],
+  "enews_20261230_intro_1": [
+   "audio/en_news_20261230.mp3",
+   49.828,
+   72.558
+  ],
+  "enews_20261230_intro_2": [
+   "audio/en_news_20261230.mp3",
+   72.828,
+   96.419
+  ],
+  "enews_20261230_intro_3": [
+   "audio/en_news_20261230.mp3",
+   96.689,
+   124.749
+  ],
+  "enews_20261230_beginner_1": [
+   "audio/en_news_20261230.mp3",
+   125.019,
+   171.512
+  ],
+  "enews_20261230_beginner_2": [
+   "audio/en_news_20261230.mp3",
+   171.782,
+   209.719
+  ],
+  "enews_20261230_beginner_3": [
+   "audio/en_news_20261230.mp3",
+   209.989,
+   261.309
+  ],
+  "enews_20261230_intermediate_1": [
+   "audio/en_news_20261230.mp3",
+   261.579,
+   316.763
+  ],
+  "enews_20261230_intermediate_2": [
+   "audio/en_news_20261230.mp3",
+   317.033,
+   367.623
+  ],
+  "enews_20261230_intermediate_3": [
+   "audio/en_news_20261230.mp3",
+   367.893,
+   418.579
+  ],
+  "enews_20261230_advanced_1": [
+   "audio/en_news_20261230.mp3",
+   418.849,
+   485.075
+  ],
+  "enews_20261230_advanced_2": [
+   "audio/en_news_20261230.mp3",
+   485.345,
+   564.256
+  ],
+  "enews_20261230_advanced_3": [
+   "audio/en_news_20261230.mp3",
+   564.526,
+   639.773
   ]
  }
 }
