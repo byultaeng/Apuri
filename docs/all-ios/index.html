@@ -1854,7 +1854,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v178-88a42ba7c854';
+const APP_VERSION = 'lang-study-v179-a59017a7ce4a';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -18127,7 +18127,7 @@ const DATA = {
               '<strong>형태</strong>: 주어 + must + 동사원형 (모든 주어에 똑같이 쓰고, 과거형은 없어요)',
               '<strong>must (강한 의무)</strong>: 규칙·법·아주 중요한 일에 쓰는 "반드시 ~해야 한다" (You must wear a helmet here.)',
               '<strong>must not (금지)</strong>: "~하면 절대 안 된다" (You must not smoke here.)',
-              '<strong>mustn\'t vs don\'t have to</strong>: mustn\'t = 금지 / don\'t have to = 불필요 (You mustn\'t pay. = 돈을 내면 안 돼 / You don\'t have to pay. = 돈을 낼 필요 없어)',
+              '<strong>must not vs don\'t have to</strong>: must not = 금지 / don\'t have to = 불필요 (You must not pay. = 돈을 내면 안 돼 / You don\'t have to pay. = 돈을 낼 필요 없어)',
               '<strong>헷갈리는 포인트</strong>: must not을 "~할 필요 없다"로 외우면 뜻이 정반대가 돼요! 의문은 Must I ~?보다 Do I have to ~?를 훨씬 많이 써요.',
               '<strong>기본 예문</strong>: You must finish it by Friday. (금요일까지 반드시 끝내야 해.) / You must not touch this button. (이 버튼은 절대 만지면 안 돼.)'
             ]
@@ -19359,9 +19359,9 @@ DATA.jp.quizPool = [
   { id: "jpq22", q: "上司の指示（　）処理しました。", choices: ["につれて", "にしたがって", "に伴って", "とともに"], ans: 1, exp: "지시·규칙에 따름은 にしたがって만. につれて·に伴って는 지시 준수에 쓰지 않아요." },
   { id: "jpq23", q: "「〜とともに」만 가지고 있는 의미는?", choices: ["변화 동반", "~와 함께(동반자)", "원인", "양보"], ans: 1, exp: "とともに는 \"~와 함께\"라는 동반자 뜻이 있어요. につれて·に伴って·にしたがって는 변화 동반에만 써요." },
   { id: "jpq24", q: "年を取る（　）、体力が落ちてきた。 가장 자연스러운 것은?", choices: ["につれて", "に伴って", "にしたがって", "どれも同じ"], ans: 0, exp: "시간이 지나며 점진적으로 변하는 흐름 → につれて가 가장 자연스러워요." },
-  { id: "jpq25", q: "工事（　）、騒音が発生しています。", choices: ["につれて", "に伴って", "とともに", "にしたがって"], ans: 1, exp: "명사 + に伴って = ~에 수반되어(공식적·문어적). 공사에 수반된 소음은 に伴って가 가장 자연스러워요." },
+  { id: "jpq25", q: "工事（　）、騒音が発生しています。", choices: ["につれて", "に伴って", "んばかりに", "にしたがって"], ans: 1, exp: "명사 + に伴って = ~에 수반되어(공식적·문어적). 工事に伴って = 공사에 수반되어. につれて는 동사, んばかりには 동사 ない형 어간에 붙고, にしたがって는 '~에 수반되어' 뜻이 아니에요." },
   { id: "jpq32", q: "「現場の実情___、計画を立て直した。」 (현장 실정에 맞추어)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 0, exp: "「現場の実情に即して」 = 현장 실정에 맞추어. 実際の状況に合わせる → に即して." },
-  { id: "jpq33", q: "「社内規程___、申請を却下した。」 (사내 규정에 따라)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 1, exp: "「社内規程に則って」 = 사내 규정에 따라. 규칙을 그대로 따르므로 に則って." },
+  { id: "jpq33", q: "「社内規程___、申請を却下した。」 (사내 규정에 따라)", choices: ["んばかりに", "に則って", "たりとも", "まじき"], ans: 1, exp: "「社内規程に則って」 = 사내 규정에 따라. 규칙을 그대로 따르므로 に則って. んばかりに(~할 듯이)·たりとも(~라도)·まじき(~해서는 안 될)는 명사 뒤에 붙지 않아요." },
   { id: "jpq34", q: "「法令___、適否を判断する。」 (법령에 비추어)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 2, exp: "「法令に照らして」 = 법령에 비추어. 기준과 비교해 판단할 때 に照らして." },
   { id: "jpq35", q: "「会社の方針___、業務を進める。」 (회사 방침에 따라)", choices: ["に即して", "に則って", "に照らして", "に沿って"], ans: 3, exp: "「会社の方針に沿って」 = 회사 방침에 따라. 방침·방향에서 벗어나지 않게 → に沿って." },
   { id: "jpq36", q: "「〜に則って」와 「〜に即して」의 차이로 맞는 것은?", choices: ["則って는 규칙을 그대로 따름, 即して는 실제 상황에 맞춤", "則って는 실제 상황에 맞춤, 即して는 규칙을 그대로 따름", "둘 다 기준에 비추어 판단한다", "則って는 방향, 即して는 판단"], ans: 0, exp: "「規程に則って」 = 규칙을 그대로 따름, 「実情に即して」 = 실제 상황에 맞춤. 則은 규칙(法則), 即은 실제에 맞추는 뜻이에요." },
@@ -21981,6 +21981,11 @@ function qe33Dedup(raw, example, exm) {
   if (!info.paren && trans) display = core + ' (' + trans + ')';
   return { raw: out, example: display };
 }
+/* 빈 보기("")는 화면에만 '(없음)'으로 보여 준다 — 데이터 값은 그대로 두어 정답 인덱스·듣기 문장을 유지 */
+function quizChoiceLabel(c) {
+  var t = (c == null) ? '' : String(c);
+  return t.replace(/[\s\u3000]+/g, '') === '' ? '(없음)' : t;
+}
 function quizExplainHtml(q, chosen) {
   var th = (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0;
   qe33RefreshNotesCache(th);
@@ -21999,8 +22004,8 @@ function quizExplainHtml(q, chosen) {
   raw = dd.raw; example = dd.example;
   var lines = [];
   var head = ok
-    ? (th ? '⭕ ถูกต้อง! คำตอบคือ «' + qeEsc(ans) + '»' : '⭕ 정답이에요! 정답은 「' + qeEsc(ans) + '」예요.')
-    : (th ? '❌ น่าเสียดาย คำตอบที่ถูกคือ «' + qeEsc(ans) + '»' : '❌ 아쉬워요. 정답은 「' + qeEsc(ans) + '」예요.');
+    ? (th ? '⭕ ถูกต้อง! คำตอบคือ «' + qeEsc(quizChoiceLabel(ans)) + '»' : '⭕ 정답이에요! 정답은 「' + qeEsc(quizChoiceLabel(ans)) + '」예요.')
+    : (th ? '❌ น่าเสียดาย คำตอบที่ถูกคือ «' + qeEsc(quizChoiceLabel(ans)) + '»' : '❌ 아쉬워요. 정답은 「' + qeEsc(quizChoiceLabel(ans)) + '」예요.');
   lines.push('<span class="qe-head">' + head + '</span>');
   if (raw) {
     var whyLabel = ok ? (th ? '💡 ทำไมถึงถูก: ' : '💡 왜 맞을까요? ') : (th ? '💡 ทำไมถึงผิด: ' : '💡 왜 틀렸을까요? ');
@@ -22016,10 +22021,10 @@ function quizExplainHtml(q, chosen) {
     var rawKey = qe33Loose(raw);
     var parts = [];
     if (mineNote && qeNorm(mineNote) !== qeNorm(mine)) {
-      parts.push((th ? 'คำตอบของฉัน ' : '내 답 ') + '「' + qeEsc(mine) + '」 = ' + qeEsc(mineNote));
+      parts.push((th ? 'คำตอบของฉัน ' : '내 답 ') + '「' + qeEsc(quizChoiceLabel(mine)) + '」 = ' + qeEsc(mineNote));
     }
     if (ansNote && qeNorm(ansNote) !== qeNorm(ans) && ansNote !== mineNote && !(rawKey && qe33Loose(ansNote) && rawKey.indexOf(qe33Loose(ansNote)) >= 0)) {
-      parts.push((th ? 'คำตอบที่ถูก ' : '정답 ') + '「' + qeEsc(ans) + '」 = ' + qeEsc(ansNote));
+      parts.push((th ? 'คำตอบที่ถูก ' : '정답 ') + '「' + qeEsc(quizChoiceLabel(ans)) + '」 = ' + qeEsc(ansNote));
     }
     if (parts.length) lines.push('<span class="qe-line">🔍 ' + parts.join(' · ') + '</span>');
   }
@@ -22385,7 +22390,7 @@ function renderBankQuiz() {
     const wrap = document.createElement('div'); wrap.className = 'quiz-choices';
     const chosen = bankQuizAnswers[curLang + qi];
     q.choices.forEach((c, ci) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-choice'; b.textContent = c;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-choice'; b.textContent = quizChoiceLabel(c);
       if (typeof chosen === 'number') {
         if (ci === q.ans) b.classList.add('correct');
         else if (ci === chosen) b.classList.add('wrong');
@@ -25166,7 +25171,7 @@ function renderQuiz() {
     order.forEach(origIdx => {
       const b = document.createElement('button');
       b.className = 'quiz-choice';
-      b.textContent = q.choices[origIdx];
+      b.textContent = quizChoiceLabel(q.choices[origIdx]);
       if (answered) {
         if (origIdx === q.ans) b.classList.add('correct');
         else if (origIdx === chosen) b.classList.add('wrong');
@@ -25380,7 +25385,7 @@ function renderReviewQuiz() {
     order.forEach(origIdx => {
       const b = document.createElement('button');
       b.className = 'quiz-choice';
-      b.textContent = q.choices[origIdx];
+      b.textContent = quizChoiceLabel(q.choices[origIdx]);
       if (answered) {
         if (origIdx === q.ans) b.classList.add('correct');
         else if (origIdx === chosen) b.classList.add('wrong');
@@ -27495,12 +27500,12 @@ window.fluentiaCheckForUpdate = checkForUpdate;
       if (typeof e.my === 'number' && e.my >= 0 && e.choices[e.my] != null) {
         var my = el('p', 'wn-line');
         my.appendChild(document.createTextNode('❌ ' + L.my + ': '));
-        my.appendChild(el('span', 'wn-my', e.choices[e.my]));
+        my.appendChild(el('span', 'wn-my', quizChoiceLabel(e.choices[e.my])));
         card.appendChild(my);
       }
       var an = el('p', 'wn-line');
       an.appendChild(document.createTextNode('⭕ ' + L.ans + ': '));
-      an.appendChild(el('span', 'wn-ans', e.choices[e.ans]));
+      an.appendChild(el('span', 'wn-ans', quizChoiceLabel(e.choices[e.ans])));
       card.appendChild(an);
       card.appendChild(el('p', 'wn-exp', '💡 ' + L.exp + ' — ' + (e.exp || '')));
       host.appendChild(card);
@@ -29242,7 +29247,7 @@ if(!TH){
         if (i === q.ans) cls += ' correct';
         else if (i === stt.chosen) cls += ' wrong';
       }
-      html += '<button type="button" class="' + cls + '" data-idx="' + i + '"' + (answered ? ' disabled aria-disabled="true"' : '') + '>' + fxEscHtml(q.choices[i]) + '</button>';
+      html += '<button type="button" class="' + cls + '" data-idx="' + i + '"' + (answered ? ' disabled aria-disabled="true"' : '') + '>' + fxEscHtml(quizChoiceLabel(q.choices[i])) + '</button>';
     }
     html += '</div>';
     var expCls = 'fx-focus-exp' + (answered ? (stt.chosen === q.ans ? ' ok' : ' bad') : ' hidden');
@@ -29276,7 +29281,7 @@ if(!TH){
   }
   function fxQuizFeedback(q, chosen) {
     var ok = chosen === q.ans;
-    var head = ok ? '정답이에요! ✅' : '정답은 “' + q.choices[q.ans] + '”';
+    var head = ok ? '정답이에요! ✅' : '정답은 “' + quizChoiceLabel(q.choices[q.ans]) + '”';
     return head + (q.exp ? '\n' + q.exp : '');
   }
   function fxAnswerFocusQuiz(idx) {
