@@ -1,7 +1,8 @@
 {
- "date": "2026-12-30",
- "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-30 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-30 날짜별 에디션.",
+ "date": "2026-12-31",
+ "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-31 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-31 날짜별 에디션.",
  "dates": [
+  "2026-12-31",
   "2026-12-30",
   "2026-12-29",
   "2026-12-28",
@@ -20,6 +21,710 @@
   "2026-12-15"
  ],
  "byDate": {
+  "2026-12-31": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261231_starter_1",
+     "date": "2026-12-31",
+     "tag": "생활·날씨",
+     "emoji": "⛈️",
+     "source": "BBC Weather",
+     "url": "https://www.bbc.co.uk/weather/articles/c5744kppl7l8o",
+     "sourceTitle": "Storm Eric to bring New Year's Day snow to parts of England and Wales",
+     "sourceTime": "2026-12-31 05:19 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Snow Is Coming on New Year's Day",
+     "body": "Storm Eric will bring snow to parts of England and Wales on New Year's Day. Weather experts have issued warnings for snow and strong wind. People may find it hard to travel on Friday.",
+     "koTitle": "새해 첫날, 눈이 옵니다",
+     "koBody": "새해 첫날 잉글랜드와 웨일스 일부 지역에 폭풍 에릭이 눈을 몰고 옵니다. 기상 전문가들은 눈과 강한 바람에 대한 경보를 내렸습니다. 사람들은 금요일에 이동하기가 어려울 수 있습니다.",
+     "koSents": [
+      "새해 첫날 잉글랜드와 웨일스 일부 지역에 폭풍 에릭이 눈을 몰고 옵니다.",
+      "기상 전문가들은 눈과 강한 바람에 대한 경보를 내렸습니다.",
+      "사람들은 금요일에 이동하기가 어려울 수 있습니다."
+     ],
+     "words": [
+      {
+       "w": "storm",
+       "r": "n. /stɔːrm/",
+       "m": "폭풍"
+      },
+      {
+       "w": "snow",
+       "r": "n. /snoʊ/",
+       "m": "눈"
+      },
+      {
+       "w": "warning",
+       "r": "n. /ˈwɔːrnɪŋ/",
+       "m": "경보, 주의보"
+      },
+      {
+       "w": "travel",
+       "r": "v. /ˈtrævl/",
+       "m": "이동하다, 여행하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261231_starter_2",
+     "date": "2026-12-31",
+     "tag": "경제",
+     "emoji": "📱",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+     "sourceTitle": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+     "sourceTime": "2026-12-31 03:02 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Snapchat Will Pay Up to $500 Million",
+     "body": "Snapchat's parent company, Snap, will pay up to $500 million in the United States. Officials say the app was made to be addictive for young people. Snapchat will also add daily time limits for teens.",
+     "koTitle": "스냅챗이 최대 5억 달러를 냅니다",
+     "koBody": "스냅챗의 모회사인 스냅은 미국에서 최대 5억 달러를 내게 됩니다. 관리들은 이 앱이 젊은 사람들에게 중독되도록 만들어졌다고 말합니다. 스냅챗은 십 대들을 위한 하루 사용 시간 제한도 추가합니다.",
+     "koSents": [
+      "스냅챗의 모회사인 스냅은 미국에서 최대 5억 달러를 내게 됩니다.",
+      "관리들은 이 앱이 젊은 사람들에게 중독되도록 만들어졌다고 말합니다.",
+      "스냅챗은 십 대들을 위한 하루 사용 시간 제한도 추가합니다."
+     ],
+     "words": [
+      {
+       "w": "addictive",
+       "r": "adj. /əˈdɪktɪv/",
+       "m": "중독성이 있는"
+      },
+      {
+       "w": "pay",
+       "r": "v. /peɪ/",
+       "m": "내다, 지불하다"
+      },
+      {
+       "w": "limit",
+       "r": "n. /ˈlɪmɪt/",
+       "m": "제한"
+      },
+      {
+       "w": "teen",
+       "r": "n. /tiːn/",
+       "m": "십 대"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261231_starter_3",
+     "date": "2026-12-31",
+     "tag": "국제",
+     "emoji": "🇰🇷",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro",
+     "sourceTitle": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+     "sourceTime": "2026-12-30 17:25 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "South Korea Has Approved No Overseas Adoptions This Year",
+     "body": "This year, South Korea has approved no adoption of a child by a family in another country. It is the first time this has happened in more than 70 years. The government plans to stop overseas adoption by 2029.",
+     "koTitle": "한국, 올해 해외 입양 승인 없었습니다",
+     "koBody": "올해 한국은 다른 나라 가정이 아이를 입양하는 것을 한 건도 승인하지 않았습니다. 70년 넘게 이 같은 일이 없었던 것은 처음입니다. 정부는 2029년까지 해외 입양을 없앨 계획입니다.",
+     "koSents": [
+      "올해 한국은 다른 나라 가정이 아이를 입양하는 것을 한 건도 승인하지 않았습니다.",
+      "70년 넘게 이 같은 일이 없었던 것은 처음입니다.",
+      "정부는 2029년까지 해외 입양을 없앨 계획입니다."
+     ],
+     "words": [
+      {
+       "w": "adoption",
+       "r": "n. /əˈdɑːpʃn/",
+       "m": "입양"
+      },
+      {
+       "w": "overseas",
+       "r": "adv. /ˌoʊvərˈsiːz/",
+       "m": "해외로, 해외에"
+      },
+      {
+       "w": "government",
+       "r": "n. /ˈɡʌvərnmənt/",
+       "m": "정부"
+      },
+      {
+       "w": "approve",
+       "r": "v. /əˈpruːv/",
+       "m": "승인하다"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261231_intro_1",
+     "date": "2026-12-31",
+     "tag": "생활·날씨",
+     "emoji": "⛈️",
+     "source": "BBC Weather",
+     "url": "https://www.bbc.co.uk/weather/articles/c5744kppl7l8o",
+     "sourceTitle": "Storm Eric to bring New Year's Day snow to parts of England and Wales",
+     "sourceTime": "2026-12-31 05:19 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Storm Eric to Bring Snow to England and Wales on New Year's Day",
+     "body": "Storm Eric is expected to bring snow and strong wind to parts of England and Wales on New Year's Day. The Met Office has issued yellow warnings for snow and wind in southern England, the Midlands and Wales. Forecasters say travel plans may be disrupted on Friday.",
+     "koTitle": "폭풍 에릭, 새해 첫날 잉글랜드·웨일스에 눈",
+     "koBody": "폭풍 에릭이 새해 첫날 잉글랜드와 웨일스 일부 지역에 눈과 강한 바람을 몰고 올 것으로 예상됩니다. 영국 기상청은 잉글랜드 남부와 미들랜즈, 웨일스에 눈과 바람 주의보를 내렸습니다. 예보관들은 금요일에 이동 계획에 차질이 생길 수 있다고 말합니다.",
+     "koSents": [
+      "폭풍 에릭이 새해 첫날 잉글랜드와 웨일스 일부 지역에 눈과 강한 바람을 몰고 올 것으로 예상됩니다.",
+      "영국 기상청은 잉글랜드 남부와 미들랜즈, 웨일스에 눈과 바람 주의보를 내렸습니다.",
+      "예보관들은 금요일에 이동 계획에 차질이 생길 수 있다고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "forecast",
+       "r": "v. /fɔːrˈkæst/",
+       "m": "예보하다"
+      },
+      {
+       "w": "issue",
+       "r": "v. /ˈɪʃuː/",
+       "m": "발표하다, 내리다"
+      },
+      {
+       "w": "disrupt",
+       "r": "v. /dɪsˈrʌpt/",
+       "m": "차질을 빚게 하다"
+      },
+      {
+       "w": "gust",
+       "r": "n. /ɡʌst/",
+       "m": "돌풍"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261231_intro_2",
+     "date": "2026-12-31",
+     "tag": "경제",
+     "emoji": "📱",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+     "sourceTitle": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+     "sourceTime": "2026-12-31 03:02 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Snapchat Owner to Pay Up to $500m in Child Safety Settlement",
+     "body": "Snap Inc., the company behind Snapchat, has agreed to pay up to $500 million to settle a US case over how the app affects young users. The deal follows an investigation by 38 state attorneys general into risks such as addiction and online exploitation. Snapchat will add daily screen-time limits, nighttime restrictions and stronger parental controls for teenagers in participating states.",
+     "koTitle": "스냅챗 운영사, 아동 안전 합의로 최대 5억 달러 지급",
+     "koBody": "스냅챗을 만든 회사인 스냅은 이 앱이 어린 이용자들에게 미치는 영향을 둘러싼 미국의 소송을 해결하기 위해 최대 5억 달러를 내기로 합의했습니다. 이번 합의는 38개 주 법무장관이 중독과 온라인 착취 같은 위험을 조사한 결과입니다. 스냅챗은 합의에 참여한 주의 십 대 이용자에게 하루 화면 사용 시간 제한, 야간 제한, 강화된 자녀 보호 기능을 추가합니다.",
+     "koSents": [
+      "스냅챗을 만든 회사인 스냅은 이 앱이 어린 이용자들에게 미치는 영향을 둘러싼 미국의 소송을 해결하기 위해 최대 5억 달러를 내기로 합의했습니다.",
+      "이번 합의는 38개 주 법무장관이 중독과 온라인 착취 같은 위험을 조사한 결과입니다.",
+      "스냅챗은 합의에 참여한 주의 십 대 이용자에게 하루 화면 사용 시간 제한, 야간 제한, 강화된 자녀 보호 기능을 추가합니다."
+     ],
+     "words": [
+      {
+       "w": "settle",
+       "r": "v. /ˈsetl/",
+       "m": "(소송 등을) 해결하다, 합의하다"
+      },
+      {
+       "w": "investigation",
+       "r": "n. /ɪnˌvestɪˈɡeɪʃn/",
+       "m": "조사"
+      },
+      {
+       "w": "exploitation",
+       "r": "n. /ˌeksplɔɪˈteɪʃn/",
+       "m": "착취"
+      },
+      {
+       "w": "parental control",
+       "r": "n. /pəˈrentl kənˈtroʊl/",
+       "m": "자녀 보호 기능"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261231_intro_3",
+     "date": "2026-12-31",
+     "tag": "국제",
+     "emoji": "🇰🇷",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro",
+     "sourceTitle": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+     "sourceTime": "2026-12-30 17:25 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "South Korea Set to End Year With No Overseas Adoptions",
+     "body": "South Korea is set to finish the year without sending a single child for adoption overseas, a health ministry official told the BBC. It is the first time in more than 70 years. Since the 1950s, about 170,000 South Korean children have been sent to families abroad, many of them in the United States.",
+     "koTitle": "한국, 70년 만에 해외 입양 '0건'으로 한 해 마무리",
+     "koBody": "한국이 해외로 입양 보내는 아이 없이 한 해를 마무리할 전망이라고 보건복지부 관계자가 BBC에 말했습니다. 70년 넘게 이 같은 일이 없었던 것은 처음입니다. 1950년대 이후 약 17만 명의 한국 아이가 해외 가정에 보내졌고, 대부분은 미국에 가게 됐습니다.",
+     "koSents": [
+      "한국이 해외로 입양 보내는 아이 없이 한 해를 마무리할 전망이라고 보건복지부 관계자가 BBC에 말했습니다.",
+      "70년 넘게 이 같은 일이 없었던 것은 처음입니다.",
+      "1950년대 이후 약 17만 명의 한국 아이가 해외 가정에 보내졌고, 대부분은 미국에 가게 됐습니다."
+     ],
+     "words": [
+      {
+       "w": "set to",
+       "r": "phr. /set tuː/",
+       "m": "~할 예정이다"
+      },
+      {
+       "w": "official",
+       "r": "n. /əˈfɪʃl/",
+       "m": "관리, 공무원"
+      },
+      {
+       "w": "abroad",
+       "r": "adv. /əˈbrɔːd/",
+       "m": "해외에, 해외로"
+      },
+      {
+       "w": "adoptive family",
+       "r": "n. /əˈdɑːptɪv ˈfæməli/",
+       "m": "입양 가정"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261231_beginner_1",
+     "date": "2026-12-31",
+     "tag": "생활·날씨",
+     "emoji": "⛈️",
+     "source": "BBC Weather",
+     "url": "https://www.bbc.co.uk/weather/articles/c5744kppl7l8o",
+     "sourceTitle": "Storm Eric to bring New Year's Day snow to parts of England and Wales",
+     "sourceTime": "2026-12-31 05:19 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Storm Eric to Bring New Year's Day Snow to England and Wales",
+     "body": "Storm Eric will bring snow and strong winds to parts of England and Wales on New Year's Day, and forecasters warn that travel plans may be disrupted. The Met Office has issued yellow warnings for snow and wind across southern England, the Midlands and Wales, with gusts of 60 to 70mph expected in Cornwall, Devon and the Channel Islands. The storm will pull cold air in on its northern edge, turning rain into sleet or snow over hills above 100 metres, where 2 to 5cm may fall. The cold spell follows an unusually mild Christmas and comes as the UK Health Security Agency warns people to check on older friends and neighbours.",
+     "koTitle": "강력한 한파와 눈…폭풍 에릭, 새해 첫날 덮친다",
+     "koBody": "폭풍 에릭이 새해 첫날 잉글랜드와 웨일스 일부 지역에 눈과 강한 바람을 몰고 오며, 예보관들은 이동 계획에 차질이 생길 수 있다고 경고합니다. 영국 기상청은 잉글랜드 남부와 미들랜즈, 웨일스 전역에 눈과 바람 주의보를 내렸고, 콘월과 데번, 채널 제도에서는 60~70mph의 돌풍이 예상됩니다. 폭풍은 북쪽 가장자리로 찬 공기를 끌어들여 해발 100m 이상의 언덕에서 비를 진눈깨비나 눈으로 바꾸며, 2~5cm의 눈이 쌓일 수 있습니다. 이번 추위는 유난히 포근했던 크리스마스 다음에 찾아왔고, 영국 보건안전청은 어르신 친구와 이웃의 안부를 살펴보라고 당부합니다.",
+     "koSents": [
+      "폭풍 에릭이 새해 첫날 잉글랜드와 웨일스 일부 지역에 눈과 강한 바람을 몰고 오며, 예보관들은 이동 계획에 차질이 생길 수 있다고 경고합니다.",
+      "영국 기상청은 잉글랜드 남부와 미들랜즈, 웨일스 전역에 눈과 바람 주의보를 내렸고, 콘월과 데번, 채널 제도에서는 60~70mph의 돌풍이 예상됩니다.",
+      "폭풍은 북쪽 가장자리로 찬 공기를 끌어들여 해발 100m 이상의 언덕에서 비를 진눈깨비나 눈으로 바꾸며, 2~5cm의 눈이 쌓일 수 있습니다.",
+      "이번 추위는 유난히 포근했던 크리스마스 다음에 찾아왔고, 영국 보건안전청은 어르신 친구와 이웃의 안부를 살펴보라고 당부합니다."
+     ],
+     "words": [
+      {
+       "w": "gust",
+       "r": "n. /ɡʌst/",
+       "m": "돌풍"
+      },
+      {
+       "w": "sleet",
+       "r": "n. /sliːt/",
+       "m": "진눈깨비"
+      },
+      {
+       "w": "mild",
+       "r": "adj. /maɪld/",
+       "m": "온화한, 포근한"
+      },
+      {
+       "w": "check on",
+       "r": "phr. /tʃek ɑːn/",
+       "m": "~의 안부를 살피다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261231_beginner_2",
+     "date": "2026-12-31",
+     "tag": "경제",
+     "emoji": "📱",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+     "sourceTitle": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+     "sourceTime": "2026-12-31 03:02 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Snapchat Owner Agrees to Pay Up to $500m in US Child Safety Settlement",
+     "body": "Snap Inc., the parent company of Snapchat, has agreed to pay up to $500 million to settle allegations that its platform was designed to be addictive to young users. The deal follows an investigation by 38 US attorneys general into the app's impact on children, and the company will pay $350 million first, with the total rising to $500 million if more states join over eight years. Under the agreement, Snapchat will set a 90-minute daily screen-time limit for users aged 13 to 17 in participating states, cut it to one hour if rivals such as TikTok agree to similar terms, and add nighttime restrictions and stronger parental controls. The company will also improve age checks, ban cosmetic procedure image filters for under-18s and let parents see more of their children's friend lists and group chats.",
+     "koTitle": "스냅챗 운영사, 아동 안전 합의…최대 5억 달러",
+     "koBody": "스냅챗의 모회사인 스냅은 자사 플랫폼이 어린 이용자에게 중독되도록 설계됐다는 혐의를 해결하기 위해 최대 5억 달러를 내기로 합의했습니다. 이번 합의는 38개 주 법무장관이 아동에 대한 앱의 영향을 조사한 결과로, 회사는 우선 3억 5천만 달러를 내고 더 많은 주가 참여하면 8년에 걸쳐 총 5억 달러까지 늘어납니다. 합의에 따라 스냅챗은 참여 주의 13~17세 이용자에게 하루 90분 화면 사용 제한을 두고 틱톡 같은 경쟁사가 비슷한 조건에 동의하면 1시간으로 줄이며, 야간 제한과 강화된 자녀 보호 기능도 추가합니다. 회사는 또 연령 확인을 개선하고 18세 미만의 성형·미용 이미지 필터를 금지하며, 부모가 자녀의 친구 목록과 단체 대화를 더 많이 볼 수 있게 합니다.",
+     "koSents": [
+      "스냅챗의 모회사인 스냅은 자사 플랫폼이 어린 이용자에게 중독되도록 설계됐다는 혐의를 해결하기 위해 최대 5억 달러를 내기로 합의했습니다.",
+      "이번 합의는 38개 주 법무장관이 아동에 대한 앱의 영향을 조사한 결과로, 회사는 우선 3억 5천만 달러를 내고 더 많은 주가 참여하면 8년에 걸쳐 총 5억 달러까지 늘어납니다.",
+      "합의에 따라 스냅챗은 참여 주의 13~17세 이용자에게 하루 90분 화면 사용 제한을 두고 틱톡 같은 경쟁사가 비슷한 조건에 동의하면 1시간으로 줄이며, 야간 제한과 강화된 자녀 보호 기능도 추가합니다.",
+      "회사는 또 연령 확인을 개선하고 18세 미만의 성형·미용 이미지 필터를 금지하며, 부모가 자녀의 친구 목록과 단체 대화를 더 많이 볼 수 있게 합니다."
+     ],
+     "words": [
+      {
+       "w": "allegation",
+       "r": "n. /ˌæləˈɡeɪʃn/",
+       "m": "혐의, 주장"
+      },
+      {
+       "w": "attorney general",
+       "r": "n. /əˈtɜːrni ˈdʒenrəl/",
+       "m": "주 법무장관"
+      },
+      {
+       "w": "rival",
+       "r": "n. /ˈraɪvl/",
+       "m": "경쟁 상대"
+      },
+      {
+       "w": "cosmetic",
+       "r": "adj. /kɑːzˈmetɪk/",
+       "m": "미용의, 성형의"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261231_beginner_3",
+     "date": "2026-12-31",
+     "tag": "국제",
+     "emoji": "🇰🇷",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro",
+     "sourceTitle": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+     "sourceTime": "2026-12-30 17:25 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "South Korea Set to End Year With No Foreign Adoptions for First Time in 70 Years",
+     "body": "South Korea is on course to end the year without sending a single child for adoption overseas for the first time in more than 70 years, a health ministry official told the BBC. Since the 1950s, about 170,000 South Korean children have been sent to adoptive families abroad, many in the United States, and at the peak in the 1980s around 8,000 children left each year. After a landmark inquiry found that past governments had failed to oversee the programme, the government took over adoptions from private agencies in July 2025 and announced a plan to phase out overseas adoption by 2029. An official said no foreign adoption has been approved this year, although the government is processing a case in which a child is being adopted by an aunt in the United States.",
+     "koTitle": "한국, 70년 만에 해외 입양 없는 해…2029년까지 단계적 폐지",
+     "koBody": "한국이 70년 넘게 만에 처음으로 해외로 입양 보내는 아이 없이 한 해를 마칠 전망이라고 보건복지부 관계자가 BBC에 말했습니다. 1950년대 이후 약 17만 명의 한국 아이가 해외 입양 가정에 보내졌고 많은 아이가 미국으로 갔으며, 1980년대 정점 때는 해마다 약 8,000명이 떠났습니다. 획기적인 조사에서 과거 정부들이 이 사업을 제대로 감독하지 못했다는 사실이 드러난 뒤, 정부는 2025년 7월 민간 기관에서 입양 업무를 넘겨받고 2029년까지 해외 입양을 단계적으로 없애겠다는 계획을 발표했습니다. 관계자는 올해 해외 입양은 한 건도 승인되지 않았고, 미국에 있는 고모가 아이를 입양하는 한 건만 심사 중이라고 말했습니다.",
+     "koSents": [
+      "한국이 70년 넘게 만에 처음으로 해외로 입양 보내는 아이 없이 한 해를 마칠 전망이라고 보건복지부 관계자가 BBC에 말했습니다.",
+      "1950년대 이후 약 17만 명의 한국 아이가 해외 입양 가정에 보내졌고 많은 아이가 미국으로 갔으며, 1980년대 정점 때는 해마다 약 8,000명이 떠났습니다.",
+      "획기적인 조사에서 과거 정부들이 이 사업을 제대로 감독하지 못했다는 사실이 드러난 뒤, 정부는 2025년 7월 민간 기관에서 입양 업무를 넘겨받고 2029년까지 해외 입양을 단계적으로 없애겠다는 계획을 발표했습니다.",
+      "관계자는 올해 해외 입양은 한 건도 승인되지 않았고, 미국에 있는 고모가 아이를 입양하는 한 건만 심사 중이라고 말했습니다."
+     ],
+     "words": [
+      {
+       "w": "on course to",
+       "r": "phr. /ɑːn kɔːrs tuː/",
+       "m": "~할 전망인, ~할 길에 오른"
+      },
+      {
+       "w": "peak",
+       "r": "n. /piːk/",
+       "m": "정점, 최고조"
+      },
+      {
+       "w": "oversee",
+       "r": "v. /ˌoʊvərˈsiː/",
+       "m": "감독하다, 관리하다"
+      },
+      {
+       "w": "phase out",
+       "r": "phr. /feɪz aʊt/",
+       "m": "단계적으로 없애다"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261231_intermediate_1",
+     "date": "2026-12-31",
+     "tag": "생활·날씨",
+     "emoji": "⛈️",
+     "source": "BBC Weather",
+     "url": "https://www.bbc.co.uk/weather/articles/c5744kppl7l8o",
+     "sourceTitle": "Storm Eric to bring New Year's Day snow to parts of England and Wales",
+     "sourceTime": "2026-12-31 05:19 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Storm Eric to Bring New Year's Day Snow to Parts of England and Wales",
+     "body": "Storm Eric, named by the French forecasting authority MeteoFrance, is set to bring snow and strong winds to parts of England and Wales on New Year's Day, threatening to disrupt travel. The Met Office has issued yellow warnings for snow and wind across southern England, the Midlands and Wales, with gusts of 60 to 70mph possible in Cornwall, Devon, the Isles of Scilly and the Channel Islands. As the storm pulls cold air in along its northern edge, rain will turn to sleet or snow over hills above 100 metres, with 2 to 5cm of snow expected and up to 10cm above 300 metres. The colder weather marks an abrupt shift from an exceptionally mild Christmas, and the UK Health Security Agency has issued a yellow cold health alert for all of England, urging people to check on those who may struggle in the cold.",
+     "koTitle": "폭풍 에릭, 새해 첫날 눈·강풍…이동 차질 우려",
+     "koBody": "프랑스 기상청 메테오프랑스가 이름을 붙인 폭풍 에릭이 새해 첫날 잉글랜드와 웨일스 일부 지역에 눈과 강한 바람을 몰고 와 이동에 차질을 빚을 수 있습니다. 영국 기상청은 잉글랜드 남부와 미들랜즈, 웨일스 전역에 눈과 바람 주의보를 내렸으며, 콘월과 데번, 실리 제도, 채널 제도에서는 60~70mph의 돌풍이 불 수 있습니다. 폭풍이 북쪽 가장자리를 따라 찬 공기를 끌어들이면서 해발 100m 이상의 언덕에서는 비가 진눈깨비나 눈으로 바뀌어 2~5cm, 300m 이상에서는 최대 10cm의 눈이 예상됩니다. 이번 한파는 유난히 포근했던 크리스마스에서 갑자기 돌아선 것이며, 영국 보건안전청은 잉글랜드 전역에 한파 건강 주의보를 내리고 추위에 취약한 사람들의 안부를 살피라고 당부했습니다.",
+     "koSents": [
+      "프랑스 기상청 메테오프랑스가 이름을 붙인 폭풍 에릭이 새해 첫날 잉글랜드와 웨일스 일부 지역에 눈과 강한 바람을 몰고 와 이동에 차질을 빚을 수 있습니다.",
+      "영국 기상청은 잉글랜드 남부와 미들랜즈, 웨일스 전역에 눈과 바람 주의보를 내렸으며, 콘월과 데번, 실리 제도, 채널 제도에서는 60~70mph의 돌풍이 불 수 있습니다.",
+      "폭풍이 북쪽 가장자리를 따라 찬 공기를 끌어들이면서 해발 100m 이상의 언덕에서는 비가 진눈깨비나 눈으로 바뀌어 2~5cm, 300m 이상에서는 최대 10cm의 눈이 예상됩니다.",
+      "이번 한파는 유난히 포근했던 크리스마스에서 갑자기 돌아선 것이며, 영국 보건안전청은 잉글랜드 전역에 한파 건강 주의보를 내리고 추위에 취약한 사람들의 안부를 살피라고 당부했습니다."
+     ],
+     "words": [
+      {
+       "w": "alert",
+       "r": "n. /əˈlɜːrt/",
+       "m": "경보, 주의보"
+      },
+      {
+       "w": "abrupt",
+       "r": "adj. /əˈbrʌpt/",
+       "m": "갑작스러운"
+      },
+      {
+       "w": "exceptionally",
+       "r": "adv. /ɪkˈsepʃənəli/",
+       "m": "유난히, 예외적으로"
+      },
+      {
+       "w": "struggle",
+       "r": "v. /ˈstrʌɡl/",
+       "m": "힘들어하다, 고생하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261231_intermediate_2",
+     "date": "2026-12-31",
+     "tag": "경제",
+     "emoji": "📱",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+     "sourceTitle": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+     "sourceTime": "2026-12-31 03:02 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Snapchat Owner to Pay Up to $500m to Settle US Child Safety Case",
+     "body": "Snap Inc., the parent company of Snapchat, has agreed to pay up to $500 million to settle allegations that its platform was deliberately designed to be addictive to young users, following an investigation by 38 US attorneys general. The company expects to pay $350 million at first, with the figure rising to $500 million if more states join the agreement, and the payments will be spread over eight years. Under the deal, Snapchat will introduce daily screen-time limits of 90 minutes, cut to one hour if competitors such as TikTok agree to similar terms, along with nighttime restrictions, stronger parental controls, better age verification and a ban on cosmetic procedure image filters for users under 18. The agreement, which applies to users aged 13 to 17 in participating states and still needs court approval, takes effect on 1 February 2027 and follows a landmark settlement in August in which Meta agreed to pay up to $18 billion over teen harms on Instagram and Facebook.",
+     "koTitle": "스냅챗 운영사, 아동 안전 소송 합의…최대 5억 달러",
+     "koBody": "스냅챗의 모회사인 스냅은 38개 주 법무장관의 조사에 이어, 자사 플랫폼이 어린 이용자에게 의도적으로 중독되도록 설계됐다는 혐의를 해결하기 위해 최대 5억 달러를 내기로 합의했습니다. 회사는 우선 3억 5천만 달러를 낼 예정이며 더 많은 주가 합의에 참여하면 5억 달러까지 늘어나고, 지급은 8년에 걸쳐 이뤄집니다. 합의에 따라 스냅챗은 하루 90분 화면 사용 제한(틱톡 등 경쟁사가 비슷한 조건에 동의하면 1시간으로 축소)과 야간 제한, 강화된 자녀 보호 기능, 개선된 연령 인증, 18세 미만 성형·미용 이미지 필터 금지를 도입합니다. 참여 주의 13~17세 이용자에게 적용되고 법원 승인이 남아 있는 이 합의는 2027년 2월 1일 발효되며, 지난 8월 메타가 인스타그램과 페이스북의 십 대 피해를 두고 최대 180억 달러를 내기로 한 획기적 합의에 이은 것입니다.",
+     "koSents": [
+      "스냅챗의 모회사인 스냅은 38개 주 법무장관의 조사에 이어, 자사 플랫폼이 어린 이용자에게 의도적으로 중독되도록 설계됐다는 혐의를 해결하기 위해 최대 5억 달러를 내기로 합의했습니다.",
+      "회사는 우선 3억 5천만 달러를 낼 예정이며 더 많은 주가 합의에 참여하면 5억 달러까지 늘어나고, 지급은 8년에 걸쳐 이뤄집니다.",
+      "합의에 따라 스냅챗은 하루 90분 화면 사용 제한(틱톡 등 경쟁사가 비슷한 조건에 동의하면 1시간으로 축소)과 야간 제한, 강화된 자녀 보호 기능, 개선된 연령 인증, 18세 미만 성형·미용 이미지 필터 금지를 도입합니다.",
+      "참여 주의 13~17세 이용자에게 적용되고 법원 승인이 남아 있는 이 합의는 2027년 2월 1일 발효되며, 지난 8월 메타가 인스타그램과 페이스북의 십 대 피해를 두고 최대 180억 달러를 내기로 한 획기적 합의에 이은 것입니다."
+     ],
+     "words": [
+      {
+       "w": "deliberately",
+       "r": "adv. /dɪˈlɪbərətli/",
+       "m": "의도적으로"
+      },
+      {
+       "w": "verification",
+       "r": "n. /ˌverɪfɪˈkeɪʃn/",
+       "m": "인증, 확인"
+      },
+      {
+       "w": "approval",
+       "r": "n. /əˈpruːvl/",
+       "m": "승인"
+      },
+      {
+       "w": "landmark",
+       "r": "adj. /ˈlændmɑːrk/",
+       "m": "획기적인, 역사적인"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261231_intermediate_3",
+     "date": "2026-12-31",
+     "tag": "국제",
+     "emoji": "🇰🇷",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro",
+     "sourceTitle": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+     "sourceTime": "2026-12-30 17:25 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "South Korea on Course to End Year With No Foreign Adoptions",
+     "body": "South Korea is on course to end the year without sending a single child for adoption overseas for the first time in more than 70 years, a health ministry official told the BBC. The country began an overseas adoption programme run by private agencies after the Korean War in the 1950s, when it was one of the world's poorest nations with an estimated 100,000 orphaned and displaced children, and about 170,000 children were eventually sent abroad, many to the United States. At its peak in the 1980s around 8,000 children were sent overseas each year, but the scheme came under intense scrutiny after a landmark inquiry last year found that successive governments had committed human rights violations through a lack of oversight. The government took over the management of domestic and international adoptions from private agencies in July 2025 and announced a plan to phase out overseas adoption by 2029, and an official said the only case now in progress, the adoption of a child by their aunt in the US, has been matched but not yet approved.",
+     "koTitle": "한국, 해외 입양 없는 해로…민간 기관에서 정부로",
+     "koBody": "한국이 70년 넘게 만에 처음으로 해외 입양을 한 건도 보내지 않고 한 해를 마칠 전망이라고 보건복지부 관계자가 BBC에 말했습니다. 한국은 1950년대 한국전쟁 뒤 가난한 나라 중 하나로 약 10만 명의 고아와 실향민 아이가 있었고 민간 기관이 맡는 해외 입양 사업을 시작해 이후 약 17만 명의 아이가 해외로, 주로 미국으로 보내졌습니다. 1980년대 정점에는 해마다 약 8,000명이 해외로 떠났지만, 지난해 획기적인 조사에서 역대 정부가 감독 소홀로 인권 침해를 저질렀다는 사실이 밝혀지면서 이 제도는 거센 조사를 받게 됐습니다. 정부는 2025년 7월 국내·해외 입양 관리를 민간 기관에서 넘겨받고 2029년까지 해외 입양을 단계적으로 없애겠다고 발표했으며, 관계자는 현재 진행 중인 유일한 사례인 미국 고모의 입양은 짝이 정해졌을 뿐 아직 승인되지 않았다고 말했습니다.",
+     "koSents": [
+      "한국이 70년 넘게 만에 처음으로 해외 입양을 한 건도 보내지 않고 한 해를 마칠 전망이라고 보건복지부 관계자가 BBC에 말했습니다.",
+      "한국은 1950년대 한국전쟁 뒤 가난한 나라 중 하나로 약 10만 명의 고아와 실향민 아이가 있었고 민간 기관이 맡는 해외 입양 사업을 시작해 이후 약 17만 명의 아이가 해외로, 주로 미국으로 보내졌습니다.",
+      "1980년대 정점에는 해마다 약 8,000명이 해외로 떠났지만, 지난해 획기적인 조사에서 역대 정부가 감독 소홀로 인권 침해를 저질렀다는 사실이 밝혀지면서 이 제도는 거센 조사를 받게 됐습니다.",
+      "정부는 2025년 7월 국내·해외 입양 관리를 민간 기관에서 넘겨받고 2029년까지 해외 입양을 단계적으로 없애겠다고 발표했으며, 관계자는 현재 진행 중인 유일한 사례인 미국 고모의 입양은 짝이 정해졌을 뿐 아직 승인되지 않았다고 말했습니다."
+     ],
+     "words": [
+      {
+       "w": "displaced",
+       "r": "adj. /dɪsˈpleɪst/",
+       "m": "집을 잃은, 떠도는"
+      },
+      {
+       "w": "scrutiny",
+       "r": "n. /ˈskruːtəni/",
+       "m": "면밀한 조사, 감시"
+      },
+      {
+       "w": "successive",
+       "r": "adj. /səkˈsesɪv/",
+       "m": "연이은, 잇따른"
+      },
+      {
+       "w": "oversight",
+       "r": "n. /ˈoʊvərsaɪt/",
+       "m": "감독, 관리"
+      },
+      {
+       "w": "in progress",
+       "r": "phr. /ɪn ˈprɑːɡres/",
+       "m": "진행 중인"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20261231_advanced_1",
+     "date": "2026-12-31",
+     "tag": "생활·날씨",
+     "emoji": "⛈️",
+     "source": "BBC Weather",
+     "url": "https://www.bbc.co.uk/weather/articles/c5744kppl7l8o",
+     "sourceTitle": "Storm Eric to bring New Year's Day snow to parts of England and Wales",
+     "sourceTime": "2026-12-31 05:19 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Storm Eric to Bring New Year's Day Snow and Wind to Parts of the UK",
+     "body": "Storm Eric is set to bring snow, ice and strong winds to parts of the UK on New Year's Day, threatening to disrupt travel after an exceptionally mild Christmas. The storm, named by the French forecasting authority MeteoFrance, is expected to be most severe in Brittany, where gusts could reach 80mph, though there is still some uncertainty about its exact track and strength. Ahead of its arrival, yellow snow and ice warnings for Scotland and northern England are valid from midnight until midday on New Year's Eve, and on Friday the Met Office has issued a yellow snow warning for parts of Wales, the Midlands and central, southern and eastern England, including greater London, from 03:00 to 15:00. The greatest risk is over hills above 100 metres, where 2 to 5cm of snow may accumulate and up to 10cm is possible above 300 metres, while cold polar air pushed south by high pressure near Greenland and north-east Canada also prompts a yellow cold health alert for all of England. Health officials say the cold can quickly affect people over 65 and those with existing conditions, and urge everyone to check on friends, family and neighbours.",
+     "koTitle": "폭풍 에릭, 새해 첫날 영국 덮치는 눈·강풍",
+     "koBody": "폭풍 에릭이 유난히 포근했던 크리스마스 뒤에 새해 첫날 영국 일부 지역에 눈과 결빙, 강한 바람을 몰고 와 이동에 차질을 빚을 수 있습니다. 프랑스 기상청 메테오프랑스가 이름을 붙인 이 폭풍은 브르타뉴에서 가장 거셀 것으로 예상되며 돌풍이 80mph에 이를 수 있지만, 정확한 진로와 세기에는 아직 불확실성이 남아 있습니다. 폭풍이 오기 전에 스코틀랜드와 잉글랜드 북부에는 섣달그믐 자정부터 정오까지 눈·결빙 주의보가 유효하고, 금요일에는 영국 기상청이 웨일스와 미들랜즈, 잉글랜드 중부·남부·동부(런던 포함)에 03시부터 15시까지 눈 주의보를 내렸습니다. 가장 위험한 곳은 해발 100m 이상의 언덕으로 2~5cm, 300m 이상에서는 최대 10cm의 눈이 쌓일 수 있으며, 그린란드와 캐나다 북동부 부근의 고기압이 남하시키는 차가운 극지방 공기로 잉글랜드 전역에 한파 건강 주의보도 내려졌습니다. 보건 당국은 추위가 65세 이상과 기저질환자에게 빠르게 영향을 줄 수 있다며, 모두가 친구와 가족, 이웃의 안부를 살피라고 촉구했습니다.",
+     "koSents": [
+      "폭풍 에릭이 유난히 포근했던 크리스마스 뒤에 새해 첫날 영국 일부 지역에 눈과 결빙, 강한 바람을 몰고 와 이동에 차질을 빚을 수 있습니다.",
+      "프랑스 기상청 메테오프랑스가 이름을 붙인 이 폭풍은 브르타뉴에서 가장 거셀 것으로 예상되며 돌풍이 80mph에 이를 수 있지만, 정확한 진로와 세기에는 아직 불확실성이 남아 있습니다.",
+      "폭풍이 오기 전에 스코틀랜드와 잉글랜드 북부에는 섣달그믐 자정부터 정오까지 눈·결빙 주의보가 유효하고, 금요일에는 영국 기상청이 웨일스와 미들랜즈, 잉글랜드 중부·남부·동부(런던 포함)에 03시부터 15시까지 눈 주의보를 내렸습니다.",
+      "가장 위험한 곳은 해발 100m 이상의 언덕으로 2~5cm, 300m 이상에서는 최대 10cm의 눈이 쌓일 수 있으며, 그린란드와 캐나다 북동부 부근의 고기압이 남하시키는 차가운 극지방 공기로 잉글랜드 전역에 한파 건강 주의보도 내려졌습니다.",
+      "보건 당국은 추위가 65세 이상과 기저질환자에게 빠르게 영향을 줄 수 있다며, 모두가 친구와 가족, 이웃의 안부를 살피라고 촉구했습니다."
+     ],
+     "words": [
+      {
+       "w": "track",
+       "r": "n. /træk/",
+       "m": "(폭풍의) 진로, 경로"
+      },
+      {
+       "w": "accumulate",
+       "r": "v. /əˈkjuːmjəleɪt/",
+       "m": "쌓이다"
+      },
+      {
+       "w": "polar",
+       "r": "adj. /ˈpoʊlər/",
+       "m": "극지방의"
+      },
+      {
+       "w": "prompt",
+       "r": "v. /prɑːmpt/",
+       "m": "촉발하다, 이끌어 내다"
+      },
+      {
+       "w": "urge",
+       "r": "v. /ɜːrdʒ/",
+       "m": "촉구하다, 당부하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20261231_advanced_2",
+     "date": "2026-12-31",
+     "tag": "경제",
+     "emoji": "📱",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo",
+     "sourceTitle": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+     "sourceTime": "2026-12-31 03:02 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Snapchat Owner to Pay Up to $500m in Landmark US Child Safety Settlement",
+     "body": "Snap Inc., the parent company of Snapchat, has agreed to pay up to $500 million to settle allegations that its platform was deliberately designed to be addictive to young users, capping an investigation by 38 US attorneys general into harms including mental health risks and online exploitation. The company expects to pay $350 million initially, with the total potentially rising to $500 million if additional states join, and payments will be spread over eight years subject to court approval. Under the agreement, which takes effect on 1 February 2027 and covers users aged 13 to 17 in participating states, Snapchat will set a 90-minute daily time limit that drops to one hour if rivals such as TikTok adopt similar terms, add nighttime restrictions and stronger parental controls, improve age verification and ban cosmetic procedure image filters for under-18s. Snap's general counsel, Zachary Briers, said the deal introduces stronger protections for teens and more control for parents, while California attorney general Rob Bonta, whose state is due to receive $49 million, called it a further step toward industry-wide change. The settlement comes amid growing legal pressure on social media companies and follows Meta's agreement in August to pay up to $18 billion over teen harms on Instagram and Facebook, where it limited young users to two hours a day and said it would cut that to one hour if competitors followed.",
+     "koTitle": "스냅챗 운영사, 아동 안전 합의로 최대 5억 달러 지급",
+     "koBody": "스냅챗의 모회사인 스냅은 자사 플랫폼이 어린 이용자에게 의도적으로 중독되도록 설계됐다는 혐의를 해결하기 위해 최대 5억 달러를 내기로 합의하며, 정신 건강 위험과 온라인 착취 등을 조사한 38개 주 법무장관의 수사를 마무리했습니다. 회사는 처음에 3억 5천만 달러를 낼 것으로 예상되며 추가 주가 참여하면 총액이 5억 달러까지 오를 수 있고, 지급은 법원 승인을 조건으로 8년에 걸쳐 이뤄집니다. 2027년 2월 1일 발효되어 참여 주의 13~17세 이용자에게 적용되는 이 합의로 스냅챗은 하루 90분 제한(틱톡 같은 경쟁사가 비슷한 조건을 도입하면 1시간으로 축소)을 두고, 야간 제한과 강화된 자녀 보호 기능을 추가하며, 연령 인증을 개선하고 18세 미만 성형·미용 이미지 필터를 금지합니다. 스냅의 법무 총괄 책임자 재커리 브라이어스는 이번 합의가 십 대에게 더 강한 보호와 부모에게 더 많은 통제권을 준다고 말했고, 4,900만 달러를 받게 되는 캘리포니아의 롭 본타 법무장관은 업계 전반의 변화를 향한 또 한 걸음이라고 평가했습니다. 이번 합의는 소셜미디어 기업에 대한 법적 압박이 커지는 가운데 나왔으며, 인스타그램과 페이스북의 십 대 피해를 두고 메타가 지난 8월 최대 180억 달러를 내고 하루 2시간으로 제한(경쟁사가 따르면 1시간으로 축소)하기로 한 합의에 뒤이은 것입니다.",
+     "koSents": [
+      "스냅챗의 모회사인 스냅은 자사 플랫폼이 어린 이용자에게 의도적으로 중독되도록 설계됐다는 혐의를 해결하기 위해 최대 5억 달러를 내기로 합의하며, 정신 건강 위험과 온라인 착취 등을 조사한 38개 주 법무장관의 수사를 마무리했습니다.",
+      "회사는 처음에 3억 5천만 달러를 낼 것으로 예상되며 추가 주가 참여하면 총액이 5억 달러까지 오를 수 있고, 지급은 법원 승인을 조건으로 8년에 걸쳐 이뤄집니다.",
+      "2027년 2월 1일 발효되어 참여 주의 13~17세 이용자에게 적용되는 이 합의로 스냅챗은 하루 90분 제한(틱톡 같은 경쟁사가 비슷한 조건을 도입하면 1시간으로 축소)을 두고, 야간 제한과 강화된 자녀 보호 기능을 추가하며, 연령 인증을 개선하고 18세 미만 성형·미용 이미지 필터를 금지합니다.",
+      "스냅의 법무 총괄 책임자 재커리 브라이어스는 이번 합의가 십 대에게 더 강한 보호와 부모에게 더 많은 통제권을 준다고 말했고, 4,900만 달러를 받게 되는 캘리포니아의 롭 본타 법무장관은 업계 전반의 변화를 향한 또 한 걸음이라고 평가했습니다.",
+      "이번 합의는 소셜미디어 기업에 대한 법적 압박이 커지는 가운데 나왔으며, 인스타그램과 페이스북의 십 대 피해를 두고 메타가 지난 8월 최대 180억 달러를 내고 하루 2시간으로 제한(경쟁사가 따르면 1시간으로 축소)하기로 한 합의에 뒤이은 것입니다."
+     ],
+     "words": [
+      {
+       "w": "cap",
+       "r": "v. /kæp/",
+       "m": "마무리하다, 끝맺다"
+      },
+      {
+       "w": "subject to",
+       "r": "phr. /ˈsʌbdʒɪkt tuː/",
+       "m": "~을 조건으로, ~에 달려 있는"
+      },
+      {
+       "w": "general counsel",
+       "r": "n. /ˈdʒenrəl ˈkaʊnsl/",
+       "m": "법무 총괄 책임자"
+      },
+      {
+       "w": "industry-wide",
+       "r": "adj. /ˈɪndəstri waɪd/",
+       "m": "업계 전반의"
+      },
+      {
+       "w": "drop",
+       "r": "v. /drɑːp/",
+       "m": "낮추다, 떨어뜨리다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20261231_advanced_3",
+     "date": "2026-12-31",
+     "tag": "국제",
+     "emoji": "🇰🇷",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro",
+     "sourceTitle": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+     "sourceTime": "2026-12-30 17:25 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "South Korea Set to End Year With No Overseas Adoptions, a First in More Than 70 Years",
+     "body": "South Korea is on course to end the year without sending a single child for adoption overseas for the first time in more than 70 years, a health ministry official told the BBC. Once known as the world's largest baby exporter, the country launched an overseas adoption programme run by private agencies after the Korean War in the 1950s, when an estimated 100,000 children were orphaned or displaced, and some 170,000 children were sent to adoptive families over the decades, many of them to the United States. At its peak in the 1980s about 8,000 children left the country each year, but the scheme came under intense scrutiny after a landmark inquiry by an independent commission last year found that successive governments had committed human rights violations by failing to oversee profit-driven agencies. In response, the government took over the management of domestic and international adoptions from private agencies in July 2025 and later announced a plan to phase out overseas adoption by 2029, and officials say no foreign adoption has been approved this year, though one case involving a child's aunt in the US has been matched and is still being processed. The government's official adoption data will be released in 2027.",
+     "koTitle": "한국, 70년 만에 해외 입양 0건…'아기 수출국'의 끝",
+     "koBody": "한국이 70년 넘게 만에 처음으로 해외로 입양 보내는 아이가 한 명도 없는 해를 마칠 전망이라고 보건복지부 관계자가 BBC에 말했습니다. 한때 세계 최대 '아기 수출국'으로 불렸던 한국은 1950년대 한국전쟁 뒤 약 10만 명의 아이가 고아가 되거나 집을 잃은 상태에서 민간 기관이 운영하는 해외 입양 사업을 시작했고, 수십 년간 약 17만 명의 아이가 입양 가정으로, 다수가 미국으로 보내졌습니다. 1980년대 정점에는 해마다 약 8,000명의 아이가 고국을 떠났지만, 지난해 독립 위원회의 획기적인 조사가 이익에 이끌린 기관들에 대한 감독 소홀로 역대 정부가 인권 침해를 저질렀다고 밝혀내면서 이 제도는 거센 비판에 휩싸였습니다. 이에 정부는 2025년 7월 민간 기관에서 국내·해외 입양 관리를 넘겨받은 뒤 2029년까지 해외 입양을 단계적으로 폐지하는 계획을 발표했고, 당국은 올해 해외 입양이 한 건도 승인되지 않았으며 미국에 있는 아이의 고모가 신청한 한 건만 짝이 정해져 심사 중이라고 밝혔습니다. 정부의 공식 입양 통계는 2027년에 발표될 예정입니다.",
+     "koSents": [
+      "한국이 70년 넘게 만에 처음으로 해외로 입양 보내는 아이가 한 명도 없는 해를 마칠 전망이라고 보건복지부 관계자가 BBC에 말했습니다.",
+      "한때 세계 최대 '아기 수출국'으로 불렸던 한국은 1950년대 한국전쟁 뒤 약 10만 명의 아이가 고아가 되거나 집을 잃은 상태에서 민간 기관이 운영하는 해외 입양 사업을 시작했고, 수십 년간 약 17만 명의 아이가 입양 가정으로, 다수가 미국으로 보내졌습니다.",
+      "1980년대 정점에는 해마다 약 8,000명의 아이가 고국을 떠났지만, 지난해 독립 위원회의 획기적인 조사가 이익에 이끌린 기관들에 대한 감독 소홀로 역대 정부가 인권 침해를 저질렀다고 밝혀내면서 이 제도는 거센 비판에 휩싸였습니다.",
+      "이에 정부는 2025년 7월 민간 기관에서 국내·해외 입양 관리를 넘겨받은 뒤 2029년까지 해외 입양을 단계적으로 폐지하는 계획을 발표했고, 당국은 올해 해외 입양이 한 건도 승인되지 않았으며 미국에 있는 아이의 고모가 신청한 한 건만 짝이 정해져 심사 중이라고 밝혔습니다.",
+      "정부의 공식 입양 통계는 2027년에 발표될 예정입니다."
+     ],
+     "words": [
+      {
+       "w": "orphan",
+       "r": "v. /ˈɔːrfən/",
+       "m": "고아로 만들다, 부모를 잃게 하다"
+      },
+      {
+       "w": "profit-driven",
+       "r": "adj. /ˈprɑːfɪt ˈdrɪvn/",
+       "m": "이익에 이끌리는"
+      },
+      {
+       "w": "in response",
+       "r": "phr. /ɪn rɪˈspɑːns/",
+       "m": "그에 대한 대응으로"
+      },
+      {
+       "w": "process",
+       "r": "v. /ˈprɑːses/",
+       "m": "심사하다, 처리하다"
+      },
+      {
+       "w": "independent",
+       "r": "adj. /ˌɪndɪˈpendənt/",
+       "m": "독립된"
+      }
+     ]
+    }
+   ]
+  },
   "2026-12-30": {
    "starter": [
     {

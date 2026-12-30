@@ -1,13 +1,13 @@
 {
- "date": "2026-12-30",
- "sprite": "en_news_20261230.mp3",
+ "date": "2026-12-31",
+ "sprite": "en_news_20261231.mp3",
  "voice": "Kore",
  "pitch": {
   "semitones": 1.5,
   "ratio": 1.09,
   "filter": "asetrate=24000*1.09,aresample=24000,atempo=0.91743"
  },
- "note": "Fluentia EN 📰 뉴스 2026-12-30 (왕초보~고급 × 3건). 배포본 AUDIO_CLIPS 에 추가한다.",
+ "note": "Fluentia EN 📰 뉴스 2026-12-31 (왕초보~고급 × 3건). 배포본 AUDIO_CLIPS 에 추가한다.",
  "clips": {
   "enews_20261219_starter_1": [
    "audio/en_news_20261219.mp3",
@@ -1208,6 +1208,81 @@
    "audio/en_news_20261230.mp3",
    564.526,
    639.773
+  ],
+  "enews_20261231_starter_1": [
+   "audio/en_news_20261231.mp3",
+   0.0,
+   15.32
+  ],
+  "enews_20261231_starter_2": [
+   "audio/en_news_20261231.mp3",
+   15.82,
+   32.08
+  ],
+  "enews_20261231_starter_3": [
+   "audio/en_news_20261231.mp3",
+   32.58,
+   50.17
+  ],
+  "enews_20261231_intro_1": [
+   "audio/en_news_20261231.mp3",
+   50.67,
+   70.49
+  ],
+  "enews_20261231_intro_2": [
+   "audio/en_news_20261231.mp3",
+   70.99,
+   101.87
+  ],
+  "enews_20261231_intro_3": [
+   "audio/en_news_20261231.mp3",
+   102.37,
+   126.16
+  ],
+  "enews_20261231_beginner_1": [
+   "audio/en_news_20261231.mp3",
+   126.66,
+   169.9
+  ],
+  "enews_20261231_beginner_2": [
+   "audio/en_news_20261231.mp3",
+   170.4,
+   228.37
+  ],
+  "enews_20261231_beginner_3": [
+   "audio/en_news_20261231.mp3",
+   228.87,
+   279.23
+  ],
+  "enews_20261231_intermediate_1": [
+   "audio/en_news_20261231.mp3",
+   279.73,
+   335.14
+  ],
+  "enews_20261231_intermediate_2": [
+   "audio/en_news_20261231.mp3",
+   335.64,
+   401.5
+  ],
+  "enews_20261231_intermediate_3": [
+   "audio/en_news_20261231.mp3",
+   402.0,
+   472.36
+  ],
+  "enews_20261231_advanced_1": [
+   "audio/en_news_20261231.mp3",
+   472.86,
+   549.25
+  ],
+  "enews_20261231_advanced_2": [
+   "audio/en_news_20261231.mp3",
+   549.75,
+   644.72
+  ],
+  "enews_20261231_advanced_3": [
+   "audio/en_news_20261231.mp3",
+   645.22,
+   726.35
   ]
  }
 }
