@@ -172,6 +172,13 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
   .jp-mode .grammar-banner { background: var(--jp-soft); color: var(--jp); }
   .grammar-banner .g-head { font-size: 15.5px; font-weight: 800; margin: 0 0 4px; }
   .grammar-banner .g-sub { font-size: 13.5px; margin: 0 0 8px; opacity: 0.92; }
+  /* v13: 헷갈리는 문법 한 줄 연결 */
+  .g-confuse { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 8px; font-size: 12.5px; line-height: 1.4; }
+  .g-confuse-label { font-weight: 800; opacity: 0.92; }
+  .g-confuse-link { border: 0; background: rgba(255,255,255,0.72); color: inherit; font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer; text-align: left; max-width: 100%; }
+  .g-confuse-link:active { opacity: 0.7; }
+  .g-confuse-link:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(0,0,0,0.25); }
+  @media (prefers-color-scheme: dark) { .g-confuse-link { background: rgba(0,0,0,0.28); } }
   .grammar-toggle {
     border: 0; background: rgba(255,255,255,0.65); color: inherit;
     padding: 5px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
@@ -1688,6 +1695,7 @@ body.fx-focus-on { overflow: hidden; }
       <div class="grammar-tabs hidden" id="grammarTabs"></div>
       <p class="g-head" id="grammarHead"></p>
       <p class="g-sub" id="grammarDesc"></p>
+      <div class="g-confuse hidden" id="grammarConfuse" aria-label="헷갈리는 문법"></div>
       <button type="button" class="grammar-toggle" id="grammarToggleBtn" aria-expanded="false" aria-controls="grammarDetail">📖 문법 설명 펼치기 ▾</button>
       <button type="button" class="grammar-toggle grammar-pron-btn hidden" id="grammarPronBtn" aria-pressed="false" aria-label="한국어 발음 보기·숨기기">발음 OFF</button>
       <div class="grammar-detail hidden" id="grammarDetail"></div>
@@ -1956,7 +1964,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v184-e86f69d2efd6';
+const APP_VERSION = 'lang-study-v185-124cec78ebd2';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -22415,6 +22423,70 @@ function renderWord() {
   if (typeof saveLastPosition === 'function') saveLastPosition();
 }
 
+/* v13: 헷갈리는 문법 한 줄 연결 — 카드의 'A vs B' 비교 제목·헷갈리는 포인트에서 실제 앱의 다른 문법 카드와 매칭된 항목만 한 줄로 연결 */
+const GRAMMAR_LINK = {"jp|1|0":[["n2",2,0],["n3",3,1]],"n3|3|1":[["jp",1,0],["n2",17,1]],"jp|1|1":[["n2",2,0],["n3",3,1]],"n2|2|0":[["jp",1,1],["jp",1,2]],"jp|1|2":[["n2",2,0],["n3",3,1]],"jp|2|0":[["n2",3,2],["n2",4,0]],"n2|3|2":[["jp",2,0],["n2",4,0]],"n2|4|0":[["jp",2,0],["jp",2,1]],"jp|2|1":[["n2",3,2],["n2",4,0]],"jp|3|2":[["n2",1,0],["n4",5,1]],"n2|1|0":[["jp",3,2]],"jp|4|0":[["n2",2,1],["n3",14,0]],"n3|14|0":[["jp",4,0],["n2",2,1]],"n2|2|1":[["jp",4,0],["n2",14,3],["n3",14,0]],"jp|6|0":[["n2",1,2],["n2",3,1]],"n2|3|1":[["jp",6,0],["jp",6,3]],"jp|6|1":[["n2",1,2],["n2",3,1]],"n2|1|2":[["jp",6,1],["jp",6,2]],"jp|6|2":[["n2",1,2],["n2",3,1]],"jp|6|3":[["n2",1,2],["n2",3,1]],"jp|11|3":[["jp",16,2]],"jp|16|2":[["jp",11,3]],"jp|11|4":[["n3",17,0]],"n3|17|0":[["jp",11,4]],"jp|12|1":[["n3",17,4]],"n3|17|4":[["jp",12,1],["n2",11,0],["n2",13,2]],"jp|13|0":[["n2",5,2]],"n2|5|2":[["jp",13,0]],"jp|13|3":[["n3",10,1]],"n3|10|1":[["jp",13,3]],"jp|13|4":[["n3",17,1]],"n3|17|1":[["jp",13,4]],"jp|14|1":[["n2",14,4]],"n2|14|4":[["jp",14,1]],"jp|14|2":[["jp",16,0]],"jp|16|0":[["jp",14,2]],"jp|15|0":[["n3",12,1],["n3",15,4]],"n3|12|1":[["jp",15,0],["n3",15,4]],"n3|15|4":[["jp",15,0],["n3",12,1]],"jp|15|3":[["n2",14,3]],"n2|14|3":[["jp",15,3],["n2",2,1]],"jp|17|0":[["n2",15,1]],"n2|15|1":[["jp",17,0]],"jp|17|4":[["n2",12,0]],"n2|12|0":[["jp",17,4]],"n5|3|1":[["n4",5,1],["n4",17,3],["n5",17,2]],"n5|17|2":[["n4",5,1],["n4",17,3],["n5",3,1]],"n4|17|3":[["n5",3,1],["n5",17,2]],"n5|3|2":[["n4",10,3]],"n4|10|3":[["n5",3,2]],"n5|6|1":[["n4",10,1]],"n4|10|1":[["n3",4,1],["n5",6,1]],"n5|12|0":[["n4",14,0]],"n4|14|0":[["n5",12,0]],"n4|5|1":[["n4",12,3],["n5",17,2]],"n4|1|0":[["n4",2,0],["n4",17,0]],"n4|2|0":[["n4",1,0]],"n4|17|0":[["n4",1,0]],"n4|1|2":[["n3",3,0]],"n3|3|0":[["n3",12,0],["n3",16,2],["n4",1,2]],"n4|2|2":[["n2",5,0],["n4",14,4]],"n2|5|0":[["n4",2,2]],"n4|14|4":[["n4",2,2]],"n4|6|1":[["n3",12,2],["n4",17,1]],"n4|17|1":[["n3",12,2],["n4",6,1]],"n3|12|2":[["n4",6,1],["n4",17,1]],"n4|7|0":[["n3",5,2]],"n4|7|1":[["n3",5,2]],"n3|5|2":[["n4",7,0],["n4",7,1]],"n4|9|2":[["n4",11,1]],"n4|11|1":[["n4",9,2]],"n3|4|1":[["n4",10,1]],"n4|11|0":[["n4",14,3]],"n4|14|3":[["n3",1,0],["n4",11,0]],"n4|12|3":[["n4",15,3]],"n4|15|3":[["n4",12,3]],"n3|1|0":[["n3",9,0],["n4",14,3]],"n3|9|0":[["n3",1,0]],"n3|2|2":[["n3",13,3]],"n3|13|3":[["n3",2,2]],"n3|12|0":[["n3",3,0],["n3",16,2]],"n3|16|2":[["n3",3,0],["n3",12,0]],"n2|17|1":[["n3",3,1]],"n3|11|4":[["n2",13,4]],"n2|13|4":[["n3",11,4]],"n3|14|1":[["n2",10,0]],"n2|10|0":[["n3",14,1]],"n3|16|4":[["n2",2,2]],"n2|2|2":[["n3",16,4]],"n2|11|0":[["n2",13,2],["n3",17,4]],"n2|13|2":[["n2",11,0],["n3",17,4]],"n2|1|1":[["n2",3,0]],"n2|3|0":[["n2",1,1]],"n2|4|2":[["n2",14,2]],"n2|14|2":[["n2",4,2]],"n2|12|2":[["n2",15,4]],"n2|15|4":[["n2",12,2]],"jp|2|2":[["n2",3,2],["n2",4,0]],"jp|3|0":[["n2",1,0]],"jp|3|1":[["jp",1,0],["n3",3,1]],"jp|4|1":[["n2",2,1],["n3",14,0]],"jp|4|2":[["n2",2,1],["n3",14,0]],"jp|5|1":[["jp",17,0],["n2",15,1]],"jp|8|3":[["n3",5,2],["n4",7,0],["n4",7,1]],"n4|9|0":[["n4",11,1]],"n4|9|1":[["n4",11,1]],"n4|17|4":[["n4",11,1]],"n3|1|1":[["n3",12,4]],"n3|2|0":[["n3",16,3]],"n3|7|1":[["n2",13,1]],"n3|9|1":[["n3",1,0]],"n2|9|2":[["n3",15,2]]};
+function grammarLinkTargets(lang, day, gi) {
+  const ids = GRAMMAR_LINK[lang + '|' + day + '|' + gi];
+  if (!ids || !ids.length) return [];
+  const out = [];
+  ids.forEach(function (x) {
+    const l = x[0], d = x[1], i = x[2];
+    const dd = (typeof DATA !== 'undefined' && DATA[l] && DATA[l].days) ? DATA[l].days[String(d)] : null;
+    const g = (dd && dd.grammars) ? dd.grammars[i] : null;
+    if (!g) return;
+    if (l === lang && d === day && i === gi) return;
+    out.push({ lang: l, day: d, gi: i, title: g.grammar });
+  });
+  return out;
+}
+function renderGrammarConfuse(gIdx) {
+  const el = document.getElementById('grammarConfuse');
+  if (!el) return;
+  const list = grammarLinkTargets(curLang, curDay, gIdx);
+  el.innerHTML = '';
+  if (!list.length) { el.classList.add('hidden'); return; }
+  const lab = document.createElement('span');
+  lab.className = 'g-confuse-label';
+  lab.textContent = '헷갈리는 문법:';
+  el.appendChild(lab);
+  list.forEach(function (t) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'g-confuse-link';
+    let label = '→ ' + t.title;
+    if (t.lang !== curLang) {
+      const badge = (typeof daySheetLevelBadge === 'function') ? daySheetLevelBadge(t.lang) : '';
+      if (/^(왕초보|입문|초급|중급|고급)$/.test(badge) && t.title.indexOf('(' + badge + ')') < 0) label += ' (' + badge + ')';
+    }
+    b.textContent = label;
+    b.setAttribute('aria-label', '헷갈리는 문법 ' + label.replace('→ ', '') + ' 카드로 이동');
+    b.onclick = function () { goGrammarLink(t.lang, t.day, t.gi); };
+    el.appendChild(b);
+  });
+  el.classList.remove('hidden');
+}
+function goGrammarLink(lang, day, gi) {
+  stopAudio(); stopListenAll();
+  if (lang !== curLang) {
+    if (typeof selectFluentiaJpLevel === 'function' && typeof FLUENTIA_JP_LANG_TO_LEVEL !== 'undefined' && FLUENTIA_JP_LANG_TO_LEVEL[lang]) {
+      selectFluentiaJpLevel(FLUENTIA_JP_LANG_TO_LEVEL[lang]);
+    } else if (typeof selectFluentiaEnLevel === 'function' && typeof FLUENTIA_EN_LANG_TO_LEVEL !== 'undefined' && FLUENTIA_EN_LANG_TO_LEVEL[lang]) {
+      selectFluentiaEnLevel(FLUENTIA_EN_LANG_TO_LEVEL[lang]);
+    }
+  }
+  if (lang !== curLang) return;
+  if (!isValidDay(curLang, day)) return;
+  if (curDay !== day) selectDay(day);
+  const d = DATA[curLang].days[curDay];
+  const arr = (d && d.sents) || [];
+  const si = arr.findIndex(function (s) { return (s.g || 0) === gi; });
+  sentIdx = si >= 0 ? si : 0;
+  grammarDetailOpen = true;
+  renderSent();
+  switchTab('study');
+  if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function applyGrammarDetailUI() {
   const detEl = document.getElementById('grammarDetail');
   const btnEl = document.getElementById('grammarToggleBtn');
@@ -22454,6 +22526,7 @@ function renderSent(opts) {
   const gPrefix = (d.grammars && d.grammars.length > 1) ? `[문법 ${gIdx + 1}/${d.grammars.length}] ` : '';
   document.getElementById('grammarHead').textContent = gPrefix + gObj.grammar;
   document.getElementById('grammarDesc').textContent = gObj.desc;
+  renderGrammarConfuse(gIdx);
   const detEl = document.getElementById('grammarDetail');
   detEl.innerHTML = '<ul>' + (gObj.detail || []).map(x => `<li>${x}</li>`).join('') + '</ul>';
   // v95: 문법 설명 펼침/접힘 상태는 앱 전역(grammarDetailOpen) + localStorage에 저장해,
