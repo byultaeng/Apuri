@@ -1,0 +1,2729 @@
+{
+ "day": 18,
+ "date": "2027-01-01",
+ "note": "Fluentia Day 18 EN 5단계 + JP N1 콘텐츠. JP N5~N2는 fluentia_jp_levels.json에 반영. 배포본 HTML에 제자리 패치한다.",
+ "en": {
+  "levels": {
+   "enz": {
+    "grammars": [
+     {
+      "grammar": "come vs go",
+      "desc": "\"오다 vs 가다\" (말하는 사람 쪽 vs 다른 쪽)",
+      "detail": [
+       "<strong>형태</strong>: come (Come to my room.) / go (I go to school.)",
+       "<strong>뜻</strong>: come은 말하는 사람 쪽으로 오는 것, go는 말하는 사람에게서 멀어져 가는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Come to my room.(내 방으로 와: 듣는 사람이 오는 쪽) / I go to school at eight.(8시에 학교에 가: 내가 가는 쪽) — 상대가 내 쪽으로 오면 come이에요.",
+       "<strong>기본 예문</strong>: Come to my room, please. (내 방으로 오세요.) / I go to school at eight. (나는 8시에 학교에 가요.)"
+      ]
+     },
+     {
+      "grammar": "house vs home",
+      "desc": "\"집(건물) vs 집(사는 곳)\" (건물 vs 가정·생활)",
+      "detail": [
+       "<strong>형태</strong>: house (My house has a small garden.) / home (I am at home now.)",
+       "<strong>뜻</strong>: house는 건물로서의 집, home은 사람이 살고 돌아가는 ‘집·가정’이에요.",
+       "<strong>헷갈리는 포인트</strong>: My house has a small garden.(우리 집에는 작은 정원이 있다: 건물) / I am at home now.(지금 집에 있다: 사는 곳) — ‘집에 있다’는 at home이에요.",
+       "<strong>기본 예문</strong>: My house has a small garden. (우리 집에는 작은 정원이 있어요.) / I am at home now. (나는 지금 집에 있어요.)"
+      ]
+     },
+     {
+      "grammar": "sleep vs go to bed",
+      "desc": "\"자다 vs 잠자리에 들다\" (자는 상태 vs 드는 동작)",
+      "detail": [
+       "<strong>형태</strong>: sleep (Cats sleep a lot.) / go to bed (I go to bed at ten.)",
+       "<strong>뜻</strong>: sleep은 잠든 상태로 자는 것, go to bed는 잠자리에 드는 동작이에요.",
+       "<strong>헷갈리는 포인트</strong>: I go to bed at ten every night.(매일 밤 10시에 잠자리에 든다: 동작) / Cats sleep a lot.(고양이는 많이 잔다: 상태) — 잠자리에 드는 것은 go to bed예요.",
+       "<strong>기본 예문</strong>: I go to bed at ten every night. (나는 매일 밤 10시에 잠자리에 들어요.) / Cats sleep a lot. (고양이는 많이 자요.)"
+      ]
+     },
+     {
+      "grammar": "What time vs When",
+      "desc": "\"몇 시 vs 언제\" (시각 vs 때)",
+      "detail": [
+       "<strong>형태</strong>: What time (What time is it now?) / When (When is your birthday party?)",
+       "<strong>뜻</strong>: What time은 ‘몇 시’를 묻는 말, When은 ‘언제’를 묻는 말이에요.",
+       "<strong>헷갈리는 포인트</strong>: What time is it now?(지금 몇 시야?: 시각) / When is your birthday party?(생일 파티는 언제야?: 날짜·때) — 몇 시인지 물으면 What time이에요.",
+       "<strong>기본 예문</strong>: What time is it now? (지금 몇 시예요?) / When is your birthday party? (생일 파티는 언제예요?)"
+      ]
+     },
+     {
+      "grammar": "open vs turn on",
+      "desc": "\"열다 vs 켜다\" (문·창 vs 전기·불)",
+      "detail": [
+       "<strong>형태</strong>: open + 문·창 (Open the door.) / turn on + 전등·전자제품 (Turn on the light.)",
+       "<strong>뜻</strong>: open은 문·창을 여는 것, turn on은 불·전자제품을 켜는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Please open the window.(창문을 열어 주세요: 문·창) / Turn on the light.(불을 켜세요: 전기) — 불은 turn on이에요.",
+       "<strong>기본 예문</strong>: Please open the window. (창문 좀 열어 주세요.) / Turn on the light, please. (불 좀 켜 주세요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enzw171",
+      "w": "kitchen",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "부엌, 주방",
+      "ex": "Our kitchen is small but clean.",
+      "exm": "우리 부엌은 좁지만 깨끗해요."
+     },
+     {
+      "id": "enzw172",
+      "w": "bathroom",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "욕실, 화장실",
+      "ex": "The bathroom is next to my room.",
+      "exm": "욕실은 내 방 옆에 있어요."
+     },
+     {
+      "id": "enzw173",
+      "w": "living room",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "거실",
+      "ex": "We watch TV in the living room.",
+      "exm": "우리는 거실에서 TV를 봐요."
+     },
+     {
+      "id": "enzw174",
+      "w": "window",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "창문",
+      "ex": "Can you open the window?",
+      "exm": "창문 좀 열어 줄 수 있어요?"
+     },
+     {
+      "id": "enzw175",
+      "w": "door",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "문",
+      "ex": "The door is closed.",
+      "exm": "문이 닫혀 있어요."
+     },
+     {
+      "id": "enzw176",
+      "w": "floor",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "바닥, 층",
+      "ex": "The dog is on the floor.",
+      "exm": "개가 바닥에 있어요."
+     },
+     {
+      "id": "enzw177",
+      "w": "key",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "열쇠",
+      "ex": "I can't find my key.",
+      "exm": "내 열쇠를 찾을 수 없어요."
+     },
+     {
+      "id": "enzw178",
+      "w": "light",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "빛, 전등",
+      "ex": "The light is very bright.",
+      "exm": "전등이 아주 밝아요."
+     },
+     {
+      "id": "enzw179",
+      "w": "sofa",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "소파",
+      "ex": "The cat is on the sofa.",
+      "exm": "고양이가 소파 위에 있어요."
+     },
+     {
+      "id": "enzw180",
+      "w": "closet",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "옷장, 벽장",
+      "ex": "My coat is in the closet.",
+      "exm": "내 코트는 옷장 안에 있어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enzs135",
+      "g": 0,
+      "ko": "내 방으로 오세요.",
+      "t": "Come to my room, please.",
+      "r": ""
+     },
+     {
+      "id": "enzs136",
+      "g": 0,
+      "ko": "나는 8시에 학교에 가요.",
+      "t": "I go to school at eight.",
+      "r": ""
+     },
+     {
+      "id": "enzs137",
+      "g": 1,
+      "ko": "우리 집에는 작은 정원이 있어요.",
+      "t": "My house has a small garden.",
+      "r": ""
+     },
+     {
+      "id": "enzs138",
+      "g": 1,
+      "ko": "나는 지금 집에 있어요.",
+      "t": "I am at home now.",
+      "r": ""
+     },
+     {
+      "id": "enzs139",
+      "g": 2,
+      "ko": "나는 매일 밤 10시에 잠자리에 들어요.",
+      "t": "I go to bed at ten every night.",
+      "r": ""
+     },
+     {
+      "id": "enzs140",
+      "g": 2,
+      "ko": "고양이는 많이 자요.",
+      "t": "Cats sleep a lot.",
+      "r": ""
+     },
+     {
+      "id": "enzs141",
+      "g": 3,
+      "ko": "지금 몇 시예요?",
+      "t": "What time is it now?",
+      "r": ""
+     },
+     {
+      "id": "enzs142",
+      "g": 3,
+      "ko": "생일 파티는 언제예요?",
+      "t": "When is your birthday party?",
+      "r": ""
+     },
+     {
+      "id": "enzs143",
+      "g": 4,
+      "ko": "창문 좀 열어 주세요.",
+      "t": "Please open the window.",
+      "r": ""
+     },
+     {
+      "id": "enzs144",
+      "g": 4,
+      "ko": "불 좀 켜 주세요.",
+      "t": "Turn on the light, please.",
+      "r": ""
+     }
+    ]
+   },
+   "eni": {
+    "grammars": [
+     {
+      "grammar": "play vs do vs go (+ 운동)",
+      "desc": "\"~를 하다(구기·악기 vs 개인 운동 vs -ing)\" (play + 공·악기 / do + 개인 운동 / go + -ing)",
+      "detail": [
+       "<strong>형태</strong>: play + 구기·악기 (play soccer) / do + 개인 운동·무술 (do yoga) / go + -ing (go swimming)",
+       "<strong>뜻</strong>: 공을 쓰는 구기와 악기는 play, 요가·유도처럼 혼자 하는 운동은 do, ‘~하러 가다’는 go + -ing를 써요.",
+       "<strong>헷갈리는 포인트</strong>: We play soccer after school.(축구를 한다: 구기) / She does yoga every morning.(요가를 한다: 개인 운동) / I go swimming on Sundays.(수영하러 간다: go -ing) — 수영은 go swimming이에요.",
+       "<strong>기본 예문</strong>: We play soccer after school. (우리는 방과 후에 축구를 해요.) / I go swimming on Sunday mornings. (나는 일요일 아침마다 수영하러 가요.)"
+      ]
+     },
+     {
+      "grammar": "win vs beat",
+      "desc": "\"이기다(경기) vs 이기다(상대)\" (목적어가 경기 vs 상대)",
+      "detail": [
+       "<strong>형태</strong>: win + 경기·상 (win the match) / beat + 상대 (beat the other team)",
+       "<strong>뜻</strong>: win은 경기·상을 이기는 것, beat는 상대 팀·사람을 꺾는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Our team won the match.(우리 팀이 경기에서 이겼다: 경기) / Our team beat the Eagles.(우리 팀이 이글스를 이겼다: 상대) — 상대가 목적어면 beat예요.",
+       "<strong>기본 예문</strong>: Our team won the match by two points. (우리 팀은 2점 차로 경기에서 이겼어요.) / Our team beat the Eagles last night. (우리 팀은 어젯밤 이글스를 이겼어요.)"
+      ]
+     },
+     {
+      "grammar": "be good at vs be good for",
+      "desc": "\"~을 잘하다 vs ~에 좋다\" (능숙 vs 이로움)",
+      "detail": [
+       "<strong>형태</strong>: be good at + 명사·-ing (She is good at tennis.) / be good for + 건강·몸 (Exercise is good for you.)",
+       "<strong>뜻</strong>: be good at은 ‘~을 잘하다’, be good for는 ‘~에 좋다’는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: She is good at tennis.(그녀는 테니스를 잘한다: 능숙) / Swimming is good for your back.(수영은 허리에 좋다: 이로움) — 몸에 이로우면 be good for예요.",
+       "<strong>기본 예문</strong>: She is good at tennis. (그녀는 테니스를 잘해요.) / Swimming is good for your back. (수영은 허리에 좋아요.)"
+      ]
+     },
+     {
+      "grammar": "want to vs would like to",
+      "desc": "\"~하고 싶다 vs ~하고 싶습니다(공손)\" (일반 vs 공손)",
+      "detail": [
+       "<strong>형태</strong>: want to + 동사원형 (I want to try tennis.) / would like to + 동사원형 (I would like to join the team.)",
+       "<strong>뜻</strong>: 둘 다 ‘~하고 싶다’지만 would like to가 더 공손하고 격식 있는 표현이에요.",
+       "<strong>헷갈리는 포인트</strong>: I want to try tennis.(테니스를 해 보고 싶다: 일반) / I would like to join your team.(팀에 들어가고 싶습니다: 공손) — 코치·선생님께는 would like to예요.",
+       "<strong>기본 예문</strong>: I want to try tennis this summer. (이번 여름에 테니스를 해 보고 싶어요.) / I would like to join your team. (당신 팀에 들어가고 싶습니다.)"
+      ]
+     },
+     {
+      "grammar": "every day vs everyday",
+      "desc": "\"매일(부사구) vs 일상의(형용사)\" (띄어쓰기)",
+      "detail": [
+       "<strong>형태</strong>: every day (I run every day.) / everyday (everyday English)",
+       "<strong>뜻</strong>: every day는 ‘매일’이라는 부사구(띄어 씀), everyday는 ‘일상의·평범한’이라는 형용사(붙여 씀)예요.",
+       "<strong>헷갈리는 포인트</strong>: I practice every day.(매일 연습한다: 부사구) / This is an everyday workout.(이것은 일상적인 운동이다: 형용사) — 명사를 꾸미면 붙여 쓴 everyday예요.",
+       "<strong>기본 예문</strong>: I practice every day. (나는 매일 연습해요.) / This is an everyday workout for me. (이것은 나에게 일상적인 운동이에요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "eniw171",
+      "w": "soccer",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "축구",
+      "ex": "We play soccer after school.",
+      "exm": "우리는 방과 후에 축구를 해요."
+     },
+     {
+      "id": "eniw172",
+      "w": "baseball",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "야구",
+      "ex": "My brother plays baseball on weekends.",
+      "exm": "내 남동생은 주말마다 야구를 해요."
+     },
+     {
+      "id": "eniw173",
+      "w": "tennis",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "테니스",
+      "ex": "She plays tennis every Saturday.",
+      "exm": "그녀는 토요일마다 테니스를 쳐요."
+     },
+     {
+      "id": "eniw174",
+      "w": "swimming",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "수영",
+      "ex": "I go swimming in the morning.",
+      "exm": "나는 아침에 수영하러 가요."
+     },
+     {
+      "id": "eniw175",
+      "w": "workout",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "운동, 운동 시간",
+      "ex": "My workout takes about an hour.",
+      "exm": "내 운동은 한 시간쯤 걸려요."
+     },
+     {
+      "id": "eniw176",
+      "w": "coach",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "코치, 감독",
+      "ex": "The coach gave us some advice.",
+      "exm": "코치가 우리에게 조언을 해 줬어요."
+     },
+     {
+      "id": "eniw177",
+      "w": "team",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "팀",
+      "ex": "Our team won the game.",
+      "exm": "우리 팀이 경기에서 이겼어요."
+     },
+     {
+      "id": "eniw178",
+      "w": "match",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "경기, 시합",
+      "ex": "The match starts at seven.",
+      "exm": "경기는 7시에 시작해요."
+     },
+     {
+      "id": "eniw179",
+      "w": "score",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "점수, 득점",
+      "ex": "What is the score now?",
+      "exm": "지금 점수가 어떻게 돼요?"
+     },
+     {
+      "id": "eniw180",
+      "w": "trophy",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "트로피, 우승컵",
+      "ex": "The team lifted the trophy.",
+      "exm": "그 팀이 우승컵을 들어 올렸어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enis135",
+      "g": 0,
+      "ko": "우리는 방과 후에 축구를 해요.",
+      "t": "We play soccer after school.",
+      "r": ""
+     },
+     {
+      "id": "enis136",
+      "g": 0,
+      "ko": "나는 일요일 아침마다 수영하러 가요.",
+      "t": "I go swimming on Sunday mornings.",
+      "r": ""
+     },
+     {
+      "id": "enis137",
+      "g": 1,
+      "ko": "우리 팀은 2점 차로 경기에서 이겼어요.",
+      "t": "Our team won the match by two points.",
+      "r": ""
+     },
+     {
+      "id": "enis138",
+      "g": 1,
+      "ko": "우리 팀은 어젯밤 이글스를 이겼어요.",
+      "t": "Our team beat the Eagles last night.",
+      "r": ""
+     },
+     {
+      "id": "enis139",
+      "g": 2,
+      "ko": "그녀는 테니스를 잘해요.",
+      "t": "She is good at tennis.",
+      "r": ""
+     },
+     {
+      "id": "enis140",
+      "g": 2,
+      "ko": "수영은 허리에 좋아요.",
+      "t": "Swimming is good for your back.",
+      "r": ""
+     },
+     {
+      "id": "enis141",
+      "g": 3,
+      "ko": "이번 여름에 테니스를 해 보고 싶어요.",
+      "t": "I want to try tennis this summer.",
+      "r": ""
+     },
+     {
+      "id": "enis142",
+      "g": 3,
+      "ko": "당신 팀에 들어가고 싶습니다.",
+      "t": "I would like to join your team.",
+      "r": ""
+     },
+     {
+      "id": "enis143",
+      "g": 4,
+      "ko": "나는 매일 연습해요.",
+      "t": "I practice every day.",
+      "r": ""
+     },
+     {
+      "id": "enis144",
+      "g": 4,
+      "ko": "이것은 나에게 일상적인 운동이에요.",
+      "t": "This is an everyday workout for me.",
+      "r": ""
+     }
+    ]
+   },
+   "en": {
+    "grammars": [
+     {
+      "grammar": "enclose vs attach",
+      "desc": "\"동봉하다 vs 첨부하다\" (편지·서류에 넣기 vs 파일·자료 붙이기)",
+      "detail": [
+       "<strong>형태</strong>: enclose + 서류·물건 (enclose the invoice) / attach + 파일·자료 (attach the file)",
+       "<strong>뜻</strong>: enclose는 편지·서류와 함께 ‘동봉하다’, attach는 이메일·서류에 파일·자료를 ‘첨부하다’예요.",
+       "<strong>헷갈리는 포인트</strong>: I enclose the invoice with this letter.(이 편지에 청구서를 동봉한다: 편지 속) / Please attach the file to your reply.(답장에 파일을 첨부해 주세요: 파일) — 파일을 붙이면 attach예요.",
+       "<strong>기본 예문</strong>: I enclose the invoice with this letter. (이 편지와 함께 청구서를 동봉합니다.) / Please attach the file to your reply. (답장에 파일을 첨부해 주세요.)"
+      ]
+     },
+     {
+      "grammar": "edit vs revise",
+      "desc": "\"다듬다·편집하다 vs 수정하다\" (문장 손질 vs 내용 개정)",
+      "detail": [
+       "<strong>형태</strong>: edit + 글·문장 (edit the article) / revise + 계획·내용 (revise the schedule)",
+       "<strong>뜻</strong>: edit는 글의 문장·구성을 다듬는 것, revise는 내용·계획을 고쳐 바꾸는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: I edited the article for clarity.(명확하게 하려고 글을 다듬었다: 문장 손질) / We revised the schedule after the meeting.(회의 후 일정을 수정했다: 내용 개정) — 내용을 바꾸면 revise예요.",
+       "<strong>기본 예문</strong>: I edited the article for clarity. (더 명확하게 하려고 글을 다듬었어요.) / We revised the schedule after the meeting. (회의 후에 일정을 수정했어요.)"
+      ]
+     },
+     {
+      "grammar": "subject vs title",
+      "desc": "\"제목(메일) vs 제목(글·책)\" (이메일 제목 줄 vs 글·작품 제목)",
+      "detail": [
+       "<strong>형태</strong>: subject + 이메일 (write a clear subject) / title + 글·책·작품 (the title of the report)",
+       "<strong>뜻</strong>: subject는 이메일의 ‘제목 줄’, title은 글·책·영화 같은 작품의 ‘제목’이에요.",
+       "<strong>헷갈리는 포인트</strong>: Write a clear subject in the email.(이메일에 명확한 제목을 쓰시오: 메일 제목 줄) / The title of the report is too long.(보고서 제목이 너무 길다: 글 제목) — 이메일 제목 줄은 subject예요.",
+       "<strong>기본 예문</strong>: Write a clear subject in the email. (이메일에 명확한 제목을 쓰세요.) / The title of the report is too long. (보고서 제목이 너무 길어요.)"
+      ]
+     },
+     {
+      "grammar": "in advance vs beforehand",
+      "desc": "\"미리(격식) vs 미리(회화)\" (격식 vs 회화)",
+      "detail": [
+       "<strong>형태</strong>: in advance (ask in advance) / beforehand (tell me beforehand)",
+       "<strong>뜻</strong>: 둘 다 ‘미리’지만 in advance가 더 격식 있고, beforehand는 회화에서 자연스러워요.",
+       "<strong>헷갈리는 포인트</strong>: Please let me know in advance.(미리 알려 주십시오: 격식) / Tell me beforehand.(미리 말해 줘: 회화) — 업무 메일에는 in advance예요.",
+       "<strong>기본 예문</strong>: Please let me know in advance. (미리 알려 주세요.) / Tell me beforehand so I can prepare. (준비할 수 있게 미리 말해 줘요.)"
+      ]
+     },
+     {
+      "grammar": "formal vs casual",
+      "desc": "\"격식 있는 vs 캐주얼한\" (공식 vs 편한)",
+      "detail": [
+       "<strong>형태</strong>: formal + 어조·문체·복장 (a formal tone) / casual + 어조·옷차림 (a casual tone)",
+       "<strong>뜻</strong>: formal은 격식·공식적인 것, casual은 편하고 가벼운 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: Use a formal tone with clients.(고객에게는 격식 있는 어조를 쓴다: 공식) / A casual tone is fine with close colleagues.(친한 동료에게는 편한 어조가 좋다: 편함) — 처음 보내는 메일에는 formal이에요.",
+       "<strong>기본 예문</strong>: Use a formal tone with clients. (고객에게는 격식 있는 어조를 쓰세요.) / A casual tone is fine with close colleagues. (친한 동료에게는 편한 어조가 괜찮아요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "ew271",
+      "w": "template",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "서식, 양식, 템플릿",
+      "ex": "Please use this template for the report.",
+      "exm": "보고서에는 이 양식을 사용해 주세요."
+     },
+     {
+      "id": "ew272",
+      "w": "format",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "형식, 서식",
+      "ex": "Send the file in PDF format.",
+      "exm": "파일은 PDF 형식으로 보내 주세요."
+     },
+     {
+      "id": "ew273",
+      "w": "paragraph",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "문단, 단락",
+      "ex": "Start each paragraph on a new line.",
+      "exm": "각 문단은 새 줄에서 시작하세요."
+     },
+     {
+      "id": "ew274",
+      "w": "summary",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "요약",
+      "ex": "Please write a short summary at the end.",
+      "exm": "끝에 짧은 요약을 써 주세요."
+     },
+     {
+      "id": "ew275",
+      "w": "subject",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "제목, 주제",
+      "ex": "Write a clear subject in the email.",
+      "exm": "이메일에 명확한 제목을 쓰세요."
+     },
+     {
+      "id": "ew276",
+      "w": "greeting",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "인사말",
+      "ex": "Start the email with a friendly greeting.",
+      "exm": "이메일은 친근한 인사말로 시작하세요."
+     },
+     {
+      "id": "ew277",
+      "w": "proofread",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "교정하다, 퇴고하다",
+      "ex": "Please proofread the draft before you send it.",
+      "exm": "보내기 전에 초안을 교정해 주세요."
+     },
+     {
+      "id": "ew278",
+      "w": "edit",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "편집하다, 다듬다",
+      "ex": "I edited the article for clarity.",
+      "exm": "더 명확하게 하려고 글을 다듬었어요."
+     },
+     {
+      "id": "ew279",
+      "w": "tone",
+      "sub": "명사",
+      "pos": "명사",
+      "m": "어조, 문체",
+      "ex": "Keep a polite tone in business emails.",
+      "exm": "업무 이메일에서는 정중한 어조를 유지하세요."
+     },
+     {
+      "id": "ew280",
+      "w": "enclose",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "동봉하다",
+      "ex": "I enclose the invoice with this letter.",
+      "exm": "이 편지와 함께 청구서를 동봉합니다."
+     }
+    ],
+    "sents": [
+     {
+      "id": "es143",
+      "g": 0,
+      "ko": "이 편지와 함께 청구서를 동봉합니다.",
+      "t": "I enclose the invoice with this letter.",
+      "r": ""
+     },
+     {
+      "id": "es144",
+      "g": 0,
+      "ko": "답장에 파일을 첨부해 주세요.",
+      "t": "Please attach the file to your reply.",
+      "r": ""
+     },
+     {
+      "id": "es145",
+      "g": 1,
+      "ko": "더 명확하게 하려고 글을 다듬었어요.",
+      "t": "I edited the article for clarity.",
+      "r": ""
+     },
+     {
+      "id": "es146",
+      "g": 1,
+      "ko": "회의 후에 일정을 수정했어요.",
+      "t": "We revised the schedule after the meeting.",
+      "r": ""
+     },
+     {
+      "id": "es147",
+      "g": 2,
+      "ko": "이메일에 명확한 제목을 쓰세요.",
+      "t": "Write a clear subject in the email.",
+      "r": ""
+     },
+     {
+      "id": "es148",
+      "g": 2,
+      "ko": "보고서 제목이 너무 길어요.",
+      "t": "The title of the report is too long.",
+      "r": ""
+     },
+     {
+      "id": "es149",
+      "g": 3,
+      "ko": "미리 알려 주세요.",
+      "t": "Please let me know in advance.",
+      "r": ""
+     },
+     {
+      "id": "es150",
+      "g": 3,
+      "ko": "준비할 수 있게 미리 말해 줘요.",
+      "t": "Tell me beforehand so I can prepare.",
+      "r": ""
+     },
+     {
+      "id": "es151",
+      "g": 4,
+      "ko": "고객에게는 격식 있는 어조를 쓰세요.",
+      "t": "Use a formal tone with clients.",
+      "r": ""
+     },
+     {
+      "id": "es152",
+      "g": 4,
+      "ko": "친한 동료에게는 편한 어조가 괜찮아요.",
+      "t": "A casual tone is fine with close colleagues.",
+      "r": ""
+     }
+    ]
+   },
+   "enm": {
+    "grammars": [
+     {
+      "grammar": "imply vs infer",
+      "desc": "\"암시하다 vs 추론하다\" (화자가 넌지시 vs 듣는 쪽이 짐작)",
+      "detail": [
+       "<strong>형태</strong>: imply + 내용 (Her silence implied that...) / infer + from (infer from the tone)",
+       "<strong>뜻</strong>: imply는 말하는 사람·상황이 넌지시 ‘암시하다’, infer는 듣는 사람이 단서로부터 ‘추론하다’예요.",
+       "<strong>헷갈리는 포인트</strong>: Her silence implied that she disagreed.(침묵이 동의하지 않음을 암시했다: 화자·상황) / From his tone, I inferred that he was upset.(말투로부터 속상하다고 추론했다: 듣는 사람) — 듣는 사람이 짐작하면 infer예요.",
+       "<strong>기본 예문</strong>: Her silence implied that she disagreed. (그녀의 침묵은 동의하지 않는다는 것을 암시했어요.) / From his tone, I inferred that he was upset. (그의 말투로 보아 속상하다고 추측했어요.)"
+      ]
+     },
+     {
+      "grammar": "sensible vs sensitive",
+      "desc": "\"분별 있는 vs 민감한\" (합리적 판단 vs 감정·자극에 예민)",
+      "detail": [
+       "<strong>형태</strong>: sensible (a sensible decision) / sensitive to + 자극·비판 (sensitive to criticism)",
+       "<strong>뜻</strong>: sensible은 합리적이고 분별 있는 것, sensitive는 감정·자극에 쉽게 반응하는 ‘민감한’ 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: It is sensible to check the figures twice.(숫자를 두 번 확인하는 것이 현명하다: 분별) / He is sensitive to criticism.(그는 비판에 민감하다: 예민) — 감정이 예민하면 sensitive예요.",
+       "<strong>기본 예문</strong>: It is sensible to check the figures twice. (숫자를 두 번 확인하는 것이 현명해요.) / He is sensitive to criticism. (그는 비판에 민감해요.)"
+      ]
+     },
+     {
+      "grammar": "historic vs historical",
+      "desc": "\"역사적으로 중요한 vs 역사와 관련된\" (의의 vs 자료·시대)",
+      "detail": [
+       "<strong>형태</strong>: historic + 사건·순간 (a historic moment) / historical + 기록·자료·시대 (historical records)",
+       "<strong>뜻</strong>: historic은 역사에 남을 만큼 ‘중요한’, historical은 역사와 ‘관련된·역사상의’라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: The signing was a historic moment.(서명은 역사적인 순간이었다: 중요) / The museum keeps historical records.(박물관은 역사 기록을 보관한다: 관련) — 역사 자료에는 historical이에요.",
+       "<strong>기본 예문</strong>: The signing was a historic moment for both countries. (서명은 양국에 역사적인 순간이었어요.) / The museum keeps historical records from the city. (박물관은 도시의 역사 기록을 보관해요.)"
+      ]
+     },
+     {
+      "grammar": "continual vs continuous",
+      "desc": "\"반복되는 vs 끊이지 않는\" (자주 반복 vs 공백 없이 계속)",
+      "detail": [
+       "<strong>형태</strong>: continual + 반복되는 일 (continual noise) / continuous + 끊임없는 진행 (continuous rain)",
+       "<strong>뜻</strong>: continual은 반복되어 자주 일어나는 것, continuous는 공백 없이 계속 이어지는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: The continual noise made it hard to concentrate.(반복되는 소음 때문에 집중이 어려웠다: 반복) / The machine runs for eight continuous hours.(기계가 8시간 동안 쉬지 않고 돌아간다: 끊임없음) — 쉬지 않고 이어지면 continuous예요.",
+       "<strong>기본 예문</strong>: The continual noise made it hard to concentrate. (반복되는 소음 때문에 집중하기 어려웠어요.) / The machine runs for eight continuous hours. (그 기계는 8시간 동안 쉬지 않고 돌아가요.)"
+      ]
+     },
+     {
+      "grammar": "momentous vs momentary",
+      "desc": "\"중대한 vs 순간적인\" (중요한 결정 vs 잠깐의)",
+      "detail": [
+       "<strong>형태</strong>: momentous + 결정·사건 (a momentous decision) / momentary + 멈춤·정적 (a momentary silence)",
+       "<strong>뜻</strong>: momentous는 ‘중대한’, momentary는 ‘순간적인·잠깐의’라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: It was a momentous decision for the company.(중대한 결정이었다: 중요) / There was a momentary silence.(잠깐의 정적이 흘렀다: 순간) — 잠깐의 멈춤은 momentary예요.",
+       "<strong>기본 예문</strong>: It was a momentous decision for the company. (그것은 회사에 중대한 결정이었어요.) / There was a momentary silence before the answer. (대답 전에 잠깐의 정적이 흘렀어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enmw171",
+      "w": "imply",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "암시하다, 함축하다",
+      "ex": "Her silence implied that she disagreed.",
+      "exm": "그녀의 침묵은 동의하지 않는다는 것을 암시했어요."
+     },
+     {
+      "id": "enmw172",
+      "w": "infer",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "추론하다, 추측하다",
+      "ex": "From his tone, I inferred that he was upset.",
+      "exm": "그의 말투로 보아 속상하다고 추측했어요."
+     },
+     {
+      "id": "enmw173",
+      "w": "sensible",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "분별 있는, 현명한",
+      "ex": "It is sensible to check the figures twice.",
+      "exm": "숫자를 두 번 확인하는 것이 현명해요."
+     },
+     {
+      "id": "enmw174",
+      "w": "sensitive",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "민감한",
+      "ex": "He is sensitive to criticism.",
+      "exm": "그는 비판에 민감해요."
+     },
+     {
+      "id": "enmw175",
+      "w": "historic",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "역사적으로 중요한",
+      "ex": "The signing was a historic moment for both countries.",
+      "exm": "서명은 양국에 역사적인 순간이었어요."
+     },
+     {
+      "id": "enmw176",
+      "w": "historical",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "역사와 관련된, 역사의",
+      "ex": "The museum keeps historical records from the city.",
+      "exm": "박물관은 도시의 역사 기록을 보관해요."
+     },
+     {
+      "id": "enmw177",
+      "w": "continual",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "반복되는, 끊임없는",
+      "ex": "The continual noise made it hard to concentrate.",
+      "exm": "반복되는 소음 때문에 집중하기 어려웠어요."
+     },
+     {
+      "id": "enmw178",
+      "w": "continuous",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "공백 없이 계속되는",
+      "ex": "The machine runs for eight continuous hours.",
+      "exm": "그 기계는 8시간 동안 쉬지 않고 돌아가요."
+     },
+     {
+      "id": "enmw179",
+      "w": "momentous",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "중대한",
+      "ex": "It was a momentous decision for the company.",
+      "exm": "그것은 회사에 중대한 결정이었어요."
+     },
+     {
+      "id": "enmw180",
+      "w": "momentary",
+      "sub": "형용사",
+      "pos": "형용사",
+      "m": "순간적인",
+      "ex": "There was a momentary silence before the answer.",
+      "exm": "대답 전에 잠깐의 정적이 흘렀어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enms135",
+      "g": 0,
+      "ko": "그녀의 침묵은 동의하지 않는다는 것을 암시했어요.",
+      "t": "Her silence implied that she disagreed.",
+      "r": ""
+     },
+     {
+      "id": "enms136",
+      "g": 0,
+      "ko": "그의 말투로 보아 속상하다고 추측했어요.",
+      "t": "From his tone, I inferred that he was upset.",
+      "r": ""
+     },
+     {
+      "id": "enms137",
+      "g": 1,
+      "ko": "숫자를 두 번 확인하는 것이 현명해요.",
+      "t": "It is sensible to check the figures twice.",
+      "r": ""
+     },
+     {
+      "id": "enms138",
+      "g": 1,
+      "ko": "그는 비판에 민감해요.",
+      "t": "He is sensitive to criticism.",
+      "r": ""
+     },
+     {
+      "id": "enms139",
+      "g": 2,
+      "ko": "서명은 양국에 역사적인 순간이었어요.",
+      "t": "The signing was a historic moment for both countries.",
+      "r": ""
+     },
+     {
+      "id": "enms140",
+      "g": 2,
+      "ko": "박물관은 도시의 역사 기록을 보관해요.",
+      "t": "The museum keeps historical records from the city.",
+      "r": ""
+     },
+     {
+      "id": "enms141",
+      "g": 3,
+      "ko": "반복되는 소음 때문에 집중하기 어려웠어요.",
+      "t": "The continual noise made it hard to concentrate.",
+      "r": ""
+     },
+     {
+      "id": "enms142",
+      "g": 3,
+      "ko": "그 기계는 8시간 동안 쉬지 않고 돌아가요.",
+      "t": "The machine runs for eight continuous hours.",
+      "r": ""
+     },
+     {
+      "id": "enms143",
+      "g": 4,
+      "ko": "그것은 회사에 중대한 결정이었어요.",
+      "t": "It was a momentous decision for the company.",
+      "r": ""
+     },
+     {
+      "id": "enms144",
+      "g": 4,
+      "ko": "대답 전에 잠깐의 정적이 흘렀어요.",
+      "t": "There was a momentary silence before the answer.",
+      "r": ""
+     }
+    ]
+   },
+   "ena": {
+    "grammars": [
+     {
+      "grammar": "condone vs condemn",
+      "desc": "\"묵인하다 vs 비난하다\" (봐주다 vs 강하게 나무라다)",
+      "detail": [
+       "<strong>형태</strong>: condone + 잘못·행위 (condone the misuse of funds) / condemn + 행위·사람 (condemn the attack)",
+       "<strong>뜻</strong>: condone은 잘못을 ‘묵인·용인하다’, condemn은 ‘비난·규탄하다’는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: The board refused to condone the misuse of funds.(자금 오용을 묵인하지 않겠다: 용인) / Leaders condemned the attack.(지도자들이 공격을 규탄했다: 비난) — 잘못을 못 견디고 비난하면 condemn예요.",
+       "<strong>기본 예문</strong>: The board refused to condone the misuse of funds. (이사회는 자금 오용을 묵인하지 않겠다고 했어요.) / Leaders from around the world condemned the attack. (전 세계 지도자들이 그 공격을 규탄했어요.)"
+      ]
+     },
+     {
+      "grammar": "obfuscate vs elucidate",
+      "desc": "\"모호하게 만들다 vs 명확히 밝히다\" (흐리기 vs 풀어내기)",
+      "detail": [
+       "<strong>형태</strong>: obfuscate + 원인·사실 (obfuscate the real cause) / elucidate + 구조·원리 (elucidate how the virus spreads)",
+       "<strong>뜻</strong>: obfuscate는 핵심을 ‘모호하게 만들다’, elucidate는 어려운 내용을 ‘명확히 밝히다’예요.",
+       "<strong>헷갈리는 포인트</strong>: The report obfuscates the real cause.(보고서가 진짜 원인을 흐린다: 모호) / The data elucidates how the virus spreads.(데이터가 전파 경로를 밝힌다: 해명) — 진실을 밝히면 elucidate예요.",
+       "<strong>기본 예문</strong>: The report obfuscates the real cause of the loss. (그 보고서는 손실의 진짜 원인을 모호하게 만들어요.) / The data elucidates how the virus spreads. (그 데이터는 바이러스가 어떻게 퍼지는지 명확히 밝혀 줘요.)"
+      ]
+     },
+     {
+      "grammar": "repudiate vs ratify",
+      "desc": "\"부인·거부하다 vs 비준하다\" (부정 vs 정식 승인)",
+      "detail": [
+       "<strong>형태</strong>: repudiate + 주장·조약 (repudiate the claim) / ratify + 조약·협정 (ratify the treaty)",
+       "<strong>뜻</strong>: repudiate는 주장·의무를 ‘부인·거부하다’, ratify는 조약·협정을 ‘비준·정식 승인하다’예요.",
+       "<strong>헷갈리는 포인트</strong>: The minister repudiated the claim.(장관이 주장을 부인했다: 부정) / Parliament voted to ratify the treaty.(의회가 조약을 비준했다: 승인) — 정식으로 승인하면 ratify예요.",
+       "<strong>기본 예문</strong>: The minister repudiated the claim that taxes would rise. (장관은 세금이 오른다는 주장을 부인했어요.) / Parliament voted to ratify the treaty. (의회는 조약을 비준하기로 표결했어요.)"
+      ]
+     },
+     {
+      "grammar": "venerate vs disparage",
+      "desc": "\"존경하다 vs 폄하하다\" (숭경 vs 깎아내림)",
+      "detail": [
+       "<strong>형태</strong>: venerate + 조상·전통 (venerate their ancestors) / disparage + 계획·사람 (disparage the plan)",
+       "<strong>뜻</strong>: venerate는 높이 ‘존경·숭배하다’, disparage는 ‘폄하·깎아내리다’예요.",
+       "<strong>헷갈리는 포인트</strong>: Many cultures venerate their ancestors.(조상을 존경한다: 숭경) / Critics disparaged the plan.(비평가들이 계획을 폄하했다: 깎아내림) — 깎아내리면 disparage예요.",
+       "<strong>기본 예문</strong>: Many cultures venerate their ancestors. (많은 문화권에서 조상을 존경해요.) / Critics disparaged the plan as unrealistic. (비평가들은 그 계획을 비현실적이라고 폄하했어요.)"
+      ]
+     },
+     {
+      "grammar": "acquiesce vs dissent",
+      "desc": "\"마지못해 동의하다 vs 반대하다\" (수동적 수락 vs 의견 반대)",
+      "detail": [
+       "<strong>형태</strong>: acquiesce to/in + 요구·결정 (acquiesce to the demands) / dissent from + 결정 (dissent from the decision)",
+       "<strong>뜻</strong>: acquiesce는 마지못해 ‘동의·묵인하다’, dissent은 ‘반대 의견을 내다’예요.",
+       "<strong>헷갈리는 포인트</strong>: He finally acquiesced to the demands.(마침내 요구에 동의했다: 수락) / Two members dissented from the decision.(두 위원이 결정에 반대했다: 반대) — 반대 의견을 내면 dissent예요.",
+       "<strong>기본 예문</strong>: He finally acquiesced to the committee's demands. (그는 마침내 위원회의 요구에 동의했어요.) / Two members dissented from the decision. (두 위원이 그 결정에 반대했어요.)"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "enaw171",
+      "w": "condone",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "묵인하다, 용인하다",
+      "ex": "The board refused to condone the misuse of funds.",
+      "exm": "이사회는 자금 오용을 묵인하지 않겠다고 했어요."
+     },
+     {
+      "id": "enaw172",
+      "w": "condemn",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "비난하다, 규탄하다",
+      "ex": "Leaders from around the world condemned the attack.",
+      "exm": "전 세계 지도자들이 그 공격을 규탄했어요."
+     },
+     {
+      "id": "enaw173",
+      "w": "obfuscate",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "모호하게 만들다",
+      "ex": "The report obfuscates the real cause of the loss.",
+      "exm": "그 보고서는 손실의 진짜 원인을 모호하게 만들어요."
+     },
+     {
+      "id": "enaw174",
+      "w": "elucidate",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "명확히 밝히다, 해명하다",
+      "ex": "The data elucidates how the virus spreads.",
+      "exm": "그 데이터는 바이러스가 어떻게 퍼지는지 명확히 밝혀 줘요."
+     },
+     {
+      "id": "enaw175",
+      "w": "repudiate",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "부인하다, 거부하다",
+      "ex": "The minister repudiated the claim that taxes would rise.",
+      "exm": "장관은 세금이 오른다는 주장을 부인했어요."
+     },
+     {
+      "id": "enaw176",
+      "w": "ratify",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "비준하다, 정식으로 승인하다",
+      "ex": "Parliament voted to ratify the treaty.",
+      "exm": "의회는 조약을 비준하기로 표결했어요."
+     },
+     {
+      "id": "enaw177",
+      "w": "venerate",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "존경하다, 숭배하다",
+      "ex": "Many cultures venerate their ancestors.",
+      "exm": "많은 문화권에서 조상을 존경해요."
+     },
+     {
+      "id": "enaw178",
+      "w": "disparage",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "폄하하다, 깎아내리다",
+      "ex": "Critics disparaged the plan as unrealistic.",
+      "exm": "비평가들은 그 계획을 비현실적이라고 폄하했어요."
+     },
+     {
+      "id": "enaw179",
+      "w": "acquiesce",
+      "sub": "동사",
+      "pos": "동사",
+      "m": "(마지못해) 동의하다, 묵인하다",
+      "ex": "He finally acquiesced to the committee's demands.",
+      "exm": "그는 마침내 위원회의 요구에 동의했어요."
+     },
+     {
+      "id": "enaw180",
+      "w": "dissent",
+      "sub": "동사·명사",
+      "pos": "동사",
+      "m": "반대하다, 반대 의견",
+      "ex": "Two members dissented from the decision.",
+      "exm": "두 위원이 그 결정에 반대했어요."
+     }
+    ],
+    "sents": [
+     {
+      "id": "enas135",
+      "g": 0,
+      "ko": "이사회는 자금 오용을 묵인하지 않겠다고 했어요.",
+      "t": "The board refused to condone the misuse of funds.",
+      "r": ""
+     },
+     {
+      "id": "enas136",
+      "g": 0,
+      "ko": "전 세계 지도자들이 그 공격을 규탄했어요.",
+      "t": "Leaders from around the world condemned the attack.",
+      "r": ""
+     },
+     {
+      "id": "enas137",
+      "g": 1,
+      "ko": "그 보고서는 손실의 진짜 원인을 모호하게 만들어요.",
+      "t": "The report obfuscates the real cause of the loss.",
+      "r": ""
+     },
+     {
+      "id": "enas138",
+      "g": 1,
+      "ko": "그 데이터는 바이러스가 어떻게 퍼지는지 명확히 밝혀 줘요.",
+      "t": "The data elucidates how the virus spreads.",
+      "r": ""
+     },
+     {
+      "id": "enas139",
+      "g": 2,
+      "ko": "장관은 세금이 오른다는 주장을 부인했어요.",
+      "t": "The minister repudiated the claim that taxes would rise.",
+      "r": ""
+     },
+     {
+      "id": "enas140",
+      "g": 2,
+      "ko": "의회는 조약을 비준하기로 표결했어요.",
+      "t": "Parliament voted to ratify the treaty.",
+      "r": ""
+     },
+     {
+      "id": "enas141",
+      "g": 3,
+      "ko": "많은 문화권에서 조상을 존경해요.",
+      "t": "Many cultures venerate their ancestors.",
+      "r": ""
+     },
+     {
+      "id": "enas142",
+      "g": 3,
+      "ko": "비평가들은 그 계획을 비현실적이라고 폄하했어요.",
+      "t": "Critics disparaged the plan as unrealistic.",
+      "r": ""
+     },
+     {
+      "id": "enas143",
+      "g": 4,
+      "ko": "그는 마침내 위원회의 요구에 동의했어요.",
+      "t": "He finally acquiesced to the committee's demands.",
+      "r": ""
+     },
+     {
+      "id": "enas144",
+      "g": 4,
+      "ko": "두 위원이 그 결정에 반대했어요.",
+      "t": "Two members dissented from the decision.",
+      "r": ""
+     }
+    ]
+   }
+  },
+  "quizzes": {
+   "enz": [
+    {
+     "id": "enzq68",
+     "q": "The room is dark. Please ___ the light.",
+     "choices": [
+      "turn on",
+      "open",
+      "close",
+      "get up"
+     ],
+     "ans": 0,
+     "exp": "불을 켤 때는 turn on이에요."
+    },
+    {
+     "id": "enzq69",
+     "q": "I ___ to bed at ten every night.",
+     "choices": [
+      "go",
+      "sleep",
+      "come",
+      "turn"
+     ],
+     "ans": 0,
+     "exp": "잠자리에 들 때는 go to bed예요."
+    },
+    {
+     "id": "enzq70",
+     "q": "___ is it now? — It is nine o'clock.",
+     "choices": [
+      "What time",
+      "When",
+      "How long",
+      "How often"
+     ],
+     "ans": 0,
+     "exp": "몇 시를 물을 때는 What time이에요."
+    },
+    {
+     "id": "enzq71",
+     "q": "I am at ___ now with my family.",
+     "choices": [
+      "home",
+      "house",
+      "kitchen",
+      "window"
+     ],
+     "ans": 0,
+     "exp": "‘집에 있다’는 at home이에요."
+    },
+    {
+     "id": "enzq72",
+     "q": "___ to my room, please. I have something for you.",
+     "choices": [
+      "Come",
+      "Go",
+      "Take",
+      "Bring"
+     ],
+     "ans": 0,
+     "exp": "듣는 사람이 내 쪽으로 오면 Come이에요."
+    }
+   ],
+   "eni": [
+    {
+     "id": "eniq68",
+     "q": "She ___ yoga every morning.",
+     "choices": [
+      "does",
+      "plays",
+      "goes",
+      "makes"
+     ],
+     "ans": 0,
+     "exp": "요가처럼 개인 운동은 do를 써요."
+    },
+    {
+     "id": "eniq69",
+     "q": "Our team ___ the Eagles last night.",
+     "choices": [
+      "beat",
+      "won",
+      "got",
+      "took"
+     ],
+     "ans": 0,
+     "exp": "상대를 이길 때는 beat를 써요."
+    },
+    {
+     "id": "eniq70",
+     "q": "Swimming is good ___ your back.",
+     "choices": [
+      "for",
+      "at",
+      "to",
+      "in"
+     ],
+     "ans": 0,
+     "exp": "몸에 좋다는 be good for예요."
+    },
+    {
+     "id": "eniq71",
+     "q": "I would ___ to join your team.",
+     "choices": [
+      "like",
+      "want",
+      "love",
+      "rather"
+     ],
+     "ans": 0,
+     "exp": "공손한 표현은 would like to예요."
+    },
+    {
+     "id": "eniq72",
+     "q": "I practice tennis ___.",
+     "choices": [
+      "every day",
+      "everyday",
+      "everydayly",
+      "every days"
+     ],
+     "ans": 0,
+     "exp": "‘매일’은 띄어 쓰는 every day예요."
+    }
+   ],
+   "en": [
+    {
+     "id": "enq87",
+     "q": "Please ___ the file to your reply.",
+     "choices": [
+      "attach",
+      "enclose",
+      "edit",
+      "proofread"
+     ],
+     "ans": 0,
+     "exp": "파일을 붙이는 것은 attach예요."
+    },
+    {
+     "id": "enq88",
+     "q": "We ___ the schedule after the meeting.",
+     "choices": [
+      "revised",
+      "edited",
+      "enclosed",
+      "attached"
+     ],
+     "ans": 0,
+     "exp": "내용·일정을 고치는 것은 revise예요."
+    },
+    {
+     "id": "enq89",
+     "q": "Write a clear ___ in the email.",
+     "choices": [
+      "subject",
+      "title",
+      "paragraph",
+      "tone"
+     ],
+     "ans": 0,
+     "exp": "이메일 제목 줄은 subject예요."
+    },
+    {
+     "id": "enq90",
+     "q": "Please let me know in ___ before Friday.",
+     "choices": [
+      "advance",
+      "before",
+      "ahead",
+      "front"
+     ],
+     "ans": 0,
+     "exp": "격식 있는 ‘미리’는 in advance예요."
+    },
+    {
+     "id": "enq91",
+     "q": "Use a ___ tone when you write to a new client.",
+     "choices": [
+      "formal",
+      "casual",
+      "friendly",
+      "personal"
+     ],
+     "ans": 0,
+     "exp": "새 고객에게는 격식 있는 formal이에요."
+    }
+   ],
+   "enm": [
+    {
+     "id": "enmq74",
+     "q": "Her silence ___ that she disagreed.",
+     "choices": [
+      "implied",
+      "inferred",
+      "assured",
+      "insisted"
+     ],
+     "ans": 0,
+     "exp": "화자·상황이 넌지시 나타내는 것은 imply예요."
+    },
+    {
+     "id": "enmq75",
+     "q": "He is ___ to criticism.",
+     "choices": [
+      "sensitive",
+      "sensible",
+      "sensitively",
+      "sense"
+     ],
+     "ans": 0,
+     "exp": "비판에 민감한 것은 sensitive예요."
+    },
+    {
+     "id": "enmq76",
+     "q": "The museum keeps ___ records from the city.",
+     "choices": [
+      "historical",
+      "historic",
+      "history",
+      "historian"
+     ],
+     "ans": 0,
+     "exp": "역사 자료에는 historical이에요."
+    },
+    {
+     "id": "enmq77",
+     "q": "The machine runs for eight ___ hours.",
+     "choices": [
+      "continuous",
+      "continual",
+      "continued",
+      "continuousness"
+     ],
+     "ans": 0,
+     "exp": "쉬지 않고 이어지는 것은 continuous예요."
+    },
+    {
+     "id": "enmq78",
+     "q": "It was a ___ decision for the company.",
+     "choices": [
+      "momentous",
+      "momentary",
+      "moment",
+      "moments"
+     ],
+     "ans": 0,
+     "exp": "중대한 결정은 momentous예요."
+    }
+   ],
+   "ena": [
+    {
+     "id": "enaq72",
+     "q": "The board refused to ___ the misuse of funds.",
+     "choices": [
+      "condone",
+      "condemn",
+      "repudiate",
+      "disparage"
+     ],
+     "ans": 0,
+     "exp": "잘못을 묵인하는 것은 condone이에요."
+    },
+    {
+     "id": "enaq73",
+     "q": "The data ___ how the virus spreads.",
+     "choices": [
+      "elucidates",
+      "obfuscates",
+      "condones",
+      "disparages"
+     ],
+     "ans": 0,
+     "exp": "명확히 밝히는 것은 elucidate예요."
+    },
+    {
+     "id": "enaq74",
+     "q": "Parliament voted to ___ the treaty.",
+     "choices": [
+      "ratify",
+      "repudiate",
+      "dissent",
+      "disparage"
+     ],
+     "ans": 0,
+     "exp": "조약을 비준하는 것은 ratify예요."
+    },
+    {
+     "id": "enaq75",
+     "q": "Critics ___ the plan as unrealistic.",
+     "choices": [
+      "disparaged",
+      "venerated",
+      "acquiesced",
+      "ratified"
+     ],
+     "ans": 0,
+     "exp": "폄하하는 것은 disparage예요."
+    },
+    {
+     "id": "enaq76",
+     "q": "Two members ___ from the decision.",
+     "choices": [
+      "dissented",
+      "acquiesced",
+      "condoned",
+      "venerated"
+     ],
+     "ans": 0,
+     "exp": "반대 의견을 내는 것은 dissent이에요."
+    }
+   ]
+  }
+ },
+ "jp": {
+  "N1": {
+   "day": {
+    "grammars": [
+     {
+      "grammar": "〜べし vs 〜べきだ (N1)",
+      "desc": "\"~해야 한다(문어) vs ~해야 한다(현대 구어)\" (고풍·문어 vs 현대어)",
+      "detail": [
+       "<strong>접속</strong>: 동사 기본형 + べし (守るべし) / 동사 기본형 + べきだ (守るべきだ)",
+       "<strong>뜻</strong>: 둘 다 ‘~해야 한다’지만, 〜べし는 고풍스러운 문어·격언투, 〜べきだ는 현대어의 당위 표현이에요.",
+       "<strong>헷갈리는 포인트</strong>: 約束は守るべし(약속은 지켜야 한다: 격언·문어) / 約束は守るべきだ(약속은 지켜야 한다: 현대어) — 오늘날 문장에는 べきだ예요.",
+       "<strong>기본 예문</strong>: 約束は守るべし。（약속은 지켜야 한다.） / 約束は守るべきだ。（약속은 지켜야 한다.）"
+      ]
+     },
+     {
+      "grammar": "〜あながち〜ない vs 必ずしも〜ない (N1)",
+      "desc": "\"꼭 ~만은 아니다(문어) vs 반드시 ~는 아니다\" (문어 vs 회화)",
+      "detail": [
+       "<strong>접속</strong>: あながち + 부정 (あながち間違いではない) / 必ずしも + 부정 (必ずしも正しくない)",
+       "<strong>뜻</strong>: 둘 다 ‘꼭 그렇지만은 않다’지만, あながち〜ない가 더 문어적이고 ‘틀렸다고만은 할 수 없다’는 뉘앙스예요.",
+       "<strong>헷갈리는 포인트</strong>: 彼の考えもあながち間違いではない(그의 생각도 꼭 틀렸다고만은 할 수 없다: 문어) / 高いものが必ずしも良いとは限らない(비싼 것이 반드시 좋은 것은 아니다: 회화) — 부분 부정에는 必ずしも〜ない예요.",
+       "<strong>기본 예문</strong>: 彼の考えもあながち間違いではない。（그의 생각도 꼭 틀렸다고만은 할 수 없습니다.） / 高いものが必ずしも良いとは限らない。（비싼 것이 반드시 좋은 것은 아닙니다.）"
+      ]
+     },
+     {
+      "grammar": "〜いとまがない vs 〜余裕がない (N1)",
+      "desc": "\"~할 겨를이 없다(문어) vs ~할 여유가 없다\" (격식 vs 회화)",
+      "detail": [
+       "<strong>접속</strong>: 동사 기본형 + いとまがない (休むいとまがない) / 명사 + の余裕がない (見直す余裕がない)",
+       "<strong>뜻</strong>: 둘 다 ‘~할 겨를·여유가 없다’지만, いとまがない가 더 격식 있는 문어 표현이에요.",
+       "<strong>헷갈리는 포인트</strong>: 忙しくて休むいとまもない(바빠서 쉴 겨를도 없다: 격식) / 今は見直す余裕がない(지금은 재검토할 여유가 없다: 회화) — 격식 있는 문장에는 いとまがない예요.",
+       "<strong>기본 예문</strong>: 忙しくて休むいとまもない。（바빠서 쉴 겨를도 없습니다.） / 今は見直す余裕がない。（지금은 재검토할 여유가 없습니다.）"
+      ]
+     },
+     {
+      "grammar": "〜きっての vs 〜随一の (N1)",
+      "desc": "\"~에서 으뜸가는 vs ~에서 제일가는\" (지역·조직 범위 vs 평가)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + きっての + 명사 (日本きっての名所) / 명사 + 随一の + 명사 (国内随一の規模)",
+       "<strong>뜻</strong>: 둘 다 ‘~에서 가장 뛰어난’이지만, きっての는 그 지역·조직 안에서 으뜸이라는 느낌, 随一의는 ‘제일’이라는 평가예요.",
+       "<strong>헷갈리는 포인트</strong>: ここは日本きっての温泉地だ(여기는 일본에서 으뜸가는 온천지다: 지역 범위) / 国内随一の規模を誇る(국내 제일의 규모를 자랑한다: 평가) — ‘국내 제일’처럼 평가면 随一예요.",
+       "<strong>기본 예문</strong>: ここは日本きっての温泉地だ。（여기는 일본에서 으뜸가는 온천지입니다.） / 国内随一の規模を誇る。（국내 제일의 규모를 자랑합니다.）"
+      ]
+     },
+     {
+      "grammar": "〜ならでは vs 〜にしかない (N1)",
+      "desc": "\"~만의(특유) vs ~밖에 없다\" (특유성 vs 유일성)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + ならでは (この店ならではの味) / 명사 + にしかない (ここにしかない景色)",
+       "<strong>뜻</strong>: 〜ならでは는 ‘~이기에 가능한·~만의’라는 특유성, 〜にしかない는 ‘~밖에 없다’는 유일성이에요.",
+       "<strong>헷갈리는 포인트</strong>: これはこの店ならではの味です(이것은 이 가게만의 맛입니다: 특유성) / ここにしかない景色を見たい(여기에만 있는 풍경을 보고 싶다: 유일성) — ‘~만의’ 특유성은 ならでは예요.",
+       "<strong>기본 예문</strong>: これはこの店ならではの味です。（이것은 이 가게만의 맛입니다.） / ここにしかない景色を見たい。（여기에만 있는 풍경을 보고 싶습니다.）"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "jw171",
+      "w": "国会",
+      "sub": "こっかい",
+      "m": "국회",
+      "ex": "国会で新しい法律が話し合われた。（국회에서 새 법률이 논의되었다.）"
+     },
+     {
+      "id": "jw172",
+      "w": "議員",
+      "sub": "ぎいん",
+      "m": "의원",
+      "ex": "議員たちは予算案を審議した。（의원들은 예산안을 심의했다.）"
+     },
+     {
+      "id": "jw173",
+      "w": "内閣",
+      "sub": "ないかく",
+      "m": "내각",
+      "ex": "内閣は新しい政策を決めた。（내각은 새 정책을 결정했다.）"
+     },
+     {
+      "id": "jw174",
+      "w": "与党",
+      "sub": "よとう",
+      "m": "여당",
+      "ex": "与党は改革案に賛成した。（여당은 개혁안에 찬성했다.）"
+     },
+     {
+      "id": "jw175",
+      "w": "野党",
+      "sub": "やとう",
+      "m": "야당",
+      "ex": "野党は政府の対応を批判した。（야당은 정부의 대응을 비판했다.）"
+     },
+     {
+      "id": "jw176",
+      "w": "選挙",
+      "sub": "せんきょ",
+      "m": "선거",
+      "ex": "来月、市長の選挙が行われる。（다음 달 시장 선거가 치러진다.）"
+     },
+     {
+      "id": "jw177",
+      "w": "有権者",
+      "sub": "ゆうけんしゃ",
+      "m": "유권자",
+      "ex": "有権者は投票所に足を運んだ。（유권자들은 투표소에 발걸음을 했다.）"
+     },
+     {
+      "id": "jw178",
+      "w": "施政",
+      "sub": "しせい",
+      "m": "시정",
+      "ex": "首相は施政方針を発表した。（총리는 시정 방침을 발표했다.）"
+     },
+     {
+      "id": "jw179",
+      "w": "審議",
+      "sub": "しんぎ",
+      "m": "심의",
+      "ex": "法案の審議は来週まで続く。（법안 심의는 다음 주까지 이어진다.）"
+     },
+     {
+      "id": "jw180",
+      "w": "可決",
+      "sub": "かけつ",
+      "m": "가결",
+      "ex": "法案は賛成多数で可決された。（법안은 찬성 다수로 가결되었다.）"
+     }
+    ],
+    "sents": [
+     {
+      "id": "js140",
+      "g": 0,
+      "ko": "약속은 지켜야 한다.",
+      "t": "約束は守るべし。",
+      "r": "やくそくはまもるべし。"
+     },
+     {
+      "id": "js141",
+      "g": 0,
+      "ko": "약속은 지켜야 한다.",
+      "t": "約束は守るべきだ。",
+      "r": "やくそくはまもるべきだ。"
+     },
+     {
+      "id": "js142",
+      "g": 1,
+      "ko": "그의 생각도 꼭 틀렸다고만은 할 수 없습니다.",
+      "t": "彼の考えもあながち間違いではない。",
+      "r": "かれのかんがえもあながちまちがいではない。"
+     },
+     {
+      "id": "js143",
+      "g": 1,
+      "ko": "비싼 것이 반드시 좋은 것은 아닙니다.",
+      "t": "高いものが必ずしも良いとは限らない。",
+      "r": "たかいものがかならずしもよいとはかぎらない。"
+     },
+     {
+      "id": "js144",
+      "g": 2,
+      "ko": "바빠서 쉴 겨를도 없습니다.",
+      "t": "忙しくて休むいとまもない。",
+      "r": "いそがしくてやすむいとまもない。"
+     },
+     {
+      "id": "js145",
+      "g": 2,
+      "ko": "지금은 재검토할 여유가 없습니다.",
+      "t": "今は見直す余裕がない。",
+      "r": "いまはみなおすよゆうがない。"
+     },
+     {
+      "id": "js146",
+      "g": 3,
+      "ko": "여기는 일본에서 으뜸가는 온천지입니다.",
+      "t": "ここは日本きっての温泉地だ。",
+      "r": "ここはにほんきってのおんせんちだ。"
+     },
+     {
+      "id": "js147",
+      "g": 3,
+      "ko": "국내 제일의 규모를 자랑합니다.",
+      "t": "国内随一の規模を誇る。",
+      "r": "こくないずいいちのきぼをほこる。"
+     },
+     {
+      "id": "js148",
+      "g": 4,
+      "ko": "이것은 이 가게만의 맛입니다.",
+      "t": "これはこの店ならではの味です。",
+      "r": "これはこのみせならではのあじです。"
+     },
+     {
+      "id": "js149",
+      "g": 4,
+      "ko": "여기에만 있는 풍경을 보고 싶습니다.",
+      "t": "ここにしかない景色を見たい。",
+      "r": "ここにしかないけしきをみたい。"
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "id": "jpq87",
+     "q": "「約束は守る___。」 (문어체: ~해야 한다)",
+     "choices": [
+      "べし",
+      "べきだ",
+      "べく",
+      "まじき"
+     ],
+     "ans": 0,
+     "exp": "고풍스러운 문어 당위는 〜べし예요."
+    },
+    {
+     "id": "jpq88",
+     "q": "「彼の考えも___間違いではない。」 (꼭: 문어)",
+     "choices": [
+      "あながち",
+      "必ずしも",
+      "めったに",
+      "ろくに"
+     ],
+     "ans": 0,
+     "exp": "‘꼭 ~만은 아니다’의 문어 표현은 あながち〜ない예요."
+    },
+    {
+     "id": "jpq89",
+     "q": "「忙しくて休む___もない。」 (격식: 겨를)",
+     "choices": [
+      "いとま",
+      "余裕",
+      "時間",
+      "都合"
+     ],
+     "ans": 0,
+     "exp": "격식 있는 ‘겨를’은 いとま예요."
+    },
+    {
+     "id": "jpq90",
+     "q": "「国内___の規模を誇る。」 (제일: 평가)",
+     "choices": [
+      "随一",
+      "きって",
+      "一番",
+      "ならでは"
+     ],
+     "ans": 0,
+     "exp": "평가로 ‘제일’은 随一예요."
+    },
+    {
+     "id": "jpq91",
+     "q": "「これはこの店___の味です。」 (만의)",
+     "choices": [
+      "ならでは",
+      "にしかない",
+      "だけ",
+      "ばかり"
+     ],
+     "ans": 0,
+     "exp": "‘~만의’ 특유성은 ならでは예요."
+    }
+   ]
+  },
+  "levels": {
+   "N5": {
+    "grammars": [
+     {
+      "grammar": "〜ませんでした vs 〜なかったです (N5)",
+      "desc": "\"~하지 않았습니다(정중) vs ~하지 않았다(보통)\" (정중 과거 부정 vs 보통체 과거 부정)",
+      "detail": [
+       "<strong>접속</strong>: 동사 ます형 어간 + ませんでした (<ruby>行<rt>い</rt></ruby>きませんでした<span class=\"gr-ko\"> · 이키마센데시타</span>) / 동사 ない형 어간 + かったです (<ruby>行<rt>い</rt></ruby>かなかったです<span class=\"gr-ko\"> · 이카나캇타데스</span>)",
+       "<strong>뜻</strong>: 둘 다 ‘~하지 않았습니다’지만, 〜ませんでした가 정중한 말투, 〜なかったです는 보통체 ない형에 です를 붙인 말투예요.",
+       "<strong>헷갈리는 포인트</strong>: きのうは<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きませんでした(어제는 학교에 가지 않았습니다: 정중<span class=\"gr-ko\"> · 키노-와 갓코-에 이키마센데시타</span>) / きのうはどこへも<ruby>行<rt>い</rt></ruby>かなかったです(어제는 어디에도 가지 않았어요: 보통체+です<span class=\"gr-ko\"> · 키노-와 도코에모 이카나캇타데스</span>) — 정중한 자리에는 ませんでした예요.",
+       "<strong>기본 예문</strong>: きのうは<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きませんでした。（어제는 학교에 가지 않았습니다.<span class=\"gr-ko\"> · 키노-와 갓코-에 이키마센데시타</span>） / きのうはどこへも<ruby>行<rt>い</rt></ruby>かなかったです。（어제는 어디에도 가지 않았어요.<span class=\"gr-ko\"> · 키노-와 도코에모 이카나캇타데스</span>）"
+      ]
+     },
+     {
+      "grammar": "〜時 vs 〜時間 (N5)",
+      "desc": "\"몇 시 vs 몇 시간\" (시각 vs 길이)",
+      "detail": [
+       "<strong>접속</strong>: 숫자 + <ruby>時<rt>じ</rt></ruby><span class=\"gr-ko\">(지)</span> (<ruby>三<rt>さん</rt></ruby><ruby>時<rt>じ</rt></ruby><span class=\"gr-ko\"> · 산지</span>) / 숫자 + <ruby>時間<rt>じかん</rt></ruby><span class=\"gr-ko\">(지칸)</span> (<ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby><span class=\"gr-ko\"> · 산지칸</span>)",
+       "<strong>뜻</strong>: 〜<ruby>時<rt>じ</rt></ruby><span class=\"gr-ko\">(지)</span>는 ‘~시’라는 시각, 〜<ruby>時間<rt>じかん</rt></ruby><span class=\"gr-ko\">(지칸)</span>는 ‘~시간’이라는 시간의 길이예요.",
+       "<strong>헷갈리는 포인트</strong>: <ruby>今<rt>いま</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>時<rt>じ</rt></ruby>です(지금 3시입니다: 시각<span class=\"gr-ko\"> · 이마 산지데스</span>) / <ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>しました(3시간 공부했습니다: 길이<span class=\"gr-ko\"> · 산지칸 벤쿄- 시마시타</span>) — 시간의 길이는 <ruby>時間<rt>じかん</rt></ruby><span class=\"gr-ko\">(지칸)</span>이에요.",
+       "<strong>기본 예문</strong>: <ruby>今<rt>いま</rt></ruby><ruby>三<rt>さん</rt></ruby><ruby>時<rt>じ</rt></ruby>です。（지금 3시입니다.<span class=\"gr-ko\"> · 이마 산지데스</span>） / <ruby>三<rt>さん</rt></ruby><ruby>時間<rt>じかん</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>しました。（3시간 공부했습니다.<span class=\"gr-ko\"> · 산지칸 벤쿄- 시마시타</span>）"
+      ]
+     },
+     {
+      "grammar": "〜に会う vs 〜と会う (N5)",
+      "desc": "\"~를 만나다 vs ~와 만나다\" (만남의 상대)",
+      "detail": [
+       "<strong>접속</strong>: 사람 + に<ruby>会<rt>あ</rt></ruby>う<span class=\"gr-ko\">(니 아우)</span> (<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>う<span class=\"gr-ko\"> · 토모다치니 아우</span>) / 사람 + と<ruby>会<rt>あ</rt></ruby>う<span class=\"gr-ko\">(토 아우)</span> (<ruby>友達<rt>ともだち</rt></ruby>と<ruby>会<rt>あ</rt></ruby>う<span class=\"gr-ko\"> · 토모다치토 아우</span>)",
+       "<strong>뜻</strong>: 〜に<ruby>会<rt>あ</rt></ruby>う<span class=\"gr-ko\">(니 아우)</span>는 만나는 상대를 に로 표시하고, 〜と<ruby>会<rt>あ</rt></ruby>う<span class=\"gr-ko\">(토 아우)</span>는 ‘~와 함께’ 만난다는 느낌이에요. 둘 다 쓸 수 있어요.",
+       "<strong>헷갈리는 포인트</strong>: <ruby>昨日<rt>きのう</rt></ruby><span class=\"gr-ko\">(키노-)</span>、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いました(어제 선생님을 만났습니다: 상대<span class=\"gr-ko\"> · 센세이니 아이마시타</span>) / <ruby>友達<rt>ともだち</rt></ruby>と<ruby>会<rt>あ</rt></ruby>って<ruby>話<rt>はな</rt></ruby>しました(친구와 만나서 이야기했습니다: 함께<span class=\"gr-ko\"> · 토모다치토 앗테 하나시마시타</span>) — 함께 만났다는 느낌이면 と<ruby>会<rt>あ</rt></ruby>う<span class=\"gr-ko\">(토 아우)</span>예요.",
+       "<strong>기본 예문</strong>: <ruby>昨日<rt>きのう</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>で<ruby>先生<rt>せんせい</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いました。（어제 역에서 선생님을 만났습니다.<span class=\"gr-ko\"> · 키노- 에키데 센세이니 아이마시타</span>） / <ruby>友達<rt>ともだち</rt></ruby>と<ruby>会<rt>あ</rt></ruby>って、たくさん<ruby>話<rt>はな</rt></ruby>しました。（친구와 만나서 이야기를 많이 했습니다.<span class=\"gr-ko\"> · 토모다치토 앗테 타쿠산 하나시마시타</span>）"
+      ]
+     },
+     {
+      "grammar": "〜はどうですか vs 〜はいかがですか (N5)",
+      "desc": "\"~은 어때요? vs ~은 어떠세요?\" (보통 권유 vs 정중 권유)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + はどうですか (お<ruby>茶<rt>ちゃ</rt></ruby>はどうですか<span class=\"gr-ko\"> · 오차와 도-데스카</span>) / 명사 + はいかがですか (お<ruby>茶<rt>ちゃ</rt></ruby>はいかがですか<span class=\"gr-ko\"> · 오차와 이카가데스카</span>)",
+       "<strong>뜻</strong>: 둘 다 ‘~은 어때요?’라는 권유지만, 〜はいかがですか가 더 정중한 표현이에요.",
+       "<strong>헷갈리는 포인트</strong>: この<ruby>傘<rt>かさ</rt></ruby>はどうですか(이 우산은 어때요: 친한 사이<span class=\"gr-ko\"> · 코노 카사와 도-데스카</span>) / お<ruby>茶<rt>ちゃ</rt></ruby>はいかがですか(차 한 잔 어떠세요: 정중<span class=\"gr-ko\"> · 오차와 이카가데스카</span>) — 손님이나 윗사람에게는 いかがですか예요.",
+       "<strong>기본 예문</strong>: この<ruby>傘<rt>かさ</rt></ruby>はどうですか。（이 우산은 어때요?<span class=\"gr-ko\"> · 코노 카사와 도-데스카</span>） / お<ruby>茶<rt>ちゃ</rt></ruby>はいかがですか。（차 한 잔 어떠세요?<span class=\"gr-ko\"> · 오차와 이카가데스카</span>）"
+      ]
+     },
+     {
+      "grammar": "〜をあげます vs 〜をもらいます (N5)",
+      "desc": "\"~을 주다 vs ~을 받다\" (주는 사람 vs 받는 사람)",
+      "detail": [
+       "<strong>접속</strong>: 사람 + に + 명사 + をあげます (<ruby>友達<rt>ともだち</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>をあげます<span class=\"gr-ko\"> · 토모다치니혼오 아게마스</span>) / 사람 + に + 명사 + をもらいます (<ruby>友達<rt>ともだち</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>をもらいます<span class=\"gr-ko\"> · 토모다치니혼오 모라이마스</span>)",
+       "<strong>뜻</strong>: あげます는 내가 남에게 주는 것, もらいます는 남에게서 받는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: <ruby>母<rt>はは</rt></ruby>に<ruby>花<rt>はな</rt></ruby>をあげました(어머니께 꽃을 드렸습니다: 내가 줌<span class=\"gr-ko\"> · 하하니 하나오 아게마시타</span>) / <ruby>友達<rt>ともだち</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>をもらいました(친구에게 책을 받았습니다: 내가 받음<span class=\"gr-ko\"> · 토모다치니혼오 모라이마시타</span>) — 내가 받으면 もらいます예요.",
+       "<strong>기본 예문</strong>: <ruby>母<rt>はは</rt></ruby>の<ruby>誕生<rt>たんじょう</rt></ruby><ruby>日<rt>ひ</rt></ruby>に<ruby>花<rt>はな</rt></ruby>をあげました。（어머니 생신에 꽃을 드렸습니다.<span class=\"gr-ko\"> · 하하노 탄조- 히니 하나오 아게마시타</span>） / <ruby>友達<rt>ともだち</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>をもらいました。（친구에게 책을 받았습니다.<span class=\"gr-ko\"> · 토모다치니혼오 모라이마시타</span>）"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "n5w171",
+      "w": "兄弟",
+      "sub": "きょうだい",
+      "m": "형제, 자매",
+      "ex": "兄弟が三人います。（형제가 세 명 있습니다.）"
+     },
+     {
+      "id": "n5w172",
+      "w": "兄",
+      "sub": "あに",
+      "m": "형, 오빠",
+      "ex": "兄は大学生です。（형은 대학생입니다.）"
+     },
+     {
+      "id": "n5w173",
+      "w": "姉",
+      "sub": "あね",
+      "m": "언니, 누나",
+      "ex": "姉は東京に住んでいます。（언니는 도쿄에 살고 있습니다.）"
+     },
+     {
+      "id": "n5w174",
+      "w": "弟",
+      "sub": "おとうと",
+      "m": "남동생",
+      "ex": "弟はサッカーが好きです。（남동생은 축구를 좋아합니다.）"
+     },
+     {
+      "id": "n5w175",
+      "w": "妹",
+      "sub": "いもうと",
+      "m": "여동생",
+      "ex": "妹は六歳です。（여동생은 여섯 살입니다.）"
+     },
+     {
+      "id": "n5w176",
+      "w": "両親",
+      "sub": "りょうしん",
+      "m": "부모님",
+      "ex": "両親は大阪に住んでいます。（부모님은 오사카에 살고 있습니다.）"
+     },
+     {
+      "id": "n5w177",
+      "w": "祖父",
+      "sub": "そふ",
+      "m": "할아버지",
+      "ex": "祖父は毎朝散歩します。（할아버지는 매일 아침 산책하십니다.）"
+     },
+     {
+      "id": "n5w178",
+      "w": "祖母",
+      "sub": "そぼ",
+      "m": "할머니",
+      "ex": "祖母は料理が上手です。（할머니는 요리를 잘하십니다.）"
+     },
+     {
+      "id": "n5w179",
+      "w": "おじ",
+      "sub": "おじ",
+      "m": "아저씨, 삼촌",
+      "ex": "おじは東京で働いています。（삼촌은 도쿄에서 일하고 있습니다.）"
+     },
+     {
+      "id": "n5w180",
+      "w": "おば",
+      "sub": "おば",
+      "m": "아주머니, 이모",
+      "ex": "おばはとてもやさしいです。（이모는 아주 다정합니다.）"
+     }
+    ],
+    "sents": [
+     {
+      "id": "n5s135",
+      "g": 0,
+      "ko": "어제는 학교에 가지 않았습니다.",
+      "t": "きのうは学校へ行きませんでした。",
+      "r": "きのうはがっこうへいきませんでした。"
+     },
+     {
+      "id": "n5s136",
+      "g": 0,
+      "ko": "어제는 어디에도 가지 않았어요.",
+      "t": "きのうはどこへも行かなかったです。",
+      "r": "きのうはどこへもいかなかったです。"
+     },
+     {
+      "id": "n5s137",
+      "g": 1,
+      "ko": "지금 3시입니다.",
+      "t": "今三時です。",
+      "r": "いまさんじです。"
+     },
+     {
+      "id": "n5s138",
+      "g": 1,
+      "ko": "3시간 공부했습니다.",
+      "t": "三時間勉強しました。",
+      "r": "さんじかんべんきょうしました。"
+     },
+     {
+      "id": "n5s139",
+      "g": 2,
+      "ko": "어제 역에서 선생님을 만났습니다.",
+      "t": "昨日、駅で先生に会いました。",
+      "r": "きのう、えきでせんせいにあいました。"
+     },
+     {
+      "id": "n5s140",
+      "g": 2,
+      "ko": "친구와 만나서 이야기를 많이 했습니다.",
+      "t": "友達と会って、たくさん話しました。",
+      "r": "ともだちとあって、たくさんはなしました。"
+     },
+     {
+      "id": "n5s141",
+      "g": 3,
+      "ko": "이 우산은 어때요?",
+      "t": "この傘はどうですか。",
+      "r": "このかさはどうですか。"
+     },
+     {
+      "id": "n5s142",
+      "g": 3,
+      "ko": "차 한 잔 어떠세요?",
+      "t": "お茶はいかがですか。",
+      "r": "おちゃはいかがですか。"
+     },
+     {
+      "id": "n5s143",
+      "g": 4,
+      "ko": "어머니 생신에 꽃을 드렸습니다.",
+      "t": "母の誕生日に花をあげました。",
+      "r": "ははのたんじょうびにはなをあげました。"
+     },
+     {
+      "id": "n5s144",
+      "g": 4,
+      "ko": "친구에게 책을 받았습니다.",
+      "t": "友達に本をもらいました。",
+      "r": "ともだちにほんをもらいました。"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "n5q102",
+      "q": "「きのうは学校へ行き___。」 (정중하게: 가지 않았습니다)",
+      "choices": [
+       "ませんでした",
+       "ました",
+       "ません",
+       "なかったです"
+      ],
+      "ans": 0,
+      "exp": "정중한 과거 부정은 〜ませんでした예요."
+     },
+     {
+      "id": "n5q103",
+      "q": "「今、三___です。」 (시)",
+      "choices": [
+       "時",
+       "時間",
+       "分",
+       "日"
+      ],
+      "ans": 0,
+      "exp": "시각은 時예요."
+     },
+     {
+      "id": "n5q104",
+      "q": "「昨日、駅で先生___会いました。」 (상대를 나타내는 조사)",
+      "choices": [
+       "に",
+       "を",
+       "へ",
+       "が"
+      ],
+      "ans": 0,
+      "exp": "만나는 상대는 に로 표시해요."
+     },
+     {
+      "id": "n5q105",
+      "q": "「お茶___いかがですか。」 (정중한 권유)",
+      "choices": [
+       "は",
+       "を",
+       "に",
+       "が"
+      ],
+      "ans": 0,
+      "exp": "정중한 권유는 〜はいかがですか예요."
+     },
+     {
+      "id": "n5q106",
+      "q": "「母の誕生日に花を___。」 (드렸습니다)",
+      "choices": [
+       "あげました",
+       "もらいました",
+       "くれました",
+       "しました"
+      ],
+      "ans": 0,
+      "exp": "내가 남에게 준 것은 あげました예요."
+     }
+    ]
+   },
+   "N4": {
+    "grammars": [
+     {
+      "grammar": "〜こと vs 〜の (명사화) (N4)",
+      "desc": "\"~하는 것(こと) vs ~하는 것(の)\" (명사화 명사)",
+      "detail": [
+       "<strong>접속</strong>: 동사 기본형 + こと (<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むことが<ruby>好<rt>す</rt></ruby>きです<span class=\"gr-ko\"> · 혼오 요무 코토가 스키데스</span>) / 동사 기본형 + の (<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むのが<ruby>好<rt>す</rt></ruby>きです<span class=\"gr-ko\"> · 혼오 요무노가 스키데스</span>)",
+       "<strong>뜻</strong>: 둘 다 동사를 명사로 만드는 ‘~하는 것’이지만, こと가 더 일반적이고 の는 <ruby>見<rt>み</rt></ruby>る<span class=\"gr-ko\">(미루)</span>·<ruby>聞<rt>き</rt></ruby>く<span class=\"gr-ko\">(키쿠)</span>·<ruby>待<rt>ま</rt></ruby>つ<span class=\"gr-ko\">(마츠)</span>·<ruby>好<rt>す</rt></ruby>き<span class=\"gr-ko\">(스키)</span>·<ruby>嫌<rt>きら</rt></ruby>い<span class=\"gr-ko\">(키라이)</span>·<ruby>上手<rt>じょうず</rt></ruby><span class=\"gr-ko\">(조-즈)</span>·<ruby>下手<rt>へた</rt></ruby><span class=\"gr-ko\">(헤타)</span> 같은 말 앞에 자연스러워요.",
+       "<strong>헷갈리는 포인트</strong>: <ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>えが</rt></ruby>くことが<ruby>趣味<rt>しゅみ</rt></ruby>です(그림 그리는 것이 취미입니다: 일반<span class=\"gr-ko\"> · 에오 에가쿠 코토가 슈미데스</span>) / <ruby>歌<rt>うた</rt></ruby>を<ruby>歌<rt>うた</rt></ruby>うのが<ruby>好<rt>す</rt></ruby>きです(노래 부르는 것을 좋아합니다: 好き 앞<span class=\"gr-ko\"> · 우타오 우타우노가 스키데스</span>) — <ruby>好<rt>す</rt></ruby>き<span class=\"gr-ko\">(스키)</span>·<ruby>上手<rt>じょうず</rt></ruby><span class=\"gr-ko\">(조-즈)</span> 앞에는 の가 자연스러워요.",
+       "<strong>기본 예문</strong>: <ruby>絵<rt>え</rt></ruby>を<ruby>描<rt>えが</rt></ruby>くことが<ruby>趣味<rt>しゅみ</rt></ruby>です。（그림 그리는 것이 취미입니다.<span class=\"gr-ko\"> · 에오 에가쿠 코토가 슈미데스</span>） / <ruby>歌<rt>うた</rt></ruby>を<ruby>歌<rt>うた</rt></ruby>うのが<ruby>好<rt>す</rt></ruby>きです。（노래 부르는 것을 좋아합니다.<span class=\"gr-ko\"> · 우타오 우타우노가 스키데스</span>）"
+      ]
+     },
+     {
+      "grammar": "〜間 vs 〜間に (N4)",
+      "desc": "\"~하는 동안 내내 vs ~하는 사이에\" (계속 vs 어느 시점)",
+      "detail": [
+       "<strong>접속</strong>: 동사 ている형 + <ruby>間<rt>ま</rt></ruby><span class=\"gr-ko\">(마)</span> (<ruby>待<rt>ま</rt></ruby>っている<ruby>間<rt>あいだ</rt></ruby><span class=\"gr-ko\"> · 맛테 이루아이다</span>) / 동사 ている형 + <ruby>間<rt>ま</rt></ruby>に<span class=\"gr-ko\">(마니)</span> (<ruby>待<rt>ま</rt></ruby>っている<ruby>間<rt>あいだ</rt></ruby>に<span class=\"gr-ko\"> · 맛테 이루아이다니</span>)",
+       "<strong>뜻</strong>: 〜<ruby>間<rt>ま</rt></ruby><span class=\"gr-ko\">(마)</span>은 그 시간 내내 계속되는 동안, 〜<ruby>間<rt>ま</rt></ruby><span class=\"gr-ko\">(마)</span>에는 그동안의 어느 한 시점에 일이 일어나는 것이에요.",
+       "<strong>헷갈리는 포인트</strong>: <ruby>友達<rt>ともだち</rt></ruby>を<ruby>待<rt>ま</rt></ruby>っている<ruby>間<rt>あいだ</rt></ruby><span class=\"gr-ko\">(토모다치오 맛테 이루아이다)</span>、<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいました(친구를 기다리는 동안 책을 읽고 있었습니다: 내내<span class=\"gr-ko\"> · 혼오 욘데 이마시타</span>) / <ruby>友達<rt>ともだち</rt></ruby>を<ruby>待<rt>ま</rt></ruby>っている<ruby>間<rt>あいだ</rt></ruby>に<span class=\"gr-ko\">(토모다치오 맛테 이루아이다니)</span>、<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>めました(친구를 기다리는 사이에 비가 내리기 시작했습니다: 어느 시점<span class=\"gr-ko\"> · 아메가 후리 하지메마시타</span>) — 그 사이에 일이 일어나면 <ruby>間<rt>ま</rt></ruby>に<span class=\"gr-ko\">(마니)</span>예요.",
+       "<strong>기본 예문</strong>: <ruby>友達<rt>ともだち</rt></ruby>を<ruby>待<rt>ま</rt></ruby>っている<ruby>間<rt>あいだ</rt></ruby>、<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでいました。（친구를 기다리는 동안 책을 읽고 있었습니다.<span class=\"gr-ko\"> · 토모다치오 맛테 이루아이다 혼오 욘데 이마시타</span>） / <ruby>友達<rt>ともだち</rt></ruby>を<ruby>待<rt>ま</rt></ruby>っている<ruby>間<rt>あいだ</rt></ruby>に、<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>めました。（친구를 기다리는 사이에 비가 내리기 시작했습니다.<span class=\"gr-ko\"> · 토모다치오 맛테 이루아이다니 아메가 후리 하지메마시타</span>）"
+      ]
+     },
+     {
+      "grammar": "〜始める vs 〜出す (N4)",
+      "desc": "\"~하기 시작하다(일반) vs 갑자기 ~하기 시작하다\" (일반 시작 vs 갑작스러운 시작)",
+      "detail": [
+       "<strong>접속</strong>: 동사 ます형 어간 + <ruby>始<rt>はじ</rt></ruby>める<span class=\"gr-ko\">(하지메루)</span> (<ruby>走<rt>はし</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>める<span class=\"gr-ko\"> · 하시리 하지메루</span>) / 동사 ます형 어간 + <ruby>出<rt>だ</rt></ruby>す<span class=\"gr-ko\">(다스)</span> (<ruby>泣<rt>な</rt></ruby>き<ruby>出<rt>だ</rt></ruby>す<span class=\"gr-ko\"> · 나키 다스</span>)",
+       "<strong>뜻</strong>: 둘 다 ‘~하기 시작하다’지만, 〜<ruby>出<rt>だ</rt></ruby>す<span class=\"gr-ko\">(다스)</span>는 갑자기 또는 예고 없이 시작되는 느낌이에요.",
+       "<strong>헷갈리는 포인트</strong>: <ruby>春<rt>はる</rt></ruby>になって<span class=\"gr-ko\">(하루니 낫테)</span>、<ruby>走<rt>はし</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>めました(봄이 되어 달리기 시작했습니다: 계획·일반<span class=\"gr-ko\"> · 하시리 하지메마시타</span>) / <ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>急<rt>きゅう</rt></ruby>に<ruby>泣<rt>な</rt></ruby>き<ruby>出<rt>だ</rt></ruby>しました(아기가 갑자기 울기 시작했습니다: 갑작스러움<span class=\"gr-ko\"> · 아카찬가 큐-니 나키 다시마시타</span>) — 갑자기 시작하면 〜<ruby>出<rt>だ</rt></ruby>す<span class=\"gr-ko\">(다스)</span>예요.",
+       "<strong>기본 예문</strong>: <ruby>春<rt>はる</rt></ruby>になって、<ruby>毎朝<rt>まいあさ</rt></ruby><ruby>走<rt>はし</rt></ruby>り<ruby>始<rt>はじ</rt></ruby>めました。（봄이 되어 매일 아침 달리기 시작했습니다.<span class=\"gr-ko\"> · 하루니 낫테 마이아사 하시리 하지메마시타</span>） / <ruby>赤<rt>あか</rt></ruby>ちゃんが<ruby>急<rt>きゅう</rt></ruby>に<ruby>泣<rt>な</rt></ruby>き<ruby>出<rt>だ</rt></ruby>しました。（아기가 갑자기 울기 시작했습니다.<span class=\"gr-ko\"> · 아카찬가 큐-니 나키 다시마시타</span>）"
+      ]
+     },
+     {
+      "grammar": "〜てしまう vs 〜ちゃう (N4)",
+      "desc": "\"~해 버리다 vs ~해 버리다(회화)\" (표준 vs 회화 축약)",
+      "detail": [
+       "<strong>접속</strong>: 동사 て형 + しまう (<ruby>忘<rt>わす</rt></ruby>れてしまう<span class=\"gr-ko\"> · 와스레테 시마우</span>) / 동사 て형 + ちゃう (<ruby>忘<rt>わす</rt></ruby>れちゃう<span class=\"gr-ko\"> · 와스레차우</span>)",
+       "<strong>뜻</strong>: 둘 다 ‘~해 버리다’지만, 〜ちゃう는 〜てしまう가 줄어든 회화 표현이에요.",
+       "<strong>헷갈리는 포인트</strong>: ケーキを<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>食<rt>た</rt></ruby>べてしまいました(케이크를 다 먹어 버렸습니다: 표준<span class=\"gr-ko\"> · 케-키오 젬부 타베테 시마이마시타</span>) / ケーキを<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>食<rt>た</rt></ruby>べちゃった(케이크를 다 먹어 버렸어: 회화<span class=\"gr-ko\"> · 케-키오 젬부 타베찻타</span>) — 친구와의 대화에는 ちゃう가 자연스러워요.",
+       "<strong>기본 예문</strong>: ケーキを<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>食<rt>た</rt></ruby>べてしまいました。（케이크를 다 먹어 버렸습니다.<span class=\"gr-ko\"> · 케-키오 젬부 타베테 시마이마시타</span>） / ケーキを<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>食<rt>た</rt></ruby>べちゃった。（케이크를 다 먹어 버렸어.<span class=\"gr-ko\"> · 케-키오 젬부 타베찻타</span>）"
+      ]
+     },
+     {
+      "grammar": "〜でしょう vs 〜だろう (N4)",
+      "desc": "\"~겠지요(정중) vs ~겠지(보통)\" (정중 추측 vs 보통 추측)",
+      "detail": [
+       "<strong>접속</strong>: 보통형 + でしょう (<ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れるでしょう<span class=\"gr-ko\"> · 아시타와 하레루데쇼-</span>) / 보통형 + だろう (<ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れるだろう<span class=\"gr-ko\"> · 아시타와 하레루다로-</span>)",
+       "<strong>뜻</strong>: 둘 다 ‘~겠지·~일 것이다’라는 추측이지만, 〜でしょう가 정중하고 〜だろう는 보통체·문어예요.",
+       "<strong>헷갈리는 포인트</strong>: <ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れるでしょう(내일은 맑겠지요: 정중<span class=\"gr-ko\"> · 아시타와 하레루데쇼-</span>) / <ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れるだろう(내일은 맑겠지: 보통<span class=\"gr-ko\"> · 아시타와 하레루다로-</span>) — 윗사람에게는 でしょう예요.",
+       "<strong>기본 예문</strong>: <ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れるでしょう。（내일은 맑겠지요.<span class=\"gr-ko\"> · 아시타와 하레루데쇼-</span>） / <ruby>明日<rt>あした</rt></ruby>は<ruby>晴<rt>は</rt></ruby>れるだろう。（내일은 맑겠지.<span class=\"gr-ko\"> · 아시타와 하레루다로-</span>）"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "n4w171",
+      "w": "パーティー",
+      "sub": "ぱーてぃー",
+      "m": "파티",
+      "ex": "週末に友達の家でパーティーを開きます。（주말에 친구 집에서 파티를 엽니다.）"
+     },
+     {
+      "id": "n4w172",
+      "w": "プレゼント",
+      "sub": "ぷれぜんと",
+      "m": "선물",
+      "ex": "母にプレゼントを買いました。（어머니께 선물을 샀습니다.）"
+     },
+     {
+      "id": "n4w173",
+      "w": "結婚",
+      "sub": "けっこん",
+      "m": "결혼",
+      "ex": "姉は来月結婚します。（언니는 다음 달에 결혼합니다.）"
+     },
+     {
+      "id": "n4w174",
+      "w": "お祝い",
+      "sub": "おいわい",
+      "m": "축하, 축하 선물",
+      "ex": "結婚のお祝いをもらいました。（결혼 축하 선물을 받았습니다.）"
+     },
+     {
+      "id": "n4w175",
+      "w": "招待",
+      "sub": "しょうたい",
+      "m": "초대",
+      "ex": "結婚式に招待されました。（결혼식에 초대를 받았습니다.）"
+     },
+     {
+      "id": "n4w176",
+      "w": "式",
+      "sub": "しき",
+      "m": "식, 의식",
+      "ex": "式は十時から始まります。（식은 10시부터 시작됩니다.）"
+     },
+     {
+      "id": "n4w177",
+      "w": "会場",
+      "sub": "かいじょう",
+      "m": "회장, 장소",
+      "ex": "会場は駅の近くです。（회장은 역 근처입니다.）"
+     },
+     {
+      "id": "n4w178",
+      "w": "飾る",
+      "sub": "かざる",
+      "m": "장식하다",
+      "ex": "部屋を花で飾りました。（방을 꽃으로 장식했습니다.）"
+     },
+     {
+      "id": "n4w179",
+      "w": "集まる",
+      "sub": "あつまる",
+      "m": "모이다",
+      "ex": "駅の前に人が集まっています。（역 앞에 사람들이 모여 있습니다.）"
+     },
+     {
+      "id": "n4w180",
+      "w": "楽しむ",
+      "sub": "たのしむ",
+      "m": "즐기다",
+      "ex": "みんなで料理を楽しみました。（다 같이 요리를 즐겼습니다.）"
+     }
+    ],
+    "sents": [
+     {
+      "id": "n4s135",
+      "g": 0,
+      "ko": "그림 그리는 것이 취미입니다.",
+      "t": "絵を描くことが趣味です。",
+      "r": "えをえがくことがしゅみです。"
+     },
+     {
+      "id": "n4s136",
+      "g": 0,
+      "ko": "노래 부르는 것을 좋아합니다.",
+      "t": "歌を歌うのが好きです。",
+      "r": "うたをうたうのがすきです。"
+     },
+     {
+      "id": "n4s137",
+      "g": 1,
+      "ko": "친구를 기다리는 동안 책을 읽고 있었습니다.",
+      "t": "友達を待っている間、本を読んでいました。",
+      "r": "ともだちをまっているあいだ、ほんをよんでいました。"
+     },
+     {
+      "id": "n4s138",
+      "g": 1,
+      "ko": "친구를 기다리는 사이에 비가 내리기 시작했습니다.",
+      "t": "友達を待っている間に、雨が降り始めました。",
+      "r": "ともだちをまっているあいだに、あめがふりはじめました。"
+     },
+     {
+      "id": "n4s139",
+      "g": 2,
+      "ko": "봄이 되어 매일 아침 달리기 시작했습니다.",
+      "t": "春になって、毎朝走り始めました。",
+      "r": "はるになって、まいあさはしりはじめました。"
+     },
+     {
+      "id": "n4s140",
+      "g": 2,
+      "ko": "아기가 갑자기 울기 시작했습니다.",
+      "t": "赤ちゃんが急に泣き出しました。",
+      "r": "あかちゃんがきゅうになきだしました。"
+     },
+     {
+      "id": "n4s141",
+      "g": 3,
+      "ko": "케이크를 다 먹어 버렸습니다.",
+      "t": "ケーキを全部食べてしまいました。",
+      "r": "けーきをぜんぶたべてしまいました。"
+     },
+     {
+      "id": "n4s142",
+      "g": 3,
+      "ko": "케이크를 다 먹어 버렸어.",
+      "t": "ケーキを全部食べちゃった。",
+      "r": "けーきをぜんぶたべちゃった。"
+     },
+     {
+      "id": "n4s143",
+      "g": 4,
+      "ko": "내일은 맑겠지요.",
+      "t": "明日は晴れるでしょう。",
+      "r": "あしたははれるでしょう。"
+     },
+     {
+      "id": "n4s144",
+      "g": 4,
+      "ko": "내일은 맑겠지.",
+      "t": "明日は晴れるだろう。",
+      "r": "あしたははれるだろう。"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "n4q102",
+      "q": "「歌を歌う___が好きです。」 (것)",
+      "choices": [
+       "の",
+       "こと",
+       "もの",
+       "ところ"
+      ],
+      "ans": 0,
+      "exp": "好き 앞에는 の가 자연스러워요."
+     },
+     {
+      "id": "n4q103",
+      "q": "「友達を待っている___、雨が降り始めました。」 (사이에)",
+      "choices": [
+       "間に",
+       "間",
+       "までに",
+       "あとで"
+      ],
+      "ans": 0,
+      "exp": "그 사이에 일이 일어나면 間に예요."
+     },
+     {
+      "id": "n4q104",
+      "q": "「赤ちゃんが急に泣き___。」 (시작했습니다)",
+      "choices": [
+       "出しました",
+       "始めました",
+       "続けました",
+       "終わりました"
+      ],
+      "ans": 0,
+      "exp": "갑자기 시작될 때는 〜出す를 써요."
+     },
+     {
+      "id": "n4q105",
+      "q": "「ケーキを全部食べ___。」 (버렸어: 회화)",
+      "choices": [
+       "ちゃった",
+       "てしまいました",
+       "てしまう",
+       "ちゃうです"
+      ],
+      "ans": 0,
+      "exp": "회화 축약은 〜ちゃう예요."
+     },
+     {
+      "id": "n4q106",
+      "q": "「明日は晴れる___。」 (보통체: 맑겠지)",
+      "choices": [
+       "だろう",
+       "でしょう",
+       "だろうか",
+       "ました"
+      ],
+      "ans": 0,
+      "exp": "보통체 추측은 〜だろう예요."
+     }
+    ]
+   },
+   "N3": {
+    "grammars": [
+     {
+      "grammar": "〜向け vs 〜向き (N3)",
+      "desc": "\"~을 위한(대상) vs ~에 알맞은(성향)\" (대상 vs 방향·취향)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + <ruby>向<rt>む</rt></ruby>け<span class=\"gr-ko\">(무케)</span> (<ruby>子供<rt>こども</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>本<rt>ほん</rt></ruby><span class=\"gr-ko\"> · 코도모무케노혼</span>) / 명사 + <ruby>向<rt>む</rt></ruby>き<span class=\"gr-ko\">(무키)</span> (<ruby>大人<rt>おとな</rt></ruby><ruby>向<rt>む</rt></ruby>きのデザイン<span class=\"gr-ko\"> · 오토나무키노 데자인</span>)",
+       "<strong>뜻</strong>: 〜<ruby>向<rt>む</rt></ruby>け<span class=\"gr-ko\">(무케)</span>는 ‘~을 대상으로 한’, 〜<ruby>向<rt>む</rt></ruby>き<span class=\"gr-ko\">(무키)</span>는 ‘~에 알맞은·~에 어울리는’이라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: これは<ruby>子供<rt>こども</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>番組<rt>ばんぐみ</rt></ruby>です(이것은 아이들을 위한 프로그램입니다: 대상<span class=\"gr-ko\"> · 코레와 코도모무케노 반구미데스</span>) / この<ruby>服<rt>ふく</rt></ruby>は<ruby>若者<rt>わかもの</rt></ruby><ruby>向<rt>む</rt></ruby>きです(이 옷은 젊은이에게 어울립니다: 성향<span class=\"gr-ko\"> · 코노 후쿠와 와카모노무키데스</span>) — 대상이면 <ruby>向<rt>む</rt></ruby>け<span class=\"gr-ko\">(무케)</span>예요.",
+       "<strong>기본 예문</strong>: これは<ruby>子供<rt>こども</rt></ruby><ruby>向<rt>む</rt></ruby>けの<ruby>番組<rt>ばんぐみ</rt></ruby>です。（이것은 아이들을 위한 프로그램입니다.<span class=\"gr-ko\"> · 코레와 코도모무케노 반구미데스</span>） / この<ruby>服<rt>ふく</rt></ruby>は<ruby>若者<rt>わかもの</rt></ruby><ruby>向<rt>む</rt></ruby>きです。（이 옷은 젊은이에게 어울립니다.<span class=\"gr-ko\"> · 코노 후쿠와 와카모노무키데스</span>）"
+      ]
+     },
+     {
+      "grammar": "〜おきに vs 〜ごとに (N3)",
+      "desc": "\"~마다(간격을 두고) vs ~마다(빠짐없이)\" (건너뛰는 간격 vs 규칙적 반복)",
+      "detail": [
+       "<strong>접속</strong>: 숫자 + おきに (<ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby>おきに<span class=\"gr-ko\"> · 이치니치오키니</span>) / 명사 + ごとに (<ruby>一<rt>いち</rt></ruby><ruby>時間<rt>じかん</rt></ruby>ごとに<span class=\"gr-ko\"> · 이치지칸고토니</span>)",
+       "<strong>뜻</strong>: 〜おきに는 사이를 하나씩 건너뛰는 ‘~간격으로’, 〜ごとに는 빠짐없이 규칙적으로 ‘~마다’예요.",
+       "<strong>헷갈리는 포인트</strong>: <ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby>おきに<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます(하루 걸러 약을 먹습니다: 간격<span class=\"gr-ko\"> · 이치니치오키니 쿠스리오 노미마스</span>) / <ruby>一<rt>いち</rt></ruby><ruby>時間<rt>じかん</rt></ruby>ごとに<ruby>休憩<rt>きゅうけい</rt></ruby>します(한 시간마다 쉽니다: 빠짐없이<span class=\"gr-ko\"> · 이치지칸고토니 큐-케이 시마스</span>) — 하나씩 건너뛰면 おきに예요.",
+       "<strong>기본 예문</strong>: <ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby>おきに<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます。（하루 걸러 약을 먹습니다.<span class=\"gr-ko\"> · 이치니치오키니 쿠스리오 노미마스</span>） / <ruby>一<rt>いち</rt></ruby><ruby>時間<rt>じかん</rt></ruby>ごとに<ruby>休憩<rt>きゅうけい</rt></ruby>します。（한 시간마다 쉽니다.<span class=\"gr-ko\"> · 이치지칸고토니 큐-케이 시마스</span>）"
+      ]
+     },
+     {
+      "grammar": "〜たきり vs 〜たまま (N3)",
+      "desc": "\"~한 채로(그 뒤 소식 없음) vs ~한 상태 그대로\" (마지막 동작 이후 vs 상태 유지)",
+      "detail": [
+       "<strong>접속</strong>: 동사 た형 + きり (<ruby>出<rt>で</rt></ruby>かけたきり<span class=\"gr-ko\"> · 데카케타키리</span>) / 동사 た형·명사 + の + まま (<ruby>開<rt>あ</rt></ruby>けたまま<span class=\"gr-ko\"> · 아케타 마마</span>)",
+       "<strong>뜻</strong>: 〜たきり는 ~한 뒤 그대로 다시 하지 않는다는 뜻, 〜たまま는 ~한 상태가 계속 이어진다는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: <ruby>弟<rt>おとうと</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby><ruby>出<rt>で</rt></ruby>かけたきり<span class=\"gr-ko\">(오토-토와 아사 데카케타키리)</span>、まだ<ruby>帰<rt>かえ</rt></ruby>ってきません(남동생은 아침에 나간 뒤 아직 돌아오지 않았습니다: 그 뒤 소식 없음<span class=\"gr-ko\"> · 마다 카엣테 키마센</span>) / <ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けたまま<ruby>寝<rt>ね</rt></ruby>ました(창문을 연 채로 잤습니다: 상태 유지<span class=\"gr-ko\"> · 마도오 아케타 마마 네마시타</span>) — 상태가 이어지면 まま예요.",
+       "<strong>기본 예문</strong>: <ruby>弟<rt>おとうと</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby><ruby>出<rt>で</rt></ruby>かけたきり、まだ<ruby>帰<rt>かえ</rt></ruby>ってきません。（남동생은 아침에 나간 뒤 아직 돌아오지 않았습니다.<span class=\"gr-ko\"> · 오토-토와 아사 데카케타키리 마다 카엣테 키마센</span>） / <ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けたまま<ruby>寝<rt>ね</rt></ruby>ました。（창문을 연 채로 잤습니다.<span class=\"gr-ko\"> · 마도오 아케타 마마 네마시타</span>）"
+      ]
+     },
+     {
+      "grammar": "〜かけ vs 〜途中 (N3)",
+      "desc": "\"~다 만(중간) vs ~하는 도중\" (미완료 동작 vs 진행 중)",
+      "detail": [
+       "<strong>접속</strong>: 동사 ます형 어간 + かけ (<ruby>食<rt>た</rt></ruby>べかけのパン<span class=\"gr-ko\"> · 타베카케노 판</span>) / 동사 기본형 + <ruby>途中<rt>とちゅう</rt></ruby>で<span class=\"gr-ko\">(토추-데)</span> (<ruby>帰<rt>かえ</rt></ruby>る<ruby>途中<rt>とちゅう</rt></ruby>で<span class=\"gr-ko\"> · 카에루 토추-데</span>)",
+       "<strong>뜻</strong>: 〜かけ는 아직 끝나지 않은 ‘~다 만’ 상태, 〜<ruby>途中<rt>とちゅう</rt></ruby><span class=\"gr-ko\">(토추-)</span>는 ‘~하는 도중’이라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: テーブルに<ruby>食<rt>た</rt></ruby>べかけのパンがあります(탁자에 먹다 만 빵이 있습니다: 미완료<span class=\"gr-ko\"> · 테-부루니 타베카케노 판가 아리마스</span>) / <ruby>帰<rt>かえ</rt></ruby>る<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いました(돌아가는 도중에 친구를 만났습니다: 진행 중<span class=\"gr-ko\"> · 카에루 토추-데 토모다치니 아이마시타</span>) — 하다 만 상태면 かけ예요.",
+       "<strong>기본 예문</strong>: テーブルに<ruby>食<rt>た</rt></ruby>べかけのパンがあります。（탁자에 먹다 만 빵이 있습니다.<span class=\"gr-ko\"> · 테-부루니 타베카케노 판가 아리마스</span>） / <ruby>帰<rt>かえ</rt></ruby>る<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>いました。（돌아가는 도중에 친구를 만났습니다.<span class=\"gr-ko\"> · 카에루 토추-데 토모다치니 아이마시타</span>）"
+      ]
+     },
+     {
+      "grammar": "〜のあまり vs 〜すぎて (N3)",
+      "desc": "\"~한 나머지(감정) vs ~해서 너무\" (감정의 극단 vs 정도 초과)",
+      "detail": [
+       "<strong>접속</strong>: 명사·동사 보통형 + のあまり (<ruby>緊張<rt>きんちょう</rt></ruby>のあまり<span class=\"gr-ko\"> · 킨초-노 아마리</span>) / 동사 て형·형용사 + すぎて (<ruby>高<rt>たか</rt></ruby>すぎて<span class=\"gr-ko\"> · 타카 스기테</span>)",
+       "<strong>뜻</strong>: 〜のあまり는 감정이 극에 달해 ‘그런 나머지’, 〜すぎて는 정도가 지나쳐서 ‘너무 ~해서’라는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: <ruby>緊張<rt>きんちょう</rt></ruby>のあまり<span class=\"gr-ko\">(킨초-노 아마리)</span>、<ruby>言葉<rt>ことば</rt></ruby>が<ruby>出<rt>で</rt></ruby>ませんでした(긴장한 나머지 말이 나오지 않았습니다: 감정<span class=\"gr-ko\"> · 코토바가 데마센데시타</span>) / <ruby>値段<rt>ねだん</rt></ruby>が<ruby>高<rt>たか</rt></ruby>すぎて<ruby>買<rt>か</rt></ruby>えませんでした(가격이 너무 비싸서 살 수 없었습니다: 정도<span class=\"gr-ko\"> · 네단가 타카 스기테 카에마센데시타</span>) — 감정이 극에 달하면 のあまり예요.",
+       "<strong>기본 예문</strong>: <ruby>緊張<rt>きんちょう</rt></ruby>のあまり、<ruby>言葉<rt>ことば</rt></ruby>が<ruby>出<rt>で</rt></ruby>ませんでした。（긴장한 나머지 말이 나오지 않았습니다.<span class=\"gr-ko\"> · 킨초-노 아마리 코토바가 데마센데시타</span>） / <ruby>値段<rt>ねだん</rt></ruby>が<ruby>高<rt>たか</rt></ruby>すぎて<ruby>買<rt>か</rt></ruby>えませんでした。（가격이 너무 비싸서 살 수 없었습니다.<span class=\"gr-ko\"> · 네단가 타카 스기테 카에마센데시타</span>）"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "n3w171",
+      "w": "記事",
+      "sub": "きじ",
+      "m": "기사",
+      "ex": "その記事には問題が三つあります。（그 기사에는 문제가 세 가지 있습니다.）"
+     },
+     {
+      "id": "n3w172",
+      "w": "報道",
+      "sub": "ほうどう",
+      "m": "보도",
+      "ex": "事件はすぐに報道されました。（사건은 곧 보도되었습니다.）"
+     },
+     {
+      "id": "n3w173",
+      "w": "広告",
+      "sub": "こうこく",
+      "m": "광고",
+      "ex": "電車の中で新しい広告を見ました。（전철 안에서 새 광고를 봤습니다.）"
+     },
+     {
+      "id": "n3w174",
+      "w": "宣伝",
+      "sub": "せんでん",
+      "m": "선전, 홍보",
+      "ex": "会社は新製品を積極的に宣伝しています。（회사는 신제품을 적극적으로 홍보하고 있습니다.）"
+     },
+     {
+      "id": "n3w175",
+      "w": "投稿",
+      "sub": "とうこう",
+      "m": "투고, 게시",
+      "ex": "SNSに写真を投稿しました。（SNS에 사진을 게시했습니다.）"
+     },
+     {
+      "id": "n3w176",
+      "w": "拡散",
+      "sub": "かくさん",
+      "m": "확산",
+      "ex": "うわさがインターネットで拡散しました。（소문이 인터넷에서 확산되었습니다.）"
+     },
+     {
+      "id": "n3w177",
+      "w": "取材",
+      "sub": "しゅざい",
+      "m": "취재",
+      "ex": "記者が現場で取材をしています。（기자가 현장에서 취재를 하고 있습니다.）"
+     },
+     {
+      "id": "n3w178",
+      "w": "視聴者",
+      "sub": "しちょうしゃ",
+      "m": "시청자",
+      "ex": "この番組は多くの視聴者に支持されています。（이 프로그램은 많은 시청자에게 지지받고 있습니다.）"
+     },
+     {
+      "id": "n3w179",
+      "w": "議論",
+      "sub": "ぎろん",
+      "m": "논의, 토론",
+      "ex": "その問題は今も議論が続いている。（그 문제는 지금도 논의가 이어지고 있다.）"
+     },
+     {
+      "id": "n3w180",
+      "w": "世論",
+      "sub": "よろん",
+      "m": "여론",
+      "ex": "世論の変化が政治家を動かした。（여론의 변화가 정치인을 움직였다.）"
+     }
+    ],
+    "sents": [
+     {
+      "id": "n3s135",
+      "g": 0,
+      "ko": "이것은 아이들을 위한 프로그램입니다.",
+      "t": "これは子供向けの番組です。",
+      "r": "これはこどもむけのばんぐみです。"
+     },
+     {
+      "id": "n3s136",
+      "g": 0,
+      "ko": "이 옷은 젊은이에게 어울립니다.",
+      "t": "この服は若者向きです。",
+      "r": "このふくはわかものむきです。"
+     },
+     {
+      "id": "n3s137",
+      "g": 1,
+      "ko": "하루 걸러 약을 먹습니다.",
+      "t": "一日おきに薬を飲みます。",
+      "r": "いちにちおきにくすりをのみます。"
+     },
+     {
+      "id": "n3s138",
+      "g": 1,
+      "ko": "한 시간마다 쉽니다.",
+      "t": "一時間ごとに休憩します。",
+      "r": "いちじかんごとにきゅうけいします。"
+     },
+     {
+      "id": "n3s139",
+      "g": 2,
+      "ko": "남동생은 아침에 나간 뒤 아직 돌아오지 않았습니다.",
+      "t": "弟は朝出かけたきり、まだ帰ってきません。",
+      "r": "おとうとはあさでかけたきり、まだかえってきません。"
+     },
+     {
+      "id": "n3s140",
+      "g": 2,
+      "ko": "창문을 연 채로 잤습니다.",
+      "t": "窓を開けたまま寝ました。",
+      "r": "まどをあけたままねました。"
+     },
+     {
+      "id": "n3s141",
+      "g": 3,
+      "ko": "탁자에 먹다 만 빵이 있습니다.",
+      "t": "テーブルに食べかけのパンがあります。",
+      "r": "てーぶるにたべかけのぱんがあります。"
+     },
+     {
+      "id": "n3s142",
+      "g": 3,
+      "ko": "돌아가는 도중에 친구를 만났습니다.",
+      "t": "帰る途中で友達に会いました。",
+      "r": "かえるとちゅうでともだちにあいました。"
+     },
+     {
+      "id": "n3s143",
+      "g": 4,
+      "ko": "긴장한 나머지 말이 나오지 않았습니다.",
+      "t": "緊張のあまり、言葉が出ませんでした。",
+      "r": "きんちょうのあまり、ことばがでませんでした。"
+     },
+     {
+      "id": "n3s144",
+      "g": 4,
+      "ko": "가격이 너무 비싸서 살 수 없었습니다.",
+      "t": "値段が高すぎて買えませんでした。",
+      "r": "ねだんがたかすぎてかえませんでした。"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "n3q102",
+      "q": "「これは子供___の番組です。」 (대상)",
+      "choices": [
+       "向け",
+       "向き",
+       "用",
+       "的"
+      ],
+      "ans": 0,
+      "exp": "대상을 나타내는 것은 〜向け예요."
+     },
+     {
+      "id": "n3q103",
+      "q": "「一日___に薬を飲みます。」 (하루 걸러)",
+      "choices": [
+       "おき",
+       "ごと",
+       "おきに",
+       "ぶり"
+      ],
+      "ans": 0,
+      "exp": "하나씩 건너뛰는 간격은 〜おきに예요."
+     },
+     {
+      "id": "n3q104",
+      "q": "「弟は朝出かけた___、まだ帰ってきません。」 (뒤)",
+      "choices": [
+       "きり",
+       "まま",
+       "ところ",
+       "ばかり"
+      ],
+      "ans": 0,
+      "exp": "나간 뒤 소식이 없으면 〜たきり예요."
+     },
+     {
+      "id": "n3q105",
+      "q": "「テーブルに食べ___のパンがあります。」 (다 만)",
+      "choices": [
+       "かけ",
+       "途中",
+       "始め",
+       "すぎ"
+      ],
+      "ans": 0,
+      "exp": "먹다 만 상태는 〜かけ예요."
+     },
+     {
+      "id": "n3q106",
+      "q": "「緊張___あまり、言葉が出ませんでした。」 (의)",
+      "choices": [
+       "の",
+       "に",
+       "が",
+       "を"
+      ],
+      "ans": 0,
+      "exp": "감정의 극단은 〜のあまり예요."
+     }
+    ]
+   },
+   "N2": {
+    "grammars": [
+     {
+      "grammar": "〜ほかない vs 〜しかない (N2)",
+      "desc": "\"~할 수밖에 없다(격식) vs ~밖에 없다\" (문어 vs 회화)",
+      "detail": [
+       "<strong>접속</strong>: 동사 기본형 + ほかない (やるほかない) / 명사·동사 기본형 + しかない (待つしかない)",
+       "<strong>뜻</strong>: 둘 다 ‘~할 수밖에 없다’지만, 〜ほかない가 더 격식 있는 문어 표현이에요.",
+       "<strong>헷갈리는 포인트</strong>: こうなったら、方針を変えるほかない(이렇게 되었으니 방침을 바꿀 수밖에 없다: 격식) / あとは結果を待つしかない(이제는 결과를 기다릴 수밖에 없다: 회화) — 격식 있는 문장에는 ほかない예요.",
+       "<strong>기본 예문</strong>: こうなったら、方針を変えるほかない。（이렇게 되었으니 방침을 바꿀 수밖에 없습니다.） / あとは結果を待つしかない。（이제는 결과를 기다릴 수밖에 없습니다.）"
+      ]
+     },
+     {
+      "grammar": "〜も同然だ vs 〜に等しい (N2)",
+      "desc": "\"~이나 마찬가지다 vs ~과 같다\" (겉으로 vs 정도·성격)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + も同然だ (終わったも同然だ) / 명사·동사 기본형 + に等しい (無理を強いるに等しい)",
+       "<strong>뜻</strong>: 〜も同然だ는 ‘~이나 마찬가지다’로 사실상 그렇다는 말, 〜に等しい는 ‘~과 같다’로 정도·성격이 같다는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: 仕事はもう終わったも同然だ(일은 이미 끝난 거나 마찬가지다: 사실상) / そんな要求は無理を強いるに等しい(그런 요구는 무리를 강요하는 것과 같다: 정도·성격) — ‘~과 같다’는 に等しい예요.",
+       "<strong>기본 예문</strong>: 仕事はもう終わったも同然だ。（일은 이미 끝난 거나 마찬가지입니다.） / そんな要求は無理を強いるに等しい。（그런 요구는 무리를 강요하는 것과 같습니다.）"
+      ]
+     },
+     {
+      "grammar": "〜まい vs 〜ないだろう (N2)",
+      "desc": "\"~하지 않으리라 vs ~하지 않겠지\" (문어적 부정 추측·의지 vs 회화)",
+      "detail": [
+       "<strong>접속</strong>: 동사 기본형 + まい (行くまい) / 동사 ない형 + だろう (行かないだろう)",
+       "<strong>뜻</strong>: 〜まい는 ‘~하지 않으리라’라는 문어적인 부정 추측·의지, 〜ないだろう는 회화적인 ‘~하지 않겠지’예요.",
+       "<strong>헷갈리는 포인트</strong>: 二度とあんな失敗はするまい(두 번 다시 그런 실패는 하지 않으리라: 문어·의지) / 彼は今日は来ないだろう(그는 오늘 오지 않겠지: 회화) — 글말에는 まい가 어울려요.",
+       "<strong>기본 예문</strong>: 二度とあんな失敗はするまい。（두 번 다시 그런 실패는 하지 않으리라고 다짐했습니다.） / 彼は今日は来ないだろう。（그는 오늘 오지 않겠지요.）"
+      ]
+     },
+     {
+      "grammar": "〜は言うまでもなく vs 〜はおろか (N2)",
+      "desc": "\"~은 말할 것도 없이 vs ~은커녕\" (당연한 추가 vs 더 작은 것도 안 됨)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + は言うまでもなく (当然は言うまでもなく) / 명사 + はおろか (宿題はおろか)",
+       "<strong>뜻</strong>: 〜は言うまでもなく는 ‘~은 말할 것도 없이’로 당연한 것을 덧붙일 때, 〜はおろか는 ‘~은커녕’으로 더 쉬운 것도 안 된다는 뜻이에요.",
+       "<strong>헷갈리는 포인트</strong>: 当然は言うまでもなく、礼儀としても大切だ(당연히 말할 것도 없이 예의로서도 중요하다: 당연한 추가) / 宿題はおろか、ご飯も食べていない(숙제는커녕 밥도 먹지 않았다: 더 작은 것도 안 됨) — ‘~은커녕’은 はおろか예요.",
+       "<strong>기본 예문</strong>: 当然は言うまでもなく、礼儀としても大切だ。（당연한 것은 말할 것도 없이 예의로서도 중요합니다.） / 宿題はおろか、ご飯も食べていない。（숙제는커녕 밥도 먹지 않았습니다.）"
+      ]
+     },
+     {
+      "grammar": "〜にかかわる vs 〜に関する (N2)",
+      "desc": "\"~에 관계되다(중대) vs ~에 관한\" (영향이 큼 vs 주제)",
+      "detail": [
+       "<strong>접속</strong>: 명사 + にかかわる (命にかかわる) / 명사 + に関する (法律に関する質問)",
+       "<strong>뜻</strong>: 〜にかかわる는 ‘~에 관련되다’지만 중대한 일에 영향을 줄 때 쓰고, 〜に関する는 ‘~에 관한’으로 주제를 나타내요.",
+       "<strong>헷갈리는 포인트</strong>: これは会社の信用にかかわる問題だ(이것은 회사 신용에 관계되는 문제다: 중대) / 法律に関する質問を受け付けます(법률에 관한 질문을 받습니다: 주제) — 중대한 일에 영향이면 にかかわる예요.",
+       "<strong>기본 예문</strong>: これは会社の信用にかかわる問題だ。（이것은 회사 신용에 관계되는 문제입니다.） / 法律に関する質問を受け付けます。（법률에 관한 질문을 받습니다.）"
+      ]
+     }
+    ],
+    "words": [
+     {
+      "id": "n2w171",
+      "w": "雇用",
+      "sub": "こよう",
+      "m": "고용",
+      "ex": "新しい雇用を生み出すことが課題だ。（새로운 고용을 창출하는 것이 과제다.）"
+     },
+     {
+      "id": "n2w172",
+      "w": "労働",
+      "sub": "ろうどう",
+      "m": "노동",
+      "ex": "長時間労働の見直しが進んでいる。（장시간 노동의 재검토가 진행되고 있다.）"
+     },
+     {
+      "id": "n2w173",
+      "w": "就職",
+      "sub": "しゅうしょく",
+      "m": "취직",
+      "ex": "息子は今年就職しました。（아들은 올해 취직했습니다.）"
+     },
+     {
+      "id": "n2w174",
+      "w": "求人",
+      "sub": "きゅうじん",
+      "m": "구인, 채용",
+      "ex": "駅前の店が求人を出している。（역 앞 가게가 구인 공고를 내고 있다.）"
+     },
+     {
+      "id": "n2w175",
+      "w": "退職",
+      "sub": "たいしょく",
+      "m": "퇴직",
+      "ex": "来月退職することになりました。（다음 달에 퇴직하게 되었습니다.）"
+     },
+     {
+      "id": "n2w176",
+      "w": "解雇",
+      "sub": "かいこ",
+      "m": "해고",
+      "ex": "会社は一部の社員を解雇した。（회사는 일부 사원을 해고했다.）"
+     },
+     {
+      "id": "n2w177",
+      "w": "賃金",
+      "sub": "ちんぎん",
+      "m": "임금",
+      "ex": "最低賃金が今年も上がった。（최저임금이 올해도 올랐다.）"
+     },
+     {
+      "id": "n2w178",
+      "w": "待遇",
+      "sub": "たいぐう",
+      "m": "대우",
+      "ex": "この会社は待遇がいいと聞いた。（이 회사는 대우가 좋다고 들었다.）"
+     },
+     {
+      "id": "n2w179",
+      "w": "勤務",
+      "sub": "きんむ",
+      "m": "근무",
+      "ex": "明日は大阪支社で勤務します。（내일은 오사카 지사에서 근무합니다.）"
+     },
+     {
+      "id": "n2w180",
+      "w": "育休",
+      "sub": "いくきゅう",
+      "m": "육아휴직",
+      "ex": "来年から育休を取る予定です。（내년부터 육아휴직을 쓸 예정이다.）"
+     }
+    ],
+    "sents": [
+     {
+      "id": "n2s135",
+      "g": 0,
+      "ko": "이렇게 되었으니 방침을 바꿀 수밖에 없습니다.",
+      "t": "こうなったら、方針を変えるほかない。",
+      "r": "こうなったら、ほうしんをかえるほかない。"
+     },
+     {
+      "id": "n2s136",
+      "g": 0,
+      "ko": "이제는 결과를 기다릴 수밖에 없습니다.",
+      "t": "あとは結果を待つしかない。",
+      "r": "あとはけっかをまつしかない。"
+     },
+     {
+      "id": "n2s137",
+      "g": 1,
+      "ko": "일은 이미 끝난 거나 마찬가지입니다.",
+      "t": "仕事はもう終わったも同然だ。",
+      "r": "しごとはもうおわったもどうぜんだ。"
+     },
+     {
+      "id": "n2s138",
+      "g": 1,
+      "ko": "그런 요구는 무리를 강요하는 것과 같습니다.",
+      "t": "そんな要求は無理を強いるに等しい。",
+      "r": "そんなようきゅうはむりをしいるにひとしい。"
+     },
+     {
+      "id": "n2s139",
+      "g": 2,
+      "ko": "두 번 다시 그런 실패는 하지 않으리라고 다짐했습니다.",
+      "t": "二度とあんな失敗はするまい。",
+      "r": "にどとあんなしっぱいはするまい。"
+     },
+     {
+      "id": "n2s140",
+      "g": 2,
+      "ko": "그는 오늘 오지 않겠지요.",
+      "t": "彼は今日は来ないだろう。",
+      "r": "かれはきょうはこないだろう。"
+     },
+     {
+      "id": "n2s141",
+      "g": 3,
+      "ko": "당연한 것은 말할 것도 없이 예의로서도 중요합니다.",
+      "t": "当然は言うまでもなく、礼儀としても大切だ。",
+      "r": "とうぜんはいうまでもなく、れいぎとしてもたいせつだ。"
+     },
+     {
+      "id": "n2s142",
+      "g": 3,
+      "ko": "숙제는커녕 밥도 먹지 않았습니다.",
+      "t": "宿題はおろか、ご飯も食べていない。",
+      "r": "しゅくだいはおろか、ごはんもたべていない。"
+     },
+     {
+      "id": "n2s143",
+      "g": 4,
+      "ko": "이것은 회사 신용에 관계되는 문제입니다.",
+      "t": "これは会社の信用にかかわる問題だ。",
+      "r": "これはかいしゃのしんようにかかわるもんだいだ。"
+     },
+     {
+      "id": "n2s144",
+      "g": 4,
+      "ko": "법률에 관한 질문을 받습니다.",
+      "t": "法律に関する質問を受け付けます。",
+      "r": "ほうりつにかんするしつもんをうけつけます。"
+     }
+    ],
+    "quiz": [
+     {
+      "id": "n2q102",
+      "q": "「こうなったら、方針を変える___。」 (수밖에 없다: 격식)",
+      "choices": [
+       "ほかない",
+       "しかない",
+       "ほかならない",
+       "にすぎない"
+      ],
+      "ans": 0,
+      "exp": "격식 있는 ‘~할 수밖에 없다’는 ほかない예요."
+     },
+     {
+      "id": "n2q103",
+      "q": "「仕事はもう終わった___だ。」 (마찬가지다)",
+      "choices": [
+       "も同然",
+       "に等しい",
+       "も当然",
+       "と同様"
+      ],
+      "ans": 0,
+      "exp": "‘~이나 마찬가지’는 も同然だ예요."
+     },
+     {
+      "id": "n2q104",
+      "q": "「二度とあんな失敗はする___。」 (않으리라: 문어)",
+      "choices": [
+       "まい",
+       "ない",
+       "まいと",
+       "なかった"
+      ],
+      "ans": 0,
+      "exp": "문어적인 부정 의지는 〜まい예요."
+     },
+     {
+      "id": "n2q105",
+      "q": "「宿題___、ご飯も食べていない。」 (은커녕)",
+      "choices": [
+       "はおろか",
+       "は言うまでもなく",
+       "もさることながら",
+       "を問わず"
+      ],
+      "ans": 0,
+      "exp": "‘~은커녕’은 はおろか예요."
+     },
+     {
+      "id": "n2q106",
+      "q": "「これは会社の信用___問題だ。」 (관계되는)",
+      "choices": [
+       "にかかわる",
+       "に関する",
+       "にかかわらず",
+       "に限る"
+      ],
+      "ans": 0,
+      "exp": "중대한 일에 관계되면 にかかわる예요."
+     }
+    ]
+   }
+  }
+ },
+ "topics": {
+  "enz": "kitchen·bathroom·window·door·key",
+  "eni": "soccer·swimming·workout·coach·trophy",
+  "en": "template·format·paragraph·proofread·enclose",
+  "enm": "imply·infer·sensible·sensitive·continual·continuous",
+  "ena": "condone·condemn·obfuscate·elucidate·repudiate·ratify",
+  "n5": "兄弟·姉·弟·両親·祖父·祖母",
+  "n4": "パーティー·プレゼント·結婚·招待·会場",
+  "n3": "記事·報道·広告·宣伝·投稿·拡散",
+  "n2": "雇用·労働·就職·退職·賃金·育休",
+  "jp": "国会·議員·内閣·与党·野党·選挙"
+ }
+}
