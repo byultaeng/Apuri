@@ -180,6 +180,22 @@
    "body": "📰 NHK 뉴스 전편을 실제 NHK 방송 뉴스톤으로 다시 썼어요.\n\n· 2026-12-15~12-31 17일치 × 3건 × 5단계(N5~N1) = 255편을 전부 새로 다듬었어요.\n· 모든 급수가 같은 보도문 말투(「〜ました」「〜ということです」「〜としています」「〜によりますと」)로 읽혀요. 급수 차이는 단어·한자·문장 길이로만 조절했어요.\n· 오디오 255개도 여성 보이스 Kore(+1.5반음)로 새로 만들어 앞뒤 무음 여백·음량까지 전수 점검했어요.\n· 한국어 해석과 문장별 해석은 일본어 문장과 1:1로 맞췄어요.",
    "audience": "jp",
    "category": "update"
+  },
+  {
+   "id": "2027-01-01-jp-day19-update",
+   "date": "2027-01-01",
+   "title": "2027년 1월 1일 업데이트 · Day 19 학습 콘텐츠 추가",
+   "body": "📚 Day 19 콘텐츠 추가 — 모든 급수(N5~N1)에 Day 19를 추가했어요. Day 19는 2027년 1월 2일자예요.\n\n· 문법 25개(급수별 5개) · 단어 50개(급수별 10개) · 문장 50개 · 퀴즈 25문제\n· N5 계절·주말(春·夏·秋·冬·週末·曜日) / N4 집안 가전(冷蔵庫·電子レンジ·洗濯機·エアコン·家具·家賃) / N3 결제·혜택(料金·手数料·割引·ポイント·返品·特典) / N2 외교·통상(外交·条約·首脳·会談·同盟·制裁) / N1 사법·수사(捜査·逮捕·起訴·公判·量刑·弁護)\n· 새 단어·문장 오디오와 「정답 문장 듣기」도 함께 넣었어요.",
+   "audience": "jp",
+   "category": "update"
+  },
+  {
+   "id": "2027-01-01-en-day19-update",
+   "date": "2027-01-01",
+   "title": "2027년 1월 1일 업데이트 · Day 19 학습 콘텐츠 추가",
+   "body": "📚 Day 19 콘텐츠 추가 — 5단계 모두에 Day 19를 추가했어요. Day 19는 2027년 1월 2일자예요.\n\n· 문법 25개(단계별 5개, 헷갈리는 실전 회화 패턴 묶음) · 단어 50개(단계별 10개) · 문장 50개 · 퀴즈 25문제\n· Starter 호텔·체크인(I have a reservation · Is breakfast included? · What time is check-out? · Can I leave my bags here? · Can I change rooms?) / Intro 전화·메시지(This is ~ · Is this ~? · Can I speak to ~? · Can I leave a message? · I'll call you back) / Core 예약 변경·환불(I'd like to change ~ · Can I reschedule ~? · Is there a cancellation fee? · Can I get a refund? · Could you confirm ~?) / Intermediate 정중한 거절·사양(I'd love to, but ~ · I'll pass on ~ · Maybe another time · I'm good, thanks · Unfortunately, ~) / Advanced 완화·헤지 표현(more or less · to some extent · if you will · so to speak · for all intents and purposes)\n· 새 단어·문장 오디오(미국·영국)와 문법 기본 예문 듣기, 「정답 문장 듣기」도 함께 넣었어요.",
+   "audience": "en",
+   "category": "update"
   }
  ]
 }
