@@ -1,7 +1,8 @@
 {
- "date": "2026-12-31",
- "note": "Fluentia EN 📰 뉴스 탭 — 2026-12-31 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2026-12-31 날짜별 에디션.",
+ "date": "2027-01-01",
+ "note": "Fluentia EN 📰 뉴스 탭 — 2027-01-01 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2027-01-01 날짜별 에디션.",
  "dates": [
+  "2027-01-01",
   "2026-12-31",
   "2026-12-30",
   "2026-12-29",
@@ -21,6 +22,735 @@
   "2026-12-15"
  ],
  "byDate": {
+  "2027-01-01": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20270101_starter_1",
+     "date": "2027-01-01",
+     "tag": "IT·과학",
+     "emoji": "🐾",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmx22y85enewo",
+     "sourceTitle": "Wildcats breed in England for first time in a century",
+     "sourceTime": "2027-01-01 01:30 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Wildcats Are Back in England",
+     "body": "Wildcats are living and having babies in the wild in England again. These small cats were gone from England for more than 100 years. Now some of them have new kittens in a forest.",
+     "koTitle": "영국의 야생 고양이가 돌아왔습니다",
+     "koBody": "야생 고양이가 영국 야생에서 다시 살면서 새끼를 낳고 있습니다. 이 작은 고양이들은 100년 넘게 영국에서 자취를 감췄습니다. 이제 숲에서 새끼 고양이들이 태어났습니다.",
+     "koSents": [
+      "야생 고양이가 영국 야생에서 다시 살면서 새끼를 낳고 있습니다.",
+      "이 작은 고양이들은 100년 넘게 영국에서 자취를 감췄습니다.",
+      "이제 숲에서 새끼 고양이들이 태어났습니다."
+     ],
+     "words": [
+      {
+       "w": "wildcat",
+       "r": "n. /ˈwaɪldkæt/",
+       "m": "야생 고양이, 들고양이"
+      },
+      {
+       "w": "gone",
+       "r": "adj. /ɡɔːn/",
+       "m": "사라진, 없는"
+      },
+      {
+       "w": "kitten",
+       "r": "n. /ˈkɪtn/",
+       "m": "새끼 고양이"
+      },
+      {
+       "w": "forest",
+       "r": "n. /ˈfɔːrɪst/",
+       "m": "숲"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20270101_starter_2",
+     "date": "2027-01-01",
+     "tag": "경제",
+     "emoji": "🚗",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o",
+     "sourceTitle": "Why has the US banned Chinese cars?",
+     "sourceTime": "2027-01-01 00:16 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "The US Bans Chinese Cars",
+     "body": "The United States has made a new law. It stops the sale of Chinese cars in the US until 2042. The law also covers cars from a few other countries, and US leaders say it protects American car makers and jobs.",
+     "koTitle": "미국, 중국산 자동차 판매를 막습니다",
+     "koBody": "미국이 새 법을 만들었습니다. 이 법은 2042년까지 미국에서 중국산 자동차 판매를 막습니다. 이 법은 다른 몇몇 나라의 차에도 적용되며, 미국 지도자들은 이것이 미국 자동차 회사와 일자리를 지킨다고 말합니다.",
+     "koSents": [
+      "미국이 새 법을 만들었습니다.",
+      "이 법은 2042년까지 미국에서 중국산 자동차 판매를 막습니다.",
+      "이 법은 다른 몇몇 나라의 차에도 적용되며, 미국 지도자들은 이것이 미국 자동차 회사와 일자리를 지킨다고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "ban",
+       "r": "v. /bæn/",
+       "m": "금지하다"
+      },
+      {
+       "w": "sale",
+       "r": "n. /seɪl/",
+       "m": "판매"
+      },
+      {
+       "w": "law",
+       "r": "n. /lɔː/",
+       "m": "법"
+      },
+      {
+       "w": "protect",
+       "r": "v. /prəˈtekt/",
+       "m": "보호하다, 지키다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20270101_starter_3",
+     "date": "2027-01-01",
+     "tag": "문화·스포츠",
+     "emoji": "🎮",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go",
+     "sourceTitle": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+     "sourceTime": "2027-01-01 02:09 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "An Actor Sues the Makers of GTA 6",
+     "body": "A man named George Richardson says a character in the game Grand Theft Auto 6 looks like him. He is an actor and says he worked on the game. Now he wants money from the company that made it.",
+     "koTitle": "한 배우가 GTA 6 제작사를 고소했습니다",
+     "koBody": "조지 리처드슨이라는 남성은 게임 그랜드 테프트 오토 6의 한 등장인물이 자신을 닮았다고 말합니다. 그는 배우이며 게임 작업에 참여했다고 말합니다. 이제 그는 게임을 만든 회사에 돈을 요구합니다.",
+     "koSents": [
+      "조지 리처드슨이라는 남성은 게임 그랜드 테프트 오토 6의 한 등장인물이 자신을 닮았다고 말합니다.",
+      "그는 배우이며 게임 작업에 참여했다고 말합니다.",
+      "이제 그는 게임을 만든 회사에 돈을 요구합니다."
+     ],
+     "words": [
+      {
+       "w": "sue",
+       "r": "v. /suː/",
+       "m": "고소하다, 소송을 걸다"
+      },
+      {
+       "w": "character",
+       "r": "n. /ˈkærəktər/",
+       "m": "등장인물, 캐릭터"
+      },
+      {
+       "w": "actor",
+       "r": "n. /ˈæktər/",
+       "m": "배우"
+      },
+      {
+       "w": "maker",
+       "r": "n. /ˈmeɪkər/",
+       "m": "제작사, 만드는 회사"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20270101_intro_1",
+     "date": "2027-01-01",
+     "tag": "IT·과학",
+     "emoji": "🐾",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmx22y85enewo",
+     "sourceTitle": "Wildcats breed in England for first time in a century",
+     "sourceTime": "2027-01-01 01:30 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Wildcats Breed in the Wild in England for the First Time in a Century",
+     "body": "Wildcats are living and breeding in the wild in England for the first time in more than 100 years. About 30 of the cats were released into the Selwood Forest area, which covers parts of Somerset, Wiltshire and Dorset, in 2025. Wildlife groups say some of the cats have now been seen with their kittens on a nearby farm.",
+     "koTitle": "영국에서 100년 만에 야생 고양이 번식",
+     "koBody": "영국에서 야생 고양이가 100년 넘게 만에 다시 야생에서 살며 새끼를 낳고 있습니다. 2025년에는 이 고양이 약 30마리가 서머셋과 윌트셔, 도싯에 걸쳐 있는 셀우드 숲 지역에 방사됐습니다. 야생동물 단체들은 이제 이 중 일부가 인근 농장에서 새끼들과 함께 목격됐다고 말합니다.",
+     "koSents": [
+      "영국에서 야생 고양이가 100년 넘게 만에 다시 야생에서 살며 새끼를 낳고 있습니다.",
+      "2025년에는 이 고양이 약 30마리가 서머셋과 윌트셔, 도싯에 걸쳐 있는 셀우드 숲 지역에 방사됐습니다.",
+      "야생동물 단체들은 이제 이 중 일부가 인근 농장에서 새끼들과 함께 목격됐다고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "breed",
+       "r": "v. /briːd/",
+       "m": "새끼를 낳다, 번식하다"
+      },
+      {
+       "w": "release",
+       "r": "v. /rɪˈliːs/",
+       "m": "방사하다, 풀어주다"
+      },
+      {
+       "w": "cover",
+       "r": "v. /ˈkʌvər/",
+       "m": "포함하다, 걸치다"
+      },
+      {
+       "w": "wildlife",
+       "r": "n. /ˈwaɪldlaɪf/",
+       "m": "야생동물"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20270101_intro_2",
+     "date": "2027-01-01",
+     "tag": "경제",
+     "emoji": "🚗",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o",
+     "sourceTitle": "Why has the US banned Chinese cars?",
+     "sourceTime": "2027-01-01 00:16 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "US Bans the Sale of Chinese Cars Until 2042",
+     "body": "US President Donald Trump has signed a law that bans the sale of Chinese cars in the United States until 2042. The measure, one of the biggest actions on the car industry by Washington in decades, covers imports, manufacturing and sales, and it also applies to cars from North Korea, Iran and Russia. Lawmakers say the ban is needed to protect American car makers and workers from a huge threat from Chinese companies such as BYD.",
+     "koTitle": "미국, 2042년까지 중국산 자동차 판매 금지",
+     "koBody": "도널드 트럼프 미국 대통령이 2042년까지 미국에서 중국산 자동차 판매를 금지하는 법에 서명했습니다. 수십 년 만에 워싱턴이 자동차 업계에 취한 가장 큰 조치 중 하나인 이 법은 수입과 생산, 판매를 모두 다루며 북한과 이란, 러시아산 자동차에도 적용됩니다. 의원들은 이 금지령이 BYD 같은 중국 기업의 거대한 위협으로부터 미국 자동차 회사와 노동자를 지키기 위해 필요하다고 말합니다.",
+     "koSents": [
+      "도널드 트럼프 미국 대통령이 2042년까지 미국에서 중국산 자동차 판매를 금지하는 법에 서명했습니다.",
+      "수십 년 만에 워싱턴이 자동차 업계에 취한 가장 큰 조치 중 하나인 이 법은 수입과 생산, 판매를 모두 다루며 북한과 이란, 러시아산 자동차에도 적용됩니다.",
+      "의원들은 이 금지령이 BYD 같은 중국 기업의 거대한 위협으로부터 미국 자동차 회사와 노동자를 지키기 위해 필요하다고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "measure",
+       "r": "n. /ˈmeʒər/",
+       "m": "조치, 법안"
+      },
+      {
+       "w": "decade",
+       "r": "n. /ˈdekeɪd/",
+       "m": "10년"
+      },
+      {
+       "w": "manufacture",
+       "r": "n. /ˌmænjuˈfæktʃər/",
+       "m": "제조, 생산"
+      },
+      {
+       "w": "threat",
+       "r": "n. /θret/",
+       "m": "위협"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20270101_intro_3",
+     "date": "2027-01-01",
+     "tag": "문화·스포츠",
+     "emoji": "🎮",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go",
+     "sourceTitle": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+     "sourceTime": "2027-01-01 02:09 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Actor Sues Grand Theft Auto 6 Makers Over Character's Look",
+     "body": "An actor named George Anthony Richardson has sued the makers of Grand Theft Auto 6, saying that images of a game character, Boobie Ike, look too much like him. Richardson says he took part in motion capture and recording for the game, and that people had commented on the resemblance. He is seeking damages from Rockstar Games, its parent company Take-Two Interactive and another subsidiary, which deny that his likeness was used.",
+     "koTitle": "배우, GTA 6 제작사 상대 닮은꼴 소송",
+     "koBody": "배우 조지 앤서니 리처드슨은 게임 그랜드 테프트 오토 6의 등장인물 부비 아이크의 이미지가 자신을 너무 닮았다며 제작사를 고소했습니다. 리처드슨은 게임의 모션 캡처와 녹음 작업에 참여했고 사람들이 닮은꼴이라는 반응을 보였다고 말합니다. 그는 록스타 게임스와 모회사 테이크투 인터랙티브, 또 다른 자회사에 손해배상을 청구하고 있으며, 회사 측은 그의 초상을 사용하지 않았다고 부인합니다.",
+     "koSents": [
+      "배우 조지 앤서니 리처드슨은 게임 그랜드 테프트 오토 6의 등장인물 부비 아이크의 이미지가 자신을 너무 닮았다며 제작사를 고소했습니다.",
+      "리처드슨은 게임의 모션 캡처와 녹음 작업에 참여했고 사람들이 닮은꼴이라는 반응을 보였다고 말합니다.",
+      "그는 록스타 게임스와 모회사 테이크투 인터랙티브, 또 다른 자회사에 손해배상을 청구하고 있으며, 회사 측은 그의 초상을 사용하지 않았다고 부인합니다."
+     ],
+     "words": [
+      {
+       "w": "resemble",
+       "r": "v. /rɪˈzembl/",
+       "m": "닮다"
+      },
+      {
+       "w": "motion capture",
+       "r": "n. /ˈmoʊʃn ˈkæptʃər/",
+       "m": "모션 캡처"
+      },
+      {
+       "w": "seek",
+       "r": "v. /siːk/",
+       "m": "구하다, 청구하다"
+      },
+      {
+       "w": "damages",
+       "r": "n. /ˈdæmɪdʒɪz/",
+       "m": "손해배상금"
+      },
+      {
+       "w": "subsidiary",
+       "r": "n. /səbˈsɪdieri/",
+       "m": "자회사"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20270101_beginner_1",
+     "date": "2027-01-01",
+     "tag": "IT·과학",
+     "emoji": "🐾",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmx22y85enewo",
+     "sourceTitle": "Wildcats breed in England for first time in a century",
+     "sourceTime": "2027-01-01 01:30 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Critically Endangered Wildcats Breed in England for the First Time in 100 Years",
+     "body": "Wildcats are living and breeding freely in England for the first time since they disappeared from the country more than a century ago. In 2025, landowners and the group Keep It Wild released about 30 wildcats into the Selwood Forest area, which spans Somerset, Wiltshire and north Dorset. The animals were bred in Devon, and some have since been filmed on a farm with their kittens, which look alert and hunt with their mother. Wildcats are critically endangered in Britain, and it is an offence to trap, harm or disturb one without a licence.",
+     "koTitle": "100년 만에 영국 숲에 돌아온 멸종 위기 야생 고양이",
+     "koBody": "영국에서 100년 넘게 전에 사라졌던 야생 고양이가 다시 야생에서 자유롭게 살며 새끼를 낳고 있습니다. 2025년 토지 소유주들과 단체 키프 잇 와일드는 서머셋과 윌트셔, 도싯 북부에 걸친 셀우드 숲 지역에 야생 고양이 약 30마리를 방사했습니다. 이 동물들은 데번에서 길러졌으며, 이후 일부가 농장에서 새끼들과 함께 촬영됐는데 새끼들은 기민해 보이고 어미와 함께 사냥합니다. 야생 고양이는 영국에서 심각한 멸종 위기에 처해 있으며, 허가 없이 잡거나 해치거나 방해하면 범죄입니다.",
+     "koSents": [
+      "영국에서 100년 넘게 전에 사라졌던 야생 고양이가 다시 야생에서 자유롭게 살며 새끼를 낳고 있습니다.",
+      "2025년 토지 소유주들과 단체 키프 잇 와일드는 서머셋과 윌트셔, 도싯 북부에 걸친 셀우드 숲 지역에 야생 고양이 약 30마리를 방사했습니다.",
+      "이 동물들은 데번에서 길러졌으며, 이후 일부가 농장에서 새끼들과 함께 촬영됐는데 새끼들은 기민해 보이고 어미와 함께 사냥합니다.",
+      "야생 고양이는 영국에서 심각한 멸종 위기에 처해 있으며, 허가 없이 잡거나 해치거나 방해하면 범죄입니다."
+     ],
+     "words": [
+      {
+       "w": "critically",
+       "r": "adv. /ˈkrɪtɪkli/",
+       "m": "심각하게, 결정적으로"
+      },
+      {
+       "w": "endangered",
+       "r": "adj. /ɪnˈdeɪndʒərd/",
+       "m": "멸종 위기에 처한"
+      },
+      {
+       "w": "span",
+       "r": "v. /spæn/",
+       "m": "걸치다, 이어지다"
+      },
+      {
+       "w": "alert",
+       "r": "adj. /əˈlɜːrt/",
+       "m": "기민한, 경계하는"
+      },
+      {
+       "w": "offence",
+       "r": "n. /əˈfens/",
+       "m": "범죄, 위법 행위"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20270101_beginner_2",
+     "date": "2027-01-01",
+     "tag": "경제",
+     "emoji": "🚗",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o",
+     "sourceTitle": "Why has the US banned Chinese cars?",
+     "sourceTime": "2027-01-01 00:16 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "US Law Bans the Sale of Chinese Cars Until 2042",
+     "body": "US President Donald Trump has signed a law that bans the import, manufacture and sale of Chinese cars and related technology in the United States until 2042. The law, one of the biggest actions on the car industry by Washington in decades, also covers vehicles from North Korea, Iran and Russia, though China's industry is by far the largest. Lawmakers from both parties backed the ban, arguing that heavily subsidised Chinese companies such as BYD pose an existential threat to American car makers and could even turn cars into surveillance packages on wheels. The ban is largely symbolic for now, because tariffs of more than 100% have already made Chinese cars too expensive for the US market, but China says the law breaks the rules of a market economy.",
+     "koTitle": "미국, 중국산 자동차 수입·생산·판매 2042년까지 금지",
+     "koBody": "도널드 트럼프 미국 대통령이 2042년까지 미국에서 중국산 자동차와 관련 기술의 수입과 생산, 판매를 금지하는 법에 서명했습니다. 수십 년 만에 워싱턴이 자동차 업계에 취한 가장 큰 조치 중 하나인 이 법은 북한과 이란, 러시아 차량에도 적용되지만 중국 자동차 산업이 압도적으로 가장 큽니다. 양당 의원들은 대규모 보조금을 받는 BYD 같은 중국 기업이 미국 자동차 회사에 생존을 건 위협이 되고 자동차를 '바퀴 달린 감시 장치'로 바꿀 수 있다며 이 금지령을 지지했습니다. 100%가 넘는 관세 때문에 당장은 중국산 자동차가 이미 미국 시장에서 너무 비싸져 금지령은 상징적 성격이 크지만, 중국은 이 법이 시장경제 규칙을 어긴다고 말합니다.",
+     "koSents": [
+      "도널드 트럼프 미국 대통령이 2042년까지 미국에서 중국산 자동차와 관련 기술의 수입과 생산, 판매를 금지하는 법에 서명했습니다.",
+      "수십 년 만에 워싱턴이 자동차 업계에 취한 가장 큰 조치 중 하나인 이 법은 북한과 이란, 러시아 차량에도 적용되지만 중국 자동차 산업이 압도적으로 가장 큽니다.",
+      "양당 의원들은 대규모 보조금을 받는 BYD 같은 중국 기업이 미국 자동차 회사에 생존을 건 위협이 되고 자동차를 '바퀴 달린 감시 장치'로 바꿀 수 있다며 이 금지령을 지지했습니다.",
+      "100%가 넘는 관세 때문에 당장은 중국산 자동차가 이미 미국 시장에서 너무 비싸져 금지령은 상징적 성격이 크지만, 중국은 이 법이 시장경제 규칙을 어긴다고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "import",
+       "r": "n. /ˈɪmpɔːrt/",
+       "m": "수입"
+      },
+      {
+       "w": "subsidised",
+       "r": "adj. /ˈsʌbsɪdaɪzd/",
+       "m": "보조금을 받는"
+      },
+      {
+       "w": "existential",
+       "r": "adj. /ˌeɡzɪˈstenʃl/",
+       "m": "존립에 관한, 생존을 건"
+      },
+      {
+       "w": "surveillance",
+       "r": "n. /sɜːrˈveɪləns/",
+       "m": "감시"
+      },
+      {
+       "w": "tariff",
+       "r": "n. /ˈtærɪf/",
+       "m": "관세"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20270101_beginner_3",
+     "date": "2027-01-01",
+     "tag": "문화·스포츠",
+     "emoji": "🎮",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go",
+     "sourceTitle": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+     "sourceTime": "2027-01-01 02:09 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Actor Sues GTA 6 Makers Over Resemblance to Game Character",
+     "body": "An actor has sued the makers of Grand Theft Auto 6, claiming that images of one of the game's characters, Boobie Ike, look substantially like him. George Anthony Richardson says he took part in motion capture scanning and recording for the game, and that the character shows facial, physical and performance features that closely match his own. He is seeking damages from Rockstar Games, its parent company Take-Two Interactive and the subsidiary Take 2 Productions, which denies that his likeness was used, while the actor credited with playing Boobie Ike, Mike Forbs, said on X that he was the real one. Richardson, who is listed in the game's credits among more than 1,000 people as part of the local population, says the casting director told him in an email that his voice alone was in the project and his likeness was not used.",
+     "koTitle": "배우, GTA 6 등장인물 닮은꼴 두고 제작사 고소",
+     "koBody": "한 배우가 게임 그랜드 테프트 오토 6의 등장인물 부비 아이크의 이미지가 자신과 상당히 닮았다며 제작사를 고소했습니다. 조지 앤서니 리처드슨은 게임의 모션 캡처 스캔과 녹음에 참여했으며, 그 등장인물이 자신의 얼굴과 신체, 연기 특징을 닮고 있다고 말합니다. 그는 록스타 게임스와 모회사 테이크투 인터랙티브, 자회사 테이크 2 프로덕션스에 손해배상을 청구하고 있는데 이 회사는 그의 초상 사용을 부인하며, 부비 아이크 역할로 이름이 오른 배우 마이크 포브스는 X에서 자신이 진짜라고 밝혔습니다. 게임 크레딧에 1,000명 넘는 '지역 주민' 중 한 명으로 이름이 오른 리처드슨은 캐스팅 담당자가 이메일로 그의 목소리만 프로젝트에 쓰였고 초상은 쓰이지 않았다고 말했다고 합니다.",
+     "koSents": [
+      "한 배우가 게임 그랜드 테프트 오토 6의 등장인물 부비 아이크의 이미지가 자신과 상당히 닮았다며 제작사를 고소했습니다.",
+      "조지 앤서니 리처드슨은 게임의 모션 캡처 스캔과 녹음에 참여했으며, 그 등장인물이 자신의 얼굴과 신체, 연기 특징을 닮고 있다고 말합니다.",
+      "그는 록스타 게임스와 모회사 테이크투 인터랙티브, 자회사 테이크 2 프로덕션스에 손해배상을 청구하고 있는데 이 회사는 그의 초상 사용을 부인하며, 부비 아이크 역할로 이름이 오른 배우 마이크 포브스는 X에서 자신이 진짜라고 밝혔습니다.",
+      "게임 크레딧에 1,000명 넘는 '지역 주민' 중 한 명으로 이름이 오른 리처드슨은 캐스팅 담당자가 이메일로 그의 목소리만 프로젝트에 쓰였고 초상은 쓰이지 않았다고 말했다고 합니다."
+     ],
+     "words": [
+      {
+       "w": "substantially",
+       "r": "adv. /səbˈstænʃəli/",
+       "m": "상당히, 크게"
+      },
+      {
+       "w": "resemblance",
+       "r": "n. /rɪˈzembləns/",
+       "m": "닮음, 유사성"
+      },
+      {
+       "w": "likeness",
+       "r": "n. /ˈlaɪknəs/",
+       "m": "초상, 외모"
+      },
+      {
+       "w": "credit",
+       "r": "n. /ˈkredɪt/",
+       "m": "크레딧, 제작진 명단"
+      },
+      {
+       "w": "casting",
+       "r": "n. /ˈkæstɪŋ/",
+       "m": "배역 선정, 캐스팅"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20270101_intermediate_1",
+     "date": "2027-01-01",
+     "tag": "IT·과학",
+     "emoji": "🐾",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmx22y85enewo",
+     "sourceTitle": "Wildcats breed in England for first time in a century",
+     "sourceTime": "2027-01-01 01:30 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Wildcats Breed Freely in England for the First Time in More Than a Century",
+     "body": "Wildcats are living and breeding in the wild in England for the first time since they were hunted to extinction there more than a century ago. About 30 of the critically endangered cats were released in 2025 by local landowners and the community interest company Keep It Wild into Selwood Forest, an ancient woodland area across Somerset, Wiltshire and north Dorset. The wildcats were bred in Devon before being moved to Somerset, and wildlife cameras have since filmed adults and kittens near the release site, where the animals are strictly protected. Derek Gow of Keep It Wild said it was good news to return an animal that people had destroyed in the past to a forest that was once its home.",
+     "koTitle": "100여 년 만에 잉글랜드 야생에서 번식하는 야생 고양이",
+     "koBody": "100여 년 전 사냥으로 잉글랜드에서 자취를 감췄던 야생 고양이가 다시 야생에서 살며 새끼를 낳고 있습니다. 심각한 멸종 위기에 처한 이 고양이 약 30마리가 2025년 지역 토지 소유주들과 공동체 이익 기업 키프 잇 와일에 의해 서머셋과 윌트셔, 도싯 북부에 걸친 고대 숲인 셀우드 숲에 방사됐습니다. 야생 고양이들은 데번에서 길러진 뒤 서머셋으로 옮겨졌고, 이후 방사 지점 인근에서 야생동물 카메라에 성체와 새끼들이 찍혔으며 이 동물들은 엄격히 보호받고 있습니다. 키프 잇 와일의 데릭 고우는 과거에 사람들이 없앤 동물을 한때 서식지였던 숲으로 되돌려 보내는 것은 기쁜 소식이라고 말했습니다.",
+     "koSents": [
+      "100여 년 전 사냥으로 잉글랜드에서 자취를 감췄던 야생 고양이가 다시 야생에서 살며 새끼를 낳고 있습니다.",
+      "심각한 멸종 위기에 처한 이 고양이 약 30마리가 2025년 지역 토지 소유주들과 공동체 이익 기업 키프 잇 와일에 의해 서머셋과 윌트셔, 도싯 북부에 걸친 고대 숲인 셀우드 숲에 방사됐습니다.",
+      "야생 고양이들은 데번에서 길러진 뒤 서머셋으로 옮겨졌고, 이후 방사 지점 인근에서 야생동물 카메라에 성체와 새끼들이 찍혔으며 이 동물들은 엄격히 보호받고 있습니다.",
+      "키프 잇 와일의 데릭 고우는 과거에 사람들이 없앤 동물을 한때 서식지였던 숲으로 되돌려 보내는 것은 기쁜 소식이라고 말했습니다."
+     ],
+     "words": [
+      {
+       "w": "extinction",
+       "r": "n. /ɪkˈstɪŋkʃn/",
+       "m": "멸종"
+      },
+      {
+       "w": "woodland",
+       "r": "n. /ˈwʊdlənd/",
+       "m": "숲, 삼림지"
+      },
+      {
+       "w": "strictly",
+       "r": "adv. /ˈstrɪktli/",
+       "m": "엄격히"
+      },
+      {
+       "w": "destroy",
+       "r": "v. /dɪˈstrɔɪ/",
+       "m": "없애다, 파괴하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20270101_intermediate_2",
+     "date": "2027-01-01",
+     "tag": "경제",
+     "emoji": "🚗",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o",
+     "sourceTitle": "Why has the US banned Chinese cars?",
+     "sourceTime": "2027-01-01 00:16 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Trump Signs Law Banning Chinese Cars From the US Market Until 2042",
+     "body": "President Donald Trump has signed legislation that bans the import, manufacture and sale of Chinese cars and related technology in the United States until 2042, in one of the most significant actions on the car industry by Washington in decades. The law also applies to vehicles from North Korea, Iran and Russia, although China's car industry is by far the largest, and it passed with rare bipartisan support from lawmakers such as Republican John Moolenaar and Democrat Elissa Slotkin. Supporters, joined by General Motors and the United Auto Workers union, argued that heavily subsidised Chinese makers like BYD pose an existential threat and could turn cars into surveillance packages on wheels that gather data on Americans. The ban is largely symbolic because tariffs of more than 100% have already shut Chinese cars out of the US market, but analysts say Beijing still wants access to the world's largest economy, while China's foreign ministry says Washington has politicised trade issues.",
+     "koTitle": "트럼프, 2042년까지 중국산 자동차 미국 판매 금지 법안 서명",
+     "koBody": "도널드 트럼프 대통령은 2042년까지 미국에서 중국산 자동차와 관련 기술의 수입과 생산, 판매를 금지하는 법안에 서명했으며, 이는 수십 년 만에 워싱턴이 자동차 업계에 취한 가장 중요한 조치 중 하나입니다. 이 법은 북한과 이란, 러시아 차량에도 적용되지만 중국 자동차 산업이 압도적으로 가장 크며, 공화당의 존 뮬레나와 민주당의 엘리사 슬롯킨 같은 의원들의 드문 초당적 지지로 통과했습니다. 제너럴모터스와 전미자동차노동조합도 힘을 보탠 지지자들은 대규모 보조금을 받는 BYD 같은 중국 기업이 생존을 건 위협이 되며 자동차를 미국인 정보를 수집하는 '바퀴 달린 감시 장치'로 바꿀 수 있다고 주장했습니다. 100%가 넘는 관세로 이미 중국산 자동차가 미국 시장에서 밀려나 있어 이 금지령은 상징적 성격이 크지만, 전문가들은 중국이 여전히 세계 최대 경제권 진출을 원한다고 말하며 중국 외교부는 워싱턴이 무역 문제를 정치화했다고 비판합니다.",
+     "koSents": [
+      "도널드 트럼프 대통령은 2042년까지 미국에서 중국산 자동차와 관련 기술의 수입과 생산, 판매를 금지하는 법안에 서명했으며, 이는 수십 년 만에 워싱턴이 자동차 업계에 취한 가장 중요한 조치 중 하나입니다.",
+      "이 법은 북한과 이란, 러시아 차량에도 적용되지만 중국 자동차 산업이 압도적으로 가장 크며, 공화당의 존 뮬레나와 민주당의 엘리사 슬롯킨 같은 의원들의 드문 초당적 지지로 통과했습니다.",
+      "제너럴모터스와 전미자동차노동조합도 힘을 보탠 지지자들은 대규모 보조금을 받는 BYD 같은 중국 기업이 생존을 건 위협이 되며 자동차를 미국인 정보를 수집하는 '바퀴 달린 감시 장치'로 바꿀 수 있다고 주장했습니다.",
+      "100%가 넘는 관세로 이미 중국산 자동차가 미국 시장에서 밀려나 있어 이 금지령은 상징적 성격이 크지만, 전문가들은 중국이 여전히 세계 최대 경제권 진출을 원한다고 말하며 중국 외교부는 워싱턴이 무역 문제를 정치화했다고 비판합니다."
+     ],
+     "words": [
+      {
+       "w": "legislation",
+       "r": "n. /ˌledʒɪsˈleɪʃn/",
+       "m": "법안, 입법"
+      },
+      {
+       "w": "bipartisan",
+       "r": "adj. /ˌbaɪˈpɑːrtɪzən/",
+       "m": "초당적인"
+      },
+      {
+       "w": "symbolic",
+       "r": "adj. /sɪmˈbɑːlɪk/",
+       "m": "상징적인"
+      },
+      {
+       "w": "access",
+       "r": "n. /ˈækses/",
+       "m": "접근, 진출"
+      },
+      {
+       "w": "politicise",
+       "r": "v. /pəˈlɪtɪsaɪz/",
+       "m": "정치화하다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20270101_intermediate_3",
+     "date": "2027-01-01",
+     "tag": "문화·스포츠",
+     "emoji": "🎮",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go",
+     "sourceTitle": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+     "sourceTime": "2027-01-01 02:09 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Actor Sues Rockstar and Take-Two Over GTA 6 Character's Resemblance",
+     "body": "An actor has sued the makers of Grand Theft Auto 6, claiming that images of a character called Boobie Ike bear a substantial resemblance to him and that his face and performance were used without permission. George Anthony Richardson says he took part in motion capture scanning and recording for the game, and that he signed contracts with Take 2 Productions in 2022 and 2023 that called him a principal performer while also listing him as part of the local population. He is seeking unspecified damages from Rockstar Games, its parent company Take-Two Interactive and Take 2 Productions, which denied that his likeness had been used, while the actor credited with the role, Mike Forbs, wrote on X that he was the real Boobie Ike. According to the filing, the game's casting director told Richardson in an email in June 2026 that his likeness was not being used at all and that his voice alone was in the project, and Take-Two's lawyers said early in December that he had been paid in full.",
+     "koTitle": "배우, GTA 6 등장인물 닮은꼴로 록스타·테이크투 고소",
+     "koBody": "한 배우가 게임 그랜드 테프트 오토 6의 등장인물 부비 아이크의 이미지가 자신과 상당히 닮았고 자신의 얼굴과 연기가 허락 없이 쓰였다며 제작사를 고소했습니다. 조지 앤서니 리처드슨은 게임의 모션 캡처 스캔과 녹음에 참여했으며, 2022년과 2023년 테이크 2 프로덕션스와 맺은 계약이 그를 주연 연기자로 부르면서 동시에 '지역 주민'으로도 올렸다고 말합니다. 그는 록스타 게임스와 모회사 테이크투 인터랙티브, 테이크 2 프로덕션스에 액수를 밝히지 않은 손해배상을 청구하고 있는데 이 회사는 그의 초상 사용을 부인했고, 해당 역할로 이름이 오른 배우 마이크 포브스는 X에 자신이 진짜 부비 아이크라고 썼습니다. 소장에 따르면 게임의 캐스팅 담당자는 2026년 6월 이메일로 리처드슨에게 그의 초상은 전혀 쓰이지 않았고 목소리만 프로젝트에 들어갔다고 말했으며, 테이크투 측 변호사들은 12월 초 그가 대금을 전액 받았다고 말했습니다.",
+     "koSents": [
+      "한 배우가 게임 그랜드 테프트 오토 6의 등장인물 부비 아이크의 이미지가 자신과 상당히 닮았고 자신의 얼굴과 연기가 허락 없이 쓰였다며 제작사를 고소했습니다.",
+      "조지 앤서니 리처드슨은 게임의 모션 캡처 스캔과 녹음에 참여했으며, 2022년과 2023년 테이크 2 프로덕션스와 맺은 계약이 그를 주연 연기자로 부르면서 동시에 '지역 주민'으로도 올렸다고 말합니다.",
+      "그는 록스타 게임스와 모회사 테이크투 인터랙티브, 테이크 2 프로덕션스에 액수를 밝히지 않은 손해배상을 청구하고 있는데 이 회사는 그의 초상 사용을 부인했고, 해당 역할로 이름이 오른 배우 마이크 포브스는 X에 자신이 진짜 부비 아이크라고 썼습니다.",
+      "소장에 따르면 게임의 캐스팅 담당자는 2026년 6월 이메일로 리처드슨에게 그의 초상은 전혀 쓰이지 않았고 목소리만 프로젝트에 들어갔다고 말했으며, 테이크투 측 변호사들은 12월 초 그가 대금을 전액 받았다고 말했습니다."
+     ],
+     "words": [
+      {
+       "w": "bear",
+       "r": "v. /ber/",
+       "m": "(닮음을) 지니다, 가지다"
+      },
+      {
+       "w": "unspecified",
+       "r": "adj. /ˌʌnˈspesɪfaɪd/",
+       "m": "명시되지 않은"
+      },
+      {
+       "w": "principal",
+       "r": "adj. /ˈprɪnsəpl/",
+       "m": "주요한, 주연의"
+      },
+      {
+       "w": "filing",
+       "r": "n. /ˈfaɪlɪŋ/",
+       "m": "소장, 제출 서류"
+      },
+      {
+       "w": "permission",
+       "r": "n. /pərˈmɪʃn/",
+       "m": "허가, 허락"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20270101_advanced_1",
+     "date": "2027-01-01",
+     "tag": "IT·과학",
+     "emoji": "🐾",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmx22y85enewo",
+     "sourceTitle": "Wildcats breed in England for first time in a century",
+     "sourceTime": "2027-01-01 01:30 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Critically Endangered Wildcats Are Breeding in England Again After a Century",
+     "body": "Wildcats are living and breeding freely in England for the first time since the species was driven to extinction there more than a century ago, conservationists say. About 30 wildcats bred in Devon were released in 2025 by a group of landowners and the community interest company Keep It Wild into the Selwood Forest area, which stretches across Somerset, Wiltshire and north Dorset and was once part of the animal's historic home. The species, which is native to Britain and has lived here since the last Ice Age, was hunted in the 1600s to stop it killing valuable rabbits, and today it is critically endangered in Britain and strictly protected, so trapping, harming or disturbing one without a licence is an offence. Derek Gow of Keep It Wild said wildlife cameras had filmed wildcats and their kittens hunting with their mother on a farm near the release site, and that a healthy countryside needs its predators, which also hunt voles, mice and rats. The Selwood Wildcat Group, which is monitoring the cats with wildlife cameras, hopes they could, like pine martens, prove to be enemies of grey squirrels and one day reduce them enough to let red squirrels return, and it has asked anyone who spots a wildcat to report the date, location and a photograph.",
+     "koTitle": "100년 만에 잉글랜드에서 다시 번식하는 멸종 위기 야생 고양이",
+     "koBody": "보전 활동가들은 100여 년 전 잉글랜드에서 멸종으로 내몰렸던 야생 고양이가 다시 야생에서 자유롭게 살며 새끼를 낳고 있다고 말합니다. 데번에서 길러진 야생 고양이 약 30마리가 2025년 토지 소유주 단체와 공동체 이익 기업 키프 잇 와일에 의해 셀우드 숲 지역에 방사됐으며, 이곳은 서머셋과 윌트셔, 도싯 북부에 걸쳐 있고 한때 이 동물의 옛 서식지였습니다. 영국 토종으로 마지막 빙하기 이후 이곳에 살아온 이 종은 1600년대에 값진 토끼를 잡지 못하게 하려고 사냥됐으며, 오늘날 영국에서 심각한 멸종 위기에 처해 엄격히 보호되어 허가 없이 잡거나 해치거나 방해하는 것은 범죄입니다. 키프 잇 와일의 데릭 고우는 야생동물 카메라가 방사 지점 인근 농장에서 어미와 함께 사냥하는 야생 고양이와 새끼들을 담았으며, 들쥐와 생쥐, 쥐도 잡아먹는 포식자가 건강한 시골에 꼭 필요하다고 말했습니다. 야생동물 카메라로 고양이들을 관찰하는 셀우드 야생 고양이 그룹은 이들이 담비처럼 회색 다람쥐의 적이 되어 언젠가 개체 수를 줄여 청설모가 돌아오게 하길 바라며, 야생 고양이를 본 사람은 날짜와 장소, 사진을 알려 달라고 요청했습니다.",
+     "koSents": [
+      "보전 활동가들은 100여 년 전 잉글랜드에서 멸종으로 내몰렸던 야생 고양이가 다시 야생에서 자유롭게 살며 새끼를 낳고 있다고 말합니다.",
+      "데번에서 길러진 야생 고양이 약 30마리가 2025년 토지 소유주 단체와 공동체 이익 기업 키프 잇 와일에 의해 셀우드 숲 지역에 방사됐으며, 이곳은 서머셋과 윌트셔, 도싯 북부에 걸쳐 있고 한때 이 동물의 옛 서식지였습니다.",
+      "영국 토종으로 마지막 빙하기 이후 이곳에 살아온 이 종은 1600년대에 값진 토끼를 잡지 못하게 하려고 사냥됐으며, 오늘날 영국에서 심각한 멸종 위기에 처해 엄격히 보호되어 허가 없이 잡거나 해치거나 방해하는 것은 범죄입니다.",
+      "키프 잇 와일의 데릭 고우는 야생동물 카메라가 방사 지점 인근 농장에서 어미와 함께 사냥하는 야생 고양이와 새끼들을 담았으며, 들쥐와 생쥐, 쥐도 잡아먹는 포식자가 건강한 시골에 꼭 필요하다고 말했습니다.",
+      "야생동물 카메라로 고양이들을 관찰하는 셀우드 야생 고양이 그룹은 이들이 담비처럼 회색 다람쥐의 적이 되어 언젠가 개체 수를 줄여 청설모가 돌아오게 하길 바라며, 야생 고양이를 본 사람은 날짜와 장소, 사진을 알려 달라고 요청했습니다."
+     ],
+     "words": [
+      {
+       "w": "conservationist",
+       "r": "n. /ˌkɑːnsərˈveɪʃənɪst/",
+       "m": "자연 보전 활동가"
+      },
+      {
+       "w": "native",
+       "r": "adj. /ˈneɪtɪv/",
+       "m": "토종의, 원산의"
+      },
+      {
+       "w": "predator",
+       "r": "n. /ˈpredətər/",
+       "m": "포식자, 천적"
+      },
+      {
+       "w": "marten",
+       "r": "n. /ˈmɑːrtn/",
+       "m": "담비류"
+      },
+      {
+       "w": "spot",
+       "r": "v. /spɑːt/",
+       "m": "발견하다, 눈에 띄다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20270101_advanced_2",
+     "date": "2027-01-01",
+     "tag": "경제",
+     "emoji": "🚗",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o",
+     "sourceTitle": "Why has the US banned Chinese cars?",
+     "sourceTime": "2027-01-01 00:16 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "US Bans Chinese Cars Until 2042 as Lawmakers Warn of an Existential Threat",
+     "body": "President Donald Trump has signed one of the most significant pieces of car industry legislation in decades, banning the import, manufacture and sale of Chinese cars and related technology in the United States until 2042, just ahead of an end-of-year deadline. The law, which also covers vehicles from North Korea, Iran and Russia, followed months of campaigning by lawmakers from both parties who argued that domestic firms such as General Motors needed protection from an extinction-level threat posed by Chinese manufacturers like BYD. Sponsors of the Connected Vehicle Security Act, including Republican Bernie Moreno and Democrat Elissa Slotkin, said China's heavy state subsidies put other economies at risk and alleged that Chinese cars act as surveillance packages on wheels, while the United Auto Workers union also backed the law. In practice the ban is largely symbolic, because tariffs of more than 100% have already made Chinese vehicles prohibitively expensive in the US, and BYD says it is successful without the American market while focusing on Europe and the UK. Even so, analysts say Beijing covets access to the world's largest economy, where rivals such as Zeekr offer more range and interior features than a Tesla Model Y, and China's foreign ministry said Washington had politicised trade issues, while Honda's president warned that Japanese car makers have no chance against Chinese competition.",
+     "koTitle": "의원들 '생존 위협' 경고…미국, 2042년까지 중국산 자동차 금지",
+     "koBody": "도널드 트럼프 대통령은 수십 년 만에 자동차 업계에 가장 중요한 법안 중 하나에 서명해 2042년까지 미국에서 중국산 자동차와 관련 기술의 수입과 생산, 판매를 금지했으며, 이는 연말 기한을 앞두고 이뤄졌습니다. 북한과 이란, 러시아 차량에도 적용되는 이 법은 제너럴모터스 같은 미국 기업이 BYD 같은 중국 제조사의 '종말급 위협'으로부터 보호받아야 한다고 주장한 양당 의원들의 수개월간 운동 끝에 나왔습니다. 버니 모레노 공화당 의원과 엘리사 슬롯킨 민주당 의원 등 '커넥티드 차량 보안법' 발의자들은 중국의 막대한 국가 보조금이 다른 경제를 위험에 빠뜨린다며 중국산 자동차가 '바퀴 달린 감시 장치' 역할을 한다고 주장했고, 전미자동차노동조합도 법안을 지지했습니다. 실제로는 100%가 넘는 관세로 중국산 차량이 이미 미국에서 살 수 없을 만큼 비싸졌고 BYD도 유럽과 영국에 집중하며 미국 시장 없이도 성공하고 있다고 밝혀 이 금지령은 상징적 성격이 큽니다. 그럼에도 전문가들은 중국이 세계 최대 경제권 진출을 갈망하고 있다고 말하며, 이 시장에서는 지커 같은 경쟁사가 테슬라 모델 Y보다 주행거리와 실내 기능이 더 좋고, 중국 외교부는 워싱턴이 무역 문제를 정치화했다고 말했으며 혼다 회장은 일본 자동차 회사들이 중국 경쟁에 이길 가망이 없다고 경고했습니다.",
+     "koSents": [
+      "도널드 트럼프 대통령은 수십 년 만에 자동차 업계에 가장 중요한 법안 중 하나에 서명해 2042년까지 미국에서 중국산 자동차와 관련 기술의 수입과 생산, 판매를 금지했으며, 이는 연말 기한을 앞두고 이뤄졌습니다.",
+      "북한과 이란, 러시아 차량에도 적용되는 이 법은 제너럴모터스 같은 미국 기업이 BYD 같은 중국 제조사의 '종말급 위협'으로부터 보호받아야 한다고 주장한 양당 의원들의 수개월간 운동 끝에 나왔습니다.",
+      "버니 모레노 공화당 의원과 엘리사 슬롯킨 민주당 의원 등 '커넥티드 차량 보안법' 발의자들은 중국의 막대한 국가 보조금이 다른 경제를 위험에 빠뜨린다며 중국산 자동차가 '바퀴 달린 감시 장치' 역할을 한다고 주장했고, 전미자동차노동조합도 법안을 지지했습니다.",
+      "실제로는 100%가 넘는 관세로 중국산 차량이 이미 미국에서 살 수 없을 만큼 비싸졌고 BYD도 유럽과 영국에 집중하며 미국 시장 없이도 성공하고 있다고 밝혀 이 금지령은 상징적 성격이 큽니다.",
+      "그럼에도 전문가들은 중국이 세계 최대 경제권 진출을 갈망하고 있다고 말하며, 이 시장에서는 지커 같은 경쟁사가 테슬라 모델 Y보다 주행거리와 실내 기능이 더 좋고, 중국 외교부는 워싱턴이 무역 문제를 정치화했다고 말했으며 혼다 회장은 일본 자동차 회사들이 중국 경쟁에 이길 가망이 없다고 경고했습니다."
+     ],
+     "words": [
+      {
+       "w": "extinction-level",
+       "r": "adj. /ɪkˈstɪŋkʃn ˈlevl/",
+       "m": "종말급의, 멸종 수준의"
+      },
+      {
+       "w": "subsidy",
+       "r": "n. /ˈsʌbsədi/",
+       "m": "보조금"
+      },
+      {
+       "w": "prohibitively",
+       "r": "adv. /prəˈhɪbətɪvli/",
+       "m": "엄청나게, 감당 못 할 만큼"
+      },
+      {
+       "w": "covet",
+       "r": "v. /ˈkʌvət/",
+       "m": "갈망하다, 탐내다"
+      },
+      {
+       "w": "pose",
+       "r": "v. /poʊz/",
+       "m": "제기하다, 일으키다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20270101_advanced_3",
+     "date": "2027-01-01",
+     "tag": "문화·스포츠",
+     "emoji": "🎮",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go",
+     "sourceTitle": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+     "sourceTime": "2027-01-01 02:09 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Actor Sues GTA 6 Makers Over Likeness of Vice City 'Legend' Boobie Ike",
+     "body": "An actor who worked on Grand Theft Auto 6 has sued its makers, claiming that images of one of the game's characters, described by Rockstar Games as a local Vice City legend called Boobie Ike, bear facial, physical and performance characteristics that substantially correspond to his own. George Anthony Richardson says he took part in motion capture preparation, scanning and recording for the game, and that his 2022 and 2023 contracts with Take 2 Productions named him a principal performer while also billing him among the local population, a group of more than 1,000 people in the credits. He is seeking unspecified damages from Rockstar, its parent company Take-Two Interactive and Take 2 Productions for injury to his commercial interests and the loss of professional opportunities, while the companies deny that his likeness was used and the actor officially credited as Boobie Ike, Mike Forbs, posted on X that he was the real one. The filing quotes a June 2026 email from the game's casting director telling Richardson that his likeness was not being used in the project in any way and that his voice alone was in it, and it says Take-Two's lawyers told him in early December that he had been paid in full. In a follow-up statement, Richardson said he does not claim he should have been credited as Boobie Ike, since that credit belongs to Mike Forbs, and that his claims stem only from the alleged use of his likeness in certain images and a possible credit breach, in a case that follows a blockbuster launch in November that earned $3.8bn on its first full day.",
+     "koTitle": "배우, GTA 6 '전설' 부비 아이크 초상권 두고 제작사 고소",
+     "koBody": "그랜드 테프트 오토 6 작업에 참여했던 한 배우가, 록스타 게임스가 '비사이티의 지역 전설'이라고 소개한 등장인물 부비 아이크의 이미지가 자신의 얼굴과 신체, 연기 특징과 상당히 일치한다며 제작사를 고소했습니다. 조지 앤서니 리처드슨은 게임의 모션 캡처 준비와 스캔, 녹음에 참여했으며, 2022년과 2023년 테이크 2 프로덕션스와 맺은 계약이 그를 주연 연기자로 명시하면서 동시에 크레딧에 1,000명 넘는 사람들이 오른 '지역 주민'으로도 올렸다고 말합니다. 그는 상업적 이익 침해와 직업적 기회 상실을 이유로 록스타와 모회사 테이크투 인터랙티브, 테이크 2 프로덕션스에 구체적인 액수를 밝히지 않은 손해배상을 청구하고 있으며, 회사들은 그의 초상 사용을 부인하고 공식적으로 부비 아이크 역할을 맡은 배우 마이크 포브스는 X에 자신이 진짜라고 올렸습니다. 소장에는 게임 캐스팅 담당자가 2026년 6월 이메일로 리처드슨에게 그의 초상은 어떤 식으로도 프로젝트에 쓰이지 않았고 목소리만 들어갔다고 말한 내용이 인용돼 있으며, 테이크투 측 변호사들이 12월 초 그가 대금을 전액 받았다고 말했다고 적혀 있습니다. 이어진 성명에서 리처드슨은 부비 아이크로 크레딧에 올라야 한다고 주장하는 것이 아니라며 그 공은 마이크 포브스의 것이라고 밝혔고, 자신의 주장은 특정 이미지에 자신의 초상이 쓰였다는 혐의와 크레딧 위반 가능성에서만 나온 것이라고 했으며, 이 소송은 11월 출시 첫날에만 38억 달러를 벌어들인 대작 게임 이후 나왔습니다.",
+     "koSents": [
+      "그랜드 테프트 오토 6 작업에 참여했던 한 배우가, 록스타 게임스가 '비사이티의 지역 전설'이라고 소개한 등장인물 부비 아이크의 이미지가 자신의 얼굴과 신체, 연기 특징과 상당히 일치한다며 제작사를 고소했습니다.",
+      "조지 앤서니 리처드슨은 게임의 모션 캡처 준비와 스캔, 녹음에 참여했으며, 2022년과 2023년 테이크 2 프로덕션스와 맺은 계약이 그를 주연 연기자로 명시하면서 동시에 크레딧에 1,000명 넘는 사람들이 오른 '지역 주민'으로도 올렸다고 말합니다.",
+      "그는 상업적 이익 침해와 직업적 기회 상실을 이유로 록스타와 모회사 테이크투 인터랙티브, 테이크 2 프로덕션스에 구체적인 액수를 밝히지 않은 손해배상을 청구하고 있으며, 회사들은 그의 초상 사용을 부인하고 공식적으로 부비 아이크 역할을 맡은 배우 마이크 포브스는 X에 자신이 진짜라고 올렸습니다.",
+      "소장에는 게임 캐스팅 담당자가 2026년 6월 이메일로 리처드슨에게 그의 초상은 어떤 식으로도 프로젝트에 쓰이지 않았고 목소리만 들어갔다고 말한 내용이 인용돼 있으며, 테이크투 측 변호사들이 12월 초 그가 대금을 전액 받았다고 말했다고 적혀 있습니다.",
+      "이어진 성명에서 리처드슨은 부비 아이크로 크레딧에 올라야 한다고 주장하는 것이 아니라며 그 공은 마이크 포브스의 것이라고 밝혔고, 자신의 주장은 특정 이미지에 자신의 초상이 쓰였다는 혐의와 크레딧 위반 가능성에서만 나온 것이라고 했으며, 이 소송은 11월 출시 첫날에만 38억 달러를 벌어들인 대작 게임 이후 나왔습니다."
+     ],
+     "words": [
+      {
+       "w": "correspond",
+       "r": "v. /ˌkɔːrəˈspɑːnd/",
+       "m": "일치하다, 해당하다"
+      },
+      {
+       "w": "commercial",
+       "r": "adj. /kəˈmɜːrʃl/",
+       "m": "상업적인"
+      },
+      {
+       "w": "alleged",
+       "r": "adj. /əˈledʒd/",
+       "m": "혐의가 있는, 주장된"
+      },
+      {
+       "w": "breach",
+       "r": "n. /briːtʃ/",
+       "m": "위반, 침해"
+      },
+      {
+       "w": "blockbuster",
+       "r": "n. /ˈblɑːkbʌstər/",
+       "m": "대작, 흥행작"
+      }
+     ]
+    }
+   ]
+  },
   "2026-12-31": {
    "starter": [
     {
