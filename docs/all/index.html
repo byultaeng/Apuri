@@ -1835,7 +1835,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v194-a5996ef6bd85';
+const APP_VERSION = 'lang-study-v195-924b5221c063';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -23607,7 +23607,8 @@ DATA.ena.quizPool = [{"id": "enaq1", "q": "It was the caveat ___ changed our dec
       ] }
     }
   };
-  Object.keys(X).forEach(function (lang) {
+  /* fluentia-en-conv-v22: 영어 문법을 실전 회화 패턴으로 전면 개편 — Day별 구성을 자체 완결(3~5개)로 유지하도록 옛 5개 확장 자동 주입 비활성화 */
+  if (false) Object.keys(X).forEach(function (lang) {
     if (!DATA[lang] || !DATA[lang].days) return;
     Object.keys(X[lang]).forEach(function (d) {
       var day = DATA[lang].days[d];
