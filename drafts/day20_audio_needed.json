@@ -1,0 +1,3179 @@
+{
+ "day": 20,
+ "date": "2027-01-03",
+ "note": "Fluentia Day 20 오디오 항목(EN 100 × US/GB = 200클립 + EN 문법 예문 gdx 50 + JP 100, 정답 문장 듣기 qlx_en 75·qlx_jp 74 별도).",
+ "voices": {
+  "en_us": "Aoede",
+  "en_gb": "en-gb-assistant-3",
+  "jp": "ja-jp-assistant-1"
+ },
+ "counts": {
+  "en": 100,
+  "jp": 100,
+  "clips": 200
+ },
+ "groups": [
+  {
+   "lang": "en",
+   "level": "enz",
+   "kind": "word",
+   "count": 10,
+   "ids": [
+    "enzw191",
+    "enzw192",
+    "enzw193",
+    "enzw194",
+    "enzw195",
+    "enzw196",
+    "enzw197",
+    "enzw198",
+    "enzw199",
+    "enzw200"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "kind": "sent",
+   "count": 10,
+   "ids": [
+    "enzs155",
+    "enzs156",
+    "enzs157",
+    "enzs158",
+    "enzs159",
+    "enzs160",
+    "enzs161",
+    "enzs162",
+    "enzs163",
+    "enzs164"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "kind": "word",
+   "count": 10,
+   "ids": [
+    "eniw191",
+    "eniw192",
+    "eniw193",
+    "eniw194",
+    "eniw195",
+    "eniw196",
+    "eniw197",
+    "eniw198",
+    "eniw199",
+    "eniw200"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "kind": "sent",
+   "count": 10,
+   "ids": [
+    "enis155",
+    "enis156",
+    "enis157",
+    "enis158",
+    "enis159",
+    "enis160",
+    "enis161",
+    "enis162",
+    "enis163",
+    "enis164"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "kind": "word",
+   "count": 10,
+   "ids": [
+    "ew291",
+    "ew292",
+    "ew293",
+    "ew294",
+    "ew295",
+    "ew296",
+    "ew297",
+    "ew298",
+    "ew299",
+    "ew300"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "kind": "sent",
+   "count": 10,
+   "ids": [
+    "es163",
+    "es164",
+    "es165",
+    "es166",
+    "es167",
+    "es168",
+    "es169",
+    "es170",
+    "es171",
+    "es172"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "kind": "word",
+   "count": 10,
+   "ids": [
+    "enmw191",
+    "enmw192",
+    "enmw193",
+    "enmw194",
+    "enmw195",
+    "enmw196",
+    "enmw197",
+    "enmw198",
+    "enmw199",
+    "enmw200"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "kind": "sent",
+   "count": 10,
+   "ids": [
+    "enms155",
+    "enms156",
+    "enms157",
+    "enms158",
+    "enms159",
+    "enms160",
+    "enms161",
+    "enms162",
+    "enms163",
+    "enms164"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "kind": "word",
+   "count": 10,
+   "ids": [
+    "enaw191",
+    "enaw192",
+    "enaw193",
+    "enaw194",
+    "enaw195",
+    "enaw196",
+    "enaw197",
+    "enaw198",
+    "enaw199",
+    "enaw200"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "kind": "sent",
+   "count": 10,
+   "ids": [
+    "enas155",
+    "enas156",
+    "enas157",
+    "enas158",
+    "enas159",
+    "enas160",
+    "enas161",
+    "enas162",
+    "enas163",
+    "enas164"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "kind": "word",
+   "count": 10,
+   "ids": [
+    "n5w191",
+    "n5w192",
+    "n5w193",
+    "n5w194",
+    "n5w195",
+    "n5w196",
+    "n5w197",
+    "n5w198",
+    "n5w199",
+    "n5w200"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "kind": "sent",
+   "count": 10,
+   "ids": [
+    "n5s155",
+    "n5s156",
+    "n5s157",
+    "n5s158",
+    "n5s159",
+    "n5s160",
+    "n5s161",
+    "n5s162",
+    "n5s163",
+    "n5s164"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "kind": "word",
+   "count": 10,
+   "ids": [
+    "n4w191",
+    "n4w192",
+    "n4w193",
+    "n4w194",
+    "n4w195",
+    "n4w196",
+    "n4w197",
+    "n4w198",
+    "n4w199",
+    "n4w200"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "kind": "sent",
+   "count": 10,
+   "ids": [
+    "n4s155",
+    "n4s156",
+    "n4s157",
+    "n4s158",
+    "n4s159",
+    "n4s160",
+    "n4s161",
+    "n4s162",
+    "n4s163",
+    "n4s164"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "kind": "word",
+   "count": 10,
+   "ids": [
+    "n3w191",
+    "n3w192",
+    "n3w193",
+    "n3w194",
+    "n3w195",
+    "n3w196",
+    "n3w197",
+    "n3w198",
+    "n3w199",
+    "n3w200"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "kind": "sent",
+   "count": 10,
+   "ids": [
+    "n3s155",
+    "n3s156",
+    "n3s157",
+    "n3s158",
+    "n3s159",
+    "n3s160",
+    "n3s161",
+    "n3s162",
+    "n3s163",
+    "n3s164"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "kind": "word",
+   "count": 10,
+   "ids": [
+    "n2w191",
+    "n2w192",
+    "n2w193",
+    "n2w194",
+    "n2w195",
+    "n2w196",
+    "n2w197",
+    "n2w198",
+    "n2w199",
+    "n2w200"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "kind": "sent",
+   "count": 10,
+   "ids": [
+    "n2s155",
+    "n2s156",
+    "n2s157",
+    "n2s158",
+    "n2s159",
+    "n2s160",
+    "n2s161",
+    "n2s162",
+    "n2s163",
+    "n2s164"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "kind": "word",
+   "count": 10,
+   "ids": [
+    "jw191",
+    "jw192",
+    "jw193",
+    "jw194",
+    "jw195",
+    "jw196",
+    "jw197",
+    "jw198",
+    "jw199",
+    "jw200"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "kind": "sent",
+   "count": 10,
+   "ids": [
+    "js160",
+    "js161",
+    "js162",
+    "js163",
+    "js164",
+    "js165",
+    "js166",
+    "js167",
+    "js168",
+    "js169"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "word",
+   "id": "enzw191",
+   "display": "bank",
+   "tts_text": "bank",
+   "meaning": "은행",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzw191",
+    "enzw191_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "word",
+   "id": "enzw192",
+   "display": "ATM",
+   "tts_text": "ATM",
+   "meaning": "현금자동입출금기",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzw192",
+    "enzw192_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "word",
+   "id": "enzw193",
+   "display": "yen",
+   "tts_text": "yen",
+   "meaning": "엔(일본 돈)",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzw193",
+    "enzw193_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "word",
+   "id": "enzw194",
+   "display": "dollar",
+   "tts_text": "dollar",
+   "meaning": "달러",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzw194",
+    "enzw194_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "word",
+   "id": "enzw195",
+   "display": "rate",
+   "tts_text": "rate",
+   "meaning": "환율",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzw195",
+    "enzw195_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "word",
+   "id": "enzw196",
+   "display": "wallet",
+   "tts_text": "wallet",
+   "meaning": "지갑",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzw196",
+    "enzw196_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "word",
+   "id": "enzw197",
+   "display": "teller",
+   "tts_text": "teller",
+   "meaning": "(은행) 창구 직원",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzw197",
+    "enzw197_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "word",
+   "id": "enzw198",
+   "display": "machine",
+   "tts_text": "machine",
+   "meaning": "기계",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzw198",
+    "enzw198_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "word",
+   "id": "enzw199",
+   "display": "press",
+   "tts_text": "press",
+   "meaning": "누르다",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzw199",
+    "enzw199_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "word",
+   "id": "enzw200",
+   "display": "insert",
+   "tts_text": "insert",
+   "meaning": "넣다, 집어넣다",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzw200",
+    "enzw200_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "sent",
+   "id": "enzs155",
+   "tts_text": "Excuse me, where is the nearest bank?",
+   "translation": "실례합니다, 가까운 은행이 어디예요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzs155",
+    "enzs155_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "sent",
+   "id": "enzs156",
+   "tts_text": "Do you know where the nearest bank is?",
+   "translation": "가까운 은행이 어디인지 아세요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzs156",
+    "enzs156_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "sent",
+   "id": "enzs157",
+   "tts_text": "Where can I change money at the airport?",
+   "translation": "공항에서는 환전을 어디서 해요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzs157",
+    "enzs157_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "sent",
+   "id": "enzs158",
+   "tts_text": "Is there a place where I can change money?",
+   "translation": "환전할 수 있는 곳이 있나요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzs158",
+    "enzs158_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "sent",
+   "id": "enzs159",
+   "tts_text": "I'd like to change fifty dollars.",
+   "translation": "50달러 바꾸고 싶어요.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzs159",
+    "enzs159_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "sent",
+   "id": "enzs160",
+   "tts_text": "I'd like to change this into smaller bills.",
+   "translation": "이걸 작은 지폐로 바꾸고 싶어요.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzs160",
+    "enzs160_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "sent",
+   "id": "enzs161",
+   "tts_text": "What's the exchange rate for yen today?",
+   "translation": "오늘 엔화 환율이 얼마예요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzs161",
+    "enzs161_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "sent",
+   "id": "enzs162",
+   "tts_text": "Could you tell me today's exchange rate?",
+   "translation": "오늘 환율을 알려 주시겠어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzs162",
+    "enzs162_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "sent",
+   "id": "enzs163",
+   "tts_text": "Can I use this card for the exchange?",
+   "translation": "환전할 때 이 카드 써도 돼요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzs163",
+    "enzs163_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enz",
+   "day": 20,
+   "kind": "sent",
+   "id": "enzs164",
+   "tts_text": "Can I use this card outside the airport?",
+   "translation": "공항 밖에서도 이 카드를 쓸 수 있어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enzs164",
+    "enzs164_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "word",
+   "id": "eniw191",
+   "display": "lost and found",
+   "tts_text": "lost and found",
+   "meaning": "분실물 센터",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "eniw191",
+    "eniw191_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "word",
+   "id": "eniw192",
+   "display": "report",
+   "tts_text": "report",
+   "meaning": "신고하다",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "eniw192",
+    "eniw192_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "word",
+   "id": "eniw193",
+   "display": "missing",
+   "tts_text": "missing",
+   "meaning": "없어진, 분실된",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "eniw193",
+    "eniw193_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "word",
+   "id": "eniw194",
+   "display": "describe",
+   "tts_text": "describe",
+   "meaning": "묘사하다, 설명하다",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "eniw194",
+    "eniw194_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "word",
+   "id": "eniw195",
+   "display": "leave",
+   "tts_text": "leave",
+   "meaning": "두고 떠나다, 두고 오다",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "eniw195",
+    "eniw195_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "word",
+   "id": "eniw196",
+   "display": "return",
+   "tts_text": "return",
+   "meaning": "돌려받다, 돌려주다",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "eniw196",
+    "eniw196_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "word",
+   "id": "eniw197",
+   "display": "owner",
+   "tts_text": "owner",
+   "meaning": "주인",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "eniw197",
+    "eniw197_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "word",
+   "id": "eniw198",
+   "display": "claim",
+   "tts_text": "claim",
+   "meaning": "찾아가다, 수령하다",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "eniw198",
+    "eniw198_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "word",
+   "id": "eniw199",
+   "display": "security office",
+   "tts_text": "security office",
+   "meaning": "경비실, 보안실",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "eniw199",
+    "eniw199_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "word",
+   "id": "eniw200",
+   "display": "reward",
+   "tts_text": "reward",
+   "meaning": "사례금",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "eniw200",
+    "eniw200_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "sent",
+   "id": "enis155",
+   "tts_text": "I lost my wallet on the train.",
+   "translation": "기차에서 지갑을 잃어버렸어요.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enis155",
+    "enis155_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "sent",
+   "id": "enis156",
+   "tts_text": "I lost my bag this morning.",
+   "translation": "오늘 아침 가방을 잃어버렸어요.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enis156",
+    "enis156_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "sent",
+   "id": "enis157",
+   "tts_text": "I left my phone on the bus.",
+   "translation": "휴대폰을 버스에 두고 내렸어요.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enis157",
+    "enis157_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "sent",
+   "id": "enis158",
+   "tts_text": "I left my coat in the restaurant.",
+   "translation": "코트를 식당에 두고 왔어요.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enis158",
+    "enis158_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "sent",
+   "id": "enis159",
+   "tts_text": "Did anyone find a blue umbrella?",
+   "translation": "파란 우산 혹시 누가 찾았어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enis159",
+    "enis159_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "sent",
+   "id": "enis160",
+   "tts_text": "Did anyone find my keys?",
+   "translation": "제 열쇠 혹시 누가 찾았어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enis160",
+    "enis160_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "sent",
+   "id": "enis161",
+   "tts_text": "Where is the lost and found in the airport?",
+   "translation": "공항 분실물 센터가 어디예요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enis161",
+    "enis161_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "sent",
+   "id": "enis162",
+   "tts_text": "Is the lost and found open now?",
+   "translation": "분실물 센터 지금 열었어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enis162",
+    "enis162_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "sent",
+   "id": "enis163",
+   "tts_text": "Could you help me find my phone?",
+   "translation": "휴대폰 찾는 걸 도와주시겠어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enis163",
+    "enis163_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "eni",
+   "day": 20,
+   "kind": "sent",
+   "id": "enis164",
+   "tts_text": "Could you help me find the right office?",
+   "translation": "맞는 사무실을 찾는 걸 도와주시겠어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enis164",
+    "enis164_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "word",
+   "id": "ew291",
+   "display": "rent",
+   "tts_text": "rent",
+   "meaning": "월세, 집세",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "ew291",
+    "ew291_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "word",
+   "id": "ew292",
+   "display": "lease",
+   "tts_text": "lease",
+   "meaning": "임대차 계약",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "ew292",
+    "ew292_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "word",
+   "id": "ew293",
+   "display": "landlord",
+   "tts_text": "landlord",
+   "meaning": "집주인",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "ew293",
+    "ew293_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "word",
+   "id": "ew294",
+   "display": "tenant",
+   "tts_text": "tenant",
+   "meaning": "세입자",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "ew294",
+    "ew294_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "word",
+   "id": "ew295",
+   "display": "security deposit",
+   "tts_text": "security deposit",
+   "meaning": "보증금",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "ew295",
+    "ew295_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "word",
+   "id": "ew296",
+   "display": "utilities",
+   "tts_text": "utilities",
+   "meaning": "공과금",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "ew296",
+    "ew296_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "word",
+   "id": "ew297",
+   "display": "furnished",
+   "tts_text": "furnished",
+   "meaning": "가구가 있는",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "ew297",
+    "ew297_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "word",
+   "id": "ew298",
+   "display": "studio",
+   "tts_text": "studio",
+   "meaning": "원룸",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "ew298",
+    "ew298_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "word",
+   "id": "ew299",
+   "display": "roommate",
+   "tts_text": "roommate",
+   "meaning": "룸메이트",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "ew299",
+    "ew299_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "word",
+   "id": "ew300",
+   "display": "neighborhood",
+   "tts_text": "neighborhood",
+   "meaning": "동네, 근처",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "ew300",
+    "ew300_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "sent",
+   "id": "es163",
+   "tts_text": "I'm looking to rent a small apartment in this area.",
+   "translation": "이 동네에서 작은 아파트를 빌리고 싶어요.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "es163",
+    "es163_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "sent",
+   "id": "es164",
+   "tts_text": "I'm looking to rent a place with a parking space.",
+   "translation": "주차 공간이 있는 집을 빌리고 싶어요.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "es164",
+    "es164_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "sent",
+   "id": "es165",
+   "tts_text": "Does the rent include internet?",
+   "translation": "월세에 인터넷이 포함되나요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "es165",
+    "es165_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "sent",
+   "id": "es166",
+   "tts_text": "Does the rent include heating?",
+   "translation": "월세에 난방비가 포함되나요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "es166",
+    "es166_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "sent",
+   "id": "es167",
+   "tts_text": "How much is the deposit and the monthly rent?",
+   "translation": "보증금과 월세가 각각 얼마예요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "es167",
+    "es167_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "sent",
+   "id": "es168",
+   "tts_text": "How much is the deposit if I sign today?",
+   "translation": "오늘 계약하면 보증금이 얼마예요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "es168",
+    "es168_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "sent",
+   "id": "es169",
+   "tts_text": "Is it within walking distance of the university?",
+   "translation": "대학교에서 걸어갈 만한 거리인가요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "es169",
+    "es169_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "sent",
+   "id": "es170",
+   "tts_text": "Is the supermarket within walking distance?",
+   "translation": "슈퍼는 걸어갈 수 있는 거리에 있어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "es170",
+    "es170_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "sent",
+   "id": "es171",
+   "tts_text": "My lease is up next month, so I'm looking for a new place.",
+   "translation": "계약이 다음 달에 끝나서 새 집을 찾고 있어요.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "es171",
+    "es171_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "en",
+   "day": 20,
+   "kind": "sent",
+   "id": "es172",
+   "tts_text": "The lease is up in June.",
+   "translation": "계약이 6월에 끝나요.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "es172",
+    "es172_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "word",
+   "id": "enmw191",
+   "display": "screening",
+   "tts_text": "screening",
+   "meaning": "서류 심사",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enmw191",
+    "enmw191_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "word",
+   "id": "enmw192",
+   "display": "cover letter",
+   "tts_text": "cover letter",
+   "meaning": "자기소개서",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enmw192",
+    "enmw192_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "word",
+   "id": "enmw193",
+   "display": "interviewer",
+   "tts_text": "interviewer",
+   "meaning": "면접관",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enmw193",
+    "enmw193_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "word",
+   "id": "enmw194",
+   "display": "shortlist",
+   "tts_text": "shortlist",
+   "meaning": "최종 후보 명단",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enmw194",
+    "enmw194_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "word",
+   "id": "enmw195",
+   "display": "probation",
+   "tts_text": "probation",
+   "meaning": "수습 기간",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enmw195",
+    "enmw195_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "word",
+   "id": "enmw196",
+   "display": "onboarding",
+   "tts_text": "onboarding",
+   "meaning": "온보딩, 적응 교육",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enmw196",
+    "enmw196_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "word",
+   "id": "enmw197",
+   "display": "offer letter",
+   "tts_text": "offer letter",
+   "meaning": "채용 제안서",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enmw197",
+    "enmw197_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "word",
+   "id": "enmw198",
+   "display": "culture fit",
+   "tts_text": "culture fit",
+   "meaning": "조직 문화 적합도",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enmw198",
+    "enmw198_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "word",
+   "id": "enmw199",
+   "display": "counteroffer",
+   "tts_text": "counteroffer",
+   "meaning": "역제안, 맞제안",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enmw199",
+    "enmw199_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "word",
+   "id": "enmw200",
+   "display": "relocation",
+   "tts_text": "relocation",
+   "meaning": "이주, 전근",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enmw200",
+    "enmw200_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "sent",
+   "id": "enms155",
+   "tts_text": "Could you walk me through your last project?",
+   "translation": "마지막 프로젝트를 차근차근 설명해 주시겠어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enms155",
+    "enms155_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "sent",
+   "id": "enms156",
+   "tts_text": "Could you walk me through your experience with data?",
+   "translation": "데이터 경험을 설명해 주시겠어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enms156",
+    "enms156_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "sent",
+   "id": "enms157",
+   "tts_text": "What attracted you to our team?",
+   "translation": "저희 팀에 왜 지원하셨어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enms157",
+    "enms157_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "sent",
+   "id": "enms158",
+   "tts_text": "What attracted you to this industry?",
+   "translation": "이 업계에 왜 오고 싶으셨어요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enms158",
+    "enms158_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "sent",
+   "id": "enms159",
+   "tts_text": "Where do you see yourself in three years?",
+   "translation": "3년 뒤 어떤 모습이길 바라세요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enms159",
+    "enms159_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "sent",
+   "id": "enms160",
+   "tts_text": "Where do you see yourself after this role?",
+   "translation": "이 직무 다음에는 어떤 자리를 보고 계세요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enms160",
+    "enms160_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "sent",
+   "id": "enms161",
+   "tts_text": "What are your salary expectations based on your experience?",
+   "translation": "경력을 바탕으로 희망 연봉이 어떻게 되세요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enms161",
+    "enms161_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "sent",
+   "id": "enms162",
+   "tts_text": "What are your salary expectations for a start date in March?",
+   "translation": "3월 입사를 기준으로 희망 연봉이 어떻게 되세요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enms162",
+    "enms162_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "sent",
+   "id": "enms163",
+   "tts_text": "Do you have any questions about the role?",
+   "translation": "직무에 대해 궁금한 점 있으세요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enms163",
+    "enms163_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "enm",
+   "day": 20,
+   "kind": "sent",
+   "id": "enms164",
+   "tts_text": "Do you have any questions before we finish?",
+   "translation": "마치기 전에 질문 있으세요?",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enms164",
+    "enms164_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "word",
+   "id": "enaw191",
+   "display": "hypothesis",
+   "tts_text": "hypothesis",
+   "meaning": "가설",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enaw191",
+    "enaw191_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "word",
+   "id": "enaw192",
+   "display": "methodology",
+   "tts_text": "methodology",
+   "meaning": "방법론",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enaw192",
+    "enaw192_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "word",
+   "id": "enaw193",
+   "display": "sample",
+   "tts_text": "sample",
+   "meaning": "표본",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enaw193",
+    "enaw193_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "word",
+   "id": "enaw194",
+   "display": "variable",
+   "tts_text": "variable",
+   "meaning": "변수",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enaw194",
+    "enaw194_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "word",
+   "id": "enaw195",
+   "display": "correlation",
+   "tts_text": "correlation",
+   "meaning": "상관관계",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enaw195",
+    "enaw195_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "word",
+   "id": "enaw196",
+   "display": "replicate",
+   "tts_text": "replicate",
+   "meaning": "재현하다, 반복하다",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enaw196",
+    "enaw196_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "word",
+   "id": "enaw197",
+   "display": "peer review",
+   "tts_text": "peer review",
+   "meaning": "동료 검토",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enaw197",
+    "enaw197_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "word",
+   "id": "enaw198",
+   "display": "limitation",
+   "tts_text": "limitation",
+   "meaning": "한계, 제약",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enaw198",
+    "enaw198_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "word",
+   "id": "enaw199",
+   "display": "generalize",
+   "tts_text": "generalize",
+   "meaning": "일반화하다",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enaw199",
+    "enaw199_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "word",
+   "id": "enaw200",
+   "display": "preliminary",
+   "tts_text": "preliminary",
+   "meaning": "예비의, 사전의",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enaw200",
+    "enaw200_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "sent",
+   "id": "enas155",
+   "tts_text": "The findings suggest that the policy has little effect.",
+   "translation": "연구 결과는 그 정책의 효과가 거의 없음을 시사한다.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enas155",
+    "enas155_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "sent",
+   "id": "enas156",
+   "tts_text": "The findings suggest that sleep affects memory.",
+   "translation": "연구 결과는 수면이 기억에 영향을 준다는 것을 시사한다.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enas156",
+    "enas156_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "sent",
+   "id": "enas157",
+   "tts_text": "It remains to be seen whether the market will recover.",
+   "translation": "시장이 회복될지는 아직 지켜봐야 한다.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enas157",
+    "enas157_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "sent",
+   "id": "enas158",
+   "tts_text": "It remains to be seen whether the results can be repeated.",
+   "translation": "그 결과가 재현될 수 있을지는 아직 미지수다.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enas158",
+    "enas158_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "sent",
+   "id": "enas159",
+   "tts_text": "That said, the sample was quite small.",
+   "translation": "그렇다고는 해도 표본이 꽤 작았다.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enas159",
+    "enas159_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "sent",
+   "id": "enas160",
+   "tts_text": "That said, the timing could be better.",
+   "translation": "그렇다고는 해도 시기는 더 나을 수 있다.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enas160",
+    "enas160_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "sent",
+   "id": "enas161",
+   "tts_text": "This is not to say that the evidence is weak.",
+   "translation": "증거가 약하다는 말은 아니다.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enas161",
+    "enas161_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "sent",
+   "id": "enas162",
+   "tts_text": "This is not to say that every case is the same.",
+   "translation": "모든 경우가 같다는 말은 아니다.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enas162",
+    "enas162_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "sent",
+   "id": "enas163",
+   "tts_text": "These findings are consistent with the survey results.",
+   "translation": "이 결과는 설문 결과와 일치한다.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enas163",
+    "enas163_gb"
+   ]
+  },
+  {
+   "lang": "en",
+   "level": "ena",
+   "day": 20,
+   "kind": "sent",
+   "id": "enas164",
+   "tts_text": "These findings are consistent with what we expected.",
+   "translation": "이 결과는 우리가 예상한 것과 일치한다.",
+   "voice": "en-US(Aoede) / en-GB(en-gb-assistant-3)",
+   "clip_keys": [
+    "enas164",
+    "enas164_gb"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "word",
+   "id": "n5w191",
+   "display": "ご飯",
+   "tts_text": "ごはん",
+   "meaning": "밥",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5w191"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "word",
+   "id": "n5w192",
+   "display": "肉",
+   "tts_text": "にく",
+   "meaning": "고기",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5w192"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "word",
+   "id": "n5w193",
+   "display": "魚",
+   "tts_text": "さかな",
+   "meaning": "생선, 물고기",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5w193"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "word",
+   "id": "n5w194",
+   "display": "お茶",
+   "tts_text": "おちゃ",
+   "meaning": "차(녹차)",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5w194"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "word",
+   "id": "n5w195",
+   "display": "コーヒー",
+   "tts_text": "コーヒー",
+   "meaning": "커피",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5w195"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "word",
+   "id": "n5w196",
+   "display": "メニュー",
+   "tts_text": "メニュー",
+   "meaning": "메뉴",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5w196"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "word",
+   "id": "n5w197",
+   "display": "甘い",
+   "tts_text": "あまい",
+   "meaning": "달다",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5w197"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "word",
+   "id": "n5w198",
+   "display": "辛い",
+   "tts_text": "からい",
+   "meaning": "맵다",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5w198"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "word",
+   "id": "n5w199",
+   "display": "おいしい",
+   "tts_text": "おいしい",
+   "meaning": "맛있다",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5w199"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "word",
+   "id": "n5w200",
+   "display": "お腹",
+   "tts_text": "おなか",
+   "meaning": "배",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5w200"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "sent",
+   "id": "n5s155",
+   "tts_text": "窓を開けましょうか。",
+   "translation": "창문을 열어 드릴까요?",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5s155"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "sent",
+   "id": "n5s156",
+   "tts_text": "一緒に昼ご飯を食べませんか。",
+   "translation": "같이 점심 먹지 않을래요?",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5s156"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "sent",
+   "id": "n5s157",
+   "tts_text": "薬を飲まないといけません。",
+   "translation": "약을 먹어야 합니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5s157"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "sent",
+   "id": "n5s158",
+   "tts_text": "今日は来なくてもいいです。",
+   "translation": "오늘은 오지 않아도 됩니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5s158"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "sent",
+   "id": "n5s159",
+   "tts_text": "彼の名前を知っています。",
+   "translation": "그의 이름을 알고 있습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5s159"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "sent",
+   "id": "n5s160",
+   "tts_text": "この言葉の意味が分かります。",
+   "translation": "이 말의 뜻을 이해합니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5s160"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "sent",
+   "id": "n5s161",
+   "tts_text": "夏休みにどこかへ行きますか。",
+   "translation": "여름방학에 어딘가 갑니까?",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5s161"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "sent",
+   "id": "n5s162",
+   "tts_text": "日曜日はどこにも行きません。",
+   "translation": "일요일은 어디에도 안 갑니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5s162"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "sent",
+   "id": "n5s163",
+   "tts_text": "寒いから窓を閉めます。",
+   "translation": "추워서 창문을 닫습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5s163"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N5",
+   "day": 20,
+   "kind": "sent",
+   "id": "n5s164",
+   "tts_text": "日曜日だから店は休みです。",
+   "translation": "일요일이라 가게는 쉽니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n5s164"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "word",
+   "id": "n4w191",
+   "display": "咳",
+   "tts_text": "せき",
+   "meaning": "기침",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4w191"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "word",
+   "id": "n4w192",
+   "display": "怪我",
+   "tts_text": "けが",
+   "meaning": "부상, 상처",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4w192"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "word",
+   "id": "n4w193",
+   "display": "処方箋",
+   "tts_text": "しょほうせん",
+   "meaning": "처방전",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4w193"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "word",
+   "id": "n4w194",
+   "display": "内科",
+   "tts_text": "ないか",
+   "meaning": "내과",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4w194"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "word",
+   "id": "n4w195",
+   "display": "外科",
+   "tts_text": "げか",
+   "meaning": "외과",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4w195"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "word",
+   "id": "n4w196",
+   "display": "診察券",
+   "tts_text": "しんさつけん",
+   "meaning": "진찰권",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4w196"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "word",
+   "id": "n4w197",
+   "display": "待合室",
+   "tts_text": "まちあいしつ",
+   "meaning": "대기실",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4w197"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "word",
+   "id": "n4w198",
+   "display": "吐き気",
+   "tts_text": "はきけ",
+   "meaning": "메스꺼움, 구역질",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4w198"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "word",
+   "id": "n4w199",
+   "display": "めまい",
+   "tts_text": "めまい",
+   "meaning": "어지럼증",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4w199"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "word",
+   "id": "n4w200",
+   "display": "腫れる",
+   "tts_text": "はれる",
+   "meaning": "붓다",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4w200"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "sent",
+   "id": "n4s155",
+   "tts_text": "今、検査をしているところです。",
+   "translation": "지금 검사하는 중입니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4s155"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "sent",
+   "id": "n4s156",
+   "tts_text": "今、病院に着いたところです。",
+   "translation": "지금 병원에 막 도착했습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4s156"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "sent",
+   "id": "n4s157",
+   "tts_text": "来週入院することになりました。",
+   "translation": "다음 주 입원하게 됐습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4s157"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "sent",
+   "id": "n4s158",
+   "tts_text": "検査を受けることにしました。",
+   "translation": "검사를 받기로 했습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4s158"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "sent",
+   "id": "n4s159",
+   "tts_text": "入院しないといけません。",
+   "translation": "입원해야 해요.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4s159"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "sent",
+   "id": "n4s160",
+   "tts_text": "入院しなければなりません。",
+   "translation": "입원해야 합니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4s160"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "sent",
+   "id": "n4s161",
+   "tts_text": "毎日野菜を食べるようにしています。",
+   "translation": "매일 채소를 먹도록 하고 있어요.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4s161"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "sent",
+   "id": "n4s162",
+   "tts_text": "朝食は抜かないことにしています。",
+   "translation": "아침은 거르지 않기로 정해 두었어요.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4s162"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "sent",
+   "id": "n4s163",
+   "tts_text": "薬を飲んだのに熱が下がりません。",
+   "translation": "약을 먹었는데도 열이 내리지 않습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4s163"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N4",
+   "day": 20,
+   "kind": "sent",
+   "id": "n4s164",
+   "tts_text": "薬を飲んでもよくなりません。",
+   "translation": "약을 먹어도 좋아지지 않습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n4s164"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "word",
+   "id": "n3w191",
+   "display": "受験",
+   "tts_text": "じゅけん",
+   "meaning": "수험, 시험 응시",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3w191"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "word",
+   "id": "n3w192",
+   "display": "講義",
+   "tts_text": "こうぎ",
+   "meaning": "강의",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3w192"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "word",
+   "id": "n3w193",
+   "display": "教授",
+   "tts_text": "きょうじゅ",
+   "meaning": "교수",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3w193"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "word",
+   "id": "n3w194",
+   "display": "留学",
+   "tts_text": "りゅうがく",
+   "meaning": "유학",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3w194"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "word",
+   "id": "n3w195",
+   "display": "奨学金",
+   "tts_text": "しょうがくきん",
+   "meaning": "장학금",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3w195"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "word",
+   "id": "n3w196",
+   "display": "入学",
+   "tts_text": "にゅうがく",
+   "meaning": "입학",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3w196"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "word",
+   "id": "n3w197",
+   "display": "卒業",
+   "tts_text": "そつぎょう",
+   "meaning": "졸업",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3w197"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "word",
+   "id": "n3w198",
+   "display": "単位",
+   "tts_text": "たんい",
+   "meaning": "학점, 단위",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3w198"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "word",
+   "id": "n3w199",
+   "display": "論文",
+   "tts_text": "ろんぶん",
+   "meaning": "논문",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3w199"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "word",
+   "id": "n3w200",
+   "display": "予備校",
+   "tts_text": "よびこう",
+   "meaning": "입시 학원",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3w200"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "sent",
+   "id": "n3s155",
+   "tts_text": "先生の質問に対して答えました。",
+   "translation": "선생님 질문에 답했습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3s155"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "sent",
+   "id": "n3s156",
+   "tts_text": "先生の質問に対する答えを考えています。",
+   "translation": "선생님 질문에 대한 답을 생각하고 있습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3s156"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "sent",
+   "id": "n3s157",
+   "tts_text": "学生のくせに遊んでばかりいる。",
+   "translation": "학생 주제에 놀기만 한다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3s157"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "sent",
+   "id": "n3s158",
+   "tts_text": "学生なのに毎日遅刻する。",
+   "translation": "학생인데도 매일 지각한다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3s158"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "sent",
+   "id": "n3s159",
+   "tts_text": "試験中に携帯を使ってはならない。",
+   "translation": "시험 중 휴대전화를 사용해서는 안 된다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3s159"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "sent",
+   "id": "n3s160",
+   "tts_text": "ここで写真を撮ってはいけない。",
+   "translation": "여기서 사진을 찍으면 안 된다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3s160"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "sent",
+   "id": "n3s161",
+   "tts_text": "一年を通じて暑いです。",
+   "translation": "일 년 내내 덥습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3s161"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "sent",
+   "id": "n3s162",
+   "tts_text": "友人を通して申し込みました。",
+   "translation": "친구를 통해 신청했습니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3s162"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "sent",
+   "id": "n3s163",
+   "tts_text": "彼は留学するということだ。",
+   "translation": "그는 유학한다는 것이다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3s163"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N3",
+   "day": 20,
+   "kind": "sent",
+   "id": "n3s164",
+   "tts_text": "先生は来週休むとのことだ。",
+   "translation": "선생님은 다음 주 쉰다고 하더라.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n3s164"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "word",
+   "id": "n2w191",
+   "display": "地震",
+   "tts_text": "じしん",
+   "meaning": "지진",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2w191"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "word",
+   "id": "n2w192",
+   "display": "台風",
+   "tts_text": "たいふう",
+   "meaning": "태풍",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2w192"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "word",
+   "id": "n2w193",
+   "display": "津波",
+   "tts_text": "つなみ",
+   "meaning": "쓰나미, 해일",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2w193"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "word",
+   "id": "n2w194",
+   "display": "噴火",
+   "tts_text": "ふんか",
+   "meaning": "분화",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2w194"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "word",
+   "id": "n2w195",
+   "display": "警報",
+   "tts_text": "けいほう",
+   "meaning": "경보",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2w195"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "word",
+   "id": "n2w196",
+   "display": "被害",
+   "tts_text": "ひがい",
+   "meaning": "피해",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2w196"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "word",
+   "id": "n2w197",
+   "display": "復旧",
+   "tts_text": "ふっきゅう",
+   "meaning": "복구",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2w197"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "word",
+   "id": "n2w198",
+   "display": "災害",
+   "tts_text": "さいがい",
+   "meaning": "재해, 재난",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2w198"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "word",
+   "id": "n2w199",
+   "display": "猛暑",
+   "tts_text": "もうしょ",
+   "meaning": "폭염",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2w199"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "word",
+   "id": "n2w200",
+   "display": "備蓄",
+   "tts_text": "びちく",
+   "meaning": "비축",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2w200"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "sent",
+   "id": "n2s155",
+   "tts_text": "この辺りなら直せないこともない。",
+   "translation": "이 근처라면 고칠 수 없는 건 아니에요.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2s155"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "sent",
+   "id": "n2s156",
+   "tts_text": "直さなくはないが、時間がかかる。",
+   "translation": "고치지 않는 건 아니지만 시간이 걸린다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2s156"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "sent",
+   "id": "n2s157",
+   "tts_text": "けががなかっただけましだ。",
+   "translation": "다치지 않은 것만 해도 다행이다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2s157"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "sent",
+   "id": "n2s158",
+   "tts_text": "雨の中を歩くより、待つほうがましだ。",
+   "translation": "비를 맞고 걷는 것보다 기다리는 편이 낫다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2s158"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "sent",
+   "id": "n2s159",
+   "tts_text": "部屋が油くさい。",
+   "translation": "방에서 기름 냄새가 난다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2s159"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "sent",
+   "id": "n2s160",
+   "tts_text": "彼は少し子供っぽい。",
+   "translation": "그는 조금 아이 같다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2s160"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "sent",
+   "id": "n2s161",
+   "tts_text": "彼は立ったなり動かない。",
+   "translation": "그는 일어선 채로 움직이지 않는다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2s161"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "sent",
+   "id": "n2s162",
+   "tts_text": "立ったまま話している。",
+   "translation": "일어선 채로 이야기하고 있다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2s162"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "sent",
+   "id": "n2s163",
+   "tts_text": "冗談ならまだしも、本当にやったのか。",
+   "translation": "농담이라면 몰라도 정말 한 거냐?",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2s163"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N2",
+   "day": 20,
+   "kind": "sent",
+   "id": "n2s164",
+   "tts_text": "味ならともかく、見た目はいい。",
+   "translation": "맛은 차치하고 겉모습은 좋다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "n2s164"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "word",
+   "id": "jw191",
+   "display": "為替",
+   "tts_text": "かわせ",
+   "meaning": "환율, 외환",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "jw191"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "word",
+   "id": "jw192",
+   "display": "株価",
+   "tts_text": "かぶか",
+   "meaning": "주가",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "jw192"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "word",
+   "id": "jw193",
+   "display": "関税",
+   "tts_text": "かんぜい",
+   "meaning": "관세",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "jw193"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "word",
+   "id": "jw194",
+   "display": "輸出",
+   "tts_text": "ゆしゅつ",
+   "meaning": "수출",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "jw194"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "word",
+   "id": "jw195",
+   "display": "輸入",
+   "tts_text": "ゆにゅう",
+   "meaning": "수입",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "jw195"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "word",
+   "id": "jw196",
+   "display": "貿易",
+   "tts_text": "ぼうえき",
+   "meaning": "무역",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "jw196"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "word",
+   "id": "jw197",
+   "display": "利子",
+   "tts_text": "りし",
+   "meaning": "이자",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "jw197"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "word",
+   "id": "jw198",
+   "display": "投資",
+   "tts_text": "とうし",
+   "meaning": "투자",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "jw198"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "word",
+   "id": "jw199",
+   "display": "倒産",
+   "tts_text": "とうさん",
+   "meaning": "도산, 파산",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "jw199"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "word",
+   "id": "jw200",
+   "display": "株主",
+   "tts_text": "かぶぬし",
+   "meaning": "주주",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "jw200"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "sent",
+   "id": "js160",
+   "tts_text": "日が沈まんとしている。",
+   "translation": "해가 지려고 한다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "js160"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "sent",
+   "id": "js161",
+   "tts_text": "家を出ようとしたとき、電話が鳴った。",
+   "translation": "집을 나가려고 했을 때 전화가 울렸다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "js161"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "sent",
+   "id": "js162",
+   "tts_text": "現状に鑑みて方針を見直す。",
+   "translation": "현황에 비추어 방침을 재검토한다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "js162"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "sent",
+   "id": "js163",
+   "tts_text": "調査結果を踏まえて決める。",
+   "translation": "조사 결과를 토대로 정한다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "js163"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "sent",
+   "id": "js164",
+   "tts_text": "反対を押して計画を通した。",
+   "translation": "반대를 무릅쓰고 계획을 통과시켰다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "js164"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "sent",
+   "id": "js165",
+   "tts_text": "寒さをものともせず試合を続けた。",
+   "translation": "추위를 두려워하지 않고 경기를 계속했다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "js165"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "sent",
+   "id": "js166",
+   "tts_text": "弟は兄にも劣らず努力した。",
+   "translation": "동생은 형에 못지않게 노력했다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "js166"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "sent",
+   "id": "js167",
+   "tts_text": "彼の技術は師匠に勝るとも劣らない。",
+   "translation": "그의 기술은 스승에 못지않고 오히려 더하다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "js167"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "sent",
+   "id": "js168",
+   "tts_text": "これが愛でなくてなんだろう。",
+   "translation": "이것이 사랑이 아니고 뭐겠는가.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "js168"
+   ]
+  },
+  {
+   "lang": "jp",
+   "level": "N1",
+   "day": 20,
+   "kind": "sent",
+   "id": "js169",
+   "tts_text": "成功は努力の結果にほかならない。",
+   "translation": "성공은 노력의 결과에 다름 아니다.",
+   "voice": "ja-jp-assistant-1",
+   "clip_keys": [
+    "js169"
+   ]
+  }
+ ]
+}
