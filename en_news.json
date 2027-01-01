@@ -1,7 +1,8 @@
 {
- "date": "2027-01-01",
- "note": "Fluentia EN 📰 뉴스 탭 — 2027-01-01 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2027-01-01 날짜별 에디션.",
+ "date": "2027-01-02",
+ "note": "Fluentia EN 📰 뉴스 탭 — 2027-01-02 실제 BBC News 3건을 왕초보~고급 5단계로 다시 쓴 학습용 요약(원문 복사 아님). 2026-12-15~2027-01-02 날짜별 에디션.",
  "dates": [
+  "2027-01-02",
   "2027-01-01",
   "2026-12-31",
   "2026-12-30",
@@ -22,6 +23,735 @@
   "2026-12-15"
  ],
  "byDate": {
+  "2027-01-02": {
+   "starter": [
+    {
+     "id": "a",
+     "audioKey": "enews_20270102_starter_1",
+     "date": "2027-01-02",
+     "tag": "생활·날씨",
+     "emoji": "🌨️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo",
+     "sourceTitle": "Storm Eric brings snow and ice for parts of the UK",
+     "sourceTime": "2027-01-02 04:31 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Snow and Ice Hit the UK on New Year's Day",
+     "body": "A winter storm called Eric has brought snow, ice and strong winds to the UK. Weather warnings are in place for many parts of the country. Some places have had more than 15 cm of snow, and people are told to take care when they travel.",
+     "koTitle": "새해 첫날 영국에 눈과 얼음이 덮쳤습니다",
+     "koBody": "에릭이라는 겨울 폭풍이 영국에 눈과 얼음, 강한 바람을 몰고 왔습니다. 많은 지역에 기상 주의보가 내려졌습니다. 일부 지역에는 15cm가 넘는 눈이 쌓였고, 사람들은 이동할 때 조심하라는 말을 듣고 있습니다.",
+     "koSents": [
+      "에릭이라는 겨울 폭풍이 영국에 눈과 얼음, 강한 바람을 몰고 왔습니다.",
+      "많은 지역에 기상 주의보가 내려졌습니다.",
+      "일부 지역에는 15cm가 넘는 눈이 쌓였고, 사람들은 이동할 때 조심하라는 말을 듣고 있습니다."
+     ],
+     "words": [
+      {
+       "w": "storm",
+       "r": "n. /stɔːrm/",
+       "m": "폭풍"
+      },
+      {
+       "w": "snow",
+       "r": "n. /snoʊ/",
+       "m": "눈"
+      },
+      {
+       "w": "ice",
+       "r": "n. /aɪs/",
+       "m": "얼음"
+      },
+      {
+       "w": "travel",
+       "r": "v. /ˈtrævl/",
+       "m": "이동하다, 여행하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20270102_starter_2",
+     "date": "2027-01-02",
+     "tag": "경제",
+     "emoji": "💷",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo",
+     "sourceTitle": "Energy bills rise for millions as price cap jumps by 26%",
+     "sourceTime": "2027-01-01 19:43 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Energy Bills Go Up in the UK",
+     "body": "Energy bills in the UK went up by 26% on New Year's Day. The rise is because gas costs more now. The government will give £100 to more than 20 million homes to help them pay.",
+     "koTitle": "영국 에너지 요금이 올랐습니다",
+     "koBody": "영국의 에너지 요금이 새해 첫날 26% 올랐습니다. 이번 인상은 가스 가격이 오른 때문입니다. 정부는 요금을 낼 수 있도록 2천만 가구가 넘는 곳에 100파운드를 줄 예정입니다.",
+     "koSents": [
+      "영국의 에너지 요금이 새해 첫날 26% 올랐습니다.",
+      "이번 인상은 가스 가격이 오른 때문입니다.",
+      "정부는 요금을 낼 수 있도록 2천만 가구가 넘는 곳에 100파운드를 줄 예정입니다."
+     ],
+     "words": [
+      {
+       "w": "bill",
+       "r": "n. /bɪl/",
+       "m": "고지서, 요금"
+      },
+      {
+       "w": "rise",
+       "r": "n. /raɪz/",
+       "m": "상승, 인상"
+      },
+      {
+       "w": "government",
+       "r": "n. /ˈɡʌvərnmənt/",
+       "m": "정부"
+      },
+      {
+       "w": "pay",
+       "r": "v. /peɪ/",
+       "m": "지불하다, 내다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20270102_starter_3",
+     "date": "2027-01-02",
+     "tag": "문화·스포츠",
+     "emoji": "🎽",
+     "source": "BBC Sport",
+     "url": "https://www.bbc.co.uk/sport/athletics/articles/cm9q832ewq2qo",
+     "sourceTitle": "The rising cost of running a marathon",
+     "sourceTime": "2027-01-01 17:45 KST",
+     "level": "왕초보",
+     "levelKey": "starter",
+     "title": "Running a Big Marathon Costs a Lot of Money",
+     "body": "Many people want to run a big marathon, but it is not free. About 1.3 million people asked for a place in the 2027 London Marathon, and in the end there were only 100,000 places. Runners now pay a lot of money to take part.",
+     "koTitle": "큰 마라톤 대회에 나가려면 돈이 많이 듭니다",
+     "koBody": "많은 사람이 큰 마라톤 대회에 나가고 싶어 하지만, 그것은 무료가 아닙니다. 약 130만 명이 2027년 런던 마라톤 출전 자리를 신청했지만, 결국 자리는 10만 개뿐이었습니다. 이제 달리기 선수들은 대회에 나가기 위해 많은 돈을 냅니다.",
+     "koSents": [
+      "많은 사람이 큰 마라톤 대회에 나가고 싶어 하지만, 그것은 무료가 아닙니다.",
+      "약 130만 명이 2027년 런던 마라톤 출전 자리를 신청했지만, 결국 자리는 10만 개뿐이었습니다.",
+      "이제 달리기 선수들은 대회에 나가기 위해 많은 돈을 냅니다."
+     ],
+     "words": [
+      {
+       "w": "marathon",
+       "r": "n. /ˈmærəθən/",
+       "m": "마라톤"
+      },
+      {
+       "w": "place",
+       "r": "n. /pleɪs/",
+       "m": "자리, 참가 정원"
+      },
+      {
+       "w": "free",
+       "r": "adj. /friː/",
+       "m": "무료의"
+      },
+      {
+       "w": "take part",
+       "r": "v. /ˌteɪk ˈpɑːrt/",
+       "m": "참가하다"
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "id": "a",
+     "audioKey": "enews_20270102_intro_1",
+     "date": "2027-01-02",
+     "tag": "생활·날씨",
+     "emoji": "🌨️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo",
+     "sourceTitle": "Storm Eric brings snow and ice for parts of the UK",
+     "sourceTime": "2027-01-02 04:31 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Storm Eric Brings Snow and Ice to Parts of the UK",
+     "body": "Storm Eric brought snow, ice and strong winds to many parts of the UK on New Year's Day. The Met Office issued new yellow warnings for ice that will last until Saturday morning, and racing at Cheltenham was cancelled because of heavy rain. Health officials also warned that cold weather could be dangerous for older people, and drivers have been asked to think carefully before they travel.",
+     "koTitle": "폭풍 에릭, 영국 곳곳에 눈과 얼음 몰고 와",
+     "koBody": "폭풍 에릭이 새해 첫날 영국 많은 지역에 눈과 얼음, 강한 바람을 몰고 왔습니다. 영국 기상청은 토요일 아침까지 이어질 새로운 노란색 결빙 주의보를 발령했고, 첼트넘 경마는 폭우 때문에 취소됐습니다. 보건 당국자들은 추운 날씨가 노년층에 위험할 수 있다고 경고했으며, 운전자들은 이동하기 전에 신중하게 생각해 보라는 요청을 받았습니다.",
+     "koSents": [
+      "폭풍 에릭이 새해 첫날 영국 많은 지역에 눈과 얼음, 강한 바람을 몰고 왔습니다.",
+      "영국 기상청은 토요일 아침까지 이어질 새로운 노란색 결빙 주의보를 발령했고, 첼트넘 경마는 폭우 때문에 취소됐습니다.",
+      "보건 당국자들은 추운 날씨가 노년층에 위험할 수 있다고 경고했으며, 운전자들은 이동하기 전에 신중하게 생각해 보라는 요청을 받았습니다."
+     ],
+     "words": [
+      {
+       "w": "warning",
+       "r": "n. /ˈwɔːrnɪŋ/",
+       "m": "경보, 주의보"
+      },
+      {
+       "w": "issue",
+       "r": "v. /ˈɪʃuː/",
+       "m": "발령하다, 내다"
+      },
+      {
+       "w": "cancel",
+       "r": "v. /ˈkænsl/",
+       "m": "취소하다"
+      },
+      {
+       "w": "dangerous",
+       "r": "adj. /ˈdeɪndʒərəs/",
+       "m": "위험한"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20270102_intro_2",
+     "date": "2027-01-02",
+     "tag": "경제",
+     "emoji": "💷",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo",
+     "sourceTitle": "Energy bills rise for millions as price cap jumps by 26%",
+     "sourceTime": "2027-01-01 19:43 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Energy Bills Rise by 26% for Millions in the UK",
+     "body": "A new price cap from the energy regulator Ofgem has taken effect, raising gas and electricity bills by 26% for millions of households in England, Scotland and Wales. The government will start paying £100 to more than 20 million households from Monday to help with the higher costs. Charities say many families will still struggle to pay.",
+     "koTitle": "오프젬 새 상한제로 영국 에너지 요금 26% 인상",
+     "koBody": "에너지 규제 기관 오프젬의 새 가격 상한제가 시행되면서 잉글랜드와 스코틀랜드, 웨일스의 수백만 가구가 쓰는 가스와 전기 요금이 26% 올랐습니다. 정부는 오르는 비용을 덜어 주기 위해 월요일부터 2천만 가구가 넘는 곳에 100파운드를 지급하기 시작할 예정입니다. 자선 단체들은 많은 가정이 여전히 요금을 내기 어려워할 것이라고 말합니다.",
+     "koSents": [
+      "에너지 규제 기관 오프젬의 새 가격 상한제가 시행되면서 잉글랜드와 스코틀랜드, 웨일스의 수백만 가구가 쓰는 가스와 전기 요금이 26% 올랐습니다.",
+      "정부는 오르는 비용을 덜어 주기 위해 월요일부터 2천만 가구가 넘는 곳에 100파운드를 지급하기 시작할 예정입니다.",
+      "자선 단체들은 많은 가정이 여전히 요금을 내기 어려워할 것이라고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "regulator",
+       "r": "n. /ˈreɡjuleɪtər/",
+       "m": "규제 기관"
+      },
+      {
+       "w": "take effect",
+       "r": "v. /ˌteɪk ɪˈfekt/",
+       "m": "시행되다, 효력을 갖다"
+      },
+      {
+       "w": "household",
+       "r": "n. /ˈhaʊshoʊld/",
+       "m": "가구"
+      },
+      {
+       "w": "charity",
+       "r": "n. /ˈtʃærəti/",
+       "m": "자선 단체"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20270102_intro_3",
+     "date": "2027-01-02",
+     "tag": "문화·스포츠",
+     "emoji": "🎽",
+     "source": "BBC Sport",
+     "url": "https://www.bbc.co.uk/sport/athletics/articles/cm9q832ewq2qo",
+     "sourceTitle": "The rising cost of running a marathon",
+     "sourceTime": "2027-01-01 17:45 KST",
+     "level": "입문",
+     "levelKey": "intro",
+     "title": "Marathon Places Are Getting More Expensive",
+     "body": "Running is often called a free sport, but taking part in a big marathon can cost a lot of money. About 1.3 million people applied for a place in the 2027 London Marathon, and entry fees keep going up around the world. Organisers say the money pays for road closures, medical teams, transport and many other things that runners do not see.",
+     "koTitle": "마라톤 출전 자리가 점점 비싸지고 있습니다",
+     "koBody": "달리기는 흔히 무료 스포츠라고 불리지만, 큰 마라톤 대회에 나가는 데는 많은 돈이 들 수 있습니다. 약 130만 명이 2027년 런던 마라톤 출전 자리를 신청했으며, 전 세계에서 참가비는 계속 오르고 있습니다. 주최 측은 이 돈이 도로 통제와 의료팀, 교통, 그리고 선수들이 보지 못하는 많은 다른 것들에 쓰인다고 말합니다.",
+     "koSents": [
+      "달리기는 흔히 무료 스포츠라고 불리지만, 큰 마라톤 대회에 나가는 데는 많은 돈이 들 수 있습니다.",
+      "약 130만 명이 2027년 런던 마라톤 출전 자리를 신청했으며, 전 세계에서 참가비는 계속 오르고 있습니다.",
+      "주최 측은 이 돈이 도로 통제와 의료팀, 교통, 그리고 선수들이 보지 못하는 많은 다른 것들에 쓰인다고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "entry fee",
+       "r": "n. /ˈentri fiː/",
+       "m": "참가비"
+      },
+      {
+       "w": "organiser",
+       "r": "n. /ˈɔːrɡənaɪzər/",
+       "m": "주최 측"
+      },
+      {
+       "w": "apply",
+       "r": "v. /əˈplaɪ/",
+       "m": "신청하다"
+      },
+      {
+       "w": "medical",
+       "r": "adj. /ˈmedɪkl/",
+       "m": "의료의"
+      }
+     ]
+    }
+   ],
+   "beginner": [
+    {
+     "id": "a",
+     "audioKey": "enews_20270102_beginner_1",
+     "date": "2027-01-02",
+     "tag": "생활·날씨",
+     "emoji": "🌨️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo",
+     "sourceTitle": "Storm Eric brings snow and ice for parts of the UK",
+     "sourceTime": "2027-01-02 04:31 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Storm Eric Brings Snow, Ice and Strong Winds to the UK",
+     "body": "Storm Eric has brought snow, ice and strong winds to many parts of the UK on New Year's Day, and the Met Office has issued new yellow warnings for ice that will stay in place until Saturday morning. The most snow so far was recorded in Little Rissington in the Cotswolds, where it reached 16 cm deep, and there was also heavy snow in south Wales, Herefordshire and Oxfordshire. Racing at Cheltenham was abandoned because of heavy rain, and the RAC has asked drivers to consider whether their journeys are really necessary, especially on rural roads that may not have been gritted. Cold health alerts are in force in England until Monday, and health officials say older people and people with existing health problems should stay warm.",
+     "koTitle": "폭풍 에릭, 영국에 눈·얼음·강풍…결빙 주의보",
+     "koBody": "폭풍 에릭이 새해 첫날 영국 많은 지역에 눈과 얼음, 강한 바람을 몰고 왔으며, 영국 기상청은 토요일 아침까지 유지될 새로운 노란색 결빙 주의보를 발령했습니다. 지금까지 가장 많은 눈은 코츠월즈의 리틀 리싱턴에 내려 16cm 깊이로 쌓였고, 사우스웨일스와 헤리퍼드셔, 옥스퍼드셔에도 많은 눈이 내렸습니다. 첼트넘 경마는 폭우로 취소됐고, RAC는 특히 염화칼슘을 뿌리지 않았을 수 있는 시골길에서 운전자들에게 이동이 정말 필요한지 따져 보라고 요청했습니다. 잉글랜드에는 월요일까지 한파 건강 주의보가 내려져 있으며, 보건 당국자들은 노년층과 기존 질환이 있는 사람들이 몸을 따뜻하게 유지해야 한다고 말합니다.",
+     "koSents": [
+      "폭풍 에릭이 새해 첫날 영국 많은 지역에 눈과 얼음, 강한 바람을 몰고 왔으며, 영국 기상청은 토요일 아침까지 유지될 새로운 노란색 결빙 주의보를 발령했습니다.",
+      "지금까지 가장 많은 눈은 코츠월즈의 리틀 리싱턴에 내려 16cm 깊이로 쌓였고, 사우스웨일스와 헤리퍼드셔, 옥스퍼드셔에도 많은 눈이 내렸습니다.",
+      "첼트넘 경마는 폭우로 취소됐고, RAC는 특히 염화칼슘을 뿌리지 않았을 수 있는 시골길에서 운전자들에게 이동이 정말 필요한지 따져 보라고 요청했습니다.",
+      "잉글랜드에는 월요일까지 한파 건강 주의보가 내려져 있으며, 보건 당국자들은 노년층과 기존 질환이 있는 사람들이 몸을 따뜻하게 유지해야 한다고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "record",
+       "r": "v. /rɪˈkɔːrd/",
+       "m": "기록하다"
+      },
+      {
+       "w": "abandon",
+       "r": "v. /əˈbændən/",
+       "m": "취소하다, 중단하다"
+      },
+      {
+       "w": "necessary",
+       "r": "adj. /ˈnesəseri/",
+       "m": "필요한"
+      },
+      {
+       "w": "grit",
+       "r": "v. /ɡrɪt/",
+       "m": "(도로에) 염화칼슘을 뿌리다"
+      },
+      {
+       "w": "existing",
+       "r": "adj. /ɪɡˈzɪstɪŋ/",
+       "m": "기존의, 원래 있는"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20270102_beginner_2",
+     "date": "2027-01-02",
+     "tag": "경제",
+     "emoji": "💷",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo",
+     "sourceTitle": "Energy bills rise for millions as price cap jumps by 26%",
+     "sourceTime": "2027-01-01 19:43 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "Millions of UK Households Face 26% Higher Energy Bills",
+     "body": "Energy bills for millions of households in England, Scotland and Wales have gone up by 26% after the regulator Ofgem's new price cap came into effect on 1 January. A typical household that pays by direct debit would see its yearly bill rise from £1,723 to £2,166 if the increase lasted a full year, and industry estimates suggest some homes could pay up to £80 more each month until April. The government will start making one-off payments of £100 to more than 20 million households from Monday, but charities warn that debt and illness may rise. The price cap sets a maximum price for each unit of gas and electricity, not the total bill, and it is reviewed every three months.",
+     "koTitle": "영국 수백만 가구 에너지 요금 26% 올라",
+     "koBody": "에너지 규제 기관 오프젬의 새 가격 상한제가 1월 1일 시행되면서 잉글랜드와 스코틀랜드, 웨일스의 수백만 가구가 쓰는 에너지 요금이 26% 올랐습니다. 자동이체로 내는 일반 가구는 인상이 1년 내내 이어진다면 연간 요금이 1,723파운드에서 2,166파운드로 오르게 되며, 업계 추산으로는 일부 가정이 4월까지 매달 최대 80파운드를 더 낼 수 있습니다. 정부는 월요일부터 2천만 가구가 넘는 곳에 100파운드를 한 번씩 지급할 예정이지만, 자선 단체들은 빚과 질병이 늘 수 있다고 경고합니다. 이 가격 상한은 전체 요금이 아니라 가스와 전기의 단위당 최고 가격을 정하는 것이며 석 달마다 다시 검토됩니다.",
+     "koSents": [
+      "에너지 규제 기관 오프젬의 새 가격 상한제가 1월 1일 시행되면서 잉글랜드와 스코틀랜드, 웨일스의 수백만 가구가 쓰는 에너지 요금이 26% 올랐습니다.",
+      "자동이체로 내는 일반 가구는 인상이 1년 내내 이어진다면 연간 요금이 1,723파운드에서 2,166파운드로 오르게 되며, 업계 추산으로는 일부 가정이 4월까지 매달 최대 80파운드를 더 낼 수 있습니다.",
+      "정부는 월요일부터 2천만 가구가 넘는 곳에 100파운드를 한 번씩 지급할 예정이지만, 자선 단체들은 빚과 질병이 늘 수 있다고 경고합니다.",
+      "이 가격 상한은 전체 요금이 아니라 가스와 전기의 단위당 최고 가격을 정하는 것이며 석 달마다 다시 검토됩니다."
+     ],
+     "words": [
+      {
+       "w": "typical",
+       "r": "adj. /ˈtɪpɪkl/",
+       "m": "전형적인, 일반적인"
+      },
+      {
+       "w": "direct debit",
+       "r": "n. /dəˌrekt ˈdebɪt/",
+       "m": "자동이체"
+      },
+      {
+       "w": "estimate",
+       "r": "n. /ˈestɪmət/",
+       "m": "추산, 추정"
+      },
+      {
+       "w": "one-off",
+       "r": "adj. /ˌwʌn ˈɔːf/",
+       "m": "일회성의"
+      },
+      {
+       "w": "review",
+       "r": "v. /rɪˈvjuː/",
+       "m": "검토하다"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20270102_beginner_3",
+     "date": "2027-01-02",
+     "tag": "문화·스포츠",
+     "emoji": "🎽",
+     "source": "BBC Sport",
+     "url": "https://www.bbc.co.uk/sport/athletics/articles/cm9q832ewq2qo",
+     "sourceTitle": "The rising cost of running a marathon",
+     "sourceTime": "2027-01-01 17:45 KST",
+     "level": "초급",
+     "levelKey": "beginner",
+     "title": "The Rising Cost of Running a Big Marathon",
+     "body": "Marathons are more popular than ever, but entry fees are rising too, and many runners are asking whether the sport is still affordable. In 1981, about 20,000 people applied for 7,000 places in the first London Marathon, but by 2026 more than a million people were competing for 60,000 places. London's fee for runners from Britain has stayed close to inflation, yet its price for international runners is now the highest of the six original major marathons, and some tour companies charge three times the standard fee for a guaranteed place. London Marathon chief executive Hugh Brasher says the fee pays for many costs that runners do not see, such as road closures, grandstands, medical teams and even 1,400 portable toilets at the start.",
+     "koTitle": "큰 마라톤 대회에 나가는 비용이 오릅니다",
+     "koBody": "마라톤은 그 어느 때보다 인기가 많지만 참가비도 오르고 있어, 많은 달리기 선수들이 이 스포츠가 여전히 형편에 맞는지 묻고 있습니다. 1981년 첫 런던 마라톤에는 약 2만 명이 7천 자리에 지원했지만, 2026년에는 100만 명이 넘는 사람들이 6만 자리를 두고 경쟁했습니다. 런던의 영국 국적 선수 참가비는 물가 상승률에 가깝게 유지됐지만, 이제 국제 선수 참가비는 원래 6개 메이저 대회 가운데 가장 비싸졌고, 일부 여행사는 확정된 자리에 표준 참가비의 세 배를 받습니다. 런던 마라톤 최고경영자 휴 브래셔는 참가비가 도로 통제와 관중석, 의료팀, 심지어 출발선의 이동식 화장실 1,400개처럼 선수들이 보지 못하는 많은 비용을 낸다고 말합니다.",
+     "koSents": [
+      "마라톤은 그 어느 때보다 인기가 많지만 참가비도 오르고 있어, 많은 달리기 선수들이 이 스포츠가 여전히 형편에 맞는지 묻고 있습니다.",
+      "1981년 첫 런던 마라톤에는 약 2만 명이 7천 자리에 지원했지만, 2026년에는 100만 명이 넘는 사람들이 6만 자리를 두고 경쟁했습니다.",
+      "런던의 영국 국적 선수 참가비는 물가 상승률에 가깝게 유지됐지만, 이제 국제 선수 참가비는 원래 6개 메이저 대회 가운데 가장 비싸졌고, 일부 여행사는 확정된 자리에 표준 참가비의 세 배를 받습니다.",
+      "런던 마라톤 최고경영자 휴 브래셔는 참가비가 도로 통제와 관중석, 의료팀, 심지어 출발선의 이동식 화장실 1,400개처럼 선수들이 보지 못하는 많은 비용을 낸다고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "affordable",
+       "r": "adj. /əˈfɔːrdəbl/",
+       "m": "감당할 수 있는, 형편에 맞는"
+      },
+      {
+       "w": "inflation",
+       "r": "n. /ɪnˈfleɪʃn/",
+       "m": "물가 상승"
+      },
+      {
+       "w": "international",
+       "r": "adj. /ˌɪntərˈnæʃnəl/",
+       "m": "국제적인"
+      },
+      {
+       "w": "guaranteed",
+       "r": "adj. /ˌɡærənˈtiːd/",
+       "m": "보장된, 확정된"
+      },
+      {
+       "w": "portable",
+       "r": "adj. /ˈpɔːrtəbl/",
+       "m": "이동식의"
+      }
+     ]
+    }
+   ],
+   "intermediate": [
+    {
+     "id": "a",
+     "audioKey": "enews_20270102_intermediate_1",
+     "date": "2027-01-02",
+     "tag": "생활·날씨",
+     "emoji": "🌨️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo",
+     "sourceTitle": "Storm Eric brings snow and ice for parts of the UK",
+     "sourceTime": "2027-01-02 04:31 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Storm Eric Brings Snow and Ice Warnings Across the UK",
+     "body": "Storm Eric brought snow, ice and strong winds to much of the UK on New Year's Day, prompting the Met Office to issue a series of yellow ice warnings that will all end at 11:00 GMT on Saturday. The deepest snow was recorded at Little Rissington in the Cotswolds, where it reached 16 cm, while significant snowfall also hit south Wales, Herefordshire and Oxfordshire, and racing at Cheltenham was abandoned because of heavy rain. Traffic Wales warned that the A465 between Herefordshire and Llandarcy was covered in heavy snow, and drivers were urged by the RAC to consider whether their journeys were necessary, especially in rural areas where roads may not have been gritted. Amber and yellow cold health alerts are in place in England until Monday, with the UK Health Security Agency warning of higher risks of heart attacks, strokes and chest infections among older people and those with existing conditions.",
+     "koTitle": "폭풍 에릭, 영국 전역에 눈과 결빙 주의보",
+     "koBody": "폭풍 에릭이 새해 첫날 영국 대부분 지역에 눈과 얼음, 강한 바람을 몰고 와, 영국 기상청은 토요일 그리니치 표준시 11시에 모두 끝나는 노란색 결빙 주의보를 잇달아 발령했습니다. 가장 깊은 눈은 코츠월즈의 리틀 리싱턴에 16cm까지 쌓였고, 사우스웨일스와 헤리퍼드셔, 옥스퍼드셔에도 상당한 눈이 내렸으며, 첼트넘 경마는 폭우로 취소됐습니다. 트래픽 웨일스는 헤리퍼드셔와 란다르시를 잇는 A465 도로가 많은 눈으로 덮였다고 경고했고, RAC는 특히 염화칼슘을 뿌리지 않았을 수 있는 시골 지역에서 운전자들에게 이동이 필요한지 따져 보라고 촉구했습니다. 잉글랜드에는 월요일까지 앰버와 노란색 한파 건강 주의보가 유지되며, 영국 보건안전청은 노년층과 기존 질환이 있는 사람들의 심장마비와 뇌졸중, 폐 감염 위험이 더 크다고 경고했습니다.",
+     "koSents": [
+      "폭풍 에릭이 새해 첫날 영국 대부분 지역에 눈과 얼음, 강한 바람을 몰고 와, 영국 기상청은 토요일 그리니치 표준시 11시에 모두 끝나는 노란색 결빙 주의보를 잇달아 발령했습니다.",
+      "가장 깊은 눈은 코츠월즈의 리틀 리싱턴에 16cm까지 쌓였고, 사우스웨일스와 헤리퍼드셔, 옥스퍼드셔에도 상당한 눈이 내렸으며, 첼트넘 경마는 폭우로 취소됐습니다.",
+      "트래픽 웨일스는 헤리퍼드셔와 란다르시를 잇는 A465 도로가 많은 눈으로 덮였다고 경고했고, RAC는 특히 염화칼슘을 뿌리지 않았을 수 있는 시골 지역에서 운전자들에게 이동이 필요한지 따져 보라고 촉구했습니다.",
+      "잉글랜드에는 월요일까지 앰버와 노란색 한파 건강 주의보가 유지되며, 영국 보건안전청은 노년층과 기존 질환이 있는 사람들의 심장마비와 뇌졸중, 폐 감염 위험이 더 크다고 경고했습니다."
+     ],
+     "words": [
+      {
+       "w": "prompt",
+       "r": "v. /prɑːmpt/",
+       "m": "촉발하다, 이끌어 내다"
+      },
+      {
+       "w": "series",
+       "r": "n. /ˈsɪriːz/",
+       "m": "연속, 일련"
+      },
+      {
+       "w": "significant",
+       "r": "adj. /sɪɡˈnɪfɪkənt/",
+       "m": "상당한"
+      },
+      {
+       "w": "urge",
+       "r": "v. /ɜːrdʒ/",
+       "m": "촉구하다"
+      },
+      {
+       "w": "agency",
+       "r": "n. /ˈeɪdʒənsi/",
+       "m": "기관, 청"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20270102_intermediate_2",
+     "date": "2027-01-02",
+     "tag": "경제",
+     "emoji": "💷",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo",
+     "sourceTitle": "Energy bills rise for millions as price cap jumps by 26%",
+     "sourceTime": "2027-01-01 19:43 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Energy Bills Jump 26% as Ofgem Price Cap Takes Effect",
+     "body": "Households across England, Scotland and Wales began the new year with energy bills up 26%, after Ofgem's new price cap took effect on 1 January for people on variable tariffs. The rise reflects higher wholesale gas prices, mainly because of the impact of the war in Iran, and it means a typical household paying by direct debit would see its annual bill rise from £1,723 to £2,166 if the increase were sustained for a year. The government will start one-off payments of £100 to more than 20 million households in council tax bands A to D from Monday, though the energy industry body Energy UK called the support well intentioned but poorly targeted. Charities say many people are already behind on their bills, with clients of National Debtline typically owing £2,505, which is 12% more than a year earlier.",
+     "koTitle": "오프젬 가격 상한제 시행…에너지 요금 26% 급등",
+     "koBody": "오프젬의 새 가격 상한제가 1월 1일 변동 요금제 이용자들에게 시행되면서 잉글랜드와 스코틀랜드, 웨일스의 가구들은 에너지 요금이 26% 오른 채 새해를 시작했습니다. 이번 인상은 주로 이란 전쟁의 영향으로 도매 가스 가격이 오른 데서 비롯됐으며, 자동이체로 내는 일반 가구가 인상을 1년 내내 감수하면 연간 요금이 1,723파운드에서 2,166파운드로 오르게 됩니다. 정부는 월요일부터 지방세 등급 A부터 D인 2천만 가구가 넘는 곳에 100파운드를 한 번씩 지급할 예정이지만, 에너지 업계 단체 Energy UK는 이 지원이 선의는 있지만 겨냥이 잘못됐다고 말했습니다. 자선 단체들은 이미 많은 사람이 요금을 밀리고 있으며, 자문 단체 내셔널 데트라인의 의뢰인들은 보통 2,505파운드를 빚지고 있어 1년 전보다 12% 늘었다고 말합니다.",
+     "koSents": [
+      "오프젬의 새 가격 상한제가 1월 1일 변동 요금제 이용자들에게 시행되면서 잉글랜드와 스코틀랜드, 웨일스의 가구들은 에너지 요금이 26% 오른 채 새해를 시작했습니다.",
+      "이번 인상은 주로 이란 전쟁의 영향으로 도매 가스 가격이 오른 데서 비롯됐으며, 자동이체로 내는 일반 가구가 인상을 1년 내내 감수하면 연간 요금이 1,723파운드에서 2,166파운드로 오르게 됩니다.",
+      "정부는 월요일부터 지방세 등급 A부터 D인 2천만 가구가 넘는 곳에 100파운드를 한 번씩 지급할 예정이지만, 에너지 업계 단체 Energy UK는 이 지원이 선의는 있지만 겨냥이 잘못됐다고 말했습니다.",
+      "자선 단체들은 이미 많은 사람이 요금을 밀리고 있으며, 자문 단체 내셔널 데트라인의 의뢰인들은 보통 2,505파운드를 빚지고 있어 1년 전보다 12% 늘었다고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "wholesale",
+       "r": "adj. /ˈhoʊlseɪl/",
+       "m": "도매의"
+      },
+      {
+       "w": "sustain",
+       "r": "v. /səˈsteɪn/",
+       "m": "계속 유지하다"
+      },
+      {
+       "w": "council tax",
+       "r": "n. /ˌkaʊnsl ˈtæks/",
+       "m": "지방세"
+      },
+      {
+       "w": "poorly",
+       "r": "adv. /ˈpʊrli/",
+       "m": "잘못, 형편없이"
+      },
+      {
+       "w": "debt",
+       "r": "n. /det/",
+       "m": "빚, 부채"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20270102_intermediate_3",
+     "date": "2027-01-02",
+     "tag": "문화·스포츠",
+     "emoji": "🎽",
+     "source": "BBC Sport",
+     "url": "https://www.bbc.co.uk/sport/athletics/articles/cm9q832ewq2qo",
+     "sourceTitle": "The rising cost of running a marathon",
+     "sourceTime": "2027-01-01 17:45 KST",
+     "level": "중급",
+     "levelKey": "intermediate",
+     "title": "Marathon Entry Fees Rise as Demand for Places Soars",
+     "body": "The popularity of marathons is soaring, but so are the entry prices, and BBC Sport has looked at whether runners are being priced out of what many see as a free sport. In 1981 the first London Marathon drew 20,000 applications for 7,000 places, while by 2026 more than a million people were applying for 60,000 places, and a place in the 2027 race was wanted by 1.3 million people. London has kept its fee for domestic runners close to inflation, but it is now the most expensive of the six original majors for international runners, even as Berlin and the big American races have moved towards charging everyone the same. London Marathon chief executive Hugh Brasher says the fee covers barriers, road closures, medical teams, prize money and transport, while runners who miss out on the ballot can pay tour companies up to three times the standard price for a guaranteed place.",
+     "koTitle": "출전 자리 경쟁 치열해지며 마라톤 참가비 상승",
+     "koBody": "마라톤의 인기가 치솟으면서 참가비도 함께 오르고 있으며, BBC 스포츠는 많은 사람이 무료 스포츠로 여기는 달리기에서 선수들이 너무 비싼 탓에 밀려나는지 살펴봤습니다. 1981년 첫 런던 마라톤은 7천 자리에 2만 명의 지원을 받았지만, 2026년에는 100만 명이 넘는 사람들이 6만 자리에 지원했고, 2027년 대회에는 130만 명이 자리를 원했습니다. 런던은 국내 선수 참가비를 물가 상승률에 가깝게 유지했지만 이제 국제 선수에게는 원래 6개 메이저 대회 가운데 가장 비싸졌으며, 베를린과 미국의 큰 대회들은 모두 같은 요금을 받는 쪽으로 움직였습니다. 런던 마라톤 최고경영자 휴 브래셔는 참가비가 울타리와 도로 통제, 의료팀, 상금, 교통비를 덮는다고 말하며, 추첨에서 떨어진 선수들은 확정 자리를 얻으려면 여행사에 표준 가격의 세 배까지 낼 수 있다고 전했습니다.",
+     "koSents": [
+      "마라톤의 인기가 치솟으면서 참가비도 함께 오르고 있으며, BBC 스포츠는 많은 사람이 무료 스포츠로 여기는 달리기에서 선수들이 너무 비싼 탓에 밀려나는지 살펴봤습니다.",
+      "1981년 첫 런던 마라톤은 7천 자리에 2만 명의 지원을 받았지만, 2026년에는 100만 명이 넘는 사람들이 6만 자리에 지원했고, 2027년 대회에는 130만 명이 자리를 원했습니다.",
+      "런던은 국내 선수 참가비를 물가 상승률에 가깝게 유지했지만 이제 국제 선수에게는 원래 6개 메이저 대회 가운데 가장 비싸졌으며, 베를린과 미국의 큰 대회들은 모두 같은 요금을 받는 쪽으로 움직였습니다.",
+      "런던 마라톤 최고경영자 휴 브래셔는 참가비가 울타리와 도로 통제, 의료팀, 상금, 교통비를 덮는다고 말하며, 추첨에서 떨어진 선수들은 확정 자리를 얻으려면 여행사에 표준 가격의 세 배까지 낼 수 있다고 전했습니다."
+     ],
+     "words": [
+      {
+       "w": "soar",
+       "r": "v. /sɔːr/",
+       "m": "급등하다, 치솟다"
+      },
+      {
+       "w": "price out",
+       "r": "v. /ˌpraɪs ˈaʊt/",
+       "m": "비싸서 못 하게 하다"
+      },
+      {
+       "w": "domestic",
+       "r": "adj. /dəˈmestɪk/",
+       "m": "국내의"
+      },
+      {
+       "w": "ballot",
+       "r": "n. /ˈbælət/",
+       "m": "추첨"
+      },
+      {
+       "w": "draw",
+       "r": "v. /drɔː/",
+       "m": "끌어모으다, 불러들이다"
+      }
+     ]
+    }
+   ],
+   "advanced": [
+    {
+     "id": "a",
+     "audioKey": "enews_20270102_advanced_1",
+     "date": "2027-01-02",
+     "tag": "생활·날씨",
+     "emoji": "🌨️",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo",
+     "sourceTitle": "Storm Eric brings snow and ice for parts of the UK",
+     "sourceTime": "2027-01-02 04:31 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Storm Eric Covers Parts of the UK in Snow as Cold Health Alerts Come Into Force",
+     "body": "Storm Eric swept across much of the UK on New Year's Day, bringing snow, ice and strong winds just as millions of households began the year with a 26% rise in their energy bills after Ofgem's latest price cap took effect. The Met Office issued a succession of yellow ice warnings across Scotland, England, Wales and Northern Ireland that were all due to end at 11:00 GMT on Saturday, while a separate warning for snow expired on Friday afternoon, and racing at Cheltenham's New Year's Day meeting was abandoned because of heavy rain. Little Rissington in the Cotswolds recorded the deepest snow so far at 16 cm, and with more snow in south Wales, Herefordshire and Oxfordshire, Traffic Wales warned drivers on the A465 to slow down, while the RAC urged motorists to consider whether their journeys were truly necessary on rural roads that may not have been gritted. Amber and yellow cold health alerts remain in force until Monday, and Dr Agostinho Sousa of the UK Health Security Agency said older people and those with pre-existing conditions face higher risks of heart attacks, strokes and chest infections, so people should heat the rooms they use most and dress warmly. The government's cold weather payments, which top up benefits when the local average temperature is forecast to be 0C or below for seven days in a row, are available to households in England, Wales and Northern Ireland, and more than 1.4 million payments were made during the winter of 2025-26.",
+     "koTitle": "폭풍 에릭에 영국 곳곳 눈…한파 건강 주의보 발령",
+     "koBody": "폭풍 에릭이 새해 첫날 영국 대부분 지역을 휩쓸어 눈과 얼음, 강한 바람을 몰고 왔는데, 이는 오프젬의 새 가격 상한제가 시행되면서 수백만 가구가 에너지 요금 26% 인상으로 한 해를 시작한 가운데 벌어졌습니다. 영국 기상청은 스코틀랜드와 잉글랜드, 웨일스, 북아일랜드에 잇따라 노란색 결빙 주의보를 발령해 모두 토요일 그리니치 표준시 11시에 끝날 예정이었고, 별도의 폭설 주의보는 금요일 오후에 만료됐으며, 첼트넘의 새해 첫날 경마 대회는 폭우로 취소됐습니다. 코츠월즈의 리틀 리싱턴에는 지금까지 가장 깊은 16cm의 눈이 쌓였고, 사우스웨일스와 헤리퍼드셔, 옥스퍼드셔에도 눈이 더 내리자 트래픽 웨일스는 A465 도로 운전자들에게 속도를 줄이라고 경고했으며, RAC는 운전자들에게 염화칼슘을 뿌리지 않았을 수 있는 시골길에서 이동이 정말 필요한지 따져 보라고 촉구했습니다. 앰버와 노란색 한파 건강 주의보가 월요일까지 유지되는 가운데, 영국 보건안전청의 아고스티뉴 소사 박사는 노년층과 기저질환이 있는 사람들이 심장마비와 뇌졸중, 폐 감염 위험이 더 크다며 자주 쓰는 방을 따뜻하게 하고 옷을 두껍게 입어야 한다고 말했습니다. 현지 평균 기온이 7일 연속 0도 이하로 예보될 때 복지 수당을 보태 주는 정부의 한파 수당은 잉글랜드와 웨일스, 북아일랜드 가구가 받을 수 있으며, 2025-26년 겨울에는 140만 건 넘게 지급됐습니다.",
+     "koSents": [
+      "폭풍 에릭이 새해 첫날 영국 대부분 지역을 휩쓸어 눈과 얼음, 강한 바람을 몰고 왔는데, 이는 오프젬의 새 가격 상한제가 시행되면서 수백만 가구가 에너지 요금 26% 인상으로 한 해를 시작한 가운데 벌어졌습니다.",
+      "영국 기상청은 스코틀랜드와 잉글랜드, 웨일스, 북아일랜드에 잇따라 노란색 결빙 주의보를 발령해 모두 토요일 그리니치 표준시 11시에 끝날 예정이었고, 별도의 폭설 주의보는 금요일 오후에 만료됐으며, 첼트넘의 새해 첫날 경마 대회는 폭우로 취소됐습니다.",
+      "코츠월즈의 리틀 리싱턴에는 지금까지 가장 깊은 16cm의 눈이 쌓였고, 사우스웨일스와 헤리퍼드셔, 옥스퍼드셔에도 눈이 더 내리자 트래픽 웨일스는 A465 도로 운전자들에게 속도를 줄이라고 경고했으며, RAC는 운전자들에게 염화칼슘을 뿌리지 않았을 수 있는 시골길에서 이동이 정말 필요한지 따져 보라고 촉구했습니다.",
+      "앰버와 노란색 한파 건강 주의보가 월요일까지 유지되는 가운데, 영국 보건안전청의 아고스티뉴 소사 박사는 노년층과 기저질환이 있는 사람들이 심장마비와 뇌졸중, 폐 감염 위험이 더 크다며 자주 쓰는 방을 따뜻하게 하고 옷을 두껍게 입어야 한다고 말했습니다.",
+      "현지 평균 기온이 7일 연속 0도 이하로 예보될 때 복지 수당을 보태 주는 정부의 한파 수당은 잉글랜드와 웨일스, 북아일랜드 가구가 받을 수 있으며, 2025-26년 겨울에는 140만 건 넘게 지급됐습니다."
+     ],
+     "words": [
+      {
+       "w": "sweep",
+       "r": "v. /swiːp/",
+       "m": "휩쓸다"
+      },
+      {
+       "w": "succession",
+       "r": "n. /səkˈseʃn/",
+       "m": "연속, 잇따름"
+      },
+      {
+       "w": "expire",
+       "r": "v. /ɪkˈspaɪər/",
+       "m": "만료되다, 끝나다"
+      },
+      {
+       "w": "motorist",
+       "r": "n. /ˈmoʊtərɪst/",
+       "m": "운전자"
+      },
+      {
+       "w": "top up",
+       "r": "v. /ˌtɑːp ˈʌp/",
+       "m": "보태 주다, 보충하다"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "audioKey": "enews_20270102_advanced_2",
+     "date": "2027-01-02",
+     "tag": "경제",
+     "emoji": "💷",
+     "source": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo",
+     "sourceTitle": "Energy bills rise for millions as price cap jumps by 26%",
+     "sourceTime": "2027-01-01 19:43 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Ofgem Price Cap Raises Energy Bills 26% as Charities Warn of Hardship",
+     "body": "Energy bills for millions of households in England, Scotland and Wales rose by 26% on 1 January as Ofgem's new price cap took effect, with average electricity unit prices climbing from 26.32p to 32.69p per kilowatt-hour and gas rising from 7.97p to 10.96p. Ofgem said the increase reflected higher wholesale gas prices driven mainly by the impact of the war in Iran, and a typical household paying by direct debit would see its annual bill rise from £1,723 to £2,166 if the increase were sustained for a year, although Cornwall Insight expects the cap to fall by less than 1% in April. The government will start making one-off payments of £100 to more than 20 million households in council tax bands A to D from Monday, but Energy UK, which represents suppliers, described the support as well intentioned and poorly targeted, and National Debtline said its clients who were behind on their bills typically owed £2,505, 12% more than a year earlier. Economists such as Minouche Shafik of the London School of Economics argue that money would be better aimed at poorer households, which spend about 70% of their income on necessities, though she said the infrastructure to identify those most in need does not exist. Charities also warned that the Bank of England could raise interest rates in February from 4%, adding to pressure on families already facing higher mortgage costs, while warm home discount payments of £150 and the winter fuel payment continue for millions of people.",
+     "koTitle": "오프젬 가격 상한제로 에너지 요금 26% 인상…자선 단체들 고통 경고",
+     "koBody": "오프젬의 새 가격 상한제가 시행되면서 잉글랜드와 스코틀랜드, 웨일스의 수백만 가구 에너지 요금이 1월 1일 26% 올랐으며, 평균 전기 단가가 킬로와트시당 26.32펜스에서 32.69펜스로, 가스는 7.97펜스에서 10.96펜스로 치솟았습니다. 오프젬은 이번 인상이 주로 이란 전쟁의 영향으로 도매 가스 가격이 오른 데 따른 것이라고 밝혔고, 자동이체로 내는 일반 가구가 인상을 1년 내내 감수하면 연간 요금이 1,723파운드에서 2,166파운드로 오르지만 코른월 인사이트는 4월에 상한이 1%가 안 되는 폭으로 떨어질 것으로 본다고 전했습니다. 정부는 월요일부터 지방세 등급 A부터 D인 2천만 가구가 넘는 곳에 100파운드를 한 번씩 지급할 예정이지만, 공급업체들을 대표하는 Energy UK는 이 지원이 선의는 있으나 겨냥이 잘못됐다고 평했고, 내셔널 데트라인은 요금을 밀린 의뢰인들이 보통 2,505파운드를 빚져 1년 전보다 12% 늘었다고 말했습니다. 런던정경대학교의 미누슈 샤픽 같은 경제학자들은 어려운 가구가 소득의 약 70%를 필수품에 쓰는 만큼 돈을 더 가난한 가구에 집중하는 편이 낫다고 주장하지만, 그녀는 가장 도움이 필요한 가구를 찾아낼 기반 시설이 없다고 말했습니다. 자선 단체들은 또한 영국은행이 12월 4%로 동결했던 금리를 2월에 올릴 수 있어 이미 주택담보대출 부담이 커진 가정의 압박이 더해질 수 있다고 경고했으며, 150파운드의 웜 홈 디스카운트와 겨울 연료비 지원금은 수백만 명에게 계속 지급됩니다.",
+     "koSents": [
+      "오프젬의 새 가격 상한제가 시행되면서 잉글랜드와 스코틀랜드, 웨일스의 수백만 가구 에너지 요금이 1월 1일 26% 올랐으며, 평균 전기 단가가 킬로와트시당 26.32펜스에서 32.69펜스로, 가스는 7.97펜스에서 10.96펜스로 치솟았습니다.",
+      "오프젬은 이번 인상이 주로 이란 전쟁의 영향으로 도매 가스 가격이 오른 데 따른 것이라고 밝혔고, 자동이체로 내는 일반 가구가 인상을 1년 내내 감수하면 연간 요금이 1,723파운드에서 2,166파운드로 오르지만 코른월 인사이트는 4월에 상한이 1%가 안 되는 폭으로 떨어질 것으로 본다고 전했습니다.",
+      "정부는 월요일부터 지방세 등급 A부터 D인 2천만 가구가 넘는 곳에 100파운드를 한 번씩 지급할 예정이지만, 공급업체들을 대표하는 Energy UK는 이 지원이 선의는 있으나 겨냥이 잘못됐다고 평했고, 내셔널 데트라인은 요금을 밀린 의뢰인들이 보통 2,505파운드를 빚져 1년 전보다 12% 늘었다고 말했습니다.",
+      "런던정경대학교의 미누슈 샤픽 같은 경제학자들은 어려운 가구가 소득의 약 70%를 필수품에 쓰는 만큼 돈을 더 가난한 가구에 집중하는 편이 낫다고 주장하지만, 그녀는 가장 도움이 필요한 가구를 찾아낼 기반 시설이 없다고 말했습니다.",
+      "자선 단체들은 또한 영국은행이 12월 4%로 동결했던 금리를 2월에 올릴 수 있어 이미 주택담보대출 부담이 커진 가정의 압박이 더해질 수 있다고 경고했으며, 150파운드의 웜 홈 디스카운트와 겨울 연료비 지원금은 수백만 명에게 계속 지급됩니다."
+     ],
+     "words": [
+      {
+       "w": "cap",
+       "r": "n. /kæp/",
+       "m": "상한, 상한선"
+      },
+      {
+       "w": "wholesale",
+       "r": "adj. /ˈhoʊlseɪl/",
+       "m": "도매의"
+      },
+      {
+       "w": "sustain",
+       "r": "v. /səˈsteɪn/",
+       "m": "계속 유지하다"
+      },
+      {
+       "w": "targeted",
+       "r": "adj. /ˈtɑːrɡɪtɪd/",
+       "m": "겨냥된, 대상이 정해진"
+      },
+      {
+       "w": "infrastructure",
+       "r": "n. /ˈɪnfrəstrʌktʃər/",
+       "m": "기반 시설, 인프라"
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "audioKey": "enews_20270102_advanced_3",
+     "date": "2027-01-02",
+     "tag": "문화·스포츠",
+     "emoji": "🎽",
+     "source": "BBC Sport",
+     "url": "https://www.bbc.co.uk/sport/athletics/articles/cm9q832ewq2qo",
+     "sourceTitle": "The rising cost of running a marathon",
+     "sourceTime": "2027-01-01 17:45 KST",
+     "level": "고급",
+     "levelKey": "advanced",
+     "title": "Are Runners Being Priced Out of the Marathon Boom?",
+     "body": "Marathon running is often seen as a free sport that anyone can take up, but with entry fees climbing around the world, BBC Sport has examined whether the boom is leaving some runners behind. The first London Marathon in 1981 attracted 20,000 applications for 7,000 places, yet by 2026 more than a million people were chasing 60,000 places, and 1.3 million applied for the 2027 race, which was later expanded to 100,000 places. While London's domestic fee has stayed close to inflation, its international fee is now the highest among the six original majors, bucking a trend in which Berlin never charged different prices and races such as Boston and New York have narrowed the gap, and Berlin's own fee has risen at twice the rate of inflation since 2011. Hugh Brasher, chief executive of London Marathon Events, says the fee pays for barriers, road closures, medical support, prize money and free Underground travel to the start in Greenwich, while Boston lays on hundreds of school buses, and the London Marathon Foundation channels any surplus into community projects. For runners who miss out in the ballot, tour companies offer guaranteed places with hotels and transfers, sometimes at three times the standard fee, and runner Anya Culling, who went from the mass field in 2019 to the elite race in 2022, says the cost can be worth it if you see it as an investment in your future health.",
+     "koTitle": "마라톤 열풍 속에서 선수들은 비싼 참가비에 밀려나고 있나",
+     "koBody": "마라톤은 누구나 시작할 수 있는 무료 스포츠로 흔히 여겨지지만, 전 세계적으로 참가비가 치솟으면서 BBC 스포츠는 이 열풍이 일부 선수를 뒤에 남기고 있는지 살펴봤습니다. 1981년 첫 런던 마라톤은 7천 자리에 2만 명의 지원을 끌어모았지만, 2026년에는 100만 명이 넘는 사람들이 6만 자리를 쫓았고, 2027년 대회에는 130만 명이 지원해 이후 10만 자리로 늘어났습니다. 런던의 국내 참가비는 물가 상승률에 가깝게 유지됐지만 국제 참가비는 이제 원래 6개 메이저 대회 가운데 가장 비싸, 베를린이 한 번도 출신 지역에 따라 다른 요금을 받은 적이 없고 보스턴과 뉴욕 같은 대회들이 격차를 좁혀 온 흐름을 거스르고 있으며, 베를린의 참가비 자체도 2011년 이후 물가 상승률의 두 배로 올랐습니다. 런던 마라톤 대회를 운영하는 런던 마라톤 이벤츠의 최고경영자 휴 브래셔는 참가비가 울타리와 도로 통제, 의료 지원, 상금, 그리니치 출발선까지 가는 무료 지하철을 낸다고 말하며, 보스턴은 학교 버스 수백 대를 배차하고, 런던 마라톤 재단은 남는 수익을 지역 사회 사업에 돌립니다. 추첨에서 떨어진 선수들에게 여행사들은 호텔과 이동이 포함된 확정 자리를 표준 참가비의 세 배에 이르는 가격으로 제공하고, 2019년 일반 부문에서 2022년 엘리트 경기에 나서게 된 선수 안야 컬링은 이를 미래의 건강에 대한 투자로 본다면 그 비용이 가치 있을 수 있다고 말합니다.",
+     "koSents": [
+      "마라톤은 누구나 시작할 수 있는 무료 스포츠로 흔히 여겨지지만, 전 세계적으로 참가비가 치솟으면서 BBC 스포츠는 이 열풍이 일부 선수를 뒤에 남기고 있는지 살펴봤습니다.",
+      "1981년 첫 런던 마라톤은 7천 자리에 2만 명의 지원을 끌어모았지만, 2026년에는 100만 명이 넘는 사람들이 6만 자리를 쫓았고, 2027년 대회에는 130만 명이 지원해 이후 10만 자리로 늘어났습니다.",
+      "런던의 국내 참가비는 물가 상승률에 가깝게 유지됐지만 국제 참가비는 이제 원래 6개 메이저 대회 가운데 가장 비싸, 베를린이 한 번도 출신 지역에 따라 다른 요금을 받은 적이 없고 보스턴과 뉴욕 같은 대회들이 격차를 좁혀 온 흐름을 거스르고 있으며, 베를린의 참가비 자체도 2011년 이후 물가 상승률의 두 배로 올랐습니다.",
+      "런던 마라톤 대회를 운영하는 런던 마라톤 이벤츠의 최고경영자 휴 브래셔는 참가비가 울타리와 도로 통제, 의료 지원, 상금, 그리니치 출발선까지 가는 무료 지하철을 낸다고 말하며, 보스턴은 학교 버스 수백 대를 배차하고, 런던 마라톤 재단은 남는 수익을 지역 사회 사업에 돌립니다.",
+      "추첨에서 떨어진 선수들에게 여행사들은 호텔과 이동이 포함된 확정 자리를 표준 참가비의 세 배에 이르는 가격으로 제공하고, 2019년 일반 부문에서 2022년 엘리트 경기에 나서게 된 선수 안야 컬링은 이를 미래의 건강에 대한 투자로 본다면 그 비용이 가치 있을 수 있다고 말합니다."
+     ],
+     "words": [
+      {
+       "w": "buck",
+       "r": "v. /bʌk/",
+       "m": "거스르다, 역행하다"
+      },
+      {
+       "w": "narrow",
+       "r": "v. /ˈnæroʊ/",
+       "m": "좁히다"
+      },
+      {
+       "w": "surplus",
+       "r": "n. /ˈsɜːrpləs/",
+       "m": "잉여금, 흑자"
+      },
+      {
+       "w": "channel",
+       "r": "v. /ˈtʃænl/",
+       "m": "돌리다, 보내다"
+      },
+      {
+       "w": "investment",
+       "r": "n. /ɪnˈvestmənt/",
+       "m": "투자"
+      }
+     ]
+    }
+   ]
+  },
   "2027-01-01": {
    "starter": [
     {
