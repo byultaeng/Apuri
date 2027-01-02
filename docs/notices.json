@@ -1,6 +1,14 @@
 {
  "notices": [
   {
+   "id": "2027-01-02-en-grammar-100-v50",
+   "date": "2027-01-02",
+   "title": "영어 입문 Day 1~20 체계 문법 20강 개편 안내 · 왕초보에 이어 입문 반영 (영어 100강 2차)",
+   "audience": "en",
+   "category": "update",
+   "body": "📚 영어 문법 100강 개편의 2차로, 왕초보에 이어 입문(A2) Day 1~20이 체계 문법 20강으로 바뀌었어요.\n\n예전 입문 Day 1~20의 회화 패턴은 지우지 않고 「🗣️ 실전 회화」 보관함의 입문 탭으로 옮겨 두었습니다.\n\n■ 이번에 바뀐 것 — 입문 Day 1~20\n· 하루 구성: 문법 카드 3~4장(쓰는 상황 · 뉘앙스 · 헷갈리는 포인트 · 기본 예문) + 그날 단어 10개 + 그날 단어 10개가 모두 들어간 문장 10개 + 퀴즈 5문제\n· 순서: 형용사·부사 → 빈도부사 → and·but·or·so → because·when·if → that 명사절(I think ~) → many·much + every·each → some·any·no + something·anything·nothing → a few·little + all·both → in·on·at → 비교급·최상급 → 원급 as ~ as → to부정사 ① 명사적 용법 → to부정사 ② 형용사적·부사적 용법 → 동명사(enjoy -ing · be good at -ing) → 과거진행 → 현재완료 ① 경험 (for/since 맛보기) → 현재완료 ② 완료·결과 (for/since 맛보기) → must·have to → 재귀대명사(myself·each other) → so do I·neither do I\n· 단어·문장·퀴즈 정답문장·문법 예문 오디오를 미국식(Aoede)·영국식(en-gb-assistant-3)으로 새로 만들어 1,036클립을 전수 점검했어요(10ms RMS 1,036/1,036 통과).\n\n■ 기존 입문 Day 1~20 회화 패턴은 어디로 갔나요?\n· 삭제하지 않았어요. 영어 난이도 줄 맨 아래 「🗣️ 실전 회화」 버튼을 누르면 보관함이 열리고, 그 아래 왕초보·입문 탭에서 골라 볼 수 있어요.\n· 예전 입문 Day 1~20의 회화 패턴·단어·문장·퀴즈·오디오가 그대로 있어 언제든 다시 보고 들을 수 있어요.\n· 기존 학습 진도(완료·복습)·즐겨찾기·오답도 「실전 회화 · 입문」에서 그대로 이어집니다.\n· Day 21부터는 지금처럼 「실전 회화·확장」으로 유지됩니다.\n\n■ 앞으로의 순서\n· 영어 100강: 왕초보(반영 완료) · 입문(반영 완료) · 초급 · 중급 · 고급 순서로 같은 방식(메인 Day 1~20은 체계 문법, 기존 Day 1~20은 「실전 회화」 보관)으로 차례대로 반영합니다.\n· 일본어 100강(N5~N1)은 5개 급수 모두 완성됐어요.\n\n■ 입문 20강 문법 목록\n1 형용사·부사 · 2 빈도부사 · 3 and·but·or·so · 4 because·when·if · 5 that 명사절(I think ~) · 6 many·much + every·each · 7 some·any·no + something·anything·nothing · 8 a few·little + all·both · 9 in·on·at · 10 비교급·최상급 · 11 원급 as ~ as · 12 to부정사 ① 명사적 용법 · 13 to부정사 ② 형용사적·부사적 용법 · 14 동명사(enjoy -ing · be good at -ing) · 15 과거진행 · 16 현재완료 ① 경험 (for/since 맛보기) · 17 현재완료 ② 완료·결과 (for/since 맛보기) · 18 must·have to · 19 재귀대명사(myself·each other) · 20 so do I·neither do I"
+  },
+  {
    "id": "2027-01-02-jp-grammar-100-v49",
    "date": "2027-01-02",
    "title": "일본어 N1 Day 1~20 체계 문법 20강 개편 안내 · 일본어 100강 완성(N5~N1)",
