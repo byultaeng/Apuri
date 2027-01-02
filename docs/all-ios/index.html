@@ -1875,7 +1875,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v213-d3a754fda139';
+const APP_VERSION = 'lang-study-v213-5358bd3849a4';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['../audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['../audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -22758,6 +22758,13 @@ function qexGrammarMatch(level, q, isJp) {
   var fWords = qexNormWords(ftxt, isJp);
   var aWords = qexNormWords(ans, isJp);
   var answers = isJp ? qexJpVariants(ans) : [ans];
+  if (isJp) {
+    var mm = String(q.q || '').match(/(?:___|（[\s\u3000]*）)([ぁ-んァ-ヶ一-龥]{1,4})/);
+    if (mm) {
+      var sv = qexJpVariants(ans + mm[1]);
+      for (var vi = 0; vi < sv.length; vi++) if (answers.indexOf(sv[vi]) < 0) answers.push(sv[vi]);
+    }
+  }
   var akeys = [];
   for (var ai = 0; ai < answers.length; ai++) {
     var ak0 = qexPhrase(answers[ai], isJp);
