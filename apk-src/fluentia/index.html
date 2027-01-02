@@ -907,6 +907,17 @@ try{var __t=localStorage.getItem('fluentia_theme');if(['snow','spring','summer',
 /* fluentia-quiz-explain-listen-v28 */
 .quiz-exp .qe-head{display:block;font-weight:800;margin-bottom:4px}
 .quiz-exp .qe-line{display:block;margin-top:3px}
+
+/* fluentia-quiz-day-ex-v41: 퀴즈 해설 아래 그 문제의 단어·문법이 들어간 Day 예문 1개 */
+.quiz-exp .qe-ex{display:block;margin-top:8px;padding:8px 10px 9px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:13px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word}
+.quiz-exp .qe-ex-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.quiz-exp .qe-ex-label{font-size:11.5px;font-weight:800;color:var(--ink-muted);letter-spacing:.01em}
+.quiz-exp .qe-ex-audio{flex:none;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface-sub);color:var(--ink);font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.quiz-exp .qe-ex-audio:active{filter:brightness(.96)}
+.quiz-exp .qe-ex-audio:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.quiz-exp .qe-ex-sent{display:block;font-weight:700;color:var(--ink)}
+.quiz-exp .qe-ex-read{display:block;margin-top:2px;font-size:12px;color:var(--ink-muted)}
+.quiz-exp .qe-ex-ko{display:block;margin-top:2px;font-size:12.5px;color:var(--ink-muted)}
 </style>
 
 <style>
@@ -1727,7 +1738,7 @@ body.fx-focus-on { overflow: hidden; }
 
 <script>
 /* 배포 버전 — sync_site.py 가 빌드할 때 실제 버전 문자열로 바꿔 심는다. 미니앱 원본은 예약값 그대로 둔다 */
-const APP_VERSION = 'lang-study-v212-577505813fd4';
+const APP_VERSION = 'lang-study-v213-d3a754fda139';
 const AUDIO_CLIPS = {
   qlx_en_f4cd3f9f58c58d07: ['audio/en_us_fix970_1.mp3', 0.000, 3.160],
   qlx_en_6e4be17a52a815c0: ['audio/en_us_fix970_1.mp3', 3.350, 6.310],
@@ -22417,8 +22428,327 @@ function quizExplainHtml(q, chosen) {
   if (example) {
     lines.push('<span class="qe-line">' + (th ? '📌 ตัวอย่างง่าย ๆ: ' : '📌 쉬운 예문: ') + qeEsc(example) + '</span>');
   }
+  var _qex = quizDayExampleHtml(q);
+  if (_qex) lines.push(_qex);
   return lines.join('');
 }
+/* quiz-day-ex-v41 */
+/* fluentia-quiz-day-ex-v41: 퀴즈 해설 아래 그 문제의 단어·문법(또는 정답 표현)이 들어간 Day 예문 1개를 작은 블록으로 보여 준다.
+   우선순위: ① 같은 Day의 sents 예문 → ② 같은 레벨 다른 Day의 예문 → ③ 없으면 블록을 숨긴다.
+   오디오는 기존 AUDIO_CLIPS 키(s.id)만 재사용하고 새 오디오는 만들지 않는다. */
+var QEX_CONTRA = [["i'm", "i am"], ["i'd", "i would"], ["i've", "i have"], ["i'll", "i will"], ["you're", "you are"], ["you'd", "you would"], ["we're", "we are"], ["we'd", "we would"], ["they're", "they are"], ["it's", "it is"], ["that's", "that is"], ["there's", "there is"], ["what's", "what is"], ["can't", "cannot"], ["don't", "do not"], ["doesn't", "does not"], ["didn't", "did not"], ["won't", "will not"], ["wouldn't", "would not"], ["shouldn't", "should not"], ["couldn't", "could not"], ["isn't", "is not"], ["aren't", "are not"], ["wasn't", "was not"], ["weren't", "were not"], ["haven't", "have not"], ["hasn't", "has not"], ["hadn't", "had not"], ["let's", "let us"]];
+function qexPlain(x) { return String(x == null ? '' : x).replace(/<[^>]+>/g, ' '); }
+function qexLowerBase(x) {
+  return qexPlain(x).toLowerCase().replace(/\u2019/g, "'").replace(/\(n[1-5]\)/g, ' ');
+}
+function qexPhrase(x, isJp) {
+  var s = qexLowerBase(x);
+  if (!isJp) {
+    for (var i = 0; i < QEX_CONTRA.length; i++) s = s.split(QEX_CONTRA[i][0]).join(QEX_CONTRA[i][1]);
+    s = s.replace(/\b(am|is|are|was|were)\b/g, 'be');
+  }
+  var out = [];
+  for (var j = 0; j < s.length; j++) {
+    var c = s.charAt(j);
+    if (/[a-z0-9]/.test(c) || /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7a3]/.test(c)) out.push(c);
+  }
+  return out.join('');
+}
+function qexPhraseBlank(x, isJp) {
+  return qexPhrase(String(x == null ? '' : x).replace(/___|（[\s\u3000]*）/g, ' qxblank '), isJp);
+}
+function qexNormWords(x, isJp) {
+  var s = qexLowerBase(x);
+  if (!isJp) {
+    for (var i = 0; i < QEX_CONTRA.length; i++) s = s.split(QEX_CONTRA[i][0]).join(QEX_CONTRA[i][1]);
+    s = s.replace(/\b(am|is|are|was|were)\b/g, 'be');
+  }
+  s = s.replace(/[〜~～?？!！.,、。「」『』()（）\[\]【】:：;；"'“”]/g, ' ');
+  return s.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+}
+function qexTitleCores(title, isJp) {
+  var t = qexPlain(title);
+  t = t.replace(/\(N[1-5]\)/gi, ' ');
+  t = t.replace(/[〜~～]/g, '');
+  t = t.replace(/\+\s*(동사|명사|주어|형용사|부사)/g, ' ');
+  t = t.replace(/\bp\.p\./gi, ' ');
+  t = t.replace(/-\s*ing/gi, ' ');
+  var parts = t.split(/\s+vs\.?\s+|\//);
+  var cores = [];
+  for (var i = 0; i < parts.length; i++) {
+    var k = qexPhrase(parts[i], isJp);
+    if (k.length >= 2 && cores.indexOf(k) < 0) cores.push(k);
+  }
+  return cores;
+}
+function qexEnTitleMatch(title, filledWords, qWords, ansWords) {
+  var t = qexPlain(title).replace(/\u2019/g, "'");
+  t = t.replace(/\(N[1-5]\)/gi, ' ').replace(/^\s+|\s+$/g, '');
+  t = t.replace(/\bA\b/g, ' <<W>> ').replace(/\bB\b/g, ' <<W>> ');
+  t = t.replace(/[〜~～]/g, ' <<W>> ');
+  t = t.replace(/\+\s*(동사|명사|주어|형용사|부사)/g, ' <<W>> ');
+  t = t.replace(/\bp\.p\./gi, ' <<W>> ');
+  t = t.replace(/-\s*ing/gi, ' <<ING>> ');
+  t = t.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').toLowerCase();
+  for (var i = 0; i < QEX_CONTRA.length; i++) t = t.split(QEX_CONTRA[i][0]).join(QEX_CONTRA[i][1]);
+  t = t.replace(/\b(am|is|are|was|were)\b/g, 'be');
+  t = t.replace(/[?？!！.,、。「」『』()（）\[\]【】:：;；"'“”]/g, ' ');
+  var toks = t.split(' ').filter(function (x) { return !!x; });
+  if (!toks.length) return 0;
+  var out = [];
+  for (var j = 0; j < toks.length; j++) {
+    if (toks[j] === '<<w>>') out.push('.+?');
+    else if (toks[j] === '<<ing>>') out.push('[a-z]+ing');
+    else out.push(toks[j].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  }
+  var add = Math.min(16, toks.length * 2);
+  var rx;
+  try { rx = new RegExp('(?:^| )' + out.join(' ') + '(?: |$)'); } catch (e) { return 0; }
+  var best = 0;
+  if (filledWords && rx.test(filledWords)) best = Math.max(best, 55 + add);
+  if (qWords && rx.test(qWords)) best = Math.max(best, 45 + add);
+  if (ansWords && rx.test(ansWords)) best = Math.max(best, 78 + add);
+  return best;
+}
+function qexJpVariants(a) {
+  var s = String(a == null ? '' : a), out = [s];
+  var reps = [['ませんでした', 'なかった'], ['ません', 'ない'], ['ました', 'た'], ['です', 'だ'], ['ます', '']];
+  for (var i = 0; i < reps.length; i++) {
+    var x = reps[i][0], y = reps[i][1];
+    if (s.length > x.length && s.slice(-x.length) === x) out.push(s.slice(0, -x.length) + y);
+  }
+  if (s.length > 2 && s.slice(-2) === 'すべく') out.push('べく');
+  return out.filter(function (v, i) { return out.indexOf(v) === i; });
+}
+function qexBigrams(k) {
+  var set = {};
+  if (!k) return set;
+  if (k.length <= 2) { set[k] = 1; return set; }
+  for (var i = 0; i < k.length - 1; i++) set[k.substr(i, 2)] = 1;
+  return set;
+}
+function qexSim(a, b) {
+  if (!a || !b) return 0;
+  var A = qexBigrams(a), B = qexBigrams(b), n = 0, total = 0, k;
+  for (k in A) { if (Object.prototype.hasOwnProperty.call(A, k)) { total++; if (B[k]) n++; } }
+  return total ? n / total : 0;
+}
+function qexEnHas(text, term) {
+  var t = String(term == null ? '' : term).toLowerCase().replace(/^\s+|\s+$/g, '');
+  if (!t) return false;
+  var low = String(text == null ? '' : text).toLowerCase();
+  var vars = [t];
+  if (t.length > 3 && /y$/.test(t)) vars.push(t.slice(0, -1) + 'i');
+  if (t.length > 3 && /e$/.test(t)) vars.push(t.slice(0, -1));
+  for (var i = 0; i < vars.length; i++) {
+    var v = vars[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try {
+      if (new RegExp('(?:^|[^a-z])' + v + '(?:s|es|ed|d|ing|ly)?(?:$|[^a-z])').test(low)) return true;
+    } catch (e) {}
+  }
+  return false;
+}
+function qexFilledText(q, level) {
+  if (!q || q.wnEx) return '';
+  var ans = String((q.choices && q.choices[q.ans]) || '');
+  var qs = String(q.q || '');
+  var lines = qs.split(/\n+/).map(function (x) { return x.replace(/^\s+|\s+$/g, ''); }).filter(function (x) { return !!x; });
+  var blanks = lines.filter(function (l) { return /___|（[\s\u3000]*）/.test(l); });
+  var s = blanks.length ? blanks[blanks.length - 1] : (lines.length ? lines[lines.length - 1] : qs);
+  s = s.replace(/\s*\([^)]*\)\s*$/, '').replace(/^「|」$/g, '');
+  var n = (s.match(/___|（[\s\u3000]*）/g) || []).length;
+  if (!n) return s;
+  var parts = ans.split(/\s*\/\s*/), i = 0;
+  return s.replace(/___|（[\s\u3000]*）/g, function () {
+    if (parts.length === n) return parts[i++];
+    return ans;
+  });
+}
+function qexWordDay(level, q) {
+  var wid = q && q.wordId, word = q && q.wnWord, mean = q && q.wnMeaning;
+  var days = (level && level.days) || {};
+  var keys = Object.keys(days);
+  for (var i = 0; i < keys.length; i++) {
+    var words = days[keys[i]].words || [];
+    for (var j = 0; j < words.length; j++) {
+      var w = words[j];
+      if (wid && w.id === wid) return { day: keys[i], w: w };
+      if (word && w.w === word && (mean == null || w.m === mean)) return { day: keys[i], w: w };
+    }
+  }
+  return { day: null, w: null };
+}
+function qexWordMatch(level, q, isJp) {
+  var word = String((q && q.wnWord) || '');
+  if (!word) return null;
+  var terms = [word];
+  if (isJp) {
+    var st = word.replace(/[ぁ-ん]+$/, '');
+    if (st && st !== word) terms.push(st);
+  }
+  var days = level.days || {}, keys = Object.keys(days);
+  var wd = qexWordDay(level, q);
+  var skip = String((q && q.wnEx) || '').replace(/\s*[（(][^（()）]*[)）]\s*$/, '').replace(/^\s+|\s+$/g, '');
+  function has(s) {
+    var t = String((s && s.t) || '');
+    if (skip && (isJp ? t === skip : t.toLowerCase() === skip.toLowerCase())) return false;
+    for (var i = 0; i < terms.length; i++) {
+      if (isJp) { if (terms[i] && t.indexOf(terms[i]) >= 0) return true; }
+      else if (qexEnHas(t, terms[i])) return true;
+    }
+    return false;
+  }
+  if (wd.day) {
+    var ss = days[wd.day].sents || [];
+    for (var i = 0; i < ss.length; i++) if (has(ss[i])) return { s: ss[i], tier: 'same-day' };
+  }
+  for (var a = 0; a < keys.length; a++) {
+    if (wd.day && keys[a] === wd.day) continue;
+    var arr = days[keys[a]].sents || [];
+    for (var b = 0; b < arr.length; b++) if (has(arr[b])) return { s: arr[b], tier: 'other-day' };
+  }
+  return null;
+}
+function qexGrammarMatch(level, q, isJp) {
+  var ans = String((q.choices && q.choices[q.ans]) || '');
+  if (!ans) return null;
+  var qtext = qexPhraseBlank(q.q, isJp);
+  var ftxt = qexFilledText(q, level);
+  var filled = qexPhrase(ftxt, isJp);
+  var qWords = qexNormWords(String(q.q || '').replace(/___/g, ' qxblank '), isJp);
+  var fWords = qexNormWords(ftxt, isJp);
+  var aWords = qexNormWords(ans, isJp);
+  var answers = isJp ? qexJpVariants(ans) : [ans];
+  var akeys = [];
+  for (var ai = 0; ai < answers.length; ai++) {
+    var ak0 = qexPhrase(answers[ai], isJp);
+    if (ak0 && akeys.indexOf(ak0) < 0) akeys.push(ak0);
+  }
+  var minlen = isJp ? 2 : 4;
+  var jpKor = isJp && /[가-힣]/.test(ans);
+  var qmin = isJp ? (jpKor ? 3 : 6) : 4;
+  var days = level.days || {}, keys = Object.keys(days);
+  var best = null;
+  for (var di = 0; di < keys.length; di++) {
+    var day = days[keys[di]];
+    var gs = day.grammars || [];
+    for (var gi = 0; gi < gs.length; gi++) {
+      var title = gs[gi].grammar || '';
+      var score = 0;
+      if (!isJp) score = Math.max(score, qexEnTitleMatch(title, fWords, qWords, aWords));
+      var cores = qexTitleCores(title, isJp);
+      for (var ci = 0; ci < cores.length; ci++) {
+        var ck = cores[ci];
+        if (ck.length < 2) continue;
+        if (ck.length >= qmin && qtext.indexOf(ck) >= 0) score = Math.max(score, 55);
+        if (!isJp && ck.length >= 4 && filled.indexOf(ck) >= 0) score = Math.max(score, 65);
+        for (var ki = 0; ki < akeys.length; ki++) {
+          var ak = akeys[ki];
+          if (ak.length >= 2 && ak === ck) score = Math.max(score, 95);
+          else if (ak.length >= minlen && (ck.indexOf(ak) >= 0 || ak.indexOf(ck) >= 0)) {
+            var ratio = Math.min(ak.length, ck.length) / Math.max(ak.length, ck.length);
+            if (isJp || ratio >= 0.6) score = Math.max(score, 70 + Math.round(ratio * 20));
+          }
+        }
+        if (ck.length >= 4) {
+          for (var qi = 0; qi < akeys.length; qi++) if (akeys[qi].indexOf(ck) >= 0) { score = Math.max(score, 72); break; }
+        }
+      }
+      if (!score) continue;
+      var allS = day.sents || [], sents = [];
+      for (var si = 0; si < allS.length; si++) if ((allS[si].g || 0) === gi) sents.push(allS[si]);
+      if (!sents.length) continue;
+      var chosen = null, bestHas = -1, bestSim = -1;
+      for (var sj = 0; sj < sents.length; sj++) {
+        var sk = qexPhrase(sents[sj].t, isJp);
+        var s_sim = qexSim(filled, sk);
+        var hasAns = 0;
+        for (var li = 0; li < akeys.length; li++) if (akeys[li].length >= minlen && sk.indexOf(akeys[li]) >= 0) { hasAns = 1; break; }
+        if (hasAns > bestHas || (hasAns === bestHas && s_sim > bestSim)) { chosen = sents[sj]; bestHas = hasAns; bestSim = s_sim; }
+      }
+      if (!chosen) continue;
+      if (!best || score > best.score || (score === best.score && (bestHas > best.hasAns || (bestHas === best.hasAns && bestSim > best.sim)))) {
+        best = { s: chosen, score: score, sim: bestSim, hasAns: bestHas };
+      }
+    }
+  }
+  if (best) return { s: best.s, tier: 'day-grammar' };
+  var cand = null;
+  for (var a = 0; a < keys.length; a++) {
+    var arr = days[keys[a]].sents || [];
+    for (var b = 0; b < arr.length; b++) {
+      var sk2 = qexPhrase(arr[b].t, isJp);
+      var sim2 = qexSim(filled, sk2);
+      var has2 = 0;
+      for (var l2 = 0; l2 < akeys.length; l2++) if (akeys[l2].length >= (isJp ? 3 : 4) && sk2.indexOf(akeys[l2]) >= 0) { has2 = 1; break; }
+      if (has2 || sim2 >= 0.8) {
+        if (!cand || has2 > cand.has || (has2 === cand.has && sim2 > cand.sim)) cand = { s: arr[b], has: has2, sim: sim2 };
+      }
+    }
+  }
+  if (cand) return { s: cand.s, tier: 'other-day' };
+  return null;
+}
+function qexLevelFor(q) {
+  var cur = (typeof curLang !== 'undefined' && curLang) ? curLang : '';
+  if (q && q.level && typeof DATA !== 'undefined') {
+    var map = { '왕초보': 'enz', '입문': 'eni', '초급': 'en', '중급': 'enm', '고급': 'ena', 'N5': 'n5', 'N4': 'n4', 'N3': 'n3', 'N2': 'n2', 'N1': 'jp' };
+    var lv = map[String(q.level).replace(/^\s+|\s+$/g, '')];
+    if (lv) return DATA[lv] ? lv : '';
+  }
+  return cur;
+}
+function qexPick(q) {
+  try {
+    if (!q || typeof DATA === 'undefined') return null;
+    var lang = qexLevelFor(q);
+    if (!lang || !DATA[lang]) return null;
+    var level = DATA[lang];
+    var isJp = level.ttsLang === 'ja-JP';
+    var isWord = !!(q.wnEx || q.wordId || q.wnWord || q.dyn);
+    var res = isWord ? qexWordMatch(level, q, isJp) : qexGrammarMatch(level, q, isJp);
+    if (!res || !res.s) return null;
+    res.lang = lang; res.isJp = isJp;
+    return res;
+  } catch (e) { return null; }
+}
+function quizDayExampleHtml(q) {
+  var res = qexPick(q);
+  if (!res) return '';
+  var s = res.s;
+  var sent = String(s.t || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  if (!sent) return '';
+  var ko = String(s.ko || '').replace(/^\s+|\s+$/g, '');
+  var read = String(s.r || '').replace(/^\s+|\s+$/g, '');
+  if (typeof document !== 'undefined' && (document.documentElement.lang || '').toLowerCase().indexOf('th') === 0) return '';
+  var tts = (DATA[res.lang] && DATA[res.lang].ttsLang) ? DATA[res.lang].ttsLang : (res.isJp ? 'ja-JP' : 'en-US');
+  var hasClip = !!(s.id && typeof AUDIO_CLIPS !== 'undefined' && AUDIO_CLIPS[s.id]);
+  var btn = hasClip ? '<button type="button" class="qe-ex-audio" data-qex-id="' + qeEsc(s.id) + '" data-qex-t="' + qeEsc(sent) + '" data-qex-l="' + qeEsc(tts) + '" aria-label="예문 듣기">🔊 예문 듣기</button>' : '';
+  return '<span class="qe-ex">' +
+    '<span class="qe-ex-top"><span class="qe-ex-label">예문으로 다시 보기</span>' + btn + '</span>' +
+    '<span class="qe-ex-sent">' + qeEsc(sent) + '</span>' +
+    (res.isJp && read ? '<span class="qe-ex-read">' + qeEsc(read) + '</span>' : '') +
+    (ko ? '<span class="qe-ex-ko">' + qeEsc(ko) + '</span>' : '') +
+    '</span>';
+}
+function qexPlay(btn) {
+  var id = btn.getAttribute('data-qex-id') || '';
+  var text = btn.getAttribute('data-qex-t') || '';
+  var lang = btn.getAttribute('data-qex-l') || 'en-US';
+  if (typeof AUDIO_CLIPS !== 'undefined' && AUDIO_CLIPS[id] && typeof playItemAudio === 'function') {
+    playItemAudio(id, text, lang, btn, '🔊 예문 듣기');
+  }
+}
+(function () {
+  if (typeof document === 'undefined' || !document.addEventListener) return;
+  document.addEventListener('click', function (e) {
+    var t = e && e.target;
+    while (t && t !== document) {
+      if (t.classList && t.classList.contains && t.classList.contains('qe-ex-audio')) { qexPlay(t); return; }
+      t = t.parentNode;
+    }
+  });
+})();
 /* 도감 데이터(영어·일본어 두 파일)가 비동기로 도착할 때마다, 이미 그려 둔 해설 카드의
    오답 비교 줄 뜻이 비어 있으면 다시 그려서 채운다. */
 (function () {
